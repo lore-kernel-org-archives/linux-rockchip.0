@@ -2,87 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438EB606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 19:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941A4606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 19:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1E6V8ykF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBNwv6+z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T1YWh4CD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYbsfpB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZcNJOxI8yJpr3lJisl/Z55ihJup9CqSaHqD2qAxnEEc=; b=1E6V8ykFnQNOxzRTDcypJ+Ty7t
-	C5s69KEmJBkMoQgwpbuOv/QihI31bDxQQruieq3fQxPxnmYdWPUHmXXra5PbUwk5cWzPse4fV7oUU
-	iJt/YXkgS38na2sg12RmMlxjwar9HYmbZbf6bPQOjb8yUg9O3jKe0j9DQlRQSW3D432Vd6CWBc4w4
-	XxMOpuRR+BQW1SbCQpinShgpWDp2ADNafmDd6v79ahWc+MGcqgOlerS1nws3V4emQGYgw/jDyYlIf
-	dAmZ+QmgHzunVsb300Wq1YOhUNQlh++CPKpn/wDt6nIGyhWx0h+PKhexo/BTzP251fczpO8w+6hNa
-	zhTdlSyw==;
+	bh=kl54TK/CUnbGPm/zWTscPQVmhNMH4xuGle0XsAwnreE=; b=T1YWh4CDCNiNaHonNf8IYuAPFG
+	fCejDb60oRpte59CM8ua7AMZDOre1rm3XZkJxQi7h194s/oh1J73Y7sqqVmEjJmiQSevl0MftOUCE
+	KhfYcNengfngOn0lAxzhnG86izvFx6AAz2OYF4X06Fzb9NpAwhoKmDgQAQ0zQijFWNbXpVPSMQ10v
+	EJsXtVQCZpdl0/sfvGxobINIep8z99Ry+1/iVy2+qMBjJEXAU9CfaLLIDfowXy2GydrmNJIeSSerd
+	5v1g5NSjuxThn/+qqXAySLc/Hc/jDljRRIDWuxIyrSIsH6LS4lzt+emrMe9xU4xrsmbuyDk34qoA7
+	QcXhW9xg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNkk-000000017zH-2TN6;
-	Sat, 28 Nov 2026 19:06:30 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXNl6-0000000188x-0GpJ;
+	Sat, 28 Nov 2026 19:06:52 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNkj-000000017z1-1fkg;
-	Sat, 28 Nov 2026 19:06:29 +0000
+	id 1xXNks-0000000182D-2AOX;
+	Sat, 28 Nov 2026 19:06:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8DF8560CDA;
-	Sat, 28 Nov 2026 19:06:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A635B61289;
+	Sat, 28 Nov 2026 19:06:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892787;
-	b=GKiptmS32qqQSZS3appLY9dE6PU4/zrPyJP2I/0UHbdJM78H2C629Obou0yiBL4oo6bg
-	 clGxw4vHGkR1DULzm9Jmmx2mK2XGM7griY3KnKvzctd0py9oQGUq2hRby4RWOAQgqM75Z
-	 AdkBd+i+yG6jik8HJ8CiDGvGXCCvqzz9v5Q40zNRxfwanY/EtIR+1xZiSYMiRCMnn4UE2
-	 jxThlVJ4B82STLFDG+kOjglO3FsNewfRujpALDzxwjER7xL0St7XhR9uQNslvgYhdExDL
-	 C+SJASNCqqq84AVGkQNGVm2As8paXd/KDAUcOTGV13zP9bBCmcJoZ2BiyaHmXXlG2nA==
+	t=1795892797;
+	b=tej10pYztNB+2D4LfPjBefK6dqd6OhlN0VCE2VXdymLfphZ9BmrR5riDF6jJaktAHI1A
+	 BunOQz3+xrYMFZFE5ljh9oSXI5Rf/cVD2GGy8/+9Yg69RbJ8Fc/q0R7HDwHGZetA2eT+U
+	 Vo3APBYDMfEBaZt82CjdovXnm92MDDYpbLHHCYxS7KJFxa+8LC9dGC+ATL0MzQV8LkViE
+	 AXCUiSn9qwV9BZThXN7WfeRP7owwiYB43EF8VLiWslOtG7T4cEBbmDDmbhxiEQ+O1cCq3
+	 ifjSWB9G16KDrQxIJHM3PO+58ZGkrqrkHTXJr9Gw6ZHhS9M6OqOkoExBjrLYs8GrZeQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892787;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=5B30eRt4TrWfMxkEykZnzoaMPZ8pGeMQhfgD/je9Fbw=;
-	b=a+IBbi03WelGBltr9qQSpBf9MyHlESUuIdcP1fqA/iXOUktFkucpxYg7ptH5kk+z6JCA
-	 rll09harTcG3kASAWE4+NdQNZSf2kPh4ye29JoDNUVEzA6xq4vnhEkzeNmq3TcTZZkKKu
-	 C4DB0oH2cfT0alkJCIlsNTGyaBwuehH6GGkwZjWaARFzv+EBujGWmBeJaH5nE5mMbat/V
-	 rRAZscjetaDzQE9uVyXen7hJEwYpaKCPsi7N9uO3PdXCmCAAGW5XsTg2oC0ey6o4L6cnR
-	 aw1YLUxmegmSnc0cKjPi04S8K4B1V+iHED6jSiVh2Ovylb7N/L3iUoUp3boXUUv460g==
+	c=relaxed/relaxed; t=1795892797;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
+	b=SGgIEEdjLfyTQOlu/ShXw1I2p2SUfLRhrqWiRwNGEkHP5PB1nLdsYwns+Ndi6aly+VMt
+	 /CKEuAIovRU8LhPJaqkg3lMPkBpGp6vaKj3MEmGlMce0b75De/g66zZABUutGYTgdC+jr
+	 iLAcqbUNcaBII43djJoq7oNRS4mPNgPuuLprr9gUFSE+Mndx7Cv0pK9pR9uGAEtrXE9Ws
+	 QbFy03DgniqUW3nVUC4ayp8wiVAxacV7afSeHrkxRheT0t0PgaYBqj4cjv3wPM9Zn/DYq
+	 qhi+2dRHa+sShxQOwIzadAfHjquFHKhN1hEZ7plwF/pObIRI/NxAQpHUjs539GEnxrQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D3291F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id C81661F000C1;
 	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892787;
-	bh=5B30eRt4TrWfMxkEykZnzoaMPZ8pGeMQhfgD/je9Fbw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RBNwv6+zoTKKCxZ98ZnpPHCO9nvXgbS0Wia+tmhLiSDjgnw8hZ1k50wL9VITXyU9y
-	 b/KtiMX4hwPYyqjLtJus7qGtFRddywgmLUv44IjLFwhtHVPUE3BuJR64H0DRgS0ceo
-	 WZcAeZ2+5bSAxFmS0fNrlX7tO4Y6vJuJcpnP9nLW4ecNncVTCph2vUKYXGwN7NtuKd
-	 +xE6O2/Nc5zQAbE7dhGdjvu5E8U3RAA+Ra+sO8AHYTINreYYfBtMcANgwcFczGozgE
-	 xLCH33urnCLGnslbrHpWfy2PPPWzdoG5txe88cuJ/v3lR7xgowyDSd0wYe2fudjY+5
-	 jx70EYon49hoQ==
+	s=k20260515; t=1795892797;
+	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CfYbsfpBGUJwncFqQSl4UfEv8PlgwZGWmzyPF+avUGrg+nAAvqDpEg948shjXzhmN
+	 XGvLJZ4Lk9zZ2fNmrehj7q5gAP6m/U4kF5uukesICTGO4ffErdtTn2kb5bomB/lQCI
+	 vDv2Gog4zKSJA0jMr4MS32OJIbeCnjju/3igmN3L2rmumyz5rSFM2RvDL5bmc0fUUl
+	 58EJnF3YS2ZCTIAsr1gvI8WBL6v6MiRFMKA/Csp1rALNAhOZgQOHDXz+HfO4xoxZEE
+	 aeEbHLMlWQAycLvoLEY+AQkRXMd9mijR3nOWpJmudEWymdD6FLJNwkWAV5yGJfcoId
+	 l/k7V8332yaQQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AFE04E1E1;
+	by lkml.kernel.org (Postfix) with ESMTP id 525074E1FE;
 	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v3 0/2] mfd: syscon: Give each syscon its own lockdep class
-Date: Sat, 28 Nov 2026 19:06:23 +0000
-Message-Id: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+Date: Sat, 28 Nov 2026 19:06:25 +0000
+Subject: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep class
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WOyw6CMBBFf8V0bU1bpFRX/odxUdoBqkCxBSIh/
- LsFSXwtz+See2dEHpwBj46bETnojTe2DhBtN0gVss4BGx0YMcI4pTTGfvDK1ri06qahwZpGUZb
- GQrEUUJAaB5l5LIXny4t9l15BtXPLmnBw78JS+44VxrfWDcsbPZ2v6yIjv4s9xRRL0ElykITsU
- 3HKK2nKnbIVmqt69qmzP50FXXBBYi65FORLn6bpCaP+AtoSAQAA
-X-Change-ID: 20261115-syscon-lockdep-d133fb58c2be
+Message-Id: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
+References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+In-Reply-To: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
 To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
  Arnd Bergmann <arnd@arndb.de>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -92,11 +89,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892783; l=1735;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892783; l=1703;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=cl55l6BlQAsqIoctvHm7U067i4K1Kn6CwQBaA/ujpbU=;
- b=YJAEuAskfeK/igBCqgZCgGezinvd+vqT1fL3VIz7edvNs7BPB0tK2J05vKyv7cwbwGIlhaRoo
- Ax/XMfFYjjdDnUfJ9m0aX7xzijUCGH3MKE8fczpzAode8DiXLtBCB1m
+ bh=4Y01s69EO98KcWO0AfLuI9kE6XE0+tI0DEtJ/8wbdT0=;
+ b=gbSHqCRf4fotORvFM2+1n9sWFsOIvq6qJCGRH9Z9rAnUCxVyVZiPP3fdl5+pW6pfJEUM+ax64
+ MxQ/Xiz5DPmDwEUlHb8fLV245WvlV0svOdhILBV89N0DmiS4exfw5nJ
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -123,50 +120,61 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All syscon regmaps share one lockdep class, so on RK3588 lockdep reports
-a false circular dependency and turns itself off. Patch 1 adds an
-optional lockdep key to regmap_config, patch 2 gives each syscon one.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Patch 2 needs patch 1, so both could go through regmap with Lee's ack,
-or through mfd with Mark's. Based on regmap for-next; patch 2 also
-merges cleanly with for-mfd-next.
+All syscon regmaps share the lockdep class of the regmap_init_mmio() call
+site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
+the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
+reports a circular dependency and turns itself off.
 
-Tested on an Orange Pi 5 (RK3588S) with a 7.3 based kernel that has
-out-of-tree DisplayPort patches, lockdep and KASAN on. Without the series
-lockdep reports the cycle during boot. With it there is no report and
-lockdep stays on.
-
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+Give each syscon its own class.
 
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v3:
-- Move the fix into regmap: new regmap_config.lock_key; syscon passes a
-  per-syscon key and drops its own lock (Lee).
-- Drop the prerequisite, it is in for-mfd-next.
-- Link to v2: https://patch.msgid.link/20261122-syscon-lockdep-v2-1-868056a6a808@gmail.com
+ drivers/mfd/syscon.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Changes in v2:
-- __acquires/__releases: name the argument, not a local (Sashiko).
-- Link to v1: https://patch.msgid.link/20261120-syscon-lockdep-v1-1-aed779a004b8@gmail.com
+diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
+index 21a7fcdd2737..e0d5558b3382 100644
+--- a/drivers/mfd/syscon.c
++++ b/drivers/mfd/syscon.c
+@@ -13,6 +13,7 @@
+ #include <linux/err.h>
+ #include <linux/hwspinlock.h>
+ #include <linux/list.h>
++#include <linux/lockdep.h>
+ #include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+@@ -29,6 +30,7 @@ struct syscon {
+ 	struct regmap *regmap;
+ 	struct reset_control *reset;
+ 	struct list_head list;
++	struct lock_class_key lock_key;
+ };
+ 
+ static const struct regmap_config syscon_regmap_config = {
+@@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+ 	if (!base)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	lockdep_register_key(&syscon->lock_key);
++	syscon_config.lock_key = &syscon->lock_key;
++
+ 	/* Parse the device's DT node for an endianness specification */
+ 	if (of_property_read_bool(np, "big-endian"))
+ 		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
+@@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+ 	regmap_exit(regmap);
+ err_regmap:
+ 	iounmap(base);
++	lockdep_unregister_key(&syscon->lock_key);
+ 	return ERR_PTR(ret);
+ }
+ 
 
----
-Arun Iyengar (2):
-      regmap: Add an optional lockdep class to struct regmap_config
-      mfd: syscon: Give each syscon its own lockdep class
-
- drivers/base/regmap/regmap.c | 3 +++
- drivers/mfd/syscon.c         | 6 ++++++
- include/linux/regmap.h       | 3 +++
- 3 files changed, 12 insertions(+)
----
-base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
-change-id: 20261115-syscon-lockdep-d133fb58c2be
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
 
