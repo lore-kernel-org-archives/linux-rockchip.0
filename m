@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035A060A261D
-	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 22:02:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFBE606A321
+	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 22:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ukEsPqau;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=k77S0PBW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqLjPyA9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ty7nB+FP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SR2JIMe4Wz2HyqpaCrqo1luOV7DUpoZl50w8h/k/vGk=; b=ukEsPqauil/PLBsVLjAlDPDCnf
-	XJzqmT/UoIjKnvW031nRoNxXesZR7VPnLLGA0aG+NtxA7O0evlFH/Y1+L4VZJW3Ykl9bMcc/sBZ1u
-	XYrj924LXg1P8o9pONG9/JRSUZEPs1h5wKdsFhQIYwYEHJtJMkDsQMcItgxooC/6kpPeSnQ8F8XsY
-	F6ci6bgSSuxboeqtDEz4qAMVVwbHxYMpdZk5QP1iATdMy5w7/SC+zcjdTHuOJMCP4oAV3sX+3Znch
-	5ZzkY49Bz5ei7vUgGpiSZFJp662SIu22/keT6VAAUJDbhEEjtCj3d469AAJN8jGckz/emi2RR0t+S
-	NeF/ZosA==;
+	bh=3jGj2BlH6JvNRG1t/RSlZ2rO0u8gdbaYKR4qPRwDdHI=; b=qqLjPyA9XVlXNdDfQIiCFaWy4t
+	rkz/cbkGUZCfIHw5WvbJNpXpDe2B5AQcif/pYSg7uhKj0gI585YlVgBpoes0IR4a5g7MSx5v4p6LV
+	WMgfzq3e6wLd5FqZQbv2rbn/MotAOL+xBMac4stBI3+j1H77DhluJw+qkW+iD3XwJp3Amu58PMsdf
+	0RAyJtDv3Ovv/ar4lnxmqRM9uUrYAMnzaBiJ7+C3yzc5v6Vye+oxlfxZdOxv2zAza4EYHdQZQq9h+
+	D0Ec3NrajO/EdB6yUbJd4fNUfwVSOr1q9fxpjXA67C7G5MhHl47jyqhTSgGtZDK2P1Lbaxa/u0h1O
+	94pQgurw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQVH-00000001E0w-1d3V;
-	Sat, 28 Nov 2026 22:02:43 +0000
-Received: from qs-2001k-snip6-11.eps.apple.com ([2a01:b747:3006:201::71] helo=outbound.qs.icloud.com)
+	id 1xXQVV-00000001ED0-0vuH;
+	Sat, 28 Nov 2026 22:02:57 +0000
+Received: from qs-2001g-snip6-2.eps.apple.com ([2a01:b747:3006:201::41] helo=outbound.qs.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQVF-00000001Dyo-1E3I
+	id 1xXQVG-00000001Dzw-3V90
 	for linux-rockchip@lists.infradead.org;
-	Sat, 28 Nov 2026 22:02:42 +0000
+	Sat, 28 Nov 2026 22:02:44 +0000
 Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id A8F971800282;
-	Sat, 28 Nov 2026 22:02:34 +0000 (UTC)
-X-ICL-RepId: 01a2242e-76a9-7833-b507-7987473d3667
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903360; x=1827439360; bh=Etc/iwOv+fMLeCFCdoy7XHALjGghrEnzFgNuv5uxP8M=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=k77S0PBWFq7N9b9SUUgWFrctTB1cXhPuCfy/gqJ3p98EFtFmO6xbU7xAtmQ6uugrFYDh+BnvgCixxa6WQHC7sEdweEIf/oLMorJR7mY8/o4otKIErM8cdIJawKPlYNz+D3xlharjY5s14Wt5BDG1HSQnYYxPApyZBJrMSfr/FioUKon7LfOmvO24oNV3iGV4biELJa4o3ATjMke9KxrUZeR4hqRvMJB1Gf1mIm7djE0friLX38gstRcdGyHukMd8nQdXEKpgVNBxbIXJwpxMgJj17uadZZq7BDkcbk86WQkZdN8yRb4i8PDx77b0o1SECBfx12QiTQLkGAdmMNLlcA==
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 7B94F180029C;
+	Sat, 28 Nov 2026 22:02:36 +0000 (UTC)
+X-ICL-RepId: 01a2242e-7d8e-7ee1-8e3e-b600fbde1817
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903362; x=1827439362; bh=YfSWsiikFMiYQ3OA+O0K/y5dSSQA2XTuxUvoM62ZsVE=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=ty7nB+FPvGaT2yt3Ia7iozKuUWqgBIN3HPua8PM9xCT0gXShLkibL9J4FbOXtmx+IImzwZaqmiNgwu9jzmRO3jbcZ36k2BYu0qOizDY74jGnSEaX2TLVEhR372mhDPTtQfCEiZIDSKDjuj9rjFoOeskzMG0btjjbj+RfP3ikb1cPpeaxaArkhDRqplSGoVWni1x1iAbcl+4ZeZS2fzU+xjVYk5IwRtGIHvFSmgkT1I4YGiUAXT0qzW1XvsHkuK61JA1MnlB+n4lntecHgzQq7wL+a9KhIZI/dIuSpnBccZYi1nQJD74ZoAJ5i/LTRXAF1tOqitof2svIYPVvn1lZeQ==
 Received: from [127.0.0.1] (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 0B67B1800202;
-	Sat, 28 Nov 2026 22:02:31 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id D25071800287;
+	Sat, 28 Nov 2026 22:02:33 +0000 (UTC)
 From: Sofus Forstreuter <sofus.c@icloud.com>
-Date: Sat, 28 Nov 2026 23:02:21 +0100
-Subject: [PATCH v4 02/17] media: v4l2: Add P210 pixel format
+Date: Sat, 28 Nov 2026 23:02:22 +0100
+Subject: [PATCH v4 03/17] media: v4l2: Add Apple interchange pixel formats
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261128-avd-v4-2-35ad7d52c842@icloud.com>
+Message-Id: <20261128-avd-v4-3-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
 In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -52,45 +52,44 @@ To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
  Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
 Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
  linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Authority-Info-Out: v=2.4 cv=fMisTpae c=1 sm=1 tr=0 ts=6b0b4f7d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfXyAMK7S6SuLYx
+ RnRh3LHGZuIhI0lv2vm9e+SsZZZbMPjWW2Dn9EZBehxdb1wYz8ZpGj7M9NocHez3WRwwcsGF4Js
+ 65MBfwTR7iUBbbaO2EkHdv0IYJaiRx7jdsUfIwycWOU4Jg7XYRhWpJtUmcHSQuxviKmxfxF6m4J
+ QfKiQP2k9Kvp7PnKs5NBST87zxVqJPJdHYWsjYcWN3wNHaiRMqliuNJ13lQQMi8PgXe4DuUgyUz
+ MzAZK/LIEiibqfX1ycX7A+TFmpvxWVLLDbntqlomovixWbe12j8Sk8h0GKKMGkL0XefJQLSSiyo
+ 4rliCLkG1SIl1hxuZ4zEClhi0v0u3A6WAGkLwm0iZwWnQEX/4gXmGWS+CFsznk=
+X-Authority-Info-Out: v=2.4 cv=cdFHPXDM c=1 sm=1 tr=0 ts=6b0b4f7f
  cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
  a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
  a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=fajnDIswKVxD1YtQT70F:22 a=D0kUTowvKtqSzddxsic5:22 a=QX4gbG5DAAAA:8
- a=v3ZZPjhaAAAA:8 a=SpoKuckLgBGHDaJ8CcoA:9 a=QEXdDO2ut3YA:10
- a=AbAUZ8qAyYyZVLSsDulk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfXxEPzHVvLf4yn
- WaAjOTiO3aFE/+dvBu/MSd50xrHuUE2sGBWvtvAgOBQBkFRrzVL3DiLR/JOJPdHt/82900OaNp6
- CUijyww5OeqwvowUFSirOq1h0boC5U4=
-X-Proofpoint-GUID: SConI-p8seoM9LkHzHe210RWDhmpn9rV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX61VVSXabkyZ5
- nakLeSIvcD6KznrgR356xFV8mwbyQfd7F7//hg3W9+uYs3mSMlmiJRxTc6fI7YHbqM2pNKDxQL0
- O6DOSs6gRgQbeKSz0yYFQcMJW1YeGyFo5j/9DDWGfySNoP/5Xlh7p6fmMlIaF/FyD1w3V4x+fjb
- zqqDBm/Uxk/kfIDmYGq6aGObtKdlCjx288DV2h02jsshFyRRE7ftpKVk33U+ccEzwZfR1CPBsTU
- dmE1pu8V5Z8GaElNclu7XaHT4irKvkXyZ97P/8ybv4sr8mAcQag4hxX4W5R+6rUKrzY8x4c+9e7
- E+4Us6xEaM5KBJMGv9vwmDhDN7YGvdWU4laQ6l8b/AXvqPYqa/wRLQyetlFeBE=
-X-Proofpoint-ORIG-GUID: SConI-p8seoM9LkHzHe210RWDhmpn9rV
-X-JNJ: AAAAAAAB4SMN4bmgbkvXnbPatuxpbj9cEvdligrmQ1rmq3adkml5+F/OGAFQCgn3MVcpat
- QJb+x1UOpaiVniasWYLFeeZlC+BtYJtY84RTfKAg7uIvBPntfRbiVYHCu0xnc5QebmO09k
- 44w7yWdv37tT1AlICg7nOKLLsKS5/fMlNNO5OaBWdVtlw0FciF58Y8+ThL9Opy/6r+dw5U
- c13JkthYxgG1fJUDbKdIj3qWoZq2bC/FCRpMUa+bNBUOB5WOM4hEDsWNazihbwLgK2nyIj
- atTICzZozQqKFkQYXSw4uhAgQVfSznCxY9TEjUfaw+OyAhpybvBG+VAeWHnCAxvcyeWIUy
- 6SqKz7+O+ZE0mAAaQpgwXJ7tw++u8Zbtafaw0oRHCzipd3lkAQI1lTT/G3boYuDvAdpFSJ
- mrfAy77lXO0Xi2SFpeziUstQE6vtZQHwR7bJqgQmkbDHkEScUAtmskToNYp7a8cmm75hMc
- ossT7wb2BG3q4sSKbKckiIf1bszUrtrS6dUlv1G8FabDhUDgJT3+MkfXNEzI/otja/gxnx
- V5rioPLC0UXImAp7308x0BQfJAeFfM5TOHpW+x+L6/uLPSyWcfrzzQV4+yXmfYlpcjVRAE
- wd6sFnTmgoWI58j3JI80PBezBNHOp2m+lMT4MlCjKFwp7mKQ3NwDTBrST/JkQhi5Uaxcuq
- 7MsXr8TvNDhkPOueyFB/I/7wkK3dd/4lgRZpYips7qAjlJXrPMwrwWCHcnAviiFt1/9ojB
- aRmUkqUJwb1mgsr9IbNCQYTwG8oDKIGXdEqCRiqXiBUtL2QJY5wEImWUgqm2k35imyTzrA
- ZYMIUCxfwv/xxScSG29C+slDPviDjLv2J2Wp01Qu6Qg1yrZgNgSU8mAx+b4p52laAxy6mp
- moAWANBucRrSQ+lUrUQtV6aOb/fIaPuSxMuw==
+ a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22 a=v3ZZPjhaAAAA:8
+ a=sP95FScnSs7eF5LNQV4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: OvKRIFb64D874cbS1HT99o-ddU18P5ui
+X-Proofpoint-GUID: OvKRIFb64D874cbS1HT99o-ddU18P5ui
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX04PakIDm61qW
+ yETw5N/mYihZBJV0gTnhuF/hF8qVRixQnhvf+0hj5r/vnZgyJDJr1AxfTT5PwltU/yprqkW2MZE
+ tD6fYaMK8rueYo1cKKeEQmOt4hna8Ok=
+X-JNJ: AAAAAAABaMIDciDDLm87cPGylTO4oVqU5s1ONiQEHzaR6+Czp+dZGgD3V+2TeNAXITw5la
+ IOTs3mwtFUjybSYjng4yw2JpZDFYqA2ZH2LzLABJwPVZnL4SsVVgLCnjtznhglyEesL/Cc
+ 6FC4Z8V1nho9kO3Fl1yDnYUaDiAbwqghLFG3N8lJaw/knnC43YrqXjxVGKEgnKghnNgqDv
+ 2x8tNFvZmDfNkXNbe+3Lm2XOgwul0YVYGtVeEWH7neLysJoBpUxivS1OQxq3Hgb7GHc/h/
+ XoNY+DIliehXuWjyb8ehzRWcEqj6ztUo0ADXIpdZUnX6F6VPt+FPfOOkxTuXgzSnbQTWKF
+ XYOpqd9T28MneBV3Ybe0WUAkntPIyOXCdRmo+TsObQccaMYGf1OAVsaie+dNyBd2FlWgAg
+ g9AMY44mWCrunHHGqmpSLWuCVXd4pEQ+J9wTxBWVXm2gSrlU4hcXFAoX/YThm1bJbJMqEw
+ JeJ0g+qDaXwR+IjQFkQcqFTb4wQvHiaaOlPNQvNFlai3Z9V+7Uj/aTkXY1jB9aoG2AUrh5
+ lqoGqkTEKBHgHjVDu5WPmRIIEZ+ocSPI6ELFTLAicVIscOOe8xHfo9ULcZdP5xT1Foxg4A
+ 3IV//VoR/YIttbf7Ng0NJyrZXT7QhmevJdiw2jn21qC1h1d9jCYRLBdSSAJHWQpMsSi9FE
+ RiUZg+AQynRwsX8/3x+KKJ92dZ9muSV3lESPIM07y8H0lrwdDUt0ShqhSxdE1/mjUbjnJL
+ 0lcFZMyBNU2Dhm67Z1F7Dsg5teVG+i4OwH7Oc7fRIfZ8FOnDo4BOmDgOm99BP7GWi30uNe
+ r0yU9wpR23IEVTafc160/jnwor8iMh0Xzy8Ku/Z/xuwlNBrzSaG5eJZb18oCymRatjRhah
+ zeICGi
 X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_140241_398395_943077C4 
-X-CRM114-Status: GOOD (  11.62  )
+X-CRM114-CacheID: sfid-20261128_140242_979191_B91FAA12 
+X-CRM114-Status: UNSURE (   9.72  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,90 +111,117 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-P210 is a YUV format with 10-bits per component with interleaved UV.
+Apple Interchange is a compressed and tiled format modifier.
+
+Its intended use is for sharing buffers between hardware blocks (GPU,
+display controller, video codecs) on Apple platforms.
+
+Add it to the v4l2_format_info table to help with calculating sizes.
 
 Reviewed-by: Neal Gompa <neal@gompa.dev>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
- .../userspace-api/media/v4l/pixfmt-yuv-planar.rst          | 14 ++++++++++++--
- drivers/media/v4l2-core/v4l2-common.c                      |  1 +
- drivers/media/v4l2-core/v4l2-ioctl.c                       |  1 +
- include/uapi/linux/videodev2.h                             |  1 +
- 4 files changed, 15 insertions(+), 2 deletions(-)
+ .../userspace-api/media/v4l/pixfmt-reserved.rst    | 30 ++++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-common.c              |  7 +++++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |  6 +++++
+ include/uapi/linux/videodev2.h                     |  8 ++++++
+ 4 files changed, 51 insertions(+)
 
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-index 0631919bd667..f2d2e79698fa 100644
---- a/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
-@@ -138,6 +138,13 @@ All components are stored with the same number of bits per component.
-       - Cb, Cr
-       - No
-       - Linear
-+    * - V4L2_PIX_FMT_P210
-+      - 'P210'
-+      - 10
-+      - 4:2:2
-+      - Cb, Cr
-+      - Yes
-+      - Linear
-     * - V4L2_PIX_FMT_NV15
-       - 'NV15'
-       - 10
-@@ -834,12 +841,15 @@ number of lines as the luma plane.
+diff --git a/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst b/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
+index 1cf6c59f4bc4..54995ea35a0e 100644
+--- a/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
++++ b/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
+@@ -283,6 +283,36 @@ please make a proposal on the linux-media mailing list.
+       - Compressed format used by Nuvoton NPCM video driver. This format is
+         defined in Remote Framebuffer Protocol (RFC 6143, chapter 7.7.4 Hextile
+         Encoding).
++    * .. _V4L2-PIX-FMT-APPLE-AX12:
++
++      - ``V4L2_PIX_FMT_APPLE_AX12``
++      - 'AX12'
++      - Apple Interchange NV12
++    * .. _V4L2-PIX-FMT-APPLE-AX16:
++
++      - ``V4L2_PIX_FMT_APPLE_AX16``
++      - 'AX16'
++      - Apple Interchange NV16
++    * .. _V4L2-PIX-FMT-APPLE-AX24:
++
++      - ``V4L2_PIX_FMT_APPLE_AX24``
++      - 'AX24'
++      - Apple Interchange NV24
++    * .. _V4L2-PIX-FMT-APPLE-AX03:
++
++      - ``V4L2_PIX_FMT_APPLE_AX03``
++      - 'AX03'
++      - Apple Interchange P030
++    * .. _V4L2-PIX-FMT-APPLE-AX23:
++
++      - ``V4L2_PIX_FMT_APPLE_AX23``
++      - 'AX23'
++      - Apple Interchange P230
++    * .. _V4L2-PIX-FMT-APPLE-AX43:
++
++      - ``V4L2_PIX_FMT_APPLE_AX43``
++      - 'AX43'
++      - Apple Interchange P430
+ .. raw:: latex
  
- .. _V4L2_PIX_FMT_P010:
- .. _V4L2-PIX-FMT-P010-4L4:
-+.. _V4L2-PIX-FMT-P210:
- 
--P010 and tiled P010
---------------------
-+P010, tiled P010 and P210
-+-------------------------
- 
- P010 is like NV12 with 10 bits per component, expanded to 16 bits.
- Data in the 10 high bits, zeros in the 6 low bits, arranged in little endian order.
-+P210 is the same as P010 but the chroma plane is only subsampled by 2 in the
-+horizontal direction.
- 
- .. flat-table:: Sample 4x4 P010 Image
-     :header-rows:  0
+     \normalsize
 diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
-index 11ab684024c5..43ef12d073a3 100644
+index 43ef12d073a3..e57819a7fb40 100644
 --- a/drivers/media/v4l2-core/v4l2-common.c
 +++ b/drivers/media/v4l2-core/v4l2-common.c
-@@ -325,6 +325,7 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
- 		{ .format = V4L2_PIX_FMT_NV42,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
- 		{ .format = V4L2_PIX_FMT_P010,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 2, 4, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
- 		{ .format = V4L2_PIX_FMT_P012,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 2, 4, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
-+		{ .format = V4L2_PIX_FMT_P210,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 2, 4, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
+@@ -336,6 +336,13 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
+ 		{ .format = V4L2_PIX_FMT_GREY,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+ 		{ .format = V4L2_PIX_FMT_Y12,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
  
- 		{ .format = V4L2_PIX_FMT_YUV410,  .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 4, .vdiv = 4 },
- 		{ .format = V4L2_PIX_FMT_YVU410,  .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 4, .vdiv = 4 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX12, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX16, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX24, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX03, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 2, .vdiv = 2 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX23, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 2, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX43, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 1, .vdiv = 1 },
++
+ 		/* Tiled YUV formats */
+ 		{ .format = V4L2_PIX_FMT_NV12_4L4, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
+ 		{ .format = V4L2_PIX_FMT_NV15_4L4, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 5, 10, 0, 0 }, .bpp_div = { 4, 4, 1, 1 }, .hdiv = 2, .vdiv = 2,
 diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index b7d248ab7db2..f2655c5ea54c 100644
+index f2655c5ea54c..bbf81a89e2c5 100644
 --- a/drivers/media/v4l2-core/v4l2-ioctl.c
 +++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1369,6 +1369,7 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
- 	case V4L2_PIX_FMT_NV42:		descr = "Y/VU 4:4:4"; break;
- 	case V4L2_PIX_FMT_P010:		descr = "10-bit Y/UV 4:2:0"; break;
- 	case V4L2_PIX_FMT_P012:		descr = "12-bit Y/UV 4:2:0"; break;
-+	case V4L2_PIX_FMT_P210:		descr = "10-bit Y/UV 4:2:2"; break;
- 	case V4L2_PIX_FMT_NV12_4L4:	descr = "Y/UV 4:2:0 (4x4 Linear)"; break;
- 	case V4L2_PIX_FMT_NV12_16L16:	descr = "Y/UV 4:2:0 (16x16 Linear)"; break;
- 	case V4L2_PIX_FMT_NV12_32L32:   descr = "Y/UV 4:2:0 (32x32 Linear)"; break;
+@@ -1561,6 +1561,12 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
+ 		case V4L2_PIX_FMT_PISP_COMP2_GBRG: descr = "PiSP 8b GBGB/RGRG mode2 compr"; break;
+ 		case V4L2_PIX_FMT_PISP_COMP2_BGGR: descr = "PiSP 8b BGBG/GRGR mode2 compr"; break;
+ 		case V4L2_PIX_FMT_PISP_COMP2_MONO: descr = "PiSP 8b monochrome mode2 compr"; break;
++		case V4L2_PIX_FMT_APPLE_AX12:	descr = "Apple Interchange NV12"; break;
++		case V4L2_PIX_FMT_APPLE_AX16:	descr = "Apple Interchange NV16"; break;
++		case V4L2_PIX_FMT_APPLE_AX24:	descr = "Apple Interchange NV24"; break;
++		case V4L2_PIX_FMT_APPLE_AX03:	descr = "Apple Interchange P030"; break;
++		case V4L2_PIX_FMT_APPLE_AX23:	descr = "Apple Interchange P230"; break;
++		case V4L2_PIX_FMT_APPLE_AX43:	descr = "Apple Interchange P430"; break;
+ 		default:
+ 			if (fmt->description[0])
+ 				return;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 5373dba640fa..5472e433ed06 100644
+index 5472e433ed06..f218f4fb26a4 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
-@@ -659,6 +659,7 @@ struct v4l2_pix_format {
- #define V4L2_PIX_FMT_NV42    v4l2_fourcc('N', 'V', '4', '2') /* 24  Y/CrCb 4:4:4  */
- #define V4L2_PIX_FMT_P010    v4l2_fourcc('P', '0', '1', '0') /* 24  Y/CbCr 4:2:0 10-bit per component */
- #define V4L2_PIX_FMT_P012    v4l2_fourcc('P', '0', '1', '2') /* 24  Y/CbCr 4:2:0 12-bit per component */
-+#define V4L2_PIX_FMT_P210    v4l2_fourcc('P', '2', '1', '0') /* 32  Y/CbCr 4:2:2 10-bit per component */
+@@ -842,6 +842,14 @@ struct v4l2_pix_format {
+ #define V4L2_PIX_FMT_PISP_COMP2_BGGR	v4l2_fourcc('P', 'C', '2', 'B') /* PiSP 8-bit mode 2 compressed BGGR bayer */
+ #define V4L2_PIX_FMT_PISP_COMP2_MONO	v4l2_fourcc('P', 'C', '2', 'M') /* PiSP 8-bit mode 2 compressed monochrome */
  
- /* two non contiguous planes - one Y, one Cr + Cb interleaved  */
- #define V4L2_PIX_FMT_NV12M   v4l2_fourcc('N', 'M', '1', '2') /* 12  Y/CbCr 4:2:0  */
++/* Apple Interchange, compressed and tiled formats */
++#define V4L2_PIX_FMT_APPLE_AX12	v4l2_fourcc('A', 'X', '1', '2') /* Apple Interchange NV12 */
++#define V4L2_PIX_FMT_APPLE_AX16	v4l2_fourcc('A', 'X', '1', '6') /* Apple Interchange NV16 */
++#define V4L2_PIX_FMT_APPLE_AX24	v4l2_fourcc('A', 'X', '2', '4') /* Apple Interchange NV24 */
++#define V4L2_PIX_FMT_APPLE_AX03	v4l2_fourcc('A', 'X', '0', '3') /* Apple Interchange P030 */
++#define V4L2_PIX_FMT_APPLE_AX23	v4l2_fourcc('A', 'X', '2', '3') /* Apple Interchange P230 */
++#define V4L2_PIX_FMT_APPLE_AX43	v4l2_fourcc('A', 'X', '4', '3') /* Apple Interchange P430 */
++
+ /* Renesas RZ/V2H CRU packed formats. 64-bit units with contiguous pixels */
+ #define V4L2_PIX_FMT_RAW_CRU10	v4l2_fourcc('C', 'R', '1', '0')
+ #define V4L2_PIX_FMT_RAW_CRU12	v4l2_fourcc('C', 'R', '1', '2')
 
 -- 
 2.56.0
