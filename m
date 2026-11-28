@@ -2,83 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1587F606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 09:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B34606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 16:29:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M9RObxhe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=zBTOyEK8;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=kxive7Uu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h8cbB3Wk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yig8u6tK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BCBZgOECN4URhAddnFwosc/H5rDPtKkdQbfcujykNv8=; b=M9RObxhes03yZFcKNnxsoBgT6o
-	tkIpvx7EIKV486PEsUl3uBP7c9mQT17ucHEq1P0hofoCaLdUX5V4+7+pV/n5zwPK28a/9OSUyakuq
-	WTYVA9EOZnGe15O5ixfRgmcgpreTwMrZEf+kfo+2qKsphPKF/BgBhxoo7nWGbhdTBuWWLNEZj1mcT
-	dOo0W8OigBO754ERj1ypXUt18oJemeAd+S5ncn6YyubG9GbpzmphfVJJi6PzFIJ1pgknltop7v2e4
-	8WtF8l+i9EJrNgYWxe4RC4+vPxyzbIqwhDrdg9SZODU3bu4yuJSXWLIw7HyN9vslqKRQah02KYKt+
-	SKJZylmQ==;
+	bh=HMi2ajOKxQiK7VcT3GdBnTm6BbzB/ZJRKVI1gcPGyT8=; b=h8cbB3WkobbtaUL3sU3Erobbu2
+	U4Jg9cKt29DUUvZ28wUh+yL8kZH+CfN/exmnawM7Eyi8olourQ1GXXKGjCKudZ5vfRdFnfbG9AfkK
+	5x0y61sD+tRFVfO1FuK9BOa+90KVKqK71gJU8YSgDvmQX9viJVFxBwQWcrUyqU4DZDBG0EhrdBOuy
+	Cs5kxt23UTbwJLKtjbxMEiqAR0+PJgEzFJEmYYCDhULgByipYtQpD/8p8pe5n6MiLTtYPpzU6EIs9
+	xg2rj4geCatVPlxwJqO5iSFcbdng2aIP10yKSEPW687XjtJWtc7oOX/nM/CK22Lsvv7CtLiQysOBk
+	ZWifO8aA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXFD5-00000000ehb-3hJr;
-	Sat, 28 Nov 2026 09:59:11 +0000
-Received: from smtp.forwardemail.net ([121.127.44.73])
+	id 1xXLIf-00000000yid-1Bba;
+	Sat, 28 Nov 2026 16:29:21 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXFD1-00000000egr-1bto
+	id 1xXLIc-00000000yhd-1uYT
 	for linux-rockchip@lists.infradead.org;
-	Sat, 28 Nov 2026 09:59:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
- t=1795859944; bh=ocwDXLOd2EJibowVHGqo+WQcUtYKeJ8W34XFSCoxilM=;
- b=zBTOyEK87DJrGhBV2oS6HjFyXFvC+qcaRlH921MrxdseERlBWZ8vrkOwyt98Gmsl+AYILh4bg
- Rx3FJwE1DTNcnP53E3wzYXm6ulS3c5GkiskWudk7gASNk/fa3CIPolQ0q4vW3eZe/qwgCEkWQI4
- opGlSCkmksedZplsWkurOKVtoaTbuD3Hg1s6zOWXY7YobJQefSDbDlG+dD/nbsaJxJOAb/Qhfqe
- rt8t+jMqlWj1tsOI+NvfEpauL8CE7BbKDhPV0aLL4tgtWqSywa7Scu0kS07ZwUGUlb4pnaMUL5A
- Py3LZu+zmVNdz0a9Ia7JGkPV+mlk1B0BGHMd+JZEfDtg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1795859944; bh=ocwDXLOd2EJibowVHGqo+WQcUtYKeJ8W34XFSCoxilM=;
- b=kxive7UunxTe/FtPLcpO3DR7fbzRsTHtviCY4Aw5mgaL/22ZjEAiIOey0gt2/Nm6/1sIc+7Yq
- eWaAVsdkEhOoF7tgj4VwnGHL0cfneVgohxVWBeVmcNfSL7rQJ5L+3pZl+OEHdnLYihgxsWhNsbE
- Yzei3P67xvlVgp9gBKvx7IA=
-CFBL-Feedback-ID: 6b0aa5db7f49ff6c4aaf7f68:9c58233b47a767d1fe1831a68928480c
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0aa5db7f49ff6c4aaf7f68
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.19.39
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <2828bc56-1628-4030-a343-5c9578d45311@kwiboo.se>
-Date: Sat, 28 Nov 2026 10:58:47 +0100
+	Sat, 28 Nov 2026 16:29:19 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-49d05d51553so62744995e9.2
+        for <linux-rockchip@lists.infradead.org>; Sat, 28 Nov 2026 08:29:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795883356; x=1796488156; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oaqMAPDqo4CVsQghvM56aonjTa5VMPXE/zJHzseSvyQ=;
+        b=yig8u6tKn/xMauY8SV1UdXNvL+eVIkOopT5IybjGr/tVN3oPSOIuQvxXMGQd/lelaa
+         2DuDTCSKgcOWK1J68tMC/2vOPfQf10Ubc8ZKJ7vMopKd+raI2+3e+uX7Jpc7giPpBZ1w
+         rfDUwYhFNf6hqoENk4zQ3KQLLoWWm4kf05qq8i2XC/3kgViHMXwbgDOtV0AET2h09czy
+         Z/Fx57Ed8BfS+OpBc6HSuTV8Pcj0zAnA2Rb8KNfwHfOQznHiqYZSIADaFNDLD3rpQvPY
+         vGFGFbZqsYbupMnDki35UMqgLHKKi9S0KUeiZjIL8mDv5qh44ByyrGm8lxnefLyL+baL
+         ZaXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795883356; x=1796488156;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oaqMAPDqo4CVsQghvM56aonjTa5VMPXE/zJHzseSvyQ=;
+        b=vQLTmZBQccdWCbsWRC/Y6MOzxcfIbFMBg8DNSSe35MDyeGf5h/U70TAbMlY1Q9PBMK
+         IPKfTZonXSLFX0vSwNIHIs/fI03eH3JN+LD2w/BIGmH709kWEUZJVnHRiI4knTM/Vmxk
+         bmwsuT//eAV7B+jtZa49evh/wawI4qvcmr0/PkRKyPFpqfNzJQkfqh8Fh/NBsIE6JVVS
+         g3FKGQBPiE1P8YOCGru2DrRS5AmfG5OPbfRmmoMNefYavwlBT5cSgOLXJp0TbUwLkOwU
+         K0xn8WiGkQEpjQ7wbRtqcmTUtAGROC0bUX8JdCh4kXdw/Ky8WCjKTN44D7vq3VQukYN5
+         bC5w==
+X-Forwarded-Encrypted: i=1; AL+hErFIvM4jcmSsQ0wGlx3PRFTrQhniC+KTi44zudVVgIE9S2YBRLp7JtaiT18gVaBuCvN4MEVjuthirgRmOKkLjA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/LQuLQJvz62aKOu8AW6KDHJNt/3euJePr9iPOdE++UXH2WAqel
+	Vwmqk+bZNdvje6slRa9wvkyC1wOQA7LIMC0jIyluZhGriQw+GRLbWHoq
+X-Gm-Gg: AZFdTZeTXLhjtUfV687kuITWCR76Qwvhrlppt7dASKNa24fHL+95/aXvP3fu+zP8TM1
+	GUgzX1wxj0MOIK3qyS6Etoh8lLtKlf8UOWAA9Vg5vWxZ6b3+mM0zrcuqbED7QFW7X3iXMr0mHYJ
+	8s+04D8NEYpLLbNuiKgThFoGb2eGIXV2Wtvqk0l7rGPWEtpbjrY2Fw8B+ZkOk45h4eY1+jSHQYP
+	3ZDWu4vr0uG1ITNKz2NQJN0qGxFewvTFeaHkyG9u3G3hYPmCufGn6IUS+RRNesPdhQrF5gohBqg
+	1LbWWEUbtCnPhFbtcbfIX5ljkTStNJ5dV43TenIty22tu2K8kKCuidoF+/v9gDjqSP14oxD4ZOU
+	u7rZyocD9XGTpINs+wcIplBhqIk8lMkhJoF1cVZwVsuIIbn/0gH+1fW6WVR08RV1yt1xLdvZONh
+	8NUpF3rVu4NvZEKqblxfmrG4slmKRQfs4ysolgkcJQeK4hxWSe/L3Fp082fKnszefhXjJpgGeUs
+	h/OW77Hw5XRSPwgIKMQ30A13qLNa5csvTuivIM0a7IAFWGU0YcBGfXfjB1J5j2T9XLWQAw3T89U
+	SirGH63De5CL+W0syt0Q7Y2d+3dPiQZJDLXI500iDyP15fJuHb3BGjD265JlE+rzWLRUMLNyK3F
+	vbT+MuEAFzw+DB7M5jLFrxZhJdKGvxzOkYhyutRYRLfLIDXV4OgSRMEJRbBLcB/L4rKCt
+X-Received: by 2002:a05:600c:4584:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bb8881fbd2mr569003715e9.28.1795883355573;
+        Sat, 28 Nov 2026 08:29:15 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net ([2001:861:39c2:e340:7966:a38c:a84a:d91c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb895f7bc1sm307819185e9.3.2026.11.28.08.29.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 08:29:15 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andy.yan@rock-chips.com>,
+	Liu Ying <victor.liu@nxp.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the hcomponent lbcc
+Date: Sat, 28 Nov 2026 17:29:13 +0100
+Message-ID: <20261128162913.2534854-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
+References: <20261101143031.880389-1-romain.tisserand@gmail.com> <20261127095556.1794628-1-romain.tisserand@gmail.com> <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] spi: rockchip-sfc: add RK3506 support
-To: ZhuXiangyu <1194781887@qq.com>
-Cc: Mark Brown <broonie@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Chris Morgan <macromorgan@hotmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-spi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <tencent_B239E24A7651B43AC21C4769D1E75FA0A505@qq.com>
-Content-Language: en-US
-From: Jonas Karlman <jonas@kwiboo.se>
-In-Reply-To: <tencent_B239E24A7651B43AC21C4769D1E75FA0A505@qq.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_015907_877603_9D4933D8 
-X-CRM114-Status: GOOD (  38.47  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261128_082918_503871_4F23E9E8 
+X-CRM114-Status: GOOD (  10.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,383 +120,39 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi ZhuXiangyu,
+Hi Icenowy,
 
-On 11/21/2026 8:32 AM, ZhuXiangyu wrote:
-> The RK3506 SFC reports version 9 but is compatible with the version 6
-> feature set. It needs a power-good handshake through the PMU GRF and
-> DLL delay-line training for clock rates above 50 MHz.
-> 
-> Add the version handling, DLL cell detection and training, and the
-> optional power-good poll. Parse the rockchip,max-dll property so boards
-> can limit the DLL training range.
-> 
-> Tested on an RK3506B board with the on-board SPI-NAND at 80 MHz.
-> DLL training selects cell 64; read and write are stable.
+> I have to copy the ugly extra lane bandwidth logic from the rockchip
+> glue to make my panel work.
 
-Bringing up Luckfox Lyra [1] and ArmSoM Forge1 [2] boards I only had to
-fix use of x2 clock rate, what issues did you face that delay-line
-training and/or npor powergood helped fix?
+Then the callback should help you too: with it, the TH1520 glue can
+return its own lbcc from its lane rate instead of the core guessing it
+from the pixel clock. If you try it on the Lichee Console 4A, a
+Tested-by or a comment on whether the hook fits your glue would be very
+welcome.
 
-[1] https://patch.msgid.link/20261125214421.1580359-1-jonas@kwiboo.se/
-[2] https://patch.msgid.link/20261126192746.1595707-1-jonas@kwiboo.se/ 
+On the GPD XD panel burst mode is not an option: the ILI9881C on it
+gives a black screen in burst mode, it has to run non-burst with sync
+pulses, which is where the lbcc mismatch shows up.
 
-> 
-> Tested-by: ZhuXiangyu <1194781887@qq.com>
-> Signed-off-by: ZhuXiangyu <1194781887@qq.com>
-> ---
->  drivers/spi/spi-rockchip-sfc.c | 201 ++++++++++++++++++++++++++++++++-
->  1 file changed, 199 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/spi/spi-rockchip-sfc.c b/drivers/spi/spi-rockchip-sfc.c
-> index a85a260b..bfcad2fa 100644
-> --- a/drivers/spi/spi-rockchip-sfc.c
-> +++ b/drivers/spi/spi-rockchip-sfc.c
-> @@ -14,12 +14,14 @@
->  #include <linux/dma-mapping.h>
->  #include <linux/iopoll.h>
->  #include <linux/interrupt.h>
-> +#include <linux/mfd/syscon.h>
->  #include <linux/mm.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/pinctrl/consumer.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/regmap.h>
->  #include <linux/slab.h>
->  #include <linux/spi/spi-mem.h>
->  
-> @@ -112,7 +114,9 @@
->  #define  SFC_VER_3			0x3
->  #define  SFC_VER_4			0x4
->  #define  SFC_VER_5			0x5
-> +#define  SFC_VER_6			0x6
->  #define  SFC_VER_8			0x8
-> +#define  SFC_VER_9			0x9
->  
->  /* Delay line controller register */
->  #define SFC_DLL_CTRL0			0x3C
-> @@ -168,23 +172,43 @@
->   * 150MHz. No minimum or average value is suggested.
->   */
->  #define SFC_MAX_SPEED		(150 * 1000 * 1000)
-> +#define SFC_DLL_THRESHOLD_RATE	(50 * 1000 * 1000)
-> +
-> +#define SFC_DLL_TRAINING_STEP		10	/* Training step */
-> +#define SFC_DLL_TRAINING_VALID_WINDOW	80	/* Valid DLL window */
->  
->  #define ROCKCHIP_AUTOSUSPEND_DELAY	2000
->  
-> +struct rockchip_sfc_powergood {
-> +	bool	valid;
-> +	u32	grf_offset;
-> +	u8	bits_mask;
-> +};
-> +
-> +struct rockchip_sfc_data {
-> +	struct rockchip_sfc_powergood powergood;
-> +};
-> +
->  struct rockchip_sfc {
->  	struct device *dev;
->  	void __iomem *regbase;
->  	struct clk *hclk;
->  	struct clk *clk;
->  	u32 speed[SFC_MAX_CHIPSELECT_NUM];
-> +	u32 cur_speed;
-> +	u32 cur_real_speed;
->  	/* virtual mapped addr for dma_buffer */
->  	void *buffer;
->  	dma_addr_t dma_buffer;
->  	struct completion cp;
->  	bool use_dma;
->  	u32 max_iosize;
-> +	u32 max_dll_cells;
-> +	u32 dll_cells[SFC_MAX_CHIPSELECT_NUM];
->  	u16 version;
->  	struct spi_controller *host;
-> +	struct regmap *grf;
-> +	const struct rockchip_sfc_data *data;
->  };
->  
->  static int rockchip_sfc_reset(struct rockchip_sfc *sfc)
-> @@ -218,6 +242,33 @@ static u32 rockchip_sfc_get_max_iosize(struct rockchip_sfc *sfc)
->  	return SFC_MAX_IOSIZE_VER3;
->  }
->  
-> +static u32 rockchip_sfc_get_max_dll_cells(struct rockchip_sfc *sfc)
-> +{
-> +	if (sfc->max_dll_cells)
-> +		return sfc->max_dll_cells;
-> +
-> +	if (sfc->version > SFC_VER_4)
-> +		return SFC_DLL_CTRL0_DLL_MAX_VER5;
-> +	else if (sfc->version == SFC_VER_4)
-> +		return SFC_DLL_CTRL0_DLL_MAX_VER4;
-> +	else
-> +		return 0;
-> +}
-> +
-> +static void rockchip_sfc_set_delay_lines(struct rockchip_sfc *sfc, u16 cells, u8 cs)
-> +{
-> +	u16 cell_max = (u16)rockchip_sfc_get_max_dll_cells(sfc);
-> +	u32 val = 0;
-> +
-> +	if (cells > cell_max)
-> +		cells = cell_max;
-> +
-> +	if (cells)
-> +		val = SFC_DLL_CTRL0_SCLK_SMP_DLL | cells;
-> +
-> +	writel(val, sfc->regbase + cs * SFC_CS1_REG_OFFSET + SFC_DLL_CTRL0);
-> +}
-> +
->  static int rockchip_sfc_clk_set_rate(struct rockchip_sfc *sfc, unsigned long  speed)
->  {
->  	if (sfc->version >= SFC_VER_8)
-> @@ -321,6 +372,7 @@ static int rockchip_sfc_xfer_setup(struct rockchip_sfc *sfc,
->  {
->  	u32 ctrl = 0, cmd = 0;
->  	u8 cs = spi_get_chipselect(mem->spi, 0);
-> +	u32 voltage;
->  
->  	/* set CMD */
->  	cmd = op->cmd.opcode;
-> @@ -375,6 +427,15 @@ static int rockchip_sfc_xfer_setup(struct rockchip_sfc *sfc,
->  	dev_dbg(sfc->dev, "sfc ctrl=%x cmd=%x addr=%llx len=%x\n",
->  		ctrl, cmd, op->addr.val, len);
->  
-> +	if (sfc->data && sfc->data->powergood.valid) {
-> +		if (regmap_read_poll_timeout(sfc->grf, sfc->data->powergood.grf_offset,
-> +					     voltage, voltage & sfc->data->powergood.bits_mask,
-> +					     1000, jiffies_to_usecs(HZ))) {
-> +			dev_err(sfc->dev, "wait for powergood failed\n");
-> +			return -EIO;
-> +		}
-> +	}
+> BTW is it worth to get a GPD XD for $50-?
 
-Why do we need to check nPOR Power Good state in FSPI driver? Feels
-like it may be better handled in PMU driver, use of power domains or
-with system PM or something similar?
+For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
+DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
+touch, accelerometer, LEDs and suspend work on a mainline-based kernel
+(6.18 + a few patches); headphones and HDMI are still open. Boot is
+from SD with the vendor RK loader.
 
-> +
->  	writel(ctrl, sfc->regbase + cs * SFC_CS1_REG_OFFSET + SFC_CTRL);
->  	writel(cmd, sfc->regbase + SFC_CMD);
->  	if (op->addr.nbytes)
-> @@ -521,6 +582,109 @@ static int rockchip_sfc_xfer_done(struct rockchip_sfc *sfc, u32 timeout_us)
->  	return ret;
->  }
->  
-> +static int rockchip_sfc_exec_op_bypass(struct rockchip_sfc *sfc,
-> +				       struct spi_mem *mem,
-> +				       const struct spi_mem_op *op)
-> +{
-> +	u32 len = min_t(u32, op->data.nbytes, sfc->max_iosize);
-> +	int ret;
-> +
-> +	rockchip_sfc_adjust_op_work((struct spi_mem_op *)op);
-> +	rockchip_sfc_xfer_setup(sfc, mem, op, len);
-> +	ret = rockchip_sfc_xfer_data_poll(sfc, op, len);
-> +	if (ret != len) {
-> +		dev_err(sfc->dev, "xfer data failed ret %d\n", ret);
-> +
-> +		return -EIO;
-> +	}
-> +
-> +	ret = rockchip_sfc_xfer_done(sfc, 100000);
-> +
-> +	return ret;
-> +}
-> +
-> +static void rockchip_sfc_delay_lines_tuning(struct rockchip_sfc *sfc, struct spi_mem *mem)
-> +{
-> +	struct spi_mem_op op = SPI_MEM_OP(SPI_MEM_OP_CMD(0x9F, 1),
-> +						SPI_MEM_OP_NO_ADDR,
-> +						SPI_MEM_OP_NO_DUMMY,
-> +						SPI_MEM_OP_DATA_IN(3, NULL, 1));
-> +	u8 id[3], id_temp[3];
-> +	u16 cell_max = (u16)rockchip_sfc_get_max_dll_cells(sfc);
-> +	u16 right, left = 0;
-> +	u16 step = SFC_DLL_TRAINING_STEP;
-> +	bool dll_valid = false;
-> +	u8 cs = spi_get_chipselect(mem->spi, 0);
-> +
-> +	rockchip_sfc_clk_set_rate(sfc, SFC_DLL_THRESHOLD_RATE);
-> +	op.data.buf.in = &id;
-> +	if (rockchip_sfc_exec_op_bypass(sfc, mem, &op) ||
-> +	    (0xFF == id[0] && 0xFF == id[1]) ||
-> +	    (0x00 == id[0] && 0x00 == id[1])) {
-> +		dev_dbg(sfc->dev, "no dev, dll by pass\n");
-> +		rockchip_sfc_clk_set_rate(sfc, sfc->speed[cs]);
-> +		sfc->speed[cs] = SFC_DLL_THRESHOLD_RATE;
-> +
-> +		return;
-> +	}
-> +
-> +	rockchip_sfc_clk_set_rate(sfc, sfc->speed[cs]);
-> +	op.data.buf.in = &id_temp;
-> +	for (right = 0; right <= cell_max; right += step) {
-> +		int ret;
-> +
-> +		rockchip_sfc_set_delay_lines(sfc, right, cs);
-> +		ret = rockchip_sfc_exec_op_bypass(sfc, mem, &op);
-> +		if (!ret) {
-> +			dev_dbg(sfc->dev, "dll read flash id:%x %x %x\n",
-> +				id_temp[0], id_temp[1], id_temp[2]);
-> +
-> +			ret = memcmp(&id, &id_temp, 3);
-> +			if (dll_valid && ret) {
-> +				right -= step;
-> +
-> +				break;
-> +			}
-> +			if (!dll_valid && !ret)
-> +				left = right;
-> +
-> +			if (!ret)
-> +				dll_valid = true;
-> +		}
-> +
-> +		/* Add cell_max to loop */
-> +		if (right == cell_max)
-> +			break;
-> +		if (right + step > cell_max)
-> +			right = cell_max - step;
-> +	}
-> +
-> +	if (dll_valid && (right - left) >= SFC_DLL_TRAINING_VALID_WINDOW) {
-> +		if (left == 0 && right < cell_max)
-> +			sfc->dll_cells[cs] = left + (right - left) * 2 / 5;
-> +		else
-> +			sfc->dll_cells[cs] = left + (right - left) / 2;
-> +	} else {
-> +		sfc->dll_cells[cs] = 0;
-> +	}
-> +
-> +	if (sfc->dll_cells[cs]) {
-> +		dev_dbg(sfc->dev, "%u %u %u dll training success in %uMHz max_cells=%u sfc_ver=%u\n",
-> +			left, right, sfc->dll_cells[cs], sfc->speed[cs],
-> +			rockchip_sfc_get_max_dll_cells(sfc), rockchip_sfc_get_version(sfc));
-> +		rockchip_sfc_set_delay_lines(sfc, (u16)sfc->dll_cells[cs], cs);
-> +	} else {
-> +		dev_err(sfc->dev, "%u %u dll training failed in %uMHz, reduce the frequency\n",
-> +			left, right, sfc->speed[cs]);
-> +		rockchip_sfc_set_delay_lines(sfc, 0, cs);
-> +		rockchip_sfc_clk_set_rate(sfc, SFC_DLL_THRESHOLD_RATE);
-> +		mem->spi->max_speed_hz = SFC_DLL_THRESHOLD_RATE;
-> +		sfc->cur_speed = SFC_DLL_THRESHOLD_RATE;
-> +		sfc->cur_real_speed = rockchip_sfc_clk_get_rate(sfc);
-> +		sfc->speed[cs] = SFC_DLL_THRESHOLD_RATE;
-> +	}
-> +}
-> +
->  static int rockchip_sfc_exec_mem_op(struct spi_mem *mem, const struct spi_mem_op *op)
->  {
->  	struct rockchip_sfc *sfc = spi_controller_get_devdata(mem->spi->controller);
-> @@ -540,8 +704,16 @@ static int rockchip_sfc_exec_mem_op(struct spi_mem *mem, const struct spi_mem_op
->  		if (ret)
->  			goto out;
->  		sfc->speed[cs] = op->max_freq;
-> -		dev_dbg(sfc->dev, "set_freq=%dHz real_freq=%ldHz\n",
-> +		sfc->cur_speed = op->max_freq;
-> +		sfc->cur_real_speed = rockchip_sfc_clk_get_rate(sfc);
-> +		dev_dbg(sfc->dev, "set_freq=%uHz real_freq=%luHz\n",
->  			sfc->speed[cs], rockchip_sfc_clk_get_rate(sfc));
-> +		if (rockchip_sfc_get_version(sfc) >= SFC_VER_4) {
-> +			if (sfc->cur_real_speed > SFC_DLL_THRESHOLD_RATE)
-> +				rockchip_sfc_delay_lines_tuning(sfc, mem);
-> +			else
-> +				rockchip_sfc_set_delay_lines(sfc, 0, cs);
-> +		}
-
-Addition of training and configuring delay lines does not seem to be
-related to just RK3506? Should likely be a separate patch.
-
->  	}
->  
->  	rockchip_sfc_adjust_op_work((struct spi_mem_op *)op);
-> @@ -657,6 +829,10 @@ static int rockchip_sfc_probe(struct platform_device *pdev)
->  
->  	sfc->use_dma = !of_property_read_bool(sfc->dev->of_node, "rockchip,sfc-no-dma");
->  
-> +	device_property_read_u32(&pdev->dev, "rockchip,max-dll", &sfc->max_dll_cells);
-> +	if (sfc->max_dll_cells > SFC_DLL_CTRL0_DLL_MAX_VER5)
-> +		sfc->max_dll_cells = SFC_DLL_CTRL0_DLL_MAX_VER5;
-
-Addition and use of a new vendor property should likely also be a
-separate patch. And why/how is this something that can or need to be
-changed per board? (the devicetree should describe hardware not be used
-to configure software)
-
-> +
->  	ret = clk_prepare_enable(sfc->hclk);
->  	if (ret) {
->  		dev_err(&pdev->dev, "Failed to enable ahb clk\n");
-> @@ -683,11 +859,23 @@ static int rockchip_sfc_probe(struct platform_device *pdev)
->  
->  	platform_set_drvdata(pdev, sfc);
->  
-> +	sfc->data = device_get_match_data(dev);
-> +	if (sfc->data && sfc->data->powergood.valid) {
-> +		sfc->grf = syscon_regmap_lookup_by_phandle(dev->of_node, "rockchip,grf");
-> +		if (IS_ERR(sfc->grf)) {
-> +			ret = dev_err_probe(dev, PTR_ERR(sfc->grf),
-> +					    "failed to get grf\n");
-> +			goto err_irq;
-> +		}
-> +	}
-> +
->  	ret = rockchip_sfc_init(sfc);
->  	if (ret)
->  		goto err_irq;
->  
->  	sfc->version = rockchip_sfc_get_version(sfc);
-> +	if (sfc->version == SFC_VER_9)
-> +		sfc->version = SFC_VER_6;
-
-Why downgrade the saved version just to workaround the version check for
-use of x2 clock rate?, please see [3] for a patch that instead changes
-the x2 clock rate version check to fix current x2 clock rate on RK3506,
-along with RK3528 and RK3562. That seemed enough to fix SPI NAND issues
-on RK3506 for me.
-
-[3] https://patch.msgid.link/20261122174357.1295391-1-jonas@kwiboo.se/
-
-Regards,
-Jonas
-
->  	sfc->max_iosize = rockchip_sfc_get_max_iosize(sfc);
->  
->  	pm_runtime_set_autosuspend_delay(dev, ROCKCHIP_AUTOSUSPEND_DELAY);
-> @@ -823,8 +1011,17 @@ static const struct dev_pm_ops rockchip_sfc_pm_ops = {
->  	SYSTEM_SLEEP_PM_OPS(rockchip_sfc_suspend, rockchip_sfc_resume)
->  };
->  
-> +static const struct rockchip_sfc_data rk3506_fspi_data = {
-> +	.powergood = {
-> +		.valid = true,
-> +		.grf_offset = 0x100,
-> +		.bits_mask = BIT(0),
-> +	},
-> +};
-> +
->  static const struct of_device_id rockchip_sfc_dt_ids[] = {
-> -	{ .compatible = "rockchip,sfc"},
-> +	{ .compatible = "rockchip,rk3506-fspi", .data = &rk3506_fspi_data },
-> +	{ .compatible = "rockchip,sfc" },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, rockchip_sfc_dt_ids);
-
+Thanks,
+Romain
 
 _______________________________________________
 Linux-rockchip mailing list
