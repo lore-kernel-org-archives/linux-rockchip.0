@@ -2,103 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941A4606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 19:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31FA606A325
+	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 20:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T1YWh4CD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYbsfpB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LkUFRMwg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I49sPc8k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kl54TK/CUnbGPm/zWTscPQVmhNMH4xuGle0XsAwnreE=; b=T1YWh4CDCNiNaHonNf8IYuAPFG
-	fCejDb60oRpte59CM8ua7AMZDOre1rm3XZkJxQi7h194s/oh1J73Y7sqqVmEjJmiQSevl0MftOUCE
-	KhfYcNengfngOn0lAxzhnG86izvFx6AAz2OYF4X06Fzb9NpAwhoKmDgQAQ0zQijFWNbXpVPSMQ10v
-	EJsXtVQCZpdl0/sfvGxobINIep8z99Ry+1/iVy2+qMBjJEXAU9CfaLLIDfowXy2GydrmNJIeSSerd
-	5v1g5NSjuxThn/+qqXAySLc/Hc/jDljRRIDWuxIyrSIsH6LS4lzt+emrMe9xU4xrsmbuyDk34qoA7
-	QcXhW9xg==;
+	bh=mSK/Fm+GorwyKYeRURkiq8L55WJ0TDt9chmKIr5etSo=; b=LkUFRMwgVzfne4lHjD2fi+DQq6
+	ldKvn1hcXch1/uipYm++M6MXSTzEUcJaOg4tGKHUwp6CB17VqYjVgoFmcgyx9ywUzdLOo5lx7l2qh
+	/byPHBhGbO54PL78+eQexuqHoV5a2QrkIVcPBZVHFE8AKHiSEst4nB6QPb1XFFOF6P201hQkPetPQ
+	lLrafcAZyd1GKtjF0yD2Kc9CWxn/9cVyWC9KedN/jSMfBzL8IFuwEO/uzjfwXvUePJPZoEWccxVp+
+	phq/dcr9hywYQHEx5DgBEEk8LsgUSjP4WxbsdmWro9GhAjpIbjJfy/tXhcRypP0WG4jVuZTV8NizN
+	gCz35Xbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNl6-0000000188x-0GpJ;
-	Sat, 28 Nov 2026 19:06:52 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXPLL-00000001BLt-3ud9;
+	Sat, 28 Nov 2026 20:48:23 +0000
+Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNks-0000000182D-2AOX;
-	Sat, 28 Nov 2026 19:06:38 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A635B61289;
-	Sat, 28 Nov 2026 19:06:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892797;
-	b=tej10pYztNB+2D4LfPjBefK6dqd6OhlN0VCE2VXdymLfphZ9BmrR5riDF6jJaktAHI1A
-	 BunOQz3+xrYMFZFE5ljh9oSXI5Rf/cVD2GGy8/+9Yg69RbJ8Fc/q0R7HDwHGZetA2eT+U
-	 Vo3APBYDMfEBaZt82CjdovXnm92MDDYpbLHHCYxS7KJFxa+8LC9dGC+ATL0MzQV8LkViE
-	 AXCUiSn9qwV9BZThXN7WfeRP7owwiYB43EF8VLiWslOtG7T4cEBbmDDmbhxiEQ+O1cCq3
-	 ifjSWB9G16KDrQxIJHM3PO+58ZGkrqrkHTXJr9Gw6ZHhS9M6OqOkoExBjrLYs8GrZeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892797;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
-	b=SGgIEEdjLfyTQOlu/ShXw1I2p2SUfLRhrqWiRwNGEkHP5PB1nLdsYwns+Ndi6aly+VMt
-	 /CKEuAIovRU8LhPJaqkg3lMPkBpGp6vaKj3MEmGlMce0b75De/g66zZABUutGYTgdC+jr
-	 iLAcqbUNcaBII43djJoq7oNRS4mPNgPuuLprr9gUFSE+Mndx7Cv0pK9pR9uGAEtrXE9Ws
-	 QbFy03DgniqUW3nVUC4ayp8wiVAxacV7afSeHrkxRheT0t0PgaYBqj4cjv3wPM9Zn/DYq
-	 qhi+2dRHa+sShxQOwIzadAfHjquFHKhN1hEZ7plwF/pObIRI/NxAQpHUjs539GEnxrQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C81661F000C1;
-	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892797;
-	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CfYbsfpBGUJwncFqQSl4UfEv8PlgwZGWmzyPF+avUGrg+nAAvqDpEg948shjXzhmN
-	 XGvLJZ4Lk9zZ2fNmrehj7q5gAP6m/U4kF5uukesICTGO4ffErdtTn2kb5bomB/lQCI
-	 vDv2Gog4zKSJA0jMr4MS32OJIbeCnjju/3igmN3L2rmumyz5rSFM2RvDL5bmc0fUUl
-	 58EJnF3YS2ZCTIAsr1gvI8WBL6v6MiRFMKA/Csp1rALNAhOZgQOHDXz+HfO4xoxZEE
-	 aeEbHLMlWQAycLvoLEY+AQkRXMd9mijR3nOWpJmudEWymdD6FLJNwkWAV5yGJfcoId
-	 l/k7V8332yaQQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 525074E1FE;
-	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:06:25 +0000
-Subject: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep class
+	id 1xXPLJ-00000001BLH-32Ag
+	for linux-rockchip@lists.infradead.org;
+	Sat, 28 Nov 2026 20:48:23 +0000
+Received: by mail-qk1-x72b.google.com with SMTP id af79cd13be357-9496317b730so1060043685a.1
+        for <linux-rockchip@lists.infradead.org>; Sat, 28 Nov 2026 12:48:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795898900; x=1796503700; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q47aRM2QNGqkFqQBA85EIO0RPyTAnys38T1MItbpufI=;
+        b=I49sPc8kHqFPzVR+fRz7QFmgboChkzQpet/HRUvFI5DOse37HyJnsHS6UvY+RbUiMw
+         et8Y6efUDcVcsjjbZXPBFb20DqgVn101EyzkIyJCgGqzwa6Yp6XT3esRcjlHP0LBE9b2
+         zJpBhWsXCveKrxmir64BvT7u7u2+c9tDvMKfLEebVQmUxlY+SwbCpEfAWma3Nhtprx4V
+         ze7mGHWRLDDT5dQ4oJ2yGf79XB+6Z2TQVyDsNDHbvrkx3LctqOG0+qgTpq1iVBhKASzQ
+         1r8A5t4q4L60awayv3f9gkNhy+jwuXHTRldmdwngQ0wSHTjGz6h5nY2CY81sHfHTgIw2
+         YdIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795898900; x=1796503700;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q47aRM2QNGqkFqQBA85EIO0RPyTAnys38T1MItbpufI=;
+        b=XQnx/Lnu1NNfDmPCpOZcDrPgkUzFSbU/AjDDLKMOj/vcHMuKJa6G/86DzzNf6c5QJL
+         ayTySYdUlT+x+USPAf9KIp6pOqgpcgXnVO2VvRSTCONwTpfQtEc+wFE4Esxe+9CtLSf+
+         D5ZOarT4ZbA1qbMhBHYuKT+ItcH1tPjv0IYjV4ijuQh1B2/b95+OsFWzSMSPUQknGZz6
+         q/RWOsuvF9nIVuIrerY98lqquWRr+RUPQIndnjtnoiouC2kdAXyTmvwmQ5mU/8Hs1X7S
+         Ub7Pa0mYVGG8ORS3ticYSuPpUcvlkQfWpsPCnnkjRxcixbUHk4itSS0oVY7pDQJkJYAB
+         sk5g==
+X-Forwarded-Encrypted: i=1; AL+hErHQTJolk2KiBXakWmYeXgNMH2pshEFuLxz7X4M5+DRmzSblhYvYItwU1JQaWlz9JDi96CJ3iX0wT/kA+1dWCw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9lzMz6lTmaf7Oj93sMOyiHhK7/vOZjr8PhpVM6CZ3FGSd0GNIs
+	ojBU4C2wKtb5o9S3AmF9cinF4bkBRazKXtB3qpovUBHbhvSE1cH5hS3o
+X-Gm-Gg: AZFdTZfcQBq6unaBVq13i0O91aggVg1XvOqytGEL2dXzNFv1ihp2zzhDkpPCDK8IgIm
+	gqIeIIxfe7gdWrWDMrr6ZsT9iAMiSJjR+mFl/hBfMU2kuDXjDb5iTiK+bOfzr+h6UGJ4PjEBVVQ
+	n+gV45hOV9SG03eKXvfhc43RJNcU7DW1Bz3dmW7Ouz6gLjWLc7GG4XFhxpDWk2GoZ+bZjwLRJGX
+	j8kAqAxkdY+TtAnhVRzmMwOg80mA2hRG6YMV6HuLh8uQLfBcHudnSAGAZToPCBewOclLZqaMRS3
+	EV1knMHvEHAf4PvnWKlbZM7DSdGsM3vlms/rVATU1DhOy3tFRqSrYHFmHB5fVJk4rvfEfE1A7Ci
+	n9a4Z/Q9qNnuuE8KcOt0WuP81Xu01on2lMZe7b1UlJOhB7XCOGm+vPCbesP7okf6KolBP4wmqNw
+	rkRE1gtmB8Ox7S6eBR03JYa8SYASlrXhPEOXcxtvMgEIMUsJwQdq+wvJVrxnaRtHFI06axxQNU5
+	OXDnOGvFcgJRzuyxr4RuORYV8dJ0Qo6cUDXKXsntdpT/oYHdfMrwbzeu7pgfd5cCPXT1KHvjFOX
+	0O/ROxq0qJqZa+P8t4NthIyNRP68h2VZwdbp/cv/BSknEkc+pc3g96kjo1EOJbtMunq0UCt7Y0M
+	TL16vXAHOFnlP6Twx+aYO+0NRdPMP1ccACA23
+X-Received: by 2002:a05:620a:5411:20b0:94a:a39:6fb7 with SMTP id af79cd13be357-94a0a397806mr1734117685a.46.1795898899958;
+        Sat, 28 Nov 2026 12:48:19 -0800 (PST)
+Received: from BOOST-MACHINE.localdomain ([163.252.152.153])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb349db3sm2129739885a.7.2026.11.28.12.48.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 12:48:19 -0800 (PST)
+From: Timur Kussainov <kusainov.timur@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	Corentin Labbe <clabbe@baylibre.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-crypto@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Timur Kussainov <kusainov.timur@gmail.com>
+Subject: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
+Date: Sat, 28 Nov 2026 15:47:43 -0500
+Message-ID: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
-References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
-In-Reply-To: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892783; l=1703;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=4Y01s69EO98KcWO0AfLuI9kE6XE0+tI0DEtJ/8wbdT0=;
- b=gbSHqCRf4fotORvFM2+1n9sWFsOIvq6qJCGRH9Z9rAnUCxVyVZiPP3fdl5+pW6pfJEUM+ax64
- MxQ/Xiz5DPmDwEUlHb8fLV245WvlV0svOdhILBV89N0DmiS4exfw5nJ
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_124821_770609_9D533B22 
+X-CRM114-Status: UNSURE (   8.25  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,74 +103,37 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
+rockchip crypto driver currently fail with "HASH idle timeout" and the
+rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
+completion poll that causes this.
 
-All syscon regmaps share the lockdep class of the regmap_init_mmio() call
-site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
-the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
-reports a circular dependency and turns itself off.
+Patch 2 fixes a debugfs directory leak with
+CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
+stale stats file is read after the module is removed (found while
+testing patch 1 by reloading the module).
 
-Give each syscon its own class.
+Timur Kussainov (2):
+  crypto: rockchip - fix inverted hash completion poll
+  crypto: rockchip - fix debugfs leak when stats are disabled
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/mfd/syscon.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
-index 21a7fcdd2737..e0d5558b3382 100644
---- a/drivers/mfd/syscon.c
-+++ b/drivers/mfd/syscon.c
-@@ -13,6 +13,7 @@
- #include <linux/err.h>
- #include <linux/hwspinlock.h>
- #include <linux/list.h>
-+#include <linux/lockdep.h>
- #include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-@@ -29,6 +30,7 @@ struct syscon {
- 	struct regmap *regmap;
- 	struct reset_control *reset;
- 	struct list_head list;
-+	struct lock_class_key lock_key;
- };
- 
- static const struct regmap_config syscon_regmap_config = {
-@@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
- 	if (!base)
- 		return ERR_PTR(-ENOMEM);
- 
-+	lockdep_register_key(&syscon->lock_key);
-+	syscon_config.lock_key = &syscon->lock_key;
-+
- 	/* Parse the device's DT node for an endianness specification */
- 	if (of_property_read_bool(np, "big-endian"))
- 		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
-@@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
- 	regmap_exit(regmap);
- err_regmap:
- 	iounmap(base);
-+	lockdep_unregister_key(&syscon->lock_key);
- 	return ERR_PTR(ret);
- }
- 
+ drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
+ drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
+ 2 files changed, 8 insertions(+), 13 deletions(-)
 
 -- 
-2.55.0
-
+2.47.3
 
 
 _______________________________________________
