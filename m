@@ -2,85 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B9A606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sat, 28 Nov 2026 22:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363B9606A327
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 07:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yj3e1jCY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=yG2zQwCC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=As/V6NS6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zGP9RP2k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=N5rBFZWBBA+pYX7o3L+fHumWI9qWPBn9KK4LRksV3So=; b=yj3e1jCYQAHVMyX5vEbSamIdxo
-	nAjtbfMxMNuRY/WQhwUekxr4/xxixGOrAXXh5V2VfvSpHY1wXx3fgbZDl3s9OYMjQgv7utK+rmJOj
-	ZPa1xO4zK3a92sNuS+MahBlgZvm+3B0M4/8d5YkqXqH1cYcrge4Nn17VL695obpfHLb07+7BEXCke
-	sgAUYUIea3dO+CdvkP5mfkCLNWGgVy1DejxdeMelxOwJ87vXf3a0rZcvhYieVRN8ApaZaiUYJP0R5
-	wqStV6YvnxP683G9W7cT7CKDO9Qlrgw4VWg6Zsre2Dnj9JSPGJTzeucKQZQfMcd+r73icRK9E8B6s
-	Qh6U502A==;
+	bh=5nJdTFl5cj7fI0SNox+lvXsTVoY9bzLOAXeq9D0ZDZk=; b=zGP9RP2kJfDBDHtnAnqbYzxjKd
+	2PJarsh+bo4GsEf/yMt/opEAbt2yz9CAxxqjdRguCP9YTkXSjfSG4b0g6Kpzyi6zui3XnSxr+auST
+	v1b9hzEfvbpYV5421Ep2d1owkdgXzS9FFZnqQUV3FEDxPpnnJZ4ev5EsFh8AZ2zspqGcMqrS3633Y
+	dtPuMsM/4qmhZbvmcsg2ld25UBRiZ7xNAG/Dusfnca9r61xzMEMFpNhGMVs26tHD/Ylxa+rBWGCxg
+	HAgLRT9gbtnOLiAci20fkq2vTfxSI1sfhL76eb1t3v5z+lE/4kG8o9vTrKHDHF99oyk2zEF397G/3
+	TTb1DvAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQjv-00000001Gpp-0HLM;
-	Sat, 28 Nov 2026 22:17:51 +0000
-Received: from smtp.forwardemail.net ([149.28.215.223])
+	id 1xXYtk-00000001dNV-1vWg;
+	Sun, 29 Nov 2026 07:00:32 +0000
+Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQjZ-00000001Gf1-0ezT
-	for linux-rockchip@lists.infradead.org;
-	Sat, 28 Nov 2026 22:17:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
- Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=fe-e1b5cab7be; t=1795904248;
- bh=CYlseyBwc3Pc58lG39SOeZH9nuYAnxN1x7qIa4uUXSU=;
- b=yG2zQwCCDqvq+vCrRoasMMRnb8SzoyxTn3Rj5sL9+g0G63orr9gQaA16MhJW+jr8fRWJdh2Ma
- 6DA9RV0rXaVYIe4Pn+Z8OHMlEQurZjEl7HBDkgi4T7Mv9rQHxEYehugn7QVisyFqGheFZezEiOn
- O5QcpKPxqaOCyNbMXw5kywYPuWrn2W/H81Ezl/hI2kaCqpn//L6tF2Tkv2bZH4GJxnHg3N7nuPj
- DUl2GDhAjjNjdxzXUi07LXDyMxYOSLapg7dDN+6EHXoDMdNCY1HpNpgRfDepJd5aKCN59Dkfk6Y
- YtUaSPJGwysajFaRDmsMh2zoNJakwSxWpc+iacb7RA0A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
- Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=default; t=1795904248;
- bh=CYlseyBwc3Pc58lG39SOeZH9nuYAnxN1x7qIa4uUXSU=;
- b=As/V6NS6U2DJS0H3AZchEFmAiBaSGsDJewcOzOVE9FRduQ+EglCX9cYMVxgpWQEL2WD75LXym
- +3jdIXi9SYlTSILR3x0iLYBPmH/iH9iYSLKu+NYCME8pZc9CKisBpD2omjFo6TgjjDSvC6gdSZC
- TTLN2IlUWE+8nQZgfjlgm34=
-CFBL-Feedback-ID: 6b0b52f3265b4cf8ece3f84e:54c662e6e1eb3ae6da9780bd26a85bc5
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0b52f3265b4cf8ece3f84e
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.39
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Jonas Karlman <jonas@kwiboo.se>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Jonas Karlman <jonas@kwiboo.se>
-Subject: [PATCH 3/3] ARM: dts: rockchip: Enable OTP controller for RK3506
-Date: Sat, 28 Nov 2026 22:17:12 +0000
-Message-ID: <20261128221713.47445-4-jonas@kwiboo.se>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128221713.47445-1-jonas@kwiboo.se>
-References: <20261128221713.47445-1-jonas@kwiboo.se>
+	id 1xXYtg-00000001dN2-0MNV;
+	Sun, 29 Nov 2026 07:00:30 +0000
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
+	by APP-03 (Coremail) with SMTP id rQCowADX5ZZzzQtrCDkJAg--.28148S2;
+	Sun, 29 Nov 2026 15:00:05 +0800 (CST)
+Message-ID: <d6ce12d1fe788a227f034232c4c69c9d396669ae.camel@iscas.ac.cn>
+Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
+ hcomponent lbcc
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
+ <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
+ Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 15:00:03 +0800
+In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
+References: <20261101143031.880389-1-romain.tisserand@gmail.com>
+	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
+	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
+	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
+User-Agent: Evolution 3.58.3 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: rQCowADX5ZZzzQtrCDkJAg--.28148S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurb_X3
+	W5Z3Wqy348WanrJFs7tF4rZrWfWFWUWF1xZw1rGr18u3s3KFs8XFy8Ja4xZryfArWfCFWS
+	9rs0qrs2k3sFqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
+	MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+	67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+	x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
+	UI43ZEXa7IUYsSdPUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_141729_220847_5EF8E06D 
-X-CRM114-Status: UNSURE (   7.61  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261128_230028_523845_F7A36BBF 
+X-CRM114-Status: GOOD (  13.13  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,83 +87,38 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the One Time Programmable Controller (OTPC) in RK3506 and add
-an initial nvmem fixed layout.
-
-Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
----
- arch/arm/boot/dts/rockchip/rk3506.dtsi | 43 ++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
-diff --git a/arch/arm/boot/dts/rockchip/rk3506.dtsi b/arch/arm/boot/dts/rockchip/rk3506.dtsi
-index 6e4d735bd32f..9972a58b5fd3 100644
---- a/arch/arm/boot/dts/rockchip/rk3506.dtsi
-+++ b/arch/arm/boot/dts/rockchip/rk3506.dtsi
-@@ -500,6 +500,49 @@ saradc: adc@ff4e8000 {
- 			status = "disabled";
- 		};
- 
-+		otp: efuse@ff4f0000 {
-+			compatible = "rockchip,rk3506-otp";
-+			reg = <0xff4f0000 0x4000>;
-+			clocks = <&cru CLK_USER_OTPC_NS>, <&cru PCLK_OTPC_NS>,
-+				 <&cru CLK_SBPI_OTPC_NS>;
-+			clock-names = "otp", "apb_pclk", "sbpi";
-+			resets = <&cru SRST_USER_OTPC_NS>, <&cru SRST_P_OTPC_NS>,
-+				 <&cru SRST_SBPI_OTPC_NS>;
-+			reset-names = "otp", "apb", "sbpi";
-+
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				cpu_code: cpu-code@2 {
-+					reg = <0x02 0x2>;
-+				};
-+
-+				otp_cpu_version: cpu-version@5 {
-+					reg = <0x05 0x1>;
-+					bits = <3 3>;
-+				};
-+
-+				otp_id: id@a {
-+					reg = <0x0a 0x10>;
-+				};
-+
-+				cpu_leakage: cpu-leakage@1e {
-+					reg = <0x1e 0x1>;
-+				};
-+
-+				logic_leakage: logic-leakage@1f {
-+					reg = <0x1f 0x1>;
-+				};
-+
-+				tsadc_trim: tsadc-trim@20 {
-+					reg = <0x20 0x2>;
-+					bits = <0 10>;
-+				};
-+			};
-+		};
-+
- 		gic: interrupt-controller@ff581000 {
- 			compatible = "arm,gic-400";
- 			reg = <0xff581000 0x1000>,
--- 
-2.56.1
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+5ZyoIDIwMjYtMTEtMjjlha3nmoQgMTc6MjkgKzAxMDDvvIxSb21haW4gVElTU0VSQU5E5YaZ6YGT
+77yaCj4gSGkgSWNlbm93eSwKPiAKPiA+IEkgaGF2ZSB0byBjb3B5IHRoZSB1Z2x5IGV4dHJhIGxh
+bmUgYmFuZHdpZHRoIGxvZ2ljIGZyb20gdGhlIHJvY2tjaGlwCj4gPiBnbHVlIHRvIG1ha2UgbXkg
+cGFuZWwgd29yay4KPiAKPiBUaGVuIHRoZSBjYWxsYmFjayBzaG91bGQgaGVscCB5b3UgdG9vOiB3
+aXRoIGl0LCB0aGUgVEgxNTIwIGdsdWUgY2FuCj4gcmV0dXJuIGl0cyBvd24gbGJjYyBmcm9tIGl0
+cyBsYW5lIHJhdGUgaW5zdGVhZCBvZiB0aGUgY29yZSBndWVzc2luZyBpdAo+IGZyb20gdGhlIHBp
+eGVsIGNsb2NrLiBJZiB5b3UgdHJ5IGl0IG9uIHRoZSBMaWNoZWUgQ29uc29sZSA0QSwgYQo+IFRl
+c3RlZC1ieSBvciBhIGNvbW1lbnQgb24gd2hldGhlciB0aGUgaG9vayBmaXRzIHlvdXIgZ2x1ZSB3
+b3VsZCBiZSB2ZXJ5Cj4gd2VsY29tZS4KPiAKPiBPbiB0aGUgR1BEIFhEIHBhbmVsIGJ1cnN0IG1v
+ZGUgaXMgbm90IGFuIG9wdGlvbjogdGhlIElMSTk4ODFDIG9uIGl0Cj4gZ2l2ZXMgYSBibGFjayBz
+Y3JlZW4gaW4gYnVyc3QgbW9kZSwgaXQgaGFzIHRvIHJ1biBub24tYnVyc3Qgd2l0aCBzeW5jCj4g
+cHVsc2VzLCB3aGljaCBpcyB3aGVyZSB0aGUgbGJjYyBtaXNtYXRjaCBzaG93cyB1cC4KCkl0J3Mg
+c3RyYW5nZS4uLgoKTGV0IG1lIGNoZWNrIElMSTk4ODFDIGRhdGFzaGVldCBmb3IgYW55IHBvc3Np
+YmxlIGNvbmZpZ3VyYXRpb24gZmxhZ3MuCgo+IAo+ID4gQlRXIGlzIGl0IHdvcnRoIHRvIGdldCBh
+IEdQRCBYRCBmb3IgJDUwLT8KPiAKPiBGb3IgbWFpbmxpbmUgaGFja2luZywgSSdkIHNheSB5ZXM6
+IFJLMzI4OCwgMiBHQiwgNSIgMTI4MHg3MjAgSUxJOTg4MUMKPiBEU0kgcGFuZWwsIFJUNTYzMSBj
+b2RlYywgRVNQODA4OSBXaS1GaS4gRGlzcGxheSwgc291bmQsIHBhZCwgV2ktRmksCgpBaCBFU1A4
+MDg5Li4uCgp+QSBsaXR0bGUgdHJhdW1hfgoKVGhhbmtzLApJY2Vub3d5Cgo+IHRvdWNoLCBhY2Nl
+bGVyb21ldGVyLCBMRURzIGFuZCBzdXNwZW5kIHdvcmsgb24gYSBtYWlubGluZS1iYXNlZCBrZXJu
+ZWwKPiAoNi4xOCArIGEgZmV3IHBhdGNoZXMpOyBoZWFkcGhvbmVzIGFuZCBIRE1JIGFyZSBzdGls
+bCBvcGVuLiBCb290IGlzCj4gZnJvbSBTRCB3aXRoIHRoZSB2ZW5kb3IgUksgbG9hZGVyLgo+IAo+
+IFRoYW5rcywKPiBSb21haW4KCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlz
+dHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
+bmZvL2xpbnV4LXJvY2tjaGlwCg==
