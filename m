@@ -2,70 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CE2606A687
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 18:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004FB606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 18:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LCjgvLZF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=kvODXAoP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TswmreHU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Zohj1vEw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LU6FejEBzekk1BmY/skR5WsNR3hdHL5SgaLjvYO4f7A=; b=LCjgvLZFqb0ygzzoSn0d8oN/91
-	03ne59XYzQA3eft5CgT04Mgj1irqNaUw/SJHiypDTBtDEnMteobpTnTAidH7OdByQvQ0Fh391XonA
-	2/WVfqe9ZICWvuso4OXD2VcnAnq5DujOzddKvKRZf/XNJikziM6koBZEniYR2SrHcuTiU6UsmNZn1
-	YrhVYfShut/EpK7dTaQKNvjwAMUkfSEHQknSO9z1aC/7YHUPhOG0GD+HFG5ju+9QZhcdVvK+IJnVo
-	Ocdk9Xk7rrMQnQek1Qz/aDS8d9QBKhCYgAe7ZUSEczukjMNn7Bog3lROSS9aYu5VD4mVoPYURWpi7
-	O5GOR0OA==;
+	bh=8Ugf+vRIKtPoHpSHjQWhIEbfBYjlXMZMxYQ5MtKxdvY=; b=TswmreHUzZba5MhZ58KSWIyeTT
+	8c8GpQdgGT73uegHRmXL6Np/6vUzbv/Zew7JCKTl3XnmjBzcfbEKnUSp0GnEsrPx0YlRCNPOocSxT
+	2FMR276iJ3G4KRC4m0INObBJuM3uZd6BV2Xk8elSub50TzRPjfEojkMQPEI8ayNwX7MzVp+S/56nf
+	Kx9hxaF/4VP6e5c0GyQWg5PtQ+9bLvX4G9JB0zp7tGl08fPFVbtq9l/l4MdWvwfj/gaCs0X7nizBe
+	Z29DXHKgi1ROqq+qs1KDrGzeizmO9jFFtfIvvKkiix1pW06w1RdzFcORL/5Ig/WVMGsPKAdSPBoEj
+	rKpWb93Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXjCP-00000002KSM-1le8;
-	Sun, 29 Nov 2026 18:00:29 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xXjWF-00000002L9X-0sxd;
+	Sun, 29 Nov 2026 18:20:59 +0000
+Received: from sender-op-o15.zoho.eu ([136.143.169.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXjCK-00000002KQv-48Km;
-	Sun, 29 Nov 2026 18:00:27 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=8KHxixDZwj7XFKetOIXE0ssHAFHgLIHkDHmDe1lE6GY=; b=kvODXAoPHHRIz3fk3T8CtbEcQ4
-	f1/2jvQym2MKkofMM3iY8jcCZd9Xe2lZSWIl/AYwdZCpb859l8Q8EgUNLxj+JbiT4tembpTf6ezZ2
-	heLtIoFXgLznWHdc0rQaE6FEwIT9fvqvpzROlgeLNfxzDlMrI1tT029Y1qjDB27J3Z7Gkfw+paheq
-	GrYmMstX3B43tQk+MrJNKnspzLPK4bagGEZC/zk/oD1cjkkR6zjXs0pozZOE6RyLSMeN4bRMVW237
-	Gb7kPcfmR1WEgoOD+9I6+l3hKY4MF1TBb3ZGNeNRZYvEKu3eLlty1Tx+2x3dviNyVcr8dVDkGNaXj
-	i+rYKARw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Vinod Koul <vkoul@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Damon Ding <damon.ding@rock-chips.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Dave Jones <s.dave.jones@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v6 0/4] Add eDP support for RK3568
-Date: Sun, 29 Nov 2026 19:00:05 +0100
-Message-ID: <179597519571.476244.3892798492051593111.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261114083339.600986-1-damon.ding@rock-chips.com>
-References: <20261114083339.600986-1-damon.ding@rock-chips.com>
+	id 1xXjWB-00000002L98-2nSk;
+	Sun, 29 Nov 2026 18:20:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1795976440; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=FzTdP6i8S6LpW5J0GBHPz0EbN4BeP0yP5bsv+gW/hXklwOtslcMvBOVCZZ53jvN6M7/GPbcw/Lnj3wflqw527qozCXiV38JIlIF0OhrQ3YlqQAHcyp2l3/ufwWqKXNsPVffwvJHK7yPVxnA7tclIAdV40bpPtfnkVltZE8JxDbw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1795976440; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; 
+	b=lEKnYPoX0rqyBfoWSy4NAUbrR3lo5KXHNU6PXTnIGgGhTIcajyjO5vFvDEWnHSydRUGAbyGzsrlM7bChoKJoxwYX55HR6E1baGzBKmVKmUcWigB/ml1qsMic3FIX6IMf4l8iXJokFOpxJVYOxiIy0cszYxunmVp3UvUBfJ2JDXY=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=Zohj1vEwkjuTi519MB91VJwKiDvuGcT6WIifSQZF0+foJkfGUvlZ2DBTWGYcDltFLCzcdHLtSOOANKGCdFCDsi7gCiHwhu03CHGXENIiOH9ASHAguA5Bqr5k2plqVCIOavE9oVa6fYcohIQqfwX331R9q3pkRgdPuwIOeqWOUyY=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1795976437952383.2108449917009;
+	Sun, 29 Nov 2026 19:20:37 +0100 (CET)
+Date: Sun, 29 Nov 2026 20:20:36 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Enrique Hernández Bello <ehbello@gmail.com>, shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive delay configurable
+Message-ID: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
+In-Reply-To: <179596114526.2288.5995800864070065544.b4-reply@b4>
+References: <20261104215848.2087944-1-ehbello@gmail.com> <20261104215848.2087944-3-ehbello@gmail.com> <179596114526.2288.5995800864070065544.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_100026_609679_A1DABF7A 
-X-CRM114-Status: UNSURE (   9.26  )
+X-CRM114-CacheID: sfid-20261129_102056_003079_1E8EA8B5 
+X-CRM114-Status: UNSURE (   7.48  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -80,32 +69,31 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
+> Basically, I just moved the LTSSM start after PERST# deassert and increased the
+> status check to 1s as per the spec.
 
-On Sat, 14 Nov 2026 16:33:35 +0800, Damon Ding wrote:
-> Picked from:
-> https://lore.kernel.org/all/20261030064905.2248999-1-damon.ding@rock-chips.com/
-> 
-> The 'rockchip,rk3568-edp' display binding, the RK3568 support for the
-> Analogix DP bridge driver and the RK3568 support for the Rockchip
-> Analogix DP driver have been applied to the drm-misc-next tree.
-> 
-> [...]
+The diff does not move the start of training: rockchip_pcie_init_port()
+already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
+PCIE_CLIENT_CONFIG write before the core resets are released. The moved
+write only sets the bit again, so the 1 s timeout is the only change.
+To start training after PERST#, init_port() would have to clear the bit
+for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
 
-Applied, thanks!
+Enrique, a test on the ROCK Pi 4C that needs no register change:
+move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
+The pulse stays ~100 ms, but training starts only just before PERST#
+is released.
 
-[3/4] arm64: dts: rockchip: rk356x: Add eDP controller and phy nodes
-      commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
-
-Best regards,
--- 
-Heiko Stuebner <heiko@sntech.de>
+--
+Igor Velkov <iav@iav.lv>
 
 _______________________________________________
 Linux-rockchip mailing list
