@@ -2,94 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5232606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 19:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E4C606A325
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 21:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SiEo7Ev/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NevmrPrV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tYjCq/Wv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0qukK2u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ev8fOV+stclnUdxMRp/lRc/qQ/annIz+NMWD8Pa2hj8=; b=SiEo7Ev/9GO62KAhzNmKxfJDFP
-	X2lQ2sal32qdFbpFwoEPoqqXfRU+xJJXo1xE1o5ubftSHiqlPBTkehEnch1bMwhNvR5TIJMlI+vo5
-	TV4LeGDmlB47sHQWiCHkbnakwf073pRyXylggzMgR4TpKHWUH/B6LhFAI36ORScUexkRvrJKVji5n
-	ivKpSljsSonz/fxt5SHQ5KM5hKow27SDQ91iH5smVCclQ3cIUJT5qWlZ3SIMwiAI1Ufg2GblCd3Xn
-	1TkfUjm1oVYYhU43S97Mur59POvYysF0jxSF6p8zsH12DBxPuKCD9juJ5U2eNqOfUOKaKboKdDVnE
-	tpgxHFrw==;
+	bh=VDU55Q5uhsaDJ5yQZ5GvWCMmXYOC/Iz0HaRWZX3sBVU=; b=tYjCq/WvJHQ0J06A/S4oxO4Qy9
+	ZGpJy1PapnwhB4Nfs4RQ4YGkRhAJ5Hxhmzy5cvKkgEvEUCVdXllh7o7Lc2ZptOOWu/p/i6Go2/cvW
+	ULEk3DhuEwilc6JPHZLLSnHpjhoVZobHtPiJzFSQ5aojWsw9DPSVA99QMzJCxDab6VdVQLbUIBNWo
+	pvvlm2752kxclk8Cj0fY+ie9y4eNc9DQApcdy8DntOgLZPLZchgeof2K2wDn/CCfg+oF9Z9iJ0SBE
+	LPMb+VUyk16ZtwmW0ramFB/CWsJvssAe7cMEHu19yxLDQ4IJbROsXFNaQyQNCNzmjDDJqCYywyKYQ
+	B4lPGXkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkjb-00000002Ps2-4B1C;
-	Sun, 29 Nov 2026 19:38:52 +0000
-Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
+	id 1xXmXq-00000002W9c-4Buc;
+	Sun, 29 Nov 2026 21:34:51 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkjY-00000002Pq1-3iv8
-	for linux-rockchip@lists.infradead.org;
-	Sun, 29 Nov 2026 19:38:50 +0000
-Received: by mail-lj1-x22e.google.com with SMTP id 38308e7fff4ca-3ab3b29a298so79968761fa.3
-        for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 11:38:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795981127; x=1796585927; darn=lists.infradead.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DUGBMOfVnpA4cHYmKnhcUMnfxjyWbVana5dxfWIKKDQ=;
-        b=NevmrPrVXHQlTXVxQ40jjQ0UHKnYGlHRn5AVXaodyOcKkXRTDNtQyLqPZJSNXeSdeO
-         X4MFO/fPHX9LzgKyfgsfpr5Vwb/D7ZxFnX4z7C/AaRyDK8BEc2mqxATJhJvCgIWR7z4g
-         zKNdQygY0BrhJ52TDJ8zZ6bZQMLU1oMISKgEtJLeCwNr0oZe0pdGgOeI41Sod2fG1jq/
-         UnF6IAu0TDGugLgyr1CKbeHYZXz2MoMK22KrkHxiLnrU0WnUM/7GANqeffghpDPLKlfP
-         ZEKY+1/Fko58SusjjgOYXgrJnmMcOwxJiKQyho+EACo6WwAWiAqygcb0gbgsjzCkyNYC
-         3oZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795981127; x=1796585927;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DUGBMOfVnpA4cHYmKnhcUMnfxjyWbVana5dxfWIKKDQ=;
-        b=Cme7l3YwpxWaimc/3E1tbiUHDFqnn9gmHK307J4fmyaOQNlwjERQd8CNTikqV00MPa
-         PWSpleo4S73RbEeedveTvydOiZOSAd5KE1Ct5r7s5esSI1hM8WgFfWMrt/m5pnGnp7pE
-         71V5eeC8LvsYFlryp45WDXe0Pr1E0ZLGminvHfMEO7w9RtNIE8bCGqs1FVd9k4GfnQwZ
-         39+no7clC63yS0oIVQRaxp5cz435owWGZeYdKA/a9HukfL6y7Iuce8c2XUDTi8y4FfTr
-         5H12pJQFrosKr0kXTw8ydd0QZPR7kTuOyoaFfYyerG3tuuQudULTufTVUVDITg3n6zHn
-         6mMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoqfO6a/qh/7P/J7uAzLBzQEZcmOUxVYKQnMwD0X5MSFScc8RYukvTJsvwPILOI1csOSTDx46v4h2R0pBfxQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9X4GALPa2ixHu6fJ8lCTrWKoiQoWNOlQ8+iyyYIn99PHOuDREU
-	lAbdUEIoS2Jee/V9AxRpY96gWZbtiSYlrmgElQxgId8ddcbrIdFQLuVk7KXaBKph
-X-Gm-Gg: AZFdTZf7LzAD9avL2eGWW6mgeWLzeAzSOgM6JvKZoYilXWOZ7JugETpHJZxGiW4De8L
-	tEKnsHxiEefnuvSQJ48q7inQqtVtPTtv1CQLuZ/72YsZNy+nW5HwF+YmG77FMoJpqS3Q7pyHa+E
-	6o6RKD8BxKGiAYnm5/ne68KnoFlDi7ORRDVC/0Yc3a3FOLlGz067EFraCuSyjcHkOHyG+Gb7gEX
-	iJKIDZqzn5a8Duogw3RM537hv0MwpG5quUNHXWsHGjkRDsRJNxEEakGvXhSUA1SvOonKS4Vswsi
-	NRm8Rjbt89c/mhbFNdh/IRrqnKhqOjYbfpnlJ5kLyvH2YovcJ1QX+E/CTNo8nLzUooLngeVE1Qa
-	KecB8UeK01hFfbs3s91FjXSmwyzTpr2h91P6q4o1f2D48jk25oaKEvANUi91ZohI0gkHGlCJEfV
-	+XCV+jUNEuuVSmu4gm13dXKkudS2d0GCGYRWn4fz2YrAEVhbYcU9ZQ3jry+4thydp6DAXTO+dDo
-	u5t0BquZJlAP6dJE09UDBIL8bf5niAafhPi+0ODc6EW6XIdaGokWZ4v1KpMMwyP1var5gFSOYXu
-	19uyKgjU+6mvuIQvlc6Z06B96jVdAwFcWZp3XhiE+7LVqGMcvYY=
-X-Received: by 2002:a05:6512:1247:b0:5bf:cf80:aa76 with SMTP id 2adb3069b0e04-5c1bc57644cmr9010825e87.0.1795981126635;
-        Sun, 29 Nov 2026 11:38:46 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.38.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:38:46 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Daniel Golle <daniel@makrotopia.org>,
- Aurelien Jarno <aurelien@aurel32.net>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Olivia Mackall <olivia@selenic.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Subject: [PATCH] hwrng: rockchip - handle reset deassertion errors in probe
-Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598034269.2.13563565241278722159.pattern-ext-132.23@gmail.com>
+	id 1xXmXp-00000002W8E-0f8N;
+	Sun, 29 Nov 2026 21:34:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3915E61105;
+	Sun, 29 Nov 2026 21:34:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718F81F00899;
+	Sun, 29 Nov 2026 21:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795988087;
+	bh=tQJO836/CRAQexTKqfWw2ybEFeH1DjYH1Fjc0F74iNY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e0qukK2uc2ZZE/EBnpkgGOu6kdBxwVIXEUozQ4cEFhMX8Zovq2JPrD/3dCUoujxEY
+	 BnIcHZ8C8+TemsPxjDP0+kMfw8IcDAz8DfNFsnLRjebadZ62Jd3MqNhxfq4aD4C4VB
+	 W47UUzNAUw8RWXyIXfumEYhfwnhd76kAnC/yx8FXULjT7UH49AbyF7IyZv89ru0qwd
+	 MyR24X7Q7NBLRmNfk2lKzVUSsDiO/Mbx6IA2USSUrtBtl6a5i94mgiF8m/+0/PJowr
+	 Tyv+jAyvE4+NeoHcw2Lv/3XOrun1vbEgb1g+PdDdOQugTgi3NsAFbnj1fo5cIVoK9H
+	 hI3erETgbpR3w==
+Date: Sun, 29 Nov 2026 16:34:30 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Paul Walmsley <paul@pwsan.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>, Ulf Hansson <ulfh@kernel.org>,
+	linux-clk@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org, linux-omap@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 0/6] clk: Improve consumer field in debugfs clk_summary
+Message-ID: <awyaZluUxJKkStsG@x1g10>
+References: <cover.1795094688.git.geert+renesas@glider.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_113848_954032_0BAD46E8 
-X-CRM114-Status: GOOD (  12.83  )
-X-Spam-Score: -1.9 (-)
+Content-Disposition: inline
+In-Reply-To: <cover.1795094688.git.geert+renesas@glider.be>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,52 +81,52 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3588 RNG uses an SCMI reset. After assertion succeeds, the
-deassert request can fail before reaching firmware, for example if SCMI
-cannot allocate a transmit transfer. rk_rng_probe() ignores the error
-and can register an RNG that remains in reset and cannot supply data.
+Hi Geert,
 
-Return the deassertion error through dev_err_probe() before setting up
-runtime PM or registering the hwrng. Keep the reset delay and rely on
-the existing managed resource cleanup.
+On Thu, Nov 19, 2026 at 02:40:33PM +0100, Geert Uytterhoeven wrote:
+> 	Hi all,
+> 
+> When a driver uses of_clk_get_from_provider() to obtain clocks, the
+> latter show up as "deviceless" in the consumer column of the clk_summary
+> file in debugfs.
+> 
+> This patch series aims to improve that, by introducing a new variant
+> dev_clk_get_from_provider() that also takes a consumer device.
+> When callers provide it, the consumer's name will be shown in the
+> clk_summary output.
+> 
+> Sample clk_summary change snippet on R-Car H1 Marzen:
+>     - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
+>     + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata dev_clk_get_from_provider
+> 
+> Overview:
+>   - The first patch removes the unused "dev" member from struct clk and
+>     the "dev" parameter from clk_hw_create_clk(): it felt wrong to add
+>     yet another user of clk_hw_create_clk() passing a useless device
+>     pointer,
+>   - The second patch introduces the new dev_clk_get_from_provider()
+>     function,
+>   - Patches 3-6 convert users to the new helper:
+>       - The Renesas clock patch was tested on R-Car H1 and H3, and
+> 	should work fine on other Renesas SoCs,
+>       - The Rockchip HDMI patch was only compile-tested, but is probably
+> 	fine, too,
+>       - The OMAP2+ patch definitely needs testing,
+>       - The Renesas pmdomain patch depends on work in progress.
+> 
+> This series has been tested on R-Car H1, H3, and X5H.
 
-Verification
-included static control-flow review, git diff --check, checkpatch, and
-driver object builds for ARM64 Rockchip with SCMI reset enabled and for
-x86-64 COMPILE_TEST with reset and PM disabled. Runtime and hardware
-reproduction was not performed.
+Jerome and I reviewed the core changes on patches 1 and 2. Feel free
+to add those to the Renesas clk tree if you'd like.
 
-Fixes: 8eff8eb83fc0 ("hwrng: rockchip - add support for rk3588's standalone TRNG")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
- drivers/char/hw_random/rockchip-rng.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/char/hw_random/rockchip-rng.c b/drivers/char/hw_random/rockchip-rng.c
-index fc389832c72f5..e6259831c3e7e 100644
---- a/drivers/char/hw_random/rockchip-rng.c
-+++ b/drivers/char/hw_random/rockchip-rng.c
-@@ -414,7 +414,9 @@ static int rk_rng_probe(struct platform_device *pdev)
- 
- 		reset_control_assert(rst);
- 		udelay(2);
--		reset_control_deassert(rst);
-+		ret = reset_control_deassert(rst);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to deassert reset\n");
- 	}
- 
- 	platform_set_drvdata(pdev, rk_rng);
--- 
-2.34.1
+Brian
 
 _______________________________________________
 Linux-rockchip mailing list
