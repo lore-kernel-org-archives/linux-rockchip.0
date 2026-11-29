@@ -2,96 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BFF606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 09:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC6A606A323
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 09:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=agU82Fft;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3W6up2i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hhPaWmDH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYtp9yGq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:Date:Message-Id:Subject:Mime-Version
-	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:Cc:Date:
+	In-Reply-To:From:Subject:Mime-Version:Reply-To:Content-ID:Content-Description
+	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1dHRiUyFRhsRN/uo9S1EFQuptAX/ndtvBtA4x3j/+CA=; b=agU82Fft0z6tmTxjjQVH2+DJBM
-	QmA2Hl4mhBQR53FHHFCLU5Jw/cVKlgH2i3K3x/zXuBe0DyRefHbTAcsRqe6rpwKM+wRh32Mbkw2uR
-	5XliyoA5nrCF8HikwIplk8gjuHqI9TkTll+Ojr94EwQhCAohpvNrzAc4FMIu9DTgBb8BI8nPrscuI
-	jOnUjlM2p+SvMwYjtzRI7unXWRSQRcNkW0N7TB3fRWr1BErtrOV9tPnbRbx4JapB1oCpbXOqnQD1+
-	kC++sUWcuHQL/BerJjKiTa+Fbw+7eA1r+A2J27UjYnTr3lUj2GwnjlNshKyj6ZHIR2G3JjeB6RQ4S
-	od6OoU0g==;
+	bh=UoD3CzHcgAhs7dBfsSQAJzz75FaPDRVieYl1QZJvmi4=; b=hhPaWmDHDWm+Y/HC/xyh0AfJMx
+	OXReTHCKsyBu0vFNtt+yEcz1Txrs4CDzJt4zy5VIZnCrxteAwAgJt6cxe0+sSNFBWEZ4QYR6qb6h4
+	l6qQhUnMh11OCGLMUu26WtSDaMipHBtqh86Urhk74JRxoU2LiTDUwMUxH4oEtQf4wzj9l1VN+qyce
+	a9jJzpxMibpLdQkK25APRQCxTIpHyLtymt5+mZRxh3b+4DUqupQ7jVYHFOe6r0Mq/bXmHB0dkjOxO
+	RDcByx5bMVXrrjTvI9RvPrY1tkYUb0ENF8xUjsXgwSg+eomDkW2/BLEzoV8jphQTRQ9tZwrR9qW59
+	KiIk1hBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbMj-00000001mAt-1OW6;
-	Sun, 29 Nov 2026 09:38:37 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xXbPi-00000001mOs-3oCt;
+	Sun, 29 Nov 2026 09:41:42 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbMg-00000001m9O-3JCX
+	id 1xXbPg-00000001mOV-1fWW
 	for linux-rockchip@lists.infradead.org;
-	Sun, 29 Nov 2026 09:38:36 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso149759f8f.3
-        for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 01:38:34 -0800 (PST)
+	Sun, 29 Nov 2026 09:41:41 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4a2f4ca0dcfso5394842f8f.1
+        for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 01:41:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795945113; x=1796549913; darn=lists.infradead.org;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHw9mRGDQ8OihYPBsAutX8aFwDq+KGLyaDqzyUHqSpU=;
-        b=r3W6up2iOHgXv84MVU57MM4QWo7wU0ngiC3AvNqmH+VmuJgj6xO3tryzWqARHVrxNm
-         LZUT9PQQ+rVVHBCQixNf+LUM+hkMFzszpC3uBTKKQcDSCZDO+TbCfq34nkvBBOSR3aUB
-         ekbC490v7rsY/sGOtNBCESoDZB2Yl5BJ+AlCupV+zUO62UqktDncMftPeYQni5E54bdO
-         OC/mroUMRUnoKWcgJU3Ou1sF0nfpdqwYylyjYu3SsneusTQeHv2tAGe7NkIMluqMGrTL
-         aw1/LRO50s4xqs9ApxO4Qp3OqAbqX2tCxuCnozeEgykCeAMA5Y7q62N6m9awGbiqqIJU
-         bH4Q==
+        d=gmail.com; s=20260707; t=1795945298; x=1796550098; darn=lists.infradead.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cG6LJVatfNOd4PX7RWnwjHUX5ETG8sr0Jccz864y30g=;
+        b=DYtp9yGqUtHC89IuO6K9FR3fmflc0HgjA1S9fwMiE3CJPRQBlvvslB1WJStQVeqHIt
+         cC7kuaopApqJNol946MCauYJHPvHkOKGFxbQC0WA1wk4PQZJHlXts8OJqmnSm+WJE1Tn
+         xAlisy/7c0vCvgz8XwFQQgKWiznwLYpPiH71ly7jGxIYNutefgd+ZeAtKG2inB9FxHYE
+         B7cuoTg3iAtnukhG0IiulCehW6mOEiYiIDtD3STYnftq9FMhzkwppaS7EBWN9R7xNmm7
+         mBIZ18izb8sy5fZKlZ0K2Wgg9sh73R2sonPLfABVj01ChnZbQRHkUZvfRqc4TixiN4wH
+         s9xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795945113; x=1796549913;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1795945298; x=1796550098;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RHw9mRGDQ8OihYPBsAutX8aFwDq+KGLyaDqzyUHqSpU=;
-        b=baDLP1tJ1oxwSFp3MO4+/25H8hwhiqhFVDhljCOesywt7kHCl/DnsKE69PHJ95A65R
-         ncSXf5K0JJTSRQfRA0d6sy0WyYwWyxihSe29ivaHK6fjMDLLs4JcJUt7YB6Zt+eEH8pp
-         MhGiR6y/e43lo8fjaKykb5S5TVYaUR5Ql0/o1uNd1J7/ckAN6nGEfGfRS4/jZzCKretb
-         dhTqCvn9MEgSkMtgkLT4Qa2BZgBVvJtOIxgTM8dYK/wFNo7cXR5cp6eaydVyJfCplzWD
-         oEe8wetJwSpFRc/PDbIzH0UXF8mlJ80ZiN3qucLlx+QAKUBydCdY7cchusC+mVLDqrMR
-         ILDA==
-X-Forwarded-Encrypted: i=1; AL+hErF1oGjklqgYTBgQKGa9yRayGWIJymQBFyP7E+C0Wk8TVSwT9u50BmXMpQ1/9+OtBQTOfGFa3mluDco/hGqwLw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/xXdRRIVWGAU8KxhOoBuY5u7zDPRv8nfd6BsVfB4z2HQTADhMm
-	Rs65I8JJlID/T0gO1D1uCTn0RtO3gL0BlKgpfKYhGXwBIDNpffMgfGg=
-X-Gm-Gg: AZFdTZc2d7OVx5nLViDvL789J1VwmUVKj5EcTFWyrTRNPT+/k/VW4BKt9LtwL5eVIuW
-	uD0BkCldSIF6jV0WTjZa2222U+6lmD14xdnyO4D1/ItGtbv7QIaTWKosqXF2Y0IiBZteK04x9uI
-	82kqo8/82kQ1M0onExGgwUJPTu4XTFUFeh0VNAK71/pJcYC+4TbuBDXX21niixLb0ipk7bwAEAT
-	J6NTA3c97Labjy9/34xvEvBQZe7tVE09g1EGbSiELKS6XkQ7vwIghWTZ8NuXS50DTz9sQN/IVEc
-	DxHvc/NNPxeIKwreNEZyw/WVPmvVHlLOPj1j1xzey8ZJ9vT4TDG3lgqlX+dmmU+6z38nz2Mst/O
-	IfigHxwiWfM7159QDpkBhBfSSLmStU3XpgT/amip9noPfRBI6hkuZuXuwktVCdI8lTVgMArD2o3
-	kaydohclS8772tHOhJ8FMFKFK6vf6+E8u4NH0bXtVTfztF1TdJDLQixNplhK3YwVN8UtINEKfhR
-	s94NA2oWwlGQjBYPJg2F8FwcBYX8aaF2f4roQJ/ecODiyUzHvYHNmPqwsdXvpc0qfREPKLxc23m
-	QIV28SnqHT5e+jsLbxPCo5bPbtabQx364LeXUP0RHutUp1o2IpoO0wy5Qow92NbrKIJoL+VMBJn
-	6TN70
-X-Received: by 2002:a5d:5d0e:0:b0:48d:f831:2681 with SMTP id ffacd0b85a97d-4abb7d465a9mr65540162f8f.38.1795945112814;
-        Sun, 29 Nov 2026 01:38:32 -0800 (PST)
+        bh=cG6LJVatfNOd4PX7RWnwjHUX5ETG8sr0Jccz864y30g=;
+        b=mKAhx+MohCRo+8eC1fG4Vmy7ly8bmeFRoZA45CCJLZaPn7ySPl6XDfL0Kd9qbaldbD
+         brD7NbbQ3ZFoUo6WFfWamPVS1Sw7dHtB63oKfiUPohMXH+4sVP3syAFdUEik2Sv6ePGy
+         iqXjGZm5QVRXcFWJ+5uErPINuWM+8pUhBa7TdwBefPisWi79lxlNGT1sKBpDl7GGcYKM
+         usJzYMxO97e7p2sTQPrRIVXp+morBfMLglljNmhHDOI4wxWnFhbT0wEvG3IDj7YWUmYW
+         5jMyz1PI+5BBz3qyIh4D5W/Wa8kxbPZ9ZoXDh88s8+MxJ5TFba4sLr79+e3AocV6Fy7T
+         yx6A==
+X-Forwarded-Encrypted: i=1; AL+hErG2uCyVYD4XQNr4mFfl42oojreFkthb8rO/x0WxCWmvUC0d0oGgmjzfUzAuIEadqQKvn08g8EU07WQcVsu2Jw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Z1sXrQ87Q0V8wXdOPy2Wea6AmpkvC8A8+XpiE5X1CRzIRFPwV
+	+5zqcAcBq70VZqd/PaMv1tXiQfkqisDXHyYDLiYO9TPgo4dZ39GVR5U=
+X-Gm-Gg: AZFdTZfXtQE4tbREBdEWxBvMKrjYUm90yaNFfAlqPbP41fittwQ7aewxsTJEuOrpGGA
+	jWGzjdgDC9/6gm6NlEyptKGlvPzhdC9g4OK5TgkpcXpZtyU35HMlugPwXMm8TaOTgca1oc9tmPZ
+	vv0M4Ap2n1DEs/wJRe+PnixA/Q0opEEytsn8NSG2u0H6GE4GaWAFLDFHDqbtCSoaLGMseYVblNC
+	VqZoYCA6hl/as0nuYJmk67oPn5SxyZMh/okIUICLb4qOMSuVE7119lppwHlT2qMLPzzv1wWjKDJ
+	5gDMgjCngoUmrhlr7QbP0wdV72zLxtC/x2zmGHnWtD0ILAtbQXp2x5T0q9f8QSDjUIjpORnyp2w
+	vODhj6NQoujlnXcUJzzvQKfUmtMLuGP5zFaufsA0JhyZ33nFaFh4J2ZVF6T72r4WTJSKI4y4lCL
+	y8ykwUeCo67n3N72qG9MtrmJEZuREoBd7XtrxNVJKBU5ZK3I56at+pjwbJksrNaxjsa+yuTtIGq
+	22ryeH8zn/+LkDp5toRr/pHR9x8nugcy5Jcnfj8/TvC/H6Slh8oO4AiGvpVMUd2zKfsPkFbb/u4
+	/WgktR8NG7miujJBbFIPPA/wZjwlf+zRm2kaSszGdhDjpXJkXjMDhJvwShW0lSoa68XHalkwYff
+	LX2VH
+X-Received: by 2002:a05:6000:481c:b0:4a5:ebcc:2260 with SMTP id ffacd0b85a97d-4abb2dda518mr57786137f8f.29.1795945298519;
+        Sun, 29 Nov 2026 01:41:38 -0800 (PST)
 Received: from smtpclient.apple ([151.35.243.10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm58407009f8f.44.2026.11.29.01.38.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm35658944f8f.43.2026.11.29.01.41.36
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 01:38:31 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+        Sun, 29 Nov 2026 01:41:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: rk3588: VOP IOMMU faults at boot while the firmware window is on
-Message-Id: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
-Date: Sun, 29 Nov 2026 10:38:19 +0100
-To: Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>,
- Heiko Stuebner <heiko@sntech.de>,
- Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>
+Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
+ onto it
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+Date: Sun, 29 Nov 2026 10:41:25 +0100
+Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+ Ulf Hansson <ulfh@kernel.org>,
+ Jaehoon Chung <jh80.chung@samsung.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-mmc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
+References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
+ <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
+ <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+To: Shawn Lin <shawn.lin@linux.dev>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_013834_841361_755A1348 
-X-CRM114-Status: GOOD (  14.89  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261129_014140_462065_CED234AD 
+X-CRM114-Status: GOOD (  11.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,75 +109,42 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: iommu@lists.linux.dev, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Lucas Tanure <tanure@linux.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, Jagan Teki <jagan@amarulasolutions.com>, Jiaxing Hu <gahing@gahingwoo.com>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Shawn,
 
-On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
-v7.4-rc4 logs this around the VOP bind:
+Same warning here on a ROCK 5B+ (RK3588, fe2c0000.mmc, SDR104 at
+198 MHz), once or twice per boot, with plain v7.4-rc4 too.
 
- platform fdd90000.vop: Adding to iommu group 7
- ...
- rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
- rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
- rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
- rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
+The rest is from a tree with Collabora's rockchip-devel and local
+patches on top; dw_mmc.c there is the mainline file.
 
-Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
-and never stalls. The stall lines and a page fault come once more
-about 13 s into the boot.
+I had a trace on one of these, in case the detail is useful. In the
+one boot I traced, the CRC error comes 10 ms after the command, the
+watchdog is re-armed and fires 15 ms later with MINTSTS empty, and
+data-over shows up a few microseconds after the driver stops the DMA.
+So it looks held back until the teardown, not lost.
 
-This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
-Robin pointed out that resetting the IOMMU while bootloader framebuffer
-traffic is still going through is a problem of its own. Lucas Tanure's
-PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
+As a local experiment I sent CMD19 through PIO instead of IDMAC, tuning
+only. In two boots data-over arrived for all 284 tuning commands,
+including the four that failed, and the watchdog never fired. PIO
+changes the order of events too, so I would not read a cause into it.
 
-What I traced here: the firmware leaves one window enabled (Esmart2 on
-VP2) and it keeps reading its framebuffer. Paging is first enabled from
-the IOMMU's runtime resume, the read faults because that address is not
-mapped, and the stall times out. b10d5920cafa acks the stale fault, but
-the window is still running and faults again at once. A 7.2-rc5 tree
-without that commit logs the same two lines. Jiaxing Hu's patch from
-23 Nov [3] does not change them either: both banks report paging
-enabled, so its check does not trigger.
+I can test a patch if you send one.
 
-As an experiment, on a tree with Collabora's rockchip-devel on top, I
-disabled that window, put VP2 in standby and waited for it before
-letting the IOMMU enable paging. That took 22 and 31 ms in two boots
-and the two lines were gone in both. The hack does it from
-rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
-post it for reference.
-
-Where should this be handled? The driver has no get_resv_regions, so
-iommu-addresses on a firmware framebuffer node would not help today.
-The reset that Collabora's tree does in vop2_bind() comes after the
-first paging enable: with it the page fault line is gone, the two stall
-lines stay. Or is the firmware expected to turn the display
-off?
-
-One board, one firmware (EDK2 v1.1.1 for the ROCK 5B+). The plain
-v7.4-rc4 log is from a single boot; the Collabora-based tree shows the
-two stall lines on every boot.
-
-LLM agents (OpenAI Codex and Hermes) wrote the instrumentation and ran
-the boots on my board, and Claude helped write this mail. I went
-through the traces quoted here.
+LLM agents (OpenAI Codex and Hermes) wrote the trace code and ran the
+boots on my board, and Claude helped write this mail. I checked the
+numbers against the logs.
 
 Francesco
-
-[1] https://lore.kernel.org/all/20230330131746.1475514-2-jagan@amarulasolutions.com/
-[2] https://lore.kernel.org/all/20261114133738.52817-1-tanure@linux.com/
-[3] https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
 
 _______________________________________________
 Linux-rockchip mailing list
