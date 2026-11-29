@@ -2,73 +2,131 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E4C606A325
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 21:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F084E606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 23:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tYjCq/Wv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0qukK2u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vnl5WjS1;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sholland.org header.i=@sholland.org header.a=rsa-sha256 header.s=fm1 header.b=MurAowXO;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tXUVXxaH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VDU55Q5uhsaDJ5yQZ5GvWCMmXYOC/Iz0HaRWZX3sBVU=; b=tYjCq/WvJHQ0J06A/S4oxO4Qy9
-	ZGpJy1PapnwhB4Nfs4RQ4YGkRhAJ5Hxhmzy5cvKkgEvEUCVdXllh7o7Lc2ZptOOWu/p/i6Go2/cvW
-	ULEk3DhuEwilc6JPHZLLSnHpjhoVZobHtPiJzFSQ5aojWsw9DPSVA99QMzJCxDab6VdVQLbUIBNWo
-	pvvlm2752kxclk8Cj0fY+ie9y4eNc9DQApcdy8DntOgLZPLZchgeof2K2wDn/CCfg+oF9Z9iJ0SBE
-	LPMb+VUyk16ZtwmW0ramFB/CWsJvssAe7cMEHu19yxLDQ4IJbROsXFNaQyQNCNzmjDDJqCYywyKYQ
-	B4lPGXkA==;
+	bh=fAuFATLJ+hez09e7aGo68iciAxTr1LPid4EpxU5Qwts=; b=Vnl5WjS1BbaIQjh0W9dqPTXVNL
+	rdZiRl9sPxgubn3lr/qxTjEtNprZeuNU/GORgGaYSABxvRsLO7feBD/eJYymihlUgYGseOYvCAnpZ
+	2d2pvgSxTVQ57NpkVq9sKFEl/k97CK5pw6kghsiQS9O/MPfbSFxxj9G3mDv36ESIxNekuFLT7SLIH
+	XEPfmOFSfJSn3keslbdCIExgTak9L6d01kw06sxFo6CR5nwyTWSgBFhy52xUn4ewo3rJedof020Xu
+	dqHj7qiTsqE9i5LU+LePQRD+4h2GkVcEunCKp/cLgCpqRHt9ks+3jPk3ubowvdchigeFYY6XovJuP
+	nnck+WRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXmXq-00000002W9c-4Buc;
-	Sun, 29 Nov 2026 21:34:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXoBs-00000002bkL-2htT;
+	Sun, 29 Nov 2026 23:20:16 +0000
+Received: from fhigh-a4-smtp.messagingengine.com ([103.168.172.155])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXmXp-00000002W8E-0f8N;
-	Sun, 29 Nov 2026 21:34:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3915E61105;
-	Sun, 29 Nov 2026 21:34:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718F81F00899;
-	Sun, 29 Nov 2026 21:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988087;
-	bh=tQJO836/CRAQexTKqfWw2ybEFeH1DjYH1Fjc0F74iNY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e0qukK2uc2ZZE/EBnpkgGOu6kdBxwVIXEUozQ4cEFhMX8Zovq2JPrD/3dCUoujxEY
-	 BnIcHZ8C8+TemsPxjDP0+kMfw8IcDAz8DfNFsnLRjebadZ62Jd3MqNhxfq4aD4C4VB
-	 W47UUzNAUw8RWXyIXfumEYhfwnhd76kAnC/yx8FXULjT7UH49AbyF7IyZv89ru0qwd
-	 MyR24X7Q7NBLRmNfk2lKzVUSsDiO/Mbx6IA2USSUrtBtl6a5i94mgiF8m/+0/PJowr
-	 Tyv+jAyvE4+NeoHcw2Lv/3XOrun1vbEgb1g+PdDdOQugTgi3NsAFbnj1fo5cIVoK9H
-	 hI3erETgbpR3w==
-Date: Sun, 29 Nov 2026 16:34:30 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Paul Walmsley <paul@pwsan.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	id 1xXoBo-00000002bj6-29Mn
+	for linux-rockchip@lists.infradead.org;
+	Sun, 29 Nov 2026 23:20:15 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 642111400266
+	for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 18:20:08 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:20:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sholland.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1795994408; x=1796080808; bh=yT
+	jUch3dhrv/SK2maCG2HwV3hy3545Lv0doj2EgRSbM=; b=MurAowXORqf0Rnqz7m
+	1cz65Lv6WODlfOopSAMOGyTsmxYJ+wh2FMwfzydjniEkysnulTcF53B7RwsKr3e9
+	sA2nbKIBjFghGTZRYob71JwBc3q9mTM4UM4lqsYfVgOquUO4BtG5qepBtD+bwoGj
+	ZltnIKpxBZp9xAR00QxVmqswYt6yLCe/oFF2zb7q7D2r1kNJenNf5h6xKQZwN9JL
+	pEtDND9kbMYVz+zNUfCU6ZPS+ZheV7hjpC/g6Iw3CS2CdfVLQTP4lnoUA5bpKWk6
+	xK76Jprk2zomqx7elJfNXQ4rc66oeefkpQiotawrwmJqfUKWSfmEdlSRAvLYwfOF
+	Xq3w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795994408; x=1796080808; bh=yTjUch3dhrv/SK2maCG2HwV3hy35
+	45Lv0doj2EgRSbM=; b=tXUVXxaH4DjMPR1/sv61gPBuerhGOLczm+M8+QiT3EIR
+	WBycbgjKVz1M92f5xdEwk9Ayca9PR+DixNh94bPz5t+T5Ts4SEDLRQ1bJpz63fIc
+	jOOeDrN3alPlIO5bjRSqiROhcWluBBBXKqQZFZ9QO/1ZCy+6Q33im1MS8jgfDy5H
+	DSEFGcEaCdxxFbJkCiNKgbucN2s5GmTD0lVBOqVCoDS0Gz9zL7sXtuxcUYQhWrFF
+	u3IE1YdhdAPDuD825ZL3JcbU0eJEXhWn4ISot/iTojprYPjsFIvUJFUe1TZxgXY1
+	X3ERxrZu8yilTTLqv5LfTpqysz75da8eFXSxOoWubA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sholland.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795994408; d=sholland.org;
+	mf=PHNhbXVlbEBzaG9sbGFuZC5vcmc+;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm1:rsa-sha256:ADbY7zactGMOAxnYhuyro/KoSB+hJ+KY9FagO0PNiVg+W4x
+	EwyNl2KwdXxhvVXYXhkIOWq3O6UHf9gxF1/NW4l59DQAlI5+ykCWvxLsBKnDXVwz
+	7XQPEwmXt/A8zPOZ9b3VgojAi7VOa0fl84FkHa7Iaag4xeZ9Ipt2nir6sEF2Ver2
+	0nGZFErI+uAHGL7bPNdkmj3uCIcHjPnEF6tc9ax7DgnhZA/dCvMtEMMvRYcEfgwI
+	mfLS+j5hrJWtwpPYHBDBQ/jITRfnE6zFl3jttwR1oHYY/PJq4MCZn8f/LxZYnkfZ
+	sg4uqpKPxpRuMLZq6QvSRIun4rjmEDGlfY7gYEg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:UgZ2xAyxrqIYFq/a2fPA/kfpr7FYOD5SEpX9E/+1EE0=:JInmVPqVyffYQ+SUfeOsCaKQK1YLOpPJWhW3WuIvELM=;
+X-ME-Sender: <xms:JbMMa8dB7ee_n2PX0gQrl9mxGYDMuCl2bPFyefDATZP7LQXXXgD6DA>
+    <xme:JbMMa1IpdTNxPil-p7IvAV79acx_p5hjRh6dT9I4KyELFfTBgTpImEZKiXBYRtQeG
+    m7ab-LBDCB3sKPPjyXKNahEWaq52ePlGa0yeaqllUlUzxxTKZOuPWg>
+X-ME-Received: <xmr:JbMMaymWiREKT11LsgbWRlg0b8HURArrJZFehcY1ZFc-uxi9QF-XbawoMg0uuqSlpYWxq_xOP4SlpW88fXdEHm1dR6hXV77qQ-VcIyZGzPswqFT->
+X-ME-Proxy-Cause: dmFkZTFmOKdjT/JxU3SGKX8RP9MKnFW5OtQA5rs47JAoIbmIWTJ/2MJwXaghWul7mTelCW
+    5pA7RPQuj7SbnzzMfq5poCisq0YeLdIj0Wy/sWOBuxMnJitvliiEV1sdjaWnp9gnpQLFLA
+    qTd06ymsbdG2y1AdrxB/BQnoO7rtZsE4T/NuL8w4jgwRvFaq5/Zu8EKDY/cEapO1m6NDjr
+    f8LQChxSgAWn/kkMCIVr5MrQF7WiOWis2DyXE4+o8F+yAZlRGYi2jhsbUUDJ8ygL2UZw8b
+    ydE3iD5mDj41bkbzl+n8Jn7abBnwlSyWDYwFvryhC6oFWGjYHOR6l16UoSDYYfTcthudMu
+    F52v9ldgkl9zBx7i3zox7HJJr3YJMA69yAM5wl+kY5XZ67ueT3lNqtPVCtfgS3Sw3/JUM2
+    BF1tZjkJIddoad9f1xTwLkcbf5tllXsrxHVDLHMwwr8xyUFNVlaldkCkNU3jy7Dkwp+qiz
+    nyUBGVCy3qFnBVBaTBsMbPuGnXhzZgJxuicZE6NOr2d/SIXeJUCQc5ic8vKfbhD0OF6Bmg
+    ffw8vN0gfsdwoJTIDutkAsA0oSCbX7DKm8Xl7nzXkUzxTqsMsmtfn+6u+tQZtyo53wGQdH
+    cJRC/r6uh+DIm8SYByDn1NoWXEAi9OsRfetPYxdxihS2IB058JwtjHr+ZbTg
+X-ME-Proxy: <xmx:JbMMa5H9_zR2IPG9xk3Vm1CP7YC8PLGyG_bZ_a2JaE3wWSzY4OPLdg>
+    <xmx:JbMMazcx2iiTu7AS7CLStKb1GBvrdN-w69xFhSRatKgIgkDr_Z5FBw>
+    <xmx:JbMMa-E1pPrfzQhOdPfDKl2n0ZHTbAYNpO5fNYt4HJmUIxn71b8Vqw>
+    <xmx:JbMMa1FfCz3u1NXVE6YRvKG3KCMY4ZGzv52YLiLzAnNt6HwhZSdNfA>
+    <xmx:KLMMa9TqEOhCvKmv1kBpp1Mb4JVq8eau_arretTpeKb4DZh3vjm-_nmh>
+Feedback-ID: i0ad843c9:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 18:20:04 -0500 (EST)
+From: Samuel Holland <samuel@sholland.org>
+To: stable@vger.kernel.org
+Cc: Andy Yan <andy.yan@rock-chips.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
 	Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>, Ulf Hansson <ulfh@kernel.org>,
-	linux-clk@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, linux-omap@vger.kernel.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 0/6] clk: Improve consumer field in debugfs clk_summary
-Message-ID: <awyaZluUxJKkStsG@x1g10>
-References: <cover.1795094688.git.geert+renesas@glider.be>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
+Date: Sun, 29 Nov 2026 17:19:39 -0600
+Message-ID: <20261129232003.1013697-1-samuel@sholland.org>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <cover.1795094688.git.geert+renesas@glider.be>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_152012_877298_4B0CFDC7 
+X-CRM114-Status: GOOD (  11.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,52 +139,43 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Geert,
+This reverts commit 1738286ab46261bcf93dd6e1c13f73a0bb2b6e58. It was
+backported without commit dcad6dd16e87 ("drm/display: bridge-connector:
+attach the encoder to the created connector"), which moves the function
+call to generic code. As a result, in v6.18.65, the connector is never
+attached and HDMI output on RK3588 is broken.
 
-On Thu, Nov 19, 2026 at 02:40:33PM +0100, Geert Uytterhoeven wrote:
-> 	Hi all,
-> 
-> When a driver uses of_clk_get_from_provider() to obtain clocks, the
-> latter show up as "deviceless" in the consumer column of the clk_summary
-> file in debugfs.
-> 
-> This patch series aims to improve that, by introducing a new variant
-> dev_clk_get_from_provider() that also takes a consumer device.
-> When callers provide it, the consumer's name will be shown in the
-> clk_summary output.
-> 
-> Sample clk_summary change snippet on R-Car H1 Marzen:
->     - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
->     + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata dev_clk_get_from_provider
-> 
-> Overview:
->   - The first patch removes the unused "dev" member from struct clk and
->     the "dev" parameter from clk_hw_create_clk(): it felt wrong to add
->     yet another user of clk_hw_create_clk() passing a useless device
->     pointer,
->   - The second patch introduces the new dev_clk_get_from_provider()
->     function,
->   - Patches 3-6 convert users to the new helper:
->       - The Renesas clock patch was tested on R-Car H1 and H3, and
-> 	should work fine on other Renesas SoCs,
->       - The Rockchip HDMI patch was only compile-tested, but is probably
-> 	fine, too,
->       - The OMAP2+ patch definitely needs testing,
->       - The Renesas pmdomain patch depends on work in progress.
-> 
-> This series has been tested on R-Car H1, H3, and X5H.
+Fixes: 1738286ab462 ("drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()")
+Signed-off-by: Samuel Holland <samuel@sholland.org>
+---
 
-Jerome and I reviewed the core changes on patches 1 and 2. Feel free
-to add those to the Renesas clk tree if you'd like.
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Brian
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 0953ff807310..f08cdd89b3ed 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -563,7 +563,7 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+ 
+ 	platform_set_drvdata(pdev, hdmi);
+ 
+-	return 0;
++	return drm_connector_attach_encoder(connector, encoder);
+ }
+ 
+ static void dw_hdmi_qp_rockchip_unbind(struct device *dev,
+-- 
+2.56.0
+
+base-commit: 4700e3adf3b24b39dd4929e9c6d62811ba3ccea8
 
 _______________________________________________
 Linux-rockchip mailing list
