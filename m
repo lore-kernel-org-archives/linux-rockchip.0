@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D54606A325
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 18:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD82E606A32A
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 19:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gvy+ezuw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqxv48G6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iQDQc5za;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUmba/JX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,88 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SHxaw3ffAsQEJoRTjGO3wl1JSpSY1vJitZByOpf2mqE=; b=Gvy+ezuw3x6S88FW+dRmrIsTYV
-	DH1AKgn2hQTf2BqtBCtQp6pYbJZG9Ezl2i0Go0WbM8DeGlNQea/XxoqncgVfmBiDsbd6BEzNJ+4w7
-	juGZstE6bAQQwXExP5tND+p7LR4jdxIPAakN/gccPkwPJzUk9Z6vACPoDePDB6K2JDz9lqEqbl7Ra
-	rr19G9KvtIuEO1QaAaCkXZQEc/gMo7XjaaN/1Wdxkd977NrmNUV1eP3uf+uMWEi/Nz0yR15q8ISw8
-	pldIHWOTnFUCJpc8R0rI2GYwQETJt3kF+Am/e/VhMcoOv4syfAlNbT9Qbxo4hJtlUoSxLvUMZplnX
-	6aOdCCnA==;
+	bh=oLdSkuvwALb4j+Y6tZUM89yLiprE7Rz2F6Zzn2yxD1w=; b=iQDQc5zaBi+IWNwzW1dVV8Bxec
+	W2LBmqyCOFiUWCNceeB6n4MPu2M7ljv9uOAAB1TxKpVRt/hZbZEnRVOmnum43GXWgs8ItPW3J99HS
+	0GYGpKb0pjnZIMQagKu9WwiB5VOvfrPa7VrenBgyphgWHuIvedMcfix4dQlPs7Kb3l12+N0EF114O
+	LV+B/dg6+meG9T7AnfWLVhfrKm1d+W2m80gYHJBiYVn3w+r8DXAENFnmTm2i7Tl/COgWRYj8D/YvF
+	v7ApuaVevShi07DPP2+6vLfLRArgMvn8x16U2YkKiR8Bkgk6/cpTsXJSQ1aWIxJMlVTxh2nojTw7O
+	1l/Ca7pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXk6X-00000002MoF-0HIu;
-	Sun, 29 Nov 2026 18:58:29 +0000
+	id 1xXkdg-00000002Odt-1WCX;
+	Sun, 29 Nov 2026 19:32:44 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXk6V-00000002Mnc-08mh;
-	Sun, 29 Nov 2026 18:58:27 +0000
+	id 1xXkdd-00000002OdZ-4AuN
+	for linux-rockchip@lists.infradead.org;
+	Sun, 29 Nov 2026 19:32:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6C30741341;
-	Sun, 29 Nov 2026 18:58:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A36074366E;
+	Sun, 29 Nov 2026 19:32:41 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795978705;
-	b=QxEsR222Qb7PhIoyT7EUYwJgbJQ4q3zlvyTfrmse54tObmmftnIYdWbUDchOZTzX2D+0
-	 0JMD4pINO2aaQv9Fge5QO+gvhNYaPqDBGnHAnYO3H32/XTwQDu2Vf57UIdFTRLNacWWst
-	 9yeBPiQR23ELAeHbx3mh2RmYtVoXiRLnSK05Aeaw3GIqn3L5/xYwAituc8YJ/HIjnnMyX
-	 MNeVcZ13T352GgrKyyke9NJQrN3+DwtNmO0Sn0HBS9Dp75MyzBgV/TX3MUZ0L/jjfNF/F
-	 k7FHTocPphUTYCPuX0PO0uOq6pfYh20n/8cO9vgTuOgaCqr9cruxlnrG+mLjG2LPgQQ==
+	t=1795980761;
+	b=ceDuyFS8XdZt71bwWgIaRkjAkQwszoeD94wQ/CPb8abwk7tK9ASmYieIdmeoUgsMyXdN
+	 V+456QLSDDWcUr19jc28DT4cQkUvN/Z9SKTRCclL5oSTyD7QzCGU0DIG+X8BYZz/EXcl3
+	 a16yZHS9GtCwU0vPPwdCeV8RnoMnYbjNWSvygOCgVRIrnjqCZxGQy69bW5fCdxFJBvds7
+	 656ji+ak2JHt9cc8D2YCwAejy4x/GMKLfmiJFwfD5iumGOlT8EE4WxfCXli70s11Tkp/b
+	 djFE0dXEjvda4EDyMMU7XGg4LjqNh5haArnHGBDsTCpX3nzpY5mPIb/VouK184tQO5g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795978705;
+	c=relaxed/relaxed; t=1795980761;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	b=uB6fOgEuQ7nsfasYrdjle0mBqlhcqyVQjsPXMRBmLeZkBzR/jM8Scfj4Gy3lSnKf2pKE
-	 K0W9VZb+g3K4qCZafDxr8+0Mg6LfPY79TLt/xbRpieklTrp0OFXqFvjzDKd87GGiXiT0W
-	 po4Aa9tSM1rfOThi5C9R1tIchjxRqzfExf3mYyQGrXQZKT0valDLcAcozcF4WTmsGtUSV
-	 ZzEbtNA/KL3+RC32UaeSlEOBil7dQdReeVBaCCXZr67m2BTwnCOEDtNNpcGL9jjeibi15
-	 yAYwNvacggDah1FEiLBgk6FCFI2duqH87E92wlaweusiz7dTPnHlsT1P3uWrvKKwKsg==
+	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
+	b=Xxna3ixIlm/VjYuFo2Fcw+Wpmjy3gAtB6V26uIaX+c1KUjECn/C2o37Gl0+9XJC//EWe
+	 X8Qo+90axgTqw213yOdGh8TNMslDkispbHXcs+maW16J4pTP8YVtlJulRdNbcpKqVVRpn
+	 wJQB6acQR+6y9/YmsQtDhU2ygVU1K/YKkG+CFrO6wfh3KLXMnhMHN4hVPDq3yDidInoBw
+	 IrCwv3BxoQQmGbCKtkduByIlPaPmSfFq6Z+vgwaCUTOl5t8TJsDMGnDw5kKfza/UcvGLj
+	 T7zuJuGzeAymiIIKz+a0fO89MGXBjlGqxT6WuPhQGs6bDPWee6pLzA2yCNraOq2A9Cw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 523E31F00896;
-	Sun, 29 Nov 2026 18:58:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E69F71F00896;
+	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978705;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
+	s=k20260515; t=1795980761;
+	bh=W3E3YhPtXyA+WVhhQic4gejo8FIb4OB77vOdM50Wk2o=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Uqxv48G6ABMPStH1mEhYqS1MnARJpmNkXdyFvTs9o/OjHDBBMc8b4Myu5lcarTm+4
-	 zY2pifm+EhMudPgo9PlEqUX7k6A9hB445d5okkzUt//3x8X16YnAnD8/LTDkpJ0C1n
-	 JTv9837JJulUP2ImVFHf2dhz0EwSHMi1PYLsvIvOukhSlGA++q3fV/fdyXdcyEk7j0
-	 nBZYgCV8N2xQ5MIY7/fmQ72+4tcEfB5ycYqKzeKcqWpV+76NsDGGnjL631yt630i1X
-	 bre+ZCAKe3pJdEb+k7PO/n1gGiRftTgbSNJxedhhCipgIqekUeC4VrNZN1SE4cW/X2
-	 UmkgMt3HXWalQ==
+	b=FUmba/JXouNQahV0hYqoBqXbx9Y/Kbo8AwRofyUqiqVY6U/OnzEd1YgNwwdoFUafT
+	 66SCl9VQFP9Xe90bs6aOltYqyQAvui0lZiAwwQsvdSfdwWzKrh5wY1B0O6XbbGoos/
+	 bpk7mFgB46eeh7V25g2/x1pubZqN7n/j2Q5OuJsRqovFf7GABSxy9GGIO2qtLX3sCT
+	 sN61X/IM5uzYF2W5mxB8FTtON92sRIdeWZPq3i5kR1FMb+nA1a0AD+V3NkaIJ6wGk8
+	 u9lyzSBQfaeF9sQlJhKxeedMFnhDQ2j/AS/+MpORyksR8XqAxGein1dFaCACkxOJsW
+	 KqlkUnEtXTeXw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8E8E4E55B;
-	Sun, 29 Nov 2026 18:58:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4895E4E577;
+	Sun, 29 Nov 2026 19:32:37 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 18:58:22 +0000
-Subject: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
- enabling runtime PM
+Date: Sun, 29 Nov 2026 19:32:37 +0000
+Subject: [PATCH RFC] media: verisilicon: hevc: Find the reference buffers
+ by timestamp
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gZMFEd7FXFhNWoErUympSDe3
- WldvsX/B5h4FYNHcoCXj5q+tghKE+jnbpsEdYgGzrgk4hqVDcOwot9XdBXX+ehcQVRCLHYvo37
- /t6a9be/nIn34LeA8L2ORM+RvAAAA
-X-Change-ID: 20261129-i2s-tdm-rpm-78293f774116
-To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
+Message-Id: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQqCUBBFf0XuugHnCWZtgz6gbbTI55jTQuPNS
+ wLx35tseQ6cs8AkqRiOxYIks5pOowPvCsThPj6EtHNGKEPNHA7kMqeJBpkjJekpG+25rppQlZE
+ bhocv9/rZpldczifc/tLe7VNi/u2wrl9Hs/d1ewAAAA==
+X-Change-ID: 20261129-hantro-hevc-ref-ts-71638230c181
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978701; l=2202;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980757; l=6454;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=pO1tBUw28KxbLbE/15HBQJKKt9HNLjtrdoiyddvuUfI=;
- b=CzXF0VTikmQz0xSs3IYnieO+/7CFvVL6U7W2QDdVTNvncgdTJmXpIyWZp8f+oqojhDI6oOKUA
- xt5nJS7ECBEAoArVv4felrDB+9ACLaXb0S8ObLyYSFij69I2aWcAY5d
+ bh=gbhT4T8ndZl23qHsXs6tR5Dz9P1+GvWOxUxgA52GChk=;
+ b=7H0LeMrZxORYhk38W+8qnYIIAfpeKaaUlpqag67lCZ1Zi5ZOCfSfE1PWq9WiDpqEk0sKScSlK
+ NaL2GmqFSUwDgIzJHxrbJV3TmCEbsm04VSsAL41KBotP3XxYTLcVGJn
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -124,60 +126,171 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Probe enables hclk and the mclks but leaves the runtime PM status
-suspended. The probe error path then skips i2s_tdm_runtime_suspend()
-and leaks the mclk enables, and the first runtime resume enables all
-clocks a second time, so they never turn off.
+The G2 HEVC decoder keeps a table of CAPTURE buffer addresses keyed
+by POC. Entries that left the DPB stay in the table and still match a
+POC, so a DPB entry can get the address of a buffer that was requeued
+or removed with VIDIOC_REMOVE_BUFS, and the hardware then reads freed
+memory.
 
-Set the device active before pm_runtime_enable() and release the clocks
-on error only through i2s_tdm_runtime_suspend(), after
-pm_runtime_disable() has finished any suspend in flight.
+Look the references up by their DPB timestamp instead, like the other
+codecs do, and drop the table.
 
-Fixes: 081068fd6414 ("ASoC: rockchip: add support for i2s-tdm controller")
+Fixes: cb5dd5a0fa51 ("media: hantro: Introduce G2/HEVC decoder")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+Found by code reading. The G2 HEVC decoder (i.MX8MQ, i.MX8MM, i.MX8MP)
+can reach this through the DPB controls: an entry whose picture was
+not decoded through the table matches a stale slot. RFC because it is compile-tested only (arm64
+allmodconfig, W=1); I have no i.MX8M board.
 
-Found by the Sashiko review of the earlier i2s-tdm series.
-
-Tested on 7.3 on an Orange Pi 5 (RK3588S): failslab on unbind/bind of
-both I2S controllers. Probe failures in the PCM and component
-registration run i2s_tdm_runtime_suspend() and every clock enable count
-returns to its unbound value. Without the patch each rebind leaks the
-probe's enables (mclk +2, hclk +1 on fddf0000).
+Developed with Claude (Anthropic), which wrote the code and the commit messages. I reviewed every change.
 ---
- sound/soc/rockchip/rockchip_i2s_tdm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../platform/verisilicon/hantro_g2_hevc_dec.c      |  8 +---
+ drivers/media/platform/verisilicon/hantro_hevc.c   | 44 ----------------------
+ drivers/media/platform/verisilicon/hantro_hw.h     | 11 ------
+ 3 files changed, 1 insertion(+), 62 deletions(-)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
-index 023d603d27e7..a1c1ad84945e 100644
---- a/sound/soc/rockchip/rockchip_i2s_tdm.c
-+++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
-@@ -1407,6 +1407,7 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 		goto err_disable_hclk;
- 	}
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+index e7a7c7a42467..c988dd579b2f 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+@@ -448,14 +448,11 @@ static int set_ref(struct hantro_ctx *ctx)
  
-+	pm_runtime_set_active(&pdev->dev);
- 	pm_runtime_enable(&pdev->dev);
+ 	set_ref_pic_list(ctx);
  
- 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
-@@ -1437,9 +1438,10 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	return 0;
+-	/* We will only keep the reference pictures that are still used */
+-	hantro_hevc_ref_init(ctx);
+-
+ 	/* Set up addresses of DPB buffers */
+ 	dpb_longterm_e = 0;
+ 	for (i = 0; i < decode_params->num_active_dpb_entries &&
+ 	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
+-		luma_addr = hantro_hevc_get_ref_buf(ctx, dpb[i].pic_order_cnt_val);
++		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
+ 		if (!luma_addr)
+ 			return -ENOMEM;
  
- err_suspend:
-+	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		i2s_tdm_runtime_suspend(&pdev->dev);
--	pm_runtime_disable(&pdev->dev);
-+	return ret;
+@@ -480,9 +477,6 @@ static int set_ref(struct hantro_ctx *ctx)
+ 	if (!luma_addr)
+ 		return -ENOMEM;
  
- err_disable_hclk:
- 	clk_disable_unprepare(i2s_tdm->hclk);
+-	if (hantro_hevc_add_ref_buf(ctx, decode_params->pic_order_cnt_val, luma_addr))
+-		return -EINVAL;
+-
+ 	chroma_addr = luma_addr + cr_offset;
+ 	mv_addr = luma_addr + mv_offset;
+ 	compress_luma_addr = luma_addr + compress_luma_offset;
+diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
+index 83cd12b0ddd6..7a38012cbb32 100644
+--- a/drivers/media/platform/verisilicon/hantro_hevc.c
++++ b/drivers/media/platform/verisilicon/hantro_hevc.c
+@@ -30,48 +30,6 @@ module_param_named(hevc_use_compression, hevc_use_compression, bool, 0644);
+ MODULE_PARM_DESC(hevc_use_compression,
+ 		 "Use reference frame compression for HEVC");
+ 
+-void hantro_hevc_ref_init(struct hantro_ctx *ctx)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-
+-	hevc_dec->ref_bufs_used = 0;
+-}
+-
+-dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx,
+-				   s32 poc)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-	int i;
+-
+-	/* Find the reference buffer in already known ones */
+-	for (i = 0;  i < NUM_REF_PICTURES; i++) {
+-		if (hevc_dec->ref_bufs_poc[i] == poc) {
+-			hevc_dec->ref_bufs_used |= 1 << i;
+-			return hevc_dec->ref_bufs[i].dma;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+-int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr)
+-{
+-	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+-	int i;
+-
+-	/* Add a new reference buffer */
+-	for (i = 0; i < NUM_REF_PICTURES; i++) {
+-		if (!(hevc_dec->ref_bufs_used & 1 << i)) {
+-			hevc_dec->ref_bufs_used |= 1 << i;
+-			hevc_dec->ref_bufs_poc[i] = poc;
+-			hevc_dec->ref_bufs[i].dma = addr;
+-			return 0;
+-		}
+-	}
+-
+-	return -EINVAL;
+-}
+-
+ static int tile_buffer_reallocate(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+@@ -278,8 +236,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
+ 
+ 	hevc_dec->scaling_lists.size = SCALING_LIST_SIZE;
+ 
+-	hantro_hevc_ref_init(ctx);
+-
+ 	hevc_dec->use_compression =
+ 		hevc_use_compression & hantro_needs_postproc(ctx, ctx->vpu_dst_fmt);
+ 
+diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
+index 13e573f1f19d..87f0eaf31869 100644
+--- a/drivers/media/platform/verisilicon/hantro_hw.h
++++ b/drivers/media/platform/verisilicon/hantro_hw.h
+@@ -36,8 +36,6 @@
+ #define FMT_4K_WIDTH		4096
+ #define FMT_4K_HEIGHT		2304
+ 
+-#define NUM_REF_PICTURES	(V4L2_HEVC_DPB_ENTRIES_NUM_MAX + 1)
+-
+ #define AV1_MAX_FRAME_BUF_COUNT	(V4L2_AV1_TOTAL_REFS_PER_FRAME + 1)
+ 
+ #define MAX_POSTPROC_BUFFERS	64
+@@ -145,10 +143,7 @@ struct hantro_hevc_dec_ctrls {
+  * @tile_filter:	Tile vertical filter buffer
+  * @tile_sao:		Tile SAO buffer
+  * @tile_bsd:		Tile BSD control buffer
+- * @ref_bufs:		Internal reference buffers
+  * @scaling_lists:	Scaling lists buffer
+- * @ref_bufs_poc:	Internal reference buffers picture order count
+- * @ref_bufs_used:	Bitfield of used reference buffers
+  * @ctrls:		V4L2 controls attached to a run
+  * @num_tile_cols_allocated: number of allocated tiles
+  * @use_compression:	use reference buffer compression
+@@ -158,10 +153,7 @@ struct hantro_hevc_dec_hw_ctx {
+ 	struct hantro_aux_buf tile_filter;
+ 	struct hantro_aux_buf tile_sao;
+ 	struct hantro_aux_buf tile_bsd;
+-	struct hantro_aux_buf ref_bufs[NUM_REF_PICTURES];
+ 	struct hantro_aux_buf scaling_lists;
+-	s32 ref_bufs_poc[NUM_REF_PICTURES];
+-	u32 ref_bufs_used;
+ 	struct hantro_hevc_dec_ctrls ctrls;
+ 	unsigned int num_tile_cols_allocated;
+ 	bool use_compression;
+@@ -454,9 +446,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx);
+ void hantro_hevc_dec_exit(struct hantro_ctx *ctx);
+ int hantro_g2_hevc_dec_run(struct hantro_ctx *ctx);
+ int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx);
+-void hantro_hevc_ref_init(struct hantro_ctx *ctx);
+-dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx, s32 poc);
+-int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr);
+ 
+ int rockchip_vpu981_av1_dec_init(struct hantro_ctx *ctx);
+ void rockchip_vpu981_av1_dec_exit(struct hantro_ctx *ctx);
 
 ---
-base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
-change-id: 20261129-i2s-tdm-rpm-78293f774116
+base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
+change-id: 20261129-hantro-hevc-ref-ts-71638230c181
 
 Best regards,
 --  
