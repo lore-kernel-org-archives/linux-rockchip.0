@@ -2,82 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363B9606A327
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 07:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CD6606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 07:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zGP9RP2k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GvI4Tqp3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=XEe+AE84
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
+	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5nJdTFl5cj7fI0SNox+lvXsTVoY9bzLOAXeq9D0ZDZk=; b=zGP9RP2kJfDBDHtnAnqbYzxjKd
-	2PJarsh+bo4GsEf/yMt/opEAbt2yz9CAxxqjdRguCP9YTkXSjfSG4b0g6Kpzyi6zui3XnSxr+auST
-	v1b9hzEfvbpYV5421Ep2d1owkdgXzS9FFZnqQUV3FEDxPpnnJZ4ev5EsFh8AZ2zspqGcMqrS3633Y
-	dtPuMsM/4qmhZbvmcsg2ld25UBRiZ7xNAG/Dusfnca9r61xzMEMFpNhGMVs26tHD/Ylxa+rBWGCxg
-	HAgLRT9gbtnOLiAci20fkq2vTfxSI1sfhL76eb1t3v5z+lE/4kG8o9vTrKHDHF99oyk2zEF397G/3
-	TTb1DvAw==;
+	bh=5jfK4lUbcaBSfpjjsbmur+tw71HKrGCVuQMNgfC+K4k=; b=GvI4Tqp3D/e97QE8lkW+DdH8TT
+	DLZiaRJ9eINhGAqqx+muEj0XbU5mKLDS66SH3a0pLJwWZbucwtmqFPZAm2Fx/vuRtufCmR6hGI3/L
+	dRsQt3Qz5ILQli4qV0DVGew/ZO7nJN/ocvFA9nJGYwIYghWOow0RIOxNsLwCyOWcL+ay8h+YTsQT8
+	UTy1+HbetWuMazK7HIfX4dPjLLfAacEJh0qulX/EnyM7zUBgFSMuX6KCMEtR2tlyKiudG6Us20s2r
+	B2BRP3NxWljWYXQU25JOOO+PCPVQhADc6PcU+K/PJ++K/+0r7VP4JOTYg4eWIu/lzwX7ATI/G/ygq
+	Mtadl+ZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXYtk-00000001dNV-1vWg;
-	Sun, 29 Nov 2026 07:00:32 +0000
-Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
+	id 1xXZ74-00000001dgU-2mOl;
+	Sun, 29 Nov 2026 07:14:18 +0000
+Received: from xmbghk7.mail.qq.com ([43.163.128.47])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXYtg-00000001dN2-0MNV;
-	Sun, 29 Nov 2026 07:00:30 +0000
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-03 (Coremail) with SMTP id rQCowADX5ZZzzQtrCDkJAg--.28148S2;
-	Sun, 29 Nov 2026 15:00:05 +0800 (CST)
-Message-ID: <d6ce12d1fe788a227f034232c4c69c9d396669ae.camel@iscas.ac.cn>
-Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
- hcomponent lbcc
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
- Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
- <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
- Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 15:00:03 +0800
-In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
-References: <20261101143031.880389-1-romain.tisserand@gmail.com>
-	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
-	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
-	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
-User-Agent: Evolution 3.58.3 
+	id 1xXZ71-00000001dfW-3OQx;
+	Sun, 29 Nov 2026 07:14:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795936453; bh=Gbp3LWZGC40CqoFynxeakcvagdw0q4Ski9XSwlpLUyw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XEe+AE84/p2Mq0UptQR7WbRDzXVMk9fQ9fkh5+N6asnRpjMvgu5KW3GNDkXsA+YjU
+	 mATMJjcekjxD4ypsOPPQ4fFrZofyOv49B2snpnbB0FLuWiOKUpwpC4Yy8zYRTSu30i
+	 2ZNMXpaULn8xRUWWIDszF4A+3dmfY78Q0UGb0BVk=
+Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
+X-QQ-mid: xmsmtpt1795936449t3uqnlnop
+Message-ID: <tencent_17B4819AEC459370F0ED840B6B3CA378D206@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9X3GDSrfgDjA1Q+MjWELmHfE3XaObN13P1Yii78r0iCIIk65HvDX
+	 AxusP3F1nPrf3c8qFLgK0SCKR+lLDSl23CThqJTYDcpnX7VitNuXkKZfmuv68AdiuJxJFzMcSFWw
+	 Kp00tdhYppmxfvVkoSQg/fVe/7UzYWwbwxZyKnM8AaKBYnEQ/y2lQnZRF0D03APHo/3YvBpAw0RV
+	 lEHF58nf2JK6UnSF9eZh7IdrHbudw5VRSB4WBb9GjRUWps4MQEDcaRaZYqND27EdPZVubmKIJVCL
+	 37BRCwtEubGJE4LEkKVdlxvVwKLg3qL0ARF5q68zw4UKFkAJNWQxHkHVqh6Jj2va8eeNHqllpdMv
+	 PNlQFXjZyzE/62vWA3U+B0W5x3+YpSqkCgKPulaw2e4V8rWTdM8w9zxwuKD2NtRKmYzGqG4vunGW
+	 k0c9i5XMgHeF99J/yIu6pBcGSSiw2T0fAKhZQjjocQuGT+rpQvZQizbApKM48iHbvzksszcHZlBd
+	 Ay1nV45rBrsrVrD/xRjo+9D9UtmEKr0aCxzYZOZp04jreSc4RGv2HrIjkcjlaEomDcwNLg7t0eID
+	 re5mEHxEIa4cYznfX/itHch1xtEUvj0ke3Y14Jc5jJ3KnGfEdXZYDW11Zxv4QLvWdt9g1UgKP5X6
+	 kPZNKLcgB9UN05JgOFXLjLpZUO+0U4mMKEHB++fIWxC2HwJT7pFk4zOJGeSCWIlw7710qz6mgNDB
+	 xESk1uI3XEQcYnkcSzH39moq0hc3Q8iFLAF9T04TZmB66gzrf84oypxCWDkwUJjvEKg7bCUKBIaP
+	 A8FuV+6OplhXVbVhFrUIf/4kJIFXZsomw/yu8Ue051EPyy1FswQrGqAZkkdGDvVWhHpkLi+pcKK0
+	 taiBUfAVJ7rZ1XZRWsszgmLDb21pri7qiXKLfdGmCqyTFtk19BPtlvK3eEd9M/8qLBj09/yMaFFw
+	 vBWAno/7R+Yk6uoMrpOUDk2gqy9MFzzxqxw6OUe282oD8NJAS/e/+xWq7QLhcQQjqChbh/waSC5n
+	 nOeOQ4xJTdPIeV2PjRBOxuiWF5PKEp6xCFRCDuBe9T+cCw0Ya5gM8CXy4P5g924aFsh+eUX+SAQV
+	 tFMlkU
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Abduwaris Nurmemet <daabu@qq.com>
+To: linux-rockchip@lists.infradead.org
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/3] pinctrl: rockchip: program RK3308 I/O domains before SDIO probes
+Date: Sun, 29 Nov 2026 15:14:02 +0800
+X-OQ-MSGID: <20261129071403.4890-3-daabu@qq.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
+References: <20261129071403.4890-1-daabu@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowADX5ZZzzQtrCDkJAg--.28148S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurb_X3
-	W5Z3Wqy348WanrJFs7tF4rZrWfWFWUWF1xZw1rGr18u3s3KFs8XFy8Ja4xZryfArWfCFWS
-	9rs0qrs2k3sFqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
-	MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
-	x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
-	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
-	UI43ZEXa7IUYsSdPUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_230028_523845_F7A36BBF 
-X-CRM114-Status: GOOD (  13.13  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261128_231416_202754_A51BB298 
+X-CRM114-Status: GOOD (  16.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,38 +88,95 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-5ZyoIDIwMjYtMTEtMjjlha3nmoQgMTc6MjkgKzAxMDDvvIxSb21haW4gVElTU0VSQU5E5YaZ6YGT
-77yaCj4gSGkgSWNlbm93eSwKPiAKPiA+IEkgaGF2ZSB0byBjb3B5IHRoZSB1Z2x5IGV4dHJhIGxh
-bmUgYmFuZHdpZHRoIGxvZ2ljIGZyb20gdGhlIHJvY2tjaGlwCj4gPiBnbHVlIHRvIG1ha2UgbXkg
-cGFuZWwgd29yay4KPiAKPiBUaGVuIHRoZSBjYWxsYmFjayBzaG91bGQgaGVscCB5b3UgdG9vOiB3
-aXRoIGl0LCB0aGUgVEgxNTIwIGdsdWUgY2FuCj4gcmV0dXJuIGl0cyBvd24gbGJjYyBmcm9tIGl0
-cyBsYW5lIHJhdGUgaW5zdGVhZCBvZiB0aGUgY29yZSBndWVzc2luZyBpdAo+IGZyb20gdGhlIHBp
-eGVsIGNsb2NrLiBJZiB5b3UgdHJ5IGl0IG9uIHRoZSBMaWNoZWUgQ29uc29sZSA0QSwgYQo+IFRl
-c3RlZC1ieSBvciBhIGNvbW1lbnQgb24gd2hldGhlciB0aGUgaG9vayBmaXRzIHlvdXIgZ2x1ZSB3
-b3VsZCBiZSB2ZXJ5Cj4gd2VsY29tZS4KPiAKPiBPbiB0aGUgR1BEIFhEIHBhbmVsIGJ1cnN0IG1v
-ZGUgaXMgbm90IGFuIG9wdGlvbjogdGhlIElMSTk4ODFDIG9uIGl0Cj4gZ2l2ZXMgYSBibGFjayBz
-Y3JlZW4gaW4gYnVyc3QgbW9kZSwgaXQgaGFzIHRvIHJ1biBub24tYnVyc3Qgd2l0aCBzeW5jCj4g
-cHVsc2VzLCB3aGljaCBpcyB3aGVyZSB0aGUgbGJjYyBtaXNtYXRjaCBzaG93cyB1cC4KCkl0J3Mg
-c3RyYW5nZS4uLgoKTGV0IG1lIGNoZWNrIElMSTk4ODFDIGRhdGFzaGVldCBmb3IgYW55IHBvc3Np
-YmxlIGNvbmZpZ3VyYXRpb24gZmxhZ3MuCgo+IAo+ID4gQlRXIGlzIGl0IHdvcnRoIHRvIGdldCBh
-IEdQRCBYRCBmb3IgJDUwLT8KPiAKPiBGb3IgbWFpbmxpbmUgaGFja2luZywgSSdkIHNheSB5ZXM6
-IFJLMzI4OCwgMiBHQiwgNSIgMTI4MHg3MjAgSUxJOTg4MUMKPiBEU0kgcGFuZWwsIFJUNTYzMSBj
-b2RlYywgRVNQODA4OSBXaS1GaS4gRGlzcGxheSwgc291bmQsIHBhZCwgV2ktRmksCgpBaCBFU1A4
-MDg5Li4uCgp+QSBsaXR0bGUgdHJhdW1hfgoKVGhhbmtzLApJY2Vub3d5Cgo+IHRvdWNoLCBhY2Nl
-bGVyb21ldGVyLCBMRURzIGFuZCBzdXNwZW5kIHdvcmsgb24gYSBtYWlubGluZS1iYXNlZCBrZXJu
-ZWwKPiAoNi4xOCArIGEgZmV3IHBhdGNoZXMpOyBoZWFkcGhvbmVzIGFuZCBIRE1JIGFyZSBzdGls
-bCBvcGVuLiBCb290IGlzCj4gZnJvbSBTRCB3aXRoIHRoZSB2ZW5kb3IgUksgbG9hZGVyLgo+IAo+
-IFRoYW5rcywKPiBSb21haW4KCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlz
-dHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2xpbnV4LXJvY2tjaGlwCg==
+The RK3308 SDIO controller is only reliable at 50 MHz when the I/O
+domain feeding its pins is switched to 1.8V.  The generic io-domain
+driver probes after the MMC controllers, which is too late: the SDIO
+card is already being enumerated, so the bus either fails with
+-84 or stays at a very low clock.
+
+Program the domain selection from the pinctrl driver instead, which
+probes before the MMC host.  Boards opt in with an io-1v8-domains
+bitmask property on the pinctrl node, where each set bit marks an I/O
+domain that runs at 1.8V.
+
+This follows the approach used for the Rock Pi-S by Brent Roman.
+
+Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+---
+ drivers/pinctrl/pinctrl-rockchip.c | 37 ++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/drivers/pinctrl/pinctrl-rockchip.c b/drivers/pinctrl/pinctrl-rockchip.c
+index ba47b6f..c9c888b 100644
+--- a/drivers/pinctrl/pinctrl-rockchip.c
++++ b/drivers/pinctrl/pinctrl-rockchip.c
+@@ -4761,6 +4761,40 @@ static int rk3308_soc_data_init(struct rockchip_pinctrl *info)
+ 	return 0;
+ }
+ 
++#define RK3308_SOC_CON0			0x300
++#define RK3308_SOC_CON0_DOMAINS		GENMASK(5, 0)
++
++/*
++ * The RK3308 SDIO controller is only reliable at high clock rates when the
++ * I/O domain feeding its pins is configured for 1.8V. That setup has to
++ * happen before the SDIO controller probes, so do it here from the pinctrl
++ * driver rather than from the (later probing) io-domain driver.
++ *
++ * Boards opt in with an "io-1v8-domains" bitmask property on the pinctrl
++ * node, where each set bit marks an I/O domain that runs at 1.8V.
++ */
++static void rk3308_io_voltage_domains(struct rockchip_pinctrl *info)
++{
++	struct device *dev = info->dev;
++	u32 io_volt_select;
++	int ret;
++
++	if (device_property_read_u32(dev, "io-1v8-domains", &io_volt_select))
++		return;
++
++	if (io_volt_select & ~RK3308_SOC_CON0_DOMAINS) {
++		dev_warn(dev, "ignored invalid io-1v8-domains\n");
++		return;
++	}
++
++	ret = regmap_write(info->regmap_base, RK3308_SOC_CON0,
++			   io_volt_select | (RK3308_SOC_CON0_DOMAINS << 16));
++	if (ret < 0)
++		dev_warn(dev, "Couldn't update 1.8V I/O domains\n");
++	else
++		dev_info(dev, "1.8V I/O domains assigned 0x%03x\n", io_volt_select);
++}
++
+ static int rockchip_pinctrl_probe(struct platform_device *pdev)
+ {
+ 	struct rockchip_pinctrl *info;
+@@ -4824,6 +4858,9 @@ static int rockchip_pinctrl_probe(struct platform_device *pdev)
+ 	/* try to find the optional reference to the ioc1 syscon */
+ 	info->regmap_ioc1 = syscon_regmap_lookup_by_phandle_optional(np, "rockchip,ioc1");
+ 
++	if (ctrl->type == RK3308)
++		rk3308_io_voltage_domains(info);
++
+ 	if (ctrl->type == RK3308) {
+ 		ret = rk3308_soc_data_init(info);
+ 		if (ret)
+-- 
+2.47.3
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
