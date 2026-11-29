@@ -2,81 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F79E606A31C
-	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 07:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC9A606A31C
+	for <linux-rockchip@archiver.kernel.org>; Sun, 29 Nov 2026 09:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MN73RbLu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WJQOilou
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SlfuqTgm;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZPEUIC7Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Subject:Cc:To:From:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UUtCmHnyLeYO1jTpDXkmHCgyUAH0AknqGaBfcvs4Jx4=; b=MN73RbLuzaPPprpfpP/cYr4pSk
-	h8le9koeg1qkmjupTHH/mRX703UoX8uuQb71YbbyhR4xi4joZiMQH7ZGH78gcP6aUfRxR6qBmhs3m
-	ZMXfWdvE2lDZWrDyubEaDISZBcTfHJSx4vspdZLFb9/c4EQMqK0uDY5ZqN5toK+iYLH3SnBY1B/s0
-	wFPdZo2hN76iSmE9qxUPw2HA51jKtIJi4MCqUNpRU+CPLTKhNCHSS2VXkN7u1ywAcZpHOAThx2UAL
-	QzddQfbQV1LIyl8FK2bopLoVVviI5pU/g1VKGK475mhxzEXmNJYDeQJlXBTptjWmJn7pigEwEiMor
-	iPji9g8Q==;
+	bh=dovWNDvXsLOq2PXduzFPLdhvmwlHODweIRP3hbVoE/s=; b=SlfuqTgmjzZ3tR+sBzJrstbg69
+	ws/XvhKAh1SStoKMqmB5HsIz3ijrwjU4YeBss2gMqDNc30m3GwFhgwAmQUalZYiJ0EJ6nH2byhbQS
+	H5aOOjNZDKy3v3NLvszriV3/tQp63E2uishI96Ojkuv2cEhdoeH2+n7+yHXMQwS1XoXzjnyxnjpYi
+	3srzj6OcFU21rd0DScXby/ipab7n95aFjpdXdKsiWjOs/ZzDbsEk3vxMAfR/Ng3JTiyk/2dzi7K8y
+	R4Ysdfd9KrIFROd7aXcmsl5+cxf3hvtrAJrbzk9+81Goro/p1fVsPHKIUAFz4q6lZqk34EfyN94QS
+	oI1mSM0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZ7I-00000001dol-0dDs;
-	Sun, 29 Nov 2026 07:14:32 +0000
-Received: from out162-62-58-211.mail.qq.com ([162.62.58.211])
+	id 1xXazj-00000001j6i-0m0b;
+	Sun, 29 Nov 2026 09:14:51 +0000
+Received: from xmbghk7.mail.qq.com ([43.163.128.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZ76-00000001dg1-2yG3;
-	Sun, 29 Nov 2026 07:14:22 +0000
+	id 1xXaze-00000001j6L-1zQ3;
+	Sun, 29 Nov 2026 09:14:48 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795936456; bh=gXml6NWKtz+O5KupH39/0iTiN7o2XelyyosnFgNWACQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJQOilouR7+1j4LAA/JjQHBXciiU9obi8W7Sh7Lgy+GaM6KOrlBbw/fAThDAlAtZ5
-	 //4eRqCnmXFFOEaFtjJ6LZLxXmunGPhMwVX2lRZ+XcPKiIzBg8pKGIFHGNkGh+JcDm
-	 AjwFXM9s3i9JZAWPRrhJaAagc8a2rbin2ZrHlrNw=
-Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
-X-QQ-mid: xmsmtpt1795936452t3q75q042
-Message-ID: <tencent_6C8F4D1FC13C132AAC5E8C52495606EEB208@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoel/+IxxE5kHVn9mQzvPlJZdcFN2UVLb7ptpTP+b0WUS9sv+C3Df
-	 3YAEApEaED8VeCnz9d+P+LZjQeKo+h+nl/M0uekomL4Cp2BoSIH/4UJ1BftiSqbo7DznyuhJIHA/
-	 cSLKlvwLx4NLnn55QFls5xye6AkF5J/aBfI2TBRuvoTs9QOgzE+sSuyRDvqsHFLn8LIsFzvAXz6A
-	 xPh+gDLhpaLHSduX+vFotwxFpd02a9FdU+bLFcKWGXAm1oNFbKAHiznF589bT/bkRJc/MZjjiuVQ
-	 NmmO2J+14qvEr27dr/5G1tapbsMrhovGl+J8j+iZGMtRbpKQe1qqeuBp1W7omO37Av9rNlbnTKu7
-	 MGfRtoTDSZR0L8OC9U4w9Szsm942PL4Dfl68ix2nMhl/TPvS1FwG1VJOJVw84FPzd80jdu51MkBQ
-	 +ESDxOyHmLAb8WybRTqiXVJa7AQ7H40sCV65RTV4Udi5hL4VE7JhvZ02kSIbT1OyANl05JMeX9YR
-	 IivlOMAtI+Dx8jER4v6fR/GLoZH6W5WFs2SO6nW7IibgdCkae6qRdarPEvbxU37+d2tb/oV9vSKd
-	 kWMGXjm5bu/kcTHMBBs9SSHWVtHqA2Npl9VCBgZfgzKX4C+biyS9pkkHVtRnZw5rmUwTemwtAyaW
-	 RwxkrlHzwqzJUJJQ1XEqHHEwXstJ44uDOTvHe+Ikut9FMRH9gICkkOu803dVDtJ9ptiBagX54aja
-	 uTc/rwMDIBhcOnIwUdS7LTiH4GlX4Qau9Mlv3FIjmGYXs7qj6gEIiGoz8ohTQx06JvMwq491xSQm
-	 9MQdlWUcbB02OCyrh4XrLMXYkjNDH4SLe6gR68gTpibVs304JpF1rTgUItRn1b9doHMzzJnoWHEO
-	 rF/ldegDn/316RxcF0XtrDqnjQHdnqXXBW8TA6Fao/IYGRKDj+sCqKiCUIS8EH8pnyP8O9Gc2cV9
-	 I0qRrKUMPdlzd2aSuDoAQJ573uHs2MLRNr+nIUAHfCMp4qNfnMWGCpVcvWzxm1pfY7HoIiN204lj
-	 F8C8AfNAmTq3e9iWd4UYKFGLO9RTpT9ldBvLJ9lFuCenvbz+6+uEQWGLc+r48R9Mfit6Vi5g==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+	t=1795943682; bh=t70d/sMMpTy+PU+1wuwu9Ojjk6yRCQECQP7+2cbTg0Y=;
+	h=From:To:Cc:Subject:Date;
+	b=ZPEUIC7ZDFCBEVf+4IKfS1aaXStSPZezA15P2ebWwrnYh9Q0TrS9+qWR57g+Jl3p8
+	 UpNYb81ahbQAB6pyIr5XYm2Vuz4l6gpgowyWNQxnB3EEQLPsFqwx0kTZYOLP8RJK5q
+	 rPLCy7Gs95HlrMDIUvOx5qt87QBkHkONL5fEjpcM=
+Received: from localhost.localdomain ([39.144.200.205])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 3A698087; Sun, 29 Nov 2026 17:14:38 +0800
+X-QQ-mid: xmsmtpt1795943678tfcbufs2j
+Message-ID: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgXIv+l/4jrtZr4LmRAxrdfSZVlqJgQNcudRzJTEY0IGvNevUnpT
+	 TUugiUZN+xZ2p0VaTVPkC0MHbXNJrXbGj1VmuQIolPqqE6a3uE+btwY98sF5wPgR7Mc4YnA1rp/j
+	 TKCs6nQHaWRSW8Xp1Mysq9n2QRU6hSgQCANgxa9Lcjw7OM/OBL7tMfFXJqpDcCjxJNtB9V2F/YA+
+	 YDX9BiqKNnOVViJ0X1aoyUm4XuHwwnGa2GdRRCIPApj5tzMRNZ7OIHbHmcmmwelU4VbKAizq7hMn
+	 v44OaumF40kBqqDDJ6AOcJX4popBPBZDzrTavFi4brzQ4n+HDAUyAOnf9aa1Q7AN1sMKTAzNxH4t
+	 uXNDjHGW845Plj9BxfTsxUX4mmrq1oOiOyC1h+bmntblCmEdGMnsXP8A5Bd6S7ZY0dwNxKVvQJTj
+	 f35mHZHdui1DcKXDlLaoQET4MnrXdbVQDMGTiHE+YFnbuugEl5R/NIboli3YzGRjTNWuqr1TVV0+
+	 rUT/3pZdDQ98IR7SKmBjw+ocBYVdx0MqADSsIGP5hbXhTgojD8VPniO45CMXmGfKg5n/RjjR5uEu
+	 eevvXfAEVB0AGGdJBHqdUBp/1YVWSu/Prgw/0Wm/x+kPoCveyvCfllNhK4kQ6t8WX6+OKZtgO8Tx
+	 r1s4MBSvSduRBjy+02SHYwG56zglWrCI+znL5DEu44xkjbADhavN7YhaPfGN6H67je9gdCzCcYzR
+	 UlXQaiUhzyZY5P1TKd0leahAi5f1gnMIdUnQmFY/5GM2tTLPt7c2valAOqgJl3b5JjGJ0c05/lsn
+	 xOx5Yq/D7OmCqFltCKSFWByfFlQcbKz696K4ewjLEXnpK7cYOYJ+CTBCTeVy+YoVgeykqg13CTsu
+	 KbkSclQ39VEFKpBs43Xf0NoxObmlzY0xCpFJs8wYZ3JcgedHgSDz1tDy6ZO/NloBBgQftv8cT+ZZ
+	 CVCYZozXs4vgSCLBTP3zjurcvZDP6XJ4O0jlk3VgSfZPzjcpRhlTAEpb+GlTIZ5eedfIHq9+2Cnh
+	 FSLLyvT0d+dZswpqNZ8eMo9084QS7jqFbQsbZIAA==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Abduwaris Nurmemet <daabu@qq.com>
 To: linux-rockchip@lists.infradead.org
 Cc: Heiko Stuebner <heiko@sntech.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: rockchip: fix SDIO WiFi on the Sakura Pi RK3308B
-Date: Sun, 29 Nov 2026 15:14:03 +0800
-X-OQ-MSGID: <20261129071403.4890-4-daabu@qq.com>
+	linux-kernel@vger.kernel.org,
+	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Subject: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+Date: Sun, 29 Nov 2026 17:14:38 +0800
+X-OQ-MSGID: <20261129091438.4421-1-daabu@qq.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
-References: <20261129071403.4890-1-daabu@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_231421_289015_82D6C489 
-X-CRM114-Status: GOOD (  10.43  )
+X-CRM114-CacheID: sfid-20261129_011446_856942_C79C5768 
+X-CRM114-Status: GOOD (  11.06  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,38 +92,65 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AP6255 (BCM43455) SDIO WiFi module is connected to I/O domain 4,
-which is supplied with 1.8V on this board.  Without describing that,
-the bus is left at 3.3V and either fails to enumerate (mmc2: error
--84) or only works at a very low clock.
+The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
+board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
+1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
 
-Describe the 1.8V domain in the pinctrl node so the Rockchip pinctrl
-driver programs it before the SDIO controller probes, and allow the
-bus to run at 50 MHz.
+Describe those rails on the io-domains node so that the rockchip-iodomain
+driver programs GRF_SOC_CON0 for the voltages the board actually uses,
+and add the matching vqmmc-supply to the SDIO controller.  Without this
+the SoC configures its SDIO pads for a 3.3 V I/O domain although the
+module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
+unreliable, and the card either fails to enumerate (mmc2: error -84) or
+only links up at a very low clock rate.
 
+The BCM43455 SDIO interface is limited to 50 MHz, so cap the bus at that
+rate instead of the 150 MHz default inherited from the SoC dtsi.
+
+Fixes: 79f2a1702441 ("arm64: dts: rockchip: add DTs for Sakura Pi RK3308B")
 Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v2:
+- Drop the custom io-1v8-domains property, DT binding and pinctrl driver
+  from v1.  Describe the I/O rails on the standard io-domains node and add
+  vqmmc-supply to the SDIO controller instead.
+- Cap the SDIO bus at 50 MHz, the maximum supported by the BCM43455.
+- Tested on a Sakura Pi RK3308B: rockchip-iodomain probes, mmc2
+  enumerates at 50 MHz and Wi-Fi associates, with no dmesg errors.
+
+ .../boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-index 3473db0..e0c1c8e 100644
+index 3473db0..9344f9b 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-@@ -135,6 +135,8 @@
- &pinctrl {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rtc_32k>;
-+	/* I/O domain 4 (SDIO) is supplied with 1.8V on this board */
-+	io-1v8-domains = <0x10>;
+@@ -183,16 +183,28 @@
+ 	status = "okay";
+ };
  
- 	bluetooth {
- 		bt_reg_on: bt-reg-on {
-@@ -193,6 +195,7 @@
++&io_domains {
++	vccio0-supply = <&vcc_io>;
++	vccio1-supply = <&vcc_io>;
++	vccio2-supply = <&vcc_io>;
++	vccio3-supply = <&vcc_1v8>;
++	vccio4-supply = <&vcc_1v8>;
++	vccio5-supply = <&vcc_io>;
++	status = "okay";
++};
++
+ &sdio {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	cap-sd-highspeed;
+ 	cap-sdio-irq;
+ 	keep-power-in-suspend;
++	max-frequency = <50000000>;
+ 	mmc-pwrseq = <&sdio_pwrseq>;
  	non-removable;
  	no-mmc;
  	no-sd;
-+	max-frequency = <50000000>;
++	vqmmc-supply = <&vcc_1v8>;
  	status = "okay";
  
  	brcmf: wifi@1 {
