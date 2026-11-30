@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F378A606A320
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D476E606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H11n01tr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LvnNi6DX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LDfapd4e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+/aSQyjsg7UIOtcIFQtoWAvsgjjmVcK+5RxTXL+svzo=; b=H11n01trbCwubKXqBPMH2DxotY
-	bSxUovwvX7lUMjfJMv+hxZB1kIO0adNjj/eOqLvU0RZM2dFapr/87lQeb47FPo05XcbRIdmIRw5h1
-	wyFp2WQaVXEAXtXBdHLOQimnOMSG6gf/vRq3k4g86Gn2oQdYygUvxjzHyhjmBFOQBCvrShRmkr1gk
-	PzjpjLEURHr9ODHV1p34dnTespOrex2XKYpOHlvPxbA6v5fOq3ocGEgxM7VggS22teQdqD+bJY/+a
-	JdwQJLH/gcpSnKzXv18uIaoKb+hLD9A4KUsbQyij3btWS8MobofsT8oUPhBbjxX8q6LccS90WO9Gi
-	vyj8oAjg==;
+	bh=7gIioj7AM06/AalV6aqmuxnETI+etXzias+lMFvYgN8=; b=LvnNi6DXogCHItQo8y7Jl4Wr3B
+	7nMn3XqxkjOjaDB08FWt18/A5h3FOc4hrtiFY6T0hqkI0qky8VQrb0nB+wPmKCq2vtg8d/1EKbQ5r
+	JukLY12Ty8BeU/QiWFjtwmdz2dXEYIrnwpZ5OpCWJrFZEp2H7zTEAa/wr1EB5fNX0osSLszPT2Nmh
+	ePhSzPwcqKhMjsVZ3yOG0APeFecighcw+BWCooIqee7qsE3mhCL6GTGZOGwfObEPSsNOf/eCAx/aP
+	ED6KMt1bDGp2tJkGReeS8b5VPmeB83W4EQaFWJ+pbmePK9wzkerH1FexLe3DnbL8rwUnEzwZZXAd6
+	4uvWv9tA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6AQ-00000005dIS-3i7x;
-	Mon, 30 Nov 2026 18:31:58 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xY6Au-00000005dgo-3XKO;
+	Mon, 30 Nov 2026 18:32:28 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69L-00000005cUj-11mP;
-	Mon, 30 Nov 2026 18:30:52 +0000
+	id 1xY69T-00000005cda-3xTA;
+	Mon, 30 Nov 2026 18:31:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063449;
-	bh=OrORXCAESSNybHGqkc0JvK40bHsTrwpOl88CDJg2wN8=;
+	s=mail; t=1796063458;
+	bh=3Qk4eIyMvp4oJc1OLOrg+l4qDk3DFdfD0dDgpZVibws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=diL0wXvAxYnpxTDaO+YVPecnfEd+T2RQZxEO0lywr2BvBaDpf//4Q7E88gBfZfm2m
-	 jEBoZ+WiW2n2GS19YLK2zL8MLDWYYypRCOOmObkgb2QKRkXfK9X1AEHqDH6Q5hWeCF
-	 yJRzYlSzwDd4I0lX1D4Hjt6eBd2sg8WNpBp0wLBiphQ61wV5qLxhEXgFTJBVlO5Wzu
-	 1FhAk3juePHJehXrb6iaBu8SX2UU0DippAj6+OtP94XuVbKB4CDf3d5+pVbXJxpthH
-	 J5y7MWB2qmt1fLvR68VjcErcXBb+ikr/LlykLD/636b9m7Qpfp0JTWEy9OG74Pt+X6
-	 O/cTxrC8wokCg==
+	b=LDfapd4exz3w2L1Syq4PoSLbLP7wfTmG4Cs3zj/xlCKvbYGNbncowJ/KijwVsaewL
+	 51FrfDKLMupcA2hWta+f+2eOu9JoY5aNrABc6iwjNM7DdoZMwROmcSjC6xd8BEzkOb
+	 Q2GioUzq8wWwziM2WX+0wL5P5w7MOxKAgKV9x1tjnR2tvSfb7Dy2EMlHXHE9V0NnH+
+	 ot3f9pXhHqrHaSwcO5vRMssS/0dXfjP0MHbMCpKy5iG+kDT19OF4ocJFaTTUiILLQZ
+	 LPBi/E6x2iAA2LB8kW5iE1brdhYc7EsPULCPQ7tB/XnLCIgcgIHiRFPsMZ/1N9iwjg
+	 zMYqk9p+kH1HQ==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 062E317E12EB;
-	Mon, 30 Nov 2026 19:30:46 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7C5BF17E14EB;
+	Mon, 30 Nov 2026 19:30:56 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Igor Velkov <iav@iav.lv>
+To: detlev.casanova@collabora.com,
+	ezequiel@vanguardiasur.com.ar,
+	mchehab@kernel.org,
+	Lukas Splavec <lukas.splavec@puresig.cz>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Diederik de Haas <diederik@cknow-tech.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+	heiko@sntech.de,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
-Date: Mon, 30 Nov 2026 13:29:38 -0500
-Message-ID: <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: rkvdec: Use dma_map_resource() to map RCB SRAM buffers
+Date: Mon, 30 Nov 2026 13:29:42 -0500
+Message-ID: <179606297686.348956.5926102746124580081.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+In-Reply-To: <20261114094916.28744-1-lukas.splavec@puresig.cz>
+References: <20261114094916.28744-1-lukas.splavec@puresig.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103051_468819_A53423FF 
-X-CRM114-Status: GOOD (  13.75  )
+X-CRM114-CacheID: sfid-20261130_103100_138871_C9E79150 
+X-CRM114-Status: UNSURE (   9.70  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,26 +89,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 30 Oct 2026 18:02:04 +0000, Igor Velkov wrote:
-> Since commit 6a846f7d72c7 ("media: rkvdec: Enable all clocks without
-> naming them") the clocks are fetched with devm_clk_bulk_get_all_enabled(),
-> which keeps them enabled from probe until unbind. rkvdec_runtime_suspend()
-> disables them on top of that, so their enable count never drops to zero
-> and the clock gates stay open while the decoder is idle.
-> 
-> On RK3399 this also breaks restore from hibernation when the boot kernel
-> has not enabled these clocks, for example with rkvdec built as a module:
-> the gates are closed when the restored kernel takes over, while it still
-> counts the clocks as enabled. Powering on the vdu power domain then finds
-> the count at 1 and leaves the gates closed, and the first QoS register
-> write of the domain never returns.
+On Sat, 14 Nov 2026 09:49:16 +0000, Lukas Splavec wrote:
+> rkvdec_allocate_rcb() uses the CPU virtual address of the SRAM buffer
+> as the decoder's IOVA and writes it into the IOMMU page table directly
+> with iommu_map(), bypassing the DMA API. Only the low 32 bits of that
+> address are used, which falls inside the IOVA range managed by the
+> allocator. The IOVA allocator does not know about this range and
+> considers it free. Under load it hands out the same IOVA to another
+> buffer, e.g. a capture buffer, whose mapping then fails:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Do not keep the clocks enabled from probe
-      commit: 3c51e909f29f03ef409e2a914f75da87938062ab
+[1/1] media: rkvdec: Use dma_map_resource() to map RCB SRAM buffers
+      commit: 7ed93fcd8a350df1264a30e3f22c811360c43906
 
 Best regards,
 -- 
