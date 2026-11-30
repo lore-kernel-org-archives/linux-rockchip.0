@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4C160A3808
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B2B60A2604
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cjEHLlGu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fed8AgWE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jreVhSLh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,60 +14,61 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dC9EwM9ol0Yguq+fbc26vsKf8xvKx3d2fFNL/bZEWeI=; b=cjEHLlGuXY31TJKBxrB5TNENF6
-	mDyvG5I99+vWdTg+Ese+78cAwqwnRmVdd2+yl65c5cPP88JFx0KW/pOE6FTM7Jex4ehnJhR/dPph1
-	oI41bCY+/VYNavMegxKFJeQge5A0pu9gpS+ImlPaYGlktufrramiNpfDEI9xkzv/3dUrZRjLe/2gQ
-	zqBjneOM/p0CqJEByIpUrmHKnWGtSbNFfdzjJS2r3W/UsZ06/0G+piKamWwEyMuA+ccb1GH4MNmpo
-	5ShH5iTEEMufLSknTOh0Dzei9OmtdWrVyik3NV87UaD3vIcLMgg45CCMKqKeNCM1mvp6JBPELh4KX
-	rDbJJVzQ==;
+	bh=aCDaW9BmRrI4tT8lt63fXpUCYPhvb5hK6N52Jvflc7k=; b=Fed8AgWEU1A1EvBG+LitZiitFS
+	89iZrRd+XrVg09msknyuPJ4L+SKegwACv8i3q4HJClH9PhCGyckP9Q4QNCwc+c2MgkiF0qWJepgLz
+	LJqCe2MSetssDVBhtAGbkIn3dN37FtZ93pWhoRWSWA+1ezbLKsoHvcucmU7e7BbDi+NdysAf0x1Lw
+	P4UxnAmFwbxHf257IPxxMa3kTM6PMOckhfVThyn8dBPfPix2qUULg++ImwKSau6mJVFd2W9y0ZGjr
+	+VIyhxgm659b+RRSsLxXdnyPwoODhid5kdyHAjrvyOOMEu/SuwRkS1TpF2gKAu/v8d01P7f0TE0tr
+	u8ANASmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69N-00000005cZ7-2SVW;
-	Mon, 30 Nov 2026 18:30:53 +0000
+	id 1xY69j-00000005ctG-2UrL;
+	Mon, 30 Nov 2026 18:31:15 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY68u-00000005cIS-3FX2;
-	Mon, 30 Nov 2026 18:30:33 +0000
+	id 1xY697-00000005cOZ-38Sx;
+	Mon, 30 Nov 2026 18:30:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063422;
-	bh=KordWpiEZxiYMAmfrNJYOUfwvH2vuQktTwBJDFCZU54=;
+	s=mail; t=1796063435;
+	bh=KadujsNWnn4c+zy5mSVVgS0tM/LiJzg9Y18AaWSsN/U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m9WFAUHpFy2L0yhF1cIpCfDC82akEX9IrSCOIRU5HmrCW2xy74nFNN7A1U/IvkvYJ
-	 o5Aw2vHWA+5dUjGMb/x0DwvOPlqGB/Gjb4HdiPud/kvgwmlYrEZLBXPXMvYECxEeUN
-	 DMJeacMRKmKngSEy0VLtyl+JvkP4ib0W4rfcdQfFhT6IgFBIRm4gV6oZEMjBE/7qZF
-	 WxaBDvGNC/QPL7v4saG9M99UgXw54+2vT5lgMlbBxfQJm+du+VGZNgzWc1HSMWxX0K
-	 lqPQgu4X/EDmyH0BfarNtnJa6Id0n1enjNCvocTpc989YBitg+OjrwYofZVRjco2fA
-	 SPYCJgZg4/Eog==
+	b=jreVhSLhFVqZSatrh6pLujkFfacWiYgNZW/7yLirAMvxJVJEUjtvkEA59rG+4fquI
+	 PPv25XNTFybOCmWVvisywdFfxw0UNocCTgFmyT04Yf5s08fbWvV3joiG/oxVvkNUby
+	 hGjgqRIdFAX9exW5UzmWz7eV/VtDtrveqcIpjwNHi++EsskoW91YMjOtCJ1w5+X08W
+	 3+pVMOrxo65nJBcGS8T2cYH5nR2Jnxk2Z6Wj5EBtEYGHULa76UG5zwZBd9GhdbSB8+
+	 O5V3IQF+USYY4PUUyIqdxCxWBrPcohe/i+Kv7rKbkfXidX+mFHUJSDXPkxU23ZcciD
+	 5GalLI0KdW3rA==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id F161817E09D8;
-	Mon, 30 Nov 2026 19:30:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DDD4617E0A61;
+	Mon, 30 Nov 2026 19:30:33 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Alex Kazinsky <a.kazinsky@ideco.ru>
+To: p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	heiko@sntech.de,
+	hverkuil@kernel.org,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
+	linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: Re: [PATCH v3] media: rkvdec: Handle interrupts without a current context
-Date: Mon, 30 Nov 2026 13:29:25 -0500
-Message-ID: <179606297687.348956.4377531584519999165.b4-ty@collabora.com>
+	kernel@collabora.com
+Subject: Re: [PATCH v9 0/4] media: verisilicon: Create AV1 helper library
+Date: Mon, 30 Nov 2026 13:29:31 -0500
+Message-ID: <179606297704.348956.8235403491770813728.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
-References: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
+In-Reply-To: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
+References: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103027_942205_7C0F5EBA 
-X-CRM114-Status: GOOD (  10.01  )
+X-CRM114-CacheID: sfid-20261130_103037_957485_754E8350 
+X-CRM114-Status: UNSURE (   9.50  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,23 +90,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 13 Nov 2026 14:24:52 +0400, Alex Kazinsky wrote:
-> The watchdog can finish the current job before the threaded IRQ handler
-> retrieves its context. In that case, v4l2_m2m_get_curr_priv() returns NULL,
-> but the variant IRQ handlers unconditionally dereference ctx->dev.
+On Wed, 25 Nov 2026 13:28:21 +0100, Benjamin Gaignard wrote:
+> Regroup all none hardware related AV1 functions into a helper library.
+> The goal is to avoid code duplication for future AV1 codecs.
 > 
-> Pass only the device pointer to the variant IRQ handlers, so they can
-> acknowledge interrupts without accessing the current context. Retrieve
-> the context inside rkvdec_job_finish() instead. In the IRQ path, this
-> happens only after successfully cancelling the watchdog, while the job
-> is still active.
+> Tested on rock 5b board Fluster score remains the same 204/241.
+> 
+> changes in v9:
+> - Split core changes and drivers changes
+> - Add V4L2_AV1_REF_FRAME_INVALID
+> - Rework checks in validate_av1_reference_index() to be sure that
+>   all values of ref_frame_idx[] are in the correct range.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Handle interrupts without a current context
-      commit: 16aeaa611a7af47426322dda56ef2ffd53932681
+[1/4] media: v4l2-ctrls: validate AV1 reference frame index
+      commit: fe3cf051968eb8b1f7bcd21d01184dd1ddc538cb
+[2/4] media: verisilicon: Use V4L2_AV1_PRIMARY_REF_NONE and V4L2_AV1_REF_FRAME_INVALID
+      commit: d15afc1af346f69c84864980c2325f5bc5735a19
+[3/4] media: verisilicon: AV1: Fix luma size
+      commit: 7459c0b007fe21cdbaa0b293fa7f984b6c6e220b
+[4/4] media: verisilicon: Create AV1 helper library
+      commit: 615f958f949398b4d209ab0e6046b169d70fb87a
 
 Best regards,
 -- 
