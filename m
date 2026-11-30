@@ -2,140 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C258606A32A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB4E606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 14:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bv21oPfc;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=kYDr6lYt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nFp7Sxuq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CUsF9EOTS9cJDrFCbPbCYsAR6RbgVIK1fEXbazxrjJY=; b=Bv21oPfcusimjm9PuIl9OYGX6S
-	Zbcvr7r61yrEPDWHn7felPSAHvzg1B2PU7RcVX0QYuBwae7tplZfPZJqsHO0MA7sDKkagRLI/pfUA
-	0q+ksmMksIUBDgC+8tsolqvajKuu+7/dRBTk0gTHqHtg+Rp413LWBQ52mFNM8fC8gi+oFaa2qdZrR
-	OynptqV91xO/3lTDFZ7Gdm6+kWJ/WDSu6hPe71hVL17aQ00Rb2hBo+xDzjAOD6byGilykudyLjZn6
-	IzINqVG7bT1UcYYyn2VL1zr0pQi6Ojk53ZfhlvaF+VClps1ejGLhI3msmiOnPNPiUb7GFUB1IhmkG
-	IH2MPhGg==;
+	bh=fuz7hju/pFPlmx9keGI/LJVz1vBNPZVrjgaWdeA+DHo=; b=nFp7Sxuqp1g2k71s9tndvXAQ16
+	Ln31N8cWunxE/DPcpap4dP2NMFqCKifyyID7x5K8WXdIpZK7acZlb5WuNKSm9AdYCpzokV/orJ7G8
+	fiqLXbiToHSIUSJd+CfxdY69icwTrVM4bWa+hDDNiyU+GAxQ6HnyZOYJKHqF6WzcnYmKWEon1l0ik
+	cHvBNacxKBcG5WD61XL+Hs2BqCg3sZoqNlx68NLnnUoE23sGIVEp6RLmz4RitC55/XUs+aum8XlBE
+	w0UMtm87jv0nMLildcf/kINfxEuXq+He3ghFwMtWlcDcsOLWkQM0GVSuS9rw66EzaNUkr03haTvBV
+	IfzkLJrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2IU-00000004ryh-0zqn;
-	Mon, 30 Nov 2026 14:24:02 +0000
-Received: from mail-westusazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d000::] helo=BYAPR05CU005.outbound.protection.outlook.com)
+	id 1xY2jK-00000004xek-20av;
+	Mon, 30 Nov 2026 14:51:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2IR-00000004rxd-36vD;
-	Mon, 30 Nov 2026 14:24:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D5S8W8E+IWhp3GjQVGcVceHDfE629M1uGiR9yIQc1Wy77p7TCNWDalup35tAL3rJGICIiuqGP6p/nZndMo0kZSwLJew+7sXo9h4evNnCw/chvV6qWrJCGS6Ju3QkQo2eaGLaNeIc3tj3uqKOb8V+afPECzhj5PjUFHABBA0vdk/EF0xlujcKzeKwitYv7sncKQ1tcXS4g8qf5pUnnHbQabBSkGr32aYQwbcc8jRag1VbMPUSFlJU7jbWWz7MTGxUgvIVMch9eeF+uAJ3BS9Cwzd3KJw88z1NSYT+TPIu7KU8omYGbyKLpFb2Gkd+sQx2jOtDPVvz2Q8GrtqsWFefSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
- b=XUkxDU1ML9PrPT93J1/mKslp8H6nNs11M9zXraWHgxcWLaVCMT4gc1X3ixTdWaIE6k4Z22YKN5VzCIgyCuW7Qxw7HhYjOKUMy+cd7FpZfaQ1jVGbrag86GVNE+Hz3oyD14Fa8bqzoklxhGkXcs8gFOd9xx8pqoOkcLZ3UukMzbSNdtGRJlxRLiy7m1MCqHDlCgzW8RY9QHHKpNAvgnZHQBUmFv1O5lbRRyimiwIbK5rfnWoSL4GLgK091Qd9X7vJRVF2fE9bjEo1K9S7FTmjCBTzy120qNBsmsGYE8HV2aykE30IzirP/Kf79W85dSONYIFe69KyE6Da3MWNHdDMUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
- b=kYDr6lYteBDb8fxo3MJg/JRspkmtwBVFL2C/wDu9sO2fAyf5IfGPYHXqKHnj0Yx+ytsVGGpX0R+rYvVJ6Ik0cP5TosqCD4LttmV2guHp/6Sfqru0IfE+YzNDR9egNQq+NyMNLFB54MSUjyP2sgzABlAi94eRh3Fv96z+r/nWdDJktfN5YKbmrXzz8AiIW2HfwtWT6XfXIazHevXon56tgvYLGUMXhVplMbXw7Ubntp6/8+byoHkuNKBO1KA23iEhCcI51G/utUYuhPu3DrU4N4an0dInQiu+HgdZuq6dB5+BZLs+7yacUE/xprEVL5Q78KjlT7fijnEP0LocYTOoeg==
-Received: from PH0PR19MB997338.namprd19.prod.outlook.com
- (2603:10b6:510:3b1::18) by PH9PR19MB682776.namprd19.prod.outlook.com
- (2603:10b6:510:3f2::23) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 14:23:51 +0000
-Received: from PH0PR19MB997338.namprd19.prod.outlook.com
- ([fe80::fd22:ee23:3e25:3172]) by PH0PR19MB997338.namprd19.prod.outlook.com
- ([fe80::fd22:ee23:3e25:3172%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 14:23:51 +0000
-Date: Mon, 30 Nov 2026 08:23:47 -0600
-From: Chris Morgan <macromorgan@hotmail.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Cunhao Lu <1579567540@qq.com>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	id 1xY2jI-00000004xdp-46Ox;
+	Mon, 30 Nov 2026 14:51:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 147826217E;
+	Mon, 30 Nov 2026 14:51:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7455B1F00897;
+	Mon, 30 Nov 2026 14:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796050303;
+	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RFK+z7hZuMt0nxMTWMaqWfpSz7oazcA6ScUWrpF75PmZwslpoYQ3CPYLPaU2VsfKH
+	 Hxv1P/ljSw7N/btsW++TKQ34+hralfh9kq7k2a3eIZwkY4F+uoqXRgMGq49e4hkocs
+	 IOQbYebgPY8keMyaMJo6R3+5PaAc3HGYqJTpZUF+9sAIe8fq8YG+M4C+e4TwOuzEYm
+	 OYgvWqaC67IffIeDmm8UPLVFW1elqCcM3xo/Nf42h7Fo/MEsNvwQSbjL9QxA7CwQ/N
+	 WmxLdcQ3nchBxGOCE86/G+8NgZPECYswjdXGCyObrMJTf54NtmMirjbtSkDq2W8Adm
+	 uiZxBAQ33q7vg==
+Date: Mon, 30 Nov 2026 14:51:38 +0000
+From: Lee Jones <lee@kernel.org>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Abraham <thomas.ab@samsung.com>,
+	Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel@collabora.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2 03/11] arm64: dts: rockchip: Fix USBDP ports for
- Indiedroid Nova
-Message-ID: <PH0PR19MB997338E3FCA12A3FA7A6065DABA54E2@PH0PR19MB997338.namprd19.prod.outlook.com>
-References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
- <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
-Content-Disposition: inline
-In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
-X-ClientProxiedBy: SA1P222CA0055.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:806:2c1::7) To PH0PR19MB997338.namprd19.prod.outlook.com
- (2603:10b6:510:3b1::18)
-X-Microsoft-Original-Message-ID: <aw2G8-ql-FefUnxK@wintermute.localhost.fail>
+	stable@vger.kernel.org
+Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
+ registering notifier
+Message-ID: <20261130145138.GB90630@joneslee-mac.roam.internal>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
+ <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR19MB997338:EE_|PH9PR19MB682776:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
-X-Microsoft-Antispam: BCL:0;ARA:14566002|8060799015|19110799012|25010399006|4140399003|25031999004|5072599009|23021999003|6090799003|41001999006|55001999006|24021099003|15080799012|37011999003|53005399003|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?mfboBfOtchbuFlzNueeKd0pxYKaY2TtYb7rYGyGwMgb7fzGGPXwwq4rIUOg7?=
- =?us-ascii?Q?hBhxWQW+/FeJ8EQQhKHslzN2QriNoenfVg9oqcMqOCa8TcRshLCyq6Xs3epN?=
- =?us-ascii?Q?RPjxVdpJeiyaGhUrl2S6thncTquiS6Ye6EAcBjjzpIY7n/8O2e+mvD/7S/oV?=
- =?us-ascii?Q?CVoLZbSG5WNvaDJGaL8e+Dj6nth1dMakSAS8HojXEogOhZbG9mfX/ciFXzmE?=
- =?us-ascii?Q?h5dNGYH2WwQwdEJnMxF8gmG5jV92s2g37un7DcKMND1UY1IzPAbinT0kC4ax?=
- =?us-ascii?Q?9LnuportFNaqycWf0r42Zj6Xno1zt3t+38SP17xaxp2mrPfLte2ogiZggiha?=
- =?us-ascii?Q?+Pi62+8ILzsATkBdX4jUlnEBmEBJTX9JcwiCW50oF7e815VQ67QYQ7DKRsNb?=
- =?us-ascii?Q?7Nb3bgXVex7xK8dUXUj24AfZRuPluZg4PURST5lGGG9mVfLVu7lbktofYutF?=
- =?us-ascii?Q?Ap0yEPJTZtoGyc2uttpBZ7AX0yn++zLXRWSMiaS6n+AdNZBIcK2Wuhdc5PZN?=
- =?us-ascii?Q?zN1/jvzJK94w3ZSpmtLyOdBXeo/et6RrM4orG1vnC4eZeFEfjdU0xD2QAfOv?=
- =?us-ascii?Q?n9S8BR3WxAgH4ciP1N6/Rwi3cBzUtTXxry7FLcETS4Etr5NJHS1vSl1w7C5G?=
- =?us-ascii?Q?XwxQ5v88EfaEC8xjMCdr5lGBqwJao3yu47MaMvIaByDxi1FJbbHr8JYyUOEV?=
- =?us-ascii?Q?WCUS2zFy61IasDKWAalfS9JNcJC1GEvNySD3QEZDSdI4bg7QDQaXlJS+X8Dj?=
- =?us-ascii?Q?5N8F3PaxAZQym5ZeCLf2Txplf8Frlwa+L7A01xVsowipEJ47GubUcjxVzWcC?=
- =?us-ascii?Q?nt7VfsB38nMKy+BOioHX1K2ZKxY2rBTtQaw2y/r9qW2UN1MZfKo9P5vy/ic8?=
- =?us-ascii?Q?VL1AxI56WwEFtmdUTmQCa8ETQhhmDS8MwvjMLjyiBs45r73ukxvnLEZnpA/s?=
- =?us-ascii?Q?U0Bu86LmNdXoacffkCQ7KFFSrdCx5LUaWKwnFTjLLHM6wtwWhKzaIQaur0U1?=
- =?us-ascii?Q?Rbb/c/JDqeAuDui6icqgKUFv5mi9H3jkkYRXQMHzut9NfxvZ92sOqjU+fsf3?=
- =?us-ascii?Q?F4zDVXX51Jt9r4rRCRnu/EmmhxiC3Q=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hzb1Qow3QTITyVwWW33bKGBwJ2OYYl409JbpQW2tkz1tI4q2S541RutMVYMX?=
- =?us-ascii?Q?cYphk5AKd6nsptwgVlFlXziGQebZ6P83l7NNyxyXxrdDAEd3c3Cya6J3q4vf?=
- =?us-ascii?Q?OSP9c8NSVAiqrw9BjmFG0tPUIme7WLILGwa09ea3w/sjkXe+H8TTNFRZcKIm?=
- =?us-ascii?Q?urEY5h2HbGpvjOV2m9jtSCwzjsXrgryFnd7M2efQxMdVi5z4LaNAGP/7gqmi?=
- =?us-ascii?Q?kdADQ847yI3J+TlJLj29zN8nIh0O3Vlaxr+P8+BBNqJFuDUSQNiHa29idyld?=
- =?us-ascii?Q?+uRpeDXo+6WlYoxh09yg54Bg/C2YJBu8/dbbKBvI/WJMlnnpnWlk7zjzUEcF?=
- =?us-ascii?Q?hLsas9nJgef8LW0oSM2PLH+bnuPY72R+sngsmj9V7QiI1xxDZx2hSIM7rQdi?=
- =?us-ascii?Q?ha7z+EOM6sG2hP6AJp/uaUZjnMmqTBwKx+ovdWWtHL2/J52uvV7fQ1b+Mp4/?=
- =?us-ascii?Q?v+1AifjOvGlQ5f+0X0HHfIJrz09sAi+JX3bW5PBYu71PKSR7+FCeXYFe4N1C?=
- =?us-ascii?Q?QDSPQfmqzxj7GU93WRZl3hXNuzSmF7sIGGMhwsIWiFvP9kiwVC/n9QK6Brdl?=
- =?us-ascii?Q?WoufbJ7upwi8EbvvNuTrilM1UAZnWY7hoQH+8ie/eAtUt6ghQPiqZYYc1Fs/?=
- =?us-ascii?Q?SakB84FNZLhuRatxlmngHBybDLuVwL0FwJf9NptHtyTVIhbJRzTw9wYrUhjI?=
- =?us-ascii?Q?NaVFC4aBj5o+W/puzJU6cKVnofile4XQVAFISO+9BVsXKwtUvi452OngLFK6?=
- =?us-ascii?Q?oeqVRKlQ+8uwgCCxwp4lnk/rk/GxbNgj80xzctWeJPJ1Gb+NTTBjkTppo6LI?=
- =?us-ascii?Q?dBBsd+M5TCC0uPkiwdULz3M2hfvneQXlaTfBIF4k8n6FOAqGwZqa2JTZc2Y9?=
- =?us-ascii?Q?3gPK6fkNHFC+7k/vGLb/XY6iRshwKVI5W8wD+is5nPRUOhl4l5xvfpDlL3Yc?=
- =?us-ascii?Q?k++sgNnClbZ1PGhJ5VuHAMtsWZ/jYbtczEmvkOXABRXfnEO/PdWfKFZM7HUi?=
- =?us-ascii?Q?DFJaEPYKlWo+EsdOA+T+c8jyxVbfYOPZETYs+kwW3qvKOF7v4fKtARqqiM4U?=
- =?us-ascii?Q?4aB6kDd+v3SMrzCSLhB/SFeMbLhdLzFycAEFuuwid/NoLcOdSj99xTwGy8zp?=
- =?us-ascii?Q?cTeAttaKfkuYnkbV2WtX7iWMpVAhYhH4bTITVp7KwVxwLuYDGGHUotbI+fUF?=
- =?us-ascii?Q?NJIRKcmD5NG+HkMkCE6WcRDF5Lrke3zGnSlmbylnlaejHMLEuj0F1/nfNnAa?=
- =?us-ascii?Q?/5UF85SBB3q3SsZEKLqx16sd3q+qDIjqGTRQwaysQagbEeTYhL3fRfXger3o?=
- =?us-ascii?Q?fCFF+q3ubLWqPFz0lFqzczqHgeAXZY8I9hFV1yR+M7dNIqc/Ye5G1BoKJBOM?=
- =?us-ascii?Q?/GszBrIUlt9OczbfcpIrLHJEprer?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR19MB997338.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:23:51.2809
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR19MB682776
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_062359_787146_C0612F12 
-X-CRM114-Status: GOOD (  17.73  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,96 +72,103 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 11:51:40AM +0100, Sebastian Reichel wrote:
-> Fix the USBDP PHY ports description for the Indiedroid Nova, so that it
-> follows the documented ABI. The current binding confuses endpoints with
-> ports and makes no sense at all.
-> 
-> While at it drop the rockchip,dp-lane-mux property, which makes no sense
-> for USB-C as the DP lanes are routed dynamically based on negotiation
-> via the USB-PD protocol.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 7230cdc1fc3c ("arm64: dts: rockchip: Enable USB-C DP Alt for Indiedroid Nova")
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> ---
->  .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  | 31 +++++++++++++++-------
->  1 file changed, 21 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> index c775f82c0624..59b95461df57 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> @@ -1059,31 +1059,42 @@ &usbdp_phy0 {
->  	mode-switch;
->  	sbu1-dc-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
->  	sbu2-dc-gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
-> -	rockchip,dp-lane-mux = <2 3>;
->  	status = "okay";
->  
-> -	port {
-> +	ports {
->  		#address-cells = <1>;
->  		#size-cells = <0>;
->  
-> -		usbdp_phy0_ss_out: endpoint@0 {
-> +		port@0 {
->  			reg = <0>;
-> -			remote-endpoint = <&usbc0_ss>;
-> +
-> +			usbdp_phy0_ss_out: endpoint {
-> +				remote-endpoint = <&usbc0_ss>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_ss_in: endpoint@1 {
-> +		port@1 {
->  			reg = <1>;
-> -			remote-endpoint = <&usb_host0_xhci_ss>;
-> +
-> +			usbdp_phy0_ss_in: endpoint {
-> +				remote-endpoint = <&usb_host0_xhci_ss>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_dp_in: endpoint@2 {
-> +		port@2 {
->  			reg = <2>;
-> -			remote-endpoint = <&dp0_out_con>;
-> +
-> +			usbdp_phy0_dp_in: endpoint {
-> +				remote-endpoint = <&dp0_out_con>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_dp_out: endpoint@3 {
-> +		port@3 {
->  			reg = <3>;
-> -			remote-endpoint = <&usbc0_sbu>;
-> +
-> +			usbdp_phy0_dp_out: endpoint {
-> +				remote-endpoint = <&usbc0_sbu>;
-> +			};
->  		};
->  	};
->  };
-> 
-> -- 
-> 2.53.0
-> 
+On Sun, 29 Nov 2026, Heiko Stuebner wrote:
 
-Tested-by: Chris Morgan <macromorgan@hotmail.com>
+> Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=E4ische Normalzeit sc=
+hrieb Lee Jones:
+> > rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
+> > allocating cpuclk->rate_table, and on clk_register() failure frees
+> > cpuclk->rate_table before unregistering the notifier.  A concurrent
+> > parent rate change can therefore observe a NULL rate_table while
+> > rate_count is already non-zero, or dereference the freed rate_table
+> > before clk_notifier_unregister() completes.
+> > =
+
+> > Allocate and populate cpuclk->rate_table before calling
+> > clk_notifier_register(), and reverse the error-path teardown so the
+> > notifier is unregistered before cpuclk->rate_table is freed.
+> > =
+
+> > Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
+> > Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245=
+ccd06
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
+> >  1 file changed, 13 insertions(+), 13 deletions(-)
+> > =
+
+> > diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-=
+cpu.c
+> > index eb6b8b878e4d..27d5b6f6987d 100644
+> > --- a/drivers/clk/rockchip/clk-cpu.c
+> > +++ b/drivers/clk/rockchip/clk-cpu.c
+> > @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const ch=
+ar *name,
+> >  		goto free_alt_parent;
+> >  	}
+> >  =
+
+> > -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> > -	if (ret) {
+> > -		pr_err("%s: failed to register clock notifier for %s\n",
+> > -				__func__, name);
+> > -		goto free_alt_parent;
+> > -	}
+> > -
+> >  	if (nrates > 0) {
+> > -		cpuclk->rate_count =3D nrates;
+> >  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
+> >  						   GFP_KERNEL);
+> >  		if (!cpuclk->rate_table) {
+> >  			ret =3D -ENOMEM;
+> > -			goto unregister_notifier;
+> > +			goto free_alt_parent;
+> >  		}
+> > +		cpuclk->rate_count =3D nrates;
+> > +	}
+> > +
+> > +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> > +	if (ret) {
+> > +		pr_err("%s: failed to register clock notifier for %s\n",
+> > +		       __func__, name);
+> > +		goto free_rate_table;
+> >  	}
+> >  =
+
+> >  	cclk =3D clk_register(NULL, &cpuclk->hw);
+> >  	if (IS_ERR(cclk)) {
+> > -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
+> > +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
+> >  		ret =3D PTR_ERR(cclk);
+> > -		goto free_rate_table;
+> > +		goto unregister_notifier;
+> >  	}
+> >  =
+
+> >  	return cclk;
+> =
+
+> nothing against this patch, but it's interesting that sashiko did not
+> notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+> pattern?
+
+I have 59 clk fixes to work my way through.  Perhaps it's one of those?
+
+-- =
+
+Lee Jones
 
 _______________________________________________
 Linux-rockchip mailing list
