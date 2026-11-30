@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CA1606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BCF606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E6ErcHyJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hIFAMUUt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vXRcJ4yt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NIc/R2al
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ve5L+FCvQBwX1sntd2mP5VW1a/duRiKKBwjJqdQDO7Y=; b=E6ErcHyJ60yEmhKshJpugThsuK
-	l8eRpmnJvP2kG5Ba2Zd78EXeZgj0Jb0sudFXHPYx25yGnPoTrk2GcYZHQuvbpGMqPWt/mukN+nrOt
-	o8YYS3IBnuUB9gYB+iDj8q/YKHjCnFugZgwbhyII+RZez9au3iY2LEbQ3mVwrRVuey+Wpr8vRUSfe
-	8EgK+1frrVmEtiz7yKhpBJ3puPD9qWEiZHKWQbBedvKn4rYjmiVMTFt1HbMlGrcNLGe/0D9Yh7ocF
-	5hDQWm+qKSvESdMErCm8Ct6tIntUBuX6d72f7c07zd0irE/RiVzZk+2WAEeJwotXvtjEak1vHdGdD
-	F1eaAz0w==;
+	bh=uNQjDJ3GdU5Q7ct3An6V4IFjAqO1szB67MhMYjxC3TU=; b=vXRcJ4ytxRM5eCvgzb5B0HfjQj
+	TvldCl/F/04gsjsnyjL9vQ3PSNwcph8YgLPlDnLuc5cOh8359cARMMRR45UYqvNB6XAXW+JTH8jUn
+	1G3FThZIaP8y5WCrxmspMzh3W9+BYYvgOEexBJaOT7DE2dx2m48hjRYJzTh0Y21ykPpBj0d/lXTte
+	WJunLooCAEpmXvvVc7l0vmqEcW/oN5UY7OX3EjG+BWdXVS8J47sd54K99SVzw/QuORYgLBIdOpRIM
+	3jLbmCvDNlgrKPxaaQbL8DFYmUk+gXXdFPupSIwMBInLdM4/xts9xLw+WiKNTgXTFp9AJn43lu8Xt
+	huUmRehQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzyC-00000004PZv-1vqA;
-	Mon, 30 Nov 2026 11:54:56 +0000
-Received: from mail-m1602365380.xmail.ntesmail.com ([160.236.53.80])
+	id 1xXzyG-00000004PfR-32Gi;
+	Mon, 30 Nov 2026 11:55:00 +0000
+Received: from mail-m81211.xmail.ntesmail.com ([156.224.81.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzwP-00000004OBr-18FK;
-	Mon, 30 Nov 2026 11:53:06 +0000
+	id 1xXzwQ-00000004ODP-2yrU;
+	Mon, 30 Nov 2026 11:53:08 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e5d;
-	Mon, 30 Nov 2026 19:53:00 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e60;
+	Mon, 30 Nov 2026 19:53:02 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -63,27 +63,27 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 14/20] drm/rockchip: analogix_dp: Unbind bridge when connector init fails
-Date: Mon, 30 Nov 2026 19:51:46 +0800
-Message-Id: <20261130115152.1797928-15-damon.ding@rock-chips.com>
+Subject: [PATCH v8 15/20] drm/exynos: exynos_dp: Unbind bridge when connector init fails
+Date: Mon, 30 Nov 2026 19:51:47 +0800
+Message-Id: <20261130115152.1797928-16-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa22c4d1c6203a8kunm7cbe3259a5188a
+X-HM-Tid: 0aa22c4d215703a8kunm7cbe3259a5188f
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMaVkhITUMYThhJS0hMSVYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSk4dVh5LSEwaGktJSU9IQ1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=hIFAMUUtYXHwj5qT3kYnv8IAS2TX2Wlk6uJEz+F4/EJP4WXITe8aAlU0wmlfrRWXDXRlV7vJkwiCEzufXge6wbroF7JxvPirYeajossfYK/ZeP41dU93RzoKSLWuuaOl1E38xuh9eBfwiUwQzw4MmL1x7IDPi/D0pywJrwxmmck=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=8wdlz0LG+mt5/jNeMcYINGDfpLpelVy5XiXlc9r/roo=;
+	b=NIc/R2al4GIrLQbfdGLdDmv/uFrTyJiUMMZxwCmWaYno2/JhdZ0Ykgzt1NskvnQaBdQltn2EbFRaknK8TKzmhoea6jg5c6hK19jcrg17KHwChZleZ0K9nmQb/jgT9lH+bw0QtzPcQfYntQoq2n1kWs+sqyX1ON4znAnUfNEt0is=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=p4zmPdPsDeiWHAtXZWhH+tPhJrTy6vvnSAwhPV5ND4Q=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_035305_587674_F5161713 
-X-CRM114-Status: UNSURE (   9.59  )
+X-CRM114-CacheID: sfid-20261130_035307_029619_DB0EC22C 
+X-CRM114-Status: UNSURE (   9.55  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -105,15 +105,15 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The rockchip_dp_bind() returns without unwinding analogix_dp_bind()
-when drm_bridge_connector_init() fails.  The aux device registered by
+The exynos_dp_bind() returns without unwinding analogix_dp_bind() when
+drm_bridge_connector_init() fails.  The aux device registered by
 analogix_dp_bind() is then left behind with a dangling drm_dev
 pointer, which could be accessed on later AUX transfers.
 
 Call analogix_dp_unbind() in the error path to release the aux device.
 
 Fixes: 99a49ff5ef7a ("drm/bridge: analogix_dp: Apply drm_bridge_connector helper")
-Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
@@ -124,19 +124,19 @@ Changes in v6:
 Changes in v7:
 - Add Fixes tag.
 ---
- drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 1 +
+ drivers/gpu/drm/exynos/exynos_dp.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-index 635146746b42..39eca3ec7160 100644
---- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-@@ -419,6 +419,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
+diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
+index 572e261e09da..86dc53014fff 100644
+--- a/drivers/gpu/drm/exynos/exynos_dp.c
++++ b/drivers/gpu/drm/exynos/exynos_dp.c
+@@ -121,6 +121,7 @@ static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
  	if (IS_ERR(connector)) {
  		ret = PTR_ERR(connector);
  		dev_err(dp->dev, "Failed to initialize bridge_connector\n");
 +		analogix_dp_unbind(dp->adp);
- 		goto err_cleanup_encoder;
+ 		return ret;
  	}
  
 -- 
