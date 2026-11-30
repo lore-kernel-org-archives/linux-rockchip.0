@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B01D606A329
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 13:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FA6606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 13:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xU9vEOqJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WF4MDOcR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Flt5x3Hg;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E3ZIWqis
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nXCkTP4Id1vBLWDcuTmv4WIfWlHYP39npfP9SWWH6S0=; b=xU9vEOqJZDG2U+hiS+IE2HKWQ2
-	0eG9Coe+2T5sicdge5gV8b+we7WEaK58ChLsQXrPZwy2cxgbG3O+luT8ETpIV8NHCbaAwBPIaZiV6
-	LsoDSS6tTxfMBJFqTgVQQB7uuhB/bY3ilvQhqExtNp3bk8djpwQcW7srpQAr0rIwkQzZHbNGupWCe
-	3f3exE2Or9W4p41ApP7E8o0703iSZOPKK+3PBIkx7t3FxGnnLeBa0jXcsW0hidXYSWvFJPukXW/xi
-	4vr4lBMC0+8FPYXary/e+QrzmdnZaN2t9QuOlSQ7QnZWLk+o3bSN2clAi5W3wEcWlW43XmnLjELsT
-	lHCWDlIg==;
+	bh=tf3zj+7iVRr7uBQKO/r+x9f/PnB17iJaOthFLPH7/H0=; b=Flt5x3HgAEITQ18Q0bQCQQAU5E
+	e0kTcgg+2Jt68O41hSvS4qXMIQY8btBWuGZHEzfI0YYPjrEpbEj9LzmJFLbpk3+2Fbe7ncj/75MVI
+	RmBzsn2Z5omC1oxaHrN9rSHgbWOKSfKF32u7t1UX2krSfoYLRmGOJz4XFHpkFTswhD66P0EseP2hL
+	QNgUnPZfpUbY9LpfCiqjC2egJR4Qjqnpyuooa4Jza7pXCW/FAVR128zFCaWDa41zJAKiy2cFqik90
+	haAq0oI0wAB1GPsXnJuplw+TJ8Bj58PPP/YKWzzz/ikVIVYCCHJ+OEkhmZHITbboow8hbvof0pFzL
+	XUBVkXXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Ca-00000004eL5-1c2B;
-	Mon, 30 Nov 2026 13:13:52 +0000
-Received: from m16.mail.163.com ([117.135.210.4])
+	id 1xY1Dy-00000004fBZ-3AYs;
+	Mon, 30 Nov 2026 13:15:18 +0000
+Received: from m16.mail.163.com ([220.197.31.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1CR-00000004eAy-2fvs;
-	Mon, 30 Nov 2026 13:13:46 +0000
+	id 1xY1DB-00000004ehy-2ZBk;
+	Mon, 30 Nov 2026 13:14:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4b
-	aTcUJ2MLZ1othXnYsAMFelh2PzwO+Y5CWnuxSR+xI=; b=WF4MDOcRK+ZGemIkfh
-	X3X9KexPTiq0ToWDK5MHEQRkZeBxio1qUjyPaGnJpLGZ1ewRDqDkN+Lt/jJ6qdAw
-	LDts6tL4+CqIBpFgwjqc7lvL+PqtqUTDVMwgYmut00TOBeAJo74lW5tGxYELA64S
-	TxUMH0A22WIvDMA4eYAto9YPA=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Uv
+	/jHOQ3u93DN2WpUYFli7+MD4nNIY7DLqJx2GSwqW4=; b=E3ZIWqiseN9paDjoEG
+	BnTjt9AJLzSk13yWe4bINnlzHcPupP10iPyYQ69a61BoKSXWyJvdrUSrMAVuKWTv
+	1i3Un1ZLqJtNv7wtBSs+477Z/dhekUDD84g34FGnmKxzE5Oew3w+sxyV4fIcGerz
+	QJ3p/Dq8e1ML3EgBM7O0ZFDNM=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wCHjpdkdg1ruHF3Kg--.58003S2;
-	Mon, 30 Nov 2026 21:13:09 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBXNxOcdg1r9yBqLQ--.3880S2;
+	Mon, 30 Nov 2026 21:14:05 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
 To: vkoul@kernel.org
 Cc: neil.armstrong@linaro.org,
@@ -47,21 +47,21 @@ Cc: neil.armstrong@linaro.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH] phy: rockchip: inno-hdmi: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:13:07 +0800
-Message-ID: <20261130131307.80770-1-hppiscas@163.com>
+Subject: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:14:02 +0800
+Message-ID: <20261130131402.81012-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wCHjpdkdg1ruHF3Kg--.58003S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4DZFyfGF1kWrWUZFy7KFg_yoWktFgE9a
-	1vqr1UXa1v9ry3Gw1UZFyxurWvk3Z8WF17Ga1DtF93Aw1xZ39aqFZ5W3WrZr9rGa17GFyv
-	g392vF17ury7tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRR3kZDUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QXUnWsNdmXE9gAA3m
+X-CM-TRANSID: _____wBXNxOcdg1r9yBqLQ--.3880S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrKF48Kw48ZFWDGr13Kw1fCrg_yoW8JF1rpF
+	Zaka4DJrn7KrWUXF4qyFyrCFWFqws2qrW2yr4ft3Wa9F9rCF9a9as29FZrXF9rtrs7Ar43
+	K3s5Ka4xAFWUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R3iq2sNdp3N7gAA3X
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_051344_898505_E88CC22E 
-X-CRM114-Status: UNSURE (   7.62  )
+X-CRM114-CacheID: sfid-20261130_051430_188534_757C2097 
+X-CRM114-Status: UNSURE (   7.99  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -84,9 +84,9 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-phy-rockchip-inno-hdmi.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but PHY_ROCKCHIP_INNO_HDMI does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
+phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
+select REGMAP_MMIO. The driver can therefore be enabled without the
 required register-transport implementation and fail to build.
 
 Select REGMAP_MMIO so the backend is enabled at the linkage level
@@ -95,7 +95,7 @@ pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 53706a116863 ("phy: add Rockchip Innosilicon hdmi phy")
+Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
@@ -104,17 +104,17 @@ AI assistance: gpt 5 (patch preparation and review).
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
-index 39759bb..c849c04 100644
+index 39759bb..0b9be5a 100644
 --- a/drivers/phy/rockchip/Kconfig
 +++ b/drivers/phy/rockchip/Kconfig
-@@ -34,6 +34,7 @@ config PHY_ROCKCHIP_INNO_HDMI
- 	depends on COMMON_CLK
- 	depends on HAS_IOMEM
+@@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
+ 	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
  	select GENERIC_PHY
+ 	select GENERIC_PHY_MIPI_DPHY
 +	select REGMAP_MMIO
  	help
- 	  Enable this to support the Rockchip Innosilicon HDMI PHY.
- 
+ 	  Enable this to support the Rockchip MIPI DCPHY with
+ 	  Samsung IP block.
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
