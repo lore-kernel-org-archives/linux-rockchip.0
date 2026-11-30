@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF940606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D3E606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HGwUhZOZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y7OZ23FS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,30 +13,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=C0A5S/XZKkXvjao1f/lZuaNDC4L65SeQNi7Iu6BgdLM=; b=HGwUhZOZiZ+O/aJgYFuqxyNiBj
-	wwhApWJneB9CxtxTrVzb/ZPNpKDyyG8WBZwhmFZ5vHFgaurelq6yD94mwYWA4pwwCCMyv5V4lHXbx
-	yTy4YhWMtBJz998dohL9DSWSy/t1qmjfAfAwvZ1zuwmygyNi6CoGW+Dhh/zw12iqTA2WxQB083toc
-	Y1bbRAcKBIxzJXAc/k+Zyw99Z2kXRbTP25j6Sj+6Uau7nGovjUZHtyKO7JYYfgnuyItvccar+ZO4t
-	gbLmnAQPE2akNGOgXtGyawZL3CQVT2XRQMAjJB4GxMKLf5XuEQFupKCBIkZmZ+6D00LEouZwnQ5PT
-	fiQkk0rg==;
+	bh=riMKnAZc6Ud+RI73dYOj+nTYgucQ1DMVi1ayMn2wrMw=; b=y7OZ23FSieuMIKLKIvfxYZfrt/
+	L2C1/rE/2eI4WvZWWk5w1FQ7oEGhOPA5GU7vQHt7JHKCdIgsPRJWu5mDZDg7VGBDJUTJVQiujafBR
+	FiUmuVry+1ZGqQCHhd+8t4JTWTNKPyKmNxhQxvm3Dx/ultTYmHTQEFZr7IQzVQpA507ZV+GOoFSNs
+	JKmt7SCYQXnQ0jJc8UaY2YlpBDP2nZ5DNHsQjLRhrFeHQ/M2hv/BHjl9trOf2qdJlxJPOWODNTrSH
+	w9W0/Xi0c00ZdLZ7ZNTavfY+Av7SCRImKD+ECgH58zx8O2wlDYRFOUAGEazunH07BNXQLUsDEC9F2
+	lRrcx5ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuTJ-00000003Lwl-1hb7;
+	id 1xXuTJ-00000003LxA-2NLr;
 	Mon, 30 Nov 2026 06:02:41 +0000
-Received: from c.mail.sonic.net ([64.142.111.80])
+Received: from d.mail.sonic.net ([64.142.111.50])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuSx-00000003Ll9-1w6B;
+	id 1xXuSx-00000003Ll8-2X8n;
 	Mon, 30 Nov 2026 06:02:20 +0000
 Received: from fred.murgatroid.com ([70.134.61.105])
 	(authenticated bits=0)
-	by c.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61tkf019390
+	by d.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61vpT000328
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Sun, 29 Nov 2026 22:01:56 -0800
+	Sun, 29 Nov 2026 22:01:57 -0800
 Received: from murgatroid.com (tare.dyn.murgatroid.com [10.0.1.21])
-	by fred.murgatroid.com (Postfix) with SMTP id B3FA72A6037E;
-	Sun, 29 Nov 2026 22:01:55 -0800 (PST)
-Received: (nullmailer pid 4049039 invoked by uid 1000);
-	Mon, 30 Nov 2026 06:01:55 -0000
+	by fred.murgatroid.com (Postfix) with SMTP id 6AB2A2A60349;
+	Sun, 29 Nov 2026 22:01:57 -0800 (PST)
+Received: (nullmailer pid 4049047 invoked by uid 1000);
+	Mon, 30 Nov 2026 06:01:57 -0000
 From: Christopher Hoover <ch@murgatroid.com>
 To: Heiko Stuebner <heiko@sntech.de>,
         Daniel Lezcano <daniel.lezcano@kernel.org>,
@@ -48,22 +48,21 @@ Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
         devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         linux-rockchip@lists.infradead.org,
         Christopher Hoover <ch@murgatroid.com>
-Subject: [PATCH 1/4] dt-bindings: rockchip-thermal: Add RK3308 compatible
-Date: Sun, 29 Nov 2026 22:01:44 -0800
-Message-ID: <20261130060147.4048953-2-ch@murgatroid.com>
+Subject: [PATCH 3/4] arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
+Date: Sun, 29 Nov 2026 22:01:46 -0800
+Message-ID: <20261130060147.4048953-4-ch@murgatroid.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
 References: <20261130060147.4048953-1-ch@murgatroid.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Sonic-CAuth: UmFuZG9tSVavo/5UNn+fS4VjXxEbaLRE/x8ESKSLTcnROnY2Q4qkuhBgR9Mh+/ZGnAVZEDECz/PLZSYNpIuqlPjVjXdGTKIFT2e6F3zO9M0=
-X-Sonic-ID: C;OoL5i4Ps8RGo86V9W/3N/Q== M;PLQVjIPs8RGo86V9W/3N/Q==
+X-Sonic-CAuth: UmFuZG9tSVaXLUtHCaCnTov/VLvcYopfOUcwDpcEmnvsSIh4tVpbbT23NcTl/JfUkHYLtqJa4gLjCtIVI90CLBv3P+1KZeHsvou78o2Z7co=
+X-Sonic-ID: C;ZKz0jIPs8RGRyoDlbBew7g== M;LvkKjYPs8RGRyoDlbBew7g==
 X-Sonic-Spam-Details: not scanned (too big) by cerberusd
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_220219_506413_D8AD53E7 
-X-CRM114-Status: UNSURE (   9.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261129_220219_653243_001ADB66 
+X-CRM114-Status: GOOD (  11.30  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,28 +82,107 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3308 has a TSADC with two channels, compatible with the RK3328
-TSADC apart from the channel count.  It needs no GRF.
+The RK3308 TSADC has two channels: channel 0 senses the logic domain,
+channel 1 the CPU.
 
-Add the rockchip,rk3308-tsadc compatible.
+Add the TSADC node, disabled, with the hardware shutdown at 120 C, and
+thermal zones for both channels: the CPU zone throttles cpu0 from 85 C
+and is critical at 115 C, the logic zone is critical at 115 C.  The
+values follow the Rockchip vendor kernel.
 
 Signed-off-by: Christopher Hoover <ch@murgatroid.com>
 ---
- Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/rockchip/rk3308.dtsi | 70 ++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-index 9fa5c4c49..f623f1fd8 100644
---- a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-@@ -17,6 +17,7 @@ properties:
-       - rockchip,px30-tsadc
-       - rockchip,rk3228-tsadc
-       - rockchip,rk3288-tsadc
-+      - rockchip,rk3308-tsadc
-       - rockchip,rk3328-tsadc
-       - rockchip,rk3368-tsadc
-       - rockchip,rk3399-tsadc
+diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+index 31c25de2d..91e58ccbb 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
+@@ -154,6 +154,57 @@ psci {
+ 		method = "smc";
+ 	};
+ 
++	thermal_zones: thermal-zones {
++		logic_thermal: logic-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&tsadc 0>;
++
++			trips {
++				logic_crit: logic-crit {
++					temperature = <115000>;
++					hysteresis = <2000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpu_thermal: cpu-thermal {
++			polling-delay-passive = <20>;
++			polling-delay = <1000>;
++			sustainable-power = <300>;
++			thermal-sensors = <&tsadc 1>;
++
++			trips {
++				threshold: trip-point-0 {
++					temperature = <70000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				target: trip-point-1 {
++					temperature = <85000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				cpu_crit: cpu-crit {
++					temperature = <115000>;
++					hysteresis = <2000>;
++					type = "critical";
++				};
++			};
++
++			cooling-maps {
++				map0 {
++					trip = <&target>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++					contribution = <4096>;
++				};
++			};
++		};
++	};
++
+ 	timer {
+ 		compatible = "arm,armv8-timer";
+ 		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>,
+@@ -561,6 +612,25 @@ saradc: saradc@ff1e0000 {
+ 		status = "disabled";
+ 	};
+ 
++	tsadc: tsadc@ff1f0000 {
++		compatible = "rockchip,rk3308-tsadc";
++		reg = <0x0 0xff1f0000 0x0 0x100>;
++		interrupts = <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>;
++		assigned-clocks = <&cru SCLK_TSADC>;
++		assigned-clock-rates = <50000>;
++		clocks = <&cru SCLK_TSADC>, <&cru PCLK_TSADC>;
++		clock-names = "tsadc", "apb_pclk";
++		resets = <&cru SRST_TSADC>;
++		reset-names = "tsadc-apb";
++		rockchip,hw-tshut-temp = <120000>;
++		pinctrl-names = "init", "default", "sleep";
++		pinctrl-0 = <&tsadc_otp_pin>;
++		pinctrl-1 = <&tsadc_otp_out>;
++		pinctrl-2 = <&tsadc_otp_pin>;
++		#thermal-sensor-cells = <1>;
++		status = "disabled";
++	};
++
+ 	otp: efuse@ff210000 {
+ 		compatible = "rockchip,rk3308-otp";
+ 		reg = <0x0 0xff210000 0x0 0x4000>;
 -- 
 2.53.0
 
