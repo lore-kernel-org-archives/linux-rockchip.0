@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5088606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03417606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:33:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d73iRUPX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dZQ0SUVv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gkNKgELy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Npock1GZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,62 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=naByx7IetbPw/2M34FTm3BIrMNiI3y1KiUq70NNKXTk=; b=d73iRUPX97Y7YqiLZrV8SDJnL5
-	tk8477QGyfk5mynvDQ2TaN8btfZfOXFgEqSbv/i/ssTnR9uYmTUgFiGPXQZDyr2CPATj0K9vKtL3V
-	YX7PPUnFFAsYoyVHztCvTa69kkRFY9J1wfhTYJezoj63le4NttA40xWbnN+KeNzA2uoQDjKuRVt00
-	BfPe0VGtvi/omCigBTNEfJ/RZs6JMKKXHEtVidGoIeCm4mnCv2FQNhut/OF/PxtJnz9RmPbd7lyDJ
-	UAxjJ6YV5vtMLD9cAadexzTgd/M+sXGB1jsfMkoOaklQClFZFLWb3kB/QQCQ3gclrty6W1SdZzvRJ
-	XAOQdtPw==;
+	bh=rnVtnxlXRl68ZyyzjvNixnFiP4HUbccju8k/8U9fuMo=; b=gkNKgELyhHsLakomwbsoBhGbqF
+	bT0dIfs027TWSR5vELQhLZjXtfoeqFaG7faHTLJ7SjKhl6MZCIw9AhW2qZSxlHQfrYBMCce9fx7xR
+	U8Ym3r6f7jGdLb+7O5KekAKX1P9tMujBVeZKUxkHPcjdN68rEyGaeTPp1ua9kavCMZinbV9PMZOyn
+	QTSl4+gBWuKgKMDiFOAFMh06fkSys5PL0fmJn9MUWVHHEXoovv7krjZtZlrpjaKoJ4Zks+XcxYU0S
+	ggz/AMMnll51qlE/7xcKKQf8ynJRVOi4nsY+7xFa7O8uWRsI4LOVsinzCPkkRF+52ONlZVZZvBOb7
+	dXtaFBuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6Br-00000005eMa-1Wus;
-	Mon, 30 Nov 2026 18:33:27 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xY6C8-00000005eZ9-2520;
+	Mon, 30 Nov 2026 18:33:44 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69l-00000005cu2-3iNz;
-	Mon, 30 Nov 2026 18:31:19 +0000
+	id 1xY69r-00000005cz1-49ba;
+	Mon, 30 Nov 2026 18:31:25 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063475;
-	bh=Nc55gS3kQiHh3antpg9TDeD8fsSRObLWZVgclM7vUZE=;
+	s=mail; t=1796063482;
+	bh=MbnYj4aeeFIvNDqVv4mbKwyLFdIR1NbL+uvfp352hys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dZQ0SUVvZ6K+k9PasBgikuUA1qK5uPXOB1VTyO7esNih+3X4aAGoKwYQjt2I16HMx
-	 Ss1qhQnl9d3JaiIHVJPlTMIHwfYWQfTX6W0F3VuDZf7CkTNHb96EevjeCIYMqHS90O
-	 P5pP7/IuoZZu63clkb1lnRtulJUX0zRgp/agjg9/Clyyr2B+/GRZbybtdWUSkCWFFs
-	 3cypIuBY2AHMtYsMmIbA+/eynICOn/80oheJj8QP8aXrRjY4U/YJyBYesWFuLPnisI
-	 tR4pt7JhQwDwsnxGVOumBSUGIozeoveDHryC1cHbx0xOrZ9pwjqIYHBhoqY1lY8SHO
-	 rI9/RnqGOcKIg==
+	b=Npock1GZ1SodZOB5Ys2PjTIo7UzCcWOOzsgKBe8wAmGfwEik+HInuVMdiJs3/kXWe
+	 lq9ody+YA14Ov8Ut0aBxcTNrox7pqQHk2fsBlIBTxA0QBXWHl8lhrQ9gu652yAwVNr
+	 qRqZGIkXXW6+ukIivkWGbLvUMHqcUyY3gbmFWMem893hoN9L5oq9hhQbsngKIEyjyo
+	 iGmm3pYbum24OeZY4piGX9ANym2xtyZflDN2dVCHaT4LK3hk/kzZcGPKImQmrJoqR6
+	 BpLTbes4w/4AXENzBW53bRU6JBA0i+1Y5LoYmbLkSEjKbIka6iHGM4IVYkZMHgVIRz
+	 ggQGqPghqwFOA==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id CCF4117E005B;
-	Mon, 30 Nov 2026 19:31:13 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 808CE17E0A80;
+	Mon, 30 Nov 2026 19:31:20 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Sergei Khomenkov <shomenkow@gmail.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+To: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Hugues Fruchet <hugues.fruchet@foss.st.com>,
 	Heiko Stuebner <heiko@sntech.de>,
+	Valerii Bokov <vlry.bkv@gmail.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: verisilicon: postproc: fix the G1 input height extension
-Date: Mon, 30 Nov 2026 13:29:48 -0500
-Message-ID: <179606297690.348956.9161459718412800374.b4-ty@collabora.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] media: rkvdec: vdpu383: configure the reference read cache
+Date: Mon, 30 Nov 2026 13:29:51 -0500
+Message-ID: <179606297700.348956.288451311704197508.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261104-b4-hantro-pp-v1-1-1d75e9b225f8@gmail.com>
-References: <20261104-b4-hantro-pp-v1-1-1d75e9b225f8@gmail.com>
+In-Reply-To: <20261030-rkvdec-vdpu383-cache-v3-1-ae188ccda977@gmail.com>
+References: <20261030-rkvdec-vdpu383-cache-v3-1-ae188ccda977@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103118_173523_45351018 
-X-CRM114-Status: GOOD (  11.19  )
+X-CRM114-CacheID: sfid-20261130_103124_188743_1810D847 
+X-CRM114-Status: GOOD (  10.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,27 +88,21 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 04 Nov 2026 14:27:00 +0300, Sergei Khomenkov wrote:
-> The G1 post-processor takes its input size in macroblocks: the low
-> bits in swreg72, the high bits in swreg92 (bits 28:26 for bits 11:9
-> of the width, bits 31:29 for bits 10:8 of the height). This is the
-> VDPU1 layout in Rockchip's MPP library, whose JPEG decoder writes the
-> height extension as ((height / 16) & 0x700) >> 8.
-> 
-> hantro_postproc_g1_enable() computes the width extension that way but
-> writes the height extension as MB_HEIGHT(height >> 8), shifting lines
-> instead of macroblocks. Every input of 256 to 4080 lines gets an
-> extension of 1 instead of 0, so the post-processor is told it has 256
-> more macroblock rows than it has: 286 instead of 30 for 480 lines,
-> 301 instead of 45 for 720 and 324 instead of 68 for 1080. Inputs
-> below 256 lines are not affected.
+On Fri, 30 Oct 2026 10:40:43 +0100, Valerii Bokov wrote:
+> The VDPU383 has a reference read cache with its own register region,
+> "cache" in the device tree, which the driver does not map. Its
+> configuration and read limit are therefore left at their power-on
+> values, and those differ between power-ups. On RK3576 this makes H.264
+> decoding of a 2688x1520 stream take either 22.5 ms or 65.4 ms per
+> frame, depending on the power-up, while the values the vendor driver
+> programs bring it to 3.6 ms per frame.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: verisilicon: postproc: fix the G1 input height extension
-      commit: 0fa3ee80b5e1081daf96ce5734d673ae03cd1e60
+[1/1] media: rkvdec: vdpu383: configure the reference read cache
+      commit: 08e46c097f21ce1da0f2ac42c3ebd25379c98229
 
 Best regards,
 -- 
