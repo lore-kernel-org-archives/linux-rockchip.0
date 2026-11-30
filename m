@@ -2,67 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB4E606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 14:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308F9606A33C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 15:33:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nFp7Sxuq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lepuU05I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fuz7hju/pFPlmx9keGI/LJVz1vBNPZVrjgaWdeA+DHo=; b=nFp7Sxuqp1g2k71s9tndvXAQ16
-	Ln31N8cWunxE/DPcpap4dP2NMFqCKifyyID7x5K8WXdIpZK7acZlb5WuNKSm9AdYCpzokV/orJ7G8
-	fiqLXbiToHSIUSJd+CfxdY69icwTrVM4bWa+hDDNiyU+GAxQ6HnyZOYJKHqF6WzcnYmKWEon1l0ik
-	cHvBNacxKBcG5WD61XL+Hs2BqCg3sZoqNlx68NLnnUoE23sGIVEp6RLmz4RitC55/XUs+aum8XlBE
-	w0UMtm87jv0nMLildcf/kINfxEuXq+He3ghFwMtWlcDcsOLWkQM0GVSuS9rw66EzaNUkr03haTvBV
-	IfzkLJrA==;
+	bh=35ssPZo+9v/8LjBvNQ2v0/1bbpPcqIA/um8GDW+cob0=; b=lepuU05I1WGz8oE/cjU0B44snt
+	ioS0V341bgnHtIyFniaXDTtiEN+FtyR2Cz7KBnYAXHTXiYwLJPGdtozsRgbqn3tHUIrJSiTCW0QZo
+	pYm5F7N4RcYbC1Tiy1ebV5Ke8kOhp+kK8lo8sOw/ztEvuUaK1I0COF7F++9Q/svQWKz7Df+s2etdE
+	4bGw2iiM6EzgJgHZ4mwwj2qesd/AQvw4TVN3+yjalbHTymmiFQEeERJ/uhGUbPNcLZGnZ/E226zIL
+	RXQIWaBGLXECv8X9T/1IFXbgvkjqkzPR7cqSvuPL0Zfx4kAeWCjS61WoBZ/SbhzcIELn7LVaqBd1x
+	lU05q3Ew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2jK-00000004xek-20av;
-	Mon, 30 Nov 2026 14:51:46 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY3ND-0000000534R-3Cpz;
+	Mon, 30 Nov 2026 15:32:59 +0000
+Received: from smtp21.cstnet.cn ([159.226.251.21] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2jI-00000004xdp-46Ox;
-	Mon, 30 Nov 2026 14:51:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 147826217E;
-	Mon, 30 Nov 2026 14:51:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7455B1F00897;
-	Mon, 30 Nov 2026 14:51:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050303;
-	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RFK+z7hZuMt0nxMTWMaqWfpSz7oazcA6ScUWrpF75PmZwslpoYQ3CPYLPaU2VsfKH
-	 Hxv1P/ljSw7N/btsW++TKQ34+hralfh9kq7k2a3eIZwkY4F+uoqXRgMGq49e4hkocs
-	 IOQbYebgPY8keMyaMJo6R3+5PaAc3HGYqJTpZUF+9sAIe8fq8YG+M4C+e4TwOuzEYm
-	 OYgvWqaC67IffIeDmm8UPLVFW1elqCcM3xo/Nf42h7Fo/MEsNvwQSbjL9QxA7CwQ/N
-	 WmxLdcQ3nchBxGOCE86/G+8NgZPECYswjdXGCyObrMJTf54NtmMirjbtSkDq2W8Adm
-	 uiZxBAQ33q7vg==
-Date: Mon, 30 Nov 2026 14:51:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thomas Abraham <thomas.ab@samsung.com>,
-	Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
- registering notifier
-Message-ID: <20261130145138.GB90630@joneslee-mac.roam.internal>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-6-lee@kernel.org>
- <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+	id 1xY3N7-0000000531K-1Gyj;
+	Mon, 30 Nov 2026 15:32:58 +0000
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
+	by APP-01 (Coremail) with SMTP id qwCowADXA_4Nlw1rTCwHAg--.12502S2;
+	Mon, 30 Nov 2026 23:32:31 +0800 (CST)
+Message-ID: <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
+Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
+ hcomponent lbcc
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
+ <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
+ Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 23:32:29 +0800
+In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
+References: <20261101143031.880389-1-romain.tisserand@gmail.com>
+	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
+	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
+	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
+User-Agent: Evolution 3.58.3 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+X-CM-TRANSID: qwCowADXA_4Nlw1rTCwHAg--.12502S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurX_u3
+	W5ZasFyw18WanrJF4fKF1rZrWfKFWDur1xZw1rWryUC3s5CFs8tFykXayxZFySyrWfZFyY
+	9F4Ygrs7K3sFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF
+	7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI
+	8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AK
+	xVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
+	aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43
+	ZEXa7IUYsSdPUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_073253_818533_58FD1AAA 
+X-CRM114-Status: GOOD (  15.44  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,105 +87,38 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026, Heiko Stuebner wrote:
-
-> Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=E4ische Normalzeit sc=
-hrieb Lee Jones:
-> > rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
-> > allocating cpuclk->rate_table, and on clk_register() failure frees
-> > cpuclk->rate_table before unregistering the notifier.  A concurrent
-> > parent rate change can therefore observe a NULL rate_table while
-> > rate_count is already non-zero, or dereference the freed rate_table
-> > before clk_notifier_unregister() completes.
-> > =
-
-> > Allocate and populate cpuclk->rate_table before calling
-> > clk_notifier_register(), and reverse the error-path teardown so the
-> > notifier is unregistered before cpuclk->rate_table is freed.
-> > =
-
-> > Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
-> > Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245=
-ccd06
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
-> >  1 file changed, 13 insertions(+), 13 deletions(-)
-> > =
-
-> > diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-=
-cpu.c
-> > index eb6b8b878e4d..27d5b6f6987d 100644
-> > --- a/drivers/clk/rockchip/clk-cpu.c
-> > +++ b/drivers/clk/rockchip/clk-cpu.c
-> > @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const ch=
-ar *name,
-> >  		goto free_alt_parent;
-> >  	}
-> >  =
-
-> > -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> > -	if (ret) {
-> > -		pr_err("%s: failed to register clock notifier for %s\n",
-> > -				__func__, name);
-> > -		goto free_alt_parent;
-> > -	}
-> > -
-> >  	if (nrates > 0) {
-> > -		cpuclk->rate_count =3D nrates;
-> >  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
-> >  						   GFP_KERNEL);
-> >  		if (!cpuclk->rate_table) {
-> >  			ret =3D -ENOMEM;
-> > -			goto unregister_notifier;
-> > +			goto free_alt_parent;
-> >  		}
-> > +		cpuclk->rate_count =3D nrates;
-> > +	}
-> > +
-> > +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> > +	if (ret) {
-> > +		pr_err("%s: failed to register clock notifier for %s\n",
-> > +		       __func__, name);
-> > +		goto free_rate_table;
-> >  	}
-> >  =
-
-> >  	cclk =3D clk_register(NULL, &cpuclk->hw);
-> >  	if (IS_ERR(cclk)) {
-> > -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
-> > +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
-> >  		ret =3D PTR_ERR(cclk);
-> > -		goto free_rate_table;
-> > +		goto unregister_notifier;
-> >  	}
-> >  =
-
-> >  	return cclk;
-> =
-
-> nothing against this patch, but it's interesting that sashiko did not
-> notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-> pattern?
-
-I have 59 clk fixes to work my way through.  Perhaps it's one of those?
-
--- =
-
-Lee Jones
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+5ZyoIDIwMjYtMTEtMjjlha3nmoQgMTc6MjkgKzAxMDDvvIxSb21haW4gVElTU0VSQU5E5YaZ6YGT
+77yaCj4gSGkgSWNlbm93eSwKPiAKPiA+IEkgaGF2ZSB0byBjb3B5IHRoZSB1Z2x5IGV4dHJhIGxh
+bmUgYmFuZHdpZHRoIGxvZ2ljIGZyb20gdGhlIHJvY2tjaGlwCj4gPiBnbHVlIHRvIG1ha2UgbXkg
+cGFuZWwgd29yay4KPiAKPiBUaGVuIHRoZSBjYWxsYmFjayBzaG91bGQgaGVscCB5b3UgdG9vOiB3
+aXRoIGl0LCB0aGUgVEgxNTIwIGdsdWUgY2FuCj4gcmV0dXJuIGl0cyBvd24gbGJjYyBmcm9tIGl0
+cyBsYW5lIHJhdGUgaW5zdGVhZCBvZiB0aGUgY29yZSBndWVzc2luZyBpdAo+IGZyb20gdGhlIHBp
+eGVsIGNsb2NrLiBJZiB5b3UgdHJ5IGl0IG9uIHRoZSBMaWNoZWUgQ29uc29sZSA0QSwgYQo+IFRl
+c3RlZC1ieSBvciBhIGNvbW1lbnQgb24gd2hldGhlciB0aGUgaG9vayBmaXRzIHlvdXIgZ2x1ZSB3
+b3VsZCBiZSB2ZXJ5Cj4gd2VsY29tZS4KPiAKPiBPbiB0aGUgR1BEIFhEIHBhbmVsIGJ1cnN0IG1v
+ZGUgaXMgbm90IGFuIG9wdGlvbjogdGhlIElMSTk4ODFDIG9uIGl0Cj4gZ2l2ZXMgYSBibGFjayBz
+Y3JlZW4gaW4gYnVyc3QgbW9kZSwgaXQgaGFzIHRvIHJ1biBub24tYnVyc3Qgd2l0aCBzeW5jCj4g
+cHVsc2VzLCB3aGljaCBpcyB3aGVyZSB0aGUgbGJjYyBtaXNtYXRjaCBzaG93cyB1cC4KCkkgd29u
+ZGVyIHdoZXJlIGlzIHRoZSBwYW5lbCBkcml2ZXIgYXZhaWxhYmxlIG5vdy4KCkkgb25seSBmb3Vu
+ZCBNaXlvby9Qb2NrZXRHbyB0aGluZ3Mgd2hlbiBmaWx0ZXJpbmcgeW91ciBuYW1lIG9uIGRyaS1k
+ZXZlbC4KClRoYW5rcywKSWNlbm93eQoKPiAKPiA+IEJUVyBpcyBpdCB3b3J0aCB0byBnZXQgYSBH
+UEQgWEQgZm9yICQ1MC0/Cj4gCj4gRm9yIG1haW5saW5lIGhhY2tpbmcsIEknZCBzYXkgeWVzOiBS
+SzMyODgsIDIgR0IsIDUiIDEyODB4NzIwIElMSTk4ODFDCj4gRFNJIHBhbmVsLCBSVDU2MzEgY29k
+ZWMsIEVTUDgwODkgV2ktRmkuIERpc3BsYXksIHNvdW5kLCBwYWQsIFdpLUZpLAo+IHRvdWNoLCBh
+Y2NlbGVyb21ldGVyLCBMRURzIGFuZCBzdXNwZW5kIHdvcmsgb24gYSBtYWlubGluZS1iYXNlZCBr
+ZXJuZWwKPiAoNi4xOCArIGEgZmV3IHBhdGNoZXMpOyBoZWFkcGhvbmVzIGFuZCBIRE1JIGFyZSBz
+dGlsbCBvcGVuLiBCb290IGlzCj4gZnJvbSBTRCB3aXRoIHRoZSB2ZW5kb3IgUksgbG9hZGVyLgo+
+IAo+IFRoYW5rcywKPiBSb21haW4KCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBA
+bGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
