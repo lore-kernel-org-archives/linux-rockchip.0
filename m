@@ -2,62 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AEF606A325
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 01:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE293606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 02:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IR5XVejT;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WU68Buyg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHeDZmPa;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=jk2ZToKi;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=PRlLgMeF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cKaowEUgab0loGsa8H/RWRd2scQRQoZh0lPogzhe53E=; b=IR5XVejTL9GlfC8HltEtEfOq0Q
-	yq2wHgW3DP5i0UAfqvSb2dYeGaqrlXCNFBEzFai7+JXkVJl5Ki3Wk1sfarKOkCqGicXLgGhTNNEck
-	kKXswTAhx2lKV761jo98RgHLRnIw2dFu8CDqOnfdC/GPA4WGO9eCRyEj696gIKD2q1HiW7DNDCUip
-	c1FPpGdbv72uShwpEfAbkRQIZItoayzqslWNZa9k22Ezwa0dXmiLRXTnxTPAlkoFagnEB9+dBiPGL
-	AybFgXNoAdntUijhH+s0VPz5EC9e4ffL5KpxDrUSTv6gd/ROHu3oLvV/oZsk9wnWVDltj2Cya5Rg3
-	5t/v2hzQ==;
+	bh=lSQWW1wl30NEKkgSJxfCeBl9d3fns+mTh8roYVGd5Y0=; b=qHeDZmPa5gy4O+NBEaMhMVYcSz
+	pC8+sSYUjulB2ldwv3OTKAJF/6tskjFKHAurWAkIp92yFoXhWJBxSiwrS4BJkLR70HqOTI538Lcxv
+	r2Dn4Ue/XBNh6IrUm083fIpS8D+5gbx5fOxXt8/wFYx+6xjwvJmqC1j2vGpLWXlPrudYZiMGIpAJi
+	RQFF485Vz1RkcYZTcgFavKBipSYvTP6jiIjUJRT+fkmT4Rq6q3LVd97C9crKqd1BMAst6p+x7T2t7
+	Vx3sxnlvyNOlnjnZjopD+owJDg6bvImH4rpjbIuanF0/xBa3F3fuGGuz8V4IELl4WUKH1dDiVI2re
+	wA36qulA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqW5-00000002rrL-334w;
-	Mon, 30 Nov 2026 01:49:17 +0000
-Received: from mail-m83202.xmail.ntesmail.com ([156.224.83.202])
+	id 1xXql5-00000002tJy-3ole;
+	Mon, 30 Nov 2026 02:04:47 +0000
+Received: from fhigh-b6-smtp.messagingengine.com ([202.12.124.157])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqW1-00000002rqt-417n;
-	Mon, 30 Nov 2026 01:49:16 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566c69bf2;
-	Mon, 30 Nov 2026 09:49:00 +0800 (GMT+08:00)
-Message-ID: <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
-Date: Mon, 30 Nov 2026 09:48:47 +0800
+	id 1xXql0-00000002tIU-3bdH
+	for linux-rockchip@lists.infradead.org;
+	Mon, 30 Nov 2026 02:04:46 +0000
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B34F37A0517
+	for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 21:04:41 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 21:04:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1796004279; x=1796090679; bh=/WcThih9kPoG93g21Gz1lZM76fDeBKGf
+	+vUxDg0Au0E=; b=jk2ZToKiVfhjyRD8NGd1iPSf+I84tot9+P6vMo6lq1UWcGGB
+	azGj4XA9YIiHKgs7PWembKdA+ZbHgjxl4AnVMSrIoMWgEyBOWHHeDoIqGs+iwoWC
+	JKRhF8pPHJ0NwUaIlNuFkNfsvquJxpQZOew7AzNyT56yMIJlwlaLOypuZMe/TR7m
+	ftqFlfjuLdSc69alo5e0+1dNJDD9/cmOrOSyLQokrQzutyCO61VToFzyoU+xdFV4
+	K8rXyygY1PScCFnCeRxSlj48qWh844YKozJx4VxG9eiE8MZvuVlRkXla3A4tVjlT
+	eGfViGCCiNUciWlsW/QX7NbFBTouSyKrWJm+Jg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796004279; x=
+	1796090679; bh=/WcThih9kPoG93g21Gz1lZM76fDeBKGf+vUxDg0Au0E=; b=P
+	RlLgMeFbgfmGi5SM2+rTOie4lZR0c0N1j7gQ8fgLflVnrrHt8rrkVi5k3gXhLBIP
+	AziNrbxJSNcWw8OIj5r968ggochn+bHfI5Ohege1B5NvREsEajBvyrG4vZG+psIt
+	9Omskmcd1e9ru48cvw1EWxqdY6GiHIWMfC3zlz4idXOr9DVvPf3ArnMeR4ow/LT5
+	PBmGAwxqku6eSCck+BHnSEpb9LrrURvlQ9YU7M8InUxxxOxDqA/znVRfhctV//4w
+	ok7xLhyjAtxH6DiVAGe9bXZpzdKKwnahmf8fkbRJj9EZzgIqb13KX+lptWEhchwS
+	Lo7IcIAS8TRkEMnm7X5OQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796004279; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm2:rsa-sha256:IX6aA1jp7UFAFI+oO2TV3B/Vw+qBtdS8eDJB8sKwutXmh60
+	hf0Oy/UcgF24FdXfi7UDphFJJM74d4PjLZ2EX4DwvgCH8sSJ6C+qXwwVVYXatjIG
+	D7NH4olXmpifdZqnQiup9xdMjlxZu5KMcjFjt0dHUztfNJcjrQhqwkbTVI1NDxAt
+	f4DObHgCNcTaiTAot2M4CFvB7/a7kenxFzUwqnZlWMoCTaV5N6AMfreDoKxdR2pf
+	2QyY5Bwq43zyYm4Q5ywGNB56v348pc3SNueHJ94yde6zt7Igqz91vdQ9UVhEIHZB
+	swFfGbM436owECOul7gRNoyYV25G2ll2rbqSNxA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:C9eUxrLekGFJ3vmKYkvC/U4ZldDbgq9JoGNdxcVH4os=:HuTepuSa8MFfnT0DNZca5jzJ0gWd6wrf3+3+j5GHxM8=;
+X-ME-Sender: <xms:ttkMa7lSfr0GsxaWShpR_Z72E2GiXlKKJBpS6NsUGLU9LdAcVDElsg>
+    <xme:ttkMa3kK0Hps-m8BIWalghE3EX4jz1AN7dUT8QzJ13gh_PEFOnRj4KEmJjwFrvwL4
+    aQbXpf8GpoU50RnCIBXWeQYCADbNcW8EoPuiq9CsVtx1IncZUFWHlt0>
+X-ME-Received: <xmr:ttkMawVLKBS4AUVnfjHTsR76vmA2kk2XPIoXT3Ij4mKkRdEbCfBQzscJor15sjklsjtqJjZb>
+X-ME-Proxy-Cause: dmFkZTEQFLNEiU+eHOq6GyvtVz8tr2A4v3Vu27rUi/q/6o8kq9va1scR+fk0jqg+ddvYvD
+    7djozbQAEaiRSkAMqvxKbiGa8QjpyyMnSbICXeWmKdts/jh0BlRvZTSXEc1UcKvfG0KdpK
+    YJPErh9iPAxxKfBgIR1AGaQL9Qa468hxTBkh1GMLYLP7sS6G4F0llbeKKwSgmnnTEa7FPT
+    GF7632z+xynFAdlO/F1cyk71Ic04v0/v/Xry2e3nPbG/r2lB/vxAsfdyZ984LL7HK6/vNO
+    D0bmw8T++Orahd6G6LQHTQGfHJNiyorb7JYtS1H8P8uAwJEkQVFdrvDFe+8ozJZSRm2lft
+    dei7X5i1tA4Oj7lNKzu8gW8wriOuA93pHVBvxYAnH+/PD69xwhx6MKm2Dx1B9rNk0R/KDl
+    CH6Bdo0AThouY4CSRyZx5dSD+vGiIVA4v+KfbzwvplMtstyjPqaDa8xNMQiJbNNYrbHlkn
+    IfSbDLbIuNhebqU7IhFmJTP0RFcFys9K/M6NOJQR3HtvGqAIauRBwT0Rr+4c6uv/g0+SFw
+    86eGf5Sz1HLCrlHA+jUFRMvdq2b1oSJSoyGDu31fPR6LiKtw2JaT34maRnRDOZUNxxce4O
+    vhtZ+yT+m4YGzhzMWnrNBiUZl9LL67eTjMUe33VxDz32HaNZCWXGRWBytLBA
+X-ME-Proxy: <xmx:ttkMa18GRal71Q522IEZ5QPA2TRHbREeDLncUy-BRugaEV5ZUfhlmQ>
+    <xmx:ttkMa9rPZ_OUlEYvT8bQsfmvrMSaIfWUZ4-StEDDcr3_S9X7N969lw>
+    <xmx:ttkMa3kS4JSc6tizwGz48XvO43_a6z2nDGOxVi1mEwJWQCH6aIZrWw>
+    <xmx:ttkMaxadMr-YrTrQhVDhZ9Jj5QHkJByvItu57O-F5oGYHwzWqVeZaA>
+    <xmx:t9kMa0kYrc3Q3LJtqhN-EDrkmnDZTiQE-HTiUrEbeNvoRh8LJibN8-lC>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 21:04:33 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+Date: Mon, 30 Nov 2026 15:04:31 +1300
+Message-ID: <20261130020431.487169-1-gahing@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com> <20261129100436.290926-1-gahing@gahingwoo.com> <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com> <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
- <20261129100436.290926-1-gahing@gahingwoo.com>
- <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
-X-HM-Tid: 0aa22a241fd303a7kunm7261fa97131dd6d
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTENJVkIfTh1MGhpIH0gYTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=WU68BuygVuuKZf6FkxZrmw57Wr59VfBv+U1ikhHkgX+O0kFrGoNxuQDsZ0bxihryngY28HLkZn51eDReLA71SzXgvNR+eI/NKdUkDxHH0bK832AfUxjds0h1F4d2C6TmP9LI2mjNwXNImnWUoYBp0nugd+8vx0P+c6FJMyFnihg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_174914_784291_056A8CD1 
-X-CRM114-Status: GOOD (  20.00  )
+X-CRM114-CacheID: sfid-20261129_180443_054575_A2B649A2 
+X-CRM114-Status: GOOD (  15.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,71 +122,89 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: dri-devel@lists.freedesktop.org, Heiko Stuebner <heiko@sntech.de>, iommu@lists.linux.dev, Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>, Andy Yan <andyshrk@163.com>, Lucas Tanure <tanure@linux.com>, Sandy Huang <hjc@rock-chips.com>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, Jagan Teki <jagan@amarulasolutions.com>, Robin Murphy <robin.murphy@arm.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, linux-arm-kernel@lists.infradead.org
+Cc: dri-devel@lists.freedesktop.org, Heiko Stuebner <heiko@sntech.de>, iommu@lists.linux.dev, Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>, Sandy Huang <hjc@rock-chips.com>, Lucas Tanure <tanure@linux.com>, Francesco Saverio Pavone <pavone.lawyer@gmail.com>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, Andy Yan <andyshrk@163.com>, Jagan Teki <jagan@amarulasolutions.com>, Robin Murphy <robin.murphy@arm.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Chaoyi,
 
-On 11/30/2026 12:40 AM, Francesco Saverio Pavone wrote:
-> Hi Jiaxing,
-> 
-> Thanks, that fills in a lot.
-> 
->> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
->> none of these faults across 16 boots in September (7.3.0-rc3-next). I
->> suspect clk_disable_unused gates the VOP clocks before the module gets
->> a chance to load, though I haven't verified that yet.
-> 
-> With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
-> stall timeouts, long before the late initcalls that switch off unused
-> clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
-> DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
-> the command line:
-> 
->  (nothing added)     no rk_iommu errors
->  clk_ignore_unused   no rk_iommu errors
->  pd_ignore_unused    two stall timeouts and a page fault at 13 s
+On 11/30/2026 9:49 AM, Chaoyi Chen wrote:
+> For clk_ignore_unused and pd_ignore_unused, see this series:
+>
+> https://lore.kernel.org/linux-clk/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
 
-For clk_ignore_unused and pd_ignore_unused, see this series:
+Thanks, that explains why the module case only stays clean by luck of
+timing.
 
-https://lore.kernel.org/linux-clk/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
+> This looks more like some kind of hack.
+> Why not just use iommu_map() to establish a 1:1 mapping?
 
-> 
-> In all three the module binds the VOP about 0.5 s after the late
-> initcalls, and the bind itself is clean. So with a module it looks like
-> the power domain being switched off, not the clocks, is what stops the
-> firmware window. One boot each, and all three had
-> drm_client_lib.active= set; a built-in kernel with that option still
-> shows the timeouts at bind.
-> 
-> I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
-> plus the page fault line on plain mainline. On mainline the same pair
-> comes back once about 13 s into the boot, which may be your "on every
-> DRM enable".
-> 
-> Quiescing at ExitBootServices sounds like the practical fix for now,
-> and it is probably worth raising with the firmware project for this
-> board too. The identity mapping would be nicer, since it keeps the
-> picture, but that is the get_resv_regions work in rockchip-iommu, and I
-> would rather hear from Robin or Joerg whether they want it done that
-> way.
+That is actually what I ended up doing in my Windows display driver on
+RK3576 [1]. Before enabling translation in the VOP's IOMMU, it maps the
+firmware framebuffer pages 1:1 at their own physical addresses so the
+active scanout window keeps hitting valid memory once paging turns on.
+I've had this enabled by default since Nov 21.
 
-This looks more like some kind of hack.
-Why not just use iommu_map() to establish a 1:1 mapping?
+Here is the relevant snippet from scanout.c [2]:
 
+	/* at load: the firmware framebuffer at its own address */
+	for (ULONG64 p = fb & ~0xFFFull; p < fb + A->FbSize; p += PAGE_SIZE)
+		if (!Enter(A, (ULONG)p, p))
+			goto fail;
 
--- 
-Best, 
-Chaoyi
+	/* later, with the window still scanning: tables in, paging on */
+	ULONG dte = Entry((ULONG64)A->ScanTablesPa.QuadPart, 1);
+	for (ULONG m = VOP_MMU0; m <= VOP_MMU1; m += VOP_MMU1 - VOP_MMU0) {
+		W(A, m + VMMU_DTE_ADDR, dte);
+		W(A, m + VMMU_COMMAND, VMMU_CMD_ZAP_CACHE);
+		W(A, m + VMMU_INT_MASK, 0);
+		W(A, m + VMMU_AUTO_GATING,
+		  R(A, m + VMMU_AUTO_GATING) | 0x80000000u);
+	}
+	W(A, VOP_MMU0 + VMMU_COMMAND, VMMU_CMD_ENABLE_PAGING);
+	W(A, VOP_MMU1 + VMMU_COMMAND, VMMU_CMD_ENABLE_PAGING);
 
+Looking at rockchip_drm_drv.c, the domain gets allocated in
+rockchip_drm_init_iommu() and the VOP attaches to it during bind.
+Calling iommu_map() for a 1:1 mapping of the firmware framebuffer right
+before that first attach should keep the live window happy. On EFI
+boots the address would have to come from screen_info, since there is
+no simple-framebuffer node, and it would need checking against the
+window the VOP is actually scanning before it is trusted.
+
+One gotcha I ran into on the Windows side: the 1:1 mapping has to
+outlive the initial modeset. The VOP keeps scanning out from the old
+address until the next frame start, so tearing down the entries right
+after programming the flip triggered the exact same 0x40b fault. Any
+unmap on Linux would need to wait until the next vblank after the
+window actually switches over; in my driver, I just leave the entries
+mapped. Here is the note I left myself when debugging it [3]:
+
+	/* The entries stay. The window moves at the next frame start, and
+	 * until then the VOP2 is still reading this primary: with the entries
+	 * cleared it faulted (IOMMU status 0x40b, seen when dwm.exe was ended
+	 * a dozen times in a row). */
+
+Francesco, thanks for running those module tests. Good to confirm it's
+the power domain rather than the clocks.
+
+In the meantime, I'll go ahead and quiesce the HDMI path in my firmware
+the same way I did for DSI until a proper kernel-side fix lands.
+
+Thanks,
+Jiaxing
+
+[1] https://github.com/gahingwoo/wddm-mali-g52
+[2] https://github.com/gahingwoo/wddm-mali-g52/blob/906abc21eda0/drivers/maliwddm/scanout.c#L213-L216
+    https://github.com/gahingwoo/wddm-mali-g52/blob/906abc21eda0/drivers/maliwddm/scanout.c#L636-L648
+[3] https://github.com/gahingwoo/wddm-mali-g52/blob/906abc21eda0/drivers/maliwddm/scanout.c#L607-L612
 
 _______________________________________________
 Linux-rockchip mailing list
