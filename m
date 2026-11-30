@@ -2,120 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641D8606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 05:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154DF606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ke+nxhks;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR+cjk8e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ti+KCpNh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Co3JKDouvkahOBHFODc+HiCwQTUk7WZRVqLcht7/ZAY=; b=ke+nxhksu19hVanhM/diYOQv6b
-	Yq2qg4xM9xNT+wtTk3cAHaJTv3x1fHH4Al9JITTeKSEJDuorRxvw04/B1z2ilrp05uSknJKvhd+bF
-	x8XsLturY1RQJi2NsYrAJ+kCRgrRXL7/I4f9UTru3euknZtpn7zt2LNrq4e0CArUdL/kvjbcAWjgG
-	RV8M31/cG4sMpf1NJ3RuTdO9/BNghT1kFJVd+igTDzqegH1eBD9LE7ljEIySmsN9giXz0wujK9V07
-	yoXEX3iH7E+Xup8DtUFCjr8fc6swDCSGNemWrbl4zjlXe4CkN1IE0TM05H8InNFy4/oGsdeNblxMM
-	NFu6lvzA==;
+	bh=ukyGXJcUY8s7ZFh6sUUuWcQusxhYx3IIGyZFxs2N6Ts=; b=Ti+KCpNhvQK55ajiQ/Tr+K5NVG
+	uo8+cr/H/ttZQW/SlfT9k5j9bA7roMt8Ndg4xgx5GAFXB2EyzQECgkuvSF9YCiYajgE7F4rwtHUTb
+	spgZ0xjts+/GTivevbEXX0xEEkqqWpL3NBBJbEtouaFnm8Uf73VoU51z3mJamZLlFHYZXEne5knE6
+	2i14Tu2FMBKORTsqhaUpU5aYAwhHCCxtjEd2H6jOAj4U1+K9nFTIDKzgoh/8865mUx7H5yYvwY/zH
+	9SqzCIxCsgS0pdrNOCIpOU0LtUjl9ctbH6fo01Vhj/xq5SdaHo+xifcen/0zdbY15VVL3aMpBhDmr
+	AreViSJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuEa-00000003KnT-11Ti;
-	Mon, 30 Nov 2026 05:47:28 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xXuSv-00000003Ljs-3GLw;
+	Mon, 30 Nov 2026 06:02:17 +0000
+Received: from c.mail.sonic.net ([64.142.111.80])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuEX-00000003Kmc-2P5N
-	for linux-rockchip@lists.infradead.org;
-	Mon, 30 Nov 2026 05:47:27 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso8909324f8f.2
-        for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=LR+cjk8eZZJbcO1tbm4dahorsvapGsvOM0m7Gn4VjB0t+kvapIl8Alb+KSewxADfwY
-         EuW2vZW7OdYQKNRcYUce9+XE5kFwp5ph2bD7SByM9xGzNjiDDFTf1sFiyyyod/yMVEmg
-         wZmy/jZ75aQn2Py+aqaISMJf4aC2MjmJtX1NobAmzTo0d2DAtXqldbkI3DyKj1IFlDWo
-         +0rA142NW1TpmKfHsEN7EnDzobOIS8EdcM+h8P5Qq4tqI5CRHZtaBcc++B5U66SkmkUz
-         OCkzQrHB6jcCGNggu3KDNUV53KRHJh5Lv/dmkI8e9/arblSQmqR97IiXO8XU/E3WIAVM
-         6f9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=cZk24vxcVjXKmcb9FmOOrNwAdvAFXX7EselOtLMz4m9EgvCLDh36dqK0qvEen6wAnh
-         UE3cHiMB2txbXNM31L49Q2jmDpTmGAWDWUMsvSL8M6nHayFpxGUVRQUJalwoK6W1sUDt
-         a9LLiix9XlVpZsIKEphFxvzY1H8W3pZsKP2c8DI8wtR5xkeA20iYaWQLY7MTx6+WQ5ST
-         CcmuQesMkYBolqT67F9WQMihAL7MDqLubw3dt6yV8Ticu+wov4Yocxv6YAfgiAw8evnM
-         z52NNIc6+3wkiM6pWBC/Bh8D7dBKQIS9FXyZbz/wcJsC2FtW3/3s383IaWfLuPcuLtm2
-         ojaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQahBWxNOEkSZztI0HO0phb4bvgo4UyYyIRckga6Qkuel+v9BtaI5JDoCbxMBEzHjU/5fkHYZ7oJkk4LLA1Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8VYHxsuTp7hQJulutegDmmBOPwqyCdNGMCCToFE0acQ1fFKf23
-	H+Hw3nRJfYkFo+HWa4WUlqF2/P4n+qwLpcAtKitHwoY08sxBy0Ho5VTT
-X-Gm-Gg: AZFdTZfOxcMFApJk5LVheonEgdeMQkPm7cNtXxPWyQh9MKSQN0S2PeeexejE7Gp2I/B
-	hXQpDQJeTm0RUYFwP+1419olEdRdSB1giRhj/3ejMdiykt5cqfv9KMG5vqSwYk0wIF2fHmNe4t0
-	6bozbz5Fg7iB2f4woFPxtKPwChsl7cQwcr1DyIu5NAYptofW8Xi3F9e1OLZ6i7TIYtotR1eputA
-	cWLYfISl6UGr8rEbF2KCqS8MNKrLyA3jrK/QzdRY7jS6iM3P7je2uaCByur0wJZnzzqwcaMWgh8
-	OpDrznFmjGb4aMAehznFVcUEXwtgMBw5W+TQEBoV6Hzhr6fP/T98P2xXkGJjMBsCV9DyKKSCHXC
-	LHgSLllBbaEmecv/wR5QKo6UI4Q6X5VxaaeFUI4iSGBcgi6WxCbO3howYO+RnXjvyAMx+VcOxzb
-	yZh9L3LwpZd9TZeWqPSsm3MUjILeU2K3+UY1WX/JafUBGq+gnA5gYmQRQciGCHAyxE4yvVLJwBd
-	ix7Vv5AOEkAeypfiNTltBNSwtwd/dcRoiLke8/5ALBjmJswOAtjqsn0g6wK2EbMuCFVvNSZ0D9D
-	dQ0wm6sfkuhVFc4SzUJ0X0RmHWhIY712OWriB6/IfIhnUVYRW9b9C0BEh8QhIePokpnRujDIJs2
-	+yK9gmrj1xoBsCTqFlJheKGASUZrg1vOaWZdUGKJp0GhQ5c9Idljb3psJooA13j2g0fA=
-X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
-        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:47:17 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
- HPD detection scheme
-Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
+	id 1xXuSs-00000003Lj8-1psL;
+	Mon, 30 Nov 2026 06:02:15 +0000
+Received: from fred.murgatroid.com ([70.134.61.105])
+	(authenticated bits=0)
+	by c.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61uL2019424
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Sun, 29 Nov 2026 22:01:56 -0800
+Received: from murgatroid.com (tare.dyn.murgatroid.com [10.0.1.21])
+	by fred.murgatroid.com (Postfix) with SMTP id 7716A2A60349;
+	Sun, 29 Nov 2026 22:01:56 -0800 (PST)
+Received: (nullmailer pid 4049043 invoked by uid 1000);
+	Mon, 30 Nov 2026 06:01:56 -0000
+From: Christopher Hoover <ch@murgatroid.com>
+To: Heiko Stuebner <heiko@sntech.de>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-rockchip@lists.infradead.org,
+        Christopher Hoover <ch@murgatroid.com>
+Subject: [PATCH 2/4] thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
+Date: Sun, 29 Nov 2026 22:01:45 -0800
+Message-ID: <20261130060147.4048953-3-ch@murgatroid.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
+References: <20261130060147.4048953-1-ch@murgatroid.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
+X-Sonic-CAuth: UmFuZG9tSVYpUKqO0ubbXK5JUqHOv+BHZeBlqIELfsfU1zpOmn7zGwJniHodLi904p8CJ1m6z1g9OBcnKSqHyA7Xi6/ULgBMgg/gT1Q58tM=
+X-Sonic-ID: C;DjZijIPs8RGNuqV9W/3N/Q== M;tKV0jIPs8RGNuqV9W/3N/Q==
+X-Sonic-Spam-Details: not scanned (too big) by cerberusd
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_214725_653704_C7A9A4BC 
-X-CRM114-Status: UNSURE (   9.20  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261129_220214_488590_BEE356F5 
+X-CRM114-Status: GOOD (  14.13  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,91 +75,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Damon,
+The RK3308 TSADC has two channels: channel 0 senses the logic domain
+and channel 1 the CPU, as used by the Rockchip vendor kernel.  It uses
+the same register layout and code table as the RK3328 TSADC.
 
-kernel test robot noticed the following build warnings:
+Add the RK3308 data, based on the RK3328 data with two channels.
 
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+---
+ drivers/thermal/rockchip_thermal.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
-patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
-
-smatch warnings:
-drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
-
-vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
-709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-                                                                                                            ^^^^^^^^^^^^^
-Can this really be NULL?
-
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
-a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
-bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
-Because if so we are screwed.
-
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
-
+diff --git a/drivers/thermal/rockchip_thermal.c b/drivers/thermal/rockchip_thermal.c
+index 5e3270396..c1615725f 100644
+--- a/drivers/thermal/rockchip_thermal.c
++++ b/drivers/thermal/rockchip_thermal.c
+@@ -1189,6 +1189,28 @@ static const struct rockchip_tsadc_chip rk3288_tsadc_data = {
+ 	},
+ };
+ 
++static const struct rockchip_tsadc_chip rk3308_tsadc_data = {
++	/* logic, cpu */
++	.chn_offset = 0,
++	.chn_num = 2, /* two channels for tsadc */
++	.grf_required = false,
++	.tshut_mode = TSHUT_MODE_CRU, /* default TSHUT via CRU */
++	.tshut_temp = 95000,
++	.initialize = rk_tsadcv2_initialize,
++	.irq_ack = rk_tsadcv3_irq_ack,
++	.control = rk_tsadcv3_control,
++	.get_temp = rk_tsadcv2_get_temp,
++	.set_alarm_temp = rk_tsadcv2_alarm_temp,
++	.set_tshut_temp = rk_tsadcv2_tshut_temp,
++	.set_tshut_mode = rk_tsadcv2_tshut_mode,
++	.table = {
++		.id = rk3328_code_table,
++		.length = ARRAY_SIZE(rk3328_code_table),
++		.data_mask = TSADCV2_DATA_MASK,
++		.mode = ADC_INCREMENT,
++	},
++};
++
+ static const struct rockchip_tsadc_chip rk3328_tsadc_data = {
+ 	/* cpu */
+ 	.chn_offset = 0,
+@@ -1367,6 +1389,10 @@ static const struct of_device_id of_rockchip_thermal_match[] = {
+ 		.compatible = "rockchip,rk3288-tsadc",
+ 		.data = (void *)&rk3288_tsadc_data,
+ 	},
++	{
++		.compatible = "rockchip,rk3308-tsadc",
++		.data = (void *)&rk3308_tsadc_data,
++	},
+ 	{
+ 		.compatible = "rockchip,rk3328-tsadc",
+ 		.data = (void *)&rk3328_tsadc_data,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
 
 
 _______________________________________________
