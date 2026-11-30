@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB2F60A5BC7
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4C160A3808
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LW7cOMoC;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cjEHLlGu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,69 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ofnQF9Wg9fRtPMxrgnl0wnykrMC2Uu6Q96IONZeNXuE=; b=LW7cOMoCoucvxtpEUWEF3iGEZU
-	MJy9lgFoVdB8/4Pv3p1YcHc29MFe7gg5rAOGYXS5MOG47EVVV5w76rZfjqr8eHxHvexglWIjXxdQj
-	ReLlw4hUnyyE041pM+QCq6TK4RRHFVmyk4dDIMVPZ43tnt7M0eIQ6Arsw1nhzocFYIGod0qItWyaI
-	g98yZTSqMFC3Ozcd2JYvO2ZsO/vPWLdObXxP6q2cGEZyqzDgAZ8gZVxv6I8uBdwFX64erZP+rUejd
-	WhfOCmZnwbLgOqhgXDTv8ZRQgsMPCnYJZs56s2kawabKxmFFuzyrv1kM14KCZkm/phevt4pHfOtW2
-	+UpkXeZw==;
+	bh=dC9EwM9ol0Yguq+fbc26vsKf8xvKx3d2fFNL/bZEWeI=; b=cjEHLlGuXY31TJKBxrB5TNENF6
+	mDyvG5I99+vWdTg+Ese+78cAwqwnRmVdd2+yl65c5cPP88JFx0KW/pOE6FTM7Jex4ehnJhR/dPph1
+	oI41bCY+/VYNavMegxKFJeQge5A0pu9gpS+ImlPaYGlktufrramiNpfDEI9xkzv/3dUrZRjLe/2gQ
+	zqBjneOM/p0CqJEByIpUrmHKnWGtSbNFfdzjJS2r3W/UsZ06/0G+piKamWwEyMuA+ccb1GH4MNmpo
+	5ShH5iTEEMufLSknTOh0Dzei9OmtdWrVyik3NV87UaD3vIcLMgg45CCMKqKeNCM1mvp6JBPELh4KX
+	rDbJJVzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69X-00000005ckA-1X87;
-	Mon, 30 Nov 2026 18:31:03 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xY69N-00000005cZ7-2SVW;
+	Mon, 30 Nov 2026 18:30:53 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY695-00000005cN5-1gJG;
-	Mon, 30 Nov 2026 18:30:36 +0000
+	id 1xY68u-00000005cIS-3FX2;
+	Mon, 30 Nov 2026 18:30:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063433;
-	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
+	s=mail; t=1796063422;
+	bh=KordWpiEZxiYMAmfrNJYOUfwvH2vuQktTwBJDFCZU54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
-	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
-	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
-	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
-	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
-	 4zkZ1TEZZzERg==
+	b=m9WFAUHpFy2L0yhF1cIpCfDC82akEX9IrSCOIRU5HmrCW2xy74nFNN7A1U/IvkvYJ
+	 o5Aw2vHWA+5dUjGMb/x0DwvOPlqGB/Gjb4HdiPud/kvgwmlYrEZLBXPXMvYECxEeUN
+	 DMJeacMRKmKngSEy0VLtyl+JvkP4ib0W4rfcdQfFhT6IgFBIRm4gV6oZEMjBE/7qZF
+	 WxaBDvGNC/QPL7v4saG9M99UgXw54+2vT5lgMlbBxfQJm+du+VGZNgzWc1HSMWxX0K
+	 lqPQgu4X/EDmyH0BfarNtnJa6Id0n1enjNCvocTpc989YBitg+OjrwYofZVRjco2fA
+	 SPYCJgZg4/Eog==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
-	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id F161817E09D8;
+	Mon, 30 Nov 2026 19:30:20 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	conor@kernel.org,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>,
+	Alex Kazinsky <a.kazinsky@ideco.ru>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	kernel@collabora.com
-Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
-Date: Mon, 30 Nov 2026 13:29:30 -0500
-Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
+	lvc-project@linuxtesting.org
+Subject: Re: [PATCH v3] media: rkvdec: Handle interrupts without a current context
+Date: Mon, 30 Nov 2026 13:29:25 -0500
+Message-ID: <179606297687.348956.4377531584519999165.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
-References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
+References: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103035_593238_3A0F022F 
-X-CRM114-Status: UNSURE (   8.48  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_103027_942205_7C0F5EBA 
+X-CRM114-Status: GOOD (  10.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,25 +89,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
-> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
-> now. This series remove it and make some context's fields useless so
-> remove them too.
+On Fri, 13 Nov 2026 14:24:52 +0400, Alex Kazinsky wrote:
+> The watchdog can finish the current job before the threaded IRQ handler
+> retrieves its context. In that case, v4l2_m2m_get_curr_priv() returns NULL,
+> but the variant IRQ handlers unconditionally dereference ctx->dev.
 > 
-> changes in v6:
-> - rework patch 1 commit message
-> - remove pw-bot tag from commit messsage 2
+> Pass only the device pointer to the variant IRQ handlers, so they can
+> acknowledge interrupts without accessing the current context. Retrieve
+> the context inside rkvdec_job_finish() instead. In the IRQ path, this
+> happens only after successfully cancelling the watchdog, while the job
+> is still active.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
-      commit: c2860fc0edcd999990564464b518fbada705967d
-[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
-      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
-[3/3] media: verisilicon: Remove useless internal fields
-      commit: de3be265186f52f0e3abd8de87b579fa4286731c
+[1/1] media: rkvdec: Handle interrupts without a current context
+      commit: 16aeaa611a7af47426322dda56ef2ffd53932681
 
 Best regards,
 -- 
