@@ -2,67 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D3E606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C40606A32D
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 07:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y7OZ23FS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A41/18tK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYHtH/Yb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=riMKnAZc6Ud+RI73dYOj+nTYgucQ1DMVi1ayMn2wrMw=; b=y7OZ23FSieuMIKLKIvfxYZfrt/
-	L2C1/rE/2eI4WvZWWk5w1FQ7oEGhOPA5GU7vQHt7JHKCdIgsPRJWu5mDZDg7VGBDJUTJVQiujafBR
-	FiUmuVry+1ZGqQCHhd+8t4JTWTNKPyKmNxhQxvm3Dx/ultTYmHTQEFZr7IQzVQpA507ZV+GOoFSNs
-	JKmt7SCYQXnQ0jJc8UaY2YlpBDP2nZ5DNHsQjLRhrFeHQ/M2hv/BHjl9trOf2qdJlxJPOWODNTrSH
-	w9W0/Xi0c00ZdLZ7ZNTavfY+Av7SCRImKD+ECgH58zx8O2wlDYRFOUAGEazunH07BNXQLUsDEC9F2
-	lRrcx5ng==;
+	bh=KX7OzSTk3TUJc/CSyWscJacmEIRMQwLxem67IKzBevQ=; b=A41/18tKUGIcKOnTTNzpdIfgLa
+	zB7RhkmsIavG/1nGdFDBiv0AE4dhP4Wln/IKhCFR4dlTqy33SPLV42oxgAPauUk/wUGH9BeEiECWG
+	bdMx1SNzTLtcGwnu5prBNprwcN1bhufU5Ge20L/wyU1zI52L/YqSp6xJqmxmYjA3v3zFVif+1xLgl
+	fRtOO/4sn2+n1LN8KZ7yDSzoPp3IlkBzouEvmoY8v6Af44RZsnKTEu2JkH4W10ct2xZixrC8mn2X+
+	N4auW5xEWcL71jWwKU2WPA7EPT5fryviiMLylXL6w9W5X85Z/v790TVrJUjmBO1O+N+vyM/WXgqrV
+	Yx7/TQNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuTJ-00000003LxA-2NLr;
-	Mon, 30 Nov 2026 06:02:41 +0000
-Received: from d.mail.sonic.net ([64.142.111.50])
+	id 1xXvRS-00000003UZP-4BO2;
+	Mon, 30 Nov 2026 07:04:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuSx-00000003Ll8-2X8n;
-	Mon, 30 Nov 2026 06:02:20 +0000
-Received: from fred.murgatroid.com ([70.134.61.105])
-	(authenticated bits=0)
-	by d.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61vpT000328
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Sun, 29 Nov 2026 22:01:57 -0800
-Received: from murgatroid.com (tare.dyn.murgatroid.com [10.0.1.21])
-	by fred.murgatroid.com (Postfix) with SMTP id 6AB2A2A60349;
-	Sun, 29 Nov 2026 22:01:57 -0800 (PST)
-Received: (nullmailer pid 4049047 invoked by uid 1000);
-	Mon, 30 Nov 2026 06:01:57 -0000
-From: Christopher Hoover <ch@murgatroid.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org,
-        Christopher Hoover <ch@murgatroid.com>
-Subject: [PATCH 3/4] arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
-Date: Sun, 29 Nov 2026 22:01:46 -0800
-Message-ID: <20261130060147.4048953-4-ch@murgatroid.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
-References: <20261130060147.4048953-1-ch@murgatroid.com>
+	id 1xXvRQ-00000003UZ2-2ptQ;
+	Mon, 30 Nov 2026 07:04:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 16022407BC;
+	Mon, 30 Nov 2026 07:04:48 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796022288;
+	b=1wzNXgO/2/jCOtMwRyZe1+sXwun4IdIZjKxKv9xF8WuGSEFEZqhq6GQvGC9a2SXUU1Mj
+	 DjaW6OzMl2ze4YomZrqUHdo+eT1aF9pi705b1IVomVWtdcFk1JNX58HNZ0Rkk+TcUBMSH
+	 Kp1Whiu4ZKcM9ya6VBXX3U3LlStuewy8JzBk9Xi8wXrk2u2tKxLGbqJnKmhZ+F5eX37/b
+	 89QRcc1/pb5gN2FiP7oCfyYIgcVgYKQsiEryzUwNZi5cga/g2GYRA3cvF+j4qcUwmqetB
+	 2RvmdYRyfZ2PYCnrHPeiMyJd17wtBDnRoiIIAc69aWt1y7CK/KnsCbnzarkVMcaXJFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796022288;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=papIOjJsu9YQFh+2yZ754aazud1zoyj0ZLmKg2DqtVvJ1qSLjbblNi3j6wjPJvweG5St
+	 zuTXP/gT4ll6HRCK2OpBxkT/3d+BXqSfxJj4rxQigl8AgODwN8R6hryj9panOXhAVwpQ9
+	 9cK5JUEjOWE8TNfLqmj6wsYvlZG91yAuyjpOZVGnkXDmLI+mEy3txixKcGPJEwne+tcC/
+	 0GVBeYZI4+M/3LWpqfyJz9GdiYBj/SZypGRymAxCWqRwPV3l8sCvg/T8sQ1beLQI3HLcL
+	 IcKLQ52qIP61HEUsq9e9C/DLCEOkjA1vlq1JVTlkEQkD+vJoNqDH4lDqb0YM7pO/Vsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C1411F00896;
+	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796022287;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lYHtH/YbzKfMowgHohcU+2d1Js6h3z6hHEPQCxVBzsNt40Hb21GfpCA78yBkGy59u
+	 cYw8vrF39tUZ2Dxk5ePXVDPLkSgOc1COwECEskyCxIl+weN8kd+tPDqxBpqLth6Zrl
+	 PLPK3Jed+cOAr1FUQf693KoJUssda4+/9K3KYslsBNfWj1XqoBHGnfWLBJRDW1ylq4
+	 bvgkKPFSBCTt7E1DQHVUPy+2HakA/nsnjFyGQ/t/97dvLiDeZ8+xXojP9nK57uJcHV
+	 at9/rVPxvx9F32MLqREtY1fQj6BIzQ+m1snwaIo7K6eu1X9OXVjl9VlhqWt3tqvNfg
+	 HTMGjBLcnJu3Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA6094E736;
+	Mon, 30 Nov 2026 07:04:44 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 30 Nov 2026 07:04:35 +0000
+Subject: [PATCH net v9 1/5] net: phy: move irq_suspended and irq_rerun out
+ of the bitfield
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Sonic-CAuth: UmFuZG9tSVaXLUtHCaCnTov/VLvcYopfOUcwDpcEmnvsSIh4tVpbbT23NcTl/JfUkHYLtqJa4gLjCtIVI90CLBv3P+1KZeHsvou78o2Z7co=
-X-Sonic-ID: C;ZKz0jIPs8RGRyoDlbBew7g== M;LvkKjYPs8RGRyoDlbBew7g==
-X-Sonic-Spam-Details: not scanned (too big) by cerberusd
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_220219_653243_001ADB66 
-X-CRM114-Status: GOOD (  11.30  )
-X-Spam-Score: -1.9 (-)
+Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-1-7b9c3c9ac9f7@iav.lv>
+References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8Cpz3rmZ/qRa0Sv15OD3+17fVPeU/9i77aOl7JPcrw
+ +vOPW+ndpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJnBJiZJgsk+b8V8vrT4R6
+ tJJSoXljAZfHX5+H3cuPrFU/c8bh5XuGf+pTmR4eK2d4v+uA2wPpRZwSOvZemwStZKtv/DbSbw1
+ N5gYA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,6 +121,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -82,109 +132,103 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3308 TSADC has two channels: channel 0 senses the logic domain,
-channel 1 the CPU.
+From: Igor Velkov <iav@iav.lv>
 
-Add the TSADC node, disabled, with the hardware shutdown at 120 C, and
-thermal zones for both channels: the CPU zone throttles cpu0 from 85 C
-and is critical at 115 C, the logic zone is critical at 115 C.  The
-values follow the Rockchip vendor kernel.
+irq_suspended and irq_rerun share a word with link, autoneg_complete
+and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
+without phydev->lock, while the state machine writes link and
+autoneg_complete under it and phy_request_interrupt()/
+phy_free_interrupt() write interrupts, so one read-modify-write can
+undo another. A lost irq_rerun leaves the PHY interrupt disabled after
+resume, as phy_interrupt() has already disabled the line.
 
-Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+The last patch of this series sets irq_suspended for PHYs whose MAC
+driver manages PHY PM; with stmmac that happens before the MAC stops
+the PHY, which widens the window.
+
+Taking phydev->lock in phy_interrupt() alone does not close it:
+phy_suspend() stores suspended in the same word and cannot hold the
+lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
+mdio_bus_phy_suspend() write the word unlocked too. Locking every
+writer, MAC drivers included, is a wide audit, and one missed now or
+added later reopens the race.
+
+Make both flags bools.
+
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- arch/arm64/boot/dts/rockchip/rk3308.dtsi | 70 ++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
+ drivers/net/phy/phy.c        | 2 +-
+ drivers/net/phy/phy_device.c | 6 +++---
+ include/linux/phy.h          | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-index 31c25de2d..91e58ccbb 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-@@ -154,6 +154,57 @@ psci {
- 		method = "smc";
- 	};
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index fce9bc7be330..9af303d60bd6 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+ 				pm_wakeup_dev_event(parent, 0, true);
+ 		}
  
-+	thermal_zones: thermal-zones {
-+		logic_thermal: logic-thermal {
-+			polling-delay-passive = <100>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&tsadc 0>;
-+
-+			trips {
-+				logic_crit: logic-crit {
-+					temperature = <115000>;
-+					hysteresis = <2000>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		cpu_thermal: cpu-thermal {
-+			polling-delay-passive = <20>;
-+			polling-delay = <1000>;
-+			sustainable-power = <300>;
-+			thermal-sensors = <&tsadc 1>;
-+
-+			trips {
-+				threshold: trip-point-0 {
-+					temperature = <70000>;
-+					hysteresis = <2000>;
-+					type = "passive";
-+				};
-+
-+				target: trip-point-1 {
-+					temperature = <85000>;
-+					hysteresis = <2000>;
-+					type = "passive";
-+				};
-+
-+				cpu_crit: cpu-crit {
-+					temperature = <115000>;
-+					hysteresis = <2000>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&target>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+					contribution = <4096>;
-+				};
-+			};
-+		};
-+	};
-+
- 	timer {
- 		compatible = "arm,armv8-timer";
- 		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>,
-@@ -561,6 +612,25 @@ saradc: saradc@ff1e0000 {
- 		status = "disabled";
- 	};
+-		phydev->irq_rerun = 1;
++		phydev->irq_rerun = true;
+ 		disable_irq_nosync(irq);
+ 		return IRQ_HANDLED;
+ 	}
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index b39e945cebd7..1791d578f4dd 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	 * has resumed. Wait for concurrent interrupt handler to complete.
+ 	 */
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 1;
++		phydev->irq_suspended = true;
+ 		synchronize_irq(phydev->irq);
+ 	}
  
-+	tsadc: tsadc@ff1f0000 {
-+		compatible = "rockchip,rk3308-tsadc";
-+		reg = <0x0 0xff1f0000 0x0 0x100>;
-+		interrupts = <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>;
-+		assigned-clocks = <&cru SCLK_TSADC>;
-+		assigned-clock-rates = <50000>;
-+		clocks = <&cru SCLK_TSADC>, <&cru PCLK_TSADC>;
-+		clock-names = "tsadc", "apb_pclk";
-+		resets = <&cru SRST_TSADC>;
-+		reset-names = "tsadc-apb";
-+		rockchip,hw-tshut-temp = <120000>;
-+		pinctrl-names = "init", "default", "sleep";
-+		pinctrl-0 = <&tsadc_otp_pin>;
-+		pinctrl-1 = <&tsadc_otp_out>;
-+		pinctrl-2 = <&tsadc_otp_pin>;
-+		#thermal-sensor-cells = <1>;
-+		status = "disabled";
-+	};
-+
- 	otp: efuse@ff210000 {
- 		compatible = "rockchip,rk3308-otp";
- 		reg = <0x0 0xff210000 0x0 0x4000>;
+@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 		return ret;
+ no_resume:
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 0;
++		phydev->irq_suspended = false;
+ 		synchronize_irq(phydev->irq);
+ 
+ 		/* Rerun interrupts which were postponed by phy_interrupt()
+ 		 * because they occurred during the system sleep transition.
+ 		 */
+ 		if (phydev->irq_rerun) {
+-			phydev->irq_rerun = 0;
++			phydev->irq_rerun = false;
+ 			enable_irq(phydev->irq);
+ 			irq_wake_thread(phydev->irq, phydev);
+ 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..23539e90c987 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -726,8 +726,11 @@ struct phy_device {
+ 
+ 	/* Interrupts are enabled */
+ 	unsigned interrupts:1;
+-	unsigned irq_suspended:1;
+-	unsigned irq_rerun:1;
++	/* Not bitfields: a bitfield store rewrites the whole word and can undo
++	 * a concurrent store to another of its bits
++	 */
++	bool irq_suspended;
++	bool irq_rerun;
+ 
+ 	unsigned default_timestamp:1;
+ 
+
 -- 
-2.53.0
+2.43.0
+
 
 
 _______________________________________________
