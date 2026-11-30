@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154DF606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BBF606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 06:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ti+KCpNh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TZ7JNp4G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ukyGXJcUY8s7ZFh6sUUuWcQusxhYx3IIGyZFxs2N6Ts=; b=Ti+KCpNhvQK55ajiQ/Tr+K5NVG
-	uo8+cr/H/ttZQW/SlfT9k5j9bA7roMt8Ndg4xgx5GAFXB2EyzQECgkuvSF9YCiYajgE7F4rwtHUTb
-	spgZ0xjts+/GTivevbEXX0xEEkqqWpL3NBBJbEtouaFnm8Uf73VoU51z3mJamZLlFHYZXEne5knE6
-	2i14Tu2FMBKORTsqhaUpU5aYAwhHCCxtjEd2H6jOAj4U1+K9nFTIDKzgoh/8865mUx7H5yYvwY/zH
-	9SqzCIxCsgS0pdrNOCIpOU0LtUjl9ctbH6fo01Vhj/xq5SdaHo+xifcen/0zdbY15VVL3aMpBhDmr
-	AreViSJQ==;
+	bh=3v4t5XpwsKlaiWV6PJxPBwYIdwtzNTZHOk8hD2iSu1g=; b=TZ7JNp4G8/yBkQQzJEOWOF5gF1
+	qpBdLeOzJP3fH6z7ClvQD4e5aFvs1w/1YP3pmdxT9bRjwsFlV575Mad4+Xks8z/GXOVM1birSIsyR
+	LL3v05Ob6HyZ8wt42NgOJgPhwiho0+PtW8eHLLR4W1mQhEmu7Aobu1oIq7sjBFQvHFd2JloF1vwH6
+	2k8qpoLVZkXuyjjk53Q8ehR0+Ft2AHObuzDJZVKCcdNru1MQfH0VaKsS14ZxncnH80WvNQqay2i77
+	b61U5kGprdbFkaxP1vDZ4QJ82fGlkYLtztsVMX/cRR/UdohFPwmAUam0hvr7ktCdrbwuuglZU4lYF
+	N+YUQoWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuSv-00000003Ljs-3GLw;
-	Mon, 30 Nov 2026 06:02:17 +0000
-Received: from c.mail.sonic.net ([64.142.111.80])
+	id 1xXuSz-00000003Lmy-0D3U;
+	Mon, 30 Nov 2026 06:02:21 +0000
+Received: from d.mail.sonic.net ([64.142.111.50])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuSs-00000003Lj8-1psL;
-	Mon, 30 Nov 2026 06:02:15 +0000
+	id 1xXuSu-00000003LjZ-3Zv4;
+	Mon, 30 Nov 2026 06:02:17 +0000
 Received: from fred.murgatroid.com ([70.134.61.105])
 	(authenticated bits=0)
-	by c.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61uL2019424
+	by d.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61sb5032693
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Sun, 29 Nov 2026 22:01:56 -0800
+	Sun, 29 Nov 2026 22:01:54 -0800
 Received: from murgatroid.com (tare.dyn.murgatroid.com [10.0.1.21])
-	by fred.murgatroid.com (Postfix) with SMTP id 7716A2A60349;
-	Sun, 29 Nov 2026 22:01:56 -0800 (PST)
-Received: (nullmailer pid 4049043 invoked by uid 1000);
-	Mon, 30 Nov 2026 06:01:56 -0000
+	by fred.murgatroid.com (Postfix) with SMTP id 08CC92A60349;
+	Sun, 29 Nov 2026 22:01:54 -0800 (PST)
+Received: (nullmailer pid 4049026 invoked by uid 1000);
+	Mon, 30 Nov 2026 06:01:53 -0000
 From: Christopher Hoover <ch@murgatroid.com>
 To: Heiko Stuebner <heiko@sntech.de>,
         Daniel Lezcano <daniel.lezcano@kernel.org>,
@@ -48,21 +48,19 @@ Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
         devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         linux-rockchip@lists.infradead.org,
         Christopher Hoover <ch@murgatroid.com>
-Subject: [PATCH 2/4] thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
-Date: Sun, 29 Nov 2026 22:01:45 -0800
-Message-ID: <20261130060147.4048953-3-ch@murgatroid.com>
+Subject: [PATCH 0/4] Add RK3308 TSADC support
+Date: Sun, 29 Nov 2026 22:01:43 -0800
+Message-ID: <20261130060147.4048953-1-ch@murgatroid.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
-References: <20261130060147.4048953-1-ch@murgatroid.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Sonic-CAuth: UmFuZG9tSVYpUKqO0ubbXK5JUqHOv+BHZeBlqIELfsfU1zpOmn7zGwJniHodLi904p8CJ1m6z1g9OBcnKSqHyA7Xi6/ULgBMgg/gT1Q58tM=
-X-Sonic-ID: C;DjZijIPs8RGNuqV9W/3N/Q== M;tKV0jIPs8RGNuqV9W/3N/Q==
+X-Sonic-CAuth: UmFuZG9tSVZCkqx0EHccRH7B7MYk1d1PvMeu3Q3Au5oIe6swhrGUYHkUtXkGhXFpmmrnjHOMjM+YVpABWoFqykWjVAa8cDMy7PpUv7RrA9M=
+X-Sonic-ID: C;/tUKi4Ps8RGMoIDlbBew7g== M;4nMui4Ps8RGMoIDlbBew7g==
 X-Sonic-Spam-Details: not scanned (too big) by cerberusd
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_220214_488590_BEE356F5 
-X-CRM114-Status: GOOD (  14.13  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261129_220216_900117_65B87CAA 
+X-CRM114-Status: GOOD (  12.45  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,68 +73,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3308 TSADC has two channels: channel 0 senses the logic domain
-and channel 1 the CPU, as used by the Rockchip vendor kernel.  It uses
-the same register layout and code table as the RK3328 TSADC.
+The RK3308 TSADC is not supported upstream: there is no compatible, no
+driver data and no node in rk3308.dtsi.  It is an RK3328-style TSADC
+with two channels (channel 0 logic, channel 1 CPU), as in the Rockchip
+vendor kernel.
 
-Add the RK3308 data, based on the RK3328 data with two channels.
+Patch 1 adds the compatible to the binding, patch 2 the driver data,
+patch 3 the TSADC node (disabled) and thermal zones to rk3308.dtsi,
+patch 4 enables the TSADC on the Radxa ROCK Pi S.  Patches 1 and 2 are
+for the thermal tree, patches 3 and 4 for the Rockchip tree.
 
-Signed-off-by: Christopher Hoover <ch@murgatroid.com>
----
- drivers/thermal/rockchip_thermal.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Tested on a Radxa ROCK Pi S V1.3 (RK3308) running 6.18 with patch 2 and
+an equivalent TSADC node and critical trips in a board DTS: both
+channels read, in daily use.  The passive trips and the cpu0 cooling
+map were not exercised.  The RK3308B variant is not covered.
 
-diff --git a/drivers/thermal/rockchip_thermal.c b/drivers/thermal/rockchip_thermal.c
-index 5e3270396..c1615725f 100644
---- a/drivers/thermal/rockchip_thermal.c
-+++ b/drivers/thermal/rockchip_thermal.c
-@@ -1189,6 +1189,28 @@ static const struct rockchip_tsadc_chip rk3288_tsadc_data = {
- 	},
- };
- 
-+static const struct rockchip_tsadc_chip rk3308_tsadc_data = {
-+	/* logic, cpu */
-+	.chn_offset = 0,
-+	.chn_num = 2, /* two channels for tsadc */
-+	.grf_required = false,
-+	.tshut_mode = TSHUT_MODE_CRU, /* default TSHUT via CRU */
-+	.tshut_temp = 95000,
-+	.initialize = rk_tsadcv2_initialize,
-+	.irq_ack = rk_tsadcv3_irq_ack,
-+	.control = rk_tsadcv3_control,
-+	.get_temp = rk_tsadcv2_get_temp,
-+	.set_alarm_temp = rk_tsadcv2_alarm_temp,
-+	.set_tshut_temp = rk_tsadcv2_tshut_temp,
-+	.set_tshut_mode = rk_tsadcv2_tshut_mode,
-+	.table = {
-+		.id = rk3328_code_table,
-+		.length = ARRAY_SIZE(rk3328_code_table),
-+		.data_mask = TSADCV2_DATA_MASK,
-+		.mode = ADC_INCREMENT,
-+	},
-+};
-+
- static const struct rockchip_tsadc_chip rk3328_tsadc_data = {
- 	/* cpu */
- 	.chn_offset = 0,
-@@ -1367,6 +1389,10 @@ static const struct of_device_id of_rockchip_thermal_match[] = {
- 		.compatible = "rockchip,rk3288-tsadc",
- 		.data = (void *)&rk3288_tsadc_data,
- 	},
-+	{
-+		.compatible = "rockchip,rk3308-tsadc",
-+		.data = (void *)&rk3308_tsadc_data,
-+	},
- 	{
- 		.compatible = "rockchip,rk3328-tsadc",
- 		.data = (void *)&rk3328_tsadc_data,
+dt_binding_check (rockchip-thermal.yaml) and dtbs_check (rk3308-evb,
+rk3308-rock-pi-s) report nothing for these changes; checkpatch --strict
+is clean.
+
+Christopher Hoover (4):
+  dt-bindings: rockchip-thermal: Add RK3308 compatible
+  thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
+  arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
+  arm64: dts: rockchip: Enable the TSADC on rk3308-rock-pi-s
+
+ .../bindings/thermal/rockchip-thermal.yaml    |  1 +
+ .../boot/dts/rockchip/rk3308-rock-pi-s.dts    |  4 ++
+ arch/arm64/boot/dts/rockchip/rk3308.dtsi      | 70 +++++++++++++++++++
+ drivers/thermal/rockchip_thermal.c            | 26 +++++++
+ 4 files changed, 101 insertions(+)
+
+
+base-commit: f4585067150b85e33f60876149a6e742928da75e
 -- 
 2.53.0
 
