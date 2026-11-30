@@ -2,68 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FA6606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 13:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AD4606A327
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 13:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Flt5x3Hg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E3ZIWqis
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B5fztFIJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CH8FHJX7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tf3zj+7iVRr7uBQKO/r+x9f/PnB17iJaOthFLPH7/H0=; b=Flt5x3HgAEITQ18Q0bQCQQAU5E
-	e0kTcgg+2Jt68O41hSvS4qXMIQY8btBWuGZHEzfI0YYPjrEpbEj9LzmJFLbpk3+2Fbe7ncj/75MVI
-	RmBzsn2Z5omC1oxaHrN9rSHgbWOKSfKF32u7t1UX2krSfoYLRmGOJz4XFHpkFTswhD66P0EseP2hL
-	QNgUnPZfpUbY9LpfCiqjC2egJR4Qjqnpyuooa4Jza7pXCW/FAVR128zFCaWDa41zJAKiy2cFqik90
-	haAq0oI0wAB1GPsXnJuplw+TJ8Bj58PPP/YKWzzz/ikVIVYCCHJ+OEkhmZHITbboow8hbvof0pFzL
-	XUBVkXXg==;
+	bh=LzNcdpkn3Fl+Ly7V6l/MYA4xwhuDyxTgqX03ykNUe+A=; b=B5fztFIJMH7tYANjSmgPao0RPE
+	6qeHPk2x1DaEl3tubip/OkBIdDyxJ2ePsrAuD340mRvYWmBVKrbjQGAgkgayhPWERG3m+39nJj8pl
+	S/CNIqL5TDnGQDAwMPYYa7pVDSfu8IldGnwxT0MxTBGqOgLElRK+B5OIEvxZfZ4OogeimTwQvLDRZ
+	5zqUv84q6u9CYjLXs3HP75Fnl/Qht8EbLYOf9OcNavO/61Z2Vja/a18SNpsHQ2GCohk7k0cixNH1i
+	qiXh/lDbFRrHi/1XszXgiprhCQQGKXZ5SQkqUsjXX5JG6qF9V9SQ76B39scrP+KgYqBtuB4/wy7rQ
+	JtwNRTTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Dy-00000004fBZ-3AYs;
-	Mon, 30 Nov 2026 13:15:18 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xY1jn-00000004mob-2vGq;
+	Mon, 30 Nov 2026 13:48:11 +0000
+Received: from mgamail.intel.com ([192.198.163.7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1DB-00000004ehy-2ZBk;
-	Mon, 30 Nov 2026 13:14:35 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Uv
-	/jHOQ3u93DN2WpUYFli7+MD4nNIY7DLqJx2GSwqW4=; b=E3ZIWqiseN9paDjoEG
-	BnTjt9AJLzSk13yWe4bINnlzHcPupP10iPyYQ69a61BoKSXWyJvdrUSrMAVuKWTv
-	1i3Un1ZLqJtNv7wtBSs+477Z/dhekUDD84g34FGnmKxzE5Oew3w+sxyV4fIcGerz
-	QJ3p/Dq8e1ML3EgBM7O0ZFDNM=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBXNxOcdg1r9yBqLQ--.3880S2;
-	Mon, 30 Nov 2026 21:14:05 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: vkoul@kernel.org
-Cc: neil.armstrong@linaro.org,
-	mani@kernel.org,
-	heiko@sntech.de,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:14:02 +0800
-Message-ID: <20261130131402.81012-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xY1jS-00000004mYE-2MvC;
+	Mon, 30 Nov 2026 13:47:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796046470; x=1827582470;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NMnS+9N9GeeH91tPJV2wqnoklgtNls/yih/PHNn1Sx4=;
+  b=CH8FHJX7+J06hDKoBb//3XbxQFqU2rIUoAlbcSP2+AseTwR3INUl2dHm
+   dUdgmGiAs3/8/zg1s5moOSa/ohYu2CoerBEj6RxSYEaDBOV9u04DhY7U8
+   01hVqQiLk3kxqrETI2siB2M7GZC7ea2Uvh6eNvOaT5k7ObQSKNTx/0EHg
+   roJr46PWW55vE5meiaHQ/2GUeJlDtnPBTP1spe0mmg+3uEZmcfygWzq7R
+   /jvXkQ5VSEVelmtg10rfGvqxPHpPsw0+agkTBq/2vOQZQCII0bKCNSBQY
+   pZ/D5OFeGjdTsX2hOupoIfyJ69RoIYhVEYWNTuqd0P2HzJ6IyHEkzrPPc
+   w==;
+X-CSE-ConnectionGUID: AeYQmFsKS5muRRr7I8IaEA==
+X-CSE-MsgGUID: Q0ZjFxnGQd2EzmJg1NMlXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4721019"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4721019"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:47:47 -0800
+X-CSE-ConnectionGUID: V8p/ednQRtKxx47Ns2m6UA==
+X-CSE-MsgGUID: J1Sn+tSbTfqiw0jwGsuu9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12930104"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa004.fm.intel.com with ESMTP; 30 Nov 2026 05:47:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 2D1FD99; Mon, 30 Nov 2026 14:47:44 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:47:44 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: aiyengar1990@gmail.com
+Cc: Badhri Jagan Sridharan <badhri@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Heiko Stuebner <heiko@sntech.de>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] usb: typec: tcpm: Don't cut a pending state delay
+ short on a re-queue
+Message-ID: <aw1-gEcCXWg8UgkG@black.igk.intel.com>
+References: <20261126-tcpm-attach-reboot-v3-0-1c97dfa5024a@gmail.com>
+ <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wBXNxOcdg1r9yBqLQ--.3880S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKF48Kw48ZFWDGr13Kw1fCrg_yoW8JF1rpF
-	Zaka4DJrn7KrWUXF4qyFyrCFWFqws2qrW2yr4ft3Wa9F9rCF9a9as29FZrXF9rtrs7Ar43
-	K3s5Ka4xAFWUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R3iq2sNdp3N7gAA3X
+Content-Disposition: inline
+In-Reply-To: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_051430_188534_757C2097 
-X-CRM114-Status: UNSURE (   7.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_054750_845345_8892B51B 
+X-CRM114-Status: GOOD (  18.23  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,48 +91,53 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
-select REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+On Thu, Nov 26, 2026 at 09:19:21AM +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> A re-queue while the work runs applies a pending delayed state at once
+> (the 100 ms ErrorRecovery took 6 us). Re-arm the timer for the time left.
+> 
+> Fixes: 3ed8e1c2ac99 ("usb: typec: tcpm: Migrate workqueue to RT priority for processing events")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-The issue was found by our static-analysis tool and manually reviewed.
+> ---
+>  drivers/usb/typec/tcpm/tcpm.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+> index 51e5c72799f2..565073b4ca93 100644
+> --- a/drivers/usb/typec/tcpm/tcpm.c
+> +++ b/drivers/usb/typec/tcpm/tcpm.c
+> @@ -6572,6 +6572,11 @@ static void tcpm_state_machine_work(struct kthread_work *work)
+>  
+>  	/* If we were queued due to a delayed state change, update it now */
+>  	if (port->delayed_state) {
+> +		if (ktime_after(port->delayed_runtime, ktime_get())) {
+> +			hrtimer_start(&port->state_machine_timer,
+> +				      port->delayed_runtime, HRTIMER_MODE_ABS);
+> +			goto done;
+> +		}
+>  		tcpm_log(port, "state change %s -> %s [delayed %ld ms]",
+>  			 tcpm_states[port->state],
+>  			 tcpm_states[port->delayed_state], port->delay_ms);
+> 
+> -- 
+> 2.55.0
+> 
+> 
 
-Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/phy/rockchip/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
-index 39759bb..0b9be5a 100644
---- a/drivers/phy/rockchip/Kconfig
-+++ b/drivers/phy/rockchip/Kconfig
-@@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
- 	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
- 	select GENERIC_PHY
- 	select GENERIC_PHY_MIPI_DPHY
-+	select REGMAP_MMIO
- 	help
- 	  Enable this to support the Rockchip MIPI DCPHY with
- 	  Samsung IP block.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+-- 
+heikki
 
 _______________________________________________
 Linux-rockchip mailing list
