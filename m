@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43466606A320
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 12:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF60606A337
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 12:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZTWb3Wwi;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCKhEzpn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A28rAGAS;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=HXv5YWAx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -14,30 +14,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cKGZWW9rFR0vfNwQVdGr8cGAxK89Hbd5D1Zn2FN/QfQ=; b=ZTWb3Wwi2043xHelxtGuB8K+10
-	Eu5TltrYTrRO6y8RmDqjI1AfV2zQTqjrOZuPx6ZCyxLgQjnuazZZmwHy2SkerFQ4rk6z75VKC9c+0
-	6WlA0u617PMFUTS4jZ7Y3+9p0g1dUe5PaoiBbz/+HFb79ZMGppeoj5JYWTZoFBsblpvfSrG+asPWk
-	5wb8SO+WlBMEvgPuW7CyymGhiXaV7yL9yRJ+PieRG6t0vBLfVv7DEPvqGZfCfwlmT+Mvp8zVuTFAL
-	50ysSZFPLJjLYkniGvZ7/FjHapYKQ/jhNyawkzgRBSD4Mrsd5UI5+jL5wZbdjPdp/nYtYW844s50a
-	mBGOtPkg==;
+	bh=qpmYycwjyn2FdDWA19dCci1mb2BpaZeqptxdUDeG/QA=; b=A28rAGASzpqH/iSmKN5D3ijEXq
+	eJbsPGmb5vXSO7bUwrSiHqDNkuDtpSgNxbe378YdK7III3t9aFrWZ/g+vE5IXgl3JitZMbiir1He2
+	gUhftxju1jkWgRmWgKWw23ItEiveND8aSPPKnzZ5D21AWJodkDsOvzAv6MAOVbXL8nCojH4sRwpE5
+	GHtlZG5TQWgjQ+C3xc1jSLLew4HeOY2pEHpQ9zBrslONQgysXjusdSDUUEOILZczCDCO+cZnEyPUP
+	ffv6WZ//bhDRRqrlagzYPUPlH/2v94Zf8nG2WRB0tZ+z7O5eVsaFwrQRd6gnJAWWgCZvYRhjOVzjt
+	rqVOlGzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY051-00000004SIM-3gt6;
-	Mon, 30 Nov 2026 12:01:59 +0000
-Received: from mail-m158251.netease.com ([47.251.158.251])
+	id 1xY0Uk-00000004UbP-2oJH;
+	Mon, 30 Nov 2026 12:28:34 +0000
+Received: from mail-m1602365382.xmail.ntesmail.com ([160.236.53.82])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY04y-00000004SHQ-0ZGO;
-	Mon, 30 Nov 2026 12:01:57 +0000
+	id 1xY0Uh-00000004Uab-0bAB;
+	Mon, 30 Nov 2026 12:28:33 +0000
 Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56847d904;
-	Mon, 30 Nov 2026 20:01:51 +0800 (GMT+08:00)
-Message-ID: <9a7d86ea-6e55-4a06-be4c-12e3a731b880@rock-chips.com>
-Date: Mon, 30 Nov 2026 20:01:51 +0800
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56851a5d3;
+	Mon, 30 Nov 2026 20:28:25 +0800 (GMT+08:00)
+Message-ID: <ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com>
+Date: Mon, 30 Nov 2026 20:28:25 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] drm/rockchip: analogix_dp: Disable pclk if setting
- eDP mode fails
+Subject: Re: [PATCH v2 3/3] drm/bridge: analogix_dp: Propagate errors from
+ runtime resume
 To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
  Andrzej Hajda <andrzej.hajda@intel.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
@@ -56,23 +56,23 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  lvc-project@linuxtesting.org
 References: <20261125153958.1349811-1-n.zhandarovich@fintech.ru>
- <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
+ <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
 Content-Language: en-US
 From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
-X-HM-Tid: 0aa22c5534fc03a8kunme7a2d619a5266b
+In-Reply-To: <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
+X-HM-Tid: 0aa22c6d886903a8kunm2f490392a553c9
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGE0dVhlKSk1NSBpJTkgZGlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUxOVk4aGklCTU1JQx9PQ1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQkxVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=LCKhEzpnX02Kbdb3KiIuKicbF9mx+VaG0mJf/FCzZUX8yCr6MtvIF1oyQO9Uqb4ZZkojdpwNpdx6ggFDF1zhDQg72R1T/jR4t8YK4VYuMTVXubeLJYzXoB8iYldhvJaQIoOinynnlOiw0HfrXFLNxS54MPoPJY7aeabTCNYcaZo=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=hrxj5gpb1hR+16VdnhZ9iyammZd2xmRM1ufIT3bZkE8=;
+	b=HXv5YWAx45OwiJgOQ5rjw0Forizd5WSY1AQ9cCa/VzhLrlmqrF4Of5LfaNFCtqIbbXgeHHvbeXg9qEiENsatPmZqfbeqfYPMwfszGezEYb2r9an+46YiVPOmCPI3njLHm6eqN5iUo4h3adYTNtNWCuqutRoxQ6ACjlupjMZ71XY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=a9ZjXZbUul9i9AqH4xJLy3+X/znvn/VZjXb7ScW496c=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_040156_725968_9F05ED1B 
-X-CRM114-Status: GOOD (  15.11  )
+X-CRM114-CacheID: sfid-20261130_042831_812925_6D62633F 
+X-CRM114-Status: GOOD (  24.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,52 +94,92 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Nikita,
+
 On 11/25/2026 11:39 PM, Nikita Zhandarovich wrote:
-> The eDP-mode register write via rockchip_grf_field_write() call can
-> fail after pclk has been enabled. To prevent this, disable pclk before
-> returning that error so the platform power_on callback, in turn,
-> releases the clock reference it acquired on failure.
+> Stop controller initialization when platform or PHY power-on fails and
+> return the original error to the resume caller. Unwind the platform
+> power callback only after it has completed successfully, then release
+> the controller clock. Do not call phy_power_off() after a failed
+> phy_power_on(), since no successful PHY power reference was acquired.
 > 
-> Fixes: 729f8eefdcad ("drm/rockchip: analogix_dp: Add support for RK3588")
+> Also stop and unwind platform power if setting the PHY mode fails.
+> 
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+> Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
 > Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 > ---
-> v1 -> v2: Use goto label to avoid repeating calls to
-> clk_disable_unprepare() per Damon Ding's <damon.ding@rock-chips.com>
-> suggestion.
+> v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
 > 
->   drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 11 ++++++++---
->   1 file changed, 8 insertions(+), 3 deletions(-)
+> Depends on patches 1 and 2 of this series, also on Alexandre Marquet's
+> Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
+> Without [1] or [2], propagating errors from old Exynos power_on() step
+> may break AUX access. Neither [1] or [2] is a part of this series on
+> purpose - therefore, these 3 patches must only be applied after
+> improvement [1] or [2] is committed.
 > 
-> diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> index 3a80600eece1..8b24918cea64 100644
-> --- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> +++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> @@ -140,14 +140,19 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
->   	ret = rockchip_dp_pre_init(dp);
->   	if (ret < 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to dp pre init %d\n", ret);
-> -		clk_disable_unprepare(dp->pclk);
-> -		return ret;
-> +		goto err_disable_pclk;
+> This is an updated version of the patch suggested by "Pengpeng Hou"
+> <pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
+> up by Sashiko, specifically, an issue of possible unbalanced clock
+> disables. This patch was prepared using dependency [1].
+> 
+> [1] https://lore.kernel.org/all/20261027-drm-misc-next-manta-auxbus-v1-2-3a45c3cf531d@a-marquet.fr/
+> [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+> [3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
+> 
+>   .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
+>   1 file changed, 19 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> index 9d77c1d54a6d..3326b51aaeb5 100644
+> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
+>   		return ret;
 >   	}
 >   
->   	ret = rockchip_grf_field_write(dp->grf, &dp->data->edp_mode, 1);
-> -	if (ret != 0)
-> +	if (ret != 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
-> +		goto err_disable_pclk;
+> -	if (dp->plat_data->power_on)
+> -		dp->plat_data->power_on(dp->plat_data);
+> +	if (dp->plat_data->power_on) {
+> +		ret = dp->plat_data->power_on(dp->plat_data);
+> +		if (ret)
+> +			goto err_disable_clk;
 > +	}
 >   
-> +	return 0;
+> -	phy_set_mode(dp->phy, PHY_MODE_DP);
+> -	phy_power_on(dp->phy);
+> +	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
+> +	if (ret)
+> +		goto err_power_off;
 > +
-> +err_disable_pclk:
-> +	clk_disable_unprepare(dp->pclk);
->   	return ret;
+> +	ret = phy_power_on(dp->phy);
+> +	if (ret)
+> +		goto err_power_off;
+>   
+>   	analogix_dp_init_dp(dp);
+>   
+>   	return 0;
+> +
+> +err_power_off:
+> +	if (dp->plat_data->power_on && dp->plat_data->power_off)
+> +		dp->plat_data->power_off(dp->plat_data);
+> +err_disable_clk:
+> +	clk_disable_unprepare(dp->clock);
+> +	return ret;
 >   }
+>   EXPORT_SYMBOL_GPL(analogix_dp_resume);
 >   
 
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+I think we would rather not see power_off fail, as that makes the
+error handling more complicated. Now that Marek has removed the
+power_off callback from the Exynos DP driver in [2], I think it is
+time to make power_off return void. I am quite sure the Rockchip
+side can accept that as well.
+
+Note that your err_power_off path already ignores the return value
+of power_off, which also suggests it is not expected to fail.
+
+Could you add this as a separate patch in your series too?
 
 Best regards,
 Damon
