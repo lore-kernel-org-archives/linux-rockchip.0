@@ -2,63 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBEB606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 11:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF39606A685
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 11:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X3Iqmr7v;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fWIIK2BN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TbC1YLaK;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IKI3qXqf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U8o2ZocNpZEkTBqrcKE6lXX+dtJpieKjIUcmiQI89Sk=; b=X3Iqmr7vjkIuXOjLxp0NPMc8TN
-	YT8MJcKeINWaeWw/QK8hoG7Z9TGwzjYMwemZvdfWrvMHz/vvtb9DNH3QcnAvOd/fLThFEMLnhJWQo
-	tU3n3tD3tV3xguWf5SED4e14BzaC3mEgQEXSlyawnbdqoqRYVK3gC8LZaOcYNvNHSYdHX+kfxq6fD
-	3FhvRfvZqEyQdUxbYDWg8o8TBMkkEMQ4SiKvcosj8Hq3oIqK7Ts/W1xG1D6uUDjZSnGnTiZhef1wt
-	D0qBbiIZaqT3Z40NNi/+JWGpvgRI6AtcMY0IgzEIakE1iXkVXGmpXBhkpwqvt3pZnKvqCxo5Mvhce
-	VBUv3t+g==;
+	bh=QU2Br6zF1nbhOOp85lObJ/2aLyIfGrWdxszZTrvEjyk=; b=TbC1YLaKtcY51nBVyIqNqzgdIA
+	I585cRt9fvjbhZvb/Y4ObQZCQATkENls/RLsihKcOE9KN2ZWoTwmEA2cq5m1xX5hjPwl4vasybGcj
+	RHtJjwQTRYmS0q1CY6/4B1uwoAw+DZ6C7jlhcfbwQRJvkYKZcTr/YSzE3g4L/6Bxhc0c/6/LOs6kZ
+	FcOOIREixGiyvt1D/QWXK9YSQj3dj8T5x+XdVuzboHU3eLah5lT3inz6cGSwVHhXd5boM8CigQs6C
+	T60X8lvAiCT7PcPl9h8IyowVAbESRrAvEuY1i55QUNqH6fhoeAc51kRHdHPA3k69K4b4KIgb2mNgo
+	1PUSz8Kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXznr-00000004N0Y-2kfd;
-	Mon, 30 Nov 2026 11:44:15 +0000
-Received: from sender6-op-o12.zoho.com ([165.173.180.12])
+	id 1xXzwD-00000004O17-0zUJ;
+	Mon, 30 Nov 2026 11:52:53 +0000
+Received: from mail-m16023652242.xmail.ntesmail.com ([160.236.52.242])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXznp-00000004Mzy-25D5;
-	Mon, 30 Nov 2026 11:44:15 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796039023; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=X7Xny4fHWl8PjXRzN0pO6rqCiRUrThTpciylGSIVdZTqBhsA3n4ppET14NlhmldrzV+8WA3eZjHCcoD9LCzIiZ8IwKfI6A5pAML3rKeIQxOfcNHrp9uNL+FLUEBEO7vnjmj8fnGMl52CcrULeKawO3+ub2XpgKe3SDHX19Bbj48=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796039023; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PtjmsOwrlWvs/kJQzZzQg2XuT2P1/LmUL0hgMljNFxo=; 
-	b=I0dcll1TlzO0v5yfHgy+yLNUW7p16rEENOjVQr+GMSWm4YQjrdUsNxO5Ji2FIecrVbCrfkO0sJi/a2ehyiX+sAeGvcIxhYhH5mtbsh7xHcebOnyWOIyN0jZSKabWHFbCcrHQp3EY28HUlBHgg9a45/ULHIgvWOi8rj1eXnuvpRc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=fWIIK2BNzunMHeBvfdxuZN5L8g/yRbt+DJSWcAIgKuetpFWle2Owz/KNimZd4STuPLUOEvULWNzs3yX4zkHK0lU7EX9PzePAQbK4oB0o1qzODQIybcCsgmd9CqwRSlj8Sk66zTKaXpMgr0Ci/Zvp4wRGEU5S9BjjFhHFYdtb9O4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=PtjmsOwrlWvs/kJQzZzQg2XuT2P1/LmUL0hgMljNFxo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796039020981195.78767242641607;
-	Mon, 30 Nov 2026 03:43:40 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Daniel Golle <daniel@makrotopia.org>,
- Aurelien Jarno <aurelien@aurel32.net>, Olivia Mackall <olivia@selenic.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Heiko Stuebner <heiko@sntech.de>,
- Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] hwrng: rockchip - handle reset deassertion errors in probe
-Date: Mon, 30 Nov 2026 12:43:35 +0100
-Message-ID: <LUJ0Hv_lSZ-inrMBSS0Lrw@collabora.com>
-In-Reply-To: <179598034269.2.13563565241278722159.pattern-ext-132.23@gmail.com>
-References: <179598034269.2.13563565241278722159.pattern-ext-132.23@gmail.com>
+	id 1xXzw7-00000004NyG-3pcQ;
+	Mon, 30 Nov 2026 11:52:52 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e19;
+	Mon, 30 Nov 2026 19:52:42 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v8 00/20] Add HPD support for Rockchip Analogix DP
+Date: Mon, 30 Nov 2026 19:51:32 +0800
+Message-Id: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-HM-Tid: 0aa22c4cd2d003a8kunm7cbe3259a51809
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGhpOVkIaQkgfGEtPTxodGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=IKI3qXqfINarTommgl0A/sdW23MCrI772qjScSA3TKmp4zWQrJd2har4jtOtx4sIjNtNkXmZ6xi+Q7F7sJqRGk595DhBD22krRvrqgFfM1zrLVR64UJVX26cHPQGUKh+wWQAd5C2JdrKNGsMTRR5eLCWhbRXux32UAwWMEq44y4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=UmDwXUuD0IBINJgGpdKBVHdSLlPfpjohsIipnE+rGTU=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_034413_608157_7BB4F7FD 
-X-CRM114-Status: GOOD (  24.36  )
+X-CRM114-CacheID: sfid-20261130_035248_833181_0A1FEE6B 
+X-CRM114-Status: GOOD (  24.15  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,75 +95,302 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, 29 November 2026 20:25:33 Central European Standard Time Jiawen Liu wrote:
-> The RK3588 RNG uses an SCMI reset. After assertion succeeds, the
-> deassert request can fail before reaching firmware, for example if SCMI
-> cannot allocate a transmit transfer. rk_rng_probe() ignores the error
-> and can register an RNG that remains in reset and cannot supply data.
-> 
-> Return the deassertion error through dev_err_probe() before setting up
-> runtime PM or registering the hwrng. Keep the reset delay and rely on
-> the existing managed resource cleanup.
-> 
-> Verification
-> included static control-flow review, git diff --check, checkpatch, and
-> driver object builds for ARM64 Rockchip with SCMI reset enabled and for
-> x86-64 COMPILE_TEST with reset and PM disabled. Runtime and hardware
-> reproduction was not performed.
-> 
-> Fixes: 8eff8eb83fc0 ("hwrng: rockchip - add support for rk3588's standalone TRNG")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-> ---
->  drivers/char/hw_random/rockchip-rng.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/char/hw_random/rockchip-rng.c b/drivers/char/hw_random/rockchip-rng.c
-> index fc389832c72f5..e6259831c3e7e 100644
-> --- a/drivers/char/hw_random/rockchip-rng.c
-> +++ b/drivers/char/hw_random/rockchip-rng.c
-> @@ -414,7 +414,9 @@ static int rk_rng_probe(struct platform_device *pdev)
->  
->  		reset_control_assert(rst);
->  		udelay(2);
-> -		reset_control_deassert(rst);
-> +		ret = reset_control_deassert(rst);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to deassert reset\n");
->  	}
->  
->  	platform_set_drvdata(pdev, rk_rng);
-> 
+The series is rebased after the patch at:
+https://lore.kernel.org/all/20261130094346.1776736-1-damon.ding@rock-chips.com/
 
-Anyone can inspect the publicly available RK3588 SCMI reset implementation
-in TF-A[1] and see that there is no possibility for an implemented reset to
-ever return an error. That's not by happenstance either: there's simply no
-meaningful way for the hardware to communicate a failure here.
+This series improves the HPD (Hotplug Detect) interrupt handling in
+the Analogix DP driver to enable reliable native HPD pin detection on
+Rockchip platforms, and introduces platform-specific HPD detection
+schemes with fine-grained interrupt control.
 
-For the case where the SCMI reset is not implemented, SCMI_NOT_FOUND or
-SCMI_NOT_SUPPORTED can be returned[2], but since Rockchip hardware will
-work fine without explicitly triggering a reset, I believe it is in the
-user's interest to not error out driver probe in this scenario. Plus the
-prior assert call would've already failed the same way, which is not
-handled in this patch.
+On Rockchip platforms, the Analogix DP native HPD pin IRQ requires the
+DP controller to remain powered, clocked and initialized to generate
+plug/unplug interrupts. The previous driver enabled/disabled IRQ during
+bridge enable/disable, which left no HPD detection when the display
+pipeline was inactive. Additionally, the interrupt mute/unmute/clear
+routines operated on all HPD interrupt bits unconditionally, lacking
+the granularity needed for per-event control.
 
-Consequently, this does nothing and only adds dead code (and a string to
-.text), and should therefore not be applied.
+The series reorganizes IRQ and pm_runtime management into bind/unbind,
+adds IRQF_ONESHOT to eliminate read-modify-write races on interrupt
+mask registers between hardirq and threaded handlers, converts the
+interrupt type detection to a bitmask-based scheme for fine-grained
+mute/unmute/clear operations, and configures Rockchip platforms to use
+the HOTPLUG_CHG interrupt with a 2ms HPD deglitch setting for better
+stability.
 
-Kind regards,
-Nicolas Frattaroli
+Furthermore, the next bridge is now resolved into bridge->next_bridge
+instead of the platform data field, the forced connected-status logic
+is restricted to panel endpoints based on the bridge chain, and HPD
+events from downstream bridges (e.g. display-connector with hpd-gpios)
+are handled through the .hpd_notify callback. The DRM_BRIDGE_OP_HPD
+capability and the hotplug IRQ are only enabled for the platforms
+which actually support hotplug detection, and the fixed panels are
+excluded from the hotplug reporting.
 
-[1]: https://github.com/TrustedFirmware-A/trusted-firmware-a/blob/main/plat/rockchip/rk3588/drivers/scmi/rk3588_rstd.c#L30-L39
-[2]: https://github.com/TrustedFirmware-A/trusted-firmware-a/blob/main/plat/rockchip/common/scmi/scmi_rstd.c#L59-L74
+Tested on RK3576 with both native HPD pin and GPIO HPD configurations.
 
+Case 1: No display-connector mode (native HPD pin):
 
+  &edp {
+      status = "okay";
+      pinctrl-names = "default";
+      pinctrl-0 = <&edp_txm0_pins>;
+  };
+
+Case 2: No display-connector mode (HPD GPIO):
+
+  &edp {
+      status = "okay";
+      pinctrl-names = "default";
+      pinctrl-0 = <&edp0_hpd>;
+      hpd-gpios = <&gpio4 RK_PC1 GPIO_ACTIVE_HIGH>;
+  };
+
+  &pinctrl {
+      edp {
+          edp0_hpd: edp0-hpd {
+              rockchip,pins = <4 RK_PC1 0 &pcfg_pull_none>;
+          };
+      };
+  };
+
+Case 3: Display-connector mode (native HPD pin, the &edp node as in case 1):
+
+  &edp_out_conn {
+      remote-endpoint = <&dp_con_in>;
+  };
+
+  dp-con {
+      compatible = "dp-connector";
+      label = "DP OUT";
+      type = "full-size";
+
+      port {
+          dp_con_in: endpoint {
+              remote-endpoint = <&edp_out_conn>;
+          };
+      };
+  };
+
+Case 4: Display-connector mode (HPD GPIO on the eDP node, the &edp node
+as in case 2):
+
+  dp-con {
+      compatible = "dp-connector";
+      label = "DP OUT";
+      type = "full-size";
+
+      port {
+          dp_con_in: endpoint {
+              remote-endpoint = <&edp_out_conn>;
+          };
+      };
+  };
+
+Case 5: Display-connector mode (HPD GPIO on the connector):
+
+  dp-con {
+      compatible = "dp-connector";
+      label = "DP OUT";
+      type = "full-size";
+      pinctrl-0 = <&edp0_hpd>;
+      pinctrl-names = "default";
+      hpd-gpios = <&gpio4 RK_PC1 GPIO_ACTIVE_HIGH>;
+
+      port {
+          dp_con_in: endpoint {
+              remote-endpoint = <&edp_out_conn>;
+          };
+      };
+  };
+
+All five configurations detect cable plug/unplug events correctly.
+
+Damon Ding (20):
+  drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
+  drm/bridge: analogix_dp: Drop the redundant
+    pm_runtime_mark_last_busy() calls
+  drm/bridge: analogix_dp: Use bridge->next_bridge instead of plat_data
+    field
+  drm/bridge: analogix_dp: Restrict forced connected status to panel
+    endpoints
+  drm/bridge: analogix_dp: Take a runtime PM reference in bridge detect
+  drm/bridge: analogix_dp: Return bitmask from
+    analogix_dp_get_irq_type()
+  drm/bridge: analogix_dp: Check all negative return values for
+    &analogix_dp_device.irq
+  drm/bridge: analogix_dp: Add IRQF_ONESHOT and simplify IRQ handling
+  drm/bridge: analogix_dp: Extend clear_hotplug_interrupts to accept IRQ
+    bitmask
+  drm/bridge: analogix_dp: Extend mute/unmute HPD interrupts to accept
+    irq bitmask
+  drm/bridge: analogix_dp: Simplify analogix_dp_config_interrupt()
+  drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
+  drm/bridge: analogix_dp: Skip native HPD interrupt ops for GPIO HPD
+  drm/rockchip: analogix_dp: Unbind bridge when connector init fails
+  drm/exynos: exynos_dp: Unbind bridge when connector init fails
+  drm/bridge: analogix_dp: Move IRQ enable/disable to bind/unbind
+  drm/bridge: analogix_dp: Manage pm runtime and IRQ for native HPD pin
+    detection
+  drm/bridge: analogix_dp: Declare DRM_BRIDGE_OP_HPD for hotplug
+    reporting
+  drm/bridge: analogix_dp: Handle HPD notification from downstream
+    bridge
+  MAINTAINERS: Add entry for Analogix DP controller bridge
+
+ MAINTAINERS                                   |  11 +
+ drivers/gpu/drm/bridge/Kconfig                |   1 +
+ drivers/gpu/drm/bridge/analogix/Kconfig       |   1 +
+ .../drm/bridge/analogix/analogix_dp_core.c    | 258 ++++++++++++++----
+ .../drm/bridge/analogix/analogix_dp_core.h    |  15 +-
+ .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 167 +++++++----
+ drivers/gpu/drm/exynos/Kconfig                |   1 -
+ drivers/gpu/drm/exynos/exynos_dp.c            |  16 +-
+ .../gpu/drm/rockchip/analogix_dp-rockchip.c   |   1 +
+ include/drm/bridge/analogix_dp.h              |   1 -
+ 10 files changed, 331 insertions(+), 141 deletions(-)
+
+---
+
+Changes in v2:
+- Split IRQ enable/disable logic, handle native HPD pin and
+  GPIO/force-HPD modes separately to avoid unbalanced enable_irq()
+  calls. (Sashiko)
+- Add separate patch for IRQF_ONESHOT to resolve interrupt mask issues
+  triggered by interrupt preemption. (Sashiko)
+- Update commit messages to align with newly added IRQF_ONESHOT related
+  commit.
+- Move ANALOGIX_DP_HPD_DEGLITCH_L/ANALOGIX_DP_HPD_DEGLITCH_H configs to
+  analogix_dp_reset().
+- Add new patch to restrict the forced connected-status shortcut to
+  panel endpoints only, allowing DP connector bridges to rely on HPD
+  detection. (Reported by Heiko Stuebner)
+- Add new patch to handle HPD notification from downstream bridges
+  (e.g., display-connector with hpd-gpios).
+
+Changes in v3:
+- Reorder the series: convert the IRQ handling to a bitmask and add
+  IRQF_ONESHOT before moving IRQ enable/disable to bind/unbind.
+- Add new patch to check all negative return values for
+  &analogix_dp_device.irq and propagate the actual error code. (Sashiko)
+- Rename macro HPD_IRQ to HPD_IRQ_ALL to avoid confusion with the
+  DP specification IRQ_HPD, extract the irq_type-to-register bit
+  mapping into a shared helper, and drop the unused
+  COMMON_INT_4_HPD_IRQ macro.
+- Simplify commit messages across the series.
+- Add new patch to use bridge->next_bridge instead of the plat_data
+  field, resolving the next bridge in
+  analogix_dp_aux_done_probing(). (Suggested by Heiko Stuebner)
+- Report panel endpoints as always connected from
+  analogix_dp_get_plug_in_status() via force_connected_mode, computed
+  from the bridge chain at attach time.
+- Determine the hpd notify mode from DRM_BRIDGE_OP_HPD on downstream
+  bridges that lack DRM_BRIDGE_OP_DETECT.
+- Add a MAINTAINERS entry for the Analogix DP controller bridge.
+
+Changes in v4:
+- Add Tested-by tag from Heiko.
+- Rebase onto latest tree, picking up the two related patch series [0][1].
+
+[0] https://lore.kernel.org/all/20260915-drm-bridge-drm_panel-cleanup-v4-0-30401d9406f3@bootlin.com/
+[1] https://lore.kernel.org/all/20260916-drm-bridge-every-panel-v3-0-83afb4f1a707@bootlin.com/
+
+Changes in v5:
+- Add four new patches:
+  - Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE to fix
+    the undefined references for non-Exynos users.
+  - Unbind the bridge when drm_bridge_connector_init() fails on the
+    Rockchip and Exynos platforms.
+  - Declare DRM_BRIDGE_OP_HPD on the Analogix DP bridge and report
+    the hotplug events via drm_bridge_hpd_notify().
+- Move the next_bridge resolving patch and the forced connected
+  status restriction to the front of the series.
+- Use a pure threaded IRQ handler and hold runtime PM references in
+  the IRQ thread and the detect paths. (Sashiko)
+- Limit the runtime PM holding to the RK3576/RK3588 platforms and
+  exclude the boards with a fixed panel. (Sashiko)
+- Fix the display timings leak in analogix_dp_aux_done_probing().
+  (Sashiko)
+- Change the type of &analogix_dp_device.irq to int to fix the dead
+  dp->irq < 0 check. (Sashiko)
+- Rebase onto the latest drm-misc-next.
+
+Changes in v6:
+- Skip the runtime PM reference in the IRQ thread for the GPIO HPD
+  mode, since it only reads the GPIO level. (Sashiko)
+- Enable the hotplug IRQ only for the platforms which support hotplug
+  detection (the GPIO HPD mode, or the native HPD mode on RK3576 and
+  RK3588). (Sashiko)
+- Exclude the force-connected and force-HPD modes from the hotplug
+  detection support check. (Sashiko)
+- Declare DRM_BRIDGE_OP_HPD only for the platforms which support
+  hotplug detection, since the drm core stops polling the connector
+  once DRM_BRIDGE_OP_HPD is declared. (Sashiko)
+- Return the cached connection status instead of connector->status
+  from analogix_dp_bridge_detect(), as connector->status may still be
+  unknown before the first HPD notification or stale after the sysfs
+  state forcing. (Sashiko)
+- Add Tested-by tags from Heiko and Marek.
+
+Changes in v7:
+- Add a patch to drop the redundant pm_runtime_mark_last_busy()
+  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
+  since commit b3db492e8335.
+- Move the runtime PM reference handling in
+  analogix_dp_bridge_detect() to a separate patch, and add the Fixes
+  and Reported-by tags for it.
+- Derive analogix_dp_require_pm_for_hpd_irq() from
+  analogix_dp_supports_hpd(), so that the runtime PM reference is
+  explicitly a subset of the platforms which support hotplug
+  detection.
+- Track the hotplug IRQ enable state for an idempotent enable/disable,
+  and gate the IRQ around the runtime PM transitions only for the
+  platforms which hold the runtime PM reference, so that the GPIO HPD
+  mode keeps detecting the plug events while the display is off.
+  (Sashiko)
+- Set the bridge ops after the chain is attached, as the
+  DRM_BRIDGE_OP_HPD declaration previously preceded the
+  force_connected_mode initialization, leaving the hotplug detection
+  broken on fixed panels with a wired HPD GPIO. (Sashiko)
+- Probe the sink over the AUX channel in the hpd notify mode instead
+  of relying on the notified status, and skip the HPD polling and the
+  AUX probe where they are not needed. (Sashiko)
+- Exclude the hpd notify mode from analogix_dp_supports_hpd(), so
+  that neither DRM_BRIDGE_OP_HPD is declared nor the hotplug IRQ is
+  enabled for the muted native interrupts. (Sashiko)
+- Drop the Tested-by tags of the patches whose design changed
+  significantly in this version.
+- Add Fixes tags to the two unbind fixes.
+- Rebase onto the latest drm-misc-next.
+
+Changes in v8:
+- Drop the IRQ gating from the runtime PM callbacks and keep the
+  hotplug IRQ lifetime tied to the bridge lifetime, so that neither
+  the pre-bind AUX transfers nor the post-unbind path touches the
+  IRQ, and the deadlock with the IRQ thread cannot happen. (Sashiko)
+- Report the cached sink state from analogix_dp_bridge_detect() and
+  probe the sink only in analogix_dp_bridge_notify(), so that each
+  connector probe triggers a single AUX transfer instead of multiple
+  redundant probes, and there is no concurrent update of the cached
+  state. (Sashiko)
+- Probe the sink directly in analogix_dpaux_wait_hpd_asserted() in
+  the hpd notify mode, so that it no longer polls a value nothing
+  refreshes. (Sashiko)
+- Simplify the error check of pm_runtime_resume_and_get() and remove
+  redundant comments in analogix_dp_irq_thread().
+- Rebase after the series at:
+  https://lore.kernel.org/all/20261130094346.1776736-1-damon.ding@rock-chips.com/
+
+-- 
+2.34.1
 
 _______________________________________________
 Linux-rockchip mailing list
