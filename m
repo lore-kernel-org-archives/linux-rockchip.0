@@ -2,69 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA5C606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 02:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641D8606A31C
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 05:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RJAID/Lz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QAwXOd2a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ke+nxhks;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR+cjk8e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X1HIH1AaNbtTGc/aDN9eA+EMNQygoyM/2lViRcWRTrM=; b=RJAID/LzHoTwuPwfAhteD/Y2Gl
-	TSuR7TQDV6dxz14PlJQlKkjplZDLbGtfq/lxTl1Ws/sabyfyWK1g0ARduBs7ykiZAy1ea17KExXhg
-	33uV4z/JzvVyfcEvOwtea7DDKsCOZm+TBEtNlGvL2hkbkXQMzptNMp+iWunf5wVVKAy7LsR+sbU+Q
-	fqmS+1CLmb4rpEJa3SXcRCWh2bbcxHpbk67W9QuRVpdM3CelbMo67NYbZqzpUNiBiCqbOGofgYgp9
-	nkuJ75jJg1dSA+OwHsNPVCIpSdw+Uu+tJkF5vHn8P/LxHgDRkwUrBjElhRq3YB4iit9fPob6l6Qcp
-	RWzYwFdw==;
+	bh=Co3JKDouvkahOBHFODc+HiCwQTUk7WZRVqLcht7/ZAY=; b=ke+nxhksu19hVanhM/diYOQv6b
+	Yq2qg4xM9xNT+wtTk3cAHaJTv3x1fHH4Al9JITTeKSEJDuorRxvw04/B1z2ilrp05uSknJKvhd+bF
+	x8XsLturY1RQJi2NsYrAJ+kCRgrRXL7/I4f9UTru3euknZtpn7zt2LNrq4e0CArUdL/kvjbcAWjgG
+	RV8M31/cG4sMpf1NJ3RuTdO9/BNghT1kFJVd+igTDzqegH1eBD9LE7ljEIySmsN9giXz0wujK9V07
+	yoXEX3iH7E+Xup8DtUFCjr8fc6swDCSGNemWrbl4zjlXe4CkN1IE0TM05H8InNFy4/oGsdeNblxMM
+	NFu6lvzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXquT-00000002w6V-3Rnt;
-	Mon, 30 Nov 2026 02:14:29 +0000
-Received: from mail-m158199.netease.com ([47.251.158.199])
+	id 1xXuEa-00000003KnT-11Ti;
+	Mon, 30 Nov 2026 05:47:28 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXquN-00000002w65-3UOd;
-	Mon, 30 Nov 2026 02:14:27 +0000
-Received: from [192.168.31.31] (gyproxy-mailtls3-entmail-gy2-virt38.gy.ntes [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566da19f6;
-	Mon, 30 Nov 2026 10:14:09 +0800 (GMT+08:00)
-Message-ID: <f517f442-801d-405a-a92a-80f9ec5e368c@rock-chips.com>
-Date: Mon, 30 Nov 2026 10:14:09 +0800
+	id 1xXuEX-00000003Kmc-2P5N
+	for linux-rockchip@lists.infradead.org;
+	Mon, 30 Nov 2026 05:47:27 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso8909324f8f.2
+        for <linux-rockchip@lists.infradead.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=LR+cjk8eZZJbcO1tbm4dahorsvapGsvOM0m7Gn4VjB0t+kvapIl8Alb+KSewxADfwY
+         EuW2vZW7OdYQKNRcYUce9+XE5kFwp5ph2bD7SByM9xGzNjiDDFTf1sFiyyyod/yMVEmg
+         wZmy/jZ75aQn2Py+aqaISMJf4aC2MjmJtX1NobAmzTo0d2DAtXqldbkI3DyKj1IFlDWo
+         +0rA142NW1TpmKfHsEN7EnDzobOIS8EdcM+h8P5Qq4tqI5CRHZtaBcc++B5U66SkmkUz
+         OCkzQrHB6jcCGNggu3KDNUV53KRHJh5Lv/dmkI8e9/arblSQmqR97IiXO8XU/E3WIAVM
+         6f9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=cZk24vxcVjXKmcb9FmOOrNwAdvAFXX7EselOtLMz4m9EgvCLDh36dqK0qvEen6wAnh
+         UE3cHiMB2txbXNM31L49Q2jmDpTmGAWDWUMsvSL8M6nHayFpxGUVRQUJalwoK6W1sUDt
+         a9LLiix9XlVpZsIKEphFxvzY1H8W3pZsKP2c8DI8wtR5xkeA20iYaWQLY7MTx6+WQ5ST
+         CcmuQesMkYBolqT67F9WQMihAL7MDqLubw3dt6yV8Ticu+wov4Yocxv6YAfgiAw8evnM
+         z52NNIc6+3wkiM6pWBC/Bh8D7dBKQIS9FXyZbz/wcJsC2FtW3/3s383IaWfLuPcuLtm2
+         ojaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQahBWxNOEkSZztI0HO0phb4bvgo4UyYyIRckga6Qkuel+v9BtaI5JDoCbxMBEzHjU/5fkHYZ7oJkk4LLA1Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8VYHxsuTp7hQJulutegDmmBOPwqyCdNGMCCToFE0acQ1fFKf23
+	H+Hw3nRJfYkFo+HWa4WUlqF2/P4n+qwLpcAtKitHwoY08sxBy0Ho5VTT
+X-Gm-Gg: AZFdTZfOxcMFApJk5LVheonEgdeMQkPm7cNtXxPWyQh9MKSQN0S2PeeexejE7Gp2I/B
+	hXQpDQJeTm0RUYFwP+1419olEdRdSB1giRhj/3ejMdiykt5cqfv9KMG5vqSwYk0wIF2fHmNe4t0
+	6bozbz5Fg7iB2f4woFPxtKPwChsl7cQwcr1DyIu5NAYptofW8Xi3F9e1OLZ6i7TIYtotR1eputA
+	cWLYfISl6UGr8rEbF2KCqS8MNKrLyA3jrK/QzdRY7jS6iM3P7je2uaCByur0wJZnzzqwcaMWgh8
+	OpDrznFmjGb4aMAehznFVcUEXwtgMBw5W+TQEBoV6Hzhr6fP/T98P2xXkGJjMBsCV9DyKKSCHXC
+	LHgSLllBbaEmecv/wR5QKo6UI4Q6X5VxaaeFUI4iSGBcgi6WxCbO3howYO+RnXjvyAMx+VcOxzb
+	yZh9L3LwpZd9TZeWqPSsm3MUjILeU2K3+UY1WX/JafUBGq+gnA5gYmQRQciGCHAyxE4yvVLJwBd
+	ix7Vv5AOEkAeypfiNTltBNSwtwd/dcRoiLke8/5ALBjmJswOAtjqsn0g6wK2EbMuCFVvNSZ0D9D
+	dQ0wm6sfkuhVFc4SzUJ0X0RmHWhIY712OWriB6/IfIhnUVYRW9b9C0BEh8QhIePokpnRujDIJs2
+	+yK9gmrj1xoBsCTqFlJheKGASUZrg1vOaWZdUGKJp0GhQ5c9Idljb3psJooA13j2g0fA=
+X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
+        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 08:47:17 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
+ HPD detection scheme
+Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/rockchip: do not walk the page tables of a disabled
- MMU
-To: Heiko Stuebner <heiko@sntech.de>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>,
- "open list:IOMMU SUBSYSTEM" <iommu@lists.linux.dev>,
- "moderated list:ARM/Rockchip SoC support"
- <linux-arm-kernel@lists.infradead.org>,
- "open list:ARM/Rockchip SoC support" <linux-rockchip@lists.infradead.org>,
- open list <linux-kernel@vger.kernel.org>, Lucas Tanure <tanure@linux.com>,
- Robin Murphy <robin.murphy@arm.com>
-Cc: stable@vger.kernel.org
-References: <20261114133738.52817-1-tanure@linux.com>
- <OBTNjpvQTq66l8fhGByoEw@sntech.de>
-From: Simon Xue <xxm@rock-chips.com>
-In-Reply-To: <OBTNjpvQTq66l8fhGByoEw@sntech.de>
-X-HM-Tid: 0aa22a3b25f009d3kunm486adc2da01ff3
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ0JJVktLSUJCQklLSEpNH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=QAwXOd2a8lPapGOrdk+m6oFARPS/tm9OzqTx8RXqNGBQzeb1bsqpdXuzad1YWVE7CtbSJGQn1EfZTrHAIBNWHr4akDJ38s4K9eAoQiH1LjoBrTCque54jvIKxNxbUf/zx678VO17Vdl6O00Rm2J+LbgS8FdJ/2rOIbHHInUWNrI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=orgqrgchu2JLCTTXnh28YUxPzm55J+VHJ97RzneTqM4=;
-	h=date:mime-version:subject:message-id:from;
+Content-Disposition: inline
+In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_181425_642773_69E08B60 
-X-CRM114-Status: GOOD (  22.31  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_214725_653704_C7A9A4BC 
+X-CRM114-Status: UNSURE (   9.20  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,172 +125,97 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CuWcqCAyMDI2LzExLzMwIDE6MDQsIEhlaWtvIFN0dWVibmVyIOWGmemBkzoKPiBBbSBTYW1zdGFn
-LCAxNC4gTm92ZW1iZXIgMjAyNiwgMTQ6Mzc6MzcgTWl0dGVsZXVyb3DDpGlzY2hlIE5vcm1hbHpl
-aXQgc2NocmllYiBMdWNhcyBUYW51cmU6Cj4+IEEgcGFnZSBmYXVsdCBoYW5kbGVyIHJ1bm5pbmcg
-d2hpbGUgYW5vdGhlciBDUFUgZGV0YWNoZXMgdGhlIHNhbWUgSU9NTVUKPj4gY2FuIHJlYWQgYSBj
-bGVhcmVkIFJLX01NVV9EVEVfQUREUiwgdHVybiBpdCBpbnRvIGEgbGluZWFyLW1hcCBwb2ludGVy
-Cj4+IGFuZCBkZXJlZmVyZW5jZSBpdCwgd2hpY2ggcGFuaWNzIHRoZSBtYWNoaW5lLiBBIGR1bW15
-IG9yIGZpcm13YXJlLWxlZnQKPj4gYWRkcmVzcyBpcyBhcyB1bnNhZmUuCj4gQWRkaW5nIFNpbW9u
-IFh1ZSBmcm9tIFJvY2tjaGlwIHdobyBoYXMgd29ya2VkIG9uIHRoZSBpb21tdSBiZWZvcmUsIGJl
-Y2F1c2UKPiBteSBpb21tdS1mb28gaXMgZGVmaW5pdGx5IG5vdCBlbm91Z2ggOy0pIC4KPgo+Cj4g
-SGVpa28KPgo+Cj4KPj4gU2VlbiBvbiBQWDMwIGF0IHJlYm9vdDogdGhlIGRpc3BsYXkgY29udHJv
-bGxlciBzdGlsbCBmZXRjaGVkIGFuCj4+IHVubWFwcGVkIGZyYW1lYnVmZmVyLCBpdHMgSU9NTVUg
-c2F0IGluIGEgcGFnZSBmYXVsdCwgaWdub3JlZCB0aGUgc3RhbGwKPj4gYW5kIHBhZ2luZy1kaXNh
-YmxlIGNvbW1hbmRzLCBhbmQgaGFkIFJLX01NVV9EVEVfQUREUiBjbGVhcmVkIGR1cmluZwo+PiB0
-aGUgaGFuZGxlcidzIHNlY29uZCBydW4uCj4+Cj4+IE5vIHdhaXQgd29ya3M6IHRoZSBtYXN0ZXIg
-c2hhcmVzIHRoZSBsaW5lLCB0aGUgUkszNTg4IE5QVSBkcml2ZXIKPj4gZGV0YWNoZXMgZnJvbSBp
-dHMgaW50ZXJydXB0IHRocmVhZCwgd2hlcmUgc3luY2hyb25pemVfaXJxKCkgZGVhZGxvY2tzLAo+
-PiBhbmQgc3luY2hyb25pemVfaGFyZGlycSgpIHNraXBzIGEgZm9yY2UtdGhyZWFkZWQgaGFuZGxl
-ci4gQSBzcGlubG9jawo+PiBvcmRlcnMgdGhlIHdhbGsgYWdhaW5zdCB0aGUgcmVnaXN0ZXIgY2xl
-YXIuCj4+Cj4+IDYuMSB2ZW5kb3Iga2VybmVsIGxvZywgcmtfcGFnZWZhdWx0X2RvbmUgaXMgdGhl
-IHdhbGssIHBlciBDUFU6Cj4+Cj4+ICAgIENQVSAxLCBpbml0LCByZWJvb3QgcGF0aDoKPj4gICAg
-WyAxMDY5Ljc4OTM3NF1bICAgIFQxXSBya19pb21tdSBmZjQ2MGYwMC5pb21tdTogRW5hYmxlIHN0
-YWxsIHJlcXVlc3QgdGltZWQgb3V0LCByZXRyeV9jb3VudCA9IDAsIHN0YXR1czogMHgwMDAyY2IK
-Pj4gICAgWyAxMDY5Ljc5MTMxNF1bICAgIFQxXSBya19pb21tdSBmZjQ2MGYwMC5pb21tdTogRGlz
-YWJsZSBwYWdpbmcgcmVxdWVzdCB0aW1lZCBvdXQsIHJldHJ5X2NvdW50ID0gMCwgc3RhdHVzOiAw
-eDAwMDJjYgo+PiAgICBbIDEwNjkuODMwMTk3XVsgICAgVDFdIENhbGwgdHJhY2U6Cj4+ICAgIFsg
-MTA2OS44MzA5MjJdWyAgICBUMV0gIGlvbW11X2RldGFjaF9kZXZpY2UrMHhkMC8weGRjCj4+ICAg
-IFsgMTA2OS44MzE0ODNdWyAgICBUMV0gIHJvY2tjaGlwX2RybV9kbWFfZGV0YWNoX2RldmljZSsw
-eDFjLzB4MzQKPj4gICAgWyAxMDY5LjgzMjAzM11bICAgIFQxXSAgdm9wX2NydGNfYXRvbWljX2Rp
-c2FibGUrMHhiMGMvMHhjNDQKPj4gICAgWyAxMDY5LjgzMjc1MV1bICAgIFQxXSAgZHJtX2F0b21p
-Y19oZWxwZXJfY29tbWl0X21vZGVzZXRfZGlzYWJsZXMrMHgzNDgvMHg2OTAKPj4gICAgLi4uCj4+
-ICAgIFsgMTA2OS44MzY2MDFdWyAgICBUMV0gIGRybV9hdG9taWNfaGVscGVyX3NodXRkb3duKzB4
-YTAvMHgxNTgKPj4gICAgWyAxMDY5LjgzNzE1Ml1bICAgIFQxXSAgcm9ja2NoaXBfZHJtX3BsYXRm
-b3JtX3NodXRkb3duKzB4MTgvMHgyYwo+PiAgICBbIDEwNjkuODM3ODcwXVsgICAgVDFdICBwbGF0
-Zm9ybV9zaHV0ZG93bisweDNjLzB4NTQKPj4gICAgWyAxMDY5LjgzODU5OV1bICAgIFQxXSAgZGV2
-aWNlX3NodXRkb3duKzB4MTk0LzB4MjYwCj4+ICAgIFsgMTA2OS44MzkxNjBdWyAgICBUMV0gIGtl
-cm5lbF9yZXN0YXJ0KzB4NDAvMHgxMjgKPj4KPj4gICAgQ1BVIDAsIHBhZ2UgZmF1bHQgaGFuZGxl
-cjoKPj4gICAgWyAxMDY5Ljc5MDM2NF1bICAgIEMwXSBya19pb21tdSBmZjQ2MGYwMC5pb21tdTog
-UGFnZSBmYXVsdCBhdCAweDAwMDAwMDAwZmZlZTAwMDAgb2YgdHlwZSByZWFkCj4+ICAgIFsgMTA2
-OS43OTIxMjldWyAgICBDMF0gcmtfaW9tbXUgZmY0NjBmMDAuaW9tbXU6IFBhZ2UgZmF1bHQgd2hp
-bGUgaW9tbXUgbm90IGF0dGFjaGVkIHRvIGRvbWFpbj8KPj4gICAgWyAxMDY5Ljc5MjE4NF1bICAg
-IEMwXSBya19pb21tdSBmZjQ2MGYwMC5pb21tdTogUGFnZSBmYXVsdCBhdCAweDAwMDAwMDAwZmZl
-ZTAyODAgb2YgdHlwZSByZWFkCj4+ICAgIFsgMTA2OS43OTQ2MDRdWyAgICBDMF0gVW5hYmxlIHRv
-IGhhbmRsZSBrZXJuZWwgcGFnaW5nIHJlcXVlc3QgYXQgdmlydHVhbCBhZGRyZXNzIGZmZmZmZjgw
-MDAwMDBmZmMKPj4gICAgWyAxMDY5LjgwNTk5OF1bICAgIEMwXSBJbnRlcm5hbCBlcnJvcjogT29w
-czogMDAwMDAwMDA5NjAwMDAwNiBbIzFdIFBSRUVNUFQgU01QCj4+ICAgIFsgMTA2OS44MDk0ODRd
-WyAgICBDMF0gcGMgOiBya19wYWdlZmF1bHRfZG9uZSsweDFiNC8weDNjOAo+PiAgICBbIDEwNjku
-ODEwNTQ4XVsgICAgQzBdIGxyIDogcmtfcGFnZWZhdWx0X2RvbmUrMHgxOWMvMHgzYzgKPj4gICAg
-WyAxMDY5LjgzMjM5MF1bICAgIEMwXSBDYWxsIHRyYWNlOgo+PiAgICBbIDEwNjkuODMzMTE2XVsg
-ICAgQzBdICBya19wYWdlZmF1bHRfZG9uZSsweDFiNC8weDNjOAo+PiAgICBbIDEwNjkuODMzODQ0
-XVsgICAgQzBdICBya19pb21tdV9pcnErMHg2NC8weGM4Cj4+ICAgIFsgMTA2OS44MzQzOTVdWyAg
-ICBDMF0gIF9faGFuZGxlX2lycV9ldmVudF9wZXJjcHUrMHhlOC8weDJhYwo+PiAgICBbIDEwNjku
-ODM0OTQ1XVsgICAgQzBdICBoYW5kbGVfaXJxX2V2ZW50KzB4NDAvMHhiYwo+PiAgICBbIDEwNjku
-ODM1Njc1XVsgICAgQzBdICBoYW5kbGVfZmFzdGVvaV9pcnErMHgxMTgvMHgyOGMKPj4gICAgWyAx
-MDY5LjgzNjQwNF1bICAgIEMwXSAgZ2VuZXJpY19oYW5kbGVfZG9tYWluX2lycSsweDQ0LzB4NmMK
-Pj4gICAgWyAxMDY5LjgzNjk1NF1bICAgIEMwXSAgZ2ljX2hhbmRsZV9pcnErMHg2MC8weGYwCj4+
-ICAgIFsgMTA2OS44Mzc1MDVdWyAgICBDMF0gIGNhbGxfb25faXJxX3N0YWNrKzB4M2MvMHg1Ywo+
-PiAgICBbIDEwNjkuODM4MjM1XVsgICAgQzBdICBkb19pbnRlcnJ1cHRfaGFuZGxlcisweDRjLzB4
-OTQKPj4gICAgWyAxMDY5LjgzODk2M11bICAgIEMwXSAgZWwxX2ludGVycnVwdCsweDQ0LzB4YTgK
-Pj4gICAgWyAxMDY5LjgzOTQ0Nl1bICAgIEMwXSAgZWwxaF82NF9pcnFfaGFuZGxlcisweDE4LzB4
-MmMKPj4gICAgWyAxMDY5LjgzOTk5N11bICAgIEMwXSAgZWwxaF82NF9pcnErMHg3OC8weDdjCj4+
-ICAgIFsgMTA3MS4yMTUyMjRdWyAgICBDMF0gS2VybmVsIHBhbmljIC0gbm90IHN5bmNpbmc6IE9v
-cHM6IEZhdGFsIGV4Y2VwdGlvbiBpbiBpbnRlcnJ1cHQKPj4KPj4gRml4ZXM6IGM2OGEyOTIxNTJk
-MyAoImlvbW11L3JvY2tjaGlwOiByazMyODggaW9tbXUgZHJpdmVyIikKPj4gQ2M6IHN0YWJsZUB2
-Z2VyLmtlcm5lbC5vcmcKPj4gU2lnbmVkLW9mZi1ieTogTHVjYXMgVGFudXJlIDx0YW51cmVAbGlu
-dXguY29tPgo+PiAtLS0KPj4gICBkcml2ZXJzL2lvbW11L3JvY2tjaGlwLWlvbW11LmMgfCAyOCAr
-KysrKysrKysrKysrKysrKysrKysrLS0tLS0tCj4+ICAgMSBmaWxlIGNoYW5nZWQsIDIyIGluc2Vy
-dGlvbnMoKyksIDYgZGVsZXRpb25zKC0pCj4+Cj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2lvbW11
-L3JvY2tjaGlwLWlvbW11LmMgYi9kcml2ZXJzL2lvbW11L3JvY2tjaGlwLWlvbW11LmMKPj4gaW5k
-ZXggMWZhMzExMGIxNDJhLi4wZjQwZDk2NzgzNDQgMTAwNjQ0Cj4+IC0tLSBhL2RyaXZlcnMvaW9t
-bXUvcm9ja2NoaXAtaW9tbXUuYwo+PiArKysgYi9kcml2ZXJzL2lvbW11L3JvY2tjaGlwLWlvbW11
-LmMKPj4gQEAgLTExNSw2ICsxMTUsNyBAQCBzdHJ1Y3QgcmtfaW9tbXUgewo+PiAgIAlzdHJ1Y3Qg
-aW9tbXVfZGV2aWNlIGlvbW11Owo+PiAgIAlzdHJ1Y3QgbGlzdF9oZWFkIG5vZGU7IC8qIGVudHJ5
-IGluIHJrX2lvbW11X2RvbWFpbi5pb21tdXMgKi8KPj4gICAJc3RydWN0IGlvbW11X2RvbWFpbiAq
-ZG9tYWluOyAvKiBkb21haW4gdG8gd2hpY2ggaW9tbXUgaXMgYXR0YWNoZWQgKi8KPj4gKwlzcGlu
-bG9ja190IGxvY2s7Cj4+ICAgCWNvbnN0IHN0cnVjdCBya19pb21tdV9vcHMgKnJrX29wczsKPj4g
-ICB9Owo+PiAgIAo+PiBAQCAtNTQzLDcgKzU0NCw4IEBAIHN0YXRpYyBpbnQgcmtfaW9tbXVfZm9y
-Y2VfcmVzZXQoc3RydWN0IHJrX2lvbW11ICppb21tdSkKPj4gICAJcmV0dXJuIDA7Cj4+ICAgfQo+
-PiAgIAo+PiAtc3RhdGljIHZvaWQgbG9nX2lvdmEoc3RydWN0IHJrX2lvbW11ICppb21tdSwgaW50
-IGluZGV4LCBkbWFfYWRkcl90IGlvdmEpCj4+ICtzdGF0aWMgdm9pZCBsb2dfaW92YShzdHJ1Y3Qg
-cmtfaW9tbXUgKmlvbW11LCBzdHJ1Y3QgaW9tbXVfZG9tYWluICpkb21haW4sCj4+ICsJCSAgICAg
-aW50IGluZGV4LCBkbWFfYWRkcl90IGlvdmEpCj4+ICAgewo+PiAgIAl2b2lkIF9faW9tZW0gKmJh
-c2UgPSBpb21tdS0+YmFzZXNbaW5kZXhdOwo+PiAgIAl1MzIgZHRlX2luZGV4LCBwdGVfaW5kZXgs
-IHBhZ2Vfb2Zmc2V0Owo+PiBAQCAtNTYzLDYgKzU2NSwxMiBAQCBzdGF0aWMgdm9pZCBsb2dfaW92
-YShzdHJ1Y3QgcmtfaW9tbXUgKmlvbW11LCBpbnQgaW5kZXgsIGRtYV9hZGRyX3QgaW92YSkKPj4g
-ICAKPj4gICAJbW11X2R0ZV9hZGRyID0gcmtfaW9tbXVfcmVhZChiYXNlLCBSS19NTVVfRFRFX0FE
-RFIpOwo+PiAgIAltbXVfZHRlX2FkZHJfcGh5cyA9IGlvbW11LT5ya19vcHMtPnB0X2FkZHJlc3Mo
-bW11X2R0ZV9hZGRyKTsKPj4gKwlpZiAoZG9tYWluID09ICZya19pZGVudGl0eV9kb21haW4gfHwK
-Pj4gKwkgICAgbW11X2R0ZV9hZGRyX3BoeXMgIT0gdG9fcmtfZG9tYWluKGRvbWFpbiktPmR0X2Rt
-YSkgewo+PiArCQlkZXZfZXJyKGlvbW11LT5kZXYsICJpb3ZhID0gJXBhZDogcGFnZSBkaXJlY3Rv
-cnkgJSN4IGlzIG5vdCB0aGUgYXR0YWNoZWQgZG9tYWluJ3MsIG5vdCB3YWxrZWRcbiIsCj4+ICsJ
-CQkmaW92YSwgbW11X2R0ZV9hZGRyKTsKPj4gKwkJcmV0dXJuOwo+PiArCX0KPj4gICAKPj4gICAJ
-ZHRlX2FkZHJfcGh5cyA9IG1tdV9kdGVfYWRkcl9waHlzICsgKDQgKiBkdGVfaW5kZXgpOwo+PiAg
-IAlkdGVfYWRkciA9IHBoeXNfdG9fdmlydChkdGVfYWRkcl9waHlzKTsKPj4gQEAgLTU5Myw2ICs2
-MDEsNyBAQCBzdGF0aWMgdm9pZCBsb2dfaW92YShzdHJ1Y3QgcmtfaW9tbXUgKmlvbW11LCBpbnQg
-aW5kZXgsIGRtYV9hZGRyX3QgaW92YSkKPj4gICBzdGF0aWMgaXJxcmV0dXJuX3QgcmtfaW9tbXVf
-aXJxKGludCBpcnEsIHZvaWQgKmRldl9pZCkKPj4gICB7Cj4+ICAgCXN0cnVjdCBya19pb21tdSAq
-aW9tbXUgPSBkZXZfaWQ7Cj4+ICsJc3RydWN0IGlvbW11X2RvbWFpbiAqZG9tYWluOwo+PiAgIAl1
-MzIgc3RhdHVzOwo+PiAgIAl1MzIgaW50X3N0YXR1czsKPj4gICAJZG1hX2FkZHJfdCBpb3ZhOwo+
-PiBAQCAtNjA2LDYgKzYxNSw4IEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBya19pb21tdV9pcnEoaW50
-IGlycSwgdm9pZCAqZGV2X2lkKQo+PiAgIAlpZiAoV0FSTl9PTihjbGtfYnVsa19lbmFibGUoaW9t
-bXUtPm51bV9jbG9ja3MsIGlvbW11LT5jbG9ja3MpKSkKPj4gICAJCWdvdG8gb3V0Owo+PiAgIAo+
-PiArCXNwaW5fbG9jaygmaW9tbXUtPmxvY2spOwo+PiArCWRvbWFpbiA9IFJFQURfT05DRShpb21t
-dS0+ZG9tYWluKTsKPj4gICAJZm9yIChpID0gMDsgaSA8IGlvbW11LT5udW1fbW11OyBpKyspIHsK
-Pj4gICAJCWludF9zdGF0dXMgPSBya19pb21tdV9yZWFkKGlvbW11LT5iYXNlc1tpXSwgUktfTU1V
-X0lOVF9TVEFUVVMpOwo+PiAgIAkJaWYgKGludF9zdGF0dXMgPT0gMCkKPj4gQEAgLTYyNSwxNSAr
-NjM2LDE1IEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBya19pb21tdV9pcnEoaW50IGlycSwgdm9pZCAq
-ZGV2X2lkKQo+PiAgIAkJCQkmaW92YSwKPj4gICAJCQkJc3RyX3dyaXRlX3JlYWQoZmxhZ3MgPT0g
-SU9NTVVfRkFVTFRfV1JJVEUpKTsKPj4gICAKPj4gLQkJCWxvZ19pb3ZhKGlvbW11LCBpLCBpb3Zh
-KTsKPj4gKwkJCWxvZ19pb3ZhKGlvbW11LCBkb21haW4sIGksIGlvdmEpOwo+PiAgIAo+PiAgIAkJ
-CS8qCj4+ICAgCQkJICogUmVwb3J0IHBhZ2UgZmF1bHQgdG8gYW55IGluc3RhbGxlZCBoYW5kbGVy
-cy4KPj4gICAJCQkgKiBJZ25vcmUgdGhlIHJldHVybiBjb2RlLCB0aG91Z2gsIHNpbmNlIHdlIGFs
-d2F5cyB6YXAgY2FjaGUKPj4gICAJCQkgKiBhbmQgY2xlYXIgdGhlIHBhZ2UgZmF1bHQgYW55d2F5
-Lgo+PiAgIAkJCSAqLwo+PiAtCQkJaWYgKGlvbW11LT5kb21haW4gIT0gJnJrX2lkZW50aXR5X2Rv
-bWFpbikKPj4gLQkJCQlyZXBvcnRfaW9tbXVfZmF1bHQoaW9tbXUtPmRvbWFpbiwgaW9tbXUtPmRl
-diwgaW92YSwKPj4gKwkJCWlmIChkb21haW4gIT0gJnJrX2lkZW50aXR5X2RvbWFpbikKPj4gKwkJ
-CQlyZXBvcnRfaW9tbXVfZmF1bHQoZG9tYWluLCBpb21tdS0+ZGV2LCBpb3ZhLAo+PiAgIAkJCQkJ
-CSAgIGZsYWdzKTsKPj4gICAJCQllbHNlCj4+ICAgCQkJCWRldl9lcnIoaW9tbXUtPmRldiwgIlBh
-Z2UgZmF1bHQgd2hpbGUgaW9tbXUgbm90IGF0dGFjaGVkIHRvIGRvbWFpbj9cbiIpOwo+PiBAQCAt
-NjUxLDYgKzY2Miw3IEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBya19pb21tdV9pcnEoaW50IGlycSwg
-dm9pZCAqZGV2X2lkKQo+PiAgIAo+PiAgIAkJcmtfaW9tbXVfd3JpdGUoaW9tbXUtPmJhc2VzW2ld
-LCBSS19NTVVfSU5UX0NMRUFSLCBpbnRfc3RhdHVzKTsKPj4gICAJfQo+PiArCXNwaW5fdW5sb2Nr
-KCZpb21tdS0+bG9jayk7Cj4+ICAgCj4+ICAgCWNsa19idWxrX2Rpc2FibGUoaW9tbXUtPm51bV9j
-bG9ja3MsIGlvbW11LT5jbG9ja3MpOwo+PiAgIAo+PiBAQCAtOTIxLDE2ICs5MzMsMTkgQEAgc3Rh
-dGljIHN0cnVjdCBya19pb21tdSAqcmtfaW9tbXVfZnJvbV9kZXYoc3RydWN0IGRldmljZSAqZGV2
-KQo+PiAgIC8qIE11c3QgYmUgY2FsbGVkIHdpdGggaW9tbXUgcG93ZXJlZCBvbiBhbmQgYXR0YWNo
-ZWQgKi8KPj4gICBzdGF0aWMgdm9pZCBya19pb21tdV9kaXNhYmxlKHN0cnVjdCBya19pb21tdSAq
-aW9tbXUpCj4+ICAgewo+PiArCXVuc2lnbmVkIGxvbmcgZmxhZ3M7Cj4+ICAgCWludCBpOwo+PiAg
-IAo+PiAgIAkvKiBJZ25vcmUgZXJyb3Igd2hpbGUgZGlzYWJsaW5nLCBqdXN0IGtlZXAgZ29pbmcg
-Ki8KPj4gICAJV0FSTl9PTihjbGtfYnVsa19lbmFibGUoaW9tbXUtPm51bV9jbG9ja3MsIGlvbW11
-LT5jbG9ja3MpKTsKPj4gICAJcmtfaW9tbXVfZW5hYmxlX3N0YWxsKGlvbW11KTsKPj4gICAJcmtf
-aW9tbXVfZGlzYWJsZV9wYWdpbmcoaW9tbXUpOwo+PiArCXNwaW5fbG9ja19pcnFzYXZlKCZpb21t
-dS0+bG9jaywgZmxhZ3MpOwo+PiAgIAlmb3IgKGkgPSAwOyBpIDwgaW9tbXUtPm51bV9tbXU7IGkr
-Kykgewo+PiAgIAkJcmtfaW9tbXVfd3JpdGUoaW9tbXUtPmJhc2VzW2ldLCBSS19NTVVfSU5UX01B
-U0ssIDApOwo+PiAgIAkJcmtfaW9tbXVfd3JpdGUoaW9tbXUtPmJhc2VzW2ldLCBSS19NTVVfRFRF
-X0FERFIsIDApOwo+PiAgIAl9Cj4+ICsJc3Bpbl91bmxvY2tfaXJxcmVzdG9yZSgmaW9tbXUtPmxv
-Y2ssIGZsYWdzKTsKPj4gICAJcmtfaW9tbXVfZGlzYWJsZV9zdGFsbChpb21tdSk7Cj4+ICAgCWNs
-a19idWxrX2Rpc2FibGUoaW9tbXUtPm51bV9jbG9ja3MsIGlvbW11LT5jbG9ja3MpOwo+PiAgIH0K
-Pj4gQEAgLTk5Nyw3ICsxMDEyLDcgQEAgc3RhdGljIGludCBya19pb21tdV9pZGVudGl0eV9hdHRh
-Y2goc3RydWN0IGlvbW11X2RvbWFpbiAqaWRlbnRpdHlfZG9tYWluLAo+PiAgIAlpZiAoaW9tbXUt
-PmRvbWFpbiA9PSBpZGVudGl0eV9kb21haW4pCj4+ICAgCQlyZXR1cm4gMDsKPj4gICAKPj4gLQlp
-b21tdS0+ZG9tYWluID0gaWRlbnRpdHlfZG9tYWluOwo+PiArCVdSSVRFX09OQ0UoaW9tbXUtPmRv
-bWFpbiwgaWRlbnRpdHlfZG9tYWluKTsKPj4gICAKPj4gICAJc3Bpbl9sb2NrX2lycXNhdmUoJnJr
-X2RvbWFpbi0+aW9tbXVzX2xvY2ssIGZsYWdzKTsKPj4gICAJbGlzdF9kZWxfaW5pdCgmaW9tbXUt
-Pm5vZGUpOwo+PiBAQCAtMTA1MSw3ICsxMDY2LDcgQEAgc3RhdGljIGludCBya19pb21tdV9hdHRh
-Y2hfZGV2aWNlKHN0cnVjdCBpb21tdV9kb21haW4gKmRvbWFpbiwKPj4gICAJaWYgKHJldCkKPj4g
-ICAJCXJldHVybiByZXQ7Cj4+ICAgCj4+IC0JaW9tbXUtPmRvbWFpbiA9IGRvbWFpbjsKPj4gKwlX
-UklURV9PTkNFKGlvbW11LT5kb21haW4sIGRvbWFpbik7Cj4+ICAgCj4+ICAgCXNwaW5fbG9ja19p
-cnFzYXZlKCZya19kb21haW4tPmlvbW11c19sb2NrLCBmbGFncyk7Cj4+ICAgCWxpc3RfYWRkX3Rh
-aWwoJmlvbW11LT5ub2RlLCAmcmtfZG9tYWluLT5pb21tdXMpOwo+PiBAQCAtMTIyNyw2ICsxMjQy
-LDcgQEAgc3RhdGljIGludCBya19pb21tdV9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpw
-ZGV2KQo+PiAgIAkJcmV0dXJuIC1FTk9NRU07Cj4+ICAgCj4+ICAgCWlvbW11LT5kb21haW4gPSAm
-cmtfaWRlbnRpdHlfZG9tYWluOwo+PiArCXNwaW5fbG9ja19pbml0KCZpb21tdS0+bG9jayk7Cj4+
-ICAgCj4+ICAgCXBsYXRmb3JtX3NldF9kcnZkYXRhKHBkZXYsIGlvbW11KTsKPj4gICAJaW9tbXUt
-PmRldiA9IGRldjsKPj4KTG9va3MgZ29vZCB0byBtZSwgVGhhbmtzLgoKUmV2aWV3ZWQtYnk6IFNp
-bW9uIFh1ZSA8eHhtQHJvY2stY2hpcHMuY29tPgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1y
-b2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+Hi Damon,
+
+kernel test robot noticed the following build warnings:
+
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
+patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
+config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 13.5.0
+smatch: v0.5.0-9187-g5189e3fb
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
+
+smatch warnings:
+drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
+
+vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
+709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
+                                                                                                            ^^^^^^^^^^^^^
+Can this really be NULL?
+
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
+a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
+bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+Because if so we are screwed.
+
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
