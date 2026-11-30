@@ -2,77 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF60606A337
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 12:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E8A606A33A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 12:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A28rAGAS;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=HXv5YWAx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RzPprABU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RrAkBocr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qpmYycwjyn2FdDWA19dCci1mb2BpaZeqptxdUDeG/QA=; b=A28rAGASzpqH/iSmKN5D3ijEXq
-	eJbsPGmb5vXSO7bUwrSiHqDNkuDtpSgNxbe378YdK7III3t9aFrWZ/g+vE5IXgl3JitZMbiir1He2
-	gUhftxju1jkWgRmWgKWw23ItEiveND8aSPPKnzZ5D21AWJodkDsOvzAv6MAOVbXL8nCojH4sRwpE5
-	GHtlZG5TQWgjQ+C3xc1jSLLew4HeOY2pEHpQ9zBrslONQgysXjusdSDUUEOILZczCDCO+cZnEyPUP
-	ffv6WZ//bhDRRqrlagzYPUPlH/2v94Zf8nG2WRB0tZ+z7O5eVsaFwrQRd6gnJAWWgCZvYRhjOVzjt
-	rqVOlGzg==;
+	bh=tsJAdKnrSiJYEu90Sep4vxinggceY2Nudi3MT8OBl4k=; b=RzPprABUMurEOq6ddOmIV4DdmB
+	lSOibWTg+Jyjk8/G8a5lmtBP+Kny4Q6ZbvNVuOQRQcrjxFgr0f3YT8FsuzoQjEv/ZGFtgXe3KLi4H
+	pyiXMFsitHZ3PDR3d9kB6WXiBvWvyfwmfEeOgNjGhJvQCv1w0LhKtTGZ6X17XwLv3q1Zl2rhAGu1y
+	CQ3b3uLmIT3pQ9gHaD2jb/egFySEUUjiQhhHIUXEAFz0+vnN5xtT85CRuCIvYGSmFxC858A/RtMdB
+	gXzsxGMUebX7iX3bAcHxwT1DGcXe9W5oHnL4j09PO5YaZRfsoDHP0kqKwKAbVdXYgwzHcVdz9f8My
+	k9AdZ77w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0Uk-00000004UbP-2oJH;
-	Mon, 30 Nov 2026 12:28:34 +0000
-Received: from mail-m1602365382.xmail.ntesmail.com ([160.236.53.82])
+	id 1xY0YW-00000004VSB-10OW;
+	Mon, 30 Nov 2026 12:32:28 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0Uh-00000004Uab-0bAB;
-	Mon, 30 Nov 2026 12:28:33 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56851a5d3;
-	Mon, 30 Nov 2026 20:28:25 +0800 (GMT+08:00)
-Message-ID: <ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com>
-Date: Mon, 30 Nov 2026 20:28:25 +0800
+	id 1xY0YS-00000004VPJ-0y9k;
+	Mon, 30 Nov 2026 12:32:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=wGwmLLM2t370t2PHMWi5TIKyjD2UqNrUXGxGo+LrDEI=;
+	b=RrAkBocrYwdhlHM2sJx0ZQwBS9sn1S0zhNFWN+bDvcBIB/eEoO/B4xdoiCY4jI
+	ESU+C9SvIRMHFi5MLhTaD8d2155g7k8yYH/1aP57U+CJheZsA5WBFBMZ3JdYgUeF
+	8XlHir+XJntjRbAyzLXPpurymYPzSzp/6a40w3xoTh4V8=
+From: Bob Hui <bg9oxa@163.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Shawn Lin <shawn.lin@rock-chips.com>,
+ Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v16 0/2] arm64: dts: rockchip: Add ALIENTEK QuarkPi-CA2
+In-Reply-To: <20261105-quarkpi-ca2-v16-0-b48eacb64a60@163.com>
+References: <20261105-quarkpi-ca2-v16-0-b48eacb64a60@163.com>
+ <20261105-quarkpi-ca2-v16-2-b48eacb64a60@163.com>
+Date: Mon, 30 Nov 2026 20:31:49 +0800
+Message-ID: <179604190992.11631.3111857109020662695@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/bridge: analogix_dp: Propagate errors from
- runtime resume
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Alexandre Marquet <tb@a-marquet.fr>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- lvc-project@linuxtesting.org
-References: <20261125153958.1349811-1-n.zhandarovich@fintech.ru>
- <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261125153958.1349811-4-n.zhandarovich@fintech.ru>
-X-HM-Tid: 0aa22c6d886903a8kunm2f490392a553c9
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUxOVk4aGklCTU1JQx9PQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=HXv5YWAx45OwiJgOQ5rjw0Forizd5WSY1AQ9cCa/VzhLrlmqrF4Of5LfaNFCtqIbbXgeHHvbeXg9qEiENsatPmZqfbeqfYPMwfszGezEYb2r9an+46YiVPOmCPI3njLHm6eqN5iUo4h3adYTNtNWCuqutRoxQ6ACjlupjMZ71XY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=a9ZjXZbUul9i9AqH4xJLy3+X/znvn/VZjXb7ScW496c=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID: _____wD3v9i2bA1r2LroMA--.10456S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKFy7Jr17CFy3Ww1rtF48Crg_yoW3GFc_ua
+	yvyw1UG3WjqrWfJa1S9F47trnrtws3X395Jrs8Wr13Kr93ZF4xXFZ2ywnxGryfJayrArnx
+	J3ZIqr4xurWF9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_dWrtUUUUU==
+X-CM-SenderInfo: lejz05rd6rljoofrz/xtbC+Rhn1GsNbLi9bgAA3z
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_042831_812925_6D62633F 
-X-CRM114-Status: GOOD (  24.41  )
+X-CRM114-CacheID: sfid-20261130_043224_680274_DF35720A 
+X-CRM114-Status: UNSURE (   8.63  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,106 +69,40 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nikita,
+Hi Heiko,
 
-On 11/25/2026 11:39 PM, Nikita Zhandarovich wrote:
-> Stop controller initialization when platform or PHY power-on fails and
-> return the original error to the resume caller. Unwind the platform
-> power callback only after it has completed successfully, then release
-> the controller clock. Do not call phy_power_off() after a failed
-> phy_power_on(), since no successful PHY power reference was acquired.
-> 
-> Also stop and unwind platform power if setting the PHY mode fails.
-> 
-> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
-> Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
-> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-> ---
-> v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
-> 
-> Depends on patches 1 and 2 of this series, also on Alexandre Marquet's
-> Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
-> Without [1] or [2], propagating errors from old Exynos power_on() step
-> may break AUX access. Neither [1] or [2] is a part of this series on
-> purpose - therefore, these 3 patches must only be applied after
-> improvement [1] or [2] is committed.
-> 
-> This is an updated version of the patch suggested by "Pengpeng Hou"
-> <pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
-> up by Sashiko, specifically, an issue of possible unbalanced clock
-> disables. This patch was prepared using dependency [1].
-> 
-> [1] https://lore.kernel.org/all/20261027-drm-misc-next-manta-auxbus-v1-2-3a45c3cf531d@a-marquet.fr/
-> [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
-> [3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
-> 
->   .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
->   1 file changed, 19 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index 9d77c1d54a6d..3326b51aaeb5 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
->   		return ret;
->   	}
->   
-> -	if (dp->plat_data->power_on)
-> -		dp->plat_data->power_on(dp->plat_data);
-> +	if (dp->plat_data->power_on) {
-> +		ret = dp->plat_data->power_on(dp->plat_data);
-> +		if (ret)
-> +			goto err_disable_clk;
-> +	}
->   
-> -	phy_set_mode(dp->phy, PHY_MODE_DP);
-> -	phy_power_on(dp->phy);
-> +	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
-> +	if (ret)
-> +		goto err_power_off;
-> +
-> +	ret = phy_power_on(dp->phy);
-> +	if (ret)
-> +		goto err_power_off;
->   
->   	analogix_dp_init_dp(dp);
->   
->   	return 0;
-> +
-> +err_power_off:
-> +	if (dp->plat_data->power_on && dp->plat_data->power_off)
-> +		dp->plat_data->power_off(dp->plat_data);
-> +err_disable_clk:
-> +	clk_disable_unprepare(dp->clock);
-> +	return ret;
->   }
->   EXPORT_SYMBOL_GPL(analogix_dp_resume);
->   
+a gentle ping on this series.
 
-I think we would rather not see power_off fail, as that makes the
-error handling more complicated. Now that Marek has removed the
-power_off callback from the Exynos DP driver in [2], I think it is
-time to make power_off return void. I am quite sure the Rockchip
-side can accept that as well.
+All eight points from your review of v10 are addressed.  v16 is the current
+revision and it also drops the redundant direct LOUT1/ROUT1 headphone
+routes that the Sashiko review kept pointing at.  Both changes were
+re-tested on the board: Ethernet comes back after the PHY reset was moved
+to the MDIO bus, and the jack plays with only the amplifier path in the
+DAPM graph.
 
-Note that your err_power_off path already ignores the return value
-of power_off, which also suggests it is not expected to fail.
+The bindings patch carries Conor's Acked-by, and Shawn Lin reviewed the
+sdmmc, sdhci and PCIe parts.
 
-Could you add this as a separate patch in your series too?
+Is there anything else you would like changed before this can go in?  I am
+happy to send another revision.
 
-Best regards,
-Damon
+https://lore.kernel.org/r/20261105-quarkpi-ca2-v16-0-b48eacb64a60@163.com
+
+Thanks,
+Bob
+
+-- 
+Bob Hui <bg9oxa@163.com>
 
 
 _______________________________________________
