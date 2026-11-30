@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E2606A331
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EFA60A2633
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 18:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0PfzDwW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=hw1AEpuP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VDL6jL2F;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kuch6DSc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hJc1L2XNtgm7J9PA1j5jSVU1bYACrcesNfitfE+Gdi0=; b=E0PfzDwWdsT3MPs+C6qFaJBjfY
-	Ak0c8qzthgVz0pLGcUD/fyQ42d8XKxm3GWp2FQ12P2GNjEKGiUOGZ2XpE6btJABrUxK2k8QOCNcIs
-	WxjsCPbLRgyA2TD+eEmPfUvzMzxoU4WUHWyJPZWlcQlpiJ8x4oleR4ZE5KNqf6Q4RKvFCUzuINEoT
-	DmOndWIqxUryxaLo311kUKyNv7STRckz+dQk8u6HJAGoztUxeKhNcsUCMjwH/+Ex+6iMhO2yE98Wo
-	0O1LDrLoQMGeJw0r9s78qnBJ5B3GR91VzlfVUgAH+NopbumVG1NyurgYj7g5iL7YGdWGXPiVcTNin
-	R/2KmkgQ==;
+	bh=amtgrTrZoxC3yn/2eB+rrnPnYzWdp+1kAn8w6BxvfLU=; b=VDL6jL2F3VgbPdrVq0nhkHWlTt
+	JgZb/WKLieusU/vRAnQwV8AD/HWYcY7sxXejfKheleLo2qa4CcJYYFHtAwFiF9uzkuipNuGuCxio5
+	gLseEGDlDAOZN9QypSd+h6bqCSvMlGbDVl+E7mACUbYXXdh+yZ8Jl09hWKoH704YOAH9auqoAr1Cz
+	4+BtZmH1/tdsDVoCjgBrv2wnsIaOa5dHsCSbIOiSrIuEOk9QxDn3DO9scf39PViYMkrsyeVNO9qsF
+	BohBaE5gNuNZb/+lNi9JI74+dHJq2Hfh83RNP3ApAJRoWsdi2RmQJI0zGZeBaoRGKeGn6+Jkrc2Pc
+	T7ns+fQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY68q-00000005cHI-1knH;
-	Mon, 30 Nov 2026 18:30:20 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xY69E-00000005cRk-2AGM;
+	Mon, 30 Nov 2026 18:30:44 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY68n-00000005cFb-05gi;
-	Mon, 30 Nov 2026 18:30:18 +0000
+	id 1xY68s-00000005cHo-3939;
+	Mon, 30 Nov 2026 18:30:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063414;
-	bh=95LKLnFpsjyodJ/4SWKGKC2UGYvg9mbmoqM8Er7qhm0=;
+	s=mail; t=1796063420;
+	bh=dlkwUqgBi458ermBi0GrZ+WcVQRpmXxk/I1hGIPKUYU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hw1AEpuPC+Gh8794UYMcmGNc2HD9r63a6DAfQn4OAPgJ4WiJMG9uoqX4d2iHF1L6H
-	 tRtFclmaDnAeVqBCPW1u511IfaOxW3JVuGjGp12g9V8zZXM9JhYeV0fKW5TWXHaAbp
-	 KU9V107DjYUOPLCfpu7YmGxKdSE+E3hRDUUX/A7hIf2aFFcLIP369O/nnTgVu0BzOY
-	 rf//QIfgLjIUKh+kfbb3VkOKJlYlMciHYiyAhgJYjN9sDF+yLC91f9pdDz1NIoOz96
-	 SjEqz3lOcbRihke3o43EHVNsAsh8ordIxTRrQveQZlnqF4FMKKw9E1cexGDtIWxjbp
-	 nFmZ09stIL5rw==
+	b=kuch6DScsDKggBcXfhKgT++3OLztiOFgStYD98lpJMfVcuvWDcOYhNN2lWZ3MXmaa
+	 EsEkqJ3jpgd2JhzSx28SsF4gdztu5KQpxglW1dqWekcnnEgoSvtZbM3B837ShExul5
+	 JxcTU0ZY6XNMQA0GEpsY+aV9Ly/umVii3Oy7fLFYBse2GaQFQ0uVwDtjeEcE8K6F2Z
+	 XcPofLnL/JPp5iEPxkiyLKPu3jSk7lrnNyF4RNIEc+qHYyNtnQVY4DgQt0wukjgRP3
+	 kz1cTStlEZBVOd1gbb35EgqQSLB1N2TbJG5prtP8RWqobwp2EpHkaNKZiw/zFzl48V
+	 trj72lvLlC42g==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3AC1F17E0648;
-	Mon, 30 Nov 2026 19:30:12 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EC57217E07C5;
+	Mon, 30 Nov 2026 19:30:17 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
 	Hans Verkuil <hverkuil@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
 	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Adam Ford <aford173@gmail.com>,
+	Jeffy Chen <jeffy.chen@rock-chips.com>,
+	Tomasz Figa <tfiga@chromium.org>,
 	Arun Iyengar <aiyengar1990@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: verisilicon: Limit the i.MX8MM G1 decoder to 1920 pixel wide pictures
-Date: Mon, 30 Nov 2026 13:29:23 -0500
-Message-ID: <179606297692.348956.2683847817212449638.b4-ty@collabora.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] media: verisilicon: Fix MPEG-2 field pictures, 4K VP8 and the AV1 tile buffers
+Date: Mon, 30 Nov 2026 13:29:24 -0500
+Message-ID: <179606297704.348956.9345023149117291116.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-hantro-imx8mm-vp8-v1-1-835dd9b5382c@gmail.com>
-References: <20261119-hantro-imx8mm-vp8-v1-1-835dd9b5382c@gmail.com>
+In-Reply-To: <20261112-hantro-codec-fixes-v2-0-f44424df585b@gmail.com>
+References: <20261112-hantro-codec-fixes-v2-0-f44424df585b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103017_229814_30ED3108 
-X-CRM114-Status: UNSURE (   9.61  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_103027_902475_5175AADB 
+X-CRM114-Status: GOOD (  12.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,22 +96,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 19 Nov 2026 10:07:58 +0000, Arun Iyengar wrote:
-> The i.MX8MM G1 uses the i.MX8MQ format table, which allows H.264, VP8
-> and NV12 up to 3840x2160. The i.MX 8M Mini data sheet rates the decoder
-> at 1080p60, and NXP's hantro_v4l2 driver offers a decoder of that size
-> 1920 pixels wide and up to 4096 high.
+On Thu, 12 Nov 2026 08:54:54 +0000, Arun Iyengar wrote:
+> Fixes for the Hantro decoders on Rockchip SoCs, found while running
+> conformance streams and v4l2-compliance on the RK3588.
 > 
-> Give it its own table with these formats limited to 1920 pixels wide.
-> Heights are kept so that portrait pictures such as 1080x1920 are still
-> accepted, as in NXP's driver.
+> Patches 1 and 2 make field-coded MPEG-2 decode on the G1 and VPU2: the
+> driver refused V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF for MPEG-2, so the
+> second field of a frame could not land in the same CAPTURE buffer as the
+> first one, and once it can, the second field was identified with
+> top_field_first, which is always 0 in field pictures, so it predicted
+> from the wrong field. None of the field-picture streams of the ISO/IEC
+> 13818-4 main-profile suite decoded before; they decode now.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: verisilicon: Limit the i.MX8MM G1 decoder to 1920 pixel wide pictures
-      commit: 99a9689763b372522ff39a5284c64995ea92408a
+[1/6] media: verisilicon: Support holding the CAPTURE buffer for MPEG-2
+      commit: 19fb51bd28ef03d5d5b6b454ea31a1acd7198798
+[2/6] media: verisilicon: Find the second MPEG-2 field without top_field_first
+      commit: f52079d7fc874b2f3196e2782ded1d317af441da
+[3/6] media: verisilicon: Don't offer VP8 above 1080p on the Rockchip VDPU2
+      commit: fb493e19437862fa4785b3d608043ee33ead0acb
+[4/6] media: verisilicon: Check every VPU981 AV1 tile column buffer before reusing them
+      commit: 5bc5e79edcc44e41fc5789ce16693adeaaad8071
+[5/6] media: verisilicon: Reject AV1 frames without tiles
+      commit: ac8208eaddf3e8adb27149e84d2385c811a49079
+[6/6] media: verisilicon: Reject AV1 frames larger than the CAPTURE format
+      commit: 7930c2bd7f1365272d978e854a927afb43e9a47d
 
 Best regards,
 -- 
