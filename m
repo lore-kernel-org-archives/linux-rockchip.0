@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B3A606A32E
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 12:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B01D606A329
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 13:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y3wwVypC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gZCPe5aw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xU9vEOqJ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WF4MDOcR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,54 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=awOf3URN/GsRZE3yAgm9IoqypnDSan9cwbks3ht+qdE=; b=Y3wwVypCwbhlyAYr889J7o9v68
-	XybE8zcGh2o7KCrWmc0Vkbai4ikO2AjFw0UrcRRgYa3XAMLzPcdQ5dmoewaW85Ztg8U6qyXi1nr9d
-	c0JRa6qKNMccAPUTVndCRUzNoiSUNCUpGwmwUMDaKFyq9oh8Z+yU1eXfmoTiLlGC6DC71OxsJ0pZf
-	06V3khHDNGng3nyYqZD0SVPaKTOKePuZWUDlLipCRqJuzjYAi3+VvfC8ifKb3ucOwFRzcX8Lvh9cb
-	XQlvyOXhb/dkVGg0ocJvurrnL/H2pDbt+CRIYIHLhPglKHe7Vqhp4Y56830qIQ4Y35Zo1pKrXUEZ5
-	HLSFhhWQ==;
+	bh=nXCkTP4Id1vBLWDcuTmv4WIfWlHYP39npfP9SWWH6S0=; b=xU9vEOqJZDG2U+hiS+IE2HKWQ2
+	0eG9Coe+2T5sicdge5gV8b+we7WEaK58ChLsQXrPZwy2cxgbG3O+luT8ETpIV8NHCbaAwBPIaZiV6
+	LsoDSS6tTxfMBJFqTgVQQB7uuhB/bY3ilvQhqExtNp3bk8djpwQcW7srpQAr0rIwkQzZHbNGupWCe
+	3f3exE2Or9W4p41ApP7E8o0703iSZOPKK+3PBIkx7t3FxGnnLeBa0jXcsW0hidXYSWvFJPukXW/xi
+	4vr4lBMC0+8FPYXary/e+QrzmdnZaN2t9QuOlSQ7QnZWLk+o3bSN2clAi5W3wEcWlW43XmnLjELsT
+	lHCWDlIg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0iF-00000004WSr-34i1;
-	Mon, 30 Nov 2026 12:42:31 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xY1Ca-00000004eL5-1c2B;
+	Mon, 30 Nov 2026 13:13:52 +0000
+Received: from m16.mail.163.com ([117.135.210.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0iB-00000004WRZ-3FUR;
-	Mon, 30 Nov 2026 12:42:30 +0000
+	id 1xY1CR-00000004eAy-2fvs;
+	Mon, 30 Nov 2026 13:13:46 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=RQ
-	u3pm8pt1qH13i42fAAE82db1u5hqmqIeqxhQqNY0s=; b=gZCPe5awIYNm6Q+hH4
-	26UwVAQ9AIeteiuLaopIE0fzKyw3jdDKYgOpt9lPhPo5AyYlUJP17/zu8EaGrQY3
-	DeJmf//AXRD6ekiSZlHjZq9Z+v7a5VE1Alc7JygXR9TkdfgawDLOLFSu2nHtZRDV
-	cY/wZA6+mWfghUH3/+/jT2mSg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4b
+	aTcUJ2MLZ1othXnYsAMFelh2PzwO+Y5CWnuxSR+xI=; b=WF4MDOcRK+ZGemIkfh
+	X3X9KexPTiq0ToWDK5MHEQRkZeBxio1qUjyPaGnJpLGZ1ewRDqDkN+Lt/jJ6qdAw
+	LDts6tL4+CqIBpFgwjqc7lvL+PqtqUTDVMwgYmut00TOBeAJo74lW5tGxYELA64S
+	TxUMH0A22WIvDMA4eYAto9YPA=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDnph0cbw1rwLkhIg--.36958S2;
-	Mon, 30 Nov 2026 20:42:05 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wCHjpdkdg1ruHF3Kg--.58003S2;
+	Mon, 30 Nov 2026 21:13:09 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: detlev.casanova@collabora.com
-Cc: ezequiel@vanguardiasur.com.ar,
-	mchehab@kernel.org,
+To: vkoul@kernel.org
+Cc: neil.armstrong@linaro.org,
+	mani@kernel.org,
 	heiko@sntech.de,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH] media: rkvdec: select GENERIC_ALLOCATOR
-Date: Mon, 30 Nov 2026 20:42:03 +0800
-Message-ID: <20261130124203.74167-1-hppiscas@163.com>
+Subject: [PATCH] phy: rockchip: inno-hdmi: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:13:07 +0800
+Message-ID: <20261130131307.80770-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: PSgvCgDnph0cbw1rwLkhIg--.36958S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry3Jw43tF1DAr43ZFWxtFb_yoW8JFyDpF
-	s8K34xAF4kWw4jqr4DXw1fWayFyanYvFWUGr4vq3W8Zr93ury7C3sY9F1fAr9rArn7Z3y3
-	G34FgFWUAF4YvrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7h0ByWsNbx1RmgAA3k
+X-CM-TRANSID: _____wCHjpdkdg1ruHF3Kg--.58003S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4DZFyfGF1kWrWUZFy7KFg_yoWktFgE9a
+	1vqr1UXa1v9ry3Gw1UZFyxurWvk3Z8WF17Ga1DtF93Aw1xZ39aqFZ5W3WrZr9rGa17GFyv
+	g392vF17ury7tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRR3kZDUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QXUnWsNdmXE9gAA3m
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_044228_308067_D1794AFA 
-X-CRM114-Status: UNSURE (   7.31  )
+X-CRM114-CacheID: sfid-20261130_051344_898505_E88CC22E 
+X-CRM114-Status: UNSURE (   7.62  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -84,36 +84,37 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RKVDEC RCB/SRAM implementation calls gen_pool allocation and
-free helpers, but VIDEO_ROCKCHIP_VDEC does not select
-GENERIC_ALLOCATOR. Cross-platform compile-test configurations need
-not enable genalloc via the Rockchip platform and can therefore fail
-to link the decoder.
+phy-rockchip-inno-hdmi.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but PHY_ROCKCHIP_INNO_HDMI does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Select GENERIC_ALLOCATOR from the driver that uses these helpers.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: e5640dbb991c ("media: rkvdec: Add RCB and SRAM support")
+Fixes: 53706a116863 ("phy: add Rockchip Innosilicon hdmi phy")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
 
- drivers/media/platform/rockchip/rkvdec/Kconfig | 1 +
+ drivers/phy/rockchip/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/Kconfig b/drivers/media/platform/rockchip/rkvdec/Kconfig
-index 5f3bdd8..1617012 100644
---- a/drivers/media/platform/rockchip/rkvdec/Kconfig
-+++ b/drivers/media/platform/rockchip/rkvdec/Kconfig
-@@ -9,6 +9,7 @@ config VIDEO_ROCKCHIP_VDEC
- 	select V4L2_MEM2MEM_DEV
- 	select V4L2_H264
- 	select V4L2_VP9
-+	select GENERIC_ALLOCATOR
+diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+index 39759bb..c849c04 100644
+--- a/drivers/phy/rockchip/Kconfig
++++ b/drivers/phy/rockchip/Kconfig
+@@ -34,6 +34,7 @@ config PHY_ROCKCHIP_INNO_HDMI
+ 	depends on COMMON_CLK
+ 	depends on HAS_IOMEM
+ 	select GENERIC_PHY
++	select REGMAP_MMIO
  	help
- 	  Support for the Rockchip Video Decoder IP present on Rockchip SoCs,
- 	  which accelerates video decoding.
+ 	  Enable this to support the Rockchip Innosilicon HDMI PHY.
+ 
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
