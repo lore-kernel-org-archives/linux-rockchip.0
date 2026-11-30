@@ -2,85 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69976606A320
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 14:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C258606A32A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CjXyF3dd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TQsSGB5E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bv21oPfc;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=kYDr6lYt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=baM58Xxl0/vTiQq6NlNSDZEQYA39XXRcMmDTgSHy3v8=; b=CjXyF3ddKCsdZiBNyz8l1FcgwE
-	C/hTSVRWh3P6O9Yx1285sBQcnzUoVdfcH+m5A2exHppB9aomRS36mdrLR1BQkY/ZXfU+i2LNn8w1P
-	0JO7/z9Fm0DKcXsUod4XvSs39k2I1MM6CYcafTjgoyV/Unh1Ncvbp4TDDL5BAbJt36ZNfOP3Ruqt+
-	e++oGx4lcmV9MzmZE8jzpmBlJdG/6aBWCiLu5HidyF3xOhz3ULH6Vp40ryf5d6K7SohxY3iPDDSyY
-	zkhQx2ewAiDxkzgWFcoGVyIgjPZfcA3j/uihZhqOI5KAPwrEE4Dmyn3UAXjw7amfnLhkSMx2SOaYL
-	04GWzhjw==;
+	bh=CUsF9EOTS9cJDrFCbPbCYsAR6RbgVIK1fEXbazxrjJY=; b=Bv21oPfcusimjm9PuIl9OYGX6S
+	Zbcvr7r61yrEPDWHn7felPSAHvzg1B2PU7RcVX0QYuBwae7tplZfPZJqsHO0MA7sDKkagRLI/pfUA
+	0q+ksmMksIUBDgC+8tsolqvajKuu+7/dRBTk0gTHqHtg+Rp413LWBQ52mFNM8fC8gi+oFaa2qdZrR
+	OynptqV91xO/3lTDFZ7Gdm6+kWJ/WDSu6hPe71hVL17aQ00Rb2hBo+xDzjAOD6byGilykudyLjZn6
+	IzINqVG7bT1UcYYyn2VL1zr0pQi6Ojk53ZfhlvaF+VClps1ejGLhI3msmiOnPNPiUb7GFUB1IhmkG
+	IH2MPhGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY21y-00000004pO6-3jYH;
-	Mon, 30 Nov 2026 14:06:58 +0000
-Received: from mgamail.intel.com ([192.198.163.14])
+	id 1xY2IU-00000004ryh-0zqn;
+	Mon, 30 Nov 2026 14:24:02 +0000
+Received: from mail-westusazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d000::] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY21v-00000004pNQ-0xEC;
-	Mon, 30 Nov 2026 14:06:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796047615; x=1827583615;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cmOc63Dq9K1oIAfRALpGS6jt4F9etOHLEHX9CPCgBVg=;
-  b=TQsSGB5EVEHE4ngUMIsEkubk62CZDq7WLLolecv03f/VSv8tlb9JOvR0
-   CLQmwSMwgqt4RQiPELhrl+h9UiWg0ltgYZiFsc0ve81AlvQW1FrXPQdpJ
-   uMmg9R1CoUCTP3pMiW5nqEiXrNbtuY4Ks9Gvz2jkalqqd0WaMGTpFjnxV
-   kdZGe8q3Pr3H+Ro6NOPQMRL+vNx7F7Y1nMoEJJ2lMBmwu++DbN0ToVMuy
-   e1pWiudAZ9Eza381Ezcn6c1xcTJWzbP8Tx821wvXRMk6VSLx2Ja6MbSFo
-   NzD7sxaBaOV414KCbrTadXhu9+zDx7NLqTewqaFMDrYlkJdGpUDHAyiwa
-   g==;
-X-CSE-ConnectionGUID: 3K4rOLYqSL2bSsYxipWy9Q==
-X-CSE-MsgGUID: lW8VNjf7Qr+M7rVV9Ye1og==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4844080"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4844080"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:06:52 -0800
-X-CSE-ConnectionGUID: QeIdj8enT0Wj8xOfUsA3EQ==
-X-CSE-MsgGUID: K0j9CWncSQW4O3Pyg10M+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13075400"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:06:50 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 6BCEC99; Mon, 30 Nov 2026 15:06:48 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:06:48 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>, Yueyao Zhu <yueyao@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	id 1xY2IR-00000004rxd-36vD;
+	Mon, 30 Nov 2026 14:24:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D5S8W8E+IWhp3GjQVGcVceHDfE629M1uGiR9yIQc1Wy77p7TCNWDalup35tAL3rJGICIiuqGP6p/nZndMo0kZSwLJew+7sXo9h4evNnCw/chvV6qWrJCGS6Ju3QkQo2eaGLaNeIc3tj3uqKOb8V+afPECzhj5PjUFHABBA0vdk/EF0xlujcKzeKwitYv7sncKQ1tcXS4g8qf5pUnnHbQabBSkGr32aYQwbcc8jRag1VbMPUSFlJU7jbWWz7MTGxUgvIVMch9eeF+uAJ3BS9Cwzd3KJw88z1NSYT+TPIu7KU8omYGbyKLpFb2Gkd+sQx2jOtDPVvz2Q8GrtqsWFefSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
+ b=XUkxDU1ML9PrPT93J1/mKslp8H6nNs11M9zXraWHgxcWLaVCMT4gc1X3ixTdWaIE6k4Z22YKN5VzCIgyCuW7Qxw7HhYjOKUMy+cd7FpZfaQ1jVGbrag86GVNE+Hz3oyD14Fa8bqzoklxhGkXcs8gFOd9xx8pqoOkcLZ3UukMzbSNdtGRJlxRLiy7m1MCqHDlCgzW8RY9QHHKpNAvgnZHQBUmFv1O5lbRRyimiwIbK5rfnWoSL4GLgK091Qd9X7vJRVF2fE9bjEo1K9S7FTmjCBTzy120qNBsmsGYE8HV2aykE30IzirP/Kf79W85dSONYIFe69KyE6Da3MWNHdDMUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
+ b=kYDr6lYteBDb8fxo3MJg/JRspkmtwBVFL2C/wDu9sO2fAyf5IfGPYHXqKHnj0Yx+ytsVGGpX0R+rYvVJ6Ik0cP5TosqCD4LttmV2guHp/6Sfqru0IfE+YzNDR9egNQq+NyMNLFB54MSUjyP2sgzABlAi94eRh3Fv96z+r/nWdDJktfN5YKbmrXzz8AiIW2HfwtWT6XfXIazHevXon56tgvYLGUMXhVplMbXw7Ubntp6/8+byoHkuNKBO1KA23iEhCcI51G/utUYuhPu3DrU4N4an0dInQiu+HgdZuq6dB5+BZLs+7yacUE/xprEVL5Q78KjlT7fijnEP0LocYTOoeg==
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18) by PH9PR19MB682776.namprd19.prod.outlook.com
+ (2603:10b6:510:3f2::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 14:23:51 +0000
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172]) by PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 14:23:51 +0000
+Date: Mon, 30 Nov 2026 08:23:47 -0600
+From: Chris Morgan <macromorgan@hotmail.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Cunhao Lu <1579567540@qq.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] usb: typec: fusb302: Find the next message when
- the RX FIFO is out of step
-Message-ID: <aw2C-H1tZrns4Chb@black.igk.intel.com>
-References: <20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net>
- <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
+	kernel@collabora.com, stable@vger.kernel.org
+Subject: Re: [PATCH v2 03/11] arm64: dts: rockchip: Fix USBDP ports for
+ Indiedroid Nova
+Message-ID: <PH0PR19MB997338E3FCA12A3FA7A6065DABA54E2@PH0PR19MB997338.namprd19.prod.outlook.com>
+References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
+ <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
+Content-Disposition: inline
+In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
+X-ClientProxiedBy: SA1P222CA0055.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:806:2c1::7) To PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18)
+X-Microsoft-Original-Message-ID: <aw2G8-ql-FefUnxK@wintermute.localhost.fail>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR19MB997338:EE_|PH9PR19MB682776:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
+X-Microsoft-Antispam: BCL:0;ARA:14566002|8060799015|19110799012|25010399006|4140399003|25031999004|5072599009|23021999003|6090799003|41001999006|55001999006|24021099003|15080799012|37011999003|53005399003|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?mfboBfOtchbuFlzNueeKd0pxYKaY2TtYb7rYGyGwMgb7fzGGPXwwq4rIUOg7?=
+ =?us-ascii?Q?hBhxWQW+/FeJ8EQQhKHslzN2QriNoenfVg9oqcMqOCa8TcRshLCyq6Xs3epN?=
+ =?us-ascii?Q?RPjxVdpJeiyaGhUrl2S6thncTquiS6Ye6EAcBjjzpIY7n/8O2e+mvD/7S/oV?=
+ =?us-ascii?Q?CVoLZbSG5WNvaDJGaL8e+Dj6nth1dMakSAS8HojXEogOhZbG9mfX/ciFXzmE?=
+ =?us-ascii?Q?h5dNGYH2WwQwdEJnMxF8gmG5jV92s2g37un7DcKMND1UY1IzPAbinT0kC4ax?=
+ =?us-ascii?Q?9LnuportFNaqycWf0r42Zj6Xno1zt3t+38SP17xaxp2mrPfLte2ogiZggiha?=
+ =?us-ascii?Q?+Pi62+8ILzsATkBdX4jUlnEBmEBJTX9JcwiCW50oF7e815VQ67QYQ7DKRsNb?=
+ =?us-ascii?Q?7Nb3bgXVex7xK8dUXUj24AfZRuPluZg4PURST5lGGG9mVfLVu7lbktofYutF?=
+ =?us-ascii?Q?Ap0yEPJTZtoGyc2uttpBZ7AX0yn++zLXRWSMiaS6n+AdNZBIcK2Wuhdc5PZN?=
+ =?us-ascii?Q?zN1/jvzJK94w3ZSpmtLyOdBXeo/et6RrM4orG1vnC4eZeFEfjdU0xD2QAfOv?=
+ =?us-ascii?Q?n9S8BR3WxAgH4ciP1N6/Rwi3cBzUtTXxry7FLcETS4Etr5NJHS1vSl1w7C5G?=
+ =?us-ascii?Q?XwxQ5v88EfaEC8xjMCdr5lGBqwJao3yu47MaMvIaByDxi1FJbbHr8JYyUOEV?=
+ =?us-ascii?Q?WCUS2zFy61IasDKWAalfS9JNcJC1GEvNySD3QEZDSdI4bg7QDQaXlJS+X8Dj?=
+ =?us-ascii?Q?5N8F3PaxAZQym5ZeCLf2Txplf8Frlwa+L7A01xVsowipEJ47GubUcjxVzWcC?=
+ =?us-ascii?Q?nt7VfsB38nMKy+BOioHX1K2ZKxY2rBTtQaw2y/r9qW2UN1MZfKo9P5vy/ic8?=
+ =?us-ascii?Q?VL1AxI56WwEFtmdUTmQCa8ETQhhmDS8MwvjMLjyiBs45r73ukxvnLEZnpA/s?=
+ =?us-ascii?Q?U0Bu86LmNdXoacffkCQ7KFFSrdCx5LUaWKwnFTjLLHM6wtwWhKzaIQaur0U1?=
+ =?us-ascii?Q?Rbb/c/JDqeAuDui6icqgKUFv5mi9H3jkkYRXQMHzut9NfxvZ92sOqjU+fsf3?=
+ =?us-ascii?Q?F4zDVXX51Jt9r4rRCRnu/EmmhxiC3Q=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hzb1Qow3QTITyVwWW33bKGBwJ2OYYl409JbpQW2tkz1tI4q2S541RutMVYMX?=
+ =?us-ascii?Q?cYphk5AKd6nsptwgVlFlXziGQebZ6P83l7NNyxyXxrdDAEd3c3Cya6J3q4vf?=
+ =?us-ascii?Q?OSP9c8NSVAiqrw9BjmFG0tPUIme7WLILGwa09ea3w/sjkXe+H8TTNFRZcKIm?=
+ =?us-ascii?Q?urEY5h2HbGpvjOV2m9jtSCwzjsXrgryFnd7M2efQxMdVi5z4LaNAGP/7gqmi?=
+ =?us-ascii?Q?kdADQ847yI3J+TlJLj29zN8nIh0O3Vlaxr+P8+BBNqJFuDUSQNiHa29idyld?=
+ =?us-ascii?Q?+uRpeDXo+6WlYoxh09yg54Bg/C2YJBu8/dbbKBvI/WJMlnnpnWlk7zjzUEcF?=
+ =?us-ascii?Q?hLsas9nJgef8LW0oSM2PLH+bnuPY72R+sngsmj9V7QiI1xxDZx2hSIM7rQdi?=
+ =?us-ascii?Q?ha7z+EOM6sG2hP6AJp/uaUZjnMmqTBwKx+ovdWWtHL2/J52uvV7fQ1b+Mp4/?=
+ =?us-ascii?Q?v+1AifjOvGlQ5f+0X0HHfIJrz09sAi+JX3bW5PBYu71PKSR7+FCeXYFe4N1C?=
+ =?us-ascii?Q?QDSPQfmqzxj7GU93WRZl3hXNuzSmF7sIGGMhwsIWiFvP9kiwVC/n9QK6Brdl?=
+ =?us-ascii?Q?WoufbJ7upwi8EbvvNuTrilM1UAZnWY7hoQH+8ie/eAtUt6ghQPiqZYYc1Fs/?=
+ =?us-ascii?Q?SakB84FNZLhuRatxlmngHBybDLuVwL0FwJf9NptHtyTVIhbJRzTw9wYrUhjI?=
+ =?us-ascii?Q?NaVFC4aBj5o+W/puzJU6cKVnofile4XQVAFISO+9BVsXKwtUvi452OngLFK6?=
+ =?us-ascii?Q?oeqVRKlQ+8uwgCCxwp4lnk/rk/GxbNgj80xzctWeJPJ1Gb+NTTBjkTppo6LI?=
+ =?us-ascii?Q?dBBsd+M5TCC0uPkiwdULz3M2hfvneQXlaTfBIF4k8n6FOAqGwZqa2JTZc2Y9?=
+ =?us-ascii?Q?3gPK6fkNHFC+7k/vGLb/XY6iRshwKVI5W8wD+is5nPRUOhl4l5xvfpDlL3Yc?=
+ =?us-ascii?Q?k++sgNnClbZ1PGhJ5VuHAMtsWZ/jYbtczEmvkOXABRXfnEO/PdWfKFZM7HUi?=
+ =?us-ascii?Q?DFJaEPYKlWo+EsdOA+T+c8jyxVbfYOPZETYs+kwW3qvKOF7v4fKtARqqiM4U?=
+ =?us-ascii?Q?4aB6kDd+v3SMrzCSLhB/SFeMbLhdLzFycAEFuuwid/NoLcOdSj99xTwGy8zp?=
+ =?us-ascii?Q?cTeAttaKfkuYnkbV2WtX7iWMpVAhYhH4bTITVp7KwVxwLuYDGGHUotbI+fUF?=
+ =?us-ascii?Q?NJIRKcmD5NG+HkMkCE6WcRDF5Lrke3zGnSlmbylnlaejHMLEuj0F1/nfNnAa?=
+ =?us-ascii?Q?/5UF85SBB3q3SsZEKLqx16sd3q+qDIjqGTRQwaysQagbEeTYhL3fRfXger3o?=
+ =?us-ascii?Q?fCFF+q3ubLWqPFz0lFqzczqHgeAXZY8I9hFV1yR+M7dNIqc/Ye5G1BoKJBOM?=
+ =?us-ascii?Q?/GszBrIUlt9OczbfcpIrLHJEprer?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR19MB997338.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:23:51.2809
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR19MB682776
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_060655_317226_6253B5B9 
-X-CRM114-Status: GOOD (  56.65  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261130_062359_787146_C0612F12 
+X-CRM114-Status: GOOD (  17.73  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,383 +148,93 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 02:40:46PM +0400, Alexey Charkov wrote:
-> The chip writes each byte into the RX FIFO as it comes off CC, so a
-> flush in the middle of a packet leaves the rest of that packet in the
-> FIFO with no token in front, and the driver reads that tail, padded with
-> zeros where the FIFO runs dry, as a message. TCPM acts on the junk
-> header. On a Flipper One attaching as a sink, the flush that turns PD RX
-> on raced the partner's first message in 2 of about 35 attaches: a
-> "message" with header 0 made TCPM see a data role mismatch and go to
-> ERROR_RECOVERY. With the FIFO flushed on purpose 27 times while the
-> partner sent a Ping every 20ms, 98 junk messages reached TCPM, and it
-> reset 17 times.
+On Fri, Nov 27, 2026 at 11:51:40AM +0100, Sebastian Reichel wrote:
+> Fix the USBDP PHY ports description for the Indiedroid Nova, so that it
+> follows the documented ABI. The current binding confuses endpoints with
+> ports and makes no sense at all.
 > 
-> Flushing the FIFO again once the junk is spotted is no cure, as any
-> message behind the tail may have been acknowledged already, and the
-> partner never sends it again.
+> While at it drop the rockchip,dp-lane-mux property, which makes no sense
+> for USB-C as the DP lanes are routed dynamically based on negotiation
+> via the USB-PD protocol.
 > 
-> Keep the bytes read from the FIFO in a buffer instead, and scan for a full
-> valid message, including a CRC that checks out, to avoid interpreting junk
-> bytes as a start of a message.
-> 
-> In the same test, no junk reaches TCPM now, and only the Pings that the
-> forced flushes cut short go missing.
-> 
-> Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-
+> Fixes: 7230cdc1fc3c ("arm64: dts: rockchip: Enable USB-C DP Alt for Indiedroid Nova")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 > ---
->  drivers/usb/typec/tcpm/Kconfig   |   1 +
->  drivers/usb/typec/tcpm/fusb302.c | 222 +++++++++++++++++++++++++++++++++------
->  2 files changed, 190 insertions(+), 33 deletions(-)
+>  .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  | 31 +++++++++++++++-------
+>  1 file changed, 21 insertions(+), 10 deletions(-)
 > 
-> diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
-> index 00baa7503d45..e551cb63a775 100644
-> --- a/drivers/usb/typec/tcpm/Kconfig
-> +++ b/drivers/usb/typec/tcpm/Kconfig
-> @@ -59,6 +59,7 @@ config TYPEC_FUSB302
->  	depends on I2C
->  	depends on EXTCON || !EXTCON
->  	depends on DRM || DRM=n
-> +	select CRC32
->  	select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE && OF
->  	help
->  	  The Fairchild FUSB302 Type-C chip driver that works with
-> diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
-> index 1cbe272ad686..d2d0e8ffc308 100644
-> --- a/drivers/usb/typec/tcpm/fusb302.c
-> +++ b/drivers/usb/typec/tcpm/fusb302.c
-> @@ -6,6 +6,7 @@
->   */
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> index c775f82c0624..59b95461df57 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> @@ -1059,31 +1059,42 @@ &usbdp_phy0 {
+>  	mode-switch;
+>  	sbu1-dc-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+>  	sbu2-dc-gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
+> -	rockchip,dp-lane-mux = <2 3>;
+>  	status = "okay";
 >  
->  #include <drm/bridge/aux-bridge.h>
-> +#include <linux/crc32.h>
->  #include <linux/debugfs.h>
->  #include <linux/delay.h>
->  #include <linux/errno.h>
-> @@ -27,6 +28,7 @@
->  #include <linux/string.h>
->  #include <linux/string_choices.h>
->  #include <linux/types.h>
-> +#include <linux/unaligned.h>
->  #include <linux/usb.h>
->  #include <linux/usb/typec.h>
->  #include <linux/usb/tcpm.h>
-> @@ -72,6 +74,11 @@ static const u8 rd_mda_value[] = {
->  #define LOG_BUFFER_ENTRIES	1024
->  #define LOG_BUFFER_ENTRY_SIZE	128
+> -	port {
+> +	ports {
+>  		#address-cells = <1>;
+>  		#size-cells = <0>;
 >  
-> +/* An SOP* token, the header, up to seven data objects and the CRC */
-> +#define FUSB302_RX_MSG_MAX	(1 + 2 + PD_MAX_PAYLOAD * 4 + 4)
-> +/* The size of the RX FIFO */
-> +#define FUSB302_RX_FIFO_LEN	80
+> -		usbdp_phy0_ss_out: endpoint@0 {
+> +		port@0 {
+>  			reg = <0>;
+> -			remote-endpoint = <&usbc0_ss>;
 > +
->  struct fusb302_chip {
->  	struct device *dev;
->  	struct i2c_client *i2c_client;
-> @@ -110,6 +117,17 @@ struct fusb302_chip {
->  	bool vbus_on;
->  	bool charge_on;
->  	bool pd_rx_on;
-> +	/*
-> +	 * Bytes read from the RX FIFO but not handled yet: the start of a
-> +	 * message to read on, or bytes to find the next message in
-> +	 */
-> +	u8 rx_buf[FUSB302_RX_MSG_MAX];
-> +	u8 rx_len;
-> +	/*
-> +	 * The next message may not be at the start of the buffer.
-> +	 * Look for its start first before processing.
-> +	 */
-> +	bool rx_resync;
->  	bool vbus_present;
->  	enum typec_cc_polarity cc_polarity;
->  	enum typec_cc_status cc1;
-> @@ -831,6 +849,17 @@ static int fusb302_pd_rx_flush(struct fusb302_chip *chip)
->  				    FUSB_REG_CONTROL1_RX_FLUSH);
->  }
+> +			usbdp_phy0_ss_out: endpoint {
+> +				remote-endpoint = <&usbc0_ss>;
+> +			};
+>  		};
 >  
-> +/*
-> + * Forget whatever was read from the RX FIFO but not handled yet. After a flush
-> + * or a reset, the FIFO may go on with the rest of a packet cut short, so look
-> + * for the next message then, rather than read on from the first byte.
-> + */
-> +static void fusb302_pd_rx_reset(struct fusb302_chip *chip, bool cut_short)
-> +{
-> +	chip->rx_len = 0;
-> +	chip->rx_resync = cut_short;
-> +}
+> -		usbdp_phy0_ss_in: endpoint@1 {
+> +		port@1 {
+>  			reg = <1>;
+> -			remote-endpoint = <&usb_host0_xhci_ss>;
 > +
->  static int fusb302_pd_set_auto_goodcrc(struct fusb302_chip *chip, bool on)
->  {
->  	if (on)
-> @@ -885,6 +914,7 @@ static int tcpm_set_pd_rx(struct tcpc_dev *dev, bool on)
->  		fusb302_log(chip, "cannot flush pd rx buffer, ret=%d", ret);
->  		goto done;
->  	}
-> +	fusb302_pd_rx_reset(chip, true);
->  	ret = fusb302_pd_tx_flush(chip);
->  	if (ret < 0) {
->  		fusb302_log(chip, "cannot flush pd tx buffer, ret=%d", ret);
-> @@ -1477,43 +1507,168 @@ static int fusb302_handle_togdone(struct fusb302_chip *chip)
+> +			usbdp_phy0_ss_in: endpoint {
+> +				remote-endpoint = <&usb_host0_xhci_ss>;
+> +			};
+>  		};
 >  
->  static int fusb302_pd_reset(struct fusb302_chip *chip)
->  {
-> +	/* What was read of a message before the reset is of no use after it */
-> +	fusb302_pd_rx_reset(chip, true);
+> -		usbdp_phy0_dp_in: endpoint@2 {
+> +		port@2 {
+>  			reg = <2>;
+> -			remote-endpoint = <&dp0_out_con>;
 > +
->  	return fusb302_i2c_set_bits(chip, FUSB_REG_RESET,
->  				    FUSB_REG_RESET_PD_RESET);
->  }
+> +			usbdp_phy0_dp_in: endpoint {
+> +				remote-endpoint = <&dp0_out_con>;
+> +			};
+>  		};
 >  
-> -static int fusb302_pd_read_message(struct fusb302_chip *chip,
-> -				   struct pd_message *msg)
-> +static void fusb302_pd_rx_drop(struct fusb302_chip *chip, int n)
->  {
-> -	int ret = 0;
-> -	u8 token;
-> -	u8 crc[4];
-> -	int len;
-> +	chip->rx_len -= n;
-> +	memmove(chip->rx_buf, chip->rx_buf + n, chip->rx_len);
-> +}
->  
-> -	/* first SOP token */
-> -	ret = fusb302_i2c_read(chip, FUSB_REG_FIFOS, &token);
-> -	if (ret < 0)
-> -		return ret;
-> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 2,
-> -				     (u8 *)&msg->header);
-> -	if (ret < 0)
-> -		return ret;
-> -	len = pd_header_cnt_le(msg->header) * 4;
-> -	/* add 4 to length to include the CRC */
-> -	if (len > PD_MAX_PAYLOAD * 4) {
-> -		fusb302_log(chip, "PD message too long %d", len);
-> -		return -EINVAL;
-> +static bool fusb302_pd_rx_is_token(u8 byte)
-> +{
-> +	byte &= FUSB302_RX_TKN_MASK;
+> -		usbdp_phy0_dp_out: endpoint@3 {
+> +		port@3 {
+>  			reg = <3>;
+> -			remote-endpoint = <&usbc0_sbu>;
 > +
-> +	return byte == FUSB302_RX_TKN_SOP || byte == FUSB302_RX_TKN_SOP1;
-> +}
-> +
-> +/* FIFO bytes taken by the message whose token is at rx_buf[off] */
-> +static int fusb302_pd_rx_msg_len(struct fusb302_chip *chip, int off)
-> +{
-> +	u16 header = get_unaligned_le16(chip->rx_buf + off + 1);
-> +
-> +	return 1 + 2 + pd_header_cnt(header) * 4 + 4;
-> +}
-> +
-> +/* The chip keeps the CRC it received after the header and data objects */
-> +static bool fusb302_pd_rx_crc_ok(struct fusb302_chip *chip, int off, int len)
-> +{
-> +	return ~crc32_le(~0U, chip->rx_buf + off + 1, len - 5) ==
-> +	       get_unaligned_le32(chip->rx_buf + off + len - 4);
-> +}
-> +
-> +/*
-> + * Return the offset of the first message past the start of rx_buf that it
-> + * holds in full, with its CRC checking out, or 0 if there is none
-> + */
-> +static int fusb302_pd_rx_find(struct fusb302_chip *chip)
-> +{
-> +	int off, len;
-> +
-> +	for (off = 1; off + 3 <= chip->rx_len; off++) {
-> +		if (!fusb302_pd_rx_is_token(chip->rx_buf[off]))
-> +			continue;
-> +		len = fusb302_pd_rx_msg_len(chip, off);
-> +		if (off + len <= chip->rx_len &&
-> +		    fusb302_pd_rx_crc_ok(chip, off, len))
-> +			return off;
->  	}
-> -	if (len > 0) {
-> -		ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, len,
-> -					     (u8 *)msg->payload);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Read up to n more bytes into rx_buf and return how many. When the FIFO is in
-> + * step, rx_buf starts with a message the chip has received in full, so read the
-> + * rest in one go. Otherwise read one byte at a time while the FIFO holds data,
-> + * as a dried out FIFO starts returning zeros instead of received data, and real
-> + * bytes will be returned to the next read instead once the device receives them
-> + */
-> +static int fusb302_pd_rx_read(struct fusb302_chip *chip, int n)
-> +{
-> +	u8 status1;
-> +	int ret;
-> +
-> +	if (chip->rx_resync) {
-> +		ret = fusb302_i2c_read(chip, FUSB_REG_STATUS1, &status1);
->  		if (ret < 0)
->  			return ret;
-> +		if (status1 & FUSB_REG_STATUS1_RX_EMPTY)
-> +			return 0;
-> +		n = 1;
->  	}
-> -	/* another 4 bytes to read CRC out */
-> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 4, crc);
-> -	if (ret < 0)
-> +	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, n,
-> +				     chip->rx_buf + chip->rx_len);
-> +	if (ret < 0) {
-> +		/* Some of it may have left the FIFO all the same */
-> +		chip->rx_resync = true;
->  		return ret;
-> -	fusb302_log(chip, "PD message header: %x", msg->header);
-> +	}
-> +	chip->rx_len += n;
-> +
-> +	return n;
-> +}
-> +
-> +/*
-> + * Read in and handle the next message in the RX FIFO. Return 1 if there was
-> + * one, 0 if the FIFO ran out first, or a negative error code.
-> + */
-> +static int fusb302_pd_read_message(struct fusb302_chip *chip)
-> +{
-> +	struct pd_message msg = {};
-> +	int dropped = 0;
-> +	int len, off, ret;
-> +	u8 token;
-> +
-> +	for (;;) {
-> +		/*
-> +		 * Already discarded a full FIFO's worth of junk - leave
-> +		 * whatever remains to another pass
-> +		 */
-> +		if (dropped >= FUSB302_RX_FIFO_LEN) {
-> +			ret = 0;
-> +			goto out;
-> +		}
-> +		/*
-> +		 * The chip writes each byte into the FIFO as it comes off CC,
-> +		 * so a flush in the middle of a packet leaves the rest of it
-> +		 * there with no token in front. Following bytes may look like a
-> +		 * valid token without being one, so only trust them if the CRC
-> +		 * of the resulting message checks out, too. If not, look on
-> +		 * from the next byte: there may be a next message that the chip
-> +		 * has already acknowledged, and we must not miss it.
-> +		 */
-> +		while (chip->rx_len &&
-> +		       !fusb302_pd_rx_is_token(chip->rx_buf[0])) {
-> +			chip->rx_resync = true;
-> +			fusb302_pd_rx_drop(chip, 1);
-> +			dropped++;
-> +		}
-> +		if (chip->rx_len < 3)
-> +			len = 3;
-> +		else
-> +			len = fusb302_pd_rx_msg_len(chip, 0);
-> +		if (chip->rx_len < len) {
-> +			ret = fusb302_pd_rx_read(chip, len - chip->rx_len);
-> +			if (ret < 0)
-> +				goto out;
-> +			if (ret)
-> +				continue;
-> +			/*
-> +			 * The FIFO ran dry, which may be due to a bogus token
-> +			 * claiming more bytes than will ever come. See if the
-> +			 * following bytes contain a complete valid message.
-> +			 */
-> +			off = fusb302_pd_rx_find(chip);
-> +			if (!off)
-> +				goto out;
-> +			fusb302_pd_rx_drop(chip, off);
-> +			dropped += off;
-> +			continue;
-> +		}
-> +		if (fusb302_pd_rx_crc_ok(chip, 0, len))
-> +			break;
-> +		if (!chip->rx_resync)
-> +			fusb302_log(chip, "PD message failed CRC check, header: %x",
-> +				    get_unaligned_le16(chip->rx_buf + 1));
-> +		chip->rx_resync = true;
-> +		fusb302_pd_rx_drop(chip, 1);
-> +		dropped++;
-> +	}
-> +
-> +	chip->rx_resync = false;
-> +	token = chip->rx_buf[0];
-> +	memcpy(&msg, chip->rx_buf + 1, len - 5);
-> +	fusb302_pd_rx_drop(chip, len);
-> +	len -= 7;
-> +	ret = 1;
-> +
-> +	fusb302_log(chip, "PD message header: %x", msg.header);
->  	fusb302_log(chip, "PD message len: %d", len);
->  
->  	/*
-> @@ -1526,13 +1681,15 @@ static int fusb302_pd_read_message(struct fusb302_chip *chip,
->  	 * TX_SUCCESS and GCRCSENT events out of order on occasion, so we need
->  	 * to check the message type to ensure correct reporting to TCPM.
->  	 */
-> -	if ((!len) && (pd_header_type_le(msg->header) == PD_CTRL_GOOD_CRC))
-> +	if (!len && pd_header_type_le(msg.header) == PD_CTRL_GOOD_CRC)
->  		tcpm_pd_transmit_complete(chip->tcpm_port, TCPC_TX_SUCCESS);
->  	else if ((token & FUSB302_RX_TKN_MASK) == FUSB302_RX_TKN_SOP1)
-> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP_PRIME);
-> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP_PRIME);
->  	else
-> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP);
-> -
-> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP);
-> +out:
-> +	if (dropped)
-> +		fusb302_log(chip, "dropped %d bytes from the RX FIFO", dropped);
->  	return ret;
->  }
->  
-> @@ -1605,7 +1762,6 @@ static void fusb302_irq_work(struct work_struct *work)
->  	bool intr_togdone;
->  	bool intr_bc_lvl;
->  	bool intr_comp_chng;
-> -	struct pd_message pd_msg;
->  
->  	mutex_lock(&chip->lock);
->  	/* grab a snapshot of intr flags */
-> @@ -1693,7 +1849,7 @@ static void fusb302_irq_work(struct work_struct *work)
->  
->  	if (interrupta & FUSB_REG_INTERRUPTA_TX_SUCCESS) {
->  		fusb302_log(chip, "IRQ: PD tx success");
-> -		ret = fusb302_pd_read_message(chip, &pd_msg);
-> +		ret = fusb302_pd_read_message(chip);
->  		if (ret < 0) {
->  			fusb302_log(chip,
->  				    "cannot read in PD message, ret=%d", ret);
-> @@ -1713,7 +1869,7 @@ static void fusb302_irq_work(struct work_struct *work)
->  
->  	if (interruptb & FUSB_REG_INTERRUPTB_GCRCSENT) {
->  		fusb302_log(chip, "IRQ: PD sent good CRC");
-> -		ret = fusb302_pd_read_message(chip, &pd_msg);
-> +		ret = fusb302_pd_read_message(chip);
->  		if (ret < 0) {
->  			fusb302_log(chip,
->  				    "cannot read in PD message, ret=%d", ret);
+> +			usbdp_phy0_dp_out: endpoint {
+> +				remote-endpoint = <&usbc0_sbu>;
+> +			};
+>  		};
+>  	};
+>  };
 > 
 > -- 
-> 2.56.0
+> 2.53.0
 > 
 
--- 
-heikki
+Tested-by: Chris Morgan <macromorgan@hotmail.com>
 
 _______________________________________________
 Linux-rockchip mailing list
