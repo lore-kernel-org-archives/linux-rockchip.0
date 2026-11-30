@@ -2,66 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78317606A32C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 09:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E615606A33F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 30 Nov 2026 09:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N3LJi5f0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bzuQYfT/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3k4BUs4G;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LXjeEYff
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=80ZisnFfubpAn5KP71LsxlyY/NXPVEmWfiaii7odej0=; b=N3LJi5f0Uj6Q0MbS3w+VCJWg0n
-	b/lKcRZvxsTwtZJWpqMQ79scJnKqvM+LCMdmZ5G5UHGG1CjlHGxbQe6QbbWMx4hTkv5goyaapqJlR
-	qyW94vF5sh4R/Dofsjy4ixwphr6B48RN0nvqdPrLbw8i7Bcr1sNfJkIOuJM2vz2r1yPKoITgQNUoh
-	9ubhF+HHJagW7rcZSnOKf7rLdFcp70Ef42+BwvArbDUUoamdxQsf7KScAksx7Beja0LWp79sNwrt4
-	rMW2PWVeUSBn6EzH1XFArJWCqZUo0fZP8yWtUG3oQiGQxc6DCc6AiZBY2XLJnbf0canpv39LAXB21
-	479FTWgg==;
+	bh=1ZObJxPxYvwrcbaj7A/OqtUT8aefz9ns1fdLTuBiazI=; b=3k4BUs4G1cKltOU9eVhunmCSrT
+	05C20tqMgXgCcwMJsFBSPNEYRAg2S4XuZ/hsheYUiDdrORXTPPXepovmSTmxxj16SAWlgcxO/ko+o
+	+NdA4o638Lj2qxTmm4kAEoWiMjiyuj9ZFhTHC+N+wtRdwrnWO3r+q4Psx/xQCfpsMfb6ukIhwS7EI
+	e4HyAQxf1t2tQ3gzIcVmhSwM4kGGMsZcXGwGXtEsXqCNJM9qMwTeEwGJM+siY/plX5LM4Uc41/E5w
+	Tyo/Hl1sCvipc9QtswHhN29VZVfyTZB3FO1G8jjGCuCXGUFLPXIwonfynODx2Yc9xzf9mgl1/MVnK
+	Z6otT0Aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxXS-00000003ufU-3GFC;
-	Mon, 30 Nov 2026 09:19:10 +0000
-Received: from mail-m1045.netease.com ([154.81.10.45])
+	id 1xXxwi-00000003y0i-0SyG;
+	Mon, 30 Nov 2026 09:45:16 +0000
+Received: from mail-m1973193.qiye.163.com ([220.197.31.93])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxXM-00000003ueR-2sys;
-	Mon, 30 Nov 2026 09:19:08 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 567f21436;
-	Mon, 30 Nov 2026 17:18:56 +0800 (GMT+08:00)
-Message-ID: <98be600c-2595-495f-a648-5861b418bf09@rock-chips.com>
-Date: Mon, 30 Nov 2026 17:18:57 +0800
+	id 1xXxwU-00000003xwo-2AwO
+	for linux-rockchip@lists.infradead.org;
+	Mon, 30 Nov 2026 09:45:11 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56804f72d;
+	Mon, 30 Nov 2026 17:44:56 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>,
+	kernel test robot <lkp@intel.com>,
+	Dan Carpenter <error27@gmail.com>
+Subject: [PATCH v1] drm/bridge: analogix_dp: Drop the redundant plat_data NULL checks
+Date: Mon, 30 Nov 2026 17:43:46 +0800
+Message-Id: <20261130094346.1776736-1-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
-To: aiyengar1990@gmail.com, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
-X-HM-Tid: 0aa22bc00f5303a8kunmc22ff9a4a3eebf
+X-HM-Tid: 0aa22bd7dadf03a8kunm4345fe0ea42db7
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEhKVkNNSBgfQkxPHxpJHVYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx1JVkgaGU1LHk0YSkMeH1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
+	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=bzuQYfT/sllaASQK2XkhOYNCYM8Gxulk3ruHJ6wm4oSTxy5KJHdyFqY5h6lUoNzrgfsCuBSI47c+wNQnML/qtMyEo0ryrQdrupHJFbJStIWNpwZ5amEug2pgRjl1zlpi5DZXjRDWz+sZeRjCx/zRVZEKXcCUDh3num+yekJODdU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=beS7yPT+t1hLLma5YLQC064TYBJiY4zqNohFJa3SZGA=;
+	b=LXjeEYffupHWr3KOXMkzyVcW4QY6+bd36WRy23VacGh6dJrpgrO35eIzDQU4Tnb6xFhIRK5f5Fddm+0iw9mFH+lOSmVqkGRzL2XbArvVHl7uVDQapXWHtx8WrB2k6zK6YjvxGapwLlAHp0RYiCTcEgRFq+2PVko6/RdlOHAZq/w=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=VWFWttGHyKaoS7sbmOmzV4l7VBdbej3sZ87GE9fs4dY=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_011905_313907_5D198150 
-X-CRM114-Status: GOOD (  32.11  )
+X-CRM114-CacheID: sfid-20261130_014503_222965_F49C8471 
+X-CRM114-Status: GOOD (  10.46  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,123 +87,113 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arun,
+The &analogix_dp_device.plat_data is always set by analogix_dp_probe(),
+which rejects a NULL pointer, and both platform drivers pass a pointer
+to an embedded struct member. The checks are therefore redundant.
 
-On 11/10/2026 3:16 PM, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> Since the PHY became a clock provider, rk_hdptx_phy_power_off() does
-> nothing but drop the shared usage count, and the PHY is only really
-> disabled when that count reaches zero.  The count is also held by every
-> clock consumer of the PHY PLL, so with a clock reference outstanding
-> the lanes keep driving the link after the HDMI controller has asked for
-> the PHY to be powered off.
-> 
-> On RK3588 a clock reference is almost always outstanding: the VOP lists
-> the PHY clock among its clocks so it can source its DCLK from it, and
-> the Rockchip power domain driver puts every clock of a device under
-> pm_clk, which prepares the PHY clock (i.e. bumps the usage count)
-> whenever the VOP is runtime active.  As soon as any other video port is
-> in use, e.g. a DP output, switching the HDMI CRTC off therefore leaves
-> the HDMI lanes enabled and the TMDS clock on the cable, so the sink
-> never sees the link go away.  The lanes stay on until the whole VOP
-> goes to runtime suspend.
-> 
-> The lanes belong to the PHY consumer alone, whereas the PLL is shared
-> with the clock consumers.  Hence disable the lane output and hold the
-> lanes in reset in rk_hdptx_phy_power_off() regardless of the usage
-> count, and keep leaving the PLL to the count.  This is the state the
-> PHY is in between PLL and lane bring-up anyway, and the next
-> rk_hdptx_phy_power_on() restores the lanes through the regular
-> rk_hdptx_post_enable_lane() path, so no additional PLL re-init is
-> needed.  The vendor driver does the same: its power_off callback only
-> clears the lane enable bits, leaving the PLL to the clock refcount.
-> 
-> The DP mode is left untouched: its PLL is not exposed as a clock and
-> the lanes are torn down by rk_hdptx_dp_reset() from the usage count.
-> 
-> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> The problem was found on an Orange Pi 5 (RK3588S): with the HDMI output
-> switched off, clk_summary still showed clk_hdmiphy_pixel0 at
-> prepare/enable count 1/1, held by the VOP through pm_clk, so
-> phy_power_off() never reached rk_hdptx_phy_disable() and the PHY lanes
-> stayed on across DPMS off. Rockchip's vendor kernel only clears the
-> lane enable register (LNTOP_REG0207) in its power_off callback too.
-> 
-> Tested on the same board: a trace of the PHY register writes shows each
-> HDMI CRTC ACTIVE=0 commit writing 0 to LNTOP_REG0207 from
-> rk_hdptx_phy_power_off(), the lanes staying off for the 3 s off window,
-> and power_on writing 0xf back with the picture returning. A run of 102
-> off/on transitions over a range of TMDS modes, checked with a camera on
-> the TV, gave a correct picture every time, no "Failed to get PHY lane
-> lock" message, and three suspend-to-idle cycles resumed normally. The
-> patch has been in the board's kernel since.
-> 
-> This patch was developed with Claude (Anthropic) as a coding assistant:
-> it wrote the code and the commit message, and I reviewed and tested it
-> as described above.
-> ---
->   drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
->   1 file changed, 15 insertions(+)
-> 
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> index 6879eecc5a9f..751bb503dcfe 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> @@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
->   	return ret;
->   }
->   
-> +static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
-> +{
-> +	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
-> +			   FIELD_PREP(LANE_EN_MASK, 0));
-> +	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
-> +}
-> +
->   static int rk_hdptx_phy_power_off(struct phy *phy)
->   {
->   	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
->   
-> +	/*
-> +	 * The lanes are owned by the PHY consumer alone, hence shut them
-> +	 * down right away.  The PLL is shared with the clock consumers, so
-> +	 * leave its fate to the usage count.
-> +	 */
-> +	if (phy_get_mode(phy) != PHY_MODE_DP)
-> +		rk_hdptx_lane_disable(hdptx);
-> +
->   	return rk_hdptx_phy_consumer_put(hdptx, false);
->   }
->   
-> 
+Reported-by: kernel test robot <lkp@intel.com>
+Reported-by: Dan Carpenter <error27@gmail.com>
+Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+---
+ .../gpu/drm/bridge/analogix/analogix_dp_reg.c  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-We recently ran into the same issue, so this approach looks good
-to me:
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+index c1344a3f013a..ea74c37ddd88 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+@@ -71,7 +71,7 @@ void analogix_dp_init_analog_param(struct analogix_dp_device *dp)
+ 	reg = SEL_24M | TX_DVDD_BIT_1_0625V;
+ 	writel(reg, dp->reg_base + ANALOGIX_DP_ANALOG_CTL_2);
+ 
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+ 		reg = REF_CLK_24M;
+ 		if (dp->plat_data->dev_type == RK3288_DP)
+ 			reg ^= REF_CLK_MASK;
+@@ -122,7 +122,7 @@ void analogix_dp_reset(struct analogix_dp_device *dp)
+ 	analogix_dp_stop_video(dp);
+ 	analogix_dp_enable_video_mute(dp, 0);
+ 
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
+ 			SW_FUNC_EN_N;
+ 	else
+@@ -232,7 +232,7 @@ void analogix_dp_set_pll_power_down(struct analogix_dp_device *dp, bool enable)
+ 	u32 mask = DP_PLL_PD;
+ 	u32 pd_addr = ANALOGIX_DP_PLL_CTL;
+ 
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+ 		pd_addr = ANALOGIX_DP_PD;
+ 		mask = RK_PLL_PD;
+ 	}
+@@ -253,12 +253,12 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
+ 	u32 phy_pd_addr = ANALOGIX_DP_PHY_PD;
+ 	u32 mask;
+ 
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 		phy_pd_addr = ANALOGIX_DP_PD;
+ 
+ 	switch (block) {
+ 	case AUX_BLOCK:
+-		if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++		if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 			mask = RK_AUX_PD;
+ 		else
+ 			mask = AUX_PD;
+@@ -316,7 +316,7 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
+ 		 * to power off everything instead of DP_PHY_PD in
+ 		 * Rockchip
+ 		 */
+-		if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++		if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 			mask = DP_INC_BG;
+ 		else
+ 			mask = DP_PHY_PD;
+@@ -328,7 +328,7 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
+ 			reg &= ~mask;
+ 
+ 		writel(reg, dp->reg_base + phy_pd_addr);
+-		if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++		if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 			usleep_range(10, 15);
+ 		break;
+ 	case POWER_ALL:
+@@ -464,7 +464,7 @@ void analogix_dp_init_aux(struct analogix_dp_device *dp)
+ 	analogix_dp_reset_aux(dp);
+ 
+ 	/* AUX_BIT_PERIOD_EXPECTED_DELAY doesn't apply to Rockchip IP */
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
+ 		reg = 0;
+ 	else
+ 		reg = AUX_BIT_PERIOD_EXPECTED_DELAY(3);
+@@ -836,7 +836,7 @@ void analogix_dp_config_video_slave_mode(struct analogix_dp_device *dp)
+ 	u32 reg;
+ 
+ 	reg = readl(dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
+-	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
++	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+ 		reg &= ~(RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N);
+ 	} else {
+ 		reg &= ~(MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N);
+-- 
+2.34.1
 
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
-
-TIP: The commit message seems a bit long (AI tends to describe
-everything in great detail, which loses the focus). Could we
-trim it down? I think the core point is that phy power_off
-disables the lane output directly while keeping the PLL running
-for the clock consumers.
-
-Best regards,
-Damon
 
 _______________________________________________
 Linux-rockchip mailing list
