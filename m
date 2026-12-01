@@ -2,68 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4EF606A331
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 12:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DF5606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 12:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KLXywVMK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bR8UBId8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0tlMhNH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtmNtgIo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9NnRUijHkHZjkeHOTftYIUP3pML9AHyhiZfhUvLHxg0=; b=KLXywVMK40hkUWPWjWgDz9yi1Z
-	UVResmNQW6HGeu5rmAtAQnJ1uwntR+yxQYkvBz8E5qq9yUSfgyoY6Y79DHE/TUkjV1SOTGGqDuvpT
-	LShh7LdTT4fp0CSCvlRK0ety0z7ZNVUz3VHA9Ae8V7i/giqfw0RcOA/LYP8pAWPKag67Z33YaxiEK
-	HkqyqhDVEBeL1CBhupE55JQ77algaLJZ6TTYKVlBy/Lj+hrDkzwcJ/XJJsLDgELCA4Fr76o1ORj9c
-	Mzp7lGoP1xZnhzaG3aVCy2Iaj1kN5Vx8fhaUzXpZbWufnsvxUSSf0+b1VhEuHiMip7ndb/bboSBdS
-	AeYiTEAA==;
+	bh=xbTA6u/ydMNhk0i8EghDTZGxmS6UmJ7JzQ+DpVxT5MU=; b=E0tlMhNH3G88/ecNeZHPR2PPaf
+	ZGNxqPX/PGDOlKKatqdZRZwqXqp7MQ+KO0TyKC6ycVLzznutLc0Bi6E4yjGmmJFV9yv0bzgSJFvUN
+	6ImJITegmx9C69On7jVvOFQGQMF5zBr/VTEkvpUnibPNqHOkc4Eco2CnecsO0YfBo23ykEt7zQUlR
+	4uIn2U/5WuxZr4bGqYeiMxjBwRShvgbYIFsL6GyZrHn9dQvhKvAEef1fr+KBa+19ceXWzLTZ9btmB
+	ImVuO2eWi1HUf2NFKrItQ6K1yWxLTb57hcLb08Epqn42hefrNWebYs/EZxUtesHZYaCR8Dlw13XL5
+	Jn64KlfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMzr-00000007m0j-1vbX;
-	Tue, 01 Dec 2026 12:30:11 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xYNPS-00000007qvc-23FY;
+	Tue, 01 Dec 2026 12:56:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMzm-00000007lzb-1pEa;
-	Tue, 01 Dec 2026 12:30:09 +0000
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56af0d7a2;
-	Tue, 1 Dec 2026 20:29:50 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	bhelgaas@google.com,
-	heiko@sntech.de
-Cc: robh@kernel.org,
-	maz@kernel.org,
-	pgwipeout@gmail.com,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
-Date: Tue,  1 Dec 2026 20:29:50 +0800
-Message-ID: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	id 1xYNPP-00000007qv4-2h3d;
+	Tue, 01 Dec 2026 12:56:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EFA73406A1;
+	Tue,  1 Dec 2026 12:56:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B61F1F000C1;
+	Tue,  1 Dec 2026 12:56:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129794;
+	bh=cZSqeel/03TSKoXTN+DGqoMjoHwUX3hWXaHKXjpSB+M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mtmNtgIoUdvVXZGQhOVK7XlBo9qpsacw9WVoqBIM+HrQu0nIxPG430io0UkX3tF2l
+	 s60e4mCZK0nhDkg8SEkl8ah/lMZLozm/eS8uiERpS7HC1J7N6KHJhOGCL+YQY8CsPd
+	 NR2b0hWttFXXLusMLwdZrjIqgXUoJQsVlXQEgemxd33Z9rbc01tpHj1rcy8uo64mhk
+	 IX544o4pLRlWuJ82csyhOzmiJMIBtDukfus0wXlZp886HtHYkj89KZ7C8pV6P1ZA3T
+	 rGV+c1ZXvUusQ15gnGfqQwFjp7pfjXK/DYtL5j6IFNcixO4kEUhnvrgROoee7vNCMG
+	 ROyQQ5O1zckOQ==
+Message-ID: <1482eb78-0306-4d3a-9ada-c699c6a32cc0@kernel.org>
+Date: Tue, 1 Dec 2026 13:56:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2319531d303a1kunm1181a097530510
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVh9JSkIaGBgeQxhCGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bR8UBId8CAex25aVBVkUPAPrFAxcKvExJFpXbLETd2gCIlJFLbrI88HibfK+drYwJKXbk0nsZR2yLjaKmNHG3EJwTMfYBVGZCSRahv3tupdmS7EpD03v0AwdF/HERJzZY0VdfFA037vNRaplLhkqevbFWL6AsHRUw6/wIkiwJkM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=a2U2IIgRZfpmpUJfW3jTMN9LQeqXKpMjUWENf10pQGA=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_043007_392638_FF930A59 
-X-CRM114-Status: UNSURE (   7.02  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] media: v4l2-common: add V4L2_PIX_FMT_Y10 to
+ v4l2_format_info
+To: Quentin Schulz <foss+kernel@0leil.net>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Mehdi Djait <mehdi.djait@linux.intel.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Quentin Schulz <quentin.schulz@cherry.de>
+References: <20261102-v4l-y8-y10-csi-vicap-v2-0-0a4149d96dae@cherry.de>
+ <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,43 +75,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If host initialization fails, probe cleanup releases the Rockchip
-controller but leaves the chained INTx handler and its domain
-registered. Both retain pointers to the freed controller.
+On 02/11/2026 21:22, Quentin Schulz wrote:
+> From: Quentin Schulz <quentin.schulz@cherry.de>
+> 
+> Add Y10 format to the v4l2_format_info table.
+> 
+> Co-developed-by: Michael Riesch <michael.riesch@collabora.com>
+> Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
+> Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 
-Clear the chained handler and remove the unused domain before returning
-the host initialization error.
+Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 
-This issue was found by our static analysis tool under development.
+Regards,
 
-Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 ++
- 1 file changed, 2 insertions(+)
+	Hans
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index ab2e26699409..138f69d0a18c 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -736,6 +736,8 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
- 	ret = dw_pcie_host_init(pp);
- 	if (ret) {
- 		dev_err(dev, "failed to initialize host\n");
-+		irq_set_chained_handler_and_data(irq, NULL, NULL);
-+		irq_domain_remove(rockchip->irq_domain);
- 		return ret;
- 	}
- 
+> ---
+>  drivers/media/v4l2-core/v4l2-common.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
+> index 11ab684024c54..8d5020e3d5e2a 100644
+> --- a/drivers/media/v4l2-core/v4l2-common.c
+> +++ b/drivers/media/v4l2-core/v4l2-common.c
+> @@ -333,6 +333,7 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
+>  		{ .format = V4L2_PIX_FMT_YVU420,  .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
+>  		{ .format = V4L2_PIX_FMT_YUV422P, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
+>  		{ .format = V4L2_PIX_FMT_GREY,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+> +		{ .format = V4L2_PIX_FMT_Y10,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+>  		{ .format = V4L2_PIX_FMT_Y12,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+>  
+>  		/* Tiled YUV formats */
+> 
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 _______________________________________________
 Linux-rockchip mailing list
