@@ -2,68 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC24606A322
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 15:02:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8C3606A322
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 15:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G0HeZD24;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h62EuWi5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mGo3SJpF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SH7PSlgR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CPrHErBDdMb+fAWXLFw8vV3NiyrFC0pl7VCn67gKyAs=; b=G0HeZD24itUx7S78zcI3CdTLNj
-	EJ6Dx54ru+fBd44l9+QbhKOCwKElFAVKZ+eohvG6gwXsGv3d2OcY5sF7/lfGdK46epBPqXajjpLZ+
-	75Z64OZ1ZMy578MzI4L1yGKcSGDXTSB+G2EaxuDBtJuom57s9YWo3EODDL34/gxYYYYfTJ1yy4efc
-	YDgdp5OmqFipfKsQQde51LGnXD/Qte+YgA1aaSF4QTXp+74qjYd334OcJL0oXbLJk6fQgiq9vHpnh
-	hPNzaG0WpXDPWjwQ9Wu3mdF3AiF4wPNsk7t5KZUwqT5KGDWVy+SLfqNd5dv5PtvuneeT+yhC7D2BF
-	0B29XfRg==;
+	bh=sigLu+tegGaEpQMABtfYLMQXN+Vsg5ezTXUN3XKTESo=; b=mGo3SJpFLSPk3pLkFEHo4RmOS0
+	dY16IdNA5B2RjOCxzjE9OAFoknI9mFW+mGdWgMfblbggBJBPw1uclWJjbhEJi0TNBECCDTOhsG8WZ
+	z+4UhgxoDK/8XVAyUMbcbNUfa27VhNnisFqsq3v35GqubGkFSenyU/1h5MoMuhIakqs18dAPt3C2s
+	owD8VkIvuEbjdgcRNz2F7IYIoz5WeYDIUMEYDuSEiAS2Z99a5bhTqXO+bcIrHtNMZtEBF/DZvn6v6
+	zrMuXNNOQXhTpHcVE4fgfzLWN59gcYVG1MF0UKGVpu+XF/f1PGEed08SoPnDM6bf3NjIArmjxD21J
+	3el8QBAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPMy-00000008TEG-28md;
-	Tue, 01 Dec 2026 15:02:12 +0000
-Received: from sender5-op-o11.zoho.com ([165.173.182.11])
+	id 1xYQ6I-00000008cR9-0W5A;
+	Tue, 01 Dec 2026 15:49:02 +0000
+Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPMt-00000008TAe-09gV;
-	Tue, 01 Dec 2026 15:02:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796137319; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lm/chbWzPzsp/4wYyuwVzkc5nB2cAxO3KuGKfgvOR9nqjRbprOf4NDa6YFRJdbA1Gn3/9tI50j9/V4fniBrzUcPaYcezRMOC7RfFm53PKKWr9Z+lKEpCffakW95ELtpkfL0YtlS+lLxOpm3CLflWnNha8Cpys3h8p1xB9N7TJ5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796137319; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; 
-	b=AnqI31l4Wee0GBBqnAJrCNSO11xt88PjMAn0qVGktlwrFDtlIc2xvZC/f/QwTtopXGPHtIlTNYbZNUReRmXE2P6kcye6v/ujGRI0PjND5IxFy8ayFcNjxnvEt9WNIJ0RoNy+SdE56ezShYFLloNIMxT7zi6Zsn58Y22aBNl/m1E=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=h62EuWi5SOALjtcHNlCPqfEmYyybIjB6jJNYzmwVhhOCjNT3KNsyQn0w7YpEd/q4Yl8f9C5O9JlePXO71J6n7Hb9BavaEGmUmOnlVH2JG2z14+rD3yrRZ+kGQL9ifgwNQpD9FcUCMmrYo936HrXVRZ4X6rcAOV56GYhLM4KlXoA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796137315715389.57474457209366;
-	Tue, 1 Dec 2026 07:01:55 -0800 (PST)
-Message-ID: <11818069-341b-44df-8810-7c539c7e4c85@collabora.com>
-Date: Tue, 1 Dec 2026 16:01:51 +0100
+	id 1xYQ6F-00000008cQB-3yVi
+	for linux-rockchip@lists.infradead.org;
+	Tue, 01 Dec 2026 15:49:01 +0000
+Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso2693496a12.3
+        for <linux-rockchip@lists.infradead.org>; Tue, 01 Dec 2026 07:48:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796140137; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oOtrsSeb9F7seMscqCmUCoDnU3OpOdpPKl+cjt/eWBgyacPa97l1RBOqpwqodA6uOQ
+         nUaxCQkzXtFp7GB3WRX0u1oGH7ec3XVDsTQH7biIw4lOkwxIbTeGJ8P9yOyu0Z7AY+IM
+         6d8bNV0pUvp2LQfqRzTiVGQ4fwIzNqxiVMU0Fv0gOOOkB4HYjw8jzlAu4nERJaKkI2R5
+         0qjmEP4apv/yhs+vxJ4WFvI4Fi/024n5B5PD6GPvPKr+IfpPbJzVW3YJSifqkHFp+oFG
+         T22ezWqiLI8WoaCBJIgDzLHybzXZjsO4VsVgCC+fw49uy7ymyyIumSi7Ky21dQU56J4t
+         ktjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
+        fh=XZBdHGzkHuBz3E1LHuCa+TL2XCuswjfw2zXSf7nPPRw=;
+        b=hhqypQxxWUQCddGQ7SSdqUQ81PX9X+j+sL6GWhvlKEQCVvDcO1FxYVdUVM1KNzvxx8
+         pxMYzq79UJGugMuBeC8CUrCfw1lSOM2uS0GULyZzfi84wMCpCBSDwEqSPabUr8nSGuQw
+         dX5a50+pLauVJtf/UyD9b2hK58Mqgtt8SAd1sn0KeHJhzBYkLhTYRIDWw0oVoNHrSfMj
+         cnza0cXIQfBs2hykgJML0D+SS6hZaCIMw/PUJO4jU+mOMRPXrMmxWvTUy6xYwe/Xe0tE
+         dNsnByh0ASv1OfMBltkD1DscU+fv8g2fQv/ysEOB8ibw3UWyXTPBncmgJaYxr7gJuSh6
+         2LKg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796140137; x=1796744937; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
+        b=SH7PSlgRH48TdLv0nvVx38YDaXF0tVyC3nfXr0VCRvtwwboK09jg4z/RCPHmBSkc0j
+         E8qCgPk0EScSkDXu9voHv2tMofcQCF/OIRwsPbPInheTaBZNUmXPkvuWewhC8+XZ0aLG
+         oN15eVvYdmBTEHwcTb4fbzvXRlhZq9VJhOBJm6+ozjbuegH6AjkY4Uq3GaZXBEK2EQKY
+         DKRvjw3R4ueriJVj7wEorY+B2Ynx2jFjVazeIdeNl3bQvAyvu9OavCqhZ7/8Z8oJwk8H
+         TVhr8Ar7k1pJ389X5NT1sGTGeMevmQ7U5hxdFLh9tBvvyr3ojZZEIf4fsI5Y9JwJEsWz
+         PrbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796140137; x=1796744937;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
+        b=tgsuoKzt1PCV0lNDOkoR06HTGPmbrVCuWmQqcfGqt0K2p9UyzoNh/j4HCNsiv8bRTB
+         6kG3mzS6ctwc38Kf2l7GZcDZY7I1gdQxubCzvKmZcEC8KtRMnrZX/KUYxtJ1wpwxz2VD
+         l8vAatnFGHqtW1HRGRcw0smE1LuZ4RfWibiJr2V7VYloDtmMbckMf0VJJGtB27HBXfqu
+         tW7IP8018IknE7Ti/D8krVe89s3FO8Ry2aNYjuMg++eZULoB6097gRxHJ2PcS4LjJUpW
+         jK2P9758THEzHY6wKI+f8ZRR69r4hJ4BHzn41PDGMq9p3pCkboGmqPqDpe30q4K5pMVB
+         4JfQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6JDZ+byrMCZxONTzdHR6qnXzcaMn/anR0LPyElJH+VnkhIl+jxUx/rrAkvKjDPVG88wYq6+OA6hmOAi2Jhw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8w/ze2I3f0QgsvZ3Eii4aISCDRClOIq+zfh/yGBqesw5K+6Xeo
+	XPq3F7jxV6cveWycHq0UqCV4k5C9+jI8Sl4IuDBbxUQzadW7Sivo/lcIMt4/shwmAoYhllXqnYR
+	Y66TsYBtEBZExGKJ2ptqnXPzYWPhId9g=
+X-Gm-Gg: AZFdTZeU/HWgDyo04gyjFpDKmHay4gGfAWTs+xMyFIjIyTtCZ8peDWTz6TOO0jG2WEi
+	L2ExlLd85ODY87JtsLFRkzH7NsSy4Msv/U8wIN+bf4EvqLxgu7W98KEHcj6h0v5CL9Eo1+v4mGP
+	3Jm27VrDPNTLBKmu5hS3hP701lc001s2LNlcB1QZbwdu190yfq1hlBQo4yW0cFtvn34n7OfxqJj
+	KVCLC8Rd96Rpkew3bfs64xSWzngp8rc2qUD6xuQVtgHOR9PJCxa7sB09PL/zBoUtS94PRGXJe5h
+	OHDZcMQnYLSwev8Lb2AmYhAutq13qOPhXnS4B7SEihA9uSwsQ1HVOVQsluMQsDAp3u/auLqSpZP
+	6uWcNXiFKqiRMSRCtUSujIbhRvFxwTu5F+YWSk6DQLPelt4KJSuaYGK7J
+X-Received: by 2002:aa7:db4b:0:b0:6b3:c089:5806 with SMTP id
+ 4fb4d7f45d1cf-6ba37c7bea7mr18823509a12.4.1796140137370; Tue, 01 Dec 2026
+ 07:48:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: verisilicon: av1: Fix the reference scale register
- order
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
+References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
+ <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com>
+ <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
+In-Reply-To: <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
+From: Anand Moon <linux.amoon@gmail.com>
+Date: Tue, 1 Dec 2026 21:18:39 +0530
+X-Gm-Features: Aa3M54r5Fj_kTFXof30h4-4Olweua9OHWb47UKVSSb3Cx0_If3yCoWgWm9WOlzg
+Message-ID: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
+Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
+To: Igor Velkov <iav@iav.lv>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_070208_906875_9946BE5E 
-X-CRM114-Status: GOOD (  13.93  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_074900_047322_54616AFC 
+X-CRM114-Status: GOOD (  25.58  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,94 +120,135 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CkxlIDAxLzEyLzIwMjYgw6AgMDg6MjgsIEFydW4gSXllbmdhciB2aWEgQjQgUmVsYXkgYSDDqWNy
-aXTCoDoKPiBGcm9tOiBBcnVuIEl5ZW5nYXIgPGFpeWVuZ2FyMTk5MEBnbWFpbC5jb20+Cj4KPiBU
-aGUgaG9yaXpvbnRhbCBzY2FsZSBmaWVsZCBpcyBiaXRzIDE2LTMxIGFuZCB0aGUgdmVydGljYWwg
-b25lIGJpdHMgMC0xNS4KPiBUaGUgZHJpdmVyIHdyb3RlIHRoZSB3aWR0aCByYXRpbyBpbnRvIHRo
-ZSB2ZXJ0aWNhbCBmaWVsZCBhbmQgdGhlIGhlaWdodAo+IHJhdGlvIGludG8gdGhlIGhvcml6b250
-YWwgb25lLCBzbyByZWZlcmVuY2VzIHdob3NlIHdpZHRoIGFuZCBoZWlnaHQKPiByYXRpb3MgZGlm
-ZmVyIHdlcmUgc2NhbGVkIHdpdGggdGhlIHdyb25nIGZhY3RvcnMuCj4KPiBGaXhlczogNzI3YTQw
-MDY4NmEyICgibWVkaWE6IHZlcmlzaWxpY29uOiBBZGQgUm9ja2NoaXAgQVYxIGRlY29kZXIiKQo+
-IENjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnCj4gU2lnbmVkLW9mZi1ieTogQXJ1biBJeWVuZ2Fy
-IDxhaXllbmdhcjE5OTBAZ21haWwuY29tPgoKUmV2aWV3ZWQtYnk6IEJlbmphbWluIEdhaWduYXJk
-IDxiZW5qYW1pbi5nYWlnbmFyZEBjb2xsYWJvcmEuY29tPgoKPiAtLS0KPiBUZXN0ZWQgb24gUksz
-NTg4IHdpdGggZml2ZSBsaWJhb20gc3RyZWFtcyB3aG9zZSByZWZlcmVuY2VzIHNjYWxlCj4gZGlm
-ZmVyZW50bHkgaW4geCBhbmQgeTogYml0LWV4YWN0IHdpdGggbGliZGF2MWQsIHdyb25nIGJlZm9y
-ZS4KPgo+IERldmVsb3BlZCB3aXRoIENsYXVkZSAoQW50aHJvcGljKSwgd2hpY2ggd3JvdGUgdGhl
-IGNvZGUgYW5kIHRoZSBjb21taXQKPiBtZXNzYWdlLiBJIHJldmlld2VkIGV2ZXJ5IGNoYW5nZS4K
-PiAtLS0KPiAgIC4uLi92ZXJpc2lsaWNvbi9yb2NrY2hpcF92cHU5ODFfaHdfYXYxX2RlYy5jICAg
-ICAgIHwgMjggKysrKysrKysrKystLS0tLS0tLS0tLQo+ICAgMSBmaWxlIGNoYW5nZWQsIDE0IGlu
-c2VydGlvbnMoKyksIDE0IGRlbGV0aW9ucygtKQo+Cj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvbWVk
-aWEvcGxhdGZvcm0vdmVyaXNpbGljb24vcm9ja2NoaXBfdnB1OTgxX2h3X2F2MV9kZWMuYyBiL2Ry
-aXZlcnMvbWVkaWEvcGxhdGZvcm0vdmVyaXNpbGljb24vcm9ja2NoaXBfdnB1OTgxX2h3X2F2MV9k
-ZWMuYwo+IGluZGV4IGYxNDNkZjk5Y2RiNS4uM2RjYmQ4MDk1OTM4IDEwMDY0NAo+IC0tLSBhL2Ry
-aXZlcnMvbWVkaWEvcGxhdGZvcm0vdmVyaXNpbGljb24vcm9ja2NoaXBfdnB1OTgxX2h3X2F2MV9k
-ZWMuYwo+ICsrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vdmVyaXNpbGljb24vcm9ja2NoaXBf
-dnB1OTgxX2h3X2F2MV9kZWMuYwo+IEBAIC04Niw0NCArODYsNDQgQEAgcm9ja2NoaXBfdnB1OTgx
-X2F2MV9kZWNfc2V0X3JlZihzdHJ1Y3QgaGFudHJvX2N0eCAqY3R4LCBpbnQgcmVmLCBpbnQgaWR4
-LAo+ICAgCWNhc2UgMDoKPiAgIAkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmMF9oZWln
-aHQsIGhlaWdodCk7Cj4gICAJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjBfd2lkdGgs
-IHdpZHRoKTsKPiAtCQloYW50cm9fcmVnX3dyaXRlKHZwdSwgJmF2MV9yZWYwX3Zlcl9zY2FsZSwg
-c2NhbGVfd2lkdGgpOwo+IC0JCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjBfaG9yX3Nj
-YWxlLCBzY2FsZV9oZWlnaHQpOwo+ICsJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjBf
-aG9yX3NjYWxlLCBzY2FsZV93aWR0aCk7Cj4gKwkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFf
-cmVmMF92ZXJfc2NhbGUsIHNjYWxlX2hlaWdodCk7Cj4gICAJCWJyZWFrOwo+ICAgCWNhc2UgMToK
-PiAgIAkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmMV9oZWlnaHQsIGhlaWdodCk7Cj4g
-ICAJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjFfd2lkdGgsIHdpZHRoKTsKPiAtCQlo
-YW50cm9fcmVnX3dyaXRlKHZwdSwgJmF2MV9yZWYxX3Zlcl9zY2FsZSwgc2NhbGVfd2lkdGgpOwo+
-IC0JCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjFfaG9yX3NjYWxlLCBzY2FsZV9oZWln
-aHQpOwo+ICsJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjFfaG9yX3NjYWxlLCBzY2Fs
-ZV93aWR0aCk7Cj4gKwkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmMV92ZXJfc2NhbGUs
-IHNjYWxlX2hlaWdodCk7Cj4gICAJCWJyZWFrOwo+ICAgCWNhc2UgMjoKPiAgIAkJaGFudHJvX3Jl
-Z193cml0ZSh2cHUsICZhdjFfcmVmMl9oZWlnaHQsIGhlaWdodCk7Cj4gICAJCWhhbnRyb19yZWdf
-d3JpdGUodnB1LCAmYXYxX3JlZjJfd2lkdGgsIHdpZHRoKTsKPiAtCQloYW50cm9fcmVnX3dyaXRl
-KHZwdSwgJmF2MV9yZWYyX3Zlcl9zY2FsZSwgc2NhbGVfd2lkdGgpOwo+IC0JCWhhbnRyb19yZWdf
-d3JpdGUodnB1LCAmYXYxX3JlZjJfaG9yX3NjYWxlLCBzY2FsZV9oZWlnaHQpOwo+ICsJCWhhbnRy
-b19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjJfaG9yX3NjYWxlLCBzY2FsZV93aWR0aCk7Cj4gKwkJ
-aGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmMl92ZXJfc2NhbGUsIHNjYWxlX2hlaWdodCk7
-Cj4gICAJCWJyZWFrOwo+ICAgCWNhc2UgMzoKPiAgIAkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZh
-djFfcmVmM19oZWlnaHQsIGhlaWdodCk7Cj4gICAJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYx
-X3JlZjNfd2lkdGgsIHdpZHRoKTsKPiAtCQloYW50cm9fcmVnX3dyaXRlKHZwdSwgJmF2MV9yZWYz
-X3Zlcl9zY2FsZSwgc2NhbGVfd2lkdGgpOwo+IC0JCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYx
-X3JlZjNfaG9yX3NjYWxlLCBzY2FsZV9oZWlnaHQpOwo+ICsJCWhhbnRyb19yZWdfd3JpdGUodnB1
-LCAmYXYxX3JlZjNfaG9yX3NjYWxlLCBzY2FsZV93aWR0aCk7Cj4gKwkJaGFudHJvX3JlZ193cml0
-ZSh2cHUsICZhdjFfcmVmM192ZXJfc2NhbGUsIHNjYWxlX2hlaWdodCk7Cj4gICAJCWJyZWFrOwo+
-ICAgCWNhc2UgNDoKPiAgIAkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmNF9oZWlnaHQs
-IGhlaWdodCk7Cj4gICAJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjRfd2lkdGgsIHdp
-ZHRoKTsKPiAtCQloYW50cm9fcmVnX3dyaXRlKHZwdSwgJmF2MV9yZWY0X3Zlcl9zY2FsZSwgc2Nh
-bGVfd2lkdGgpOwo+IC0JCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjRfaG9yX3NjYWxl
-LCBzY2FsZV9oZWlnaHQpOwo+ICsJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjRfaG9y
-X3NjYWxlLCBzY2FsZV93aWR0aCk7Cj4gKwkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVm
-NF92ZXJfc2NhbGUsIHNjYWxlX2hlaWdodCk7Cj4gICAJCWJyZWFrOwo+ICAgCWNhc2UgNToKPiAg
-IAkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmNV9oZWlnaHQsIGhlaWdodCk7Cj4gICAJ
-CWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjVfd2lkdGgsIHdpZHRoKTsKPiAtCQloYW50
-cm9fcmVnX3dyaXRlKHZwdSwgJmF2MV9yZWY1X3Zlcl9zY2FsZSwgc2NhbGVfd2lkdGgpOwo+IC0J
-CWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjVfaG9yX3NjYWxlLCBzY2FsZV9oZWlnaHQp
-Owo+ICsJCWhhbnRyb19yZWdfd3JpdGUodnB1LCAmYXYxX3JlZjVfaG9yX3NjYWxlLCBzY2FsZV93
-aWR0aCk7Cj4gKwkJaGFudHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmNV92ZXJfc2NhbGUsIHNj
-YWxlX2hlaWdodCk7Cj4gICAJCWJyZWFrOwo+ICAgCWNhc2UgNjoKPiAgIAkJaGFudHJvX3JlZ193
-cml0ZSh2cHUsICZhdjFfcmVmNl9oZWlnaHQsIGhlaWdodCk7Cj4gICAJCWhhbnRyb19yZWdfd3Jp
-dGUodnB1LCAmYXYxX3JlZjZfd2lkdGgsIHdpZHRoKTsKPiAtCQloYW50cm9fcmVnX3dyaXRlKHZw
-dSwgJmF2MV9yZWY2X3Zlcl9zY2FsZSwgc2NhbGVfd2lkdGgpOwo+IC0JCWhhbnRyb19yZWdfd3Jp
-dGUodnB1LCAmYXYxX3JlZjZfaG9yX3NjYWxlLCBzY2FsZV9oZWlnaHQpOwo+ICsJCWhhbnRyb19y
-ZWdfd3JpdGUodnB1LCAmYXYxX3JlZjZfaG9yX3NjYWxlLCBzY2FsZV93aWR0aCk7Cj4gKwkJaGFu
-dHJvX3JlZ193cml0ZSh2cHUsICZhdjFfcmVmNl92ZXJfc2NhbGUsIHNjYWxlX2hlaWdodCk7Cj4g
-ICAJCWJyZWFrOwo+ICAgCWRlZmF1bHQ6Cj4gICAJCXByX3dhcm4oIkFWMSBpbnZhbGlkIHJlZmVy
-ZW5jZSBmcmFtZSBpbmRleFxuIik7Cj4KPiAtLS0KPiBiYXNlLWNvbW1pdDogOTVjMTg5YjI2ZWZi
-MDcyNTc4ODhjY2Y5ZDg3M2E1YzM2NmFhZmJjNgo+IGNoYW5nZS1pZDogMjAyNjEyMDEtYXYxLXJl
-Zi1zY2FsZS0zZDI0MGYwMWI2ZGIKPgo+IEJlc3QgcmVnYXJkcywKPiAtLQo+IEFydW4gSXllbmdh
-ciA8YWl5ZW5nYXIxOTkwQGdtYWlsLmNvbT4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2Nr
-Y2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxt
-YW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+Hi Igor.
+
+On Thu, 19 Nov 2026 at 13:33, Anand Moon <linux.amoon@gmail.com> wrote:
+>
+> Hi Igor,
+>
+> On Thu, 19 Nov 2026 at 11:54, Igor Velkov <iav@iav.lv> wrote:
+> >
+> > On Thu, 19 Nov 2026, Anand Moon wrote:
+> > > It looks like we aren't disabling all the PCIe regulators (0.9V, 1.8V,
+> > > 3.3V, and 12V)
+> > > during suspend and re-enabling them during resume.
+> > > Shouldn't we power down all of them on suspend and bring them back up on resume?
+> >
+> > This patch keeps the rails as they are: suspend_noirq() already turns
+> > off only vpcie0v9, and the other rails stay on from probe to remove.
+> > The 3.3 V and 12 V rails power the endpoint; cutting them in suspend
+> > loses the state that the PCI core and the endpoint driver expect to
+> > keep in D3hot. Doing that would be a separate change.
+> >
+> Makes sense. Thanks
+> I will check the disable and enable regulators to help with this issue
+> and will update you.
+> > --
+Since we tear down the clocks and PHY on suspend, we should also assert PERST#
+before cutting endpoint power and clocks, and disable all PCIe
+regulators to keep
+their enable reference counts balanced across suspend/resume.
+
+Could you give this patch a try? My RK3399 dev board is currently broken,
+so I can't test it myself.
+
+$ git diff drivers/pci/controller/pcie-rockchip-host.c
+diff --git a/drivers/pci/controller/pcie-rockchip-host.c
+b/drivers/pci/controller/pcie-rockchip-host.c
+index 5b071bdc4f90..ef5626c145d6 100644
+--- a/drivers/pci/controller/pcie-rockchip-host.c
++++ b/drivers/pci/controller/pcie-rockchip-host.c
+@@ -841,6 +841,16 @@ static int rockchip_pcie_wait_l2(struct
+rockchip_pcie *rockchip)
+        return 0;
+ }
+
++static void rockchip_pcie_put_vpcie(struct rockchip_pcie *rockchip)
++{
++       regulator_disable(rockchip->vpcie0v9);
++       regulator_disable(rockchip->vpcie1v8);
++       if (!IS_ERR(rockchip->vpcie3v3))
++               regulator_disable(rockchip->vpcie3v3);
++       if (!IS_ERR(rockchip->vpcie12v))
++               regulator_disable(rockchip->vpcie12v);
++}
++
+ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ {
+        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+@@ -857,13 +867,17 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+                return ret;
+        }
+
++       /* Assert PERST# before cutting endpoint power and clocks */
++       gpiod_set_value_cansleep(rockchip->ep_gpio, 0);
++
+        rockchip_pcie_deinit_phys(rockchip);
+
+        rockchip_pcie_disable_clocks(rockchip);
+
+-       regulator_disable(rockchip->vpcie0v9);
++       /* Disable ALL PCIe regulators (0.9V, 1.8V, 3.3V, 12V) */
++       rockchip_pcie_put_vpcie(rockchip);
+
+-       return ret;
++       return 0;
+ }
+
+ static int rockchip_pcie_resume_noirq(struct device *dev)
+@@ -871,16 +885,18 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+        int err;
+
+-       err = regulator_enable(rockchip->vpcie0v9);
++       /* Re-enable ALL PCIe regulators first (12V -> 3.3V -> 1.8V -> 0.9V) */
++       err = rockchip_pcie_set_vpcie(rockchip);
+        if (err) {
+-               dev_err(dev, "fail to enable vpcie0v9 regulator\n");
++               dev_err(dev, "failed to set vpcie regulator\n");
+                return err;
+        }
+
+        err = rockchip_pcie_enable_clocks(rockchip);
+        if (err)
+-               goto err_disable_0v9;
++               goto err_disable_vpcie;
+
++       /* Re-initialize PHY, release PERST#, and train PCIe link */
+        err = rockchip_pcie_host_init_port(rockchip);
+        if (err)
+                goto err_pcie_resume;
+@@ -899,8 +915,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+        rockchip_pcie_deinit_phys(rockchip);
+ err_pcie_resume:
+        rockchip_pcie_disable_clocks(rockchip);
+-err_disable_0v9:
+-       regulator_disable(rockchip->vpcie0v9);
++err_disable_vpcie:
++       rockchip_pcie_put_vpcie(rockchip);
+        return err;
+ }
+
+> > Igor Velkov <iav@iav.lv>
+>
+> Thanks
+> -Anand
+
+Thanks
+-Anand-
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
