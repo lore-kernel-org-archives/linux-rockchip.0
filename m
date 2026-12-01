@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B3D606A32A
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 19:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6009606A325
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gc/Ocg1u;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ondMKyWn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gapqMhL5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjiejBzJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zS0dzPrTroP4hpa++sxxd+IrFILXH6b0r28YZOZZzI4=; b=Gc/Ocg1u+tGHfxDaR4UHpgCZLJ
-	UXGMXN+iaSrEQnCddk4X9uKAKF2g3KLs7ILCUo1NMc4D961EbTNiS/aT5L7GTcKntxjX04Po+JqFH
-	qAfwcLNmd3cmBkBPJ+7H5sVNSvSDYtoJSRDpsv0cpUSa15dyXNZ0YoScycgjw4aVGLyeWt124I/xL
-	YAnS2zvFRpQJbOpLVYkmu/+6U6qFiQAU22XhmEfx5/jAFExP/V+BO7xHcjhaGdqCaAaAYqT13qDgh
-	5Xn0qon9qyGzoFwdloqOSjc3gjJ1/OIAuiYiFYbWMXcZvtm93M4IscKSKaU9OHDU5d4z5V1hn7KEE
-	N6aJjrLQ==;
+	bh=DftMFls9tE3no8zrEQCU8r1HFtTbF58MftUlWefaG8o=; b=gapqMhL5EiU0uqzi4PtXaZ/obc
+	W9EU4oh1B5zUtNB+DKtEFaD+0mIxWaxf56iibVSb03wmm0nGIZd5tmZTxsaASwQ5s+b3PbQG4X1xD
+	D/irWSKRHpX4dICF5qBY9lFdjsTHRhzw84W9itYkcWK5Ku7PG+8vtddhxuAj5LzVNnfPYEpIlT3Q2
+	ZgiWxwb7deigd3L0Eol7QZrOtfPYjYPH/TTCBwW1LOT7TpMXqbmWZj8Zgbhv8cGnGNj4dF3lqHf7F
+	0MiZXZ11ypBgMGSDjDivThKMFLPNMglOUptJhZ5cgp9kHiNVvpEj/nale4/aY+Yej3XNbU5HpT/qn
+	1xzxk/fA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSF-00000009Ckr-1DWB;
-	Tue, 01 Dec 2026 19:23:55 +0000
+	id 1xYTSJ-00000009Ct0-0DWH;
+	Tue, 01 Dec 2026 19:23:59 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSB-00000009Cge-3NWg;
-	Tue, 01 Dec 2026 19:23:51 +0000
+	id 1xYTSG-00000009CnY-18Af;
+	Tue, 01 Dec 2026 19:23:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3CF27615A3;
-	Tue,  1 Dec 2026 19:23:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AE28F61B78;
+	Tue,  1 Dec 2026 19:23:55 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153030;
-	b=kWsGKpORc4LJoDdio35F00IXeBL5NK4v+xgVwA/ivO8uf8zQO/4AvkUGG01l1TudKv1X
-	 MWhMyHCvnUD4VgmRIINKGq5z8/I8ItJorTuskSbKJFwP17Ad4l9Xz0fPSyWiW0nBrh/hE
-	 HQiAarxVwt1VDqlyXxzv5tIP9c/ebL4oFRkiUMVeeNmy01+EtIX1MVCtao39SgZc3dCTo
-	 5lGodFTUuMcsAlmuFogm4BTXECWdV6SUliHf1p/+Zvws4qGSqrh9Zz48DwUUo+pdYf2ws
-	 4ZVtsKfjMHmXEeRCzzCfd7wb/w5Fd/g/XsBzh4naUa3REURpMjseg+sQlJt7BjpxP2w==
+	t=1796153034;
+	b=wourXLP4tmyq0N4c2vFBY/AuHVHvhoqgaBDoeb2YAbzZzE5zSxH/TQhmxQHpevlq9tgi
+	 r05/QibZn+urucSwPGXeFQcARtdCQdpCh7AD5MXLhEXl3Zt8pN3KOw8tTaE/KCSdDrchs
+	 KLANHunHyayb4m++E+uBeQY4UF5A9tPkcXk62Rhu3IpPoDwOt2GmgiKcwa128R3y2nztz
+	 niQ3XZ5ihLifOOMqvhrxcyEc+0OdYSbmP4m3TuCwh5kHX4J9xD6qCVzjAAulNI4wnzdB4
+	 2O71K5GQdFpef6fF85gLb3ZCXq5JMRLWB4udhwpPCfGwPMAOJ11DN5kNJJOQrKiL9Bw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153030;
+	c=relaxed/relaxed; t=1796153034;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SCyKBM+7D2rzBBzQvMa8M/UcIAEQ/MoqJAGSBE3V8lg=;
-	b=KRLnqwDP5+hp8AMxBbnMQdAG76WyDBM7m63VQT09IK1o8qt+WNE126LkLeV8TizJ0q3A
-	 bGKJ6wIp+q7w4giyUjUYgFHAfNr8um+kuAKRs/mHJoMwRZhnhqkBHMB/KURl5vBJPGCb8
-	 KnXYq9gaIn7EqOZZf9+P6ZBDrWfFizCK1USzjrgfgxvQV0UUel2cVOPYURRuq4PlMFYi7
-	 fIvg4j/y4bpXeUggO8aTTieX9NIJpYuZO+EzVtJq+MYFu6YuB9kEBPZ09L+G/2brzbSEz
-	 mcyk3eYINKfOgNzlx9XjZGRjTG03ZVYXPYchGTqIgpeDKimPAYNEDRvAdM0NhXNRkqQ==
+	bh=ginRYwmj62vvdWooMjbKmozJmFfqiq4hh0P2XvXudU4=;
+	b=1FddxBRUEGo8E3MEjTbanOUCxEYYSfLzzmQysY9cOdJTOHOsp+7BHhCWsPVwtB7JAL4p
+	 6jTyD9p8p139xD/xXag5TEkVsoqdQoWfWyDfbfn6DIYZ+EgwpvdbJyCSX1YbfXxB5wUqf
+	 speC31o3Jn+ju8qZqAlEaBpcu3pi3++HDAjwZOZivjrixG1BDce4qi0sLZBny4BoY6Fg8
+	 9WYx75hRiI4EN4OcFbXgx2bYyNEgNeHpO+g4ilznP80xhral9HVV7Wk1sF7LsQPYZuzlU
+	 bGBn0lNfffNppFw7E0XwjG1zvlKo2ewYAVx2NfdTsL0h+UDIoiTwZED5ofQYy4AsfCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19C211F008A0;
-	Tue,  1 Dec 2026 19:23:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 75D4B1F000C1;
+	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153030;
-	bh=SCyKBM+7D2rzBBzQvMa8M/UcIAEQ/MoqJAGSBE3V8lg=;
+	s=k20260515; t=1796153034;
+	bh=ginRYwmj62vvdWooMjbKmozJmFfqiq4hh0P2XvXudU4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ondMKyWnQgSDUrkQbi998yAhH9b2/4Zm2+r7r+r5R078eflkHxQWzLvQJg9GrN8um
-	 APINuqFA/Hj6LYXBa4dFWEsTTK0ITI1ts81lFG2r5HIg3CxYMmqR+7AlqLFnG7c7sj
-	 9310pzgpZklAGAF3MmX73eJCUZ9ThAMbC55LwNbwnM+A93LuQDlZmhmenC0kUgFw9Z
-	 yV0Qi/ggo+8VYhnLAfeCMbswDrAEJBbkJCfa0rJJDqTlRtpqzeU4kN0jIEvIp1RPtH
-	 NHoB1DFzwi05jaioVHQP7Z4vWf13pxE5TdSW98AwAy1Cifa8OpwlNagllkej6ai7rC
-	 pDFb3M7r3Nbwg==
+	b=mjiejBzJQAQBqS4S2uifzgLdSyCH//fr7Ib1Ou0IHK3mJkNKCVf1BceyoFBTnw69b
+	 SWQz1wZKISDzGI5B6YOStwVV6cP6GVdU+YRpL/MVXXoLx6/ch26aaF1VHLoxIz/jQK
+	 +f40NWwAvMxji5C9+88eqdL0MKHzPCoFEk6klRXTBSG64GlzxwAIIgT/l9JxxpwN1T
+	 O1qBHeikcC1NmPCcTf+bsYWwUflCBxmDVYuhh6ONdxZ2WjP5QBH1bIw4/Pyy1b0sb7
+	 wNzG4tU7wXpHpM6EGUbv2dDPbXzTUDQ8z+gpUdSovd3lwHGSPc7qhD0WWcd9crhnDc
+	 hkxxu4rkslyIg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FC774EFE2;
+	by lkml.kernel.org (Postfix) with ESMTP id EBD054EFEA;
 	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:23:34 +0400
-Subject: [PATCH 3/6] ASoC: wm8903: Free the IRQ when component registration
- fails
+Date: Tue, 01 Dec 2026 23:23:36 +0400
+Subject: [PATCH 5/6] ASoC: rockchip: rockchip_pdm: Fix unbalanced clk
+ disable in remove
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-s2p-asoc-misc-v1-3-eda774714731@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-misc-v1-5-eda774714731@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
@@ -96,11 +96,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  Wentao Liang <vulab@iscas.ac.cn>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1137;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1397;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=Y8fH/0RzDjcl08iiXX+DpX2qLYdz0FeuDl9HxlDk3Cg=;
- b=4gJz9KD6DFufvVz5KLsO/Pw+8J3efd3W9+EVhMGoHLG0NUobOKUevGUtEDOXrSe4hloAVwvYR
- yd0yGb/B1k4B+KkAd4+8h02Q5tQjPgQQVJobKBzZA2ejACYfvfdK3VJ
+ bh=udQq+DRU6zRewThOy2P14m7ln7Frw3nzQRgVnioaid0=;
+ b=xzyUyGpbocKx9zlqaNzBscvWC0NYYL/bB9+YIU9LQt/+G/yTxpREmod0kUO8r2YSKPENcC/Ed
+ yt0EthlV20kAKpR8QP+EB4ZJS2WfUwFS5iw2zvP5a3cRHHngONFUe7q
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -128,37 +128,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-wm8903_i2c_probe() requests the interrupt with wm8903 as dev_id before
-it registers the component. If devm_snd_soc_register_component()
-fails, the error path only disables the regulators. The interrupt
-stays requested while wm8903, which is devm allocated, is freed.
+pdm->clk is enabled only by rockchip_pdm_runtime_resume() and disabled
+by rockchip_pdm_runtime_suspend(). rockchip_pdm_remove() disables
+runtime PM, calls rockchip_pdm_runtime_suspend() by hand if the device
+is not suspended yet, and then calls clk_disable_unprepare(pdm->clk)
+once more. The driver holds no enable on that clock at this point, so
+every unbind disables and unprepares it one time too many. The clk core
+warns that the clock is already disabled and already unprepared, unless
+another consumer still has it enabled.
 
-Free the interrupt on that error path.
+Drop the extra call. The clk_disable_unprepare(pdm->hclk) that follows
+stays because it pairs with the clk_prepare_enable() in
+rockchip_pdm_probe().
 
-Fixes: b7c95d9146c8 ("ASoC: wm8903: Move interrupt request to I2C probe")
+Fixes: fc05a5b22253 ("ASoC: rockchip: add support for pdm controller")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/wm8903.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ sound/soc/rockchip/rockchip_pdm.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/sound/soc/codecs/wm8903.c b/sound/soc/codecs/wm8903.c
-index d47799209727..9f988e217bbf 100644
---- a/sound/soc/codecs/wm8903.c
-+++ b/sound/soc/codecs/wm8903.c
-@@ -2195,9 +2195,12 @@ static int wm8903_i2c_probe(struct i2c_client *i2c)
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 			&soc_component_dev_wm8903, &wm8903_dai, 1);
- 	if (ret != 0)
--		goto err;
-+		goto err_irq;
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index a0a89f5bddd9..cc057b47b4d0 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -670,7 +670,6 @@ static void rockchip_pdm_remove(struct platform_device *pdev)
+ 	if (!pm_runtime_status_suspended(&pdev->dev))
+ 		rockchip_pdm_runtime_suspend(&pdev->dev);
  
- 	return 0;
-+err_irq:
-+	if (i2c->irq)
-+		free_irq(i2c->irq, wm8903);
- err:
- 	regulator_bulk_disable(ARRAY_SIZE(wm8903->supplies),
- 			       wm8903->supplies);
+-	clk_disable_unprepare(pdm->clk);
+ 	clk_disable_unprepare(pdm->hclk);
+ }
+ 
 
 -- 
 Git-157)
