@@ -2,75 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905D0606A31A
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 02:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A11606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 02:17:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sWf+ggMv;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h/tFrmu9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jD65KV3k;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJCqnRrZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wR2akocIRGukpoZkeMOABvx0v1rSo52X3E/ub0tjtuo=; b=sWf+ggMvyc4zu4G/2vstBhXmwi
-	1/Ocho6XZssBAydeEoG1vuX/xMygUV7YGMQ/TL3EgLoszM+YqhP1Cn46XjBiLRP0OAQry0FgDSaHg
-	TC70pm4kaX0EdpRUBr1mZiYQG+SHT1oRLfgobeRm3rMtOwMJGN6dAf1J84BBOmiuXk9trMrFg/uHg
-	fe2LWV+kxDvVMvmzSawV4OeOsp3MUZzI7c2Rvlmpy0aMRsZt1r6q9FjjAR7LAOvaNd1+Wsn8TQJUQ
-	CP6SSghvqVcL/FbR5Kui8ubk1SVXVKuVIZYB8VZ9sBCUGV27lVLaNphHn4Ichn/41g2Sa4nuPitVo
-	dxb0VRFQ==;
+	bh=9Kfz+OT1tYSmumUpchvSllPHLX4ZNIv+6lNwqbTz8qw=; b=jD65KV3kNFfQ2CqJSiwhL6isNL
+	HjDqXkdOPvLaKPIalJ4GPE69TF6plMe+g1xOrbRQ7rgeDaH9OBFtt6Fk48Zfro7aPKanzaxn0YZKp
+	5pXrfD6z1HPIN4UbXbFj/9Z8EsMT0larkv3gvYfl0nuSi0P0E52iHHxt/MJqhOgHJMLHDj8EB09pd
+	w09d8ZFLJFaglD2Tb+Ip8AW1ZpMLqcdSpTkGlQqoPjv8WklgfRQfmM8LyPkKnSZOAVBnKw947RdcQ
+	ztIGWV8EKpIAZ2lw45ecpmEOLuSFKDOKTpKydqUWsVq1PdII8+Qv5dcXR/tZy8Z7wqtZwHcU7/X+3
+	EIIYRrSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDPI-00000006ImW-2pbG;
-	Tue, 01 Dec 2026 02:15:48 +0000
-Received: from m16.mail.163.com ([117.135.210.4])
+	id 1xYDRD-00000006J2W-2rEZ;
+	Tue, 01 Dec 2026 02:17:47 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDPE-00000006Ill-2po5;
-	Tue, 01 Dec 2026 02:15:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=HK43zNC/WlsDYGkkOHBk+nSluCG7kfP/ksRHZZpTyLM=;
-	b=h/tFrmu93bzlxB+eLXSnJ2quCRMrHREpIIQ5sTZ2RE14Q5z9hhroKCblRQAvMt
-	/SzpWxlpR0krQZAALzsKPP25I5PLPcNdFNpZv7jFJAgo9XgOKi3it299DnXR7hDn
-	THpwVZ3J0EM68eCJguZyxJOpjuDeof9y6OuVt1AGP9wgQ=
-Message-ID: <30806769-48be-45f1-b2de-55b3237ef53e@163.com>
-Date: Tue, 1 Dec 2026 10:14:40 +0800
+	id 1xYDRA-00000006J0z-3BLY
+	for linux-rockchip@lists.infradead.org;
+	Tue, 01 Dec 2026 02:17:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796091461;
+	bh=y1T26ym0V3Mtpr9VqMD5sKjR+c5ZObcZEZxDIDDNMME=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=eJCqnRrZ+RXD7gI8mmMahFQ3/Yb2wrmc8nbP+jzpLOVi5AhuONrJpB30YgTwnQw/h
+	 con0iCwOK+Zkcges5+8QjDK8tby5Pzyj96XFwDx/thUjuwWB40ZXkSFjbandVWeasY
+	 T7PcWb3i5gsDh5cv+veVkAUZ/OaY5n+7OD/G42TD98xafAZfJOcg/qa5GzUj1YUuI4
+	 seQt3gzf4aXE+UyDnEoJ5KsnhWRBoB728SvJKXzGjl0AcNjJMPF9xtQ6EeMr/z9oHz
+	 xV30vNsQ7tiVvFyIXcKE6UclIcqfswQMvXYho4gcoz/LCkrFk/+40ghMh+wUa6GDXZ
+	 cqL3gDxAM3lMQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 265DC17E03D4;
+	Tue, 01 Dec 2026 03:17:41 +0100 (CET)
+Message-ID: <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
+Date: Tue, 1 Dec 2026 04:17:40 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
-To: Niklas Cassel <cassel@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Bjorn Helgaas <helgaas@kernel.org>, Lorenzo Pieralisi
- <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@Amlogic.com>,
- Rob Herring <robh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>
-Cc: Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
- Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
- Mahesh Vaidya <mahesh.vaidya@altera.com>,
- Ricardo Pardini <ricardo@pardini.net>, Shawn Lin <shawn.lin@rock-chips.com>,
- =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-rockchip@lists.infradead.org
-References: <20261020122854.1500883-5-cassel@kernel.org>
+Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+ with PHY enable/disable
+To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
+ andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
+ rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261112101155.47777-1-rmxpzlb@gmail.com>
 Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <20261020122854.1500883-5-cassel@kernel.org>
-X-CM-TRANSID: PygvCgBX7Y6VLQ5rgdHQJA--.55619S2
-X-Coremail-Antispam: 1Uf129KBjvAXoW3CF45tFWUAFWDKr4xGF18Grg_yoW8GF1DKo
-	WSv3WY9w10gr4fAan7KasrCay3Xr10gF95Xr1Ygw15JFs7XF1Y93y5Gw4FgFZ0qF4Y9an8
-	Z3W7Xr1DCFsrtFyrn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUoUDGDUUUU
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xjPc2sOLZjKMgAA3n
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261112101155.47777-1-rmxpzlb@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_181545_358274_3639C0FC 
-X-CRM114-Status: GOOD (  60.36  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261130_181745_000538_F96EB3B8 
+X-CRM114-Status: GOOD (  24.37  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,308 +78,269 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Bjorn,
+Hi Frank,
 
-Friendly ping on this series.  It's based on pci/next and the bot
-findings from the RFC are addressed.  Anything you'd like changed?
+On 11/12/26 12:11 PM, Frank Zhang wrote:
+> The following panic was observed during system reboot, it can also be
+> triggered by the following sequences:
+> 
+> - Disable the HDMI drm display, open and close the HDMI PCM device.
+> - Enable the HDMI drm display and start audio stream on the HDMI PCM
+>   device, then switch the HDMI drm display to disable, stop and close
+>   audio stream.
 
-Thanks, Niklas.
+[...]
 
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> @@ -76,6 +76,8 @@ struct dw_hdmi_qp {
+>  	struct {
+>  		const struct dw_hdmi_qp_phy_ops *ops;
+>  		void *data;
+> +		struct mutex lock;
+> +		bool enabled;
+>  	} phy;
 
+I agree the audio callbacks need to be serialized against the atomic
+enable/disable paths, but I don't think we need a new mutex, nor a new flag.
+struct dw_hdmi_qp already provides hdmi->mutex (currently guards curr_conn), and
+could be extended to also guard tmds_char_rate.
 
-Best regards,
-Hans
+The thing is that tmds_char_rate should act as an indicator for the PHY being up
+in HDMI mode, which is the only case where audio matters (in DVI mode the DRM
+audio helpers bail out early anyway).
 
-On 10/20/26 20:28, Niklas Cassel wrote:
-> This series reworks Hans's series "PCI: Configure Root Port MPS during
-> host probing" (v9, link below).  Besides configuring Root Ports, which
-> that series was about, it fixes other problems in how mainline programs
-> the Maximum Payload Size (MPS), and lists the problems it doesn't fix.
-> 
-> It is based on pci/next, which has the first patch of the RFC (link
-> below), "PCI: Update saved Max Payload Size in pcie_set_mps()".
-> 
-> The changes compared to v9, including the commit messages and this
-> cover letter, were developed with the help of an LLM, based on its
-> review of v9 and of the sashiko-bot reports, and reviewed by me.
-> 
-> Background
-> ==========
-> 
-> A PCIe device must not send a TLP with a payload larger than the MPS it
-> is programmed with, and a receiver treats a TLP larger than its own MPS
-> as Malformed, so all devices on a path need compatible MPS settings.
-> 
-> Unless a "pci=pcie_bus_*" option is given, the kernel uses the default
-> strategy, PCIE_BUS_DEFAULT: pci_configure_mps() programs each device, as
-> it is enumerated, to the MPS of its upstream bridge.  If the device's MPS
-> Supported (MPSS) is smaller and the upstream bridge is a Root Port, the
-> Root Port is lowered instead (9f0e89359775).  The other strategies either
-> configure whole hierarchies in pcie_bus_configure_settings()
-> (pcie_bus_safe, pcie_bus_perf, pcie_bus_peer2peer) or don't touch MPS at
-> all (pcie_bus_tune_off).
-> 
-> Problems found in mainline
-> ==========================
-> 
-> Enumeration:
-> 
-> 1. Root Ports keep whatever MPS they came up with.  Fixed by patch 2.
-> 
->     Root Ports have no upstream bridge, so pci_configure_mps() never
->     configures them, and every hierarchy inherits the MPS that firmware or
->     the hardware reset left in its Root Port.  On platforms whose firmware
->     doesn't configure MPS, which is typical for DT-based systems with
->     native host controller drivers, every hierarchy runs at the 128-byte
->     reset value even if the Root Port and all devices below it support
->     more, at a cost in throughput.  Host controller drivers work around
->     this: the Meson driver programs its Root Port to 256 bytes itself,
->     regardless of what the devices below it support, which patch 3
->     removes.
-> 
-> 2. Lowering the MPS only works directly below a Root Port.  Fixed by
->     patch 1.
-> 
->     - Below a Switch, the Switch ports keep the larger MPS, and a device
->       that supports less is left mismatched with a "use
->       pci=pcie_bus_safe" warning.  This happens at boot whenever firmware
->       or a host controller driver programmed a larger MPS than a device
->       below a Switch supports.  It has been a known limitation since the
->       default strategy was introduced (27d868b5e6cf).
-> 
->     - For a multi-function device directly below a Root Port, function 0
->       is programmed to the Root Port's MPS first.  If function 1 supports
->       less, the Root Port is lowered, but function 0 is left at the larger
->       value and can send TLPs larger than the Root Port now accepts.  Only
->       an informational message about the Root Port is printed.  This was
->       introduced by 9f0e89359775.
-> 
-> Hotplug and rescan:
-> 
-> 3. A device hot-added directly below a Root Port.  Fixed by patches 1
->     and 2.
-> 
->     If the device supports less than the Root Port's MPS, the Root Port
->     is lowered, with the multi-function problem from 2.  If it supports
->     more, it is only matched to the Root Port's current MPS: a Root Port
->     is never raised again, e.g. after a device that supported less has
->     been replaced, and without firmware MPS setup it stays at 128 bytes.
->     Devices found by a rescan below an empty Root Port slot behave the
->     same.
-> 
-> 4. A Switch hot-added directly below a Root Port.  Fixed by patches 1
->     and 2.
-> 
->     The Upstream Port can lower the Root Port, but the Downstream Ports
->     and the devices below them are only matched to their upstream bridge,
->     and any of them that supports less is left mismatched with a warning.
->     With patch 1, nothing below the Root Port is in use yet, so the whole
->     new hierarchy is lowered.  If the new Switch has hotplug-capable
->     ports, patch 2 then limits the hierarchy to 128 bytes, so devices
->     hot-added below it later can match (5).
-> 
-> 5. A device hot-added below a Switch.  Fixed by patches 1 and 2, unless
->     endpoints below the Root Port are already in use (7).
-> 
->     Only a Root Port is ever lowered, so a device that supports less than
->     the MPS of the Switch ports, e.g. less than what firmware programmed,
->     is left mismatched with a warning.  Patch 2 limits hierarchies with
->     hotplug-capable Switch ports to 128 bytes, like pcie_bus_safe does, so
->     devices hot-added below such ports always match.  Below a Switch
->     without hotplug support, e.g. when a device is found by a rescan,
->     patch 1 lowers the whole hierarchy as long as no endpoint below the
->     Root Port is in use, since the Switch ports themselves don't do DMA.
-> 
-> 6. A Switch hot-added below another Switch.  Fixed by patches 1 and 2,
->     unless endpoints below the Root Port are already in use (7).
-> 
->     Same as 5, for every port and device of the new Switch.  With patch
->     2, a hierarchy whose Switch has hotplug-capable ports, e.g. a chain of
->     Thunderbolt devices, already runs at 128 bytes, so the new Switch can
->     match.  Below a Switch without hotplug support, patch 1 lowers the
->     hierarchy as in 5.
-> 
-> 7. A device added next to endpoints already in use below the same Root
->     Port, e.g. a new function found by a rescan while function 0 is
->     bound, or a device below one Downstream Port of a Switch while an
->     endpoint below another one is bound.  Only partly addressed.
-> 
->     Directly below a Root Port, mainline lowers the Root Port below the
->     active function, which is left at the larger MPS.  With patch 1, the
->     hierarchy isn't changed, and the new device is left mismatched with a
->     warning instead, as below a Switch today.
-> 
-> Other:
-> 
-> 8. With pci=pcie_bus_safe or pcie_bus_perf, devices found by a rescan
->     aren't configured at all: pci_configure_mps() leaves them to
->     pcie_bus_configure_settings(), which the rescan helpers don't call.
->     This doesn't affect the default strategy, where pci_configure_mps()
->     configures each device as it's enumerated.  Calling
->     pcie_bus_configure_settings() from the rescan helpers wouldn't fix
->     this safely, since those strategies reprogram every device of the
->     hierarchy, including ones in use.  Not addressed.
-> 
-> Approach
-> ========
-> 
-> Two constraints drive the design:
-> 
-> - The MPS of a device that may have a driver bound can't be changed
->    safely: the device may have DMA in flight, its driver may have cached
->    the value, and the core's read-modify-write of Device Control isn't
->    serialized against the driver's own updates of that register.
->    Changes to a hierarchy are therefore limited to hierarchies in which
->    no device below the Root Port, other than a Switch port, has been
->    added or made available for driver binding yet, i.e. during the
->    initial scan, or when devices are hot-added or rescanned into a
->    hierarchy without endpoints in use, such as an empty slot directly
->    below a Root Port.  As today, the Root Port itself may still be
->    changed, and so may Switch ports, since they don't do DMA and the port
->    driver doesn't change Device Control after enumeration.
-> 
-> - A device hot-added below a Switch later can't lower the MPS of a
->    hierarchy with endpoints in use, so it only works if it supports the
->    MPS the hierarchy already runs at (5).  Hierarchies with
->    hotplug-capable Switch ports are therefore limited to 128 bytes, which
->    every device supports.
-> 
-> A better solution would be to quiesce the drivers of all devices below
-> the Root Port, e.g. the way a reset does with ->reset_prepare() and
-> ->reset_done(), change the MPS of the whole hierarchy, and then resume
-> them.  That would allow changing the MPS of a system that is in use,
-> including when a device that supports less shows up next to endpoints
-> in use (7), and hierarchies with hotplug-capable Switch ports wouldn't
-> need to be limited to 128 bytes.  It requires every affected driver to
-> support being quiesced and to cope with a changed MPS, e.g. drivers
-> that cache it, which is beyond this series.
-> 
-> Only PCIE_BUS_DEFAULT changes; the other strategies are unchanged.
-> 
-> Why the Root Port MPS is set from pcie_bus_configure_settings()
-> ===============================================================
-> 
-> v9 raised each Root Port to its maximum MPS when pci_configure_mps() ran
-> for the Root Port itself, and relied on lowering it again as devices
-> below it were enumerated.  At that point, nothing below the Root Port
-> has been enumerated yet, so the kernel can't know the smallest MPSS
-> below it, whether the hierarchy has hotplug-capable Switch ports, or
-> whether the slot is empty.  Raising the Root Port there:
-> 
-> - can't take hotplug-capable Switch ports into account, since they
->    haven't been found yet: hierarchies that have to be limited to 128
->    bytes (5) would be raised first and lowered again as those ports are
->    found, and bridges that are only marked as hotplug-capable later, e.g.
->    by acpiphp, would be missed;
-> 
-> - raises empty slots, so a Switch hot-added into one later inherits the
->    raised MPS;
-> 
-> - happens only once, since a Root Port isn't enumerated again on
->    hot-add, so the Root Port can't be raised again after a device that
->    supported less has been replaced (3).
-> 
-> pcie_bus_configure_settings() runs after the hierarchy below a Root Port
-> has been scanned and before its drivers are bound: from pci_host_probe()
-> and the ACPI and arch-specific root bus scans, and from pciehp, acpiphp
-> and shpchp after a hot-add.  It is where the other strategies already
-> configure MPS for a whole hierarchy, and pcie_find_smpss() already
-> computes the smallest MPSS of a hierarchy, returning 128 bytes for
-> hierarchies with a hotplug bridge other than the Root Port, which is
-> exactly the limit patch 2 applies to them.  An empty slot isn't
-> configured until something is hot-added or rescanned there, and every
-> hot-add directly below a Root Port re-evaluates its hierarchy.  The
-> rescan helpers don't call pcie_bus_configure_settings(), so patch 2 does
-> the same from them.
-> 
-> Configuring the MPS in pci_bus_add_device() instead would also run after
-> the scan, but once per device rather than once per hierarchy, and it
-> would move all of the default MPS configuration into the driver binding
-> path.
-> 
-> Behavior changes
-> ================
-> 
-> - With firmware that programs MPS, e.g. on x86, a hierarchy may now run
->    at a larger MPS than firmware chose, and different Root Port
->    hierarchies may end up with different values.  This could matter for
->    peer-to-peer DMA between devices below different Root Ports, unless
->    the Root Complex splits such TLPs.  pci=pcie_bus_peer2peer remains
->    available for that case.
-> 
-> - Hierarchies with hotplug-capable Switch ports are limited to 128
->    bytes, even where firmware programmed more.  This costs throughput,
->    but makes every device hot-added below them work.
-> 
-> - A single device with a small MPSS found during enumeration lowers the
->    MPS of every device below its Root Port.
-> 
-> - A device that shows up later below a Switch without hotplug support,
->    e.g. found by a rescan, next to endpoints already in use, may find its
->    hierarchy raised by patch 2, and is left mismatched with a warning if
->    it supports less (7).
-> 
-> - Read completion coalescing is now also disabled on Intel 5000/5100 in
->    the default mode (quirk_intel_mc_errata()), since the default mode can
->    now raise MPS above what firmware programmed.
-> 
-> - Scan paths that call neither pcie_bus_configure_settings() nor the
->    rescan helpers, mostly legacy ones or ones without Root Ports, are left
->    as they are today.
-> 
-> ---
-> Changes in v2:
-> - Drop "PCI: Update saved Max Payload Size in pcie_set_mps()", which has
->    been applied to pci/next, and rebase on pci/next.
-> - Patch 1: Don't count Switch ports as devices in use, since they don't
->    do DMA and the port driver doesn't change Device Control after
->    enumeration, so that a device that shows up below a Switch without
->    endpoints in use can still lower the hierarchy.
-> - Patch 2 (was 3): Limit hierarchies with hotplug-capable Switch ports to
->    128 bytes, so that devices hot-added below them always match, instead
->    of leaving them at their current MPS.  The hierarchy's MPS is now set
->    rather than only raised.
-> - Patch 2: Stop at the first device whose MPS can't be set and restore the
->    previous MPS of the hierarchy, instead of carrying on and leaving it
->    with mismatched settings (reported by sashiko-bot:
->    https://lore.kernel.org/r/20260930150617.CE88A1F000FF@smtp.kernel.org/).
-> - Patch 3 (was 4): Update the comment in meson_size_to_mrrs() to refer to
->    MRRS (reported by sashiko-bot:
->    https://lore.kernel.org/r/20260930145752.C0D4D1F00893@smtp.kernel.org/).
-> - No longer an RFC: raising the MPS above what firmware programmed is
->    acceptable, hierarchies with hotplug-capable Switch ports are limited to
->    128 bytes, and a device that can't match a hierarchy in use stays bound
->    with a warning, as today.
-> 
-> RFC: https://lore.kernel.org/linux-pci/20260930145017.1356088-6-cassel@kernel.org/
-> v9: https://lore.kernel.org/linux-pci/20260916153907.60344-1-18255117159@163.com/
-> 
-> Hans Zhang (2):
->    PCI: Match the hierarchy's MPS to a device's MPSS as necessary
->    PCI: meson: Remove redundant MPS configuration
-> 
-> Niklas Cassel (1):
->    PCI: Configure Root Port MPS after scanning its hierarchy
-> 
->   drivers/pci/controller/dwc/pci-meson.c |  27 +---
->   drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
->   drivers/pci/quirks.c                   |   3 +-
->   3 files changed, 195 insertions(+), 29 deletions(-)
-> 
-> 
-> base-commit: a907c0643fb44bb260f3133b9c73bd34fd125e4c
+Hence, I'd suggest something like this (untested):
 
+- in dw_hdmi_qp_bridge_atomic_enable()
+
+    hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+    [...]
+    drm_connector_get(connector);
+
+    scoped_guard(mutex, &hdmi->mutex) {
+        hdmi->curr_conn = connector;
+        hdmi->tmds_char_rate = op_mode ? 0 : conn_state->hdmi.tmds_char_rate;
+    }
+    [...]
+    drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+
+- in dw_hdmi_qp_bridge_atomic_disable()
+
+    scoped_guard(mutex, &hdmi->mutex) {
+            if (hdmi->curr_conn) {
+                    drm_connector_put(hdmi->curr_conn);
+                    hdmi->curr_conn = NULL;
+            }
+            hdmi->tmds_char_rate = 0;
+    }
+    [...]
+    hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
+
+- in audio/infoframe callbacks simply check tmds_char_rate with hdmi->mutex held
+  around the register accesses. 
+
+>  	unsigned long ref_clk_rate;
+> @@ -262,6 +264,10 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
+>  {
+>  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+>  
+> +	guard(mutex)(&hdmi->phy.lock);
+> +	if (!hdmi->phy.enabled)
+> +		return -EOPNOTSUPP;
+
+This is a functional change, as opening the PCM device now fails while the
+display is disabled.  Commit 247695b19afc ("drm/bridge: dw-hdmi-qp: Return
+-EOPNOTSUPP in HDMI audio functions") should already handle this, so please 
+rebase.
+
+> +
+>  	if (hdmi->tmds_char_rate)
+>  		dw_hdmi_qp_mod(hdmi, 0, AVP_DATAPATH_PACKET_AUDIO_SWDISABLE, GLOBAL_SWDISABLE);
+>  
+> @@ -275,13 +281,23 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+>  {
+>  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+>  	bool ref2stream = false;
+> +	int ret = 0;
+> +
+> +	mutex_lock(&hdmi->phy.lock);
+> +	if (!hdmi->phy.enabled) {
+> +		ret = -EOPNOTSUPP;
+> +		goto err_res;
+> +	}
+>  
+> -	if (!hdmi->tmds_char_rate)
+> -		return -ENODEV;
+> +	if (!hdmi->tmds_char_rate) {
+> +		ret = -ENODEV;
+> +		goto err_res;
+> +	}
+>  
+>  	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
+>  		dev_err(hdmi->dev, "unsupported clock settings\n");
+> -		return -EINVAL;
+> +		ret = -EINVAL;
+> +		goto err_res;
+>  	}
+>  
+>  	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
+> @@ -290,9 +306,13 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+>  	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
+>  	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
+>  	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
+> -	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+> +	mutex_unlock(&hdmi->phy.lock);
+>  
+> -	return 0;
+> +	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+> +
+> +err_res:
+> +	mutex_unlock(&hdmi->phy.lock);
+> +	return ret;
+>  }
+>  
+>  static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
+> @@ -321,6 +341,10 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
+>  
+>  	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
+>  
+> +	guard(mutex)(&hdmi->phy.lock);
+> +	if (!hdmi->phy.enabled)
+> +		return;
+> +
+>  	if (hdmi->tmds_char_rate)
+>  		dw_hdmi_qp_audio_disable_regs(hdmi);
+>  }
+> @@ -551,6 +575,7 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  	if (WARN_ON(!conn_state))
+>  		return;
+>  
+> +	mutex_lock(&hdmi->phy.lock);
+
+This is not quite right as it keeps the lock held across
+drm_connector_hdmi_enable_scrambling() - which involves SCDC I2C transfers - and
+PHY init.  Similarly, atomic_disable() holds it across
+drm_connector_hdmi_disable_scrambling(), which may call
+cancel_delayed_work_sync().  Only the state update needs to happen under the
+lock.
+
+>  	if (connector->display_info.is_hdmi) {
+>  		op_mode = 0;
+>  		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+> @@ -572,10 +597,25 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  	scoped_guard(mutex, &hdmi->mutex)
+>  		hdmi->curr_conn = connector;
+>  
+> -	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+> +	ret = hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+> +	if (unlikely(ret)) {
+
+This is unrelated to the audio issue, and also incomplete, as scrambling and the
+SCDC monitoring work are left enabled on the failure path.
+
+> +		dev_err(hdmi->dev, "failed to initialize PHY: %d\n", ret);
+> +		scoped_guard(mutex, &hdmi->mutex) {
+> +			drm_connector_put(hdmi->curr_conn);
+> +			hdmi->curr_conn = NULL;
+> +		}
+> +
+> +		hdmi->phy.enabled = false;
+> +		hdmi->tmds_char_rate = 0;
+> +
+> +		mutex_unlock(&hdmi->phy.lock);
+> +		return;
+> +	}
+> +	hdmi->phy.enabled = true;
+>  
+>  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+>  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+> +	mutex_unlock(&hdmi->phy.lock);
+>  
+>  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+>  }
+> @@ -593,12 +633,14 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
+>  		}
+>  	}
+>  
+> +	guard(mutex)(&hdmi->phy.lock);
+>  	hdmi->tmds_char_rate = 0;
+>  
+>  	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
+>  	drm_connector_hdmi_disable_scrambling(connector);
+>  
+>  	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
+> +	hdmi->phy.enabled = false;
+>  }
+>  
+>  static enum drm_connector_status
+> @@ -689,10 +731,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
+>  	return 0;
+>  }
+>  
+> -static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+> +static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
+>  {
+> -	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+> -
+>  	dw_hdmi_qp_mod(hdmi, 0,
+>  		       PKTSCHED_ACR_TX_EN |
+>  		       PKTSCHED_AUDS_TX_EN |
+> @@ -702,6 +742,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+>  	return 0;
+>  }
+>  
+> +static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+> +{
+> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+> +
+> +	guard(mutex)(&hdmi->phy.lock);
+> +	if (!hdmi->phy.enabled)
+> +		return 0;
+> +
+> +	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+> +}
+> +
+>  static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
+>  				 size_t start, size_t len, unsigned int reg)
+>  {
+> @@ -796,7 +847,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
+>  {
+>  	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+>  
+> -	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
+> +	guard(mutex)(&hdmi->phy.lock);
+> +	if (!hdmi->phy.enabled)
+> +		return -EOPNOTSUPP;
+> +
+> +	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+>  
+>  	/*
+>  	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
+> @@ -1129,6 +1184,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+>  
+>  	hdmi->phy.ops = plat_data->phy_ops;
+>  	hdmi->phy.data = plat_data->phy_data;
+> +	hdmi->phy.enabled = false;
+
+The explicit false assignment is redundant, as the struct is zero-allocated.
+
+> +	mutex_init(&hdmi->phy.lock);
+
+Please use devm_mutex_init() and check its return value, if we really need a new
+mutex here.
+
+Cristian
 
 _______________________________________________
 Linux-rockchip mailing list
