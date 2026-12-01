@@ -2,73 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A11606A327
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 08:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C14A606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 08:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M727WaZJ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LKikZqcC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQWLcJCd;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=SGdu+lYC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T1D6JpbGGsjsigK8/ZqnkdLUxNaZzhi+DBBD961TsJc=; b=M727WaZJplHL5rrEK89TUbmusl
-	TbA/s7cAuJC+wGvuIORUvHcC5J5K3879VsMKAJXf+XusVw2YVyelgggBT4nIRYj9WYV67j86m1REO
-	qzv0KUMpdPdrxCYeA/PrCaQdVBiOyoxheS8dd3pdLbJS+24uPUj6IaTYwzz1ApdRefTiv5y8XyzIc
-	Y4SJHqfJANDxf8ryumhoWVaFvtC7Ly/Akfr04fO3HdBV7cdZiG9Jcxhf264E8ZwUCDUGHkh4nFslq
-	7UI3qov3umTd6HeFwmv1yF5k3RnYqpxxPSWfQFs7kzT5AvOQxnVJLrxupLCwS3gztZ0B9yl03Uf5T
-	XL3PIxgg==;
+	bh=Mm1/Qe+tSdBjA/lHiyZGXjHYlTekroRRGHVY3SQ3oqo=; b=bQWLcJCd/59Azfpzb0ainOaGw9
+	2emUC9xJd6KvSMVG0X1bJv6b47/LktsNkPKSZA/Jl24d0MUAC9mOSEUnpzKbHxPnx9uDjvhbht1iK
+	yO76I3aQDPhdRmkgQr6CJZ9a2UmUTG3W1vbCPbxTlB7neiGMjk8YpKiP3IxRxy3x2YyRJZZZCENgu
+	kXOg56XMhK0edF5o7guHJO5b2l+bPUmJgF9izp9tjkl3sLPw7V5AKycMWiCPlPVwjZQ65v6QxfJoz
+	ngRcSqYN+91tD5dOHC4u9jRj0ONrdDpjk7YdnGFm4hRpE8qYtnhgwzpcLE/jLvWhke8YB7mDz5+mH
+	UnGu1aZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJG2-0000000714n-0HST;
-	Tue, 01 Dec 2026 08:30:38 +0000
-Received: from m16.mail.163.com ([117.135.210.4])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJFw-000000070yt-32zY;
-	Tue, 01 Dec 2026 08:30:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=hA
-	am+TiwawQwuC/ujk2Q7G1jfo4L54vnjJWiVsK5QBc=; b=LKikZqcC7bGTrjpXPA
-	MNUHzJErgguqBz7+bNKQlwrNXLkAgQ36Sf+giz5lw11Yho0rrep9wvysKkE0DVzq
-	zYNlMUGVjp3avqBNqZ+7bNj5YAPWu9LITO6PuP66k3PAnvEV3jvsWL2hvu7ABd+2
-	Km+8QmnxZSns/j+M8LpZSL62Y=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnj9FyhQ5rP3nVMQ--.47674S2;
-	Tue, 01 Dec 2026 16:29:40 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: heiko@sntech.de,
-	maxime.chevallier@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	david.wu@rock-chips.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe failure
-Date: Tue,  1 Dec 2026 16:29:32 +0800
-Message-Id: <20261201082932.3199297-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xYJLK-000000072vp-0ID4;
+	Tue, 01 Dec 2026 08:36:06 +0000
+Received: from cmccmta8.chinamobile.com ([111.22.67.151])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJL3-000000072jT-1JWW;
+	Tue, 01 Dec 2026 08:36:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=SGdu+lYCgEZqnlvw5f6uoREpiFiraFPStPTVFxaQbNx3VPrq0jHQq49OhXdswC2TvMEdDbiD7GB35
+	 NBF6wTa9OT2TvrqAAUGzdfMBq42SORk/qNAR+gPp1WUxsfIulN1eZSW/X+9FwqtCBJCHjOQDsVZ3iC
+	 zr0+LLqPcFSYc3jU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0e86e051d-c10f6;
+	Tue, 01 Dec 2026 16:35:45 +0800 (CST)
+X-RM-TRANSID: 2ee26b0e86e051d-c10f6
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from [198.18.0.27] (unknown[223.104.153.115])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b0e86dffe1-17965;
+	Tue, 01 Dec 2026 16:35:45 +0800 (CST)
+X-RM-TRANSID: 2ee16b0e86dffe1-17965
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
+ heiko@sntech.de, p.zabel@pengutronix.de, ayaka@soulik.info, kishon@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, yana06070@163.com
+Subject: Re: [PATCH] phy: rockchip-usb: fix reset control leak
+In-Reply-To: <179578788741.13164.8538367481844332594.b4-reply@b4>
+References: <20261115042640.426517-1-yanxia@cmss.chinamobile.com>
+ <179578788741.13164.8538367481844332594.b4-reply@b4>
+Date: Tue, 01 Dec 2026 16:35:43 +0800
+Message-ID: <20261201083543.50160d227cb63d84.reply@cmss.chinamobile.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wDnj9FyhQ5rP3nVMQ--.47674S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18uFW3Aw43Jw1rXFW8Zwb_yoW8Aw43pa
-	9rAay7tryxXr1xK3Z8trWkZFyrA34IkFWFg3WSyws3WFn3CrWUKryqvFWvyF15ArWkW3W3
-	Jw1UAFn7C3WDGrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U1OJOUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7RTcfGsOhXRbGgAA3M
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_003033_618338_77FE8307 
-X-CRM114-Status: GOOD (  10.02  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261201_003550_689431_3A665165 
+X-CRM114-Status: UNSURE (   5.32  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,61 +78,34 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rk_gmac_clk_init() acquires a clock reference using of_clk_get().
-If the subsequent platform init callback fails, stmmac_dvr_probe()
-returns without calling rk_gmac_exit(), leaking the clock reference.
+Hi Mani,
 
-Fix this by using devm_get_clk_from_child() and removing the
-explicit clk_put() from rk_gmac_exit().
+> Stop CCing stable list for these minor fixes, please.
 
-Found it by self-developed static analysis tool and compile-test
-passed.
+Understood. I have dropped the stable Cc in v2.
 
-Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> Why not devm_reset_control_get()?
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index a37df5767d84..82aed5df1eb5 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
- 	}
- 
- 	if (plat->phy_node && bsp_priv->integrated_phy) {
--		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
-+		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
-+							    plat->phy_node, NULL);
- 		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
- 		if (ret)
- 			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
-@@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
- 
- static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
- {
--	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
- 	struct rk_priv_data *bsp_priv = bsp_priv_;
- 
- 	rk_gmac_powerdown(bsp_priv);
- 
--	if (priv->plat->phy_node && bsp_priv->integrated_phy)
--		clk_put(bsp_priv->clk_phy);
--
- 	reset_control_put(bsp_priv->phy_reset);
- }
- 
--- 
-2.25.1
+You're right. devm_phy_create(base->dev, child, &ops) associates the
+PHY device with the child node. v2 moves the reset lookup after that
+call and uses devm_reset_control_get(&rk_phy->phy->dev, "phy-reset"),
+keeping the lookup on the same child node.
+
+This also removes the custom put action from v1. Lookup errors are
+still converted to NULL, as before.
+
+v2: https://patchwork.kernel.org/project/linux-phy/patch/20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com/
+
+Thanks,
+Xia Yan
+
 
 
 _______________________________________________
