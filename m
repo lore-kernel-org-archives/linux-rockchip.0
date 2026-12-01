@@ -2,69 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2352A606A329
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 11:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDB8606A335
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 11:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4I4NC5gR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrnnJFtP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YM62GJmT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=f+4JCeBZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HgwJyCf01AR5gzc+0lT4UgYKGGt8Ytxn3vVMzB048b8=; b=4I4NC5gR+BC7CFnSmwitLrgay0
-	wr2G0/8WIlLaAo4MxU+5kvPjVNXoGtsul1L0SqM6X39txZrRsydj/J2PkeOi22Mb8qzjbfoAPUO6v
-	3q/DuX8vn222H+uXTY5yix+Zf5s0yoAtRwi4j6Q8R2h2zBHA6jvzpByyS6d/huAvwa0LT7Av/U3TM
-	q6yrYhvGW84j09FhdfVn35875MSvciunJoYfFJ6artmlL9xGfADjpAgfvRrc7HKXNjMB3BBkwTapT
-	D5wJSSlgQUDSe/gUxBJAwFBiVeXrCZzSwfSon07BjS5pwxXXcgs5F3Ic8rD+iRAxwrNUih+dApuDF
-	LIDGYuyg==;
+	bh=WyUxbUIYYvwJauFsKeY6YP2rhe0RYbUuBhGpkpGrrqs=; b=YM62GJmTENBMptdjLrH8tzq//k
+	Qr0EsnZxdoWOOT16BilCup36IBjOFaEuLbppy9pc5PP/xAl0UmlY6u9bgKgx3aJtEHbeYMmQfzlpd
+	yQYc7/JD4k0YA+ODhC3CxckaBNvP6El2NlujTbDi12pvgFQR1JcvIyIZmIXssDR2M47lgiRsda6UO
+	Dr/pKoeTzECbZ3z319YcHd+XFrW5CWJTbd6LxfuOZit0I9MKRzu83wzIrSOoUfjEPHJ1SoFmyByts
+	C2li9t0H4J+2FNCLZEvFe2TVhVYNlFz1bFpvgLpI7mr6hiJ7M/eaA1IxLKqEQfcSuDlmUT+WRrCa4
+	1FVGZs9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLxe-00000007YUy-0FBk;
-	Tue, 01 Dec 2026 11:23:50 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYM05-00000007ZIP-25hJ;
+	Tue, 01 Dec 2026 11:26:21 +0000
+Received: from mail-m81145.netease.com ([47.88.81.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLxY-00000007YSQ-11FI;
-	Tue, 01 Dec 2026 11:23:48 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6E25062490;
-	Tue,  1 Dec 2026 11:23:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20B91F000C1;
-	Tue,  1 Dec 2026 11:23:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124223;
-	bh=qsWQrBwJGaoyJIAJcjZ5OKLaCjIpscMh2tesnEDsJJU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=GrnnJFtPLJSbsdO2bHsnHTV0n0w7y+MM+lmdhquaZ8hBt4kVxgghW+FDBgyPxG2fc
-	 hONnuE83EDWVFHFYaXnGu65Y1yaW+gVSiCCUgopZzW4m0y8p7kvpQgzEZkvBMf6AUo
-	 iwlQyPVtTvXdfvRhsRexvUYnhF9w+vqCSUfWpR/pulrM5qNMMREzcWXRAdZTKU9TpV
-	 sq5dmKbqOmJnJotbb6Cb2u+O28+R8LVQVCtP28/9mY++jtURgO9a9uSl+DgL9+VTdf
-	 V5ZJ68FAlHb1Qn00nv2XokDDqTCroQALIFaZ+piq2g4pAbz3fbQyUBLYysT3Sg8KrF
-	 UqCX00Pp5zYZA==
-From: Mark Brown <broonie@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>, Jon Lin <jon.lin@rock-chips.com>, 
- Jonas Karlman <jonas@kwiboo.se>
-Cc: linux-rockchip@lists.infradead.org, linux-spi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261122174357.1295391-1-jonas@kwiboo.se>
-References: <20261122174357.1295391-1-jonas@kwiboo.se>
-Subject: Re: [PATCH] spi: rockchip-sfc: Only use x2 clock rate on version
- 10 and later
-Message-Id: <179606142863.253439.5040003845705661346.b4-ty@b4>
-Date: Mon, 30 Nov 2026 17:57:08 +0000
+	id 1xYM00-00000007ZEg-03yl;
+	Tue, 01 Dec 2026 11:26:19 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56ad7847d;
+	Tue, 1 Dec 2026 19:26:10 +0800 (GMT+08:00)
+Message-ID: <829289b6-a94d-43f5-85df-565f36a61166@rock-chips.com>
+Date: Tue, 1 Dec 2026 19:25:54 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
- h=from:subject:message-id; bh=pJS8KhOxsINHRmYowuqaKQQcyWWTrbTGfXxhX6zlxIM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51tnsnRly5HHPy+eBy+K3fGr7H3fvQcO1Be6XFrAcK
- boSrRw3r6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQAT6fzB8D/iyUPlkkhtN+Hc
- UpEdnmwlfA43AoS3vM91+WbzzcIn6jcjwwLepHUH3M8y5cRxr3smuuIQy6QbBdFe20o2f2666OQ
- fzQwA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 1/2] drm/rockchip: vop2: Reject double clocked
+ modes on RK3588
+To: aiyengar1990@gmail.com
+References: <20261201-rk3588-interlace-v1-0-53b9a9153499@gmail.com>
+ <20261201-rk3588-interlace-v1-1-53b9a9153499@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261201-rk3588-interlace-v1-1-53b9a9153499@gmail.com>
+X-HM-Tid: 0aa2315ae64003a7kunma65f3cbe14fd746
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR4fVkhPQk8YQkkeGExNTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=f+4JCeBZX+troVS93lsXYQqv+rXAFYXMA4nFkcaDQctd/Hapt0edVjNywsIS6kEEpxjtCPB5JIatfoABjU5kHLA75Fyy2tBqCVzsFRmodBW6aw/V8efhSjzxHLBTO+mQu/Hj6uZ7IIdxtd91apNE38ewyjEFT8A8rOkXAAnXWNs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=CncEZOMd1IS9Joyp3jDRwuhZgX6LS5z4iP2Uy40AwcA=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_032617_083994_96B8D99D 
+X-CRM114-Status: GOOD (  13.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,47 +67,58 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Andrzej Hajda <andrzej.hajda@intel.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, Jonas Karlman <jonas@kwiboo.se>, Sascha Hauer <s.hauer@pengutronix.de>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 22 Nov 2026 17:43:57 +0000, Jonas Karlman wrote:
-> spi: rockchip-sfc: Only use x2 clock rate on version 10 and later
+On 12/1/2026 6:25 PM, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> Pixel repeated modes (DRM_MODE_FLAG_DBLCLK, e.g. 720(1440)x480i) need
+> each pixel sent twice. RK3588 cannot do that: DSP_CTRL.CORE_DCLK_DIV is
+> reserved, dclk_core already runs at dclk/4 and the HDMI QP TX has no
+> pixel repetition. The doubled dclk then sends a timing that does not
+> match the VIC. Reject such modes on RK3588.
 
-Applied to
+How did you confirm this? This is completely wrong.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-Thanks!
+> 
+> Fixes: 5a028e8f062f ("drm/rockchip: vop2: Add support for rk3588")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> index 76d151b8bc52..1458d8ae79d6 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> @@ -1581,6 +1581,11 @@ static enum drm_mode_status vop2_crtc_mode_valid(struct drm_crtc *crtc,
+>  	if (mode->hdisplay > vp->data->max_output.width)
+>  		return MODE_BAD_HVALUE;
+>  
+> +	/* RK3588 cannot repeat pixels: no CORE_DCLK_DIV, dclk_core at dclk/4 */
+> +	if (mode->flags & DRM_MODE_FLAG_DBLCLK &&
+> +	    vp->vop2->version == VOP_VERSION_RK3588)
+> +		return MODE_H_ILLEGAL;
+> +
+>  	return MODE_OK;
+>  }
+>  
+> 
 
-[1/1] spi: rockchip-sfc: Only use x2 clock rate on version 10 and later
-      https://git.kernel.org/broonie/spi/c/b8c25c09ea22
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+Best, 
+Chaoyi
 
 
 _______________________________________________
