@@ -2,61 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB8B606A31A
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 13:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E60A606A320
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 14:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4LsHCWML;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dDZDeQv+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H71HoqAl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCrfIlXv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GdCGDXZuJaQirESs4prajDYeoSUCs/1cL4jgQ5TYeVY=; b=4LsHCWMLkbYHlCMpev/dKR2sjr
-	L2nvwmMZeF31rifQzxRhQQ6PiQwzSHE6+5zPkXOcr+NK84Tw4FpQZbi/IZcVRUyl1cXKQAQA7Uafr
-	8+SYRY6y8IvSMDiC58FCtRBBrrLYmZ+3tEpZUlLvu9G7oklTW30pN1ob4juKQfq7J1AZOSVlXJ+ke
-	Yqtkqc4Io3/iKmmN0l6gHY01HU/yJ2+bclYARG2klhRz4D/wctj5fZBe1yzM3O+FD2hM6QUUdwIg9
-	FiLBoC1gOUThpJVLxsl3E48PjrcAAbcG/96y3XHhJAekAZ26BTXmYHb6RIs3bpyVFBBLfyOJtYw8i
-	7sGJCKIw==;
+	bh=fZQ8eKM5pLoUj+/AXNT2SyrE1+bE1WtPhBa6NMlizdI=; b=H71HoqAlk+6NbYARBN5VBEklMp
+	b0dd0z1AFTguEQWIRzFFAZrsmi5+87aIFasJ5L0GqubqrVXR4XKWoVDxGN+v/0yS1BCrES7Ebnv+H
+	eRu+gtidwcoxoO8rVMkDNZ8M5pCGGtTTRzRY4tiY46bpGgoF00eFJSmSiBqKdZ6JV+MRq08Yo93Bo
+	+6GPYE82UNwIvtPNebClasHIhSa/RPW7wuFjdWPHQuSjx7zNZspxQyrb+rkJLw682OsWMJvM4U9tb
+	pZUjmwGgRhZltXnbwM9eGwceAnGsonJMWuqfaxGL0OMqjHSztTD+P+Y8yOzcuSmPlySwLlWRbEl6p
+	EzImQSVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNmM-00000008EGL-1zH3;
-	Tue, 01 Dec 2026 13:20:18 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNmG-00000008E95-31Gn
-	for linux-rockchip@lists.infradead.org;
-	Tue, 01 Dec 2026 13:20:14 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1A6F4152B;
-	Tue,  1 Dec 2026 05:20:09 -0800 (PST)
-Received: from e121345-lin.cambridge.arm.com (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 05A7B3F7D8;
-	Tue,  1 Dec 2026 05:20:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796131211; bh=PFwqVI2gDqItXXnU1J6oOFpXMM81TqYdJsWcoIHBJ/E=;
-	h=From:To:Cc:Subject:Date:From;
-	b=dDZDeQv+kWZSXl77yEveQ8kdhqYbb4+iTdsybTWVHgRkh2C4M6uniOvwPMH9kAVYM
-	 6L7ehv1r0Ao/jfu4GBIDPL2FxyU07zdaUYxqvcbCECe2S9AfJeI3Vhpm4GolF1BgJn
-	 clyNkAQImZbp7sikW3z8Y2rJKxceF9tehBk4H9b0=
-From: Robin Murphy <robin.murphy@arm.com>
-To: joro@8bytes.org,
-	will@kernel.org
-Cc: heiko@sntech.de,
-	iommu@lists.linux.dev,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH v2] iommu/rockchip: Clarify of_xlate
-Date: Tue,  1 Dec 2026 13:16:03 +0000
-Message-ID: <ff3f2a5137ae91b5519ffef242837cc7a8abf87c.1796130963.git.robin.murphy@arm.com>
-X-Mailer: git-send-email 2.54.0.dirty
+	id 1xYOQy-00000008LFM-3gT0;
+	Tue, 01 Dec 2026 14:02:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYOQx-00000008LEz-0kZZ;
+	Tue, 01 Dec 2026 14:02:15 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6053C61D09;
+	Tue,  1 Dec 2026 14:02:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3A971F00899;
+	Tue,  1 Dec 2026 14:02:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796133733;
+	bh=0H4gc3Hz+PqIwqE2IdFqyrtjErrPq6mZExIWq5Qu0pw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MCrfIlXvt7a08fsPgoxntksDPntJR9jsOyqXPipQUyqPN34GQzF/7HKUKYyWrkTtm
+	 j+R9WuO16flaeIZ7zJhipMYVvKDWgAjOgxUmzCHKtxrIuWlBsUNhHw6xG6Pg+rUhg6
+	 Rz1x7gIVg533ztzJucwGnNIK9i4GX3zjR7/zTVhiW5DBPzyFGa6FX8U69fFH/yz+6m
+	 glsEMQ3Ui25olTp5oJjY0HQvdGv9jJDyEJ93I4oOV85WLQAKE4LYnHTS6PoNnBu9ZS
+	 +cwZ2I1Eq5GDGKmVBwWfczMuKyh44rrViZDR8VRq4mYsa047JV+fXw+iWcTRLG7zPn
+	 2zZwIwTm07DEw==
+Message-ID: <cf1c4e1d-d9d8-4025-9d14-5e9684a92b94@kernel.org>
+Date: Tue, 1 Dec 2026 14:02:10 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_052013_097603_F0FDF5F9 
-X-CRM114-Status: GOOD (  12.02  )
-X-Spam-Score: -4.4 (----)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] nvmem: rockchip-otp: Add support for RK3506
+To: Jonas Karlman <jonas@kwiboo.se>, Srinivas Kandagatla <srini@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261128221713.47445-1-jonas@kwiboo.se>
+ <20261128221713.47445-3-jonas@kwiboo.se>
+From: Srinivas Kandagatla <srini@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261128221713.47445-3-jonas@kwiboo.se>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,59 +71,65 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Technically "leaking" a reference on a platform device which will never
-be freed anyway, and only under catastrophic OOM conditions, is entirely
-a non-issue. But the number of attempts to "fix" it with additional
-pointless checks is getting tiresome (and only made worse by LLMs...),
-so let's just hoist the refcount drop up to avoid the offending pattern,
-and add a comment on the general of_xlate flow for clarity.
 
-Signed-off-by: Robin Murphy <robin.murphy@arm.com>
----
 
-v2: Rebase for devm_kzalloc_obj conversion - turns out one should really
-pay attention before writing patches on a branch that was left in the
-middle of a rebase from yesterday...
+On 11/28/26 10:17 PM, Jonas Karlman wrote:
+> Add support for the OTP controller in RK3506. The OTPC is similar to the
+> OTP controller in RK3528, except that reading from the last 8 bytes,
+> offset 120-127, fails ECC on RK3506.
 
- drivers/iommu/rockchip-iommu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+That means they are not compatible are they?
+But the binding patch says other wise.
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1fa3110b142a..f7dc97e64e52 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -1184,7 +1184,13 @@ static int rk_iommu_of_xlate(struct device *dev,
- 	struct platform_device *iommu_dev;
- 	struct rk_iommudata *data;
- 
-+	/*
-+	 * If we're here at all it's because args->np matched what we passed to
-+	 * iommu_device_register(), so iommu_dev is by definition valid and
-+	 * referenced already since this driver is currently bound to it!
-+	 */
- 	iommu_dev = of_find_device_by_node(args->np);
-+	platform_device_put(iommu_dev);
- 
- 	data = devm_kzalloc_obj(&iommu_dev->dev, *data);
- 	if (!data)
-@@ -1193,8 +1199,6 @@ static int rk_iommu_of_xlate(struct device *dev,
- 	data->iommu = platform_get_drvdata(iommu_dev);
- 	dev_iommu_priv_set(dev, data);
- 
--	platform_device_put(iommu_dev);
--
- 	return 0;
- }
- 
--- 
-2.54.0.dirty
+Or is this a bug or errata?
+
+--srini
+
+
+> 
+> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+> ---
+>  drivers/nvmem/rockchip-otp.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
+> index 7eb834516ab4..3422017d391e 100644
+> --- a/drivers/nvmem/rockchip-otp.c
+> +++ b/drivers/nvmem/rockchip-otp.c
+> @@ -345,6 +345,14 @@ static const char * const rk3528_otp_clocks[] = {
+>  	"otp", "apb_pclk", "sbpi",
+>  };
+>  
+> +static const struct rockchip_data rk3506_data = {
+> +	.size = 0x78,
+> +	.word_size = sizeof(u16),
+> +	.clks = rk3528_otp_clocks,
+> +	.num_clks = ARRAY_SIZE(rk3528_otp_clocks),
+> +	.reg_read = rk3568_otp_read,
+> +};
+> +
+>  static const struct rockchip_data rk3528_data = {
+>  	.size = 0x80,
+>  	.word_size = sizeof(u16),
+> @@ -396,6 +404,10 @@ static const struct of_device_id rockchip_otp_match[] = {
+>  		.compatible = "rockchip,rk3308-otp",
+>  		.data = &px30_data,
+>  	},
+> +	{
+> +		.compatible = "rockchip,rk3506-otp",
+> +		.data = &rk3506_data,
+> +	},
+>  	{
+>  		.compatible = "rockchip,rk3528-otp",
+>  		.data = &rk3528_data,
 
 
 _______________________________________________
