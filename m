@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07BE606A327
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65188606A331
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ln8HFeBA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoF0yWVp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J4GwcHHc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUApr8yd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bgS0eYaRVyUgE8iofNdCC+w1+mkmnma4P4b8xLYCyYk=; b=Ln8HFeBAaUZbcOyGWHqLc7Wsmk
-	RITMwyy5O2XAF38gpIEo1a5fycbDFENEpzLuS/T838QyCv4BDaW3u3PdVOcfaBqlyFOZ+D+tqqz78
-	1FlY3srdYX/i7ljNgpISnh34eOBX2Sqo7sTTtsFXF2bbg3WN8htLvEcBikjKQsam8pf5j6lNbIZJs
-	jQu03CRQLZshsCe4iw4aMed6fOl8fk91XcIWnyDf4wL8KcYfiT3YFrBMckrvCd0zicHVqtkjKPpAo
-	k55RtRA3emyrN8lKYCpZRPQj1VPUXWeqwTgD8YtdO88nmVbkS0QAIQgKsRwXQrlcuuTlU/ECxZfWz
-	+2wkTftg==;
+	bh=X4VFPaywH2SVkb5jTrw1ZARbaciDyXV37fBoSr80wRk=; b=J4GwcHHcwuAiIdFrnYN4JlrzTa
+	Sx10j7Jm4VFMixw95LR1WxwMylrVNNI36Gpo01zn/IMYrvG4k1uOWEknmJMxad2RrgrIjs8xtzeqk
+	c39VrScmx31JrhAzXSJYg/4Bg4ZbvT7P1zEzJpuz9u2dp1FghhAAONFKmDYY6QLEXbkDFDY25vHHD
+	mqyxsxOPZpHG/PF+6jAyZVDiwgfEDWnqlIRHNN0rGySnQ/4AQjlZFtB50qgtaUmb8KnzlpdDca3DT
+	c88ZfTW8621N69G3rk9iJqKB8pqtWrVgUvTJ4do47zrsJknFfVFyxhSLV11jROmAvC8X9ef7lwl5U
+	CI9Jn0FQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQp1-00000008k4f-16yN;
-	Tue, 01 Dec 2026 16:35:15 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYQp3-00000008k6n-2MBV;
+	Tue, 01 Dec 2026 16:35:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQoz-00000008k3h-3YlE;
-	Tue, 01 Dec 2026 16:35:13 +0000
+	id 1xYQp2-00000008k5G-09wn;
+	Tue, 01 Dec 2026 16:35:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 803136142F;
-	Tue,  1 Dec 2026 16:35:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A386A43C02;
+	Tue,  1 Dec 2026 16:35:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142911;
-	b=IwyxAyd9pV7MPq2960Fpmf5OYdw1PlnSk/9DVxw+xJjRLpf6cgdw70Mh4A4zKHTGphVu
-	 GjSFE/CMzqz3ghuJg3eFB45S6s6skRd7hqzktIIpEpXS5QF5DbT10WO/fxKiJv5MWsmki
-	 juCz6r75SbK+/76KtZB7E93dnf4av3cu2LN82R/+eYHDn3WauY3DLNsYvIEm7lRng0hf0
-	 KDPN0P1MVvZkUIZF2gioDdAzHw/bJbnqIY3B8r4w48gqeVZZ6nQxyr/r7BBrp3llBUW/v
-	 sVc1hlwYa+z+vWVPVLcVkel2x7Fzu6Cbcbqbeczfcs/72hwao+OvtwG2HB7uW4G+biw==
+	t=1796142915;
+	b=jYhxdfBR4+woJQH1IR+JN6QlEvZIuOUqr77PA0Yhlm9abqM0pgHQKnqYlXTntzA4bF4Q
+	 at23RtY10HeL1aLstGpbPMaDhySDiz5B3zSsmjDYHpFSGpf4poIwtRr5z2Tnme4wpjkCf
+	 rMdSgWHPHeh2OW+9kOqDSlnxI5/+kWO4RAMWkb13HDqAfIK0KDrmONCothBwYFP1l+KRK
+	 5OM54yRmpB/UmNCeD1e+PDleNSuyV6iURv9WdjC+dAZjEZ3zW2M5jsY9VO8HxQLoiyiPW
+	 gtoZ+5YI9+wP0j8Ye54KISZ0S0X0GVic4NSBfSE46zpcAk1V4e3CmMa0I8mZIu8pglw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142911;
+	c=relaxed/relaxed; t=1796142915;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uo5mgoFVh/nz99bhI1J3gEN2tUrTZRRCqBIMb5w0TWY=;
-	b=vvzoYHLfsJkVaNsqvV8y2+se8im8EQse8Tt4jMCGvnmawVE8zzOIYVLWdiqmS0Eya144
-	 dC/7lKwF1oPwl0Xq5riDQG+zXHfaVmW4OVAduARmlVm3arzLRwruSZaTEqT34IHIrB45f
-	 o51VDu7B58EgH8pt4G+M7RtXi11OG3fefvjwPRkxlf5q4NX2mpXPXiVIeOLY++ITqS+y5
-	 6p3vwr7cy1gOXI8OabJrwM9jIlprDplXi1ftAp6euy/M4etWVh6yz0y+RJfSmPVZKRGh/
-	 L2Bsbgc351T5OV82c3pFEq1+o1uVlWDsloZAkhWe/X6ORZzuAxPPmGEzGvrV3yQwpgQ==
+	bh=ux/J8n0WPCps6ZrXLFAA99m6P3p08DhDqUELiC2yA9E=;
+	b=k7DeF/73g1Z20HpqGHk0C+FkAcSlaRnDGsiw/YraGpiqooefHnnXsgvds6sZ1qR+cVct
+	 v42lbtL8da7Tsl2P/Qtd9aYJ/Kswyp2d+b48OCL9uCJat2Xyx6zhwInfNKSoX6gxg+uNd
+	 P8J4zd/vl+AUVCApSwyMo9lpaYtMWRkgb7M6FlPZuITPBfZXt00sA4GEwiRzxi1L9KeOs
+	 C/95Ty5jQnkRnU+Ceo71fgPTd2jciVfsLtxq+Iaq2/ruFVq6CrDUN/B8VydM+dR5b0EE6
+	 qfGgMhggKkMZduyJSHcKLCItoeTLrnKLFuWEpz+NK+rntoR2Hgpx1LvSTnkL5GDujGg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 261D81F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 47A9E1F00898;
 	Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142911;
-	bh=uo5mgoFVh/nz99bhI1J3gEN2tUrTZRRCqBIMb5w0TWY=;
+	s=k20260515; t=1796142915;
+	bh=ux/J8n0WPCps6ZrXLFAA99m6P3p08DhDqUELiC2yA9E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WoF0yWVp3KLf2wpDG3FVcPEpeY7OTDK29dr1BrKBIm0wSmui8e6oiGNuPpMrEPVzG
-	 85lVzRMNwaNcW2GOrRrCtjbkn6HGxVCilHTM/4ILWvEQQlS0jNiuuwEYe/yY9kda7l
-	 4BOZikxLcHgb+4oxcVNsLJgI9X4TNAbXbaaWfIIGLoaJp5dJIpRB8gPy4qn0m6BQZj
-	 zMgF6Mo/b2s2kxUIcOnGJM8KIwZ4fzDcOpDoAGXAptCAeBeHNA7PIG1rzr9FUGiyCD
-	 BZVKfwgiIncZE1poATHpGuSuWL77IqbUeBx+h8bXDpY4q3u7By7lcB9RrYCO8UM6l6
-	 cQZuJDg27WGDQ==
+	b=YUApr8ydiFaXqDjXUKgVbD0+ZjYQDBq6h3KilRsA+pT5nmAuZzc88IHogyWcrVa+S
+	 ffVbH9KePnRielvM8OhBIXWxC1d3xzAEHQ+PfaGCfvxz2jfsG9X9WcSxqwA3J8cTib
+	 Ul19eVZ98Dzb/SdyzCGajl6+KrSFvpnJkqHE+idhl0zwHRYlSa7ZYEKi1rnEG7uE76
+	 2Vfp6kjDHobTmjwiXKBHJ3E8xf1WfXXW71cBFRks+blaXcYjV+MWxeaO/cbgRgCQsq
+	 5fEjEvn25a+SHb5M17MwptX7N10ea20w83qjHafERhAEARqs+OhFhMhmsMmy7ugdRl
+	 n48TcA4suw1fg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A1C9E4EEB9;
+	by lkml.kernel.org (Postfix) with ESMTP id C2B8A4EEBB;
 	Tue,  1 Dec 2026 16:35:05 +0000 (UTC)
 From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:34:41 +0100
-Subject: [PATCH v2 1/4] drm/bridge: synopsys: dw-hdmi-qp: Propagate the bus
- format to the bridge input
+Date: Tue, 01 Dec 2026 17:34:42 +0100
+Subject: [PATCH v2 2/4] drm/bridge: synopsys: dw-hdmi-qp: Attach the next
+ bridge in the chain
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-1-a00c3e230898@gmail.com>
+Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
 References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
 In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -100,11 +100,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Joachim Eastwood <joachim.eastwood@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=1192;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=3093;
  i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=iOPalVusP5eWDJmeOsrzzn588gcrHF3LGawDdsbirJI=;
- b=hWyfeNmJZcBX12lL2v6HtWhCC3iKq5ZtMJiOQvYG+vKM+9rldAdpZXckUcA90ozOP0GU38f2K
- b7ZMvFWo9mgAIpHe+yhaI8iQAlKOfCftGVJe2UyVkBXWZAhINTFM/sQ
+ bh=RzNpzFC3wbUjbtHoUt3kGCImkWWiBwsbRwwkKWLFfkg=;
+ b=oRsuTim+OU/qClgquu164CQ4ACGPtGgIsghfs8czQHhm/YSqUN8KWsitEYVnM/JnogUydjuB5
+ 7LTT0LBaQkkD+u5yTLD9XF5wO7ZLYleNxRk9SeOPC4FxOE1SWx84FOA
 X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
  pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
 X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
@@ -132,28 +132,88 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Joachim Eastwood <joachim.eastwood@gmail.com>
 
-Propagate the output format to the input, so the negotiated format is
-available no matter what follows the bridge. There is no functional
-change when dw-hdmi-qp is the last bridge, as the glue already uses the
-output format in that case.
+Implement the drm_bridge_funcs attach function so dw-hdmi-qp will attach
+to the next bridge in the chain. This will allow the properties on the
+next bridge be used. In the case of hdmi-connector this will make
+properties like ddc-i2c-bus and hpd-gpios can override the on-chip
+functions in dw-hdmi-qp.
+
+Select DRM_DISPLAY_CONNECTOR to ensure the functionality is present.
 
 Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/bridge/synopsys/Kconfig      |  1 +
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 30 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
+diff --git a/drivers/gpu/drm/bridge/synopsys/Kconfig b/drivers/gpu/drm/bridge/synopsys/Kconfig
+index a46df7583bcf9..16360325c50fb 100644
+--- a/drivers/gpu/drm/bridge/synopsys/Kconfig
++++ b/drivers/gpu/drm/bridge/synopsys/Kconfig
+@@ -55,6 +55,7 @@ config DRM_DW_HDMI_CEC
+ 
+ config DRM_DW_HDMI_QP
+ 	tristate
++	select DRM_DISPLAY_CONNECTOR
+ 	select DRM_DISPLAY_HDMI_HELPER
+ 	select DRM_DISPLAY_HDMI_STATE_HELPER
+ 	select DRM_DISPLAY_HELPER
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index 9842209288369..eed249aca1e23 100644
+index eed249aca1e23..200229e5d9afc 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -1026,6 +1026,7 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
+@@ -16,6 +16,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/of.h>
++#include <linux/of_graph.h>
  
+ #include <drm/bridge/dw_hdmi_qp.h>
+ #include <drm/display/drm_hdmi_helper.h>
+@@ -39,6 +40,9 @@
+ #define DDC_CI_ADDR		0x37
+ #define DDC_SEGMENT_ADDR	0x30
+ 
++/* OF graph port carrying the output towards the HDMI connector */
++#define DW_HDMI_QP_OUTPUT_PORT	1
++
+ struct dw_hdmi_qp_i2c {
+ 	struct i2c_adapter	adap;
+ 
+@@ -1024,7 +1028,33 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
+ 		hdmi->phy.ops->disable_hpd(hdmi, hdmi->phy.data);
+ }
+ 
++static int dw_hdmi_qp_bridge_attach(struct drm_bridge *bridge,
++				    struct drm_encoder *encoder,
++				    enum drm_bridge_attach_flags flags)
++{
++	struct dw_hdmi_qp *hdmi = bridge->driver_private;
++	struct device_node *remote __free(device_node) =
++		of_graph_get_remote_node(hdmi->dev->of_node,
++					 DW_HDMI_QP_OUTPUT_PORT, -1);
++
++	/*
++	 * The HDMI connector node is optional. When present, chain its bridge
++	 * so that properties such as ddc-i2c-bus, hpd-gpios and supplies are
++	 * honoured by the DRM bridge connector.
++	 */
++	if (!remote)
++		return 0;
++
++	struct drm_bridge *next_bridge __free(drm_bridge_put) =
++		of_drm_find_and_get_bridge(remote);
++	if (!next_bridge)
++		return -EPROBE_DEFER;
++
++	return drm_bridge_attach(encoder, next_bridge, bridge, flags);
++}
++
  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
++	.attach = dw_hdmi_qp_bridge_attach,
  	.atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
-+	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
+ 	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
  	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
 
 -- 
 2.56.1
