@@ -2,72 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A11606A31A
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 02:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75860606A320
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 02:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jD65KV3k;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJCqnRrZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DqpNFVBC;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d02eCT3p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:Cc:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9Kfz+OT1tYSmumUpchvSllPHLX4ZNIv+6lNwqbTz8qw=; b=jD65KV3kNFfQ2CqJSiwhL6isNL
-	HjDqXkdOPvLaKPIalJ4GPE69TF6plMe+g1xOrbRQ7rgeDaH9OBFtt6Fk48Zfro7aPKanzaxn0YZKp
-	5pXrfD6z1HPIN4UbXbFj/9Z8EsMT0larkv3gvYfl0nuSi0P0E52iHHxt/MJqhOgHJMLHDj8EB09pd
-	w09d8ZFLJFaglD2Tb+Ip8AW1ZpMLqcdSpTkGlQqoPjv8WklgfRQfmM8LyPkKnSZOAVBnKw947RdcQ
-	ztIGWV8EKpIAZ2lw45ecpmEOLuSFKDOKTpKydqUWsVq1PdII8+Qv5dcXR/tZy8Z7wqtZwHcU7/X+3
-	EIIYRrSg==;
+	bh=oQ/q1LA0bih8AlMFlHixoZFW1kqUQP0p+p1NeuL3icA=; b=DqpNFVBCyyFBYxwKq8PeT78RXE
+	7RsHDOJzpPauBSe1NMjBlGB41dJhC+cndIvuwp06iTQ12IymXvKrH3jxa+QkXLik8/rwn13fzwdmt
+	TH6n7l3pQHJ7X6rUEUNLfhyk+i1WaBguifimnLAWNWw6hQpN/XX/NZQ21mR4gS8/PrapAq1nHT9St
+	wdVotz4eXFl7NyntJSqcs9Ri5tF0tUHDCz/qyTAjTtbXKByQs3P8vmBO4V+7DE7Ka4rKS6dUaUoci
+	30xYcE80E0+DBkLwmrgvrG2h8kKGxC1LAkzQxx/cySKVoS1B4HB6k16G32T2dhs0pWKqB8/GERJ8t
+	vKNfLjzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDRD-00000006J2W-2rEZ;
-	Tue, 01 Dec 2026 02:17:47 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYDW6-00000006JJF-0s5D;
+	Tue, 01 Dec 2026 02:22:50 +0000
+Received: from mail-m1098.netease.com ([154.81.10.98])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDRA-00000006J0z-3BLY
+	id 1xYDW2-00000006JIr-1qMf
 	for linux-rockchip@lists.infradead.org;
-	Tue, 01 Dec 2026 02:17:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796091461;
-	bh=y1T26ym0V3Mtpr9VqMD5sKjR+c5ZObcZEZxDIDDNMME=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=eJCqnRrZ+RXD7gI8mmMahFQ3/Yb2wrmc8nbP+jzpLOVi5AhuONrJpB30YgTwnQw/h
-	 con0iCwOK+Zkcges5+8QjDK8tby5Pzyj96XFwDx/thUjuwWB40ZXkSFjbandVWeasY
-	 T7PcWb3i5gsDh5cv+veVkAUZ/OaY5n+7OD/G42TD98xafAZfJOcg/qa5GzUj1YUuI4
-	 seQt3gzf4aXE+UyDnEoJ5KsnhWRBoB728SvJKXzGjl0AcNjJMPF9xtQ6EeMr/z9oHz
-	 xV30vNsQ7tiVvFyIXcKE6UclIcqfswQMvXYho4gcoz/LCkrFk/+40ghMh+wUa6GDXZ
-	 cqL3gDxAM3lMQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 265DC17E03D4;
-	Tue, 01 Dec 2026 03:17:41 +0100 (CET)
-Message-ID: <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
-Date: Tue, 1 Dec 2026 04:17:40 +0200
+	Tue, 01 Dec 2026 02:22:48 +0000
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 5698bc2bc;
+	Tue, 1 Dec 2026 10:22:42 +0800 (GMT+08:00)
+Message-ID: <613ac7d8-4bce-4764-9234-7686351200fb@rock-chips.com>
+Date: Tue, 1 Dec 2026 10:22:38 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
- with PHY enable/disable
-To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
- andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
- rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
- jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261112101155.47777-1-rmxpzlb@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261112101155.47777-1-rmxpzlb@gmail.com>
+Cc: shawn.lin@rock-chips.com, Lee Jones <lee@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, linux-mmc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
+ onto it
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Shawn Lin <shawn.lin@linux.dev>
+References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
+ <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
+ <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+ <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
+ <bf549398-4d4b-4944-8cb5-8f62c9939c85@linux.dev>
+ <A31CE74C-6AD3-4884-B0BB-F1D7726B283E@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <A31CE74C-6AD3-4884-B0BB-F1D7726B283E@gmail.com>
+X-HM-Tid: 0aa22f69587503a4kunm0b6b78fcfb3f89
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEtJVksaQkMZSEJDGUlKH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=d02eCT3p25LbBkTj7NFaRInbqqoU4s5QvHcMad8FzIsuOec4uiqZw+WBY2Gd7CXJcC9SukeG1gYFfeJzn4WxPENNAd1Mmrccr3VwwIfVJnFiUXZZFY0wrPLMsOPxCTEL770gtI0XGCvEaxNuCHVrpfmIuXHMbe/IoGrO/rR/Yas=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=iMKBLCO0Puc5KY5+I2XTsJFQ+PMurd6+Zp9Cl8fFxvQ=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_181745_000538_F96EB3B8 
-X-CRM114-Status: GOOD (  24.37  )
+X-CRM114-CacheID: sfid-20261130_182247_058184_49E0D2FC 
+X-CRM114-Status: GOOD (  14.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,271 +77,55 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
-
-On 11/12/26 12:11 PM, Frank Zhang wrote:
-> The following panic was observed during system reboot, it can also be
-> triggered by the following sequences:
-> 
-> - Disable the HDMI drm display, open and close the HDMI PCM device.
-> - Enable the HDMI drm display and start audio stream on the HDMI PCM
->   device, then switch the HDMI drm display to disable, stop and close
->   audio stream.
-
-[...]
-
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -76,6 +76,8 @@ struct dw_hdmi_qp {
->  	struct {
->  		const struct dw_hdmi_qp_phy_ops *ops;
->  		void *data;
-> +		struct mutex lock;
-> +		bool enabled;
->  	} phy;
-
-I agree the audio callbacks need to be serialized against the atomic
-enable/disable paths, but I don't think we need a new mutex, nor a new flag.
-struct dw_hdmi_qp already provides hdmi->mutex (currently guards curr_conn), and
-could be extended to also guard tmds_char_rate.
-
-The thing is that tmds_char_rate should act as an indicator for the PHY being up
-in HDMI mode, which is the only case where audio matters (in DVI mode the DRM
-audio helpers bail out early anyway).
-
-Hence, I'd suggest something like this (untested):
-
-- in dw_hdmi_qp_bridge_atomic_enable()
-
-    hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-    [...]
-    drm_connector_get(connector);
-
-    scoped_guard(mutex, &hdmi->mutex) {
-        hdmi->curr_conn = connector;
-        hdmi->tmds_char_rate = op_mode ? 0 : conn_state->hdmi.tmds_char_rate;
-    }
-    [...]
-    drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
-
-- in dw_hdmi_qp_bridge_atomic_disable()
-
-    scoped_guard(mutex, &hdmi->mutex) {
-            if (hdmi->curr_conn) {
-                    drm_connector_put(hdmi->curr_conn);
-                    hdmi->curr_conn = NULL;
-            }
-            hdmi->tmds_char_rate = 0;
-    }
-    [...]
-    hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-
-- in audio/infoframe callbacks simply check tmds_char_rate with hdmi->mutex held
-  around the register accesses. 
-
->  	unsigned long ref_clk_rate;
-> @@ -262,6 +264,10 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-
-This is a functional change, as opening the PCM device now fails while the
-display is disabled.  Commit 247695b19afc ("drm/bridge: dw-hdmi-qp: Return
--EOPNOTSUPP in HDMI audio functions") should already handle this, so please 
-rebase.
-
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_mod(hdmi, 0, AVP_DATAPATH_PACKET_AUDIO_SWDISABLE, GLOBAL_SWDISABLE);
->  
-> @@ -275,13 +281,23 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  	bool ref2stream = false;
-> +	int ret = 0;
-> +
-> +	mutex_lock(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled) {
-> +		ret = -EOPNOTSUPP;
-> +		goto err_res;
-> +	}
->  
-> -	if (!hdmi->tmds_char_rate)
-> -		return -ENODEV;
-> +	if (!hdmi->tmds_char_rate) {
-> +		ret = -ENODEV;
-> +		goto err_res;
-> +	}
->  
->  	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
->  		dev_err(hdmi->dev, "unsupported clock settings\n");
-> -		return -EINVAL;
-> +		ret = -EINVAL;
-> +		goto err_res;
->  	}
->  
->  	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
-> @@ -290,9 +306,13 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
->  	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
->  	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
-> -	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
-> -	return 0;
-> +	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +
-> +err_res:
-> +	mutex_unlock(&hdmi->phy.lock);
-> +	return ret;
->  }
->  
->  static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
-> @@ -321,6 +341,10 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
->  
->  	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return;
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_audio_disable_regs(hdmi);
->  }
-> @@ -551,6 +575,7 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	if (WARN_ON(!conn_state))
->  		return;
->  
-> +	mutex_lock(&hdmi->phy.lock);
-
-This is not quite right as it keeps the lock held across
-drm_connector_hdmi_enable_scrambling() - which involves SCDC I2C transfers - and
-PHY init.  Similarly, atomic_disable() holds it across
-drm_connector_hdmi_disable_scrambling(), which may call
-cancel_delayed_work_sync().  Only the state update needs to happen under the
-lock.
-
->  	if (connector->display_info.is_hdmi) {
->  		op_mode = 0;
->  		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-> @@ -572,10 +597,25 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	scoped_guard(mutex, &hdmi->mutex)
->  		hdmi->curr_conn = connector;
->  
-> -	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	ret = hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	if (unlikely(ret)) {
-
-This is unrelated to the audio issue, and also incomplete, as scrambling and the
-SCDC monitoring work are left enabled on the failure path.
-
-> +		dev_err(hdmi->dev, "failed to initialize PHY: %d\n", ret);
-> +		scoped_guard(mutex, &hdmi->mutex) {
-> +			drm_connector_put(hdmi->curr_conn);
-> +			hdmi->curr_conn = NULL;
-> +		}
-> +
-> +		hdmi->phy.enabled = false;
-> +		hdmi->tmds_char_rate = 0;
-> +
-> +		mutex_unlock(&hdmi->phy.lock);
-> +		return;
-> +	}
-> +	hdmi->phy.enabled = true;
->  
->  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
->  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
->  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->  }
-> @@ -593,12 +633,14 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
->  		}
->  	}
->  
-> +	guard(mutex)(&hdmi->phy.lock);
->  	hdmi->tmds_char_rate = 0;
->  
->  	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
->  	drm_connector_hdmi_disable_scrambling(connector);
->  
->  	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-> +	hdmi->phy.enabled = false;
->  }
->  
->  static enum drm_connector_status
-> @@ -689,10 +731,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> -static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
->  {
-> -	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> -
->  	dw_hdmi_qp_mod(hdmi, 0,
->  		       PKTSCHED_ACR_TX_EN |
->  		       PKTSCHED_AUDS_TX_EN |
-> @@ -702,6 +742,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> +static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +{
-> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> +
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return 0;
-> +
-> +	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
-> +}
-> +
->  static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
->  				 size_t start, size_t len, unsigned int reg)
->  {
-> @@ -796,7 +847,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = bridge->driver_private;
->  
-> -	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-> +
-> +	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
->  
->  	/*
->  	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
-> @@ -1129,6 +1184,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
->  
->  	hdmi->phy.ops = plat_data->phy_ops;
->  	hdmi->phy.data = plat_data->phy_data;
-> +	hdmi->phy.enabled = false;
-
-The explicit false assignment is redundant, as the struct is zero-allocated.
-
-> +	mutex_init(&hdmi->phy.lock);
-
-Please use devm_mutex_init() and check its return value, if we really need a new
-mutex here.
-
-Cristian
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+5ZyoIDIwMjYvMTEvMzAg5pif5pyf5LiAIDE5OjEyLCBGcmFuY2VzY28gU2F2ZXJpbyBQYXZvbmUg
+5YaZ6YGTOgo+IEhpIFNoYXduLAo+IAo+PiBUaGUgQ1JDIGVycm9yIGNhc2UgbWF5IGNvbWUgZnJv
+bSB0aGUgYWJvcnQgY29tbWFuZCB3aGljaCBkaWRuJ3QKPj4gZGlzYXJtIHRoZSB3YXRjaGRvZy4g
+Q291bGQgeW91IGhlbHAgdGVzdCB0aGUgcGF0Y2ggYmVsb3c6Cj4+Cj4+IGh0dHBzOi8vbG9yZS5r
+ZXJuZWwub3JnL2xpbnV4LW1tYy8yMDI2MTEyMzE5MTcwMy4xNzkyODMtMTItbGVlQGtlcm5lbC5v
+cmcvCj4gCj4gVGVzdGVkIG9uIHRoZSBST0NLIDVCKzogcGxhaW4gdjcuNC1yYzQgYWdhaW5zdCB2
+Ny40LXJjNCBwbHVzIHRoYXQKPiBwYXRjaCwgZml2ZSBib290cyBlYWNoLCBhbHRlcm5hdGluZy4K
+PiAKPiAgIHY3LjQtcmM0ICAgICAgICAgICAiRGF0YSB0aW1lb3V0LCBzdGF0ZSAzIiBvbmNlIGlu
+IDUgb2YgNSBib290cwo+ICAgdjcuNC1yYzQgKyBwYXRjaCAgICJEYXRhIHRpbWVvdXQsIHN0YXRl
+IDMiIG9uY2UgaW4gNSBvZiA1IGJvb3RzCj4gCj4gVHVuaW5nIHN1Y2NlZWRlZCBpbiBhbGwgdGVu
+IChwaGFzZSA1OSwgNjkgb3IgNzApLCAzNiB0byA3MCBtcyBhZnRlcgo+IHRoZSBzd2l0Y2ggdG8g
+MTk4IE1Iei4gVGhlIHdhcm5pbmcgY29tZXMgMC40IHRvIDIuNSBtcyBiZWZvcmUgdGhlCj4gIlN1
+Y2Nlc3NmdWxseSB0dW5lZCIgbGluZSwgYW5kIHRoZXJlIHdlcmUgbm8gb3RoZXIgbW1jIG1lc3Nh
+Z2VzLiBTbwo+IHRoZSBwYXRjaCBkb2VzIG5vdCBjaGFuZ2UgdGhpcyB3YXJuaW5nIGhlcmUuCj4g
+Cj4gVGhlIG1lc3NhZ2UgcG9pbnRzIHRoZSBzYW1lIHdheSBpbiBhbGwgdGVuIGJvb3RzLiBkd19t
+bWMgcHJpbnRzICJEYXRhCj4gdGltZW91dCIgb25seSB3aGVuIHRoZSBkYXRhIGV2ZW50cyBhcmUg
+dGhlIG9uZXMgYmVpbmcgd2F0Y2hlZCwgYW5kCj4gc3RhdGUgMyBpcyBTVEFURV9EQVRBX0JVU1ks
+IHNvIHRoZSByZXF1ZXN0IGlzIHN0aWxsIG9wZW4gYW5kIHdhaXRpbmcKPiBmb3IgZGF0YS1vdmVy
+LiAKCmRydG8gdGltZW91dCwgMTVtcywgaXMgc2FmZSBlbm91Z2ggZm9yIGp1c3Qgb25lIHRpbWUg
+dHVuaW5nLiBTbyB0aGlzCm1hdGNoZXMgd2hhdCB5b3Ugc2F3IGhlcmUsIHRoZSByZXF1ZXN0aW5n
+IHdhcyBzdGlsbCBnb2luZywgdGhlIE1JTlRTVAp3YXMgZW1wdHksIGFuZCB3YXRjaGRvZyBmaXJl
+ZCBvdXQuIFRoZSBzYW1lIGV2ZW50IChhIHR1bmluZyBjb21tYW5kIGlzCmRlY2xhcmVkICJkYXRh
+IHRpbWVvdXQiLCBEUlRPIGlzIHN5bnRoZXNpemVkLCB0aGUgdHJhbnNmZXIgZW5kcykgd2hpbGUK
+aW4gU1RBVEVfREFUQV9CVVNZIHdpdGggYW4gZW1wdHkgTUlOVFNUUyBhbHJlYWR5IGV4aXN0ZWQg
+YmVmb3JlIHRoZQpjZW50cmFsIHdhdGNoZG9nIHNlcmllcy4KClRoZSBvbGQgY29kZSBzeW50aGVz
+aXplZCBEUlRPIG9uIHRoYXQgYnJhbmNoIHNpbGVudGx5IChubyBwcmludCkuIFRoZSAKc2VyaWVz
+IChzdHJpY3RseSBzcGVha2luZywgZWMwZGIzNzEyMzZlIHdoaWNoIG1vdmVkIERUTyBvbnRvIHRo
+ZSBjZW50cmFsCndhdGNoZG9nKSBvbmx5IGFkZGVkIGEgZGV2X3dhcm4sIHNvIGl0IGNoYW5nZWQg
+YSBzaWxlbnQgcmVjb3ZlcnkgaW50byBhCnZpc2libGUgd2FybmluZy4KCnN0YXRpYyB2b2lkIGR3
+X21jaV9kdG9fdGltZXIoc3RydWN0IHRpbWVyX2xpc3QgKnQpCnsKICAgICAgICAgLi4uCgogICAg
+ICAgICBzd2l0Y2ggKGhvc3QtPnN0YXRlKSB7CiAgICAgICAgIGNhc2UgU1RBVEVfU0VORElOR19E
+QVRBOgogICAgICAgICBjYXNlIFNUQVRFX0RBVEFfQlVTWToKICAgICAgICAgICAgICAgICBob3N0
+LT5kYXRhX3N0YXR1cyA9IFNETU1DX0lOVF9EUlRPOwogICAgICAgICAgICAgICAgIHNldF9iaXQo
+RVZFTlRfREFUQV9FUlJPUiwgJmhvc3QtPnBlbmRpbmdfZXZlbnRzKTsKICAgICAgICAgICAgICAg
+ICBzZXRfYml0KEVWRU5UX0RBVEFfQ09NUExFVEUsICZob3N0LT5wZW5kaW5nX2V2ZW50cyk7CiAg
+ICAgICAgICAgICAgICAgcXVldWVfd29yayhzeXN0ZW1fYmhfd3EsICZob3N0LT5iaF93b3JrKTsK
+ICAgICAgICAgICAgICAgICBicmVhazsgLyogPC0gbm8gd2FybmluZzogRFJUTyBzeW50aGVzaXpl
+ZCBzaWxlbnRseSAqLwoKICAgICAgICAgLi4uCn0KClNvIGJhc2NpbGx5LCBJIHN1Z2dlc3QgdG8g
+Y2hhbmdlIHRoaXMgZGV2X3dhcm4gdG8gZGV2X2RiZy4KCgo+IEZyYW5jZXNjbwo+IAoKCl9fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlw
+IG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9s
+aXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
