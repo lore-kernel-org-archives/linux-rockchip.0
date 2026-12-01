@@ -2,61 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C49606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 02:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C981606A684
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 05:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=euLor7AB;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Fgj4cwlf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RgnsVoaH;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Vu+79KR2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:Cc:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VlFzdPySz8YGo450M64mCYr4So8BStr6QE+vIVXETn0=; b=euLor7ABoEvPiAjww0PqruuFIa
-	nHi2eL2RYEFAiLQX6h5YKdA0+ol3cCChjRB0fKZE0dSIi7ffYJBrEpZUW99jRTGYQsk8LZ3QFi7BC
-	BffL7W6KZIdOzTQKT3LAqfc1HE+CD/LUoCDlzE4Nn0JNQE4iSGFWsTlbssOlRzfvB4PT+SbYB7L6p
-	4YwBbDBOwPqNx39C+l4Di3uArxqqb9kKP35wiO1JfTVvowt5r7kL47o7A5kbFGy2bDllK7coXy10u
-	73Y+MROx8KvkRW0wL9jIK4OekHd7N7Sm113dQTr22stouYwfG6JXjTmndLJd1ZX3WzwhhV0rkx7+F
-	xOj1HY5g==;
+	bh=vIIJVdiphJ4ney247Fuk06+R7WDLO3a49N/FWCPDrpc=; b=RgnsVoaHyKrj9yr9cGEt1RWEMB
+	kBVG74ECu5sbMjcQUy7xa55f5xeUQMuPM+KhETNtp66dr12yHRhd665FC5CGJm8NWg8MpWA3pRYGx
+	EDdrkGjP0TKt1xFKZiFNJf5A+97QEZQSZJ9NPwIgt7rB6xw9yvIlLIg2FhX52Uq7iQV+kRUU5s4V9
+	Ijd9ONogSzWBQSmOShXcu4Oq+pDjmcuexgfzfca/2HBCgiIh97XjVZYHXSrXENLRMm49JC/jFWDoY
+	xQbHNnz/8IW3hvhH2/9j2Ookvsh5bP8FLf/6IrbZMzn2HsT9HcNswqv23O2RaLM4+ve40w5dI1yce
+	AcOayk0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaHk-0000000A0L0-264p;
-	Wed, 02 Dec 2026 02:41:32 +0000
-Received: from sender-op-o17.zoho.eu ([136.143.169.17])
+	id 1xYdAK-0000000AJvF-0NIt;
+	Wed, 02 Dec 2026 05:46:04 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYaHi-0000000A0I9-06g9;
-	Wed, 02 Dec 2026 02:41:31 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796179279; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=BXbhA03bnoDsqvisBZ02MR3p+Zf+EhjMG7WxV4RtKBbnBCg+YhKLqUwEKPC4kyv0xTbLBvSMfNOVrEMdy0c61PmDEh3Okhlh0MgSnhBhqJ4EWFVlkqnmeA5El4LbuokNOPFAFcgI1hFNpA4vLaDlIbIYqcInSbrHesYKQeLiRlI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796179279; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5+4jmSXkzMt0Hbvz6cNfAEAO3tyvtUrby5FcGqxcsNw=; 
-	b=CmimQ2i9uGow3N3UZzSTY66L9tWmNWeoBKJH0gJ7pOtbAjY1YP2AH0rHuNozWt3gThPtNWCb9fZn6eHlqcn7m+67pPSA6huDX+NG00J3gAq1n9IampX1O7+dq/CtkbfCxnIwwuI5gsAvqXQCpGCIQyjOX9MM8zQmXk9qS6GTO4Y=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=Fgj4cwlftV9rguQBX6AoN0LnnIm/pW6h2zH+0X37ypbtEu4XYswS08piv35jnE7terJifNwKQrOJnrE80Kyfa5lER2I2rwy/wl95gh6Iambsd6FJfHUNgJKGYCiDykwIe17OKUMtHBBrS29sygG0VJOBrbZJLQq8YRmVsyAmYjk=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=5+4jmSXkzMt0Hbvz6cNfAEAO3tyvtUrby5FcGqxcsNw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796179275929630.7409164126041;
-	Wed, 2 Dec 2026 03:41:15 +0100 (CET)
-Date: Wed, 02 Dec 2026 04:41:14 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Anand Moon <linux.amoon@gmail.com>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, iav@iav.lv
-Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
-Message-ID: <20261202-re-anand-rockchip-rails-test@iav.lv>
-In-Reply-To: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
-References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv> <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com> <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com> <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
+	id 1xYdAG-0000000AJtj-110U;
+	Wed, 02 Dec 2026 05:46:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HGRc7d8VoiT7OrEHE2pPWgGbovDwfa/X+qAH8JJj4dkIpj0FKwM6P2kKd441U81ajBw2j73UeSSA+w7kfUzMFhdPF3pseW+mhWvkxpQ7M87Kbb4P/2pErC2hDQl5UqgPAmmTkihATwIVJFSph3x8ZUgPtY7SKV6ZLI4OQmE0XOU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ol7plAJcLpx2WU+aiAzKlUaEwPewFagX4EfGvfhfYWs=; 
+	b=bnv8doDVh4ejR5mxXaE66tc2uXAavkT95JjfUBwL1ivThn10b7tzFpUm8XqVC/3OuwrQtr2twUwNHLGzcAO8tfAgX4tEKOIW/Y5UQTtSZ5xtuRwfx2qx0y5671swmSWY3r/xvnCbfZgOp/T75WFaWT0vokR6IG4zRGwbtLK0QGo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Vu+79KR2Us9cNh8AglrMdU1m2RTOK87z3tNCoALHcJxkx0G32smyI7nEBYlUukKoL0MpIJHSVD9f4dvFHPOjyGg0LZivOE9of9LB4dI+P5H7wFxeWAhq35tHVE/5SGKZxhHdqXBHKeHbVRkyq5aKyuxcPNgUKe5+c1bXYJiGmrU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ol7plAJcLpx2WU+aiAzKlUaEwPewFagX4EfGvfhfYWs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796190345936512.5197017390485;
+	Tue, 1 Dec 2026 21:45:45 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 01517182056; Tue, 01 Dec 2026 23:16:09 +0100 (CET)
+Date: Tue, 1 Dec 2026 23:16:09 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: aiyengar1990@gmail.com
+Subject: Re: [PATCH v2] phy: rockchip: samsung-hdptx: Power down the lanes on
+ phy_power_off()
+Message-ID: <aw9GDlh41wzRAzso@venus>
+References: <20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_184130_339868_C3309438 
-X-CRM114-Status: UNSURE (   7.88  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_214600_343723_9C9FA10E 
+X-CRM114-Status: GOOD (  25.41  )
+X-Spam-Score: -0.6 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,40 +70,153 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Heiko Stuebner <heiko@sntech.de>, Manivannan Sadhasivam <mani@kernel.org>, Damon Ding <damon.ding@rock-chips.com>, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Philipp Zabel <p.zabel@pengutronix.de>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: multipart/mixed; boundary="===============8627939023557959558=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026, Anand Moon wrote:
-> Could you give this patch a try? My RK3399 dev board is currently broken,
-> so I can't test it myself.
 
-Hi Anand,
+--===============8627939023557959558==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hxklnkn365du6mz5"
+Content-Disposition: inline
 
-Tested on v7.4-rc3 (your base), with ep_gpio renamed to perst_gpio.
 
-Helios64, where vpcie3v3 is switchable: s2idle fails 2 of 2 with the
-diff ("PCIe link training gen1 timeout!", resume_noirq returns -110),
-8 of 9 without it. The JMB585 gets power back while PERST# is still
-asserted and the link does not train. The one failure without the diff
-is a config read abort after resume, which plain rc3 also shows.
+--hxklnkn365du6mz5
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2] phy: rockchip: samsung-hdptx: Power down the lanes on
+ phy_power_off()
+MIME-Version: 1.0
 
-ROCK Pi 4A: vcc3v3_pcie and vcc_0v9 are regulator-always-on, so the
-diff does not cut them; 10 of 11 with it, 11 of 12 without.
+Hi,
 
-The enable counts look balanced already: suspend and resume toggle
-only vpcie0v9. Which failure does the change fix?
+On Mon, Nov 30, 2026 at 10:10:06PM +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> Since the PHY became a clock provider, rk_hdptx_phy_power_off() only
+> drops the usage count, which the consumers of the PHY PLL clock hold
+> too. On RK3588 the VOP holds it while runtime active, so with another
+> output in use the HDMI lanes keep driving the link after HDMI is
+> switched off.
+>=20
+> Disable the lanes directly in rk_hdptx_phy_power_off() and keep the PLL
+> running for the clock consumers. DP mode is unchanged.
 
---
-Igor Velkov <iav@iav.lv>
+Is there any gain from the DP check? It seems sensible to me to just
+always disable the lane in the power_off hook to have simpler code.
+
+Greetings,
+
+-- Sebastian
+
+> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider=
+ support")
+> Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
+m>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+> Tested on an Orange Pi 5 (RK3588S): 102 HDMI off/on transitions over a
+> range of TMDS modes, picture back every time, lanes off (LNTOP_REG0207
+> =3D 0) while off; three suspend-to-idle cycles resumed normally.
+>=20
+> Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+> tested it.
+> ---
+> Changes in v2:
+> - Shorter commit message (Damon); no code change
+> - Collected Reviewed-by tags
+> - Link to v1: https://patch.msgid.link/20261110-hdptx-lanes-pwroff-v1-1-c=
+2f85b7e06a4@gmail.com
+> ---
+>  drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+>=20
+> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/=
+phy/rockchip/phy-rockchip-samsung-hdptx.c
+> index 6879eecc5a9f..751bb503dcfe 100644
+> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> @@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
+>  	return ret;
+>  }
+> =20
+> +static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
+> +{
+> +	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
+> +			   FIELD_PREP(LANE_EN_MASK, 0));
+> +	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
+> +}
+> +
+>  static int rk_hdptx_phy_power_off(struct phy *phy)
+>  {
+>  	struct rk_hdptx_phy *hdptx =3D phy_get_drvdata(phy);
+> =20
+> +	/*
+> +	 * The lanes are owned by the PHY consumer alone, hence shut them
+> +	 * down right away.  The PLL is shared with the clock consumers, so
+> +	 * leave its fate to the usage count.
+> +	 */
+> +	if (phy_get_mode(phy) !=3D PHY_MODE_DP)
+> +		rk_hdptx_lane_disable(hdptx);
+> +
+>  	return rk_hdptx_phy_consumer_put(hdptx, false);
+>  }
+> =20
+>=20
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+>=20
+> Best regards,
+> -- =20
+> Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+>=20
+>=20
+
+--hxklnkn365du6mz5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPRyYACgkQ2O7X88g7
++prIvA/+MvChOQLwtdD9ERZuCCAeSd/uI2B6FkiiqqKnMTaqGBDIW70yS8ZPeSQ7
+bJQ57jr/xhdS4YJ2L4MozVqkqEaB1U2PepkbASfLlpFGlWtTFg2Xaoshz4Kp77Oh
+asxprOFpb3XwP+QZfAeyZ7Hv7LG4vRRXYQf2ZaE5X6KlkBsu83R/1i727pACfN9k
+8GWstz3SOWMoizcmRaz8VD3Tyxd24KByZa/0bfuCTKOnBqKS61KvOZQDRhb1gb3T
+8eqx1PoDwkTkRhsyD9027DbGA7gk3M1wTmvBMh4bss5meR9tVrF2nZvLbGQyQfHu
+zTtwt5uALYYkePOwWPf3WyzHRWNFoStYGhSOzW7M4pHOj/yaYheoJ9Un6swFZcGC
+oOP9bhU7B6apynHZSYb5X4bc8TKUDAuqCYyStgkMUEvWb6lKA2+4QHb7X9WAtwfd
+h/iyWiZW9VXIUFJmfP0bNERJX9viQBiijGaT68gZRFJffE+7EQBaKvUGV2Mpv1b+
+yEcKQeAlFkXB8z4o17Mq+t6YbQETkWwwA3LoxtyQ9H90RL3rKBlqKWX1wxX2sdPr
+pfJYc5ICD0Tod57q7LW0CXStG8CzCuUPrUTawn0SluedV4k/aKPeDm1GYfGIkFEb
+4OnqAGhlWa11F1ht6ETuUiDIB0m+ah4ZJT/FenUlB6XDoW/f1kM=
+=xT3l
+-----END PGP SIGNATURE-----
+
+--hxklnkn365du6mz5--
+
+
+--===============8627939023557959558==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============8627939023557959558==--
+
