@@ -2,105 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DD5606A325
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025E9606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 10:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KF+8M8OY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcFa5UOE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lb4Rdypt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=t84Ugw254SNt4ihuRCPqWfia5a7ZWbbtIaKvgEnWygY=; b=KF+8M8OYLhqOT9c7WevktDhIo4
-	qkKwT3IayRZ1ulGpEuALBdFBT//7pm9bNvoKAUcM1UQcPE5XOOx/OehN+aV3yhTnrn1Ql3GA9Uly2
-	4Bwzvyrf7ecaLUSRVUOP/y1b0S7uN5Biy+WC32VyIFyyZhZtjo4KUwYDjBPGprKRFraab66rm+sNY
-	bCtQjjRKTsNgBtMK3y0vvZp6eKyuAJkXN37Wn2B1rpG8msKifrj7kxJ1ESBoiBwZfM0ca1tJyUK0i
-	It7TVW7jpNHoY/raaY1BgrimxfrVUiXzclHax3Cp6lKM5WVdenA+LlZlsDtF5NDEx5yHtTT/gu0g4
-	Oqud538A==;
+	bh=3pMtqCHviJyLaDGSUqt5M71XPG1SZ8R9sWI/f+sGgB8=; b=lb4RdyptTqPgmftDdhVU/RqTyF
+	LXF0YrfZQVLF1wHNcdVSXFM0KDWS3Lgu2cCZKjTCFyic1ULinnmJB8pWCkvjphD9GPNj2Y6LoFbc1
+	wHYJKyK1pVcsN95cE2YBpPusd8HoEANa8N+ydcoLWbjJ6M0OQ9vaUCgTVbvgi6DCCNV+9GMoQhZCW
+	XJBs5cyipJZZvtmdoyIyt3pQ0Dbdpt3ZYtfPsXW6D5AiVsLwSLaR4mY/Ytzqu7/53kksh2pX0SZ3S
+	qE8XSCk/0kMfy8OVHpmb0MBbyzT1cGNDgpEXvtNyXPFPBFwsMGZCbUS8+oUPG3jyLe/ZSJ3rQa/bi
+	+vxkCM4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL8W-00000007OsT-1Cz0;
-	Tue, 01 Dec 2026 10:31:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL8R-00000007Oqq-3jxJ;
-	Tue, 01 Dec 2026 10:30:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A25334403E;
-	Tue,  1 Dec 2026 10:30:55 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796121055;
-	b=whwXDcQvbtR3y2E8OXBHy3Ccb16evCujyaM3IeDmXVUximY3MNuIg05U52l1u0wl8FYr
-	 bzjoNyiyfKrMi6Qq+KvWxXBsneE8VNcEzqKeYwQclaUe1zXzWWn7vXVQDqrNNalQ9JW6x
-	 JX71q7YXmoo7bBZc0ybC3jVbLx1SPTJLmt9qg99+UrKGrvT+6Ic+md6RysoqRGCM61G8e
-	 3DZW1Zm68lICJQRlgCXwV9VY8g5Rb75wqdnHX+n/sLTZvajJP2WW6pHR3+D6dqlah3pN5
-	 TLGqyFKrJThfoF4OlmoL3FpUHB09Yu8QYtHHjf/mLQxIjFJmUTH2gQQiYdGZJvGWRjw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796121055;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K2+WISazeVm/Pih/tv75pXfZGC3g7n4PocAfladlJoE=;
-	b=WJKiZYzDB+T8A1qdmxoO3pPjzZPk3vy/KeLLfIY+F5fIwoIi4IjjF6XehZOUz/HPusbD
-	 ZzzYoxt0pmQCSIosj1HKKx3n+Rqh0td2xLv125Qx/8YxysrGkVDcPFo2FAFqoJKwk3YYT
-	 VjIDKtmTYWagxeYWwLt2LfXInEBvoesmluNnAtvD/gx0nJYh47t3lUWDcjyPUd8b2UZji
-	 ijy28UnpaMvIDCfQu0vhSHdspid34Wq2cKpRA3aLVnduXULkU+267fommvH7uKWfncLT/
-	 7cFY21m6YXr7FWv7fdzh6s4bqsUYK92yoMhl1cb4CU2wSWojLdEDkUdJy9tdXNH9HDg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xYLC6-00000007Q35-26az;
+	Tue, 01 Dec 2026 10:34:42 +0000
+Received: from mail.8bytes.org ([85.214.250.239])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYLC3-00000007Q29-16J0
+	for linux-rockchip@lists.infradead.org;
+	Tue, 01 Dec 2026 10:34:40 +0000
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 813A51F00893;
-	Tue,  1 Dec 2026 10:30:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121055;
-	bh=K2+WISazeVm/Pih/tv75pXfZGC3g7n4PocAfladlJoE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bcFa5UOEL9iZ1++wa3HWqFAc4SDxnkAgMSwlesilW88hvrRNb+o6vgcapphwWG41n
-	 Ni1mzEbcWuhRhn/4211+iF/qB2NG+z6WnUFwQZd1Jw5NJnAqUWrx+467dIdwn2BxfE
-	 tsSFiJGjWST8xaotdFV5gYIrVbhr0XrkkTSmtjqtJ4MX6MX2BnTCDhXUolacGXVHRO
-	 5MjpW0I65bA00cTM8NkfuiWI/SCvmLENpeW2onf2I9N/2ey8Ik/jeavQUKwsPPax62
-	 gCI1+U/Hh+bu+b0JITgwh6h1lgmW+MTL1R+C7BAkIvzMOnOiUHWNNF8QQnQ4xlozMo
-	 6t0OI9xvILRIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D23E4ED1E;
-	Tue,  1 Dec 2026 10:30:54 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:30:54 +0000
-Subject: [PATCH v2 2/2] media: rkvdec: Stop the VDPU383 core on timeout
+	by mail.8bytes.org (Postfix) with ESMTPSA id 9DFA8240D1F;
+	Tue,  1 Dec 2026 11:34:33 +0100 (CET)
+Date: Tue, 1 Dec 2026 11:34:32 +0100
+From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
+To: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Cc: will@kernel.org, robin.murphy@arm.com, heiko@sntech.de, 
+	iommu@lists.linux.dev, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/rockchip: Fix device reference leak in
+ rk_iommu_of_xlate()
+Message-ID: <aw6ik0vXBxSmpMBO@8bytes.org>
+References: <20261112021845.1867-1-laixiangwu@cmss.chinamobile.com>
+ <20261201074700.1867-1-laixiangwu@cmss.chinamobile.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-rkvdec-wdt-stop-v2-2-0f2662ea15e8@gmail.com>
-References: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
-In-Reply-To: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Alex Kazinsky <a.kazinsky@ideco.ru>, stable@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796121053; l=3069;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=weUMj08AR7XkkWquheXZZtJfiFLwjQv5AhaUv2nCiSI=;
- b=6zRFItsiJlgSiEkKxvQ+TZo0zBnSAnBuja94C4G5Anjm3Pb/g2x7qTX/RjG/Wol4Vg/pTSmjT
- O9TadGmTE7qCmLpPEX5GjmMAgleWvflZmZ/7xTSKxwDQE5s5bXTkoyt
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Disposition: inline
+In-Reply-To: <20261201074700.1867-1-laixiangwu@cmss.chinamobile.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_023439_444824_D5BE7821 
+X-CRM114-Status: UNSURE (   6.99  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,100 +62,22 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Tue, Dec 01, 2026 at 03:47:47PM +0800, Xiangwu Lai wrote:
+> A gentle ping on this patch, sent three weeks ago on Nov 12:
 
-The watchdog's RK3399 register write does not stop a VDPU383 core
-either. Use the IP reset, as the Rockchip BSP does, then reprogram the
-IOMMU, which the reset leaves in bypass. No reset line pulse: on RK3576
-the DT lines are the BIU resets.
+The patch does not even apply to 7.4-rc4. Please fix it up and re-submit.
 
-Compile-tested only.
-
-Fixes: fde24907570d ("media: rkvdec: Add H264 support for the VDPU383 variant")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- .../platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h   |  4 ++++
- drivers/media/platform/rockchip/rkvdec/rkvdec.c      | 20 +++++++++++++++++++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
-index da46f8601fcce..bd742af9d6f38 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
-@@ -33,6 +33,9 @@
- #define VDPU383_LINK_DEC_ENABLE		0x40
- #define VDPU383_DEC_E_BIT		BIT(0)
- 
-+#define VDPU383_LINK_IP_RESET		0x044
-+#define VDPU383_IP_RESET_EN		BIT(0)
-+
- #define VDPU383_LINK_INT_EN		0x048
- #define VDPU383_INT_EN_IRQ		BIT(0)
- #define VDPU383_INT_EN_LINE_IRQ		BIT(1)
-@@ -40,6 +43,7 @@
- #define VDPU383_LINK_STA_INT		0x04c
- #define VDPU383_STA_INT_DEC_RDY_STA	BIT(0)
- #define VDPU383_STA_INT_SOFTRESET_RDY	(BIT(10) | BIT(11))
-+#define VDPU383_STA_INT_IP_RESET_RDY	BIT(11)
- #define VDPU383_STA_INT_ALL		0x3ff
- 
- /* Reference read cache, in the "cache" register region */
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index 3d40f5f059c33..d6cc88a79f70c 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1667,6 +1667,24 @@ static void vdpu381_stop(struct rkvdec_dev *rkvdec)
- 	rkvdec_iommu_restore(rkvdec);
- }
- 
-+static void vdpu383_stop(struct rkvdec_dev *rkvdec)
-+{
-+	void __iomem *link = rkvdec->link;
-+	u32 status;
-+
-+	writel(FIELD_PREP_WM16(VDPU383_INT_EN_IRQ | VDPU383_INT_EN_LINE_IRQ, 0),
-+	       link + VDPU383_LINK_INT_EN);
-+	writel(VDPU383_IP_RESET_EN, link + VDPU383_LINK_IP_RESET);
-+	if (readl_poll_timeout_atomic(link + VDPU383_LINK_STA_INT, status,
-+				      status & VDPU383_STA_INT_IP_RESET_RDY,
-+				      1, 200))
-+		dev_warn(rkvdec->dev, "IP reset failed\n");
-+	writel(FIELD_PREP_WM16(VDPU383_STA_INT_ALL | VDPU383_STA_INT_SOFTRESET_RDY, 0),
-+	       link + VDPU383_LINK_STA_INT);
-+
-+	rkvdec_iommu_restore(rkvdec);
-+}
-+
- static void rkvdec_watchdog_func(struct work_struct *work)
- {
- 	struct rkvdec_dev *rkvdec;
-@@ -1802,7 +1820,7 @@ static const struct rcb_size_info vdpu383_rcb_sizes[] = {
- 
- static const struct rkvdec_variant_ops vdpu383_variant_ops = {
- 	.irq_handler = vdpu383_irq_handler,
--	.stop = rk3399_stop,
-+	.stop = vdpu383_stop,
- 	.colmv_size = vdpu383_colmv_size,
- 	.flatten_matrices = vdpu383_flatten_matrices,
- 	.config_cache = rkvdec_vdpu383_config_cache,
-
--- 
-2.55.0
-
-
+-Joerg
 
 _______________________________________________
 Linux-rockchip mailing list
