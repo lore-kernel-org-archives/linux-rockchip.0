@@ -2,110 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEB2606A320
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0035606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 22:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PEO8Fglf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mg+6NL/K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JkD1pIqq;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=itTgwShc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0LgHkkWGxa267AvateihKMvUG8YOAPqVMWyuzqkb1B4=; b=PEO8Fglf+FtdWVJFqpez5dhnoj
-	PiX92I3H0xyKbad/Ssv9oI9PyNdGl4iC0s1S4gpwgr9JuEeA7iF97IElht0OvYjgijUe3Cn0+31A9
-	2NipzaIj37fcU3xXlUGjhU60qVWx64Fc5EJ4Kz57hgcSWsKJ3E/6IwNdJGwu7E1iut4TgLE6SnbQs
-	vn0O1ABam1SfXYz6lDYAhz99j1NhhIwF65FnahjjicOm2wRBamufbtsKNbcpfDbIsyzKKdhjHDwh0
-	w8rESowvFduvjEcxjyBQheLbgK+km9InLiuh8gnnvBG8zwsUpPwyuLq8vmQoYJBdMVycolCvJVk/3
-	tUE5e0QA==;
+	bh=8j7OgRD6otovSr8d5XbI+bI5JF/nPpVbUg6Idx5nq4A=; b=JkD1pIqqZSGHXXhnuJ6d2eWqIX
+	xOkCxP1LSN/zzvrb9X3+v8xtyugQ361W48tC9ncjAL+fyYuFnbXJc6FH/ZSfiytLuXodgKLBLREdE
+	+D/O7o1hMfIi4RnlwyKedYhEV5EK6QSAnjHzEs8Gr4OAZJb9t5DMu44S+b94Lzg7Y1e/SUFbwvcrZ
+	FFXZDtpSYiDVXwvkIDWCNY3VMCXouFHS9etYRhJVLMwHEQ32+2qy+7Usmxx34j5XrbJT/Pc/QZSTV
+	XA7U69jZp/rV6/bF6js96sHR6+bavf+DjI2WuB6zu1jNOPoq6UZ3yPHUxT6xQgYDLlpIurVenArcO
+	CPBa07wA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSO-00000009D22-1Voh;
-	Tue, 01 Dec 2026 19:24:04 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYWZ7-00000009Zha-1Kyn;
+	Tue, 01 Dec 2026 22:43:13 +0000
+Received: from mout-p-101.mailbox.org ([2001:67c:2050:0:465::101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSK-00000009Cuv-3jSm;
-	Tue, 01 Dec 2026 19:24:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 42FC2600DA;
-	Tue,  1 Dec 2026 19:24:00 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153039;
-	b=XHZ7cLrZTzUkrlnlxkGHGQk82iXGUrBSGlqfVOecAyUlmvmhfFmWyTqyiP09ND8HOrYV
-	 CmwJku0EOw9rCwdycsw22XDYnlP2j/ta1FFodjsvcVaPZBqj3y4VX87ezb8jSEuE2/mpx
-	 Z/2h8gi3SizrxCuC1k9xhvTHGPKbfbhb48wpYVITIrbjz7gyZoUV+dVDOyUBqZ3pBSs9k
-	 MudrutymuT5YOj2yXNeFDu6YU09jv4pE94cLLDa2GwJJoJ9YDCBr70CG+eNhb+AwV//ru
-	 YiWEUoYSCdsqfeN0/2dasOVOlRk2B31OtaW5DiSzM/EWdZamEPD28dsOSEMdilxY1Qw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153039;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=U3kOA7P+/6/w7tsQ3jWuCUIrC3raA6HoVX1ZAJdkLkw=;
-	b=3CBuWfS4/quYJbGfqxgN8xIv7reGmC7PIWWNiZrL6XTtw2knQj2HZBfL6S4EE3jmF/c5
-	 m/dDC184rvV5QInPIih3TGxt68BqJuxZz5YPxKeTHKR/rOfpAsRSEYOm6oTS0gGB6rSvU
-	 HWNFdO3jQMKjEWYRr8w3afo8NgZfbVj2cw6DmOivSiKoKG70NqGuXVM7cChw+bv+JiTp7
-	 cUg6jbvQDmScxRRJhjGejtbuWxjZRg81t4CxC4A5sXvb9f4hIoCfqV69BdfE50dCr7q/1
-	 wpD0EWKG4K89gfnqEc3iIaW3RX30Jq19BpLaW0ZIX2wK7sBG2uzCx6X9NWYyYPc+GBg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xYWZ3-00000009Zgj-2c8z;
+	Tue, 01 Dec 2026 22:43:11 +0000
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78DE31F00893;
-	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153039;
-	bh=U3kOA7P+/6/w7tsQ3jWuCUIrC3raA6HoVX1ZAJdkLkw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mg+6NL/KlL+320E4Lqwa33+kMitXLLhvOHfkuzsAdIDshxekGorNqKAXZVz11i9mY
-	 XMRCBZN5zSbfybNqcvru9+fj+UyPPOvK07YhfsAmZJdegadyyXeVG5VkkYxked64Jy
-	 66JVa2ZvwVhGsX7PCRgbQC3hGf9ErcB+smfGH/IeKLjRocSw3dTYLpLfRybobqcPXO
-	 +7VGHT8ciXNVulOBw3xkCpWAlG6CqApSf6Dwsk2Sb4x27GGMpFFl12ACZU0xlPopFp
-	 gwdBbd3BuzJm9c+DZFq/JndVTxwMhovJFbWBjpeC1xNAKSF7I5/tjWIE9ezfVlfRUx
-	 ljcwyveVIGEbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1D4104EFEE;
-	Tue,  1 Dec 2026 19:23:39 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:23:37 +0400
-Subject: [PATCH 6/6] ASoC: tegra: tegra210_ahub: Depopulate child devices
- on remove
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfGBF5gvtz8vQV;
+	Tue, 01 Dec 2026 23:43:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796164981;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=907Ih+vsCAS1ABVWULwEE5Q+e23d05p0iE5yVc1rMCo=;
+	b=itTgwShcpMvf2mfxw39qvFS+dIx5tKYSdObu+9FyA+nicbyv+oYZh2NH8fL08C4478Mmnb
+	jT9REklA28X/LZJvAQPo2swp2DpKtEmjvxy20MjxcOFv9BMMal9C42r8EXW3FwlzS2WiB9
+	ZpXVnxfUPsfMUDy5K0zQ8+a8vXqjsFIkzhmFAd0W+MmYkBjHxXKE4TUc7zAb7S8YO5SZlo
+	7fUNwVskiQPEu6lJSLUV63YYGt4wNYgzlI/OYMUEbpIuETCYWhr1R/5A/M2tEkaI2iB1TM
+	6Y0WfFU1D6JFkOgSHz/DBreXJudJHqVZfdKzed0FgT3uxEgCdwWLoIqTMNTnPg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Subject: Re: [PATCH] drm/rockchip: vop2: Reset the AXI master in vop2_enable()
+Date: Tue,  1 Dec 2026 23:42:35 +0100
+Message-ID: <20261201224240.28157-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <4476d230-aad2-4514-88cc-77535b2e04b2@rock-chips.com>
+References: <20261125204511.2867433-1-me@timsurber.de> <4476d230-aad2-4514-88cc-77535b2e04b2@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-s2p-asoc-misc-v1-6-eda774714731@mbzuai.ac.ae>
-References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
-To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Sugar Zhang <sugar.zhang@rock-chips.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Sameer Pujar <spujar@nvidia.com>, 
- Liam Girdwood <lgirdwood@gmail.com>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-tegra@vger.kernel.org, 
- Wentao Liang <vulab@iscas.ac.cn>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1155;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=iA4YA0pKxbh5rWl/LeH8lKaKzFYryvw/KhPJB3Y8phs=;
- b=S5rWaQZWSr4GkEC4ZS4/TP0npSlGp1mQY2oxY2C2KBTfWrpGqKwEpMLQzEsp48fOZol1PZ19i
- G5hsZcinXXMD50ThZfZR6nLtm1OIBbMAN3qbfw83ggWHlH8w2TKyZLS
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Rspamd-Queue-Id: 4jfGBF5gvtz8vQV
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_144310_136417_07E4C4B6 
+X-CRM114-Status: UNSURE (   7.84  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,52 +74,36 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
+Cc: Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, Tim Surber <me@timsurber.de>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Andy Yan <andyshrk@163.com>, Daniel Stone <daniel@fooishbar.org>, Sandy Huang <hjc@rock-chips.com>, linux-rockchip@lists.infradead.org, Maxime Ripard <mripard@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Andy Yan <andy.yan@rock-chips.com>, kernel@collabora.com, David Airlie <airlied@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Hi Chaoyi,
 
-tegra_ahub_probe() creates the AHUB child devices with
-of_platform_populate(), but tegra_ahub_remove() only disables runtime
-PM. The children stay registered and bound to their drivers after the
-AHUB driver is unbound. They also keep using the AHUB as their parent
-while its runtime PM is disabled, and a later probe of the AHUB does
-not create them again.
+On 11/26/26 03:15, Chaoyi Chen wrote:
+> On 11/26/2026 4:45 AM, Tim Surber wrote:
+>>  static void vop2_disable(struct vop2 *vop2)
+>>  {
+>> -	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+>> -
+>>  	rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
+>
+> This looks great. But what happens if you place
+> vop2_reset_assert_deassert() after rockchip_drm_dma_detach_device()?
 
-Call of_platform_depopulate() in tegra_ahub_remove() before runtime PM
-of the AHUB device is disabled, as tegra30_ahub does.
+That works as well. 
 
-Fixes: 16e1bcc2caf4 ("ASoC: tegra: Add Tegra210 based AHUB driver")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
- sound/soc/tegra/tegra210_ahub.c | 1 +
- 1 file changed, 1 insertion(+)
+Would you prefer it this way?
 
-diff --git a/sound/soc/tegra/tegra210_ahub.c b/sound/soc/tegra/tegra210_ahub.c
-index 3deaa599f53a..c2fffdf5e0ce 100644
---- a/sound/soc/tegra/tegra210_ahub.c
-+++ b/sound/soc/tegra/tegra210_ahub.c
-@@ -2654,6 +2654,7 @@ static int tegra_ahub_probe(struct platform_device *pdev)
- 
- static void tegra_ahub_remove(struct platform_device *pdev)
- {
-+	of_platform_depopulate(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
- }
- 
-
--- 
-Git-157)
-
-
+Best regards,
+Tim
 
 _______________________________________________
 Linux-rockchip mailing list
