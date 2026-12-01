@@ -2,60 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939E6606A320
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 02:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB7E606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 03:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oiqXvywc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=dhQav7US
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ow9lEP5H;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jcofFuiP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ts2T5kykeCvBICXgKb8yznuXzytZA8QkuQs9/E79hc8=; b=oiqXvywcFMngJOcVz2yLHKZV+7
-	BRprqzWbnrsAABVuby1sIg34WIcjZU5emcGWPGbahKFzVk8vd4T479HAtTxhhyaPgths0Yyq2mYXF
-	7DoQY2bddotLMR3ah62K6TEDjwC3/0Bv6CEF0AcJYR3wXumJIGPb26W1h3/ZHGWz4XYOwziC6KIcX
-	WQSiuQ0m8HBcJJx1GDSGUcssXxuD+GCqwLhwnare3gHAiHCqxX84JH+sj6NmzxugyvvbWUez3ebnb
-	oNL8/XoQiSwg7GuQq90kpdgHbg/c8QtvKMHa93IDzNC4IAT54vREMKbzhBVOR2PL5nRqwyt+VZxEl
-	tQ6O10fg==;
+	bh=98TfVu2lF0KplfZia7BWZEH0dcJCrDpLB6p8WHcbTKI=; b=ow9lEP5HbhG7l7KN/1wjFOwwgI
+	Waf2xhFwppjGLNgAknSwRUo9Mg4O8pmcQYbY98h8LodiX6taspZ82nEZmzZdQTaA+nwh24tkik3GI
+	J6V5bGwr19auWB9cEyGqhpydzzWN7vQuLxVsfxfayOO9Kc99GHXKcmNhACYtzr+jTRxLwx5eScWa2
+	92QnH7x6vLnXK9PQ4wX+C36MH+Ar5Fzzk5B3esl2NVkNXR1wyK6l2GaOXLmplKNzaHZ72j6KoOJwB
+	GyuvCJ6yH+fVwdu5atHwODXAkoVwzS9mCMmSs84cEP5VEIv8d7i5h6ecOC4dNl15WSqypyT+UEh1l
+	8BJBQ94Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDZl-00000006JYR-3VXU;
-	Tue, 01 Dec 2026 02:26:37 +0000
-Received: from sender-op-o17.zoho.eu ([136.143.169.17])
+	id 1xYEMb-00000006Qsh-0ElZ;
+	Tue, 01 Dec 2026 03:17:05 +0000
+Received: from mail-m118112.qiye.163.com ([115.236.118.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDZY-00000006JUE-2b15;
-	Tue, 01 Dec 2026 02:26:26 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796091978; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=PFzVzEHDflOfGqPZadOeCAQdl9FM1VFsLZsC2EiqD7QCy5AAM7v9kTTOuUeZtKLg+9TQ4odfTiK19SA8t69xpmzwc3G5dsiZPwRrJKIVGPYLaxxW6XECekRnSUCG/XDOSCdTwb8oTWZaixnZk0VtBoFXPU6dPHzkPw8UmpK4wbA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796091978; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=2PewWsb8hatbBr1t7cHZqtbLDJGjUM4cS0yy/9kij54=; 
-	b=Uk96LWv0VmAOiWsq5OsulQp/PTtB7umpU2sZ8eF5rswZW9I/TowpVd2uCTs0Dn5A16Ul4vkFtaFIs3XNkdLZy6AqHAMEuUI86VN2kQB9KWtZaqy2Dtl7t5W4TROv+TVN0g+U2QQuoU6kbJdwuZT70+o37Ew/IZl61c0IBb8d+Wg=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=dhQav7USPHmtum38HgN08cGyzUKJNoFHNCGmpl7Dc4c09fGEri6GlINv5n0/ngkwHqckIHE1fWZ2iotSqbGJe6LfBJeHnbiTFdLZ8cgRafJ60anPCb4s4Y0OCWEJGDnOdugAcqdPn71Gpt0AkDCVG/fORnB5KdRBmg9crRCWFvs=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=2PewWsb8hatbBr1t7cHZqtbLDJGjUM4cS0yy/9kij54=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796091977697495.742800409889;
-	Tue, 1 Dec 2026 03:26:17 +0100 (CET)
-Date: Tue, 01 Dec 2026 02:26:16 +0000
-From: Igor Velkov <iav@iav.lv>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card
-Message-ID: <20261201-ping-m1-sdr104-1@iav.lv>
-In-Reply-To: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
-References: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
+	id 1xYEMV-00000006QqO-1HF8;
+	Tue, 01 Dec 2026 03:17:03 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 569ad8610;
+	Tue, 1 Dec 2026 11:11:42 +0800 (GMT+08:00)
+Message-ID: <2148a630-6aec-40ee-9c82-3541c65e87bc@rock-chips.com>
+Date: Tue, 1 Dec 2026 11:11:27 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+ <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+ <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+ <20261130020431.487169-1-gahing@gahingwoo.com>
+ <9FA73405-B940-488F-8070-8243C3FC012A@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <9FA73405-B940-488F-8070-8243C3FC012A@gmail.com>
+X-HM-Tid: 0aa22f9633ae03a7kunmf9812cd5147b414
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHhlDVkgdHRgaHU9IGElPTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=jcofFuiPDcv2yLvJ29jWtBwCR1PDbUO25MgKiU7cx0cpARCiI1OzM5K6Kf/UB2wWzSSmngOT/L7y3aYcmmv3WrcgGjvK15d3JncMjNgRYcuhb2NNIWBgw2KFNpeJbHqxDMp6m45wcRkxqtL39+wq+CIM5IcD4oZNkKAiNxWIvs4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=GcXr+P6LcF8GiCLSeoBiMmrUrbciqzxNICyL1SulK5U=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_182624_927613_6037E160 
-X-CRM114-Status: UNSURE (   4.33  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_191700_908431_FF641AC3 
+X-CRM114-Status: GOOD (  31.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -66,23 +71,102 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: dri-devel@lists.freedesktop.org, Heiko Stuebner <heiko@sntech.de>, iommu@lists.linux.dev, Will Deacon <will@kernel.org>, Joerg Roedel <joro@8bytes.org>, Andy Yan <andyshrk@163.com>, Lucas Tanure <tanure@linux.com>, Sandy Huang <hjc@rock-chips.com>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, Jagan Teki <jagan@amarulasolutions.com>, Robin Murphy <robin.murphy@arm.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Heiko,
+Hi Francesco,
 
-Gentle ping. v2 keeps sd-uhs-sdr50 and adds sd-uhs-sdr104, as you
-suggested on v1.
+On 11/30/2026 7:13 PM, Francesco Saverio Pavone wrote:
+> Hi Chaoyi, Jiaxing,
+> 
+> Chaoyi wrote:
+>> Why not just use iommu_map() to establish a 1:1 mapping?
+> 
+> I tried that on the ROCK 5B+ with v7.4-rc4. It gets rid of the errors
+> here, but it takes two mappings.
+> 
+> The stall timeouts at 0.23 s come before the DRM driver has a domain.
+> The VOP is in the default DMA domain by then. So there are two changes:
+> 
+> 1. rockchip-iommu: .get_resv_regions = iommu_dma_get_resv_regions, so
+>    the core maps into the default domain a reserved-memory region that
+>    the VOP points at with memory-region and that names the VOP in
+>    iommu-addresses;
+> 2. rockchip_drm_init_iommu(): map the same direct regions 1:1 in the
+>    DRM domain and reserve them in the drm_mm, before the first attach.
+> 
 
-Thanks,
-Igor
+The rockchip drm use its private domain, and when you enable the vop,
+rockchip_drm_dma_attach_device() will make vop iommu switch to its 
+private domain and then enable the iommu.
+
+The client off/on here essentially advances/delays the timing of DRM's
+first commit, so in my view it is of little significance.
+
+I think you could send three patches:
+
+1. Add .get_resv_regions to rockchip-iommu
+2. Add memory-region to the VOP binding
+3. Reserve the memory-region in rockchip_drm_init_iommu()
+
+> To test them I added a node for the EDK2 buffer to the board DTS by
+> hand (0xe6810000, 2560x1440x4). Boots with rk_iommu errors:
+> 
+>                              fbdev client off   fbdev client on
+>  plain v7.4-rc4              10 of 10           -
+>  1+2, node removed           7 of 8             -
+>  1 only, node                0 of 2             2 of 2
+>  1+2, node                   0 of 6             0 of 2
+> 
+> "Client off" is drm_client_lib.active=, where the first modeset is the
+> compositor's. With the client on and only patch 1, the timeouts at
+> 0.23 s are gone, but the VOP faults on the firmware buffer at the fbdev
+> modeset, 0.39 to 0.40 s:
+> 
+>  rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
+> 
+> and again at 14 to 15 s, together with the two timeouts. So the second
+> mapping is needed, and the window is still being read long after the
+> first modeset. I have not looked at why patch 1 alone is enough with
+> the client off, and I do not know why one of the eight boots without
+> the node was clean. With the node and both patches the picture stayed
+> on the TV through the boot, with no black screen.
+> 
+> Jiaxing wrote:
+>> On EFI boots the address would have to come from screen_info
+> 
+> As far as I can tell there is none to read on this board. It boots
+> EDK2, then GRUB with a DTB loaded by GRUB, and no efifb or simpledrm
+> comes up, with the TV on or off. I have not found out why. So here the
+> node would have to be written by the firmware, and I only know the
+> address for this one mode.
+> 
+>> the 1:1 mapping has to outlive the initial modeset
+> 
+> I keep it until the domain is freed.
+> 
+> Still open: the VOP bindings do not allow memory-region; with
+> IOMMU_DMA=n (32-bit ARM) both changes do nothing; and only the first
+> VOP is asked for its regions, which is wrong for RK3399. If this is the
+> direction you want, I can fix those and send the two as an RFC with a
+> binding patch. I have not tested with the clk sync_state series.
+> 
+> The two patches were written with Claude (Anthropic). I ran the boots
+> above on my board and checked the logs quoted here.
+> 
+> Francesco
+
+-- 
+Best, 
+Chaoyi
 
 _______________________________________________
 Linux-rockchip mailing list
