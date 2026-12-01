@@ -2,65 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58749606A320
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 14:22:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FF0606A325
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 14:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HH8KvKvN;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aiXaryYX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vh2Xpjca
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lHyKG2lWlxibsDPELZY1kvhw59PUTA7+3dZXAlO68Hg=; b=HH8KvKvNbg4n+9kAAGPVHqdo1u
-	rCeuyvoQy5bAS7XOlAqW9U8q2N4VYm+lSRHOQ+SoYy2tIDrMMF4kYeqceuE6bBMEx0bb+GSNYlase
-	uzNDvt1PpmYmIlF+5OuPpngW1u18HUCOnS4SlY1MbEe9OB1sAtfGdR4zXxxrgNNq46xiAWRFHbJ9W
-	lroOk0UZzJJyjlXDcdzBwJOrYnt5ZfQ4AeT75QKAH+OCxynMa7KHA77knTLgvbl/iMfNZ63WvjI7v
-	H663rWF/rCQsbEM493ZerkY9mRj3N6iLX2X+rtmG9I2B18GWWzh5KLSwsTjoczu6HmFnehkulzHMZ
-	fg8t/PsQ==;
+	bh=8J05Xqs49Kf6nV5EOp3GS1CSenQY2zN9wTPAM8kuLO0=; b=Vh2XpjcaLNQgirI6ztFk/x/Hc2
+	Yh21ssnTaf2uI9W6JwKxoryx5kY5oMN/aho8NIo2zD+IxRWqxIQZn2hG+sVXhi5KhnfGiyl8JSv1Q
+	tsWAB4Q7EW7lwg5ZZ0esCEdb5IQT4sJ2vFoRmdB37CvYHCfcTR4mNArISYT7OvPTmIFGQL09HrZAi
+	ssjbKFs6veWeLZOAmng0YFP5NKzkrY/pErsTCwwsLEzYbpgU3d0xBclkvZLxmVNgTkXrvKgE9Kz5v
+	lO2tHfzeGqUIh8rusDlAJ0w6cGXfD6o8fL381TVNjIi+l9vC+K7yppEyIt56XcTKvyb9rQOdcgvdq
+	AfsYg0NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk7-00000008Na1-0dv7;
-	Tue, 01 Dec 2026 14:22:03 +0000
-Received: from sender6-pp-f112.zoho.com ([165.173.180.112])
+	id 1xYP6f-00000008Q2x-0xNE;
+	Tue, 01 Dec 2026 14:45:21 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk3-00000008NYV-3s7G;
-	Tue, 01 Dec 2026 14:22:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796134906; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=eULF8TfWCcwAAY00EZwyhDZnUOqb33kUpbZH9iiseylJb7KuXzF/SXwf9c7pblyW+AhEuAkmc8GX4MDVn3/XC2KXGMGYNG/r2wvORbJWoeIOAoT8lXlDa1twFl9fjua0UWGMMLVK/vkm9yjnlWhUEAz4l1gJT7PIoWbEw70vk5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796134906; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; 
-	b=hTwznx5jrmmk31xlegS0JISX8sjVBMtibjfPzInu3spGB8Wl0NGOubkFPgirtNKVC1cKO/enVtBOYIidNwqFF51bnNlvWcvLadxFNI5q3er13+tR6rRjvuR1Q2hjHpAn1ZAlW8a5fGDCm48G9fCoiGnT2zjnVwVal6Rs9mFuP6I=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=aiXaryYXedDgwexJneUayA/EqjVFdFgpMw3UR8vNtxJNONJSwTY+h8ogz2ew///FUXkguMlIYNtm1XurZDX2YmyyPIP2pbZ0ejmOlKUSMO8ih5T9YkMCobvXJC9Vr6HEcIH4Sajad/FPesKiTwynRhDvaQqBoDeH+tE4Z4RHEGk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796134903460646.647221506776;
-	Tue, 1 Dec 2026 06:21:43 -0800 (PST)
-Message-ID: <11bf1e03-1856-4fd6-8378-4423d2ad4337@collabora.com>
-Date: Tue, 1 Dec 2026 15:21:39 +0100
+	id 1xYP6b-00000008Q2Q-2ntk;
+	Tue, 01 Dec 2026 14:45:19 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xYP6L-0000000019m-0Dvk;
+	Tue, 01 Dec 2026 14:45:01 +0000
+Date: Tue, 1 Dec 2026 14:44:57 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>
+Cc: Paul Kocialkowski <paulk@sys-base.io>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Gerald Loacker <gerald.loacker@wolfvision.net>,
+	Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
+ for the RV1126
+Message-ID: <aw7daSLpIzp5eKtc@makrotopia.org>
+References: <cover.1794666330.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
-To: Pengpeng Hou <hppiscas@163.com>, vkoul@kernel.org
-Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
- linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261130131402.81012-1-hppiscas@163.com>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261130131402.81012-1-hppiscas@163.com>
-X-ZohoMailClient: External
+Content-Disposition: inline
+In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_062200_022082_BE8C6E72 
-X-CRM114-Status: GOOD (  16.01  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_064517_919966_297449C7 
+X-CRM114-Status: GOOD (  14.68  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,70 +80,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pengpeng,
+Hi Nicolas, Detlev,
 
-Thanks for your patch.
+A follow-up on question 3 of this RFC, after reading the VEPU510
+thread [1] again. There the deciding criterion was memory protection:
+an encoder that can confine its DMA through an IOMMU gets the
+DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
+interface is for hardware that cannot. RKVENC v1 has its own IOMMU
+(two MMU instances, venc_mmu in patch 5/6), so by that criterion it
+belongs on your side, not under a V4L2 interface. My cover letter did
+not take that into account. So, more precisely than question 3:
 
-On 11/30/26 14:14, Pengpeng Hou wrote:
-> phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
-> select REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
+1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
+   scope for the DRM and Vulkan Video work, or is that limited to the
+   VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
 
-Please add
-Cc: stable@vger.kernel.org
-here and make sure that you send the patch to the stable address :-)
+2. If it is in scope: is there a branch or a description of the
+   kernel interface I could start from? The RV1126 back end (register
+   image builder, recovery, devfreq and cooling) would carry over, and
+   I would rather contribute it there than build a V4L2 driver you
+   would then have to retire. One practical point for that path: the
+   RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
+   OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
+   Vulkan Video device in Mesa something you expect to be practical on
+   such targets?
 
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+3. If it is not in scope: would a V4L2 driver be acceptable for it?
+   Paul's stateless encoder series needs a second implementation from
+   another vendor [2], and RKVENC v1 would be one; I have offered it to
+   him in that thread [3]. Your concern in [1] was that an exposed API
+   cannot be transitioned later. Without DRM work planned for this
+   block, the V4L2 driver would be its only interface, not an interim
+   one.
 
-Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+On the rest of the RFC: the Sashiko findings and the Media CI checks
+are being worked through, the bitstream overflow handling in
+particular. Question 5 is settled: I have an RK3568 board and will
+test the vepu540 variant before the next version. The next version
+waits for your answer here, since it decides its shape.
 
-Best regards,
-Michael
+Dustin, thanks for testing this on the Comet. Noted that your
+Tested-by covers H.264 only.
 
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
-> 
->  drivers/phy/rockchip/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
-> index 39759bb..0b9be5a 100644
-> --- a/drivers/phy/rockchip/Kconfig
-> +++ b/drivers/phy/rockchip/Kconfig
-> @@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
->  	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
->  	select GENERIC_PHY
->  	select GENERIC_PHY_MIPI_DPHY
-> +	select REGMAP_MMIO
->  	help
->  	  Enable this to support the Rockchip MIPI DCPHY with
->  	  Samsung IP block.
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
-> 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+Cheers,
 
+
+Daniel
+
+[1] https://lore.kernel.org/all/082e1141c38205222a91abf13b1a97d9a00e117a.camel@collabora.com/
+[2] https://lore.kernel.org/all/48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com/
+[3] https://lore.kernel.org/all/aw7atQdQEvg-I5Zc@makrotopia.org/
 
 _______________________________________________
 Linux-rockchip mailing list
