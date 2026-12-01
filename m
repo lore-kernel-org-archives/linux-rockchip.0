@@ -2,103 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A28606A682
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 13:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894FB606A33B
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 13:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5BAsL8FE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9FRwb3e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XdA1hpbJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ+P4ohR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Pgz7hrwCXC1U/33y1ISTKGdRf+9J9wFLvqlIIsyTXcw=; b=5BAsL8FEf2C9VBIWLDZiOhp2kz
-	t1wBBvN2uwVVot8GXWssdNWVxUvVYtfbyrxezLUvTqx9mxz1cJBm0gUvP386DtVj2604YaZKsz9f1
-	0OkfhPcNSi4pndlWSJFDF7dvEsWJmdiXkslkVKTAZ6yq6mL+Minj92iZueuO7Xx9yF6wgOrm6X01q
-	61G+UumalpptNpot7sjKuz6sf8Sc/sJLRdzsS+l86tNzUUROi0/+stkUQ1bnJlDmrtrWbCcGlGccQ
-	VnhEaX1NbDKCUE38CN2igmt0tjx7ANobdFHKItDe8rikWG5XXliOl6AR23zNJwjrqEOXd3MgYyRWN
-	9OfG+6Sg==;
+	bh=2fG8CGpZKDRHx6sqHccE/HWHXLx/25rYHeufpCh405o=; b=XdA1hpbJY6trCJ847o9jsP38Cn
+	EffgmhEzcVNxri2MDxgPoJQRBCJ1Ig8OzyIyHgBWaPjjeElXNZXOk++17HUw2jGnsdjMe0ExljAf4
+	nxxdsMBKRG9chLW4HOqq9GvnwGad+SnPyge6zjiwVz3HZUXwJ/EFE7UMYSUNL5EPImk2kxVkDo5f4
+	sgtJGQ74l2hi/LIqZf1NjZdES3Bd3+BXG2JJAXvju27PMabN3M+K5BTXqws9+Emf4DjXp+fHObvrC
+	SukeR+yl9VieUac/LYkyRKEdpLrHbtszAOqWGFxBap8GuzhhuJTtkVk5qTKtlOtplsZ1eCL2l6NaN
+	3wZ40Trw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlt-00000008Dhm-39op;
-	Tue, 01 Dec 2026 13:19:49 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYNlw-00000008DlD-1q5S;
+	Tue, 01 Dec 2026 13:19:52 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlr-00000008DfP-1HAv;
-	Tue, 01 Dec 2026 13:19:48 +0000
+	id 1xYNlu-00000008DiK-2rwX;
+	Tue, 01 Dec 2026 13:19:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 13F72403C2;
-	Tue,  1 Dec 2026 13:19:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DBD4C62401;
+	Tue,  1 Dec 2026 13:19:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796131186;
-	b=lo1BK1y1ZevOt4ASZDtthpX2INpYii4vpawTcg1r/iYyPWengCAhy+ibkZHMdIDH/Yz9
-	 oydpL7frl+Kq8VmoKYQtgtcuLcbdqNd9x8TvNJc0vbD72v+FigSc9SjtCn1qeamoGfk43
-	 lKPSYAXNGqYPw/w0qTgDHwkoQNvMK3ZSHXyL1JiOLXFVXJFhZ6YeaGHTvUAaN5aBzzr2y
-	 iLoQpdhOeIu69QGL+aRcep+gyP7D6ohmw2eOW/AYfxQyeWnTSmdaV13DMQAONO19V/vur
-	 T0mBrDQieEFnjCWNh1kq4xjyqH8g14xUJUms3FQGSgIdKSCFJIyzvzDd03BB66+QlRg==
+	t=1796131189;
+	b=AQMgF4lJoLxsPktic03wXftTOKaHKpvu6C+4qVjJ7/M59Mvqc9Nfykad/PZ6wDfjg8oz
+	 5ACDUQv6q07oCesRRpdJaNwSQI8cEL4uDLqb7s4yKnRp0hDgW82Raxx89o3IyP8G/eP+R
+	 kUlbJvX1GSrvEekMK1fX5d/n4mzLpf15wXCkln27+E6gy76T/t+/c7dvljVdUN33e6IhI
+	 DBczdhczdwKxe0U/Vy+3jfc36Jfa6yvFwYkHgbS9BM5ZIbafuFVZUS1nQWt+c7eKSWo8H
+	 49F6SWcRHut0KkgrRJKTX8iXKdNXP+KrYdXmwJWqPQ71T5HFEFbja6ZPg1xK9V4CUFA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796131186;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MqbLvGjSKTSSjPHXW4iW6pK3Fb33BfGnjUt9cFqQ8Qo=;
-	b=pI8W3qJc5Gllhl33Gs7PxAzWEt0gF9hi2ZAfFEhCP7+tUx4sSF7hOq3BXlai+PL8vhOZ
-	 9+pYEfCGWLump79EY46KhwwAyQ0kohKhDBKtfJlLy1R102SYAhLNyQ+86oRD9oMaIyrp7
-	 H4DZCmNsxySsgK/P4mTf3c5NmPUVfAfjqf8hpMoi1C7wWbC/b8s507A93qwRMbnw9MabS
-	 2HIjjpWlwStRYxG/GvHRFhaEjK73irqBTdx2p2XA9itRM7S1lJJcWuUhToms02ypte8je
-	 vh4LZ2txCU/gQP4qyGa97StlbkoyiYf9PUhdXH/6cjSsQfLXv8Pyv3FRvhytCiLs4RA==
+	c=relaxed/relaxed; t=1796131189;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jYjctIhTBaxLb31IpDSMKl1IsxTJk9qjdWydot/zwrg=;
+	b=Dienc7DawMG4MuCuxQZtusW6esN4hWrWLn9MUzNVZHOK+94m+asaHmB/KgNTaN7tgiSX
+	 nHda18osXR+GkFFgdZ0sGWWl/yGPBtq9FzdTSN1WDV7a6LGfnKXcSfIe5UjSoHcK6ox+z
+	 pe79MUkAnU4QuAfVvcdUICthFZddFxsC6kr9BVUjGLsSdZPpuqFc3/dDi937wisz9hK8O
+	 NyAFAqCrZk8mtu+62fOMIqIItRL5VWvgbuq7efNYb0IbySXY2vS2Krm8AFrgDAnIA0D9q
+	 vZi+HzEsN9P6x1PvW7OROxE73LHW4E9r7KFiXpgovfXVKfoPpe0vVMdf6oI/wJSGApw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B4871F00919;
+	by smtp.kernel.org (Postfix) with ESMTPS id 328571F00925;
 	Tue,  1 Dec 2026 13:19:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131186;
-	bh=MqbLvGjSKTSSjPHXW4iW6pK3Fb33BfGnjUt9cFqQ8Qo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c9FRwb3e6HekSJywmUv7VgXAwE3HIb1ELyoHC85ALolY1GToOvsjsP+izyhWfEQj7
-	 68mAG8+cTnxJSxcivWrA4EwGoEYZou1zqefvh2dyGdM2Lz6g+vOJxXxDjbfpLnyfb6
-	 jOsN/USdINl22zBBgn0NHsVFF4SFjVhKiRshLPhgEh6B+awjQXRJ5D3/D80TNeAPVe
-	 Oa7dOHgEwljNvZQMngRDFVBNWcih0WHTGY+2s5GRSsCzihcZUG1195P6EKhBel8dmq
-	 7B/sz7oFh+wH0kXms3HTYvzGOw7B6JgwPVc9Dj4yrk/6ssAor45Y0Op4bnwGsOKtHM
-	 FacfZNIwqIlEg==
+	s=k20260515; t=1796131189;
+	bh=jYjctIhTBaxLb31IpDSMKl1IsxTJk9qjdWydot/zwrg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eQ+P4ohR3TbXCcZTp5FNevyIl03yn+w3M/jd+ZDfglvaT6ReDqfTwh4Vkn5qCzkUg
+	 3sRH+FFN6yZXv9twzFiCBZLrUKPCeQYxg+MaLcGHaTl+jx3t8UJOHqQ14jnVTbnaUN
+	 jBY0BCBGnhc3MhmJHvSsqTl9YYr4QwZpOehO8xl0dsYuwhcobt1+xm8GVU6IyXDoeK
+	 U8GOL/8PbJ//LiLM1HxNiHeOkV5aerjT1YmJT1e5Nq9XlTRaKd3Q0PJPmHzzXPir6C
+	 f/5b9mqZAxw+86z8UPdrfeLHviw7AST+K44Z3+lzWHm/auWP6OyrRZedd5rIfJMZQ2
+	 MOuPJM/j/dKJg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B0B24EDCE;
+	by lkml.kernel.org (Postfix) with ESMTP id AEC394EDD3;
 	Tue,  1 Dec 2026 13:19:36 +0000 (UTC)
 From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: rockchip: Add Seeed Studio reComputer
+Date: Tue, 01 Dec 2026 14:18:55 +0100
+Subject: [PATCH 2/2] arm64: dts: rockchip: Add Seeed Studio reComputer
  RK3576 Dev Kit
-Date: Tue, 01 Dec 2026 14:18:53 +0100
-Message-Id: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAD3JDmsC/yXMwQqDMAyA4VeRnBcwlXbgq4wdZky3KFNJqwjiu
- 6/bjt/h/w9IYioJ2uoAk02TzlMBXSrg12N6CmpfDK52gcg1aGPjrwFNeH4vaxbDXrZRMwYfIkf
- uqPYEJV9Mou6/9e3+d1q7QTh/f3CeH8whbCt8AAAA
-X-Change-ID: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+Message-Id: <20261201-rk3576-recomputer-devkit-v1-2-afd8fb9d7d4d@pardini.net>
+References: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
+In-Reply-To: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2369;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=28451;
  i=ricardo@pardini.net; h=from:subject:message-id;
- bh=zUWG5HF3/wqivUFE19YlFwjxcBIOElSfyCp5ovoVRXg=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrDslmFsYiOWJKD3gEQBhGu+/48Kvi7/cukzFHA
- SP+96udu+SJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaw7JZgAKCRA7Xj/jnsft
- 6bDWB/92gwf5NnUlRRcRsoWd45ZJr9fUgJa/cslw/ZaDItSeKLidKEKuW6tEIUBnM62W3Gs011C
- v+R2NXD2XNA41BVcDimKsdGo7Ne20TFPEchlDGSA1SWkA1WbeO9LWQBBBbSsBIax1Fdbk4u8wFb
- QPlWdGjoEqSO9DXxa2UIi+MCSDiu6Kje+byz/3Ept+uK/vSl7vuFkB9Gna8NAEaK9qUDhtA5Dwc
- v2vc1cJDzaY63/SJMLSKJMslCaBBst7dNU5nfItfY++3yz3dLrqEclvvNGmLC3UZmw3fEy5F7ha
- rUp2RqY7BEMrt+0aA3bajMIiWT7DmnhxwdZmT2aqpnMxlIWv
+ bh=ucpKz9960xGRo+Gsi314ft++Sw6Popau+OMEHzRMFL0=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrDslnR19PzUbd1PPBLaz1Q/7FkhVbGVzzdPiF7
+ q1RH1Y/LuWJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaw7JZwAKCRA7Xj/jnsft
+ 6VUpB/9Xls4fvc2kcsfmtld+znAWp10vtQEZ5zfiqIuhRzJIA36zclChqzBvJ2UtkqX6eWG3Dyy
+ FMool9eD/6ZI4ShMaBrJ4G0SOVr920NP83voSG9Pp5XJEGOlQq2rCQ5NcNdrGILJ/Um0+NJmzlq
+ MkZKcE5ty1toCsXkWT5AK7tTEGejLraiOalxSgMF6lsgGMDMgx4xmAhBlV46DclDgdJr9KofOct
+ r1yCVprQOetI5czjg5JRDARvMpN8vCHnZy8U9Q4zDkRFVTtyTshy3WPUf4VPDS4Gw7mVQpVMaU4
+ JBqa8mdB080IXwKczCGQOYVZ/vKt4bA28UTmjmjdZXXH/Vzg
 X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
  fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
 X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
@@ -124,56 +122,1233 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Ricardo Pardini <ricardo@pardini.net>
+
 The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
-built around the Rockchip RK3576.
+built around the Rockchip RK3576 SoC.
 
-The DT follows Seeed's public schematic [1].
-
-The USB-C CC controller is an Awinic AW35615, a FUSB302-compatible part,
-described as fcs,fusb302 (as in the vendor DT). The port is source only.
-The USB-C port uses the same graph as the RK3576 EVB1: usbdp_phy with
-mode-switch/orientation-switch, DP0 on VP1. DP alt mode was tested with
-an Apple USB-C to HDMI adapter in both orientations, including hot
-flips, with USB 3.0 on the adapter at the same time, and together with
-HDMI. That needs Sebastian's pending dwc3 glue [2], usbdp part3 [3] and
-dw-dp [4] series.
-
-scripts/dtc/dt-check-style --mode=strict reports only the usual Rockchip
-exceptions.
-
-Tested on the board: boot from NVMe through U-Boot in SPI NOR, both
-Gigabit Ethernet ports, HDMI with audio, USB 3.0 and USB 2.0 Type-A,
-USB 3.0 on the Type-C port in both orientations, DP alt mode as above,
-microSD, headphone audio with jack detection, RTC, EEPROM, keys, LEDs,
-GPU (Panfrost) and the 40-pin header I2C.
-
-The series is based on linux-next (next-20261130) for pd_gpu.
-
-Cleanups, ordering and naming were done with Claude's help, based on
-review feedback on recent series.
-
-[1] https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RECOMPUTER%20RK3576_V1.0_SCH_2026.pdf
-[2] https://lore.kernel.org/all/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
-[3] https://lore.kernel.org/all/20261119-b4-rockchip-usbdp-cleanup-part3-v18-0-fb325e336494@collabora.com/
-[4] https://lore.kernel.org/all/20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com/
+Specification:
+- Rockchip RK3576 SoC
+- 4/8/16 GB RAM
+- SPI NOR flash
+- microSD card slot
+- 2x 1000Base-T Ethernet (GMAC0/GMAC1, RGMII, RTL8211F)
+- HDMI 2.1 output
+- USB Type-C with USB 3.0 and DP alt mode (source only)
+- USB 3.0 and USB 2.0 Type-A host ports
+- M.2 M-key with PCIe 2.1 x1
+- ES8311 audio codec with headphone jack
+- PCF8563 RTC
+- RGB status LED, maskrom and recovery buttons
+- 40-pin GPIO header
 
 Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 ---
-Ricardo Pardini (2):
-      dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-      arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-
- .../devicetree/bindings/arm/rockchip.yaml          |    5 +
  arch/arm64/boot/dts/rockchip/Makefile              |    1 +
  .../boot/dts/rockchip/rk3576-recomputer-devkit.dts | 1180 ++++++++++++++++++++
- 3 files changed, 1186 insertions(+)
----
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-change-id: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+ 2 files changed, 1181 insertions(+)
 
-Best regards,
---  
-Ricardo Pardini <ricardo@pardini.net>
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 9cbe2730e116..dbec4ff46746 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -187,6 +187,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-lckfb-tspi-3m.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-luckfox-omni3576.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-nanopi-m5.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-nanopi-r76s.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-recomputer-devkit.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-roc-pc.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-rock-4d.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-rock-4d-radxa-cam4k.dtbo
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts b/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts
+new file mode 100644
+index 000000000000..2e8889f3f1ab
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts
+@@ -0,0 +1,1180 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Ricardo Pardini <ricardo@pardini.net>
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++#include <dt-bindings/pinctrl/rockchip.h>
++#include <dt-bindings/soc/rockchip,vop2.h>
++#include <dt-bindings/usb/pd.h>
++#include "rk3576.dtsi"
++
++/ {
++	model = "Seeed Studio reComputer RK3576 Dev Kit";
++	compatible = "seeed,recomputer-rk3576-devkit", "rockchip,rk3576";
++
++	adc-keys-0 {
++		compatible = "adc-keys";
++		io-channels = <&saradc 0>;
++		io-channel-names = "buttons";
++		keyup-threshold-microvolt = <728000>;
++		poll-interval = <100>;
++
++		button-maskrom {
++			label = "maskrom";
++			linux,code = <KEY_SETUP>;
++			press-threshold-microvolt = <0>;
++		};
++	};
++
++	adc-keys-1 {
++		compatible = "adc-keys";
++		io-channels = <&saradc 1>;
++		io-channel-names = "buttons";
++		keyup-threshold-microvolt = <1800000>;
++		poll-interval = <100>;
++
++		button-recovery {
++			label = "recovery";
++			linux,code = <KEY_VENDOR>;
++			press-threshold-microvolt = <0>;
++		};
++	};
++
++	aliases {
++		ethernet0 = &gmac0;
++		ethernet1 = &gmac1;
++		mmc0 = &sdmmc;
++	};
++
++	/* Headphone output switch */
++	hp_amp: audio-amplifier {
++		compatible = "simple-audio-amplifier";
++		enable-gpios = <&gpio2 RK_PA6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&hp_con>;
++		sound-name-prefix = "Headphone Amp";
++	};
++
++	chosen {
++		stdout-path = "serial0:1500000n8";
++	};
++
++	es8311_sound: es8311-sound {
++		compatible = "simple-audio-card";
++		pinctrl-names = "default";
++		pinctrl-0 = <&hp_det>;
++		simple-audio-card,name = "reComputer ES8311";
++		simple-audio-card,format = "i2s";
++		simple-audio-card,mclk-fs = <256>;
++		simple-audio-card,aux-devs = <&hp_amp>;
++		simple-audio-card,hp-det-gpios = <&gpio2 RK_PB7 GPIO_ACTIVE_HIGH>;
++		simple-audio-card,widgets = "Headphone", "Headphones",
++					    "Microphone", "Headset Mic";
++		simple-audio-card,routing = "Headphones", "Headphone Amp OUTL",
++					    "Headphones", "Headphone Amp OUTR",
++					    "Headphone Amp INL", "OUT",
++					    "Headphone Amp INR", "OUT",
++					    "MIC1", "Headset Mic";
++
++		simple-audio-card,cpu {
++			sound-dai = <&sai1>;
++		};
++
++		simple-audio-card,codec {
++			sound-dai = <&es8311>;
++			system-clock-frequency = <12288000>;
++		};
++	};
++
++	hdmi-con {
++		compatible = "hdmi-connector";
++		type = "a";
++
++		port {
++			hdmi_con_in: endpoint {
++				remote-endpoint = <&hdmi_out_con>;
++			};
++		};
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led-0 {
++			color = <LED_COLOR_ID_RED>;
++			function = LED_FUNCTION_INDICATOR;
++			gpios = <&gpio_xten 8 GPIO_ACTIVE_HIGH>;
++		};
++
++		led-1 {
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_INDICATOR;
++			gpios = <&gpio_xten 10 GPIO_ACTIVE_HIGH>;
++		};
++
++		led-2 {
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_HEARTBEAT;
++			gpios = <&gpio_xten 9 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
++		};
++	};
++
++	vcc3v3_pcie: regulator-vcc3v3-pcie {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio0 RK_PB5 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pcie_pwr_en>;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-name = "vcc3v3_pcie";
++		startup-delay-us = <5000>;
++		vin-supply = <&vcc5v0_sys_s5>;
++	};
++
++	vcc3v3_sd_s0: regulator-vcc3v3-sd-s0 {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&sdmmc_pwr_en>;
++		regulator-boot-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-name = "vcc3v3_sd_s0";
++		vin-supply = <&vcc_3v3_s3>;
++	};
++
++	vcc5v0_device_s0: regulator-vcc5v0-device-s0 {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc5v0_device_s0";
++		vin-supply = <&vcc5v0_sys_s5>;
++	};
++
++	vcc5v0_host: regulator-vcc5v0-host {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio_xten 2 GPIO_ACTIVE_HIGH>;
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc5v0_host";
++		vin-supply = <&vcc5v0_device_s0>;
++	};
++
++	vcc5v0_otg: regulator-vcc5v0-otg {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio2 RK_PB6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc5v0_otg_en>;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc5v0_otg";
++		vin-supply = <&vcc5v0_device_s0>;
++	};
++
++	vcc5v0_sys_s5: regulator-vcc5v0-sys-s5 {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc5v0_sys_s5";
++		vin-supply = <&vcc12v_dcin>;
++	};
++
++	vcc5v0_usb30_host: regulator-vcc5v0-usb30-host {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio_xten 1 GPIO_ACTIVE_HIGH>;
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "vcc5v0_usb30_host";
++		vin-supply = <&vcc5v0_device_s0>;
++	};
++
++	vcc12v_dcin: regulator-vcc12v-dcin {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <12000000>;
++		regulator-max-microvolt = <12000000>;
++		regulator-name = "vcc12v_dcin";
++	};
++
++	vcc_1v1_nldo_s3: regulator-vcc-1v1-nldo-s3 {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <1100000>;
++		regulator-max-microvolt = <1100000>;
++		regulator-name = "vcc_1v1_nldo_s3";
++		vin-supply = <&vcc5v0_sys_s5>;
++	};
++
++	vcc_2v0_pldo_s3: regulator-vcc-2v0-pldo-s3 {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <2000000>;
++		regulator-max-microvolt = <2000000>;
++		regulator-name = "vcc_2v0_pldo_s3";
++		vin-supply = <&vcc5v0_sys_s5>;
++	};
++
++	vcc_3v3_s0: regulator-vcc-3v3-s0 {
++		compatible = "regulator-fixed";
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-name = "vcc_3v3_s0";
++		vin-supply = <&vcc_3v3_s3>;
++	};
++
++	vsys_3v3_exp: regulator-vsys-3v3-exp {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio2 RK_PA7 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vsys_3v3_exp_en>;
++		regulator-always-on;
++		regulator-boot-on;
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-name = "vsys_3v3_exp";
++		vin-supply = <&vcc5v0_sys_s5>;
++	};
++};
++
++&combphy0_ps {
++	status = "okay";
++};
++
++&combphy1_psu {
++	status = "okay";
++};
++
++&cpu_b0 {
++	cpu-supply = <&vdd_cpu_big_s0>;
++};
++
++&cpu_b1 {
++	cpu-supply = <&vdd_cpu_big_s0>;
++};
++
++&cpu_b2 {
++	cpu-supply = <&vdd_cpu_big_s0>;
++};
++
++&cpu_b3 {
++	cpu-supply = <&vdd_cpu_big_s0>;
++};
++
++&cpu_l0 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l1 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l2 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&cpu_l3 {
++	cpu-supply = <&vdd_cpu_lit_s0>;
++};
++
++&dp {
++	status = "okay";
++};
++
++&dp0_in {
++	dp0_in_vp1: endpoint {
++		remote-endpoint = <&vp1_out_dp>;
++	};
++};
++
++&dp0_out {
++	dp0_out_con: endpoint {
++		remote-endpoint = <&usbdp_phy_dp_in>;
++	};
++};
++
++&gmac0 {
++	clock_in_out = "output";
++	phy-handle = <&rgmii_phy0>;
++	phy-mode = "rgmii-id";
++	phy-supply = <&vcc_3v3_s0>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&eth0m0_miim
++		     &eth0m0_tx_bus2
++		     &eth0m0_rx_bus2
++		     &eth0m0_rgmii_clk
++		     &eth0m0_rgmii_bus>;
++	status = "okay";
++};
++
++&gmac1 {
++	clock_in_out = "output";
++	phy-handle = <&rgmii_phy1>;
++	phy-mode = "rgmii-id";
++	phy-supply = <&vcc_3v3_s0>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&eth1m0_miim
++		     &eth1m0_tx_bus2
++		     &eth1m0_rx_bus2
++		     &eth1m0_rgmii_clk
++		     &eth1m0_rgmii_bus>;
++	status = "okay";
++};
++
++&gpio0 {
++	/* USB 2.0 hub reset */
++	usb-hub-reset-hog {
++		gpio-hog;
++		gpios = <RK_PC3 GPIO_ACTIVE_HIGH>;
++		output-high;
++		line-name = "usb_hub_reset";
++	};
++};
++
++&gpu {
++	mali-supply = <&vdd_gpu_s0>;
++	status = "okay";
++};
++
++&hdmi {
++	frl-enable-gpios = <&gpio4 RK_PC6 GPIO_ACTIVE_LOW>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmi_txm0_pins &hdmi_tx_scl &hdmi_tx_sda &hdmi_tx_on_h>;
++	status = "okay";
++};
++
++&hdmi_in {
++	hdmi_in_vp0: endpoint {
++		remote-endpoint = <&vp0_out_hdmi>;
++	};
++};
++
++&hdmi_out {
++	hdmi_out_con: endpoint {
++		remote-endpoint = <&hdmi_con_in>;
++	};
++};
++
++&hdmi_sound {
++	status = "okay";
++};
++
++&hdptxphy {
++	status = "okay";
++};
++
++&i2c1 {
++	status = "okay";
++
++	pmic@23 {
++		compatible = "rockchip,rk806";
++		reg = <0x23>;
++		#gpio-cells = <2>;
++		gpio-controller;
++		interrupt-parent = <&gpio0>;
++		interrupts = <6 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pmic_pins
++			     &rk806_dvs1_null
++			     &rk806_dvs2_null
++			     &rk806_dvs3_null>;
++		system-power-controller;
++		vcc1-supply = <&vcc5v0_sys_s5>;
++		vcc2-supply = <&vcc5v0_sys_s5>;
++		vcc3-supply = <&vcc5v0_sys_s5>;
++		vcc4-supply = <&vcc5v0_sys_s5>;
++		vcc5-supply = <&vcc5v0_sys_s5>;
++		vcc6-supply = <&vcc5v0_sys_s5>;
++		vcc7-supply = <&vcc5v0_sys_s5>;
++		vcc8-supply = <&vcc5v0_sys_s5>;
++		vcc9-supply = <&vcc5v0_sys_s5>;
++		vcc10-supply = <&vcc5v0_sys_s5>;
++		vcc11-supply = <&vcc_2v0_pldo_s3>;
++		vcc12-supply = <&vcc5v0_sys_s5>;
++		vcc13-supply = <&vcc_1v1_nldo_s3>;
++		vcc14-supply = <&vcc_1v1_nldo_s3>;
++		vcca-supply = <&vcc5v0_sys_s5>;
++
++		rk806_dvs1_null: dvs1-null-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun0";
++		};
++
++		rk806_dvs1_pwrdn: dvs1-pwrdn-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun2";
++		};
++
++		rk806_dvs1_rst: dvs1-rst-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun3";
++		};
++
++		rk806_dvs1_slp: dvs1-slp-pins {
++			pins = "gpio_pwrctrl1";
++			function = "pin_fun1";
++		};
++
++		rk806_dvs2_dvs: dvs2-dvs-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun4";
++		};
++
++		rk806_dvs2_gpio: dvs2-gpio-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun5";
++		};
++
++		rk806_dvs2_null: dvs2-null-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun0";
++		};
++
++		rk806_dvs2_pwrdn: dvs2-pwrdn-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun2";
++		};
++
++		rk806_dvs2_rst: dvs2-rst-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun3";
++		};
++
++		rk806_dvs2_slp: dvs2-slp-pins {
++			pins = "gpio_pwrctrl2";
++			function = "pin_fun1";
++		};
++
++		rk806_dvs3_dvs: dvs3-dvs-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun4";
++		};
++
++		rk806_dvs3_gpio: dvs3-gpio-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun5";
++		};
++
++		rk806_dvs3_null: dvs3-null-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun0";
++		};
++
++		rk806_dvs3_pwrdn: dvs3-pwrdn-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun2";
++		};
++
++		rk806_dvs3_rst: dvs3-rst-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun3";
++		};
++
++		rk806_dvs3_slp: dvs3-slp-pins {
++			pins = "gpio_pwrctrl3";
++			function = "pin_fun1";
++		};
++
++		regulators {
++			vdd_cpu_big_s0: dcdc-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-enable-ramp-delay = <400>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-name = "vdd_cpu_big_s0";
++				regulator-ramp-delay = <12500>;
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_npu_s0: dcdc-reg2 {
++				regulator-boot-on;
++				regulator-enable-ramp-delay = <400>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-name = "vdd_npu_s0";
++				regulator-ramp-delay = <12500>;
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_cpu_lit_s0: dcdc-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <950000>;
++				regulator-name = "vdd_cpu_lit_s0";
++				regulator-ramp-delay = <12500>;
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++					regulator-suspend-microvolt = <750000>;
++				};
++			};
++
++			vcc_3v3_s3: dcdc-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcc_3v3_s3";
++
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <3300000>;
++				};
++			};
++
++			vdd_gpu_s0: dcdc-reg5 {
++				regulator-boot-on;
++				regulator-enable-ramp-delay = <400>;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <900000>;
++				regulator-name = "vdd_gpu_s0";
++				regulator-ramp-delay = <12500>;
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++					regulator-suspend-microvolt = <850000>;
++				};
++			};
++
++			vddq_ddr_s0: dcdc-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-name = "vddq_ddr_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdd_logic_s0: dcdc-reg7 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <800000>;
++				regulator-name = "vdd_logic_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcc_1v8_s3: dcdc-reg8 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc_1v8_s3";
++
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vdd2_ddr_s3: dcdc-reg9 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-name = "vdd2_ddr_s3";
++
++				regulator-state-mem {
++					regulator-on-in-suspend;
++				};
++			};
++
++			vdd_ddr_s0: dcdc-reg10 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <550000>;
++				regulator-max-microvolt = <1200000>;
++				regulator-name = "vdd_ddr_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcca_1v8_s0: pldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcca_1v8_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcca1v8_pldo2_s0: pldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcca1v8_pldo2_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdda_1v2_s0: pldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
++				regulator-name = "vdda_1v2_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcca_3v3_s0: pldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcca_3v3_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vccio_sd_s0: pldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vccio_sd_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vcca1v8_pldo6_s3: pldo-reg6 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcca1v8_pldo6_s3";
++
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <1800000>;
++				};
++			};
++
++			vdd_0v75_s3: nldo-reg1 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-name = "vdd_0v75_s3";
++
++				regulator-state-mem {
++					regulator-on-in-suspend;
++					regulator-suspend-microvolt = <750000>;
++				};
++			};
++
++			vdda_ddr_pll_s0: nldo-reg2 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <850000>;
++				regulator-max-microvolt = <850000>;
++				regulator-name = "vdda_ddr_pll_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdda0v75_hdmi_s0: nldo-reg3 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <837500>;
++				regulator-max-microvolt = <837500>;
++				regulator-name = "vdda0v75_hdmi_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdda_0v85_s0: nldo-reg4 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <850000>;
++				regulator-max-microvolt = <850000>;
++				regulator-name = "vdda_0v85_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++
++			vdda_0v75_s0: nldo-reg5 {
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <750000>;
++				regulator-max-microvolt = <750000>;
++				regulator-name = "vdda_0v75_s0";
++
++				regulator-state-mem {
++					regulator-off-in-suspend;
++				};
++			};
++		};
++	};
++};
++
++/* 40-pin header */
++&i2c3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c3m0_xfer>;
++	status = "okay";
++};
++
++&i2c4 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c4m3_xfer>;
++	status = "okay";
++
++	es8311: audio-codec@18 {
++		compatible = "everest,es8311";
++		reg = <0x18>;
++		clocks = <&cru CLK_SAI1_MCLKOUT_TO_IO>;
++		clock-names = "mclk";
++		assigned-clocks = <&cru CLK_SAI1_MCLKOUT_TO_IO>;
++		assigned-clock-rates = <12288000>;
++		#sound-dai-cells = <0>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&sai1m0_mclk>;
++	};
++
++	gpio_xten: gpio@21 {
++		compatible = "nxp,pca9535";
++		reg = <0x21>;
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-line-names = "MIPI_DPHY_CSI0_IO1", "USB_USB30_PWREN_H",
++				  "USB_HOST_PWREN_H", "BRD_ID_WP",
++				  "LTE_RESET", "", "", "LoRaWan_SX1262_CS",
++				  "USER_LED_R", "USER_LED_B", "USER_LED_G", "",
++				  "", "", "", "";
++		vcc-supply = <&vsys_3v3_exp>;
++	};
++
++	usbc0: typec-portc@22 {
++		compatible = "fcs,fusb302";
++		reg = <0x22>;
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PB4 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&usbc0_int>;
++		vbus-supply = <&vcc5v0_otg>;
++
++		connector {
++			compatible = "usb-c-connector";
++			label = "USB-C";
++			data-role = "dual";
++			power-role = "source";
++			source-pdos = <PDO_FIXED(5000, 1000, PDO_FIXED_USB_COMM)>;
++
++			altmodes {
++				displayport {
++					svid = /bits/ 16 <0xff01>;
++					vdo = <0x00001c46>;
++				};
++			};
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					usbc0_hs: endpoint {
++						remote-endpoint = <&usb_drd0_hs_ep>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					usbc0_ss: endpoint {
++						remote-endpoint = <&usbdp_phy_ss_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					usbc0_sbu: endpoint {
++						remote-endpoint = <&usbdp_phy_dp_out>;
++					};
++				};
++			};
++		};
++	};
++
++	rtc@51 {
++		compatible = "nxp,pcf8563";
++		reg = <0x51>;
++		#clock-cells = <0>;
++		clock-output-names = "pcf8563";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA5 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pcf8563_int>;
++		wakeup-source;
++	};
++
++	eeprom@57 {
++		compatible = "atmel,24c256";
++		reg = <0x57>;
++		pagesize = <16>;
++		vcc-supply = <&vcc_1v8_s3>;
++	};
++};
++
++&mdio0 {
++	rgmii_phy0: ethernet-phy@1 {
++		compatible = "ethernet-phy-id001c.c916";
++		reg = <0x1>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&gmac0_rstn>;
++		reset-assert-us = <20000>;
++		reset-deassert-us = <100000>;
++		reset-gpios = <&gpio2 RK_PB3 GPIO_ACTIVE_LOW>;
++		realtek,clkout-disable;
++	};
++};
++
++&mdio1 {
++	rgmii_phy1: ethernet-phy@0 {
++		compatible = "ethernet-phy-id001c.c916";
++		reg = <0x0>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&gmac1_rstn>;
++		reset-assert-us = <20000>;
++		reset-deassert-us = <100000>;
++		reset-gpios = <&gpio2 RK_PB4 GPIO_ACTIVE_LOW>;
++		realtek,clkout-disable;
++	};
++};
++
++&pcie0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pcie_reset>;
++	reset-gpios = <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
++	vpcie3v3-supply = <&vcc3v3_pcie>;
++	status = "okay";
++};
++
++&pd_gpu {
++	domain-supply = <&vdd_gpu_s0>;
++};
++
++&pinctrl {
++	gmac {
++		gmac0_rstn: gmac0-rstn {
++			rockchip,pins = <2 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		gmac1_rstn: gmac1-rstn {
++			rockchip,pins = <2 RK_PB4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	gpio-exp {
++		vsys_3v3_exp_en: vsys-3v3-exp-en {
++			rockchip,pins = <2 RK_PA7 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	hdmi {
++		hdmi_tx_on_h: hdmi-tx-on-h {
++			rockchip,pins = <4 RK_PC6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	headphone {
++		hp_con: hp-con {
++			rockchip,pins = <2 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		hp_det: hp-det {
++			rockchip,pins = <2 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	pcf8563 {
++		pcf8563_int: pcf8563-int {
++			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
++	pcie {
++		pcie_pwr_en: pcie-pwr-en {
++			rockchip,pins = <0 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		pcie_reset: pcie-reset {
++			rockchip,pins = <2 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	sdmmc {
++		sdmmc_pwr_en: sdmmc-pwr-en {
++			rockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	usb {
++		vcc5v0_otg_en: vcc5v0-otg-en {
++			rockchip,pins = <2 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
++	usb-typec {
++		usbc0_int: usbc0-int {
++			rockchip,pins = <0 RK_PB4 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++
++		usbc0_sbu1: usbc0-sbu1 {
++			rockchip,pins = <4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++
++		usbc0_sbu2: usbc0-sbu2 {
++			rockchip,pins = <4 RK_PC5 RK_FUNC_GPIO &pcfg_pull_down>;
++		};
++	};
++};
++
++&sai1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&sai1m0_lrck
++		     &sai1m0_sclk
++		     &sai1m0_sdi0
++		     &sai1m0_sdo2>;
++	rockchip,sai-rx-route = <0 1 2 3>;
++	rockchip,sai-tx-route = <2 1 0 3>;
++	status = "okay";
++};
++
++&sai6 {
++	status = "okay";
++};
++
++&saradc {
++	vref-supply = <&vcca1v8_pldo2_s0>;
++	status = "okay";
++};
++
++&sdmmc {
++	bus-width = <4>;
++	cap-sd-highspeed;
++	disable-wp;
++	max-frequency = <200000000>;
++	no-mmc;
++	no-sdio;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
++	sd-uhs-sdr104;
++	vmmc-supply = <&vcc3v3_sd_s0>;
++	vqmmc-supply = <&vccio_sd_s0>;
++	status = "okay";
++};
++
++&sfc0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&fspi0_pins &fspi0_csn0>;
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <50000000>;
++		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
++		vcc-supply = <&vcc_1v8_s3>;
++	};
++};
++
++/* 40-pin header and miniPCIe, shares pins with uart5 */
++&spi3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&spi3m1_pins &spi3m1_csn1>;
++	status = "disabled";
++};
++
++&tsadc {
++	status = "okay";
++};
++
++&u2phy0 {
++	status = "okay";
++};
++
++&u2phy0_otg {
++	status = "okay";
++};
++
++&u2phy1 {
++	status = "okay";
++};
++
++&u2phy1_otg {
++	phy-supply = <&vcc5v0_usb30_host>;
++	status = "okay";
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0m0_xfer>;
++	status = "okay";
++};
++
++/* 40-pin header and miniPCIe, shares pins with spi3 */
++&uart5 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart5m0_xfer &uart5m0_ctsn &uart5m0_rtsn>;
++	uart-has-rtscts;
++	status = "disabled";
++};
++
++&usb_drd0_dwc3 {
++	usb-role-switch;
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			usb_drd0_hs_ep: endpoint {
++				remote-endpoint = <&usbc0_hs>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++
++			usb_drd0_ss_ep: endpoint {
++				remote-endpoint = <&usbdp_phy_ss_in>;
++			};
++		};
++	};
++};
++
++&usb_drd1_dwc3 {
++	dr_mode = "host";
++	status = "okay";
++};
++
++&usbdp_phy {
++	mode-switch;
++	orientation-switch;
++	pinctrl-names = "default";
++	pinctrl-0 = <&usbc0_sbu1 &usbc0_sbu2>;
++	sbu1-dc-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
++	sbu2-dc-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_HIGH>;
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			usbdp_phy_ss_out: endpoint {
++				remote-endpoint = <&usbc0_ss>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++
++			usbdp_phy_ss_in: endpoint {
++				remote-endpoint = <&usb_drd0_ss_ep>;
++			};
++		};
++
++		port@2 {
++			reg = <2>;
++
++			usbdp_phy_dp_in: endpoint {
++				remote-endpoint = <&dp0_out_con>;
++			};
++		};
++
++		port@3 {
++			reg = <3>;
++
++			usbdp_phy_dp_out: endpoint {
++				remote-endpoint = <&usbc0_sbu>;
++			};
++		};
++	};
++};
++
++&vop {
++	status = "okay";
++};
++
++&vop_mmu {
++	status = "okay";
++};
++
++&vp0 {
++	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
++		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
++		remote-endpoint = <&hdmi_in_vp0>;
++	};
++};
++
++&vp1 {
++	vp1_out_dp: endpoint@a {
++		reg = <ROCKCHIP_VOP2_EP_DP0>;
++		remote-endpoint = <&dp0_in_vp1>;
++	};
++};
+
+-- 
+2.47.3
 
 
 
