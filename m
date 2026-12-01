@@ -2,98 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E97606A32F
-	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 10:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681E8606A320
+	for <linux-rockchip@archiver.kernel.org>; Tue,  1 Dec 2026 10:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y/tRTURF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn8XxSY2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PT6rTwq2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6/wnl2I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=USJPrNhneDfTlC/gip+z8YUL7jM4s6ROeLp73sD9+3s=; b=Y/tRTURF1JUhugN7/we7n2DU71
-	yeNMZFJ7O46ANMs6u03xxF0+tizrGFiEqlxVYXJOYS2lGkrfYEfkFNnggFF9fpGsoZqq6R3SnvdMD
-	+k8A5kDSEHAm/VK9gprcrj+Zfays5HdlOUoskytbVLZMnLajCqH5AKxgQ+0iW8e4+dxTzn41FG2qD
-	Ihy/m2rdM3FEjjNfnajBO4jVKtFP4R7LxKufEp/8UtcFF+Jcm/JcT6fixiZkk08H5aPzmOhG7gDnm
-	hVy+jqcK4dPoYxxw84m0My8iZxLus4pnlMDUZ+j6mU8he4Gqvt7z+HB5o2yn2Auawh31aCqfjotWj
-	zV0i9/HQ==;
+	bh=CgNbsZ2f6+1SeluO4P5AGtgjwMyCYauguG6/NTf2Qt0=; b=PT6rTwq2C9agQmpcFexup0ngvo
+	F5Yy3V8IJI3L+c8XqYoc83t2LYhoSM26H07afyQST0/gTrvGeVA6kWCuSs4dKli7xcWaxNDwYHXD/
+	eVDaVvYEXbTHMVFCkyai+S9vCy03hGtEOtI6pGv26AgAKlrvTQ5xwOYnenDacoYdzU7Ane/oJnDM/
+	l6TegFfI++Wbny16Y++VNjir9ffWZwggQ5N59lONWHTIoC1/EL/Y91ySwNl6krkx8vj2eKgm4EmQa
+	Dnj/yXjOxIwwovDbQUkghuqmNpBbxl0OE3Q17uuPyTVPcGeiUtsTnKxXnKwhBQ/dtk+npR8f+Mq9o
+	to+3HM2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL5o-00000007O07-0pud;
-	Tue, 01 Dec 2026 10:28:12 +0000
+	id 1xYL8W-00000007Otr-3lus;
+	Tue, 01 Dec 2026 10:31:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL5j-00000007NzD-0NhK;
-	Tue, 01 Dec 2026 10:28:07 +0000
+	id 1xYL8U-00000007Orl-3Xmx;
+	Tue, 01 Dec 2026 10:30:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B89DD44100;
-	Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9749F452F8;
+	Tue,  1 Dec 2026 10:30:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120886;
-	b=ZsxAKUwPcUKlTSnj2EPko0bS3oW0oZyCKEUYMDixEMzNTCokLmnsUNVMm+LmG5abwXIa
-	 3Yb/d6e+z3iscxxd0QE2j3idn3xDjpcSjwlBFXntUiAp2bW61V5WJ7wh1jO8/qYY84Q0h
-	 fuZ74r9o/7AyjWbK9/mJdVDIqce0zq9IQmt3N4JTOVnc75oH5Tl2IhWSKV+eDoi3MjxDX
-	 R7JxhMt0BdwPC+zaR30ZjS3DzYDBzfbTife8f/YeWaxJqsmQ2WB9ae0BLvtICOol+0XFv
-	 Rs/MACE1onKAEwew9/V/XPYsThyKnMvy4fbsG2LmLSMCjwjSAr7e+RPS+GkUhL+pyJQ==
+	t=1796121058;
+	b=pGrZwSc71ww8hr6hEX2Dc6LQ/oPFquL6BxxLzI0KVlra33jsYRZga2XnsQuZTzArnN4O
+	 6j+s6R+SnyH1kbzYjTHQNVzhrK78FV1R3GxmJTIo3LGOJ0lVnbGduo2aJE+EFR4ku9psZ
+	 mLrSkYmbCPv3z3EQp0H0JYA9TLnTYSPsPVCjrIU1LUdDvEkD0f2IuvG2tXq4Lsepooc3W
+	 0l2l2R5k+kES3oNeUDYaQpGSoyBZ5nL+dS0GDzlHbthqis6zbXNlDf0pFXb2HFyw+YpZX
+	 XPRl7S8onIC81CwGg0yz/pXw8cqgttSxCk0eISLH33bFUKuGhFaQVLietYyHV6+Il1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120886;
+	c=relaxed/relaxed; t=1796121058;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
-	b=0XLbU3ZLmZhuy62XkU+M1AWWbbm+EOpZfodmxH1FTaR49pXlko1Vc4JsZh6a0B2c6dYt
-	 ERloEaSMxQGpmD6VP+KHLHxHAOPOFFvin+sKQ3V20cHS2B+kmnsjr8sNxWPyE761h4BqJ
-	 MYYiNQMyz63DQrXAww0yU6ED/+KsycvsevUl3Kv/ymF3614y0Kf1t+1kYzTJyAzAB4zcs
-	 JMIc5vG/utN25vI8Yv2/zBC8vtc8dQZEhCucs3a5mohiOQT6gkFj5as89DR6NvZjKBERP
-	 d19ApEhFJ0+7oAvQs7HEnNDJiGVybq8bXktqkNTZoIs1P9E976d3yX7NOpvsgrzuKIw==
+	bh=zrRtivMJsCxjevk5ZdSN1TnjIdNU4+eQBpRn3II0uec=;
+	b=P1D40CJWfLrsF93K6eEVChFGFLSllwESJsFYeovhjY29ClkJIEu5wr4HlWvaCscvHHrc
+	 mhGXieNrqw3AL/2YqVwqaf0pM5K3gIaByXfyyqiaQ5RtOaPhRAu820vcMbDE6vWwZZ/A2
+	 4X/q3D28p4+eIysOvpOCiDgCslwZU8iPbkKa+Q7KHsLlcI/ubqi8MF+uSCsv6UGUXtanr
+	 fVGzWhfd8Jv4ugKsfqpMbMKhd8pZT4jDIHygfvT1OomrNhSbefnA4Jz4vg5irjYBlnyE6
+	 +EU/N0HzvBZLx9KUTkg/ZdFfuUXiPchZG2vY2+BWh1LroT3msq8H3NeEYAUzOAcirxA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C95441F00897;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C1391F00897;
+	Tue,  1 Dec 2026 10:30:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120886;
-	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
+	s=k20260515; t=1796121058;
+	bh=zrRtivMJsCxjevk5ZdSN1TnjIdNU4+eQBpRn3II0uec=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kn8XxSY2znYpNgyre9OcInup6FtFAoDrhRjd6M/fQszl1C5cKSCtxpnqdhSeqXeDg
-	 BFEmft/2Zy60BYP+PC8Xiv9oF4jrPlzrPbdoQdhj9qLO4McsvyV/E2BTGCc0gpdcqA
-	 Ud+p7mxOZQqWkE5pSrUsmhFYZOt4sGJZJ6VxR/mNv7ubkorivyv/ypS2b3tnw8bA78
-	 U3YebtotV+0L6LvrdwiAsHYdkv/KFmZIYkObJzb3O3zcDgWpsTab2K9P+Vw87o80F0
-	 w4+tcktzXZszGvrBuLYcWpF5EBgNrrzdPQmjsUn5jStAVGLBl0/nbbtqzSmjVtMsMI
-	 P8ubT+fGNTr+w==
+	b=H6/wnl2INVcQNycSb160FrE/EmCAkD1OTsfjZOo6RqqMq3LMuIk0ofvPhkIu+6szL
+	 VxVBK4b172HEfXXngn6QLBZHPwBmnx9q4JajSSr4Q6StpU9pd72jqeCg1+0BbT0gOd
+	 oU5CRt1iQpk6+Nh+kD2TeeOe0CzAzXdwstbMP5cAOck80jOm8qFcOTAt2d26xf9wHa
+	 vhuHwhalXk207T7p7MF9CiTueum9apBAkkMQrvLjFrw9NDMqq/QSItGPw2p0hCGDpO
+	 HeWFKYSD0NKMtVyJmJWDlStTOR/X2bbd2mpGh5tKFaYm3NJ8twgys07PjxawP8bCs7
+	 GgklXb+bkD+dQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56B5D4ED14;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DCD624ED1C;
+	Tue,  1 Dec 2026 10:30:53 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:28:06 +0000
-Subject: [PATCH v2 2/2] drm/rockchip: vop2: Give each RK3588 video port its
- own cluster
+Date: Tue, 01 Dec 2026 10:30:53 +0000
+Subject: [PATCH v2 1/2] media: rkvdec: Stop the VDPU381 core on timeout
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-vop2-axi-primary-v2-2-e111a8c05883@gmail.com>
-References: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-In-Reply-To: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>
+Message-Id: <20261201-rkvdec-wdt-stop-v2-1-0f2662ea15e8@gmail.com>
+References: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
+In-Reply-To: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Alex Kazinsky <a.kazinsky@ideco.ru>, stable@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=3842;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796121053; l=6966;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=hekmvFj47LCwS9rbrlmmO7THAAXaKLtbKlGZRb2aNuk=;
- b=nuPVxb8V6ClN/GkuvsvwCHBXDNIVyv8I99VlpWomzYAngkGFY23jVYV4ZMzzaA3EvBd1ZyzG3
- KEVtpyXvQelD/vRa5CR+ByJ1qtS57P/vxymw9zCEGsWizxwV8mxGK0v
+ bh=Dss3yFAdwkNs94iNQFFIUVU+h6lb0Atxdv7BpSKn60I=;
+ b=wp/gH8hN/ZoyVPUCtwnpM3XXomVf8wWmo1bE+l5nqAs9yLVSPxDPx9pLoxPgEdQaG1JJBc6GC
+ Iq2E7SVPeh6BvkK2v7chYxi1rtEFzbWwivFTdquFJ3ziSMTOagUhc0N
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -109,7 +111,6 @@ List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
 Reply-To: aiyengar1990@gmail.com
-Cc: Arun Iyengar <aiyengar1990@gmail.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -123,104 +124,196 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Damon Ding asked for POST_BUF_EMPTY to be fixed in the layer setup. On
-RK3588 Cluster0/1 fetch through AXI0 and Cluster2/3 through AXI1. Each
-video port takes the first free primary window, so VP0 and VP2 get
-Cluster0 and Cluster1, both on AXI0. A 4K120 and a 4K60 XR24 primary
-need about 6 GB/s there, one port delivers about 4.5 GB/s, and VP0
-underflows in every frame. aclk_vop at 750 or 850 MHz is the same.
+On a timeout, rkvdec_watchdog_func() writes RKVDEC_IRQ_DIS to
+RKVDEC_REG_INTERRUPT, an RK3399 register. On VDPU381 that offset is
+another register, so the core keeps running after the job completes
+and its IOMMU and power domain are suspended. On RK3588:
 
-On RK3588 give VP N Cluster N as primary plane. Boards that skip a lower
-video port get a different primary: without VP1, VP2 gets Cluster2
-instead of Cluster1. VP0 and VP1 still share AXI0, and overlay planes
-can still go on any video port. RK3568 and RK3576 are unchanged.
+  Kernel panic - not syncing: stack-protector: Kernel stack is corrupted in: cpu_suspend+0x380/0x3d0
 
-A skipped cluster would default below VP2's primary, so give primary
-planes the lowest default zpos.
+Add a ->stop() variant op, called with the IRQ disabled. VDPU381 soft
+resets the core as the Rockchip BSP does, with the reset lines as a
+fallback, and reprograms the IOMMU, which the reset leaves in bypass.
+VDPU383 is fixed separately.
 
+Fixes: e5aa698ea659 ("media: rkvdec: Add H264 support for the VDPU381 variant")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h |  4 ++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 64 +++++++++++++++++++++-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  3 +
+ 3 files changed, 70 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index bbe86aecf9039..4d054c41baca1 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2526,7 +2526,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
- }
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h
+index 6da36031df2dc..57ab23d76d736 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h
+@@ -34,6 +34,7 @@
  
- static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
--			   unsigned long possible_crtcs)
-+			   unsigned long possible_crtcs, unsigned int zpos)
- {
- 	const struct vop2_win_data *win_data = win->data;
- 	unsigned int blend_caps = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-@@ -2552,7 +2552,7 @@ static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
- 						   win->data->supported_rotations);
- 	drm_plane_create_alpha_property(&win->base);
- 	drm_plane_create_blend_mode_property(&win->base, blend_caps);
--	drm_plane_create_zpos_property(&win->base, win->win_id, 0,
-+	drm_plane_create_zpos_property(&win->base, zpos, 0,
- 				       vop2->registered_num_wins - 1);
+ #define VDPU381_REG_IMPORTANT_EN	0x02c
+ #define VDPU381_DEC_IRQ_DISABLE	BIT(4)
++#define VDPU381_SOFT_RESET_EN		BIT(20)
  
- 	return 0;
-@@ -2583,6 +2583,11 @@ static bool vop2_is_mirror_win(struct vop2_win *win)
+ #define VDPU381_REG_STA_INT		0x380
+ #define VDPU381_STA_INT_DEC_RDY_STA	BIT(2)
+@@ -41,6 +42,9 @@
+ #define VDPU381_STA_INT_TIMEOUT		BIT(5)
+ #define VDPU381_STA_INT_SOFTRESET_RDY	BIT(9)
+ 
++#define VDPU381_REG_DEBUG_INT		0x440
++#define VDPU381_DEBUG_INT_BUS_IDLE	BIT(0)
++
+ /* base: OFFSET_COMMON_REGS */
+ struct rkvdec_vdpu381_regs_common {
+ 	struct {
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 6cd7445b18c45..3d40f5f059c33 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -14,12 +14,14 @@
+ #include <linux/genalloc.h>
+ #include <linux/interrupt.h>
+ #include <linux/iommu.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
+ #include <linux/pm_runtime.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/videodev2.h>
+ #include <linux/workqueue.h>
+@@ -1615,6 +1617,56 @@ static void vdpu383_flatten_matrices(u8 *output, const u8 *input, int matrices,
  	}
  }
  
-+static const u8 rk3588_vp_primary[] = {
-+	ROCKCHIP_VOP2_CLUSTER0, ROCKCHIP_VOP2_CLUSTER1,
-+	ROCKCHIP_VOP2_CLUSTER2, ROCKCHIP_VOP2_CLUSTER3,
-+};
++static int rkvdec_pulse_resets(struct rkvdec_dev *rkvdec)
++{
++	int ret;
 +
- static int vop2_create_crtcs(struct vop2 *vop2)
++	if (!rkvdec->resets)
++		return -ENODEV;
++
++	ret = reset_control_assert(rkvdec->resets);
++	if (ret)
++		return ret;
++	udelay(5);
++	return reset_control_deassert(rkvdec->resets);
++}
++
++static void rk3399_stop(struct rkvdec_dev *rkvdec)
++{
++	writel(RKVDEC_IRQ_DIS, rkvdec->regs + RKVDEC_REG_INTERRUPT);
++}
++
++static void vdpu381_stop(struct rkvdec_dev *rkvdec)
++{
++	void __iomem *regs = rkvdec->regs;
++	u32 status;
++	int ret;
++
++	/* Soft reset needs an idle bus: let a busy core finish first. */
++	readl_poll_timeout(regs + VDPU381_REG_STA_INT, status, status,
++			   100, 100 * USEC_PER_MSEC);
++
++	writel(VDPU381_DEC_IRQ_DISABLE | VDPU381_SOFT_RESET_EN,
++	       regs + VDPU381_REG_IMPORTANT_EN);
++	ret = readl_poll_timeout_atomic(regs + VDPU381_REG_STA_INT, status,
++					status & VDPU381_STA_INT_SOFTRESET_RDY,
++					1, 100);
++	writel(0, regs + VDPU381_REG_STA_INT);
++	if (!ret)
++		ret = readl_poll_timeout(regs + VDPU381_REG_DEBUG_INT, status,
++					 status & VDPU381_DEBUG_INT_BUS_IDLE, 1, 1000);
++
++	if (ret) {
++		dev_warn(rkvdec->dev, "soft reset failed\n");
++		if (rkvdec_pulse_resets(rkvdec)) {
++			dev_err(rkvdec->dev, "cannot reset the core\n");
++			return;
++		}
++	}
++
++	rkvdec_iommu_restore(rkvdec);
++}
++
+ static void rkvdec_watchdog_func(struct work_struct *work)
  {
- 	const struct vop2_data *vop2_data = vop2->data;
-@@ -2594,6 +2599,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 	struct vop2_win *win;
- 	u32 possible_crtcs;
- 	int i, j, nvp, nvps = 0;
-+	unsigned int zpos;
- 	int ret;
- 
- 	for (i = 0; i < vop2_data->nr_vps; i++) {
-@@ -2655,13 +2661,17 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 			if (!(win->data->possible_vp_mask & BIT(vp->id)))
- 				continue;
- 
-+			if (vop2->version == VOP_VERSION_RK3588 &&
-+			    win->data->phys_id != rk3588_vp_primary[vp->id])
-+				continue;
-+
- 			if (vop2_is_mirror_win(win))
- 				continue;
- 
- 			if (win->type == DRM_PLANE_TYPE_PRIMARY) {
- 				possible_crtcs = BIT(nvp);
- 				vp->primary_plane = win;
--				ret = vop2_plane_init(vop2, win, possible_crtcs);
-+				ret = vop2_plane_init(vop2, win, possible_crtcs, nvp);
- 				if (ret)
- 					return dev_err_probe(drm->dev, ret,
- 							     "failed to init primary plane %s\n",
-@@ -2677,6 +2687,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
+ 	struct rkvdec_dev *rkvdec;
+@@ -1625,7 +1677,9 @@ static void rkvdec_watchdog_func(struct work_struct *work)
+ 	ctx = v4l2_m2m_get_curr_priv(rkvdec->m2m_dev);
+ 	if (ctx) {
+ 		dev_err(rkvdec->dev, "Frame processing timed out!\n");
+-		writel(RKVDEC_IRQ_DIS, rkvdec->regs + RKVDEC_REG_INTERRUPT);
++		disable_irq(rkvdec->irq);
++		rkvdec->variant->ops->stop(rkvdec);
++		enable_irq(rkvdec->irq);
+ 		rkvdec_job_finish(rkvdec, VB2_BUF_STATE_ERROR);
  	}
+ }
+@@ -1675,6 +1729,7 @@ static int rkvdec_disable_multicore(struct rkvdec_dev *rkvdec)
  
- 	/* Register all unused window as overlay plane */
-+	zpos = nvp;
- 	for (i = 0; i < vop2->registered_num_wins; i++) {
- 		win = &vop2->win[i];
+ static const struct rkvdec_variant_ops rk3399_variant_ops = {
+ 	.irq_handler = rk3399_irq_handler,
++	.stop = rk3399_stop,
+ 	.colmv_size = rkvdec_colmv_size,
+ 	.flatten_matrices = transpose_and_flatten_matrices,
+ };
+@@ -1719,6 +1774,7 @@ static const struct rcb_size_info vdpu381_rcb_sizes[] = {
  
-@@ -2702,7 +2713,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 			nvp++;
- 		}
+ static const struct rkvdec_variant_ops vdpu381_variant_ops = {
+ 	.irq_handler = vdpu381_irq_handler,
++	.stop = vdpu381_stop,
+ 	.colmv_size = rkvdec_colmv_size,
+ 	.flatten_matrices = transpose_and_flatten_matrices,
+ };
+@@ -1746,6 +1802,7 @@ static const struct rcb_size_info vdpu383_rcb_sizes[] = {
  
--		ret = vop2_plane_init(vop2, win, possible_crtcs);
-+		ret = vop2_plane_init(vop2, win, possible_crtcs, zpos++);
- 		if (ret)
- 			return dev_err_probe(drm->dev, ret, "failed to init overlay plane %s\n",
- 					     win->data->name);
+ static const struct rkvdec_variant_ops vdpu383_variant_ops = {
+ 	.irq_handler = vdpu383_irq_handler,
++	.stop = rk3399_stop,
+ 	.colmv_size = vdpu383_colmv_size,
+ 	.flatten_matrices = vdpu383_flatten_matrices,
+ 	.config_cache = rkvdec_vdpu383_config_cache,
+@@ -1850,9 +1907,14 @@ static int rkvdec_probe(struct platform_device *pdev)
+ 
+ 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+ 
++	rkvdec->resets = devm_reset_control_array_get_optional_exclusive(&pdev->dev);
++	if (IS_ERR(rkvdec->resets))
++		return PTR_ERR(rkvdec->resets);
++
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
++	rkvdec->irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 					rkvdec_irq_handler, IRQF_ONESHOT,
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+index 42f33b12c2301..54bac85bb36bd 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+@@ -74,6 +74,7 @@ vb2_to_rkvdec_decoded_buf(struct vb2_buffer *buf)
+ 
+ struct rkvdec_variant_ops {
+ 	irqreturn_t (*irq_handler)(struct rkvdec_dev *rkvdec);
++	void (*stop)(struct rkvdec_dev *rkvdec);
+ 	u32 (*colmv_size)(u16 width, u16 height);
+ 	void (*flatten_matrices)(u8 *output, const u8 *input, int matrices, int row_length);
+ 	void (*config_cache)(struct rkvdec_dev *rkvdec);
+@@ -141,6 +142,8 @@ struct rkvdec_dev {
+ 	void __iomem *cache;
+ 	struct mutex vdev_lock; /* serializes ioctls */
+ 	struct delayed_work watchdog_work;
++	struct reset_control *resets;
++	int irq;
+ 	struct gen_pool *sram_pool;
+ 	struct iommu_domain *iommu_domain;
+ 	struct iommu_domain *empty_domain;
 
 -- 
 2.55.0
