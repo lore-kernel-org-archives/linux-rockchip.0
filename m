@@ -2,164 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1660606A322
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 17:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C44606A32C
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 18:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ae2fngcx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=e+qQyEHS;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=mh1XPwFZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wb42aIvk;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TLQTikcP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=//PyYkNT1dC7aaKoB8TvPjmYcXKr59v1uPw+G3AM1N4=; b=Ae2fngcxswDERGb3OH6+e0QaMc
-	Bi9ra7Q0Hyel8m69WCkB3/yfzp9doxM+Xuk+naf857LGm20hvdvdaYsduBczLzYPAW57MldmV2bHH
-	UET3DAn1hbZE1QH9RI7FcXUrrtbtnQxcUC1Nq/y+gEomupNzms3eBREDhQF8gdNBOLRBoeGcRsJei
-	dox0CeuibB3kI3ybBLzJNjx7BEerltf8hix/dfcu4EjEKHGOMLQFk2NcrLnvO7kA4f0m4bxnkPPSn
-	XCWBSGEmhjW7TKGDEDM3emb5hcbxn2KqoqKCv0xUEKPWs8JlmtTgVEKMrpA13LuWaJNk0D3jHcrZ7
-	VYkZntKw==;
+	bh=IZpTYxQ5GBhAClL8Qyq2TfBiSLgn9WGusi690Sz1Abo=; b=wb42aIvk3qpn02U68n01SFVQH8
+	wjCUSNmhIneHbwVbVIokRxlTqS2du1+PxnoBesq/vFxmYiQe18h6hgfv1tCaYrFOghkGh4hmvZsRj
+	d5PCviO8mhtU7hxRKYlS4RjdgdxZD0u4GCBc4ZZN6FJZmXJ5RM+QTJXdH8yzEqHbl408hizUpV7J3
+	DbdaFxGnsTbk8kz0HuuGAV9A3I/wIOSFv+Wz6R3csYEKYih13v+kmuct+OpNcmMZA5EudxP3S2pvi
+	ManBM2zZds8q67MxBm+43Eq13el8AxU0u5epiuIxeGGADJiaXh4Qf8a2qJnB+vxtQrgEcKjCGQcZE
+	23lvawug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoNY-0000000CQ6j-0K9x;
-	Wed, 02 Dec 2026 17:44:28 +0000
-Received: from mx0b-001ae601.pphosted.com ([67.231.152.168])
+	id 1xYoyK-0000000CWhp-4BUf;
+	Wed, 02 Dec 2026 18:22:28 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoNV-0000000CQ5X-0xjw;
-	Wed, 02 Dec 2026 17:44:26 +0000
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2FdTuu824426;
-	Wed, 2 Dec 2026 11:44:16 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=qTW/+RHqowbXnZLJSK
-	ufTmZYACfIYtPcidLo9hSLBlk=; b=e+qQyEHSMj4nguRlMnPc5emFjcITGnvc99
-	iZhCIOlRwY5eCVWjMPAJathyacjalmXxynwwu05S4OJUgY5V50FCl0pN+RTRQBAl
-	yn+L4KQZdHex6dwLPMMnmJmBH9SHZ5kl/7kCkx7uQ8TE1JCInKRCPpMYP1FEZVV8
-	K0zJ4VVXMAphuSKdtML+59HuSJ8fuMcNSUD2f1IUpBUP27eLl1lkxXhavyAX6syn
-	ZGgOX6cpeoYNLb/S37PEYZRFZN69pnp3mwd+g5ddivPwdRfFDwoOJ7PhJnUSLHHa
-	/tbCQXEvB5AMAmFIn76B41ojXSR7bC/2Tkfdj/Xdlt56t+tthEXA==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022077.outbound.protection.outlook.com [52.101.53.77])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fha63-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:44:16 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jLuwA2kPYBUQ3JOgsT6b55TCEVRaEVR2MCpVJaJNzWzO4LuLdWt3FbG2nn76E3LoCjmsWtZ/oG5VQsYbTp7zwdtVxHoeO+pULvqmI35SSZDDSc+457Md7HINkqwALhZvQJiAzRlXlnneg0qLjE7CueVrnzY4dTbbI5cREwAXy4gfNo9PDPK08t1Md2KxyWWxb2LggBWCIZ+dgOiCODVSh+T68ZcEehWcuz2wIS/proBBqy1nqabz4DSDO+iaiqStEObJYi9RSDT5LsElrVEhGlJsXDDUYSx0XXnn3GYyhX3vKfBeru2eJnez0XCCP3lkZbwU/8p5KOduI1dOC1qeEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qTW/+RHqowbXnZLJSKufTmZYACfIYtPcidLo9hSLBlk=;
- b=kSkPlfoohomQYnCmDTlR8sr+8TlyJ2qHehXrqIFl3doczPTaz6Emw5BzJghm7jwIkeq9RGkLTfRwPRo0rrGpyb7VaXmQdTtJi6PdEZXOh/T6+JFT9M2fFZrJBZxUlZQi7uXa3eb9HHiu+0KBPgINgB3IVIkoJf+ruKlplSCXJverYo+iBLg2EVWMvq2cxJ9pkfcfda1j958SIAU7iW7IsdRhNkOE53Wrb/1ySuzWUfIyt1t2rdsNrebb3grw27LxClyp5qLXqgcmd6zX9CCaFNc1GuckAf5liSALfTYm8exKzl9KedtJFLxBCAWwZ73GRfLotKI38j6k9L5fQSIDHA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qTW/+RHqowbXnZLJSKufTmZYACfIYtPcidLo9hSLBlk=;
- b=mh1XPwFZG7zKqJxiVjhE0wzCU6oDUziEWho84NZHENoRV9gWpIfJ18T+ydvZd+YA7NXVscZMK1/CjJnj/jQVnOni6a/19jQ3RIsuttg/TBV76vqMTxRe9/D82kns6LkJ3JjygedmCr19Hc2G0KwMUT9XFXEJAP6BxC3UUmPRk2A=
-Received: from PH8P221CA0063.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:349::15)
- by IA3PR19MB8590.namprd19.prod.outlook.com (2603:10b6:208:518::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 17:44:12 +0000
-Received: from PH3PEPF00059616.namprd05.prod.outlook.com
- (2603:10b6:510:349:cafe::a6) by PH8P221CA0063.outlook.office365.com
- (2603:10b6:510:349::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 17:44:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- PH3PEPF00059616.mail.protection.outlook.com (10.167.243.20) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Wed, 2 Dec 2026 17:44:11 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 033E8406542;
-	Wed,  2 Dec 2026 17:44:10 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id E3764822552;
-	Wed,  2 Dec 2026 17:44:09 +0000 (UTC)
-Date: Wed, 2 Dec 2026 17:44:08 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>,
-        Heiko Stuebner <heiko@sntech.de>,
-        Sugar Zhang <sugar.zhang@rock-chips.com>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Sameer Pujar <spujar@nvidia.com>, Liam Girdwood <lgirdwood@gmail.com>,
-        linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org, linux-tegra@vger.kernel.org,
-        Wentao Liang <vulab@iscas.ac.cn>
-Subject: Re: [PATCH 3/6] ASoC: wm8903: Free the IRQ when component
- registration fails
-Message-ID: <axBY6CM1WGGyzaUl@opensource.cirrus.com>
-References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
- <20261201-s2p-asoc-misc-v1-3-eda774714731@mbzuai.ac.ae>
+	id 1xYoyH-0000000CWh5-3ivM
+	for linux-rockchip@lists.infradead.org;
+	Wed, 02 Dec 2026 18:22:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796235743;
+	bh=H5J/vcuoOPLr3BSAeo95xW4rHSeY8UqzMuJNOQj2rcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TLQTikcPoSvhaCVUfDRdgewziiLugxIsB/sb2+qZmkN70Oyt1Io0VWGbN0AaXg4eK
+	 ZHA3/wThj0I0CVahpPVsF/e+mHCCxsQ0eV4yBLhSdQzcSsihWD5MEOqjiApT30D29s
+	 QNyKpMtGJgqD1slYVNGfYewoM6oA0HgLbonBgAQsebjUsv0W4aVbnTFBt+oFa/FOTQ
+	 aCag84x+KzsQf84WRsMJMfNKs1kSyCND6fy+aAhakACZUC2ij1ZITOK3/7R7xJfdHh
+	 gA3qRxwHxAU+BfP4spyrd2vyCPWbl5Ddc/qmz7NIL5YqDzKttys1ZTpfHfwU8NCTzm
+	 Qd4gErRFskhTQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A4F4E17E079B;
+	Wed, 02 Dec 2026 19:22:23 +0100 (CET)
+Message-ID: <f1c0401c-08a5-4bb0-9630-ab6e6b0fe16b@collabora.com>
+Date: Wed, 2 Dec 2026 20:22:23 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261201-s2p-asoc-misc-v1-3-eda774714731@mbzuai.ac.ae>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF00059616:EE_|IA3PR19MB8590:EE_
-X-MS-Office365-Filtering-Correlation-Id: 88e36565-43f5-4a35-f717-08df509bdfcf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|36860700016|376014|61400799027|82310400026|23010399003|10067099003|11063799006|56012099006|261021121427099003|261022105027099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|16102099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: cTCE6jxB5XQkIaVxutopZD6o+w+RrTZgBbQ9moDPm0gi+RrquOZArmwEPEI9jfhLCUxhwL4CN+n1I+O6rvWySNSnIabiwBLxjSke6Pf+0NQw5B/ZsgfTyBzjXnUd0n8NgIWQMy9EiDorTQs+wzellP3h9bCHoBaxuxxI8pEpTwKx9g5XAxM0Yg8m7lTwkfHEWJ5aKgb69D2ecv6VQelwGwfdKggICX9IC4eg81Hzxp7HzCsOvB8RW/FBQoB1RruT8HxaymHJsnto6ZxNYPmZJr+xfsmUSjDQMHur76vG/YfFLtfPoNfn0xurF3MyH8+NIcYSCOehKt0Fzw4x6tSQxkihqqqPfJL1ckJKS5wW7dDG6SRPPrt+xb6rEuIbo2CanV/0sPCxtAYt9AJJkvPLbl2pv2JkO14CGjgNwRqJa9e9/hYkZKMfVXWyTs+yY0uBU9Co8g7ibd5wpjkwhINkisyhU3pnGgppfV6g1sksbEmCEPtyewR7D5jxnM/Dr/RoQC+SDwu7fos+RlfxP4hmSBuUNrvjTqKCUdGgEZwx5G1U3xyfc/O4N3BitF3wt7BiHlLaiWF2y2sGD4TLLQcgjmr0+HWJEaC9qmaQrygJKV2B5uxthjfmfUMwBev1e4/ye9Bflp2UH6ZBeKaRXcEeDGWqE9oxAajKPEhbcFYvJf3oSjQyBhdwH175UVRmh5Ei
-X-Forefront-Antispam-Report: CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(376014)(61400799027)(82310400026)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(16102099003)(4143699003)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6MCEEQow2rp39RuBn12+NTxdPlvqvSdxMClg8BTWreLyiYab/ROEWWKuVS9OAZYBo71dY7nANrWlsT0UDAPifpBty4Kj4J2Vqz2Ww0WD+riioSCp0z94Agjofe4/80B+0ZqZ/nyRhXI2dwutlEaJyMod/8H2UVUIVin0j+1kaBSSwoSW0fF5ndcx9rV1ikXT1g+HTPkqdBY8E0g/rnOVE7Iez8ImB+ahwq88o0uUy1/3QMedNqKPLsn3dctS5JDagxd1Tg4rUiQf08uCN5uGVMwtg1KnDIKpJwiGSr8Fs/KT0mqb3jEvZZ9F9HU7TuDFk9knyRy+J8btMwO63U+fs/yCbMn87XVsLVHuT0EQDSvny7aReO+ynC1SiylgVU0RXZgfeGWGWAy3UYhLqkvgCLOTYi9Gth/znD+LTJ4qxGlPylLNxSKdUvJsDI9r2QNm
-X-Exchange-RoutingPolicyChecked: R96uFZzQPzcTuj/AgFLUFagkJCIBZHc0jdIibQyDO22iZBpzSrLQfGz5mkQ62SqvTIq+kibA5hrqj3gAOiDt2CrOsozYgnpxFzoHNsrwQrON1A6Yayl+29SiQjV5jPVxVGBVUF/2GJyt1pVqtioSXtCxZFTeo+Xr+GGhGvYIpN9OJ5cyVDqzMpIuTemoYiavagSrSWmHuJrwp3ITGVqoqAOEEJTBq/YV5W8V9YU8gang5+8aENjCKzY5h4cmBsaCKhV48qOgD1yIIDunDtwABcu+nxhZ7ouFU6uR49IqxiTxqo+U+WgiK6XdtmWw3MkhcUybU+N8+DXZscGyA8Xhag==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:44:11.1951
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 88e36565-43f5-4a35-f717-08df509bdfcf
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-PH3PEPF00059616.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR19MB8590
-X-Proofpoint-GUID: ToyHXGqeP5oONsUMb9sO-UIdsgScwHoq
-X-Proofpoint-ORIG-GUID: ToyHXGqeP5oONsUMb9sO-UIdsgScwHoq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfX3nUKqd/zn7Pd
- z7SmrF/zQJuJYL/K89aDVQhaKzKcHBjHYaXDHBDhogRu6AzKXnlmLm88HOPATmOpOADme0RtQ2D
- 9mr9a0FZvkr8kfBGBQTDSulElUroh7U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfX4IEuPmFbhm3/
- ww7LSwwtIy9PLq3SV76Z84yE/TusDiFJULk3hvZBMaGqiin5O07IjrflewNSIowWKrCvH2cB1DA
- KQAn3/wzrXBht++TTHfHqT1G5aesQIdPg8DUyY1J7aIvgjLle4gb2poaRTqJBCOrhjI0g8c0UkP
- +soz5f8QXWNImaMQdDHmK4lVF6dlW9OOrYFJmNmh1Hn92EsJJm7eANCrhInkKMzVPYfnNUAnsrL
- ZUyduvrkmae/o2TaqX7zZGhi2SE7SFLlIXj8HusilSUBMjDU2SR0we+6/O+LzkQT1ox/IPtcdys
- nJHccvohK/oMukR7lPbqNyfH2du6qmyXEC5YTUNbthXgJ7jhUwKO3t1xanvnG/jn39PBRi7UI9F
- AwoByhTE0e9wGazNk3wFXpCcfHs/bSWGyXwo7qyTDPy5mLs5Bo+UnlT+k5yCtY0DgB0xmWXnNus
- dFgdI48TVJV5Yvr9k6Q==
-X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b1058f0 cx=c_pps
- a=xYKeb6kGun7gsC6lRUWGfA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=w1d2syhTAAAA:8 a=PuVBb1GQylqO8FHhjeQA:9 a=CjuIK1q_8ugA:10 a=ZXulRonScM0A:10
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: rockchip-devel 7.4-rc4: no HDMI signal on an LG TV, fbdev client
+ involved
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-rockchip@lists.infradead.org
+References: <780DED67-E098-4F6B-AE69-36BDBA980F04@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <780DED67-E098-4F6B-AE69-36BDBA980F04@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_094425_381969_788B79F9 
-X-CRM114-Status: GOOD (  11.14  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261202_102226_089503_87C1881B 
+X-CRM114-Status: GOOD (  23.11  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -172,31 +76,73 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 11:23:34PM +0400, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> wm8903_i2c_probe() requests the interrupt with wm8903 as dev_id before
-> it registers the component. If devm_snd_soc_register_component()
-> fails, the error path only disables the regulators. The interrupt
-> stays requested while wm8903, which is devm allocated, is freed.
-> 
-> Free the interrupt on that error path.
-> 
-> Fixes: b7c95d9146c8 ("ASoC: wm8903: Move interrupt request to I2C probe")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
+Hi Francesco,
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+On 11/29/26 11:37 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
+> 
+> On a ROCK 5B+ with v7.4-rc4 plus a squash of rockchip-devel at
+> 98ed5f9da2de and my board patches, HDMI0 to an LG TV stays black at
+> 2560x1440@120 (RGB 8 bpc, 497.75 MHz TMDS). The HDMI files are the ones
+> from your branch; the HDPTX PHY differs only by removed dev_dbg lines.
+> Same board, cable and TV work with the July branch (21fb387f5888, on
+> 7.2-rc5). Plain v7.4-rc4 with the same config and command line also
+> locks at this mode.
+> 
+> Most boots log:
+> 
+>  rockchip-hdptx-phy fed60000.phy: invalid hdmi params for phy configure
+>  dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
+>  dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
+>  rockchip-drm display-subsystem: [drm] *ERROR* FRL LTS:2 configure failed: -22
+>  phy phy-fed60000.phy.6: Runtime PM usage count underflow!
+> 
+> One boot had an FRL LTS:3 timeout instead. Later modesets look fine from
+> the kernel side (TMDS, scrambler enabled, frl=0x0), but the picture
+> does not come back, and 1080p60 on the same boot gave no signal either.
+> Reading SCDC from the TV in that state, status flags (0x40) are 0x40
+> and scrambler status (0x21) is 0x00: no clock detected, no channel
+> lock. On the July branch the same registers read 0x4f and 0x01.
+> 
+> Booting with drm_client_lib.active= and nothing else changed, there is
+> no FRL attempt, SCDC reads 0x4f and 0x01, and the picture is there.
+> After a switch to 1080p60 and back SCDC still reads 0x4f and 0x01; I
+> did not look at the screen for that step.
+> 
+> I do not know which modeset starts the FRL attempt, nor why the link
+> does not recover afterwards.
+> 
+> With the changes up to the current head (18db57aaeb6c) applied on top,
+> the log and the SCDC values are the same. I can run patches or collect
+> more state if you tell me what you need.
 
-Thanks,
-Charles
+Because of some external infrastructure issues, I'm currently unable to access
+any of the CI build artifacts.  It's entirely possible that a regression slipped
+in during the rebase.  I plan to reintegrate all the HDMI patches, since some
+newer versions have been applied upstream, and I also have some FRL updates in
+my personal development branch.
+
+Until that's done, I've pushed my latest work here:
+
+  https://gitlab.collabora.com/hardware-enablement/rockchip-3588/linux/-/commits/cristicc/hdmi-frl
+
+The branch contains only the HDMI patches applied on top of a recent
+drm-misc-next tree (not the very latest, but it should apply cleanly if an
+update is needed later).  Since this is still WIP, it's not well tested, though
+I haven't found any obvious issues so far.
+
+It would help if you could give it a quick try and see whether the issue is
+still reproducible.  If it is, I'll likely need your help investigating further
+(e.g. enabling some debug options, collecting logs, etc.).
+
+Cristian
 
 _______________________________________________
 Linux-rockchip mailing list
