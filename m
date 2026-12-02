@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A462B606A336
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E81606A692
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jz+fnf/A;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQqtvNBU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A3ZuG1f5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6PauUJu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QJolzaxoLVkAtDVNQ4A3TqDjyw1Dzdz7Nz+gE4Fe1n0=; b=Jz+fnf/AxVYmaetpWESb8dIlhE
-	9HIt55S4Vs+F0G4WRwSpYBpUeXKAPBWXhQvujA5O9TVw/MpYRfGh9+zV5aN9TycRZ+UHB4Agbu0hn
-	y/+WGfn6g8yjc6yozBWiJBnF+4Y+mRUWrCldxfupf3Rwwz7iuzRY3B0jIs1jfkkOereUZq33KnqRM
-	Ujg7MMr3M6qn0ehM3QMwgrJUBiLG225lKxj52AcImdpBClRGIHw7ULKa/tOfzsRJex2315BI4iIK8
-	cipXWFki0n/vbO2afPVwYsXvBcnQkv3wfcWR3QqQIziwqk5smFtXNvn4l6dOVeDKb3WFait4USYt8
-	TUFv19EA==;
+	bh=bqw2ItPYEffsaFQHln4pfh+cnNfwXUdWMw+0putGOGw=; b=A3ZuG1f5PvZf5M6OaU+49eUusp
+	wiJ0mzcZ+jdbaCGA1KfT61z8qPQK+UpjXUcepJScl7NQjIJkCZgT9nkVUinNCBlRb6xUp3cUxycnF
+	7M3miND6Lrrheynkc1JSqReBbreU84u4BTpjWQV17oeOE3ez3Wk6zCLo6gyAJXjKw856fYqd3yFQh
+	WVtm53UmywF6bYDfSxBRVpIrjm6XdMsvLZbnuLQCxhxHOdP5NaWQm+DQ8NZN+R1wBOFjMUVbWT3ye
+	fbJgnKSFk5dxs5XUDrPf7Wyc4fO3E6i+B3S/th6+4Wem58tRbh3mIo0WcU8q79LMefSPh6HJk+lVs
+	G9I6Bo7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3I-0000000Ai1S-1lc2;
-	Wed, 02 Dec 2026 08:51:00 +0000
+	id 1xYg3T-0000000AiCS-0JhN;
+	Wed, 02 Dec 2026 08:51:11 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3G-0000000AhyZ-0IZx;
-	Wed, 02 Dec 2026 08:50:58 +0000
+	id 1xYg3R-0000000Ai9x-1wc5;
+	Wed, 02 Dec 2026 08:51:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BFBC1626AC;
-	Wed,  2 Dec 2026 08:50:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1671F00935;
-	Wed,  2 Dec 2026 08:50:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7B92362672;
+	Wed,  2 Dec 2026 08:51:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FE21F00A18;
+	Wed,  2 Dec 2026 08:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201456;
-	bh=v1/dh1Ccg5fLqeeJep9Vh4FZE/jELzwQOP1xB4c265U=;
+	s=k20260515; t=1796201468;
+	bh=EzyHOVH5bpBLDKEhidLyWwRB6dGjvAWsPFXGpOkPP1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HQqtvNBUwaUOXDX1VtT6uEWzUggI4px/Yixy05i2pe3CoVCtPe3q1rd6cKEGXgqYO
-	 i8j4CtB3RMvIhUyfHJqgORICUqWnM8F8wGlzb0I5zDOkOP30cCrTUciWkdXnIirQ+R
-	 G0pDD8n1oxE2NIDI8pVdiYYmNFkAXzhtxOmUs8awpEssOzyVL8BvsP4eRzTnpS302m
-	 /HHASB9EF4tja/TFUzjp379gMWcjf2qA8znRiGC+SfYQkeePqPsAA+3Fz+1UOOZ5nn
-	 SzMxk1Mx5z52TrOZ/EkPQl0elc31WFO1Ve+4gXjhWhTZYh7AJNDaC0sJbgcDFRQOeH
-	 F+6VQatQu5waQ==
+	b=P6PauUJuvunsllbCdhSgi1D3ZLZnU60cROVgghN0yZKnrdUfY9nVIbUBWQJwoepUA
+	 6MDiS6L3JR8fBtFxTh5gXxXxfpib7SsdcPGvkOVgu30OeKPD7ltZ1sycuKbe32M8ID
+	 xX6qna8zIfNkjRGsFXX+o64pbBMFxpy4y3IdEWbJ9EZAv/wTD7MiHOgkTzT5AJonFo
+	 3eVUXGxE3+21wQd4/j2PyTFGQ94vaqe6jS24or2OgbDyNhIJime8EF2xGNB3/svYK5
+	 h1ExNxU+xvviw2cSTrAD/TcUxjkom3bSvqaase0PaUGe7q7c1AtVXLoR4QKTcYCp3U
+	 HhfsAD+pj6Lcg==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Aaro Koskinen <aaro.koskinen@iki.fi>,
 	Andreas Kemnade <andreas@kemnade.info>,
@@ -68,10 +68,10 @@ Cc: linux-clk@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-pm@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Brian Masney <masneyb@kernel.org>
-Subject: [PATCH v2 5/6] [RFT] drm/rockchip: dw_hdmi: Convert to of_dev_clk_get_from_provider()
-Date: Wed,  2 Dec 2026 09:50:13 +0100
-Message-ID: <ccc6bb4c5513cfe02409599163e99f629ee912b6.1796200822.git.geert+renesas@glider.be>
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH v2 6/6] [RFC] pmdomain: renesas: r8a78000: Convert to of_dev_clk_get_from_provider()
+Date: Wed,  2 Dec 2026 09:50:15 +0100
+Message-ID: <189a3a467ed0aaaf8671afc7fddc9a165b49af8d.1796200822.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
 References: <cover.1796200822.git.geert+renesas@glider.be>
@@ -98,39 +98,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-The Rockchip Designware HDMI driver uses of_clk_get_from_provider() to
-obtain the clock for the HDMI PHY, so the latter shows up as
+The R-Car X5H clock domain callback uses of_clk_get_from_provider() to
+obtain clocks used for power management, so the latter show up as
 "deviceless" in the consumer column of the clk_summary file in debugfs.
 
 Fix this by using of_dev_clk_get_from_provider() instead, letting us
 pass the consumer device, too.
 
+Sample clk_summary change snippet on R-Car X5H Ironhide:
+    - hscif0 1 1 0 0 0 0 50000 Y deviceless      of_clk_get_from_provider
+    + hscif0 1 1 0 0 0 0 50000 Y c0710000.serial of_dev_clk_get_from_provider
+
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Brian Masney <masneyb@kernel.org>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 ---
-Compile-tested only.
+This depends on "[PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI
+remapping support"
+https://lore.kernel.org/080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be/
 
 v2:
-  - Add Reviewed-by,
-  - Add "of_"-prefix.
+  - Add Reviewed-by, Tested-by,
+  - Add "of_"-prefix,
+  - Fix clk_summary change snippet,
+  - Update dependency.
 ---
- drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/pmdomain/renesas/r8a78000-mdlc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
-index b6e154c35e7c290e..82e1cc3a965fc001 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
-@@ -633,7 +633,8 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
+diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+index 66192afb627d4ee0..8f65b9511d4bf044 100644
+--- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
++++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+@@ -232,7 +232,7 @@ static struct clk *scmi_get_clk(struct device *dev, struct device_node *np,
+ 	if (fw_id < 0)
+ 		return NULL;
  
- 		if (!of_parse_phandle_with_args(np, "phys", "#phy-cells", index,
- 						&clkspec)) {
--			hdmi->hdmiphy_clk = of_clk_get_from_provider(&clkspec);
-+			hdmi->hdmiphy_clk = of_dev_clk_get_from_provider(dev,
-+									 &clkspec);
- 			of_node_put(clkspec.np);
- 			if (IS_ERR(hdmi->hdmiphy_clk))
- 				hdmi->hdmiphy_clk = NULL;
+-	clk = of_clk_get_from_provider(&scmi_spec);
++	clk = of_dev_clk_get_from_provider(dev, &scmi_spec);
+ 	if (IS_ERR(clk))
+ 		dev_err(dev, "Cannot get SCMI clock %d: %pe\n", fw_id, clk);
+ 	else
 -- 
 2.43.0
 
