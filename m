@@ -2,66 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3C2606A327
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 07:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64678606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 07:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uZCfHcOE;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=UtY5TxU7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wNAuZIEU;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LsF7b1B7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=50APixVC29HSXoqAQlJpMSJvdMFs/LIN1Rbjt0hYNaI=; b=uZCfHcOEmCHsd/LMRm27lXua4L
-	P0SX/B3JXNIX6/NCcXSt/rG5PxAMJcfFexnuZjCLnjf1g0BFcN10uU5VxTXuS/gUKpGYij0QhKUtV
-	WjOErMzKHtucSjNVsDPArZrDPT1mArcoHUE2MdY/wUPSsltM3nggZ7UNI232zTnheFWHUyEV/Wx3I
-	FQsoIPRcCc4uOLRoNyLkgP9PU9BdL8CSV5SdaiioQZlThwoUy34U0NmUZDMzNBp6CciqfHqyPn3A6
-	KwQaTBEgPrY5Gm2Q7/7FdL9tcBQYnEpmJCMyKggaCE2p/pc/rT7b9j9z5giPsqAAdfd0cQM2EkYG0
-	CLYPtpOA==;
+	bh=c8V7YvhqQR5Dtzhp/KTL4a8BgKg5HN/KXtuI74U9SP4=; b=wNAuZIEUk5soLBWYn87C5Lq4vc
+	IEQOVBYyQdfX1Q8VAdro7ZYg8MGGFDA8l6nbI+dPd/OT21N3oRGA5P9mfV4LVNkAoqmE29AGLHv44
+	kwiQfz2wbapV7cgLVvY8n0drK6T9mnLW8UAZJFWODhgkIJe0cvM8uOGc8s7fMqtJD+lmCf+loMaYT
+	6JUokXNGR6gzAehZhN47k5ASAh0BbPyEPePIoWCPK8Md1/75z2JSHbZ4lAmG935nrqHBlw4EY7rra
+	26VGcj8Ur7oUfTGbUYXt67zNa42g3KRNiXuLZasNjlyaDraFIVfi5OljPx96RXv5F2CKvu7Sn042G
+	3W3hwI9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYepO-0000000AWFQ-2Gp6;
-	Wed, 02 Dec 2026 07:32:34 +0000
+	id 1xYerN-0000000AXmw-1YaR;
+	Wed, 02 Dec 2026 07:34:37 +0000
 Received: from cmccmta6.chinamobile.com ([111.22.67.139])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYepG-0000000AWDA-47Bu;
-	Wed, 02 Dec 2026 07:32:32 +0000
+	id 1xYer7-0000000AXWe-0sWE;
+	Wed, 02 Dec 2026 07:34:35 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=UtY5TxU7H8LaUx8c5xKWh3uNmILS4aIFzaCTjN0qUxrEhD1Q5pEaRErxbuQxovVZWpfoNHDiLx8Vi
-	 aRv88tE2HpenYdymuK8WEEo5Nrp0ef1e3UZn6HNIt2a8pqTNsclgNK1+YCGDCqbmfdoOl4JYFeQMIA
-	 R0MsiCdN/3tZXicA=
+	b=LsF7b1B7D3HsBDeYGd2ADEK1tSouz0al5HKUKixn0JR/LTk20EMPfxPBUW2E9u1Y6Rt2kj8vXUb8W
+	 PZLtWgu5oApitKw0M4Y/G3CDRxd3CdS5xp542xQ+rVuCEjuzECe/55XY9BtyqAOIsmwEhiVOoMfVVl
+	 Fgp1k3SAuOZvNu5E=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG: 00000000
 Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b0fc97cff2-6a2d0;
-	Wed, 02 Dec 2026 15:32:12 +0800 (CST)
-X-RM-TRANSID: 2ee16b0fc97cff2-6a2d0
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b0fc9f7b17-8ad7f;
+	Wed, 02 Dec 2026 15:34:15 +0800 (CST)
+X-RM-TRANSID: 2ee56b0fc9f7b17-8ad7f
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG: 00000000
 Received: from [198.18.0.98] (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0fc97badd-3c77c;
-	Wed, 02 Dec 2026 15:32:12 +0800 (CST)
-X-RM-TRANSID: 2ee96b0fc97badd-3c77c
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b0fc9f6eec-3caf3;
+	Wed, 02 Dec 2026 15:34:15 +0800 (CST)
+X-RM-TRANSID: 2ee66b0fc9f6eec-3caf3
 From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: vkoul@kernel.org, linux-phy@lists.infradead.org
-Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
- p.zabel@pengutronix.de, ayaka@soulik.info, kishon@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, yana06070@163.com,
- sebastian.reichel@collabora.com
-Subject: [PATCH v3] phy: rockchip-usb: fix reset control leak
-Date: Wed, 02 Dec 2026 15:32:10 +0800
-Message-ID: <20261202073210.a9da63275a6d9eff.patch@cmss.chinamobile.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
+ mani@kernel.org, heiko@sntech.de, p.zabel@pengutronix.de, ayaka@soulik.info,
+ kishon@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ yana06070@163.com
+Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
+In-Reply-To: <aw9loPglDzKaZI6u@venus>
+References: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
+ <aw9loPglDzKaZI6u@venus>
+Date: Wed, 02 Dec 2026 15:34:14 +0800
+Message-ID: <20261202073414.a9da63275a6d9eff.reply@cmss.chinamobile.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233228_144301_6E85DAE9 
-X-CRM114-Status: GOOD (  11.24  )
+X-CRM114-CacheID: sfid-20261201_233421_843422_FFC2937F 
+X-CRM114-Status: UNSURE (   4.04  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,86 +79,26 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rockchip_usb_phy_init() acquires a reset control from each PHY child
-node but never releases it on probe failure or driver detach.
+Hi Sebastian,
 
-The leaked exclusive control prevents a later probe from acquiring
-the same reset. Since lookup errors are converted to NULL, subsequent
-PHY reset calls silently skip the hardware reset.
+Thanks for pointing this out. I have changed the call to
+devm_reset_control_get_exclusive() in v3:
+https://patchwork.kernel.org/project/linux-phy/patch/20261202073210.a9da63275a6d9eff.patch@cmss.chinamobile.com/
 
-Move the lookup after devm_phy_create() and use
-devm_reset_control_get_exclusive() with the PHY device. Its firmware
-node is the original PHY child node,
-so this keeps the lookup on the same node and releases the control
-when the PHY device is released. Keep the existing handling of lookup
-errors.
+The deprecated wrapper already calls the exclusive helper, so this
+keeps the same exclusive semantics and device-managed lifetime.
+The driver object was rebuilt on x86_64 with W=1 and reset support
+enabled. No ARM or hardware testing.
 
-Found during review of reset-control lifetimes.
-
-Build-tested the driver object directly on x86_64 with W=1 and reset
-support enabled. No ARM or hardware testing.
-
-Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to reset phy during wakeup")
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
-
----
-
-Changes in v3:
-- Use devm_reset_control_get_exclusive() as suggested by Sebastian
-  Reichel. This replaces the deprecated wrapper used in v2 and keeps
-  the same exclusive reset semantics and device-managed lifetime.
-
-Changes in v2:
-- Drop the stable Cc as requested by Manivannan Sadhasivam.
-- Get the reset through the PHY device after devm_phy_create(),
-  replacing the custom reset_control_put() action from v1.
-
-v2: https://lore.kernel.org/linux-phy/20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com/
-Review: https://lore.kernel.org/linux-phy/aw9loPglDzKaZI6u@venus/
-v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@cmss.chinamobile.com/
-
- drivers/phy/rockchip/phy-rockchip-usb.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockchip/phy-rockchip-usb.c
-index c5a2853a63d3..b61dffd1b7a6 100644
---- a/drivers/phy/rockchip/phy-rockchip-usb.c
-+++ b/drivers/phy/rockchip/phy-rockchip-usb.c
-@@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
- 		return -EINVAL;
- 	}
- 
--	rk_phy->reset = of_reset_control_get(child, "phy-reset");
--	if (IS_ERR(rk_phy->reset))
--		rk_phy->reset = NULL;
--
- 	rk_phy->reg_offset = reg_offset;
- 
- 	rk_phy->clk = of_clk_get_by_name(child, "phyclk");
-@@ -285,6 +281,11 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
- 	}
- 	phy_set_drvdata(rk_phy->phy, rk_phy);
- 
-+	rk_phy->reset = devm_reset_control_get_exclusive(&rk_phy->phy->dev,
-+							 "phy-reset");
-+	if (IS_ERR(rk_phy->reset))
-+		rk_phy->reset = NULL;
-+
- 	rk_phy->vbus = devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
- 	if (IS_ERR(rk_phy->vbus)) {
- 		if (PTR_ERR(rk_phy->vbus) == -EPROBE_DEFER)
-
-base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
--- 
-2.43.0
-
+Thanks,
+Xia Yan
 
 
 
