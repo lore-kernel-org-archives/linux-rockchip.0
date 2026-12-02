@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38AC60A2604
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A462B606A336
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vQw7Akwu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJbMbsCt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jz+fnf/A;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQqtvNBU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/Oi6E2/kDQqwf2b/2Tgi4s8vmfQErfaHuguSYUPBpH0=; b=vQw7AkwuYaZ2Us3qgVHd6yrXVW
-	wh41BBWlCLNoB0a2hCm1mhWin+AAHSEs/8o5ehO8U7XEStNfJivWDHy4UJaW2SCA4HLNN57s+NNu5
-	QS/pRHRgKrzVcbmD80y7fWG442AVsHtjLxRG8pmDeMP+VecuZkGmirACOJO75fte/WF4ozHxCCN6+
-	lTgIHFCxHs4kgh5QJmTEA0BYaSwl/2RoGhp6/+tsYeND5EkZMTULSrJL0+CnizxsX4x1/o1jd+KJD
-	aODMu9skKf/kUcvKLhu89uPtgzM63y4RL0umdDA0dlG9PljmaKI6UU1A5S5OLOGw00Ra/2aCBWAUK
-	P7zEP1tQ==;
+	bh=QJolzaxoLVkAtDVNQ4A3TqDjyw1Dzdz7Nz+gE4Fe1n0=; b=Jz+fnf/AxVYmaetpWESb8dIlhE
+	9HIt55S4Vs+F0G4WRwSpYBpUeXKAPBWXhQvujA5O9TVw/MpYRfGh9+zV5aN9TycRZ+UHB4Agbu0hn
+	y/+WGfn6g8yjc6yozBWiJBnF+4Y+mRUWrCldxfupf3Rwwz7iuzRY3B0jIs1jfkkOereUZq33KnqRM
+	Ujg7MMr3M6qn0ehM3QMwgrJUBiLG225lKxj52AcImdpBClRGIHw7ULKa/tOfzsRJex2315BI4iIK8
+	cipXWFki0n/vbO2afPVwYsXvBcnQkv3wfcWR3QqQIziwqk5smFtXNvn4l6dOVeDKb3WFait4USYt8
+	TUFv19EA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3M-0000000Ai5R-2cOT;
-	Wed, 02 Dec 2026 08:51:04 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYg3I-0000000Ai1S-1lc2;
+	Wed, 02 Dec 2026 08:51:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3L-0000000Ai3e-1u4f;
-	Wed, 02 Dec 2026 08:51:03 +0000
+	id 1xYg3G-0000000AhyZ-0IZx;
+	Wed, 02 Dec 2026 08:50:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DE723626A3;
-	Wed,  2 Dec 2026 08:51:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6805E1F00931;
-	Wed,  2 Dec 2026 08:50:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BFBC1626AC;
+	Wed,  2 Dec 2026 08:50:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1671F00935;
+	Wed,  2 Dec 2026 08:50:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201462;
-	bh=CzbQZyrzcYgiuugQn8VsXHWmGpTGL8U95ZUlKel91NY=;
+	s=k20260515; t=1796201456;
+	bh=v1/dh1Ccg5fLqeeJep9Vh4FZE/jELzwQOP1xB4c265U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hJbMbsCt7gBdflWNVlOlhnSEP4BrlSqUbH/12TJTXQmhcK6dkmgM8M/oFKw5vQWk0
-	 r58O2TC5QJdJpFT4nQaHnAX8to+sIqGnJeQwabhlGVtTUlJ8U1u6H2904a44bxFkZG
-	 PVf8UIf3yvp+LG6P21G5vRg4pJRg660rMDKGj6anuLo0JOd3WrjfrQ40Ux4PmUo58H
-	 TYkTskBzZuSq0nUWJN1Nnnh0LRfuASEYqogv+cmQTR8zbpgfjqdivs93YvQCnpa8qH
-	 JwM6/8tjmuCMIOm/Jy6bgWkiWYAx8S1zBwrR4+0GLLNusXP6WexqDYTJMXXVYPSneZ
-	 c3KR9QXnZW/mw==
+	b=HQqtvNBUwaUOXDX1VtT6uEWzUggI4px/Yixy05i2pe3CoVCtPe3q1rd6cKEGXgqYO
+	 i8j4CtB3RMvIhUyfHJqgORICUqWnM8F8wGlzb0I5zDOkOP30cCrTUciWkdXnIirQ+R
+	 G0pDD8n1oxE2NIDI8pVdiYYmNFkAXzhtxOmUs8awpEssOzyVL8BvsP4eRzTnpS302m
+	 /HHASB9EF4tja/TFUzjp379gMWcjf2qA8znRiGC+SfYQkeePqPsAA+3Fz+1UOOZ5nn
+	 SzMxk1Mx5z52TrOZ/EkPQl0elc31WFO1Ve+4gXjhWhTZYh7AJNDaC0sJbgcDFRQOeH
+	 F+6VQatQu5waQ==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Aaro Koskinen <aaro.koskinen@iki.fi>,
 	Andreas Kemnade <andreas@kemnade.info>,
@@ -69,9 +69,9 @@ Cc: linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Brian Masney <masneyb@kernel.org>
-Subject: [PATCH v2 4/6] [RFT] ARM: OMAP2+: Convert to of_dev_clk_get_from_provider()
-Date: Wed,  2 Dec 2026 09:50:14 +0100
-Message-ID: <36ab47047517636e06b3711c728e041032a321de.1796200822.git.geert+renesas@glider.be>
+Subject: [PATCH v2 5/6] [RFT] drm/rockchip: dw_hdmi: Convert to of_dev_clk_get_from_provider()
+Date: Wed,  2 Dec 2026 09:50:13 +0100
+Message-ID: <ccc6bb4c5513cfe02409599163e99f629ee912b6.1796200822.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
 References: <cover.1796200822.git.geert+renesas@glider.be>
@@ -98,9 +98,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-OMAP2+ clock handling uses of_clk_get_from_provider() to obtain clocks
-used for power management, so the latter show up as "deviceless" in the
-consumer column of the clk_summary file in debugfs.
+The Rockchip Designware HDMI driver uses of_clk_get_from_provider() to
+obtain the clock for the HDMI PHY, so the latter shows up as
+"deviceless" in the consumer column of the clk_summary file in debugfs.
 
 Fix this by using of_dev_clk_get_from_provider() instead, letting us
 pass the consumer device, too.
@@ -110,51 +110,27 @@ Reviewed-by: Brian Masney <masneyb@kernel.org>
 ---
 Compile-tested only.
 
-The first change is probably OK.  The second change may fail if anything
-in the oh->od->pdev->dev chain is not available yet at this point.
-
 v2:
   - Add Reviewed-by,
   - Add "of_"-prefix.
 ---
- arch/arm/mach-omap2/omap_device.c | 2 +-
- arch/arm/mach-omap2/omap_hwmod.c  | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/mach-omap2/omap_device.c b/arch/arm/mach-omap2/omap_device.c
-index 77a75b0b9ae69c85..b090f078a4e28a55 100644
---- a/arch/arm/mach-omap2/omap_device.c
-+++ b/arch/arm/mach-omap2/omap_device.c
-@@ -73,7 +73,7 @@ static void _add_clkdev(struct omap_device *od, const char *clk_alias,
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+index b6e154c35e7c290e..82e1cc3a965fc001 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+@@ -633,7 +633,8 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
  
- 		clkspec.np = of_find_node_by_name(NULL, clk_name);
- 
--		r = of_clk_get_from_provider(&clkspec);
-+		r = of_dev_clk_get_from_provider(&od->pdev->dev, &clkspec);
- 
- 		rc = clk_register_clkdev(r, clk_alias,
- 					 dev_name(&od->pdev->dev));
-diff --git a/arch/arm/mach-omap2/omap_hwmod.c b/arch/arm/mach-omap2/omap_hwmod.c
-index cde357acf038844d..a3c87effa276e897 100644
---- a/arch/arm/mach-omap2/omap_hwmod.c
-+++ b/arch/arm/mach-omap2/omap_hwmod.c
-@@ -147,6 +147,7 @@
- #include <asm/system_misc.h>
- 
- #include "clock.h"
-+#include "omap_device.h"
- #include "omap_hwmod.h"
- 
- #include "soc.h"
-@@ -794,7 +795,7 @@ static struct clk *_lookup_clkctrl_clk(struct omap_hwmod *oh)
- 				clkspec.args[0] = addr - provider->addr[0];
- 				clkspec.args[1] = 0;
- 
--				clk = of_clk_get_from_provider(&clkspec);
-+				clk = of_dev_clk_get_from_provider(&oh->od->pdev->dev, &clkspec);
- 
- 				pr_debug("%s: %s got %p (offset=%x, provider=%pOF)\n",
- 					 __func__, oh->name, clk,
+ 		if (!of_parse_phandle_with_args(np, "phys", "#phy-cells", index,
+ 						&clkspec)) {
+-			hdmi->hdmiphy_clk = of_clk_get_from_provider(&clkspec);
++			hdmi->hdmiphy_clk = of_dev_clk_get_from_provider(dev,
++									 &clkspec);
+ 			of_node_put(clkspec.np);
+ 			if (IS_ERR(hdmi->hdmiphy_clk))
+ 				hdmi->hdmiphy_clk = NULL;
 -- 
 2.43.0
 
