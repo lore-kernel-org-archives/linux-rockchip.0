@@ -2,67 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C44606A32C
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 18:22:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5391B606A6A0
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 18:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wb42aIvk;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TLQTikcP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EzsqXMCP;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Ftn45ANj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IZpTYxQ5GBhAClL8Qyq2TfBiSLgn9WGusi690Sz1Abo=; b=wb42aIvk3qpn02U68n01SFVQH8
-	wjCUSNmhIneHbwVbVIokRxlTqS2du1+PxnoBesq/vFxmYiQe18h6hgfv1tCaYrFOghkGh4hmvZsRj
-	d5PCviO8mhtU7hxRKYlS4RjdgdxZD0u4GCBc4ZZN6FJZmXJ5RM+QTJXdH8yzEqHbl408hizUpV7J3
-	DbdaFxGnsTbk8kz0HuuGAV9A3I/wIOSFv+Wz6R3csYEKYih13v+kmuct+OpNcmMZA5EudxP3S2pvi
-	ManBM2zZds8q67MxBm+43Eq13el8AxU0u5epiuIxeGGADJiaXh4Qf8a2qJnB+vxtQrgEcKjCGQcZE
-	23lvawug==;
+	bh=6nZ3TBbuaa1uJ/AEk4pI4kUviQGpbNcG4zmBUp2qPsM=; b=EzsqXMCPBDz7vJe7zAJamt1Xbc
+	OWhBRqQluKVxQS67rPKmgY1uly9RvEQyK7mAXTJ1E8QLD+Z0upnZ2F87Ne6kzoXR8JUnSgru/eASt
+	TROYySlk3BZ+LKgTm9gxl+IpIMl7omoM4ibeK2kPgyw8iXG1fiwbP5E/HaduQD9P7onTh9rgl8sZm
+	WlcAE1thi37DFsnjCMQL7/fY0DCpeoTah5yqkvPaAl8ebQYOuXT7W8j5BeefJiy2QZb1adJqWAILu
+	A2pQqBUdq5lvDHUNXcour3+KtofLw6RXI+eL1QabHaBwcC/QoE7V5iIlP45hpK7hdG34PD1ymsPbg
+	yN5wfCwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoyK-0000000CWhp-4BUf;
-	Wed, 02 Dec 2026 18:22:28 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYpAW-0000000CYk6-0XNY;
+	Wed, 02 Dec 2026 18:35:04 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoyH-0000000CWh5-3ivM
-	for linux-rockchip@lists.infradead.org;
-	Wed, 02 Dec 2026 18:22:27 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796235743;
-	bh=H5J/vcuoOPLr3BSAeo95xW4rHSeY8UqzMuJNOQj2rcI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TLQTikcPoSvhaCVUfDRdgewziiLugxIsB/sb2+qZmkN70Oyt1Io0VWGbN0AaXg4eK
-	 ZHA3/wThj0I0CVahpPVsF/e+mHCCxsQ0eV4yBLhSdQzcSsihWD5MEOqjiApT30D29s
-	 QNyKpMtGJgqD1slYVNGfYewoM6oA0HgLbonBgAQsebjUsv0W4aVbnTFBt+oFa/FOTQ
-	 aCag84x+KzsQf84WRsMJMfNKs1kSyCND6fy+aAhakACZUC2ij1ZITOK3/7R7xJfdHh
-	 gA3qRxwHxAU+BfP4spyrd2vyCPWbl5Ddc/qmz7NIL5YqDzKttys1ZTpfHfwU8NCTzm
-	 Qd4gErRFskhTQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A4F4E17E079B;
-	Wed, 02 Dec 2026 19:22:23 +0100 (CET)
-Message-ID: <f1c0401c-08a5-4bb0-9630-ab6e6b0fe16b@collabora.com>
-Date: Wed, 2 Dec 2026 20:22:23 +0200
+	id 1xYpAT-0000000CYj5-0GF0;
+	Wed, 02 Dec 2026 18:35:02 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796236458; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=E8wpmDlJWwS+pMCP2wlfLo8VcerHYIvCsJLH9UMXe6b0GuFifA3zqq6d1KkX159hVv5DVe3TNVvJllM1Zx4aGmMDLmrDktYln46m1KGXNS1riBnHkWMiWHlHShXYe9kO7gTGxRLurl8UQVxK/3VAQJSoWzhEpDrTfwfwNnlFImk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796236458; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; 
+	b=HCsruwk4jo+UiESBKC2Ky0Ef9HMIkKBvsuGeP/+duLq8OUpG/sVB4fQ5BkZyqmoQhLYLwWoOvgSgb2XYM1EfTqhMFgX5NXh4pR7TTEFaNCnxVeYhxqJP2+LX3vJnmqs4yLo5ROhhQKiB40VM8S3Di/UdchOqP1UsfdF/7sHb7M0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=detlev.casanova@collabora.com;
+	dmarc=pass header.from=<detlev.casanova@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Ftn45ANjqALhNd8YbutPPoAcypx2WzdRJ55Liz4zKqcXoBYmXM0pmMT1+mgPzGOy5WE/aWj3ZmMkJvTvBAclAJ36sydexD2lvc1PNbLNNZo7JNaM2NF/MTZeoysfUr5+XRLkOrmE0tRBCqazmmxnlD+S+Ut8aGIbN03ZfOunKhw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2ouKyB/ksshCNy79MM5SkmQYaJM8iUmYg86YBAUvDJg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179623645659827.36550352070776;
+	Wed, 2 Dec 2026 10:34:16 -0800 (PST)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Daniel Golle <daniel@makrotopia.org>
+Cc: Paul Kocialkowski <paulk@sys-base.io>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Mehdi Djait <mehdi.djait@linux.intel.com>,
+ Gerald Loacker <gerald.loacker@wolfvision.net>,
+ Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder for the
+ RV1126
+Date: Wed, 02 Dec 2026 13:34:13 -0500
+Message-ID: <LLbdZnDpR_Ocos6pPUNxeA@collabora.com>
+In-Reply-To: <aw7daSLpIzp5eKtc@makrotopia.org>
+References: <cover.1794666330.git.daniel@makrotopia.org>
+ <aw7daSLpIzp5eKtc@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: rockchip-devel 7.4-rc4: no HDMI signal on an LG TV, fbdev client
- involved
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-rockchip@lists.infradead.org
-References: <780DED67-E098-4F6B-AE69-36BDBA980F04@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <780DED67-E098-4F6B-AE69-36BDBA980F04@gmail.com>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_102226_089503_87C1881B 
-X-CRM114-Status: GOOD (  23.11  )
+X-CRM114-CacheID: sfid-20261202_103501_223484_264A9601 
+X-CRM114-Status: GOOD (  33.77  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,73 +88,102 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Francesco,
+Hi Daniel,
 
-On 11/29/26 11:37 AM, Francesco Saverio Pavone wrote:
-> Hi Cristian,
+On Tuesday, 1 December 2026 09:44:57 EST Daniel Golle wrote:
+> Hi Nicolas, Detlev,
 > 
-> On a ROCK 5B+ with v7.4-rc4 plus a squash of rockchip-devel at
-> 98ed5f9da2de and my board patches, HDMI0 to an LG TV stays black at
-> 2560x1440@120 (RGB 8 bpc, 497.75 MHz TMDS). The HDMI files are the ones
-> from your branch; the HDPTX PHY differs only by removed dev_dbg lines.
-> Same board, cable and TV work with the July branch (21fb387f5888, on
-> 7.2-rc5). Plain v7.4-rc4 with the same config and command line also
-> locks at this mode.
-> 
-> Most boots log:
-> 
->  rockchip-hdptx-phy fed60000.phy: invalid hdmi params for phy configure
->  dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
->  dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
->  rockchip-drm display-subsystem: [drm] *ERROR* FRL LTS:2 configure failed: -22
->  phy phy-fed60000.phy.6: Runtime PM usage count underflow!
-> 
-> One boot had an FRL LTS:3 timeout instead. Later modesets look fine from
-> the kernel side (TMDS, scrambler enabled, frl=0x0), but the picture
-> does not come back, and 1080p60 on the same boot gave no signal either.
-> Reading SCDC from the TV in that state, status flags (0x40) are 0x40
-> and scrambler status (0x21) is 0x00: no clock detected, no channel
-> lock. On the July branch the same registers read 0x4f and 0x01.
-> 
-> Booting with drm_client_lib.active= and nothing else changed, there is
-> no FRL attempt, SCDC reads 0x4f and 0x01, and the picture is there.
-> After a switch to 1080p60 and back SCDC still reads 0x4f and 0x01; I
-> did not look at the screen for that step.
-> 
-> I do not know which modeset starts the FRL attempt, nor why the link
-> does not recover afterwards.
-> 
-> With the changes up to the current head (18db57aaeb6c) applied on top,
-> the log and the SCDC values are the same. I can run patches or collect
-> more state if you tell me what you need.
+> A follow-up on question 3 of this RFC, after reading the VEPU510
+> thread [1] again. There the deciding criterion was memory protection:
+> an encoder that can confine its DMA through an IOMMU gets the
+> DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
+> interface is for hardware that cannot. RKVENC v1 has its own IOMMU
+> (two MMU instances, venc_mmu in patch 5/6), so by that criterion it
+> belongs on your side, not under a V4L2 interface. My cover letter did
+> not take that into account. 
 
-Because of some external infrastructure issues, I'm currently unable to access
-any of the CI build artifacts.  It's entirely possible that a regression slipped
-in during the rebase.  I plan to reintegrate all the HDMI patches, since some
-newer versions have been applied upstream, and I also have some FRL updates in
-my personal development branch.
+It is not that set in he stone, encoders with an IOMMU can have a v4l2 driver, 
+but the DRM-style driver requires an IOMMU for security reasons.
 
-Until that's done, I've pushed my latest work here:
+That being said, because of how device tree influence the IOMMU subsystem, it 
+is possible that both v4l2 and DRM-style driver can't live together easily, 
+because the DRM-style driver will probably have to manage the IOMMU itself, 
+whereas the v4l2 driver can just rely on the IOMMU subsystem.
 
-  https://gitlab.collabora.com/hardware-enablement/rockchip-3588/linux/-/commits/cristicc/hdmi-frl
+> So, more precisely than question 3:
+> 
+> 1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
+>    scope for the DRM and Vulkan Video work, or is that limited to the
+>    VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
 
-The branch contains only the HDMI patches applied on top of a recent
-drm-misc-next tree (not the very latest, but it should apply cleanly if an
-update is needed later).  Since this is still WIP, it's not well tested, though
-I haven't found any obvious issues so far.
+I see no reason why they wouldn't qualify for the DRM-style driver, as long as 
+they have an IOMMU.
 
-It would help if you could give it a quick try and see whether the issue is
-still reproducible.  If it is, I'll likely need your help investigating further
-(e.g. enabling some debug options, collecting logs, etc.).
+> 2. If it is in scope: is there a branch or a description of the
+>    kernel interface I could start from? The RV1126 back end (register
+>    image builder, recovery, devfreq and cooling) would carry over, and
+>    I would rather contribute it there than build a V4L2 driver you
+>    would then have to retire. One practical point for that path: the
+>    RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
+>    OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
+>    Vulkan Video device in Mesa something you expect to be practical on
+>    such targets?
 
-Cristian
+My current working branch is at [1] (rust kernel driver) and [2] (mesa UMD).
+Make sure to always have both synced as the uAPI is not stable yet. There is a 
+preliminary Variant support (vepu580 + vepu510) in the kernel (same repo but 
+branch detlev/tyr-dev/rkvenc-variants), but not in mesa yet.
+
+Part of the work was to create the mesa vkcodec vulkan video driver, to have 
+an UMD only for video, not linked to any GPU.
+
+The kernel driver manages iommu/clock/power/reset... While mesa translates 
+Vulkan Video commands to register values for each HW.
+
+The interface allows userspace programs to send register values to the driver 
+for writing (the driver also validates values and ranges). Address registers, 
+in the uAPI are passed as BO handle + offset in that BO and the driver 
+translates that to a DMA address.
+
+Userspace is then signalled by a fence when the work is done and gets the 
+register values it requested to be read back (like the output bitstream 
+length)
+
+> 3. If it is not in scope: would a V4L2 driver be acceptable for it?
+>    Paul's stateless encoder series needs a second implementation from
+>    another vendor [2], and RKVENC v1 would be one; I have offered it to
+>    him in that thread [3]. Your concern in [1] was that an exposed API
+>    cannot be transitioned later. Without DRM work planned for this
+>    block, the V4L2 driver would be its only interface, not an interim
+>    one.
+
+As mentioned, there is work (close to an RFC) on the DRM side. Using the DRM 
+subsystem is more future-proof (beacuse of the move of complexity to user-
+space and simpler uAPI to maintain. e.g.: FFMpeg officially still has no support 
+for v4l2 stateless decoder)
+
+> On the rest of the RFC: the Sashiko findings and the Media CI checks
+> are being worked through, the bitstream overflow handling in
+> particular. Question 5 is settled: I have an RK3568 board and will
+> test the vepu540 variant before the next version. The next version
+> waits for your answer here, since it decides its shape.
+> 
+> Dustin, thanks for testing this on the Comet. Noted that your
+> Tested-by covers H.264 only.
+
+Detlev,
+
+[1]: https://gitlab.collabora.com/detlev/linux
+[2]: https://gitlab.freedesktop.org/detlev.c/mesa
+
+
 
 _______________________________________________
 Linux-rockchip mailing list
