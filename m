@@ -2,116 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39365606A322
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 20:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78153606A322
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 20:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fPs6nRzm;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYVEdhuG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0lBNonq5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a3XGLsRG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:Subject:From:
+	To:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KX7OzSTk3TUJc/CSyWscJacmEIRMQwLxem67IKzBevQ=; b=fPs6nRzmKGyzCv+Skm18LHIrai
-	rwK75KPFlLFtnJDxuHMUIJr8cWcXpK4G/Jm4WL7oyaXTG9haR8q5myHzxSt6fXXobCQzZh8mMAf9F
-	bnrzxhuwSlEbnlo72iqjLP9u1Gz2ehJLEEVvcislAhRGh0YctuEPgmmACWVSdX2StA7nvDEeggDkF
-	iPX+viGW6/z0ruq64KOgGxjKZaCFdX5ovFOQ0XD8zhzlCdoxFUaUjwVUdPdRBibwOQ0t6nzj2y+eV
-	BiimHgjjBSoWrzgyxQayQESQq3HUtqb4sIEQchQieRQSb7bD42UJvd70UV44EM2LoBF27mrIpbcp9
-	V1OzDv7A==;
+	bh=KL630iekWKi8STxHiDiOFUU2QoBcjh5akBZrcrJGrsY=; b=0lBNonq5OXNH/u4bEnpueJFxvv
+	IssdThQk6D5s90/zG3I/1n98dh1oF2TOuxSPQwHwxWBamFEcr+xgvoy2643w5Mt1go2syE1Uj6yXU
+	uyizLOAhHoxImVEwcCb1iFIv6ct83KWpMTCbFWsdmksterKWC4gyyxOcgAtGJMvRCV6nsdiK/YzZV
+	PHozwr24bqhGzFaPxEhPM4r0KBDwMOEimeaRPfSX7xrMliHdFSNHOaWCva2BESlLpubSBFJtCdQAG
+	Rw1Pz9U4zLXtoqxzpuONWLCmfe6Hh9EI7yMj28G6m7ts/ebxFqFxfB6SP593dZ09rIc4Wz+U/FbDY
+	An/ebfPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqkb-0000000ChRJ-47kR;
-	Wed, 02 Dec 2026 20:16:25 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYrFh-0000000CmJL-1X3l;
+	Wed, 02 Dec 2026 20:48:33 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqkb-0000000ChQn-0oIj;
-	Wed, 02 Dec 2026 20:16:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F005E44104;
-	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796242583;
-	b=COBjoC+v3k5K/fqmSLA8DvxT+Un0SDJUeY8MUd/JNcGW5fwttRDghjWVaE/aB7LRjBvk
-	 rVPgS02CW210DhFrSzsFcyA6/1oQPQ0JbwkHyG0ZAxl3v5wARxcQxc2rWB+QpI6WdKYU/
-	 MmPwnziUEoNgeX9HTo/+emPQWjp7lWEqPHjcxE+h/t+xZioh5U7qEknGOiGN2hrxF6PH9
-	 5j7z3IgpXHauNJFOwmM4Xu3hoE4htapCjpXFNd6wk9KuT3bYvRgu0FUx/Cg4iFd5kVitn
-	 QxGRx/EAIT8KSgIc0ebg2ZRSU9mupnRSv1PXaPC4K9kl5k6rHgDSVajFE21gt5AXEXQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796242583;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
-	b=okvCikjxY+EIm8YnxkOVkr1U8FpQHQF6uXibEJ+bu0QMHDDe8I7vSY3AN/E3uf8gKxDh
-	 t0rjg50K9mdGeIXPe3QaKYaIfSWBBwADfomWQZrx7UCw7iIK24owFwbi8zG5FcuxP3uw/
-	 LEky5DydALkKZr+MHCYT5Y/dr0SaUwVU5Il79HfedXuGOZ4+5tPkI/NhASMNzv4xGE3Tl
-	 ZE9orC+P0+UXbh7LP6jJxVqtRb4lk9ow5tYwo3g47Jx2H+ipnM8BystIyTZpTcnRKbRJ0
-	 eir9lG5Vjg5K6+aVwDVVzWC1wi9gsCNerCvSd+wZFMigltwxLAzp/smcOERA4vfP3FA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2EF781F0089C;
-	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242583;
-	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WYVEdhuG/zLdcpk6Y36VGxymdK3/qT07/DLdfd7f3vBBMxEnYG/zgCWb6LUHlWwBX
-	 byvgQxD4WkrGRaLonUDEBegl+Q5HsVdAAu377X5zKoePGd6Dz2KvBE3sqhgqzkevla
-	 5hKBKcJP7s/KcQ1hEIRwyeyKEcSAipFHyZJhTxC/HjNHWY2nFURN6fqC8M6KsdEDmq
-	 ctl/awPN1FkSahB3fx08hhd7gtiuLnQEh7NUkkQnGcfURTSFDZix5XsxDUkeKPiqFp
-	 qj6YtLQMqfxc7jVTT5vJ7j+9RRbERDSzNYNfO5nLF6E+CXjnRjEHRSQLngImnInnCb
-	 UfGGSmN2XOxeg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B112E4F63B;
-	Wed,  2 Dec 2026 20:16:22 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Wed, 02 Dec 2026 20:16:11 +0000
-Subject: [PATCH net v10 1/5] net: phy: move irq_suspended and irq_rerun out
- of the bitfield
+	id 1xYrFd-0000000CmIF-3hJv
+	for linux-rockchip@lists.infradead.org;
+	Wed, 02 Dec 2026 20:48:31 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5649C4E41846;
+	Wed,  2 Dec 2026 20:48:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 071226075F;
+	Wed,  2 Dec 2026 20:48:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B70E11EA1BDE;
+	Wed, 02 Dec 2026 21:48:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796244500; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0ZEIK4RNnNKVupMmvpkM5OctAh5Z578I2NqId+NYOF0=;
+	b=a3XGLsRGS2YxEXWAL3zc5IfWqBkjXv2Lgw9Qmn4sGysZVpTgWwnt8SdvShHdgnQ9cixr69
+	qbdjNNARMTrpdtBlTbX1oLgbYgXdDf0p8U2Jxt45W28Dq2LOO+GqswPCZVVCDs8q8ML29k
+	3wWy3d24KdEVcjcZZIO+gJZEJZkRh+wH1sltLHqYnm/LPSPSXCwCNOINZHwHHthPbTwN2X
+	MQF+KjKh7YDtuiAu/7gQhXOYsNaPDbXfCXieUfjaIS+vj/XIOB4nz/36GwWvmPAA4dai45
+	t0ECtIXiH2cwDi9WJTWGGSid7Wt2yGJ+vh3l6wiCXtSRnZBdY0Y+fdQYRjS+Pw==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Message-Id: <20261202-b4-phylib-mac-pm-irq-v3-v10-1-2f938d473f17@iav.lv>
-References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
-In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkCNZMSRfmEYlpsVnbO35+45caHv6dLqiPq5PatWtCuk
- 7vp7tc5HaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAifccZGY5rx+v9L3R48KH6
- y+aiWT81Hx3IMVmnU9nMwfd4//e6/SsZGebwPujOK9CZ+i4ho6VQc/uu2jlSDdNYzMzy5vl3BS5
- /yQ0A
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
+Mime-Version: 1.0
+Date: Wed, 02 Dec 2026 21:48:10 +0100
+Message-Id: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
+To: "Sasha Levin" <sashal@kernel.org>, <stable@vger.kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove
+ now-redundant call to drm_connector_attach_encoder()"
+Cc: "Andy Yan" <andy.yan@rock-chips.com>, "Thomas Zimmermann"
+ <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Simona Vetter" <simona@ffwll.ch>,
+ <dri-devel@lists.freedesktop.org>, <linux-rockchip@lists.infradead.org>,
+ "Sandy Huang" <hjc@rock-chips.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Samuel Holland" <samuel@sholland.org>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261129232003.1013697-1-samuel@sholland.org>
+ <2026-12-01-1-daily-reply-0008@kernel.org>
+In-Reply-To: <2026-12-01-1-daily-reply-0008@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_124830_066491_75E261FE 
+X-CRM114-Status: GOOD (  10.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,115 +83,64 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+Hello Sasha, Samuel,
 
-irq_suspended and irq_rerun share a word with link, autoneg_complete
-and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
-without phydev->lock, while the state machine writes link and
-autoneg_complete under it and phy_request_interrupt()/
-phy_free_interrupt() write interrupts, so one read-modify-write can
-undo another. A lost irq_rerun leaves the PHY interrupt disabled after
-resume, as phy_interrupt() has already disabled the line.
+On Wed Dec 2, 2026 at 2:48 PM CET, Sasha Levin wrote:
+>> As a result, in v6.18.65, the connector is never
+>> attached and HDMI output on RK3588 is broken.
+>
+> Queued for 6.18, thanks.
 
-The last patch of this series sets irq_suspended for PHYs whose MAC
-driver manages PHY PM; with stmmac that happens before the MAC stops
-the PHY, which widens the window.
+I hadn't seen this earlier, sorry about that. Thanks for reporting and
+taking action.
 
-Taking phydev->lock in phy_interrupt() alone does not close it:
-phy_suspend() stores suspended in the same word and cannot hold the
-lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
-mdio_bus_phy_suspend() write the word unlocked too. Locking every
-writer, MAC drivers included, is a wide audit, and one missed now or
-added later reopens the race.
+However I'm not sure reverting this commit is the right thing to do. Here's
+why, and the alternative I'd consider.
 
-Make both flags bools.
+First, I wondered why this commit has been added to stable in the first
+place, being not a fix. Because it is a dependency for applying a following
+fix, I guess (0259bf47f8f78297777c12f10e11c869fef51616 apparently)?
 
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/net/phy/phy.c        | 2 +-
- drivers/net/phy/phy_device.c | 6 +++---
- include/linux/phy.h          | 7 +++++--
- 3 files changed, 9 insertions(+), 6 deletions(-)
+The reverted commit comes from a series of 41 patches [0] where:
 
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index fce9bc7be330..9af303d60bd6 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 				pm_wakeup_dev_event(parent, 0, true);
- 		}
- 
--		phydev->irq_rerun = 1;
-+		phydev->irq_rerun = true;
- 		disable_irq_nosync(irq);
- 		return IRQ_HANDLED;
- 	}
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index b39e945cebd7..1791d578f4dd 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- 	 * has resumed. Wait for concurrent interrupt handler to complete.
- 	 */
- 	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = 1;
-+		phydev->irq_suspended = true;
- 		synchronize_irq(phydev->irq);
- 	}
- 
-@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 		return ret;
- no_resume:
- 	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = 0;
-+		phydev->irq_suspended = false;
- 		synchronize_irq(phydev->irq);
- 
- 		/* Rerun interrupts which were postponed by phy_interrupt()
- 		 * because they occurred during the system sleep transition.
- 		 */
- 		if (phydev->irq_rerun) {
--			phydev->irq_rerun = 0;
-+			phydev->irq_rerun = false;
- 			enable_irq(phydev->irq);
- 			irq_wake_thread(phydev->irq, phydev);
- 		}
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 21afc2082b17..23539e90c987 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -726,8 +726,11 @@ struct phy_device {
- 
- 	/* Interrupts are enabled */
- 	unsigned interrupts:1;
--	unsigned irq_suspended:1;
--	unsigned irq_rerun:1;
-+	/* Not bitfields: a bitfield store rewrites the whole word and can undo
-+	 * a concurrent store to another of its bits
-+	 */
-+	bool irq_suspended;
-+	bool irq_rerun;
- 
- 	unsigned default_timestamp:1;
- 
+ * patch 1 adds a call to drm_connector_attach_encoder() in common code,
+   to avoid the need to call it from 40 different drivers
+ * patches 2-41 remove the same call from those 40 drivers, one by one;
+   the reverted patch is one of them (patch 30)
 
--- 
-2.43.0
+So this means there are 39 other patches doing the same oneliner change,
+potentially needing to be reverted as well, in case their drivers have
+similarly conflicting fixes.
 
+So an alternative option would be instead taking patch 1, aka commit
+dcad6dd16e87 ("drm/display: bridge-connector: attach the encoder to the
+created connector"), so that any of patches 2-41 won't regress, if applied
+to sable branches.
 
+In other words: all of patches 2-41 do depend on patch 1, even thoug they
+apply cleanly without. So when taking any of them, I think patch 1 should
+be taken as well.
+
+I'm available for any further clarifications that might be needed.
+
+[0] https://lore.kernel.org/lkml/20260423-drm-bridge-connector-attach_encoder-v2-0-2ae6ca69b390@bootlin.com/
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
 _______________________________________________
 Linux-rockchip mailing list
