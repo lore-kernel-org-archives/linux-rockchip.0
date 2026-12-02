@@ -2,103 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446F0606A322
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 14:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25217606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 16:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m4B3IBdl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=MALxWzjR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aalciMYH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbSeB+bk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qHad/JWVrCaBgdqHFJpIMaAZv6aYpNSiYSuU0CeKZiQ=; b=m4B3IBdlxiPUFZ+4AL77CprFTr
-	E8k73JQnsiL6f4NweyoeR1fjGujWRI9Zs9MOYQpXTJ8t2NC6rJKO42ix1zj51NoNmvsd87AT7NxMl
-	a2MvEM9sbN5RJL2d0YreWpUZk/x4/7EhNDNepbmdZRPuJz8TtwY/Og156dLVYu9FGBbrEvNQfYl4f
-	ECxOS34qd0Lvxu72yTi9WFDhK/e/gznQhmgW8uq++j+B046QnjlS3hg0aCzfiuOgpCenilZQLPwmI
-	wdFd8Mx5Bji0vlER+OTvu8cRazFSC3vqUXC89oe+3wM5zAodzyxOsT9KqCxnH517UTQ+zDchTuxiv
-	Q7j6czEw==;
+	bh=GIAcc4153x10zd0NuwaFN38+1ZgrIhgNxxPuCrib48s=; b=aalciMYHKKTn81HnpWNCpnlnRy
+	mUPtJGriTHxZEjvIyXU+GoLdi6rOMUWdAiYN/x5lLrAUObzEu/A2Fj4rdflr4SOfVH/K8nwXSt8Lt
+	R4089XJKp3p3F2gfynTTPFdhEr+sUXV9OaUO6HD+2oFVjn1uUfN9g+OuD2z3xSt3SVUHBXNFju/4w
+	0MBNQhn0py6t7Z+Zk5YDLhzqfIeV8GG3d2Ug4zVZ6T6qnwpfAiy3WjqPCs5IV509gKHiSuXH3nBUd
+	E+sFWl52FvNROt2NUWgKfJoIhZQSLTGi+um3oFN8uj4MsYkeN4ufSKDG4UwTsQkDspoJlSvmBKc4t
+	ggOaBy9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYliD-0000000Boew-3OBp;
-	Wed, 02 Dec 2026 14:53:37 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xYmvp-0000000C6sB-3Fsk;
+	Wed, 02 Dec 2026 16:11:45 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYliB-0000000Bodz-1Iou
-	for linux-rockchip@lists.infradead.org;
-	Wed, 02 Dec 2026 14:53:36 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4b467581b98so122511655e9.0
-        for <linux-rockchip@lists.infradead.org>; Wed, 02 Dec 2026 06:53:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ursulin.net; s=google; t=1796223212; x=1796828012; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lFf0XKO08zq8hAe2iFwJbzL1n02N2HoysG1YL89uYE4=;
-        b=MALxWzjR4x1chs+LCeDJqtJM7389MKUH0Q7IBociEiskRWw0hgCBNDEvCh3gnPXyxf
-         fBvimvDugzAmTG9KyMCCf5ZFz8Q6t8LQ126m4KABaOSqf9SU1GATiWeEde0k+p/g9V+X
-         QWP7TXtiZIrsx7D1WOUZxyTKw9Uz+c2cYOFO8EU8CYyoCEkoBP7GJpgVoHMqGnPDbPUY
-         Qqzd961eEyPGul/koLSMOy72Zzw70aZwKPVIr4D0ovTLDC03NkMn7Aq53DFxeIvPIWZT
-         ouosqTQ8ucrTsjRnZo7G8kfum+00tYCV/ZfmYncBUPpVtIJDFl8u2j5GPv6qm1HNzdn8
-         zI7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223212; x=1796828012;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lFf0XKO08zq8hAe2iFwJbzL1n02N2HoysG1YL89uYE4=;
-        b=075F+Ry97SAWjd12JxTnqEsN29AUGrqn6HGbXL9b6h8ULYoeWpgX+n9Koenz8pueWi
-         ojeRCy3agdjEfZAhzsCRpE6F1p5a4eN1zEJmcSJoqc539qyvSA22BdUZCwkmIz2TaYdg
-         IOnT4Kj9A38p6vSCThr39F/aaDPR34PTAG+HiTLMvdCwDVUJVRhwmSnAHotiffzUQXZO
-         JHJm9nR+W/TVNglD79iCQbEXM9zTW40geWnirxdODr+aqQ7/vgnL9wtpWbeLMDu8MgUI
-         twa49DR7TrfkYM7VyLdpwPYH13Nt/FsbUEgvcpjfFdm2Fm5ielxaVkVZ66v+gM2AleXE
-         OefA==
-X-Forwarded-Encrypted: i=1; AL+hErGOgqMfOQnWhBjzEzNyDVaKz9ViUFkp6LSBXcVTeUarZelutHGD1qdYHDGG9d1kKkj3PWqY7yUFp88hw8yo4Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+zzL1CxxWBbg9jAyjq4IvBXEm/O91BRTUyZNjUlvNNLsHDVsML
-	E+TrnD79r7Na7y5x2X12QD++i4ahyux5s1d1zMvNmdJrp+ETZzvvcgdYXSHxjeQHXl4nbg+aeMB
-	idNmr
-X-Gm-Gg: AZFdTZdCgSnPQnQGfefzhgan4/muu7XBzUioC8aHMty/YPYiinR9OzaAoRnDI+5a+AG
-	EIZCA7qVp/9SAOMhCsceMKwJwLDIsJjBduaLs9zSwlXS/1j4BNnepV8rHVzedrHhwyiGVS+hiRI
-	R0nwwnWTlABuzBMv4S8ktn/AQFw3Mtv0x7FOSETEqlXsqo59+TzbnveeCZewIaAIZCDIapeoSlz
-	XP+z5L9VHapwuEu1XAiJy4KXjm9SmEcip1kRqtfBzw+lHvgkzi9LqPRC3z8Ewp+T9or+WPiyGs9
-	wzA2Pu3Wv+Hb4m1oDam5RwIAGxRA7V3Psn/cnYbQYtGVzTFSVVMSRR2vVfTpW16daSndekaqa9B
-	0jf+5qallrDFms8Yp0EjelItOXuKHGDtoYK2FMh6HqJASCStkJlXxkZPwMnj+DAttQZYQPpUcPY
-	xFJWETjjzI+kcQX58YGTlhO6IBdyAmnmyjPnp7k/i8amk378ueTa5oOPUpeDi6AZVpnopCVHUxe
-	Jh6F++KwQ9jzDwU2kC28caGVI7hXgHhxLV+PrkVu8pIEYXjBIc7EmxfQjjZoMosn8vC3S6hlgE8
-	/7pH8p1PNLDFjN/YOxyXDTnvmonz3uTqoFt65/uyND1E
-X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbc483eeb0mr184853675e9.3.1796223212193;
-        Wed, 02 Dec 2026 06:53:32 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm1155887325e9.3.2026.12.02.06.53.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 06:53:31 -0800 (PST)
-Message-ID: <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
-Date: Wed, 2 Dec 2026 14:53:31 +0000
+	id 1xYmvo-0000000C6qx-1Ns4;
+	Wed, 02 Dec 2026 16:11:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1A3E344FBB;
+	Wed,  2 Dec 2026 16:11:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4F51F00893;
+	Wed,  2 Dec 2026 16:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796227904;
+	bh=X72GreRrWgxVsdeJBwG/yEWR+8D8Z9QuJpRsbjOcF8I=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HbSeB+bkOoVBxryZ2MookGW9PZEQuHNQaTBUuBrYeRSwWZOBXqFEUt+xWCYaHLGQL
+	 m1a8+TBf9bGf6A3/sNsvlRotHJRUYrC8HJqXzTgLpXxfFf+VGoq8bTpSleGqiSxlIc
+	 0dhut8BLBvOhVz1stlbYfR6BuNxm8hw5e8Y+FTOK/+UEgh1IKxESR/OXlLKfk9OmpO
+	 fA7K9RljY9Uew1+2EXtwuWu8fz7s2gcvBEGpfAcOH/X/mpyUV1YfF04ycvAJOGUqLX
+	 q3ihqF+LhxWHtZNdwpsdBnYyvMrfMPDuZpkJAszCsPRgjZQN6O+gtc0G3w02r4Z+qU
+	 3osAsgQNg8/8A==
+From: Mark Brown <broonie@kernel.org>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Pei Xiao <xiaopei01@kylinos.cn>, Sugar Zhang <sugar.zhang@rock-chips.com>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
+References: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
+Subject: Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM
+ handling in probe
+Message-Id: <179621918241.5852.16027822932387618036.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:46:22 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: Gyeyoung Baek <gye976@gmail.com>, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Philipp Stanner <phasta@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>
-References: <20261202100555.3122236-1-gye976@gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261202100555.3122236-1-gye976@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_065335_501701_0F4ED74D 
-X-CRM114-Status: GOOD (  40.20  )
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=LdbrNMjowFuFrnL1+yvsRXnhcL6cbyXvt+tMX6azi9Y=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFnK1t8zdIznmwKKPi4rG4cjbRPzoW6Q9dnghbvRFMX
+ 3xPM9yvo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO5nMLwP+7Y1uD6J4uf1HL8
+ 8f7/advVa66/QorMWJQVdPdEhq5/ocLI8PTQ5pBtk6+I+Z+IqtnIVsJlWm+2t11oR3rS/fDvpxe
+ fZgQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,421 +77,46 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Tue, 01 Dec 2026 02:56:00 +0400, Arina Kharlamova wrote:
+> ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in probe
 
-On 02/12/2026 10:05, Gyeyoung Baek wrote:
-> The jobs of models with independent branches, such as inception, could
-> run concurrently, but they currently run one after the other on a
-> single core.
-> 
-> For example, if jobs B1, B2 and B3 each read the output of job P, and
-> none of them reads the output of another:
-> 
->          .--> B1
->    P ----+--> B2
->          '--> B3
-> 
->    now:                          with this patch:
->    core0  [P ][B1][B2][B3]       core0  [P ][B1]
->    core1                         core1      [B2]
->    core2                         core2      [B3]
->           ----------------> t           --------> t
-> 
-> This is because all the jobs of a submission go to a single entity, and
-> an entity runs on one core at a time.
-> 
-> To fix this:
-> - Give each file one entity per core, and pick the core when queueing a
->    job. Jobs are then only ordered by their BO dependencies. Document
->    this in the uAPI.
+Applied to
 
-Strictly speaking you could give all schedulers to all entities, right? 
-Existing sched->score tracking *should* make sure different entities 
-submitting in turn get assign different schedulers via 
-drm_sched_pick_best().
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-With that I am not sure you would need to complicate things with own 
-sched selection logic - sounds like it is partly implementing different 
-drm_sched_pick_best().
+Thanks!
 
-In general, the problem with why a single entity does not work really is 
-that drm_sched_entity_select_rq() has this artificial coupling 
-preventing run queue / scheduler changes while there are queued or 
-active jobs in the entity. In the ideal world it should work.
+[1/1] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in probe
+      https://git.kernel.org/broonie/sound/c/c187d0ead70a
 
-I touched so many broken DRM scheduler areas recently that I cannot from 
-the top of my head remember how ingrained is this limitation. I *think* 
-I tried to fix it by a larger rework couple years back but hit some 
-issue. So I am now interested to remind myself what the issue was. If I 
-manage to rememeber I will update the thread. :)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Anyway, I am just thinking out loud here. Feel free to proceed as you 
-wish in rocket.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Regards,
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-Tvrtko
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-P.S. Adding DRM scheduler maintainers for visibility.
-
-> - Pick, in this order: a core whose last job the job depends on, the
->    least recently used idle core, the least recently used core.
-> - Picking the entity now needs the fences in the dma_resv of the BOs,
->    which is shared between submissions and can only be read with its
->    lock held. So move drm_sched_job_init(), which takes the entity,
->    after the BOs are locked and the core is picked.
-> 
-> On RK3588 with Mesa main, comparing the inference time before and after
-> this patch (mean of 8 runs of the median of 300 inferences), models with
-> independent branches got faster. Models without branches also got
-> slightly faster, as consecutive inferences now take turns on the idle
-> cores.
-> 
->    with branches      inception_v1          -11.3%
->                       ssd_mobilenet_v2       -6.1%
->                       ssdlite_mobiledet      -5.9%
->    without branches   mobilenet_v2           -3.5%
->                       mobilenet_v1           -1.6%
-> 
-> Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
-> ---
-> Depends on "accel/rocket: publish read fences for input buffers"
-> (4d8cb7be620e in drm-misc-fixes).
-> 
->   drivers/accel/rocket/rocket_core.h   |   5 +
->   drivers/accel/rocket/rocket_device.h |   3 +
->   drivers/accel/rocket/rocket_drv.h    |   5 +-
->   drivers/accel/rocket/rocket_job.c    | 174 ++++++++++++++++++++-------
->   include/uapi/drm/rocket_accel.h      |   3 +
->   5 files changed, 146 insertions(+), 44 deletions(-)
-> 
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-> index f6d7382854ca9..aaaa844539054 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -55,6 +55,11 @@ struct rocket_core {
->   	struct drm_gpu_scheduler sched;
->   	u64 fence_context;
->   	u64 emit_seqno;
-> +
-> +	/* Finished fence of the last job queued on this core, protected by sched_lock. */
-> +	struct dma_fence *last_fence;
-> +	/* Value of rocket_device.queued_jobs when @last_fence was queued. */
-> +	u64 last_queued;
->   };
->   
->   int rocket_core_init(struct rocket_core *core);
-> diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
-> index c62d567010696..319ce62f601b1 100644
-> --- a/drivers/accel/rocket/rocket_device.h
-> +++ b/drivers/accel/rocket/rocket_device.h
-> @@ -17,6 +17,9 @@ struct rocket_device {
->   
->   	struct mutex sched_lock;
->   
-> +	/* Number of jobs queued so far, protected by sched_lock. */
-> +	u64 queued_jobs;
-> +
->   	struct rocket_core *cores;
->   	unsigned int num_cores;
->   	unsigned int max_cores;
-> diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-> index 9421e48ec5d84..3bd14542353ad 100644
-> --- a/drivers/accel/rocket/rocket_drv.h
-> +++ b/drivers/accel/rocket/rocket_drv.h
-> @@ -23,8 +23,9 @@ struct rocket_file_priv {
->   	struct drm_mm mm;
->   	struct mutex mm_lock;
->   
-> -	struct drm_gpu_scheduler **scheds;
-> -	struct drm_sched_entity sched_entity;
-> +	/* One entity per core, see rocket_pick_core(). */
-> +	struct drm_sched_entity *sched_entities;
-> +	unsigned int num_sched_entities;
->   };
->   
->   struct rocket_iommu_domain *rocket_iommu_domain_get(struct rocket_file_priv *rocket_priv);
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-> index d28167208dc4a..7542c148ac2d0 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -210,11 +210,91 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
->   		dma_resv_add_fence(bos[i]->resv, fence, usage);
->   }
->   
-> -static int rocket_job_push(struct rocket_job *job)
-> +/* Returns true if @job has to wait for @fence because of its BOs. */
-> +static bool rocket_job_depends_on(struct rocket_job *job, struct dma_fence *fence)
->   {
-> +	struct dma_resv_iter cursor;
-> +	struct dma_fence *dep;
-> +	u32 i;
-> +
-> +	for (i = 0; i < job->in_bo_count; i++) {
-> +		dma_resv_for_each_fence(&cursor, job->in_bos[i]->resv,
-> +					dma_resv_usage_rw(false), dep) {
-> +			if (dep == fence)
-> +				return true;
-> +		}
-> +	}
-> +
-> +	for (i = 0; i < job->out_bo_count; i++) {
-> +		dma_resv_for_each_fence(&cursor, job->out_bos[i]->resv,
-> +					dma_resv_usage_rw(true), dep) {
-> +			if (dep == fence)
-> +				return true;
-> +		}
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +/*
-> + * Returns the core to queue @job on, the first of:
-> + * 1. a core whose last queued job @job depends on,
-> + * 2. the least recently used idle core,
-> + * 3. the least recently used core.
-> + *
-> + * Called with the reservations of the BOs of @job and rdev->sched_lock held.
-> + */
-> +static unsigned int rocket_pick_core(struct rocket_file_priv *file_priv,
-> +				     struct rocket_job *job)
-> +{
-> +	struct rocket_device *rdev = file_priv->rdev;
-> +	unsigned int i, best = 0;
-> +	bool found = false;
-> +
-> +	/* 1. */
-> +	for (i = 0; i < file_priv->num_sched_entities; i++) {
-> +		struct rocket_core *core = &rdev->cores[i];
-> +
-> +		if (!core->last_fence || dma_fence_is_signaled(core->last_fence))
-> +			continue;
-> +
-> +		if (rocket_job_depends_on(job, core->last_fence))
-> +			return i;
-> +	}
-> +
-> +	/* 2. */
-> +	for (i = 0; i < file_priv->num_sched_entities; i++) {
-> +		struct rocket_core *core = &rdev->cores[i];
-> +
-> +		if (core->last_fence && !dma_fence_is_signaled(core->last_fence))
-> +			continue;
-> +
-> +		if (!found || core->last_queued < rdev->cores[best].last_queued) {
-> +			best = i;
-> +			found = true;
-> +		}
-> +	}
-> +
-> +	if (found)
-> +		return best;
-> +
-> +	/* 3. */
-> +	for (i = 1; i < file_priv->num_sched_entities; i++) {
-> +		if (rdev->cores[i].last_queued < rdev->cores[best].last_queued)
-> +			best = i;
-> +	}
-> +
-> +	return best;
-> +}
-> +
-> +static int rocket_job_push(struct rocket_job *job, struct drm_file *file)
-> +{
-> +	struct rocket_file_priv *file_priv = file->driver_priv;
->   	struct rocket_device *rdev = job->rdev;
-> +	struct drm_sched_entity *entity;
->   	struct drm_gem_object **bos;
->   	struct ww_acquire_ctx acquire_ctx;
-> +	struct rocket_core *core;
->   	int bo_count;
->   	int ret = 0;
->   
-> @@ -231,24 +311,35 @@ static int rocket_job_push(struct rocket_job *job)
->   	if (ret)
->   		goto err;
->   
-> -	ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
-> -					   &job->base, false);
-> -	if (ret)
-> -		goto err_unlock;
-> -
-> -	ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
-> -					   &job->base, true);
-> -	if (ret)
-> -		goto err_unlock;
-> -
->   	scoped_guard(mutex, &rdev->sched_lock) {
-> +		entity = &file_priv->sched_entities[rocket_pick_core(file_priv, job)];
-> +		ret = drm_sched_job_init(&job->base, entity, 1, NULL, file->client_id);
-> +		if (ret)
-> +			goto err_unlock;
-> +
-> +		ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
-> +						   &job->base, false);
-> +		if (!ret)
-> +			ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
-> +							   &job->base, true);
-> +		if (ret) {
-> +			drm_sched_job_cleanup(&job->base);
-> +			goto err_unlock;
-> +		}
-> +
->   		drm_sched_job_arm(&job->base);
->   
->   		job->inference_done_fence = dma_fence_get(&job->base.s_fence->finished);
-> +		core = container_of(job->base.sched, struct rocket_core, sched);
->   
->   		kref_get(&job->refcount); /* put by scheduler job completion */
->   
->   		drm_sched_entity_push_job(&job->base);
-> +
-> +		/* Record the job as the last one of its core, for rocket_pick_core(). */
-> +		dma_fence_put(core->last_fence);
-> +		core->last_fence = dma_fence_get(job->inference_done_fence);
-> +		core->last_queued = ++rdev->queued_jobs;
->   	}
->   
->   	rocket_attach_object_fences(job->in_bos, job->in_bo_count,
-> @@ -530,6 +621,9 @@ void rocket_job_fini(struct rocket_core *core)
->   {
->   	drm_sched_fini(&core->sched);
->   
-> +	dma_fence_put(core->last_fence);
-> +	core->last_fence = NULL;
-> +
->   	cancel_work_sync(&core->reset.work);
->   	destroy_workqueue(core->reset.wq);
->   }
-> @@ -537,35 +631,42 @@ void rocket_job_fini(struct rocket_core *core)
->   int rocket_job_open(struct rocket_file_priv *rocket_priv)
->   {
->   	struct rocket_device *rdev = rocket_priv->rdev;
-> -	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
-> -							 rdev->num_cores);
->   	unsigned int core;
->   	int ret;
->   
-> -	if (!scheds)
-> +	rocket_priv->sched_entities = kzalloc_objs(*rocket_priv->sched_entities,
-> +						   rdev->num_cores);
-> +	if (!rocket_priv->sched_entities)
->   		return -ENOMEM;
->   
-> -	for (core = 0; core < rdev->num_cores; core++)
-> -		scheds[core] = &rdev->cores[core].sched;
-> +	for (core = 0; core < rdev->num_cores; core++) {
-> +		struct drm_gpu_scheduler *sched = &rdev->cores[core].sched;
->   
-> -	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
-> -				    DRM_SCHED_PRIORITY_NORMAL,
-> -				    scheds,
-> -				    rdev->num_cores, NULL);
-> -	if (ret)
-> -		kfree(scheds);
-> -	else
-> -		rocket_priv->scheds = scheds;
-> +		ret = drm_sched_entity_init(&rocket_priv->sched_entities[core],
-> +					    DRM_SCHED_PRIORITY_NORMAL,
-> +					    &sched, 1, NULL);
-> +		if (ret)
-> +			goto err_destroy_entities;
-> +	}
-> +
-> +	rocket_priv->num_sched_entities = rdev->num_cores;
-> +
-> +	return 0;
->   
-> +err_destroy_entities:
-> +	while (core--)
-> +		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-> +	kfree(rocket_priv->sched_entities);
->   	return ret;
->   }
->   
->   void rocket_job_close(struct rocket_file_priv *rocket_priv)
->   {
-> -	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
-> +	unsigned int core;
->   
-> -	drm_sched_entity_destroy(entity);
-> -	kfree(rocket_priv->scheds);
-> +	for (core = 0; core < rocket_priv->num_sched_entities; core++)
-> +		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-> +	kfree(rocket_priv->sched_entities);
->   }
->   
->   int rocket_job_is_idle(struct rocket_core *core)
-> @@ -602,37 +703,26 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
->   	rjob->rdev = rdev;
->   	rjob->domain = rocket_iommu_domain_get(file_priv);
->   
-> -	ret = drm_sched_job_init(&rjob->base,
-> -				 &file_priv->sched_entity,
-> -				 1, NULL, file->client_id);
-> -	if (ret)
-> -		goto out_put_job;
-> -
->   	ret = rocket_copy_tasks(dev, file, job, rjob);
->   	if (ret)
-> -		goto out_cleanup_job;
-> +		goto out_put_job;
->   
->   	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->in_bo_handles),
->   				     job->in_bo_handle_count, &rjob->in_bos);
->   	if (ret)
-> -		goto out_cleanup_job;
-> +		goto out_put_job;
->   
->   	rjob->in_bo_count = job->in_bo_handle_count;
->   
->   	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->out_bo_handles),
->   				     job->out_bo_handle_count, &rjob->out_bos);
->   	if (ret)
-> -		goto out_cleanup_job;
-> +		goto out_put_job;
->   
->   	rjob->out_bo_count = job->out_bo_handle_count;
->   
-> -	ret = rocket_job_push(rjob);
-> -	if (ret)
-> -		goto out_cleanup_job;
-> +	ret = rocket_job_push(rjob, file);
->   
-> -out_cleanup_job:
-> -	if (ret)
-> -		drm_sched_job_cleanup(&rjob->base);
->   out_put_job:
->   	rocket_job_put(rjob);
->   
-> diff --git a/include/uapi/drm/rocket_accel.h b/include/uapi/drm/rocket_accel.h
-> index d0685e372b792..6c852e3d00aa3 100644
-> --- a/include/uapi/drm/rocket_accel.h
-> +++ b/include/uapi/drm/rocket_accel.h
-> @@ -161,6 +161,9 @@ struct drm_rocket_job {
->    * struct drm_rocket_submit - ioctl argument for submitting commands to the NPU.
->    *
->    * The kernel will schedule the execution of these jobs in dependency order.
-> + * Dependencies, including those on jobs of earlier submissions, are only
-> + * given by the BOs listed in each struct drm_rocket_job. Jobs that don't
-> + * depend on each other may run concurrently on different cores.
->    */
->   struct drm_rocket_submit {
->   	/**
-> 
-> base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-> prerequisite-patch-id: 5f2509e3f6505d397b609881d54814a3d7a47bd8
+Thanks,
+Mark
 
 
 _______________________________________________
