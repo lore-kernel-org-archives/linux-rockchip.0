@@ -2,75 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531EE606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 13:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80068606A339
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F1t7xGf+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LpUHmzcY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LbbAWv97;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inW2P8I0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MoSoQjKoSdmMtQh0ToKp2EBCv6IkRX5UA8DHfbMznwU=; b=F1t7xGf+Ptbovkv+R8rMIgGlJt
-	qbM31jWJhb8Zak6pzxtpXyuM8ebrBqE7MkXre5fUc7X5yd3a+c5wE7ujdkqxXTIF1SP/tyaklqp9m
-	g8Ef3aDvXJNCHzJe9CildBV+LsmSYlphaRZaGapgk0YNk+U0FJUYoiTvWrU63XemAFNDAkxif4yMa
-	c2nMTAHkNRu6jVAz6JnKncdjCQe7jK+fDxwE7Jg0QnabTYPaSUElvcNQ+Mi9E/ru+DY+Mnozm9OzC
-	UVKIVL4QGg1Ta42a9Oj5j0SjbAd+6GSbviLiRQaOeZq39VhJ3if5IhO0YMvYQNZQfoXG5p+T0lPtx
-	kjpfhNZA==;
+	bh=u4hlzt1Uv5uRQuvua6nSdxyQcLklUeuQAYyRyTFP/Fw=; b=LbbAWv9715F4UKzYlg5sYSr8kz
+	9l9wfcCJhn4sxxkHQP2j32TdYnRtd4JzcyXvNFoik6S0HZ2fWP06UV8E/p0/8Lyw62iVY09VLs4bJ
+	/G6aLMJ3sARjkQS4EI6gKY8KdFeEmsOgW9bZUrTjsc7s1PdCWnfRQjZvpvrU58bnAk3tZJn6qbH/l
+	BMiB0pcM/Crz7vMrIb50omEtJRAEvbR4O0U9qq1sxCOLenk8pEMFn1xzNG2G7oNmOyms8mshat4x0
+	L53NdmtupDW+fBnoDYMTv0QiPsA1DeWrc3d4FlK7Amsbb8GZrLgkvWRLvUsFyWrTRhNwlq1FYdygX
+	s6VhJ9Hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk4J-0000000BYck-0ZfW;
-	Wed, 02 Dec 2026 13:08:19 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xYkhj-0000000BdI1-3KHp;
+	Wed, 02 Dec 2026 13:49:03 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk4G-0000000BYc8-1MYs
-	for linux-rockchip@lists.infradead.org;
-	Wed, 02 Dec 2026 13:08:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796216892;
-	bh=NkmmmHYWojbTWR/1Dxs04raowCTK+so7S9gSa2tLXII=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LpUHmzcYI8bVDwS55QuKPxEcAxq5lFyyzM0+tB2ts9as25wfJs38OkaZdZqQJpAh4
-	 M+7WyF8x90DC3Q2FTQ1+kqqiQVOwEWGJTkO5GYeL6coonJ5slhMXmdhBbxM7LTvjYW
-	 LbXtsJC1Tes2Q+PM1Sx41OAbHWP21BrceL/lQTunVvt8XGZM+7oejjm/ZFeVsDCA/V
-	 dI1BUhw/ReT6I8RVe4MTq6sdrPFVRuPbqclAELG9Z8HY9yklbkpMYxa9qhNkoc7LOu
-	 UYXtLySd0FVtzxyYSViWX5lhFt4NlEhJZ1bEKRny1u1c1ngLFi38uW6WYyMHJjZCj6
-	 iN48+qn2Mq/2g==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C5B5017E03D4;
-	Wed, 02 Dec 2026 14:08:11 +0100 (CET)
-Message-ID: <3d4d1b07-9a8f-4f7b-aadd-d846b60683ca@collabora.com>
-Date: Wed, 2 Dec 2026 15:08:11 +0200
+	id 1xYkhi-0000000BdHG-2PVv;
+	Wed, 02 Dec 2026 13:49:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0CF47612B6;
+	Wed,  2 Dec 2026 13:49:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37B01F000C1;
+	Wed,  2 Dec 2026 13:48:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219341;
+	bh=2Cyp72EqaArE9c6rfHp3RIssFAxlw8UcuVnwxSbcjkE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=inW2P8I0GopxZxkZTPwh/uOC9BH4Uj2JUplm21BIHuavaxo84KGPSHH6ORWNL5+7k
+	 ZalMR5RuPMkHE8R5xfUlIfB6v+6wX9b/7hNGqMwzH9JFfdO/zJrLv37kIAYgQqV/kQ
+	 VSCJGsQIYOa6Qddyb9J+YRexWIKPWnX15L2qdL3G5/SVx+lxdYOG2gxSM/TKnf2014
+	 03WB5uVe/71Dp14VMM4dQ3pKbxt7s83YA/LDTNcD9uXAsNG7ShEHv1ZcXKPWo12ZNo
+	 K+AHFyim4v6+JWnEfi9iktSkRMluPhO7IfpMUPcKsaaQ7i7paXGV9nD66WFijoGxt2
+	 yyx75YUIZ7DBw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Andy Yan <andy.yan@rock-chips.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	Sandy Huang <hjc@rock-chips.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
+Date: Wed,  2 Dec 2026 08:48:21 -0500
+Message-ID: <2026-12-01-1-daily-reply-0008@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129232003.1013697-1-samuel@sholland.org>
+References: <20261129232003.1013697-1-samuel@sholland.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
- with PHY enable/disable
-To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
- andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
- rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
- jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261112101155.47777-1-rmxpzlb@gmail.com>
- <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
- <c15ccd98-78b1-4bf3-a9e9-f8bd00935088@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <c15ccd98-78b1-4bf3-a9e9-f8bd00935088@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_050816_619915_2D8879CA 
-X-CRM114-Status: GOOD (  11.91  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,44 +82,21 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
+> As a result, in v6.18.65, the connector is never
+> attached and HDMI output on RK3588 is broken.
 
-On 12/2/26 11:56 AM, Frank Zhang wrote:
-> Regarding `hdmi->mutex`, this mutex is not only used in atomic enable/disable,
-> but also used in dw_hdmi_qp_hpd_notify(). Although the lock scope is very
-> small, it still introduces lock condition for audio callbacks, or am I missing
-> something?
-> 
-> To keep the lock scope cleaner, we can use a dedicated mutex (e.g.,
-> `hdmi->audio_mutex`) for tmds_char_rate. Does this sound reasonable to you?
+Queued for 6.18, thanks.
 
-I'd still prefer to reuse hdmi->mutex.  In dw_hdmi_qp_hpd_notify() it only
-covers taking a reference on curr_conn, both read_hpd() and the hotplug
-event handling run outside of it.  Any contention with the audio callbacks
-is therefore negligible, and those are slow-path operations anyway.
-
-Moreover, curr_conn and tmds_char_rate describe the same thing, i.e. the
-currently active output, and both are published by the atomic enable/disable
-hooks, so keeping them under a single lock ensures they're always seen in a
-consistent state.  A second mutex adds unnecessary complexity and could
-potentially open a window where the two get out of sync.
-
-So please just update the comment above the mutex to mention it also guards
-tmds_char_rate.
-
-> This commit(247695b19afc) is on branch: drm-misc-next, right? I will rebase
-> onto this branch in the next version.
-
-Yes.
-
-Cristian
+-- 
+Thanks,
+Sasha
 
 _______________________________________________
 Linux-rockchip mailing list
