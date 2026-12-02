@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DF0606A6A9
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FB0606A32C
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 08:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LE3qDg32;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMlTCkj1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q6tohF9o;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irnx57Sj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=B5AmGRaNYGvb9+6yUJ6J13eJWM9hd5yPbVzkjgmuqbI=; b=LE3qDg322fiy+lf2gcZMcUVUwA
-	62IGLT4Mp2M2lNBgcGYursNIkmzzYF22CV3wNhmuOhWlZVgwMpgkh2CgZkrqIdscHIQJowbFWIA3M
-	+XoA4nMyy5Z0MsUJEPUgdlqEV6ffeRILFEwx2YomD5u7XeLilZLa3fCtmuMghmxi7TiCSfI7AokVP
-	oMhFvbVx6DItdUJUQGHGT2mYD++Yhy5MJIq/vut29X9c5ESnomNQp1PEfajFQ7bbGM0tYu2NgET7Y
-	/nzT21XvtDcjJ+4Iv1D8ZmILV27sTYne1dNuG2o7GHIX+v1chTfW4QQytQLtLYsVyuttLGfiRR9yq
-	ZwN27T5w==;
+	bh=8RSXcEnqVMA5EvcfVpURsN+txQVMnd6HEprbBl0ddq8=; b=Q6tohF9o/dMOh1SjcO8X3Wacwq
+	x6lqCBCXyW5SqK3UZ0m423TgnlXXJ6+HX0ybdHrWnyxAdXTqyy+kSJvETht2s45rJUWHlVmqYOm9N
+	sqhFRQ3gBMvMcq2CN5b8Dr2Gk0dhj3sGiCGSZ9ShauTxOepKABT9DdUesiObJaHbKpIuPyGXExveM
+	p/bTWEYYAPXmpZsKEoLM9Sq+Lb30T3twsu4k4Ra+nnmDdYzYIPTnmoUHcXBOCFSp9N0srua+U84cT
+	pFbX5XflXMjjjUVfJieQLPrqacXzqMjp39iS3aP2Y2WetO6M5mau1mI9cs828++2OVhnPNtZtK57A
+	/TLXeOyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg34-0000000Ahor-3KtU;
-	Wed, 02 Dec 2026 08:50:46 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYg3A-0000000Ahtv-482F;
+	Wed, 02 Dec 2026 08:50:52 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg33-0000000AhnQ-3K7r;
-	Wed, 02 Dec 2026 08:50:45 +0000
+	id 1xYg39-0000000AhsG-3Br8;
+	Wed, 02 Dec 2026 08:50:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C8D9660D5A;
-	Wed,  2 Dec 2026 08:50:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8981F00919;
-	Wed,  2 Dec 2026 08:50:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C0ADF62608;
+	Wed,  2 Dec 2026 08:50:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5563A1F00896;
+	Wed,  2 Dec 2026 08:50:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201444;
-	bh=2B0Gwrdjd46aq0KsyQQb/6ljPXgFvBnPY5Ul7Awx3hA=;
+	s=k20260515; t=1796201450;
+	bh=98GWIsNsHkaLbXF4Uz+iX9QJYBWxQyZC7Vios5FEQmY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BMlTCkj1sKWdhzzvvjFlAYlXio65k21FZ3eRV1YF3qcMHOd8+DRIzPevxHmwue6mP
-	 rcfo04ff/IXh8vHu5cJak9LVlq+DkzWz3njF0b9MEwELPgSS2dYF9/2KfFCcIO/Txs
-	 j+A4zQKoSo1OMVLFvz4a14EpsUwx2UuWctelpOJbuSH97+Q95UpujkipimVo6zCj/V
-	 5VRfk6kq3KrgjFB4a6ETUnnnBDnG1XAnStLvRAYWl+qpsb0k36aQ+JbyMllQO8ZzyI
-	 aF+ZrM/BAHu54C+uKHIzSkaW76+a/dWxqKIhumPxxN1w0KsFkNn4y9NuRqpRuNI8s5
-	 pk47xB9AKEhuw==
+	b=irnx57SjZkCh6kFJSeimzfCRa+1B3A/hEGBBIBa1iZMvPP3qSwfewRHm69dOopDVb
+	 Gr8kle/Ibm2dByQ+zLO9BJRwDrvh3zpzfiLn0noHfKrSKtJ93YgU1LtcVyL88mCyX5
+	 69o8X6Ja8Gv9c2taRvzn8FM2EHtJTte7YeLAanPUoGyF8kkxNgKWNTnrW3SK6kHtBf
+	 umzOo3upqn0srWe8MXG2DLX7C0wZmmH4I3H9AwK12y/GBQNxLJW9QSgVoU6got5HsN
+	 CJhudQPdG+PgCDOPIFVH6ZvSab2hXXd2z7pv1HMnge3OWH4jy73SWZXS4zwwMFDQtg
+	 4FQUROLS83urg==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Aaro Koskinen <aaro.koskinen@iki.fi>,
 	Andreas Kemnade <andreas@kemnade.info>,
@@ -69,11 +69,10 @@ Cc: linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Brian Masney <masneyb@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Subject: [PATCH v2 2/6] clk: Add of_dev_clk_get_from_provider()
-Date: Wed,  2 Dec 2026 09:50:11 +0100
-Message-ID: <cab6f09500fb22ae4540e19e35675261feea6697.1796200822.git.geert+renesas@glider.be>
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH v2 3/6] clk: renesas: Convert to of_dev_clk_get_from_provider()
+Date: Wed,  2 Dec 2026 09:50:12 +0100
+Message-ID: <c2b164e0df296b7a61548c5ba0745bd48d96aba9.1796200822.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
 References: <cover.1796200822.git.geert+renesas@glider.be>
@@ -100,93 +99,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Clocks obtained through of_clk_get_from_provider() show up as
-"deviceless" in the consumer column of the clk_summary file in debugfs.
-Add a new variant of_dev_clk_get_from_provider() that also takes a
-consumer device, so callers can provide it, and the consumer's name will
-be shown in the clk_summary output.
+Renesas clock domain callbacks use of_clk_get_from_provider() to obtain
+clocks used for power management, so the latter show up as "deviceless"
+in the consumer column of the clk_summary file in debugfs.
 
-Reimplement of_clk_get_from_provider() on top of
-of_dev_clk_get_from_provider().
+Fix this by using of_dev_clk_get_from_provider() instead, letting us
+pass the consumer device, too.
+
+Sample clk_summary change snippet on R-Car H1 Marzen:
+    - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
+    + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata of_dev_clk_get_from_provider
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Brian Masney <masneyb@kernel.org>
 Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
 v2:
   - Add Reviewed-by, Tested-by,
-  - Add "of_"-prefix,
-  - Add missing "the".
+  - Add "of_"-prefix.
 ---
- drivers/clk/clk.c   | 11 +++++++----
- include/linux/clk.h | 10 ++++++++--
- 2 files changed, 15 insertions(+), 6 deletions(-)
+ drivers/clk/renesas/clk-mstp.c         | 2 +-
+ drivers/clk/renesas/r9a06g032-clocks.c | 2 +-
+ drivers/clk/renesas/renesas-cpg-mssr.c | 2 +-
+ drivers/clk/renesas/rzg2l-cpg.c        | 2 +-
+ drivers/clk/renesas/rzv2h-cpg.c        | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 858f4d60ed2d97c4..4f63967250573046 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -5377,20 +5377,23 @@ of_clk_get_hw_from_clkspec(struct of_phandle_args *clkspec)
- }
+diff --git a/drivers/clk/renesas/clk-mstp.c b/drivers/clk/renesas/clk-mstp.c
+index 1bd2acb7e175f9c7..a4e67dadd3588316 100644
+--- a/drivers/clk/renesas/clk-mstp.c
++++ b/drivers/clk/renesas/clk-mstp.c
+@@ -276,7 +276,7 @@ int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device *dev)
+ 	return 0;
  
- /**
-- * of_clk_get_from_provider() - Lookup a clock from a clock provider
-+ * of_dev_clk_get_from_provider() - Lookup a clock from a clock provider
-+ * @dev: clk consumer device
-  * @clkspec: pointer to a clock specifier data structure
-  *
-  * This function looks up a struct clk from the registered list of clock
-  * providers, an input is a clock specifier data structure as returned
-  * from the OF phandle parser.
-  */
--struct clk *of_clk_get_from_provider(struct of_phandle_args *clkspec)
-+struct clk *of_dev_clk_get_from_provider(struct device *dev,
-+					 struct of_phandle_args *clkspec)
- {
- 	struct clk_hw *hw = of_clk_get_hw_from_clkspec(clkspec);
-+	const char *name = dev ? dev_name(dev) : NULL;
+ found:
+-	clk = of_clk_get_from_provider(&clkspec);
++	clk = of_dev_clk_get_from_provider(dev, &clkspec);
+ 	of_node_put(clkspec.np);
  
--	return clk_hw_create_clk(hw, NULL, __func__, NULL);
-+	return clk_hw_create_clk(hw, name, __func__, NULL);
- }
--EXPORT_SYMBOL_GPL(of_clk_get_from_provider);
-+EXPORT_SYMBOL_GPL(of_dev_clk_get_from_provider);
+ 	if (IS_ERR(clk))
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 871a915c24b8b609..77c6ac903bbfb8c2 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -748,7 +748,7 @@ static int create_add_module_clock(struct of_phandle_args *clkspec,
+ 	struct clk *clk;
+ 	int error;
  
- struct clk_hw *of_clk_get_hw(struct device_node *np, int index,
- 			     const char *con_id)
-diff --git a/include/linux/clk.h b/include/linux/clk.h
-index db9cf184fd999b85..c4c55c91cb8316a5 100644
---- a/include/linux/clk.h
-+++ b/include/linux/clk.h
-@@ -1261,7 +1261,8 @@ static inline struct clk *clk_get_optional(struct device *dev, const char *id)
- #if defined(CONFIG_OF) && defined(CONFIG_COMMON_CLK)
- struct clk *of_clk_get(struct device_node *np, int index);
- struct clk *of_clk_get_by_name(struct device_node *np, const char *name);
--struct clk *of_clk_get_from_provider(struct of_phandle_args *clkspec);
-+struct clk *of_dev_clk_get_from_provider(struct device *dev,
-+					 struct of_phandle_args *clkspec);
- #else
- static inline struct clk *of_clk_get(struct device_node *np, int index)
- {
-@@ -1272,10 +1273,15 @@ static inline struct clk *of_clk_get_by_name(struct device_node *np,
- {
- 	return ERR_PTR(-ENOENT);
- }
--static inline struct clk *of_clk_get_from_provider(struct of_phandle_args *clkspec)
-+static inline struct clk *of_dev_clk_get_from_provider(struct device *dev,
-+						       struct of_phandle_args *clkspec)
- {
- 	return ERR_PTR(-ENOENT);
- }
- #endif
-+static inline struct clk *of_clk_get_from_provider(struct of_phandle_args *clkspec)
-+{
-+	return of_dev_clk_get_from_provider(NULL, clkspec);
-+}
+-	clk = of_clk_get_from_provider(clkspec);
++	clk = of_dev_clk_get_from_provider(dev, clkspec);
+ 	if (IS_ERR(clk))
+ 		return PTR_ERR(clk);
  
- #endif
+diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
+index 1ed11ce4a04c8b44..42236917a830ecce 100644
+--- a/drivers/clk/renesas/renesas-cpg-mssr.c
++++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+@@ -641,7 +641,7 @@ int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device *dev)
+ 	return 0;
+ 
+ found:
+-	clk = of_clk_get_from_provider(&clkspec);
++	clk = of_dev_clk_get_from_provider(dev, &clkspec);
+ 	of_node_put(clkspec.np);
+ 
+ 	if (IS_ERR(clk))
+diff --git a/drivers/clk/renesas/rzg2l-cpg.c b/drivers/clk/renesas/rzg2l-cpg.c
+index 06ae7228a95480fd..a69e5433d0c74fd8 100644
+--- a/drivers/clk/renesas/rzg2l-cpg.c
++++ b/drivers/clk/renesas/rzg2l-cpg.c
+@@ -2557,7 +2557,7 @@ static int rzg2l_cpg_attach_dev(struct generic_pm_domain *domain, struct device
+ 				goto err;
+ 			}
+ 		}
+-		clk = of_clk_get_from_provider(&clkspec);
++		clk = of_dev_clk_get_from_provider(dev, &clkspec);
+ 		of_node_put(clkspec.np);
+ 		if (IS_ERR(clk)) {
+ 			error = PTR_ERR(clk);
+diff --git a/drivers/clk/renesas/rzv2h-cpg.c b/drivers/clk/renesas/rzv2h-cpg.c
+index fabeaef8e62fba33..589c4d56ded06de2 100644
+--- a/drivers/clk/renesas/rzv2h-cpg.c
++++ b/drivers/clk/renesas/rzv2h-cpg.c
+@@ -1483,7 +1483,7 @@ static int rzv2h_cpg_attach_dev(struct generic_pm_domain *domain, struct device
+ 				goto err;
+ 			}
+ 		}
+-		clk = of_clk_get_from_provider(&clkspec);
++		clk = of_dev_clk_get_from_provider(dev, &clkspec);
+ 		of_node_put(clkspec.np);
+ 		if (IS_ERR(clk)) {
+ 			error = PTR_ERR(clk);
 -- 
 2.43.0
 
