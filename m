@@ -2,72 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25217606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 16:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F510606A32A
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aalciMYH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbSeB+bk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qk885uvx;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Q1wILdbt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:References:To:In-Reply-To:Message-Id:
+	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GIAcc4153x10zd0NuwaFN38+1ZgrIhgNxxPuCrib48s=; b=aalciMYHKKTn81HnpWNCpnlnRy
-	mUPtJGriTHxZEjvIyXU+GoLdi6rOMUWdAiYN/x5lLrAUObzEu/A2Fj4rdflr4SOfVH/K8nwXSt8Lt
-	R4089XJKp3p3F2gfynTTPFdhEr+sUXV9OaUO6HD+2oFVjn1uUfN9g+OuD2z3xSt3SVUHBXNFju/4w
-	0MBNQhn0py6t7Z+Zk5YDLhzqfIeV8GG3d2Ug4zVZ6T6qnwpfAiy3WjqPCs5IV509gKHiSuXH3nBUd
-	E+sFWl52FvNROt2NUWgKfJoIhZQSLTGi+um3oFN8uj4MsYkeN4ufSKDG4UwTsQkDspoJlSvmBKc4t
-	ggOaBy9Q==;
+	bh=1XiZ7S7nyctYZ1IfQmtzl57myw08Zfsih6KcqGqY1L0=; b=Qk885uvxCHlYAcaPHWOekm79Ex
+	yPBdgG06pepYFO8t1+gOdN6lJwIEpFOn9a3p9JsiZHzuO+rxOTqsG4ma1s2SOVeYXQtBcX5dmDAk5
+	21O6T+vC6YFINfKOnrGeZqy7oJpnSYR8UuCIhad0im5506GsDam5+05pMS+ZTXZEvcdh8cO4VE8P1
+	nWwLRfiSI0oQolQEYH91p1Wf3Fty1xGFbwSwKXl02k3PuUXET5w0c/5QnLpvsO6o1i6qPoIRMgrTz
+	WX2aF2Jsf8tvNflUHCU7UHvrAKpveI4qccIo7sWbFUsUy7BaAeNBmpwMcTN23dRQRMrltnZXlOTGq
+	l5k5nawA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmvp-0000000C6sB-3Fsk;
-	Wed, 02 Dec 2026 16:11:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYnBt-0000000C9SK-2DuO;
+	Wed, 02 Dec 2026 16:28:21 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmvo-0000000C6qx-1Ns4;
-	Wed, 02 Dec 2026 16:11:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1A3E344FBB;
-	Wed,  2 Dec 2026 16:11:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4F51F00893;
-	Wed,  2 Dec 2026 16:11:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227904;
-	bh=X72GreRrWgxVsdeJBwG/yEWR+8D8Z9QuJpRsbjOcF8I=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HbSeB+bkOoVBxryZ2MookGW9PZEQuHNQaTBUuBrYeRSwWZOBXqFEUt+xWCYaHLGQL
-	 m1a8+TBf9bGf6A3/sNsvlRotHJRUYrC8HJqXzTgLpXxfFf+VGoq8bTpSleGqiSxlIc
-	 0dhut8BLBvOhVz1stlbYfR6BuNxm8hw5e8Y+FTOK/+UEgh1IKxESR/OXlLKfk9OmpO
-	 fA7K9RljY9Uew1+2EXtwuWu8fz7s2gcvBEGpfAcOH/X/mpyUV1YfF04ycvAJOGUqLX
-	 q3ihqF+LhxWHtZNdwpsdBnYyvMrfMPDuZpkJAszCsPRgjZQN6O+gtc0G3w02r4Z+qU
-	 3osAsgQNg8/8A==
-From: Mark Brown <broonie@kernel.org>
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
- Pei Xiao <xiaopei01@kylinos.cn>, Sugar Zhang <sugar.zhang@rock-chips.com>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
-References: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM
- handling in probe
-Message-Id: <179621918241.5852.16027822932387618036.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:46:22 +0000
+	id 1xYnBo-0000000C9Od-2MbS;
+	Wed, 02 Dec 2026 16:28:18 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162812euoutp02541a91c59a40501164700d2b47cc405c~tfKk_GHha3016230162euoutp02d;
+	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162812euoutp02541a91c59a40501164700d2b47cc405c~tfKk_GHha3016230162euoutp02d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228892;
+	bh=o9zxABIqMkbvR6YQfdg1y8qxlhxfHKQuEcZIwUhFjIM=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=Q1wILdbtT2evPdjo7C4ZDCW5D0yZP2zXPoHPNhpuVGjMYFibMdSnc5TI2C9oFxReS
+	 xq29idIEpWaPvWSqho/6SMMebSgtRegSrJ9ar4CI8cQpXi8WFDpmzIQ3zmN/geEoM2
+	 zk9PVIMmjocaXu99GvOxgbfUPq+QAjwm980JLxU0=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789~tfKkms-9w2380423804eucas1p2J;
+	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162810eusmtip27ec33771cc824518e16d62bdf3b4ec5c~tfKi5InoS0662906629eusmtip2I;
+	Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Wed, 02 Dec 2026 17:27:59 +0100
+Subject: [PATCH v9 01/16] dt-bindings: display: bridge: Add
+ starfive,jh7110-inno-hdmi-controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=broonie@kernel.org;
- h=from:subject:message-id; bh=LdbrNMjowFuFrnL1+yvsRXnhcL6cbyXvt+tMX6azi9Y=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFnK1t8zdIznmwKKPi4rG4cjbRPzoW6Q9dnghbvRFMX
- 3xPM9yvo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO5nMLwP+7Y1uD6J4uf1HL8
- 8f7/advVa66/QorMWJQVdPdEhq5/ocLI8PTQ5pBtk6+I+Z+IqtnIVsJlWm+2t11oR3rS/fDvpxe
- fZgQA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4253;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=is1espmNf6h5rrfq5HODitgVr0uq+YDlH7MFT/uC7VU=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvvFX3oyrsiR9xqb07ZjEMrypQXRR4UY79Qs+nBR
+	7bUNq0dHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAijxwZfrMuq7928U+xw+XQ
+	bxFzVc428d0SOv65ZkLbI2/On1wVB3gZ/hd08j6d9j9ZtOpQWDrLn+mlzzOziqNuN5y4snPzuj7
+	OO7wA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+X-Msg-Generator: CA
+X-RootMTR: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+	<CGME20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789@eucas1p2.samsung.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_082816_875616_C242A78C 
+X-CRM114-Status: GOOD (  16.42  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,46 +103,160 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: Joshua Peisach <jpeisach@ubuntu.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Maud Spierings <maud_spierings@murena.io>, linux-rockchip@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, linux-riscv@lists.infradead.org, Graham Markall <hello@big-grey.co.uk>, linux-arm-kernel@lists.infradead.org, Marek Szyprowski <m.szyprowski@samsung.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 02:56:00 +0400, Arina Kharlamova wrote:
-> ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in probe
+Add the dt-binding for the StarFive JH7110 Innosilicon HDMI controller
+(DRM bridge).
 
-Applied to
+This device is the second child of the starfive,jh7110-hdmi-subsystem node.
+It consumes its register access, audio master and audio bit clocks
+(pclk, mclk, bclk) from voutcrg, and both the pixel clock (pixel) and
+the PHY from its hdmi_phy sibling.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+ .../starfive,jh7110-inno-hdmi-controller.yaml      | 120 +++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
 
-Thanks!
+diff --git a/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..2e933aa4c183b7ec731476aee1678aa9b00d66f4
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
+@@ -0,0 +1,120 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: StarFive JH7110 Innosilicon HDMI Controller
++
++maintainers:
++  - Michal Wilczynski <m.wilczynski@samsung.com>
++
++description:
++  The controller portion of the StarFive JH7110 INNO HDMI IP.
++
++properties:
++  compatible:
++    const: starfive,jh7110-inno-hdmi-controller
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: The HDMI controller main clock
++      - description: Audio master clock
++      - description: Audio bit clock, from the I2S transmitter
++      - description: The pixel clock, generated by the PHY
++
++  clock-names:
++    items:
++      - const: pclk
++      - const: mclk
++      - const: bclk
++      - const: pixel
++
++  resets:
++    maxItems: 1
++
++  phys:
++    maxItems: 1
++
++  starfive,vout-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the dom_vout_syscon system controller, which holds the mux
++      selecting the DC8200 output that drives the HDMI transmitter.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Input from the DC8200. The remote port number selects the DC8200
++          panel and the remote endpoint number the interface on that panel,
++          0 for DPI and 1 for DP.
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output to the HDMI connector.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - interrupts
++  - clocks
++  - clock-names
++  - resets
++  - phys
++  - starfive,vout-syscon
++  - ports
++
++additionalProperties: false
++
++examples:
++  # Shown as a child of the HDMI subsystem node; see
++  # starfive,jh7110-hdmi-subsystem.yaml for the full node.
++  - |
++    #include <dt-bindings/clock/starfive,jh7110-crg.h>
++    #include <dt-bindings/reset/starfive,jh7110-crg.h>
++
++    controller {
++        compatible = "starfive,jh7110-inno-hdmi-controller";
++        clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
++                 <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
++                 <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
++                 <&hdmi_phy>;
++        clock-names = "pclk", "mclk", "bclk", "pixel";
++        interrupts = <99>;
++        phys = <&hdmi_phy>;
++        resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
++        starfive,vout-syscon = <&vout_syscon>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    remote-endpoint = <&dpu_out_dpi0>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&hdmi_con_in>;
++                };
++            };
++        };
++    };
++
++...
 
-[1/1] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in probe
-      https://git.kernel.org/broonie/sound/c/c187d0ead70a
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+2.34.1
 
 
 _______________________________________________
