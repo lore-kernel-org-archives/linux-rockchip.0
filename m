@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB3F606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7098D606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vaBICZy1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=Y/w3DSvg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KeomUUgU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=XFFGAjYP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lzyT656u/U6aIxhsXl7jHef3ZYFtJrv7du2OaIM4zRk=; b=vaBICZy1HlvnfX9r3AC2rb1w05
-	FEEjXZboYnr/m8SDQgqN7j+dLb+1zGRv5woAuCz9OqMdFM4iUOhLxHDNF8n2CEQFLgIYYylYERrZQ
-	fJVDAEcpBiZWv7llaughw0s6s4EK8GHalzAssyfXupCdLCtWXzDRUlqdzZM2/JnWF9ad1pYFrGp98
-	hmoOoMS+me5NytpvlfWWtuBW7MNH0nh05VxLOzaxrfif4kgNPGuHVsKJ8IeRnDyJkv7t6BIm8ko0g
-	OWMyOvOOJvLonf/Au7xVdt2HUS2rjiAbqgjmOlQNlkhWuluvKvL+gK6QGMukqOeJiMEeEk+ghDeQy
-	d3G/I10g==;
+	bh=w8P4gj+MYEyq4Ei7Pjt/iAnN4wC2GKzlV+P7qQFuQnw=; b=KeomUUgUUQB4s/t4XO67CJf/qb
+	0VGIGNDpxnNbVijGp+YZs1evGX60Ks20diEkvZU7Dq157ReWVqZoz3Irl0cI7cZPSGbGExi9Nvdjk
+	sEUZRIJmcqEAqUNSp6D/TwcbX64vYu5RD6W2fwArhQvffMLes0JoOVtFZxDxnO//ToVgfv7JW2CWl
+	eXMy/93ieNld0DZzcWgibioAOA8EOD53gk/ryfcddN3/EKU0BZAnyvkZBzVm1S0LkCFI9WKcsWdPj
+	YryFPRA27HyuuM+wG3nhgjFTs/L2on1lAhsdOL8zwpfBAS5pO2Ci2HCm3nsbQ0vziSnvbvhKiF3Bd
+	w7NzaPaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgXK-0000000Ao0G-0jDt;
+	id 1xYgXK-0000000Ao1T-35WH;
 	Wed, 02 Dec 2026 09:22:02 +0000
 Received: from fr5000-r.dnsiaas.com ([92.42.104.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgXF-0000000AntR-231S;
-	Wed, 02 Dec 2026 09:21:59 +0000
+	id 1xYgXF-0000000Ante-26EB;
+	Wed, 02 Dec 2026 09:22:00 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
 	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ZQ62lpZgoFjCWJ835uuI5LOYNCOGsaxXLheLfDY3Uyw=; b=Y/w3DSvge613YDDyvEP1j6mXE0
-	NJlke5jn8eHyszu9eVJqIxtCU/qdd0TKECPBFngsYYCc0dLWf/qUQyI4t48rFmt1sfQJNpiP/4GcQ
-	Q5xtvP+S5tiMoUJiyEcvxrOZLxDSgkpkOwYOcQmrDav7kyedjCff/iTk4XJYyQt7bWbWfjaHWwv9r
-	up5GwSwFPh/NemTxBwY0inP6JAIwqk0y/7SbKK69cNV92UgUR0gT/QsgodKHoq0WR6haEcsEhHF8v
-	M+51x+eIdKpSzXR1nan2OMJUgpQD9W0aD7if2hfzXOQG7kWPCN3mHhmQIDIZ1hbH7S2osD+aN+hXd
-	gtgaZNmw==;
+	bh=cSzyp1f8+9gyjiQ+vgJdk2bPjXyZawx6xGoX/Uh8Lng=; b=XFFGAjYPzTzml85ODXj/bRv64H
+	KP+hr8WjT2mk9OmIWf8btpQTzjKOjRy4jAAfRZiQp5bqKCmets+KJkgrDFuox0l/Of2pqXF8y8sb2
+	SehhPAKACihSUHs5OFRv1Vl90WKfvLh1DPVL2TBq2Jub4GTripAxI+cKuD5d2zWSuBBWO/aTF372Z
+	g4O44D5TRQuigIMfLlvHwwLokXnSgNZEElUtUmToO6VHnOP6kFQTiLHSMETYLzbH/0faXV0+InRER
+	sbQ/Yrt+EwkZkK1kG//7H4Q51NQPgAWUBd0vNYv0jldkH7zyZFImQhRO3fc/ppyM9sf6NF7iqWifg
+	hf6Pc11A==;
 Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
 	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <hello@superkali.me>)
-	id 1xYgWV-00000001LgX-2DKm;
-	Wed, 02 Dec 2026 10:21:11 +0100
+	id 1xYgWW-00000001LgX-1uPG;
+	Wed, 02 Dec 2026 10:21:12 +0100
 From: Daniele Briguglio <hello@superkali.me>
-Date: Wed, 02 Dec 2026 10:21:10 +0100
-Subject: [PATCH 2/3] arm64: dts: rockchip: add GPU and NPU power domain
- supplies on yy3588
+Date: Wed, 02 Dec 2026 10:21:11 +0100
+Subject: [PATCH 3/3] arm64: dts: rockchip: use the I2S0 MCLK output gate
+ for the yy3588 codec
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me>
+Message-Id: <20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me>
 References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
 In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -61,11 +61,11 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Daniele Briguglio <hello@superkali.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1329;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1285;
  i=hello@superkali.me; h=from:subject:message-id;
- bh=dufM+jkf6KsWqflChY00izh+RgrxSocLZBrEL1v23U4=;
- b=T7DMX5/sRRxEQtK6UmNxO55f9EwbvvqmKtISRaYIKHSOEy2fmpQCjIO9NhseeBY0lJRBYRb4I
- +egCQ4oovYFD3JZxnEf4c1wv90LxziieZSwkJ1cQthk5geGS6mu6rGf
+ bh=GYqEYe52D7tbkVJFPg34TmgPE+RNKh3cqggLu44MLDI=;
+ b=GmMXuwjGpRn579ItUApe8cR5jsTlWQ0cBMyBeKO3tjJpMUYObzFEM1WmFkJDQw0z9PB/KHKAB
+ JhN5tX2nqK+Abbg0SMHEodlz41Qj00LurztGNNgC5hffrDTb0/fzJGr
 X-Developer-Key: i=hello@superkali.me; a=ed25519;
  pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -79,8 +79,8 @@ X-Source:
 X-Source-Args: 
 X-Source-Dir: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_012157_693205_91C54ED1 
-X-CRM114-Status: UNSURE (   7.40  )
+X-CRM114-CacheID: sfid-20261202_012157_709687_70EEC9EE 
+X-CRM114-Status: UNSURE (   8.77  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -102,41 +102,33 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vdd_gpu_s0 and vdd_npu_s0 are enabled at boot but are not always-on, so
-they get disabled once they have no users. If panthor or rocket probe
-late, or get unbound and bound again, the power domain is then enabled
-before its regulator, which can hang the system.
+The ES8388 takes its MCLK from the I2S0_MCLK pad, which is gated by
+I2S0_8CH_MCLKOUT_TO_IO in SYS_GRF. The codec references
+I2S0_8CH_MCLKOUT, so audio only works if the boot firmware leaves that
+gate open. CLK_IGNORE_UNUSED only keeps the kernel from closing it.
 
-Commit f94500eb7328 ("arm64: dts: rockchip: Add GPU power domain
-regulator dependency for RK3588") fixed this for the RK3588 boards of
-that time, and the boards that enable the NPU do the same for pd_npu.
-The YY3588 came later and missed both, so add the two domain supplies.
+Reference the gate instead, as the NanoPC-T6 does, so the kernel opens
+it itself. The rate stays assigned on I2S0_8CH_MCLKOUT, because the
+gate does not pass rate changes on to its parent.
 
-Fixes: 66f407e2c3b9 ("arm64: dts: rockchip: Add Youyeetoo YY3588")
 Signed-off-by: Daniele Briguglio <hello@superkali.me>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-index dd1f78a4a3e7..dcb913cbc280 100644
+index dcb913cbc280..f5f048236f94 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-@@ -603,6 +603,14 @@ &pcie3x4 {
- 	status = "okay";
- };
- 
-+&pd_gpu {
-+	domain-supply = <&vdd_gpu_s0>;
-+};
-+
-+&pd_npu {
-+	domain-supply = <&vdd_npu_s0>;
-+};
-+
- &pinctrl {
- 	hdmirx {
- 		hdmirx_5v_det: hdmirx-5v-det {
+@@ -485,7 +485,7 @@ es8388: audio-codec@11 {
+ 		reg = <0x11>;
+ 		assigned-clocks = <&cru I2S0_8CH_MCLKOUT>;
+ 		assigned-clock-rates = <12288000>;
+-		clocks = <&cru I2S0_8CH_MCLKOUT>;
++		clocks = <&cru I2S0_8CH_MCLKOUT_TO_IO>;
+ 		AVDD-supply = <&vcc3v3_sys>;
+ 		DVDD-supply = <&vcc_1v8_s3>;
+ 		HPVDD-supply = <&vcc3v3_sys>;
 
 -- 
 2.47.3
