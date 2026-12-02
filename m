@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DF4606A322
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 20:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39365606A322
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 20:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IjLqEXIe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/vfLqld
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fPs6nRzm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYVEdhuG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=102jAK2vFE/pH57stlS6cUFuxTWErEWI6imGrZ3zf2k=; b=IjLqEXIePVu9Qk2RtptX3zOBVL
-	5Ax31GnisB2TVH8zbI8QMuog91/jM/gWErOlYnI7kc6uq1PuWuUoyz2RhDZ7icbQ96iBnJaEgkM1/
-	OY+odUCb7C/zUsBXhsH5ohz2V9MhCCLGhqcFzejVUsc1WUkP3vnWmH6Cwnvz0nNir9oGEXBIhJPEJ
-	WXqWgJj0vKqpJgFOMiLMnH96VwGT26O/BTA3UdPRne4EoCRNPQfuDnoQ5iU7Z/0Jg1n3SXTUXRBPy
-	qfJy+17Ebb7r5rAKkFksxUxHapBpcjP6GhAAOzLfTeSArbgZejme5vrFDY2GlxADgP9N140zxit16
-	5R5XkrVw==;
+	bh=KX7OzSTk3TUJc/CSyWscJacmEIRMQwLxem67IKzBevQ=; b=fPs6nRzmKGyzCv+Skm18LHIrai
+	rwK75KPFlLFtnJDxuHMUIJr8cWcXpK4G/Jm4WL7oyaXTG9haR8q5myHzxSt6fXXobCQzZh8mMAf9F
+	bnrzxhuwSlEbnlo72iqjLP9u1Gz2ehJLEEVvcislAhRGh0YctuEPgmmACWVSdX2StA7nvDEeggDkF
+	iPX+viGW6/z0ruq64KOgGxjKZaCFdX5ovFOQ0XD8zhzlCdoxFUaUjwVUdPdRBibwOQ0t6nzj2y+eV
+	BiimHgjjBSoWrzgyxQayQESQq3HUtqb4sIEQchQieRQSb7bD42UJvd70UV44EM2LoBF27mrIpbcp9
+	V1OzDv7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqkd-0000000ChSj-1anI;
-	Wed, 02 Dec 2026 20:16:27 +0000
+	id 1xYqkb-0000000ChRJ-47kR;
+	Wed, 02 Dec 2026 20:16:25 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqkb-0000000ChQq-1LWl;
+	id 1xYqkb-0000000ChQn-0oIj;
 	Wed, 02 Dec 2026 20:16:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08CA9458B4;
-	Wed,  2 Dec 2026 20:16:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F005E44104;
+	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796242584;
-	b=F9zRiEBTm10KCgmSH7e9lF35q66roHjtv5qQp0QJxNRNUJNnCPTJ23j5rKiytNPhr4xg
-	 hIKQhtHbOLnmC5JLyLpBanWdwcLKALKKa+8CtYWBj40ZTADNstTefsekpzeOoG7AYO5uC
-	 GDvVFZxFJlk/uL1jfITts+VdaHs/KTIMEeAAQ4Fb73p4oxQrzrUpd0GAk/96sLiCn2K4T
-	 r/0sCZwcRS3Qk2DpvSiWe0UoT2RSEqBs6y3DX3nHQpsEWOFFOuLYH72YAZ134EfZFuGPE
-	 ceLJb6aj9FnARuPcAZWaTn13qlXtlFWXZCSMc3yQawKglUlsrxw4MBWCOBBXNxZ6cAA==
+	t=1796242583;
+	b=COBjoC+v3k5K/fqmSLA8DvxT+Un0SDJUeY8MUd/JNcGW5fwttRDghjWVaE/aB7LRjBvk
+	 rVPgS02CW210DhFrSzsFcyA6/1oQPQ0JbwkHyG0ZAxl3v5wARxcQxc2rWB+QpI6WdKYU/
+	 MmPwnziUEoNgeX9HTo/+emPQWjp7lWEqPHjcxE+h/t+xZioh5U7qEknGOiGN2hrxF6PH9
+	 5j7z3IgpXHauNJFOwmM4Xu3hoE4htapCjpXFNd6wk9KuT3bYvRgu0FUx/Cg4iFd5kVitn
+	 QxGRx/EAIT8KSgIc0ebg2ZRSU9mupnRSv1PXaPC4K9kl5k6rHgDSVajFE21gt5AXEXQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796242584;
+	c=relaxed/relaxed; t=1796242583;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FN3Bbbst5D0sGRM0932dqc0PNYvsp0yyVthhcry7hX4=;
-	b=JBMSnfzHzPx3Zz8H6c6lNRwzflqD4oY9S139aze8UxYx4jW+9en9zyliOAhrVqZ6iqqV
-	 jhVL6Nhyq0fmZtWGZvtAxDAystKbU4hE+j75UvFZS6v1UrvuXEsPZPsmkVWq6fGAc/LlN
-	 HluzgZM/uwifwtgIE/4hg0Wn2uLgjOGm9bFuwxFaE2PAqpa2m1yYBy/A3ovMNW1w1Okvj
-	 emcmbJ9SXi5vxDmfXjdBN5oIV497oK7EVSQ76AA8NNUm+73VFbN2FX/YE4f2817jKI6nC
-	 819hvg1og5oEYr9sanvN3AlO6H7QlzuE70Tm22VCjQ3zSSVB+KpiKTFDJeUkb4nQijQ==
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=okvCikjxY+EIm8YnxkOVkr1U8FpQHQF6uXibEJ+bu0QMHDDe8I7vSY3AN/E3uf8gKxDh
+	 t0rjg50K9mdGeIXPe3QaKYaIfSWBBwADfomWQZrx7UCw7iIK24owFwbi8zG5FcuxP3uw/
+	 LEky5DydALkKZr+MHCYT5Y/dr0SaUwVU5Il79HfedXuGOZ4+5tPkI/NhASMNzv4xGE3Tl
+	 ZE9orC+P0+UXbh7LP6jJxVqtRb4lk9ow5tYwo3g47Jx2H+ipnM8BystIyTZpTcnRKbRJ0
+	 eir9lG5Vjg5K6+aVwDVVzWC1wi9gsCNerCvSd+wZFMigltwxLAzp/smcOERA4vfP3FA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 776471F008A0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2EF781F0089C;
 	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242584;
-	bh=FN3Bbbst5D0sGRM0932dqc0PNYvsp0yyVthhcry7hX4=;
+	s=k20260515; t=1796242583;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V/vfLqldgyKsODXHUbUAhKVq+a7jrwWp0NK9Bk6wawUtAn5mwKobCVQ+KnD091+I6
-	 8Nn8udmul29QYpnWOEXtgXkOnItgzHZKUvEQBfu4BE/WJRYSfZ6lbEmL5kJshvtfpt
-	 SASdgVK9wkNPE/x70XBcRgQSUnhuWd/j0ys1e2ikQ+f7ZtjQg0OF31V/mMr0VXQvU+
-	 qcMLIHYOEV6/CT4Q5onFkqjNZWvePqAMdVyB0seCAno5rsKLjGA6XX3YntGXQVSIp+
-	 t5QK0Zg7LNT+2iHLgt3DQEIM+W6i9l5roUJdOB6yuBWLM81oCqtL/Lz0+P3mSzOdaa
-	 CnITRsVsmsgZw==
+	b=WYVEdhuG/zLdcpk6Y36VGxymdK3/qT07/DLdfd7f3vBBMxEnYG/zgCWb6LUHlWwBX
+	 byvgQxD4WkrGRaLonUDEBegl+Q5HsVdAAu377X5zKoePGd6Dz2KvBE3sqhgqzkevla
+	 5hKBKcJP7s/KcQ1hEIRwyeyKEcSAipFHyZJhTxC/HjNHWY2nFURN6fqC8M6KsdEDmq
+	 ctl/awPN1FkSahB3fx08hhd7gtiuLnQEh7NUkkQnGcfURTSFDZix5XsxDUkeKPiqFp
+	 qj6YtLQMqfxc7jVTT5vJ7j+9RRbERDSzNYNfO5nLF6E+CXjnRjEHRSQLngImnInnCb
+	 UfGGSmN2XOxeg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 066844F64C;
-	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B112E4F63B;
+	Wed,  2 Dec 2026 20:16:22 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Wed, 02 Dec 2026 20:16:13 +0000
-Subject: [PATCH net v10 3/5] net: phy: stop postponing PHY interrupts when
- phy_suspend() fails
+Date: Wed, 02 Dec 2026 20:16:11 +0000
+Subject: [PATCH net v10 1/5] net: phy: move irq_suspended and irq_rerun out
+ of the bitfield
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-b4-phylib-mac-pm-irq-v3-v10-3-2f938d473f17@iav.lv>
+Message-Id: <20261202-b4-phylib-mac-pm-irq-v3-v10-1-2f938d473f17@iav.lv>
 References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
 In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -101,13 +101,13 @@ Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2342; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=uRMMA0Q2puJNX3mPj5NSRgKeAYrUSBenrydqXPVYlvM=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkCNZPPBz/o0NhjGNB6c/3BRQ2NrZyJmyJVOlssgy73/
- l/h0ubbUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYi58DIsE7r+uWd+WaBEZwz
- mfwWss/YeKvBvsEz5utLaw5bwWmmzxgZVkpleThc8355++zJpNbqLLPWqL8bMrw6tqmqLLl2/FE
- 1AwA=
+ bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkCNZMSRfmEYlpsVnbO35+45caHv6dLqiPq5PatWtCuk
+ 7vp7tc5HaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAifccZGY5rx+v9L3R48KH6
+ y+aiWT81Hx3IMVmnU9nMwfd4//e6/SsZGebwPujOK9CZ+i4ho6VQc/uu2jlSDdNYzMzy5vl3BS5
+ /yQ0A
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -134,67 +134,97 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Igor Velkov <iav@iav.lv>
 
-When phy_suspend() fails in mdio_bus_phy_suspend(), irq_suspended
-stays set and the state machine stays stopped: the PM core does not
-resume a device whose suspend callback failed, and the next PHY
-interrupt disables the line until the next resume.
+irq_suspended and irq_rerun share a word with link, autoneg_complete
+and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
+without phydev->lock, while the state machine writes link and
+autoneg_complete under it and phy_request_interrupt()/
+phy_free_interrupt() write interrupts, so one read-modify-write can
+undo another. A lost irq_rerun leaves the PHY interrupt disabled after
+resume, as phy_interrupt() has already disabled the line.
 
-Undo the postponing and restart the state machine when phy_suspend()
-fails. Set suspended_by_mdio_bus only after phy_suspend() succeeds.
-Set before it, the flag outlived a failed suspend, and in a later cycle
-where mdio_bus_phy_may_suspend() returns false, mdio_bus_phy_resume()
-ran phy_init_hw() and phy_resume() on a PHY that the MDIO bus had not
-suspended.
+The last patch of this series sets irq_suspended for PHYs whose MAC
+driver manages PHY PM; with stmmac that happens before the MAC stops
+the PHY, which widens the window.
 
-The error returns of mdio_bus_phy_resume(), after phy_init_hw() or
-phy_resume() failed, stay as they are: the postponing goes on, and a
-line that a postponed interrupt disabled stays disabled. Undoing the
-postponing there would run the handler, from the next interrupt on, on
-a PHY that did not resume.
+Taking phydev->lock in phy_interrupt() alone does not close it:
+phy_suspend() stores suspended in the same word and cannot hold the
+lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
+mdio_bus_phy_suspend() write the word unlocked too. Locking every
+writer, MAC drivers included, is a wide audit, and one missed now or
+added later reopens the race.
+
+Make both flags bools.
 
 Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
-Haoning Cheng's Tested-by on v5 is not carried: this patch no longer
-changes the resume error path.
----
- drivers/net/phy/phy_device.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/net/phy/phy.c        | 2 +-
+ drivers/net/phy/phy_device.c | 6 +++---
+ include/linux/phy.h          | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index fce9bc7be330..9af303d60bd6 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+ 				pm_wakeup_dev_event(parent, 0, true);
+ 		}
+ 
+-		phydev->irq_rerun = 1;
++		phydev->irq_rerun = true;
+ 		disable_irq_nosync(irq);
+ 		return IRQ_HANDLED;
+ 	}
 diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index f2e2370b4be7..2d2058c29f30 100644
+index b39e945cebd7..1791d578f4dd 100644
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -368,6 +368,7 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
-+	int ret;
+@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	 * has resumed. Wait for concurrent interrupt handler to complete.
+ 	 */
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 1;
++		phydev->irq_suspended = true;
+ 		synchronize_irq(phydev->irq);
+ 	}
  
- 	if (phydev->mac_managed_pm)
- 		return 0;
-@@ -385,9 +386,20 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- 	if (!mdio_bus_phy_may_suspend(phydev))
- 		return 0;
+@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 		return ret;
+ no_resume:
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 0;
++		phydev->irq_suspended = false;
+ 		synchronize_irq(phydev->irq);
  
-+	ret = phy_suspend(phydev);
-+	if (ret) {
-+		/* The PM core skips the resume callback of a device whose
-+		 * suspend callback failed.
-+		 */
-+		mdio_bus_phy_resume_irq(phydev);
-+		if (phy_uses_state_machine(phydev))
-+			phy_start_machine(phydev);
-+		return ret;
-+	}
-+
- 	phydev->suspended_by_mdio_bus = 1;
+ 		/* Rerun interrupts which were postponed by phy_interrupt()
+ 		 * because they occurred during the system sleep transition.
+ 		 */
+ 		if (phydev->irq_rerun) {
+-			phydev->irq_rerun = 0;
++			phydev->irq_rerun = false;
+ 			enable_irq(phydev->irq);
+ 			irq_wake_thread(phydev->irq, phydev);
+ 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..23539e90c987 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -726,8 +726,11 @@ struct phy_device {
  
--	return phy_suspend(phydev);
-+	return 0;
- }
+ 	/* Interrupts are enabled */
+ 	unsigned interrupts:1;
+-	unsigned irq_suspended:1;
+-	unsigned irq_rerun:1;
++	/* Not bitfields: a bitfield store rewrites the whole word and can undo
++	 * a concurrent store to another of its bits
++	 */
++	bool irq_suspended;
++	bool irq_rerun;
  
- static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 	unsigned default_timestamp:1;
+ 
 
 -- 
 2.43.0
