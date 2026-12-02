@@ -2,68 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECE0606A680
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 05:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86282606A334
+	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 06:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LgHd4FNf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ODtzhAOC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nEh83xa3;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ej4kfvN0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cVADlUMDJAtwxfJOm5MLFxtvR7t/P76hHR7MYYI/SKU=; b=LgHd4FNfX2ThNYFsPIFWOuF1n3
-	w/0RnEglqeoiq54yS/E62WmsUQnXbg0IS/c0bB3YTIHeFYGZEpWYowKEVmfMSVw1EWMpzXoUg7tyX
-	VgKhUHbdgEoMoZMS8lxMM7h7ATTUEx/kFzSHHi3EhT6RDUY9vOZCyx0ryIa3Pps5eCAij9EtSjGPs
-	Nu1evjbY9Tke/L43jN6RKxxED7hKpLPS3iBsfT5ak66rcPv2RryfJgjHS8PM6qSJO1MvfwvWCHPAT
-	fxptt5yexdENAd2oXrzIoyf8u1S5Jv5xtMH88f/OFFsfasugd29Vd0qnJBjJ/UL5dje7SRU1lV3nD
-	FLgtLNUg==;
+	bh=yHpYmkZWVDL8fP0nfUJ0gbgjyFBm4oRVZ4ZOB96sC+s=; b=nEh83xa3fgekZH3KfkEclE2mUe
+	/IeX3uNC/rbv7zgvMKmhr33c661ZtFxZV16U+RHUifx1enkxzqXj2QHCgX61JDPLbSVb9sdZ4II9D
+	jMOPwln3r9XM9B/s/cVJzV0M5qXEkXRG+0JGkF875ZFLYbYH5Xif8j9om2qc4F4gWCcZuyfcd47jJ
+	6hDc5JCpy+j9z9u3QQMm5i9LqYk2Ug64OhY038eBR9V38d0ch4SS28PFDIkh+aRb5mtgL2obvQbJA
+	wr2lI5XLFrYNT+c9CmK9N0qTOIFKDYyfazpQLI7ENpremxI9G6BAPN0R6fU9NEBIfd3+AnhttofC0
+	EKd36UUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdAW-0000000AJzD-1R58;
-	Wed, 02 Dec 2026 05:46:16 +0000
-Received: from sender5-op-o11.zoho.com ([165.173.182.11])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdAT-0000000AJxv-1E0B;
-	Wed, 02 Dec 2026 05:46:14 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=AYdHg9vtzb9oVK7px9g/bF7w1/bZ1umiRSLseYgdWKBwU/L6r8Wb50FFCBqCpAQ5UKI3YkzVgGIU+9keL5sH7hSvxhXEyDEACMItZVGVtmYLftsM/YHvuYsLGHfrX0n+Ufb85/+kF17rvmlmDzn4jw4XzUss0e5v0zASx4w7GIo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; 
-	b=N45BWqpbyR8Dh+FeRyd5BukxAw7ft8RgPh1NkvoXPOsc2s86i7Po9XZ5UGV+SopH5ihVNcCCX0l3d4d0BhaQX/7DvPap9Mdlg/7JLUg1x0fkZSGvEkINy/xxgbPArR1YPLyydIdLnyUW0vGn7UOi0T+7/wTmDitHaIydXH7Fnhc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ODtzhAOCNV9YjlH7jO8pm1PNuaUaRece5AhCwGKi056auRBydLcDAknXLMhR44BFFLQfeSVKnN0uxveHuQblW0dnEWxA0ufnjbgRgRnsez5n6WMkieEhI0sLjkjGHunTEhKHL45NznqjmRjGSuZguPVQGHwXyRllM8RN558Xduw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179619034585223.546286848357;
-	Tue, 1 Dec 2026 21:45:45 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 2AB64182057; Wed, 02 Dec 2026 01:28:05 +0100 (CET)
-Date: Wed, 2 Dec 2026 01:28:05 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Xia Yan <yanxia@cmss.chinamobile.com>
-Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, 
-	neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de, p.zabel@pengutronix.de, 
-	ayaka@soulik.info, kishon@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, yana06070@163.com
-Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
-Message-ID: <aw9loPglDzKaZI6u@venus>
-References: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
+	id 1xYdr2-0000000AOph-1OSC;
+	Wed, 02 Dec 2026 06:30:12 +0000
+Received: from cmccmta4.chinamobile.com ([111.22.67.137])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYdqw-0000000AOo6-2NyE
+	for linux-rockchip@lists.infradead.org;
+	Wed, 02 Dec 2026 06:30:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=ej4kfvN0//m9Fi2mWjUWk2J6bnVcwix/PkB/SArowC4sJAs1M7SNvE/LlUIUPdPzhXxcWVWxwzzHz
+	 l7B/hr48BYhycMiWuff5Jr/J1HS6deNB49RyOk0NxiJNI0LSXH2FmID1MTBaUzkp8/j9O7G9hHtyS4
+	 BFqkgpO98ZepFsb8=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0fbac3851-2d496;
+	Wed, 02 Dec 2026 14:29:25 +0800 (CST)
+X-RM-TRANSID: 2ee46b0fbac3851-2d496
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0fbac3789-3a3e4;
+	Wed, 02 Dec 2026 14:29:25 +0800 (CST)
+X-RM-TRANSID: 2ee96b0fbac3789-3a3e4
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+To: joro@8bytes.org,
+	will@kernel.org
+Cc: robin.murphy@arm.com,
+	heiko@sntech.de,
+	iommu@lists.linux.dev,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Subject: [PATCH v2] iommu/rockchip: Fix device reference leak in rk_iommu_of_xlate()
+Date: Wed,  2 Dec 2026 14:29:23 +0800
+Message-ID: <20261202062923.1037-1-laixiangwu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
-X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_214613_374888_87AE4B8A 
-X-CRM114-Status: GOOD (  22.82  )
-X-Spam-Score: -0.5 (/)
+X-CRM114-CacheID: sfid-20261201_223007_996737_40BE2C8E 
+X-CRM114-Status: GOOD (  11.83  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,152 +76,67 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============3476927617716021646=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+rk_iommu_of_xlate() takes a reference on the IOMMU platform device
+with of_find_device_by_node(), but when the subsequent per-device
+data allocation fails the reference is only dropped on the success
+path, so the error path leaks it on every client device whose DT
+translation hits the allocation failure.  The platform device is
+also dereferenced without a NULL check.
 
---===============3476927617716021646==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qcj7qd5d2mbkynpt"
-Content-Disposition: inline
+Check the platform device and release the reference on the
+allocation failure path.
 
+Fixes: f48dcda8f6a4 ("iommu/rockchip: Allocate per-device data sensibly")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+---
 
---qcj7qd5d2mbkynpt
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
-MIME-Version: 1.0
+Changes in v2:
+- Rebased onto v7.4-rc4 as requested by Joerg: the treewide conversion
+  to the devm_kzalloc_obj() family rewrote the devm_kzalloc() call that
+  the v1 hunk used as context.  No change to the fix itself, the diffstat
+  is identical.
 
-Hi,
+Link: https://lore.kernel.org/r/20261112021845.1867-1-laixiangwu@cmss.chinamobile.com
+ drivers/iommu/rockchip-iommu.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-On Tue, Dec 01, 2026 at 04:28:05PM +0800, Xia Yan wrote:
-> rockchip_usb_phy_init() acquires a reset control from each PHY child
-> node but never releases it on probe failure or driver detach.
->=20
-> The leaked exclusive control prevents a later probe from acquiring
-> the same reset. Since lookup errors are converted to NULL, subsequent
-> PHY reset calls silently skip the hardware reset.
->=20
-> Move the lookup after devm_phy_create() and use devm_reset_control_get()
-> with the PHY device. Its firmware node is the original PHY child node,
-> so this keeps the lookup on the same node and releases the control
-> when the PHY device is released. Keep the existing handling of lookup
-> errors.
->=20
-> Found during review of reset-control lifetimes.
->=20
-> Build-tested the driver object directly on x86_64 with W=3D1 and reset
-> support enabled. No ARM or hardware testing.
->=20
-> Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to re=
-set phy during wakeup")
-> Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
-
-devm_reset_control_get() is deprecated in favor of
-devm_reset_control_get_exclusive(), so it makes sense to directly
-use the second one.
-
-Greetings,
-
--- Sebastian
-
->=20
-> ---
->=20
-> Notes (rockchip-v2-20261201):
->     Changes in v2:
->     - Drop the stable Cc as requested by Manivannan Sadhasivam.
->     - Use devm_reset_control_get() on the PHY device after devm_phy_creat=
-e(),
->       replacing the custom reset_control_put() action from v1.
->    =20
->     v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@=
-cmss.chinamobile.com/
->     Review: https://patchwork.kernel.org/comment/27414254/
->=20
->  drivers/phy/rockchip/phy-rockchip-usb.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockch=
-ip/phy-rockchip-usb.c
-> index c5a2853a63d3..a3adb0a01b85 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-usb.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-usb.c
-> @@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
-_phy_base *base,
->  		return -EINVAL;
->  	}
-> =20
-> -	rk_phy->reset =3D of_reset_control_get(child, "phy-reset");
-> -	if (IS_ERR(rk_phy->reset))
-> -		rk_phy->reset =3D NULL;
-> -
->  	rk_phy->reg_offset =3D reg_offset;
-> =20
->  	rk_phy->clk =3D of_clk_get_by_name(child, "phyclk");
-> @@ -285,6 +281,10 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
-_phy_base *base,
->  	}
->  	phy_set_drvdata(rk_phy->phy, rk_phy);
-> =20
-> +	rk_phy->reset =3D devm_reset_control_get(&rk_phy->phy->dev, "phy-reset"=
-);
-> +	if (IS_ERR(rk_phy->reset))
-> +		rk_phy->reset =3D NULL;
-> +
->  	rk_phy->vbus =3D devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
->  	if (IS_ERR(rk_phy->vbus)) {
->  		if (PTR_ERR(rk_phy->vbus) =3D=3D -EPROBE_DEFER)
->=20
-> base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
-> --=20
-> 2.43.0
->=20
->=20
->=20
->=20
-
---qcj7qd5d2mbkynpt
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPZhEACgkQ2O7X88g7
-+pp6BBAAiZ6c7Zou1j/3Ydx/PTjA9Sp0Dp2q+U5UuJ+0JyqgcLCUHC9gpfhQR0C+
-3UU1l57voUUYr6VVFdhW7owqBlYez5kba01JJVVOWFt7V5wi6g4UPxtcOgf+tUlB
-j6cbu2mw+DQM0wtDcRC8JvODmS8/UUVrNcleljYVozIkb84hxtlfvkAW3sMukty2
-z3r5NWtBe9BXEsgevrCmVqgXFA6xXCSHV43J4VaITJk3+8u9bmt2D/UQHJaI7vfc
-x3xqPLLy6uaS9XavAlYw8uDwIYdou9xozXAJHLfCZ13138XTWmyp0QU8ONzECBiW
-50WSBL6QOSO0Uhfjz3PoUutD5ltPVPlAjCOTGC5PJ/X7qwXs6bHyW1HehCDXULNV
-kr7ll6vn1hFvijhMycnZ3nNA4czRWQC3DfuDDmKzbVKkAC6dbSfXCFwAC7NfzS1A
-F+Y/RyZmsl1X/ueDMXymPCQxTEsNFvzsnfL8x6D298Te5CyN69UbV1LYuLve7bgZ
-H6gWNUt9TmrzQZTMDK1y/3UNGSXOrW2K1hqhlDtKqkh1hBra/6Vq0oSq97G/tnnY
-TOIxltTAERxj2xc+2A+FIo9sJj2kTqwUTSu07WfQVjqugA9O0aZmwCxm1G/Qd7Bj
-Y3myxftvpJa9IoVFWna+WOZbpmYozfCqtcaEOTk8JGMpNZbjzIA=
-=316v
------END PGP SIGNATURE-----
-
---qcj7qd5d2mbkynpt--
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 1fa3110..72a5243 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -1185,10 +1185,14 @@ static int rk_iommu_of_xlate(struct device *dev,
+ 	struct rk_iommudata *data;
+ 
+ 	iommu_dev = of_find_device_by_node(args->np);
++	if (!iommu_dev)
++		return -ENODEV;
+ 
+ 	data = devm_kzalloc_obj(&iommu_dev->dev, *data);
+-	if (!data)
++	if (!data) {
++		platform_device_put(iommu_dev);
+ 		return -ENOMEM;
++	}
+ 
+ 	data->iommu = platform_get_drvdata(iommu_dev);
+ 	dev_iommu_priv_set(dev, data);
+-- 
+2.50.1.windows.1
 
 
---===============3476927617716021646==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============3476927617716021646==--
-
