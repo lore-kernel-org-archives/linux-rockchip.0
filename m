@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A90606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34633606A6B1
 	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DKBfPhzJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Mj5D7Hj4;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dZ0QPELS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Po9g6Yju;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=KDf1IBXJ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZJC4YDQx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -15,60 +15,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=H2uClAKsJS6u4GqiYraLuyixmZResAgL6YtlFLZwlNQ=; b=DKBfPhzJL6afLUXE9BL5oYasOG
-	kElYK4sV1aZSWXLUIKxNlVpf5JXnkYvFPo3MgnLnuNHBMXTpHcShhV92UrEO5KKZVvyuxeokfxQEZ
-	zVQ2+WQZb4jPd8Fx5FfgBwBVFuazEUqa98UBMqiVhkF78g2K8rlE7qp8IXs19hbUkULHaY5KQCqQr
-	U/YYNqcm1jEEolBd1C/9Cqa0Pe8qAqY3XiB2xmFLU7AhZSbADGXOB5lhm54Nqo11z8oEoo1B76MeJ
-	jqgCcgHm4Noqx2yHmeMu0feN0gvqHjAMSxQT4G/EbJJckyZ9/9vw9xFvdysAbttfcZi49+20N0/K8
-	tBTBK7Dg==;
+	bh=K7waeBmUpBAtlbQXWzXgyOLEiB+ONMRA/W8muEZjr5I=; b=Po9g6YjuaKkAIcyi0oeoDAe2C6
+	WjcaDEYC9KGhDE9X8kw/BvEx+T9GbWGqFNhGs8CYaSZ9X1nwkgXr3AMmlOi88aF8a3xBvgMh3NBmr
+	YZKQpwfdwehYLiHNN64GK99mGu7PiCXuZ8HrX5U6gZ6aG+H2lXa0gEEyl3y13ZBH3We8dpcnUZgNR
+	J5tD4ZtVfcRyjN/7BStUikluVPvn0E/TEUD5jLbiCqA4XJKoB5SYLnM29TM6caJvfjYonx4UBGX6m
+	iZSlMZ9Vy4a0pOG864Gij6aQTVKYSGshaPuHaN0lVgUmZPkftGYquMPo23VTWQygjUGepj/4xVXY5
+	KCAgBzfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnC4-0000000C9rS-28bL;
-	Wed, 02 Dec 2026 16:28:32 +0000
+	id 1xYnC5-0000000C9uM-2DJh;
+	Wed, 02 Dec 2026 16:28:33 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnBz-0000000C9dY-0XYV;
-	Wed, 02 Dec 2026 16:28:27 +0000
+	id 1xYnC2-0000000C9m2-2u1Z;
+	Wed, 02 Dec 2026 16:28:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=References:Content-Type:Cc:To:
 	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=MQhLE5gcQCJ/Mvtwp3a94FFmDLwNW49WnAIkW3FckvE=; b=Mj5D7Hj4u+iyVt+A013p0aHgQF
-	3D41KFxVm1u8jlopg+LNndRxalttdHt/2sCSZK7aZBR6aWaU6S3PY9V6mjqBKvJEN0xuvW1tHgZpg
-	kzR8sWRS6DpzGXGHNZA6TlB0MYq/lKwddAguWpkBYFzFNpePccy/jnxQ+Q1Wl7K/NREj5blJWhMny
-	TQ8NBcM7mE6lxKPkXV6gc831EHTt8Nind6Z+KwGeHlztfGJmwLe6zSF6uoU8GQ20PIh5ce7UYqkiR
-	Vj3XMSYcQwRb9OHT6lyAu/3XtXV+DF8B5gHx1Vj8MmkxpJYvSbnmqvju/Jr6K19+jEynq1duqmDFS
-	PnDzX67Q==;
+	bh=6MtI0I5ogjm5scLraaIEmMfxNJon5OLKwhFbWzeQRHk=; b=KDf1IBXJqtjpCACRFrcKcSBwrf
+	RVZ+VEpsy40/lADzy5Gc+rMrR6nPVZ2Nt2hkjE7VBCsFjdtCI/gV8n83PERXrsfv2D1BjLCBRCzSA
+	QNrjWVlH1i5pwsnFi98aS40+4IYwOUOLklnFgtGQCMDB+6uD7pj6+LuTqnU8nUUnHJ3VyzJB3VeLp
+	h27hLhASSR3BbFo5QwEW9rkEenOWeoSi+mf3AWSjMEq2ExTEKs7uPbL1HJe1Mco13hOixNTkyp/mH
+	fSYFr7j9hIQPpLxhZZ/w+hFo5G1YEGTGqO81elJ6d8Zp5Bk9z4pWTyXdg0v2NdQRV0bN3JCq+mefH
+	4pzoDo/Q==;
 Received: from mailout1.w1.samsung.com ([210.118.77.11])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnBv-0000000CUEO-3EFK;
-	Wed, 02 Dec 2026 16:28:25 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162822euoutp01903db64c6920d44e22c03ce0e04f1a71~tfKt1-fFP0957609576euoutp01F;
-	Wed,  2 Dec 2026 16:28:22 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162822euoutp01903db64c6920d44e22c03ce0e04f1a71~tfKt1-fFP0957609576euoutp01F
+	id 1xYnBx-0000000CUEy-0eoo;
+	Wed, 02 Dec 2026 16:28:27 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162824euoutp01492a2d246bd861f2d82b4bcaf643734e~tfKvrldlC0985209852euoutp01D;
+	Wed,  2 Dec 2026 16:28:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162824euoutp01492a2d246bd861f2d82b4bcaf643734e~tfKvrldlC0985209852euoutp01D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228902;
-	bh=MQhLE5gcQCJ/Mvtwp3a94FFmDLwNW49WnAIkW3FckvE=;
+	s=mail20170921; t=1796228904;
+	bh=6MtI0I5ogjm5scLraaIEmMfxNJon5OLKwhFbWzeQRHk=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=dZ0QPELSe9V0/tpD9H+I2S6tSM5glpYf6cIK1Q7bi04PQB8XzALV1RMdwiPFXapol
-	 IsL8RB4qEx68LS9Zz9aJfe22NT6ce5IMRoOaGl0odS0N2B8wC8YhCxp1zWvxbxZRzQ
-	 xJhj6g2+ObvLTwGjZDEFI/2gFPm/xoozofaEvcIo=
+	b=ZJC4YDQxWhXCrCnspNFGNsXfK7K7UNz0lliv3NncWd2/azlIUE3DI6oED9qXAd7IY
+	 gPvXPltAsXISnqlNKG7gmgvtjkEucGENNq4P7x7vDJ+svHkCgEsqZTayFbscZ+Pxba
+	 qPaF+6ci1H6dqucncH+Zs531yAJBimTph3DTzBvY=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8~tfKtfkevG2281922819eucas1p1J;
-	Wed,  2 Dec 2026 16:28:21 +0000 (GMT)
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162823eucas1p23bffd32acd11c19158cd713c91400a14~tfKvTODWg2902029020eucas1p2o;
+	Wed,  2 Dec 2026 16:28:23 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162820eusmtip2c6c077a22ebf8972efab3b1730362a79~tfKrx1NaJ1327413274eusmtip2P;
-	Wed,  2 Dec 2026 16:28:19 +0000 (GMT)
+	20261202162821eusmtip20c5126e054ff593c6b697e186d1d06fa~tfKtkTbJK1276312763eusmtip2e;
+	Wed,  2 Dec 2026 16:28:21 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:04 +0100
-Subject: [PATCH v9 06/16] drm/bridge: inno-hdmi: Use a regmap for register
- access
+Date: Wed, 02 Dec 2026 17:28:05 +0100
+Subject: [PATCH v9 07/16] drm/bridge: inno-hdmi: Add .disable platform
+ operation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-jh7110-clean-send-v9-6-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -89,25 +89,25 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
 	Sadhasivam <mani@kernel.org>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3691;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2093;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=dQQ8j61+v6pnNlfrKnwuIBWWH/LYAipy2swoEgyajgo=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvbV9grRZ6dUFcnYB/s47Tkhuqrzgny9y9Pzd3JW
-	pCzvPtQRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZhIGj8jw73smTaXbpmEOK3f
-	X7IsPYj/lp2P6rWcbwueFry7wJV3WpeR4YXnPE/1Dcv6WbmZPrZtu5al1XVh4VJmiU4Wow8Ctls
-	OMAAA
+	bh=yLSQBXLVuRJ2CZdzGTZUGsBoVKPEdi2esz7G2Z4BoZ0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvr6J23vKNXPPd98KRvxU5Tt6XPtikOm843a8EJX
+	fdTSif0OkpZGMQ4GGTFFFnObow2kvzH8LT8+ONfMHNYmUCGMHBxCsBEriQzMnxk9Hkb5uUp9eGF
+	p5yC16GklSlZN4XOR53IWb83blb227OMDNM4Gt/NqX+y9Jn3nBuLwtdPUNRWb8/w9X2ste3yL0W
+	NLB4A
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
+X-CMS-MailID: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
 X-Msg-Generator: CA
-X-RootMTR: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
+X-RootMTR: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8
+X-CMS-RootMailID: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162821eucas1p16822565bde08752537e7c1478ae3c1f8@eucas1p1.samsung.com>
+	<CGME20261202162823eucas1p23bffd32acd11c19158cd713c91400a14@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162824_089091_EADBC794 
-X-CRM114-Status: GOOD (  20.78  )
+X-CRM114-CacheID: sfid-20261202_162825_332002_7613E113 
+X-CRM114-Status: GOOD (  15.55  )
 X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,7 +118,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Joshua Peisach <jpeisach@ubuntu.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Maud Spierings <maud_spierings@murena.io>, linux-rockchip@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, linux-riscv@lists.infradead.org, Graham Markall <hello@big-grey.co.uk>, Owen O'Hehir <oo.hehir@gmail.com>, linux-arm-kernel@lists.infradead.org, Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Joshua Peisach <jpeisach@ubuntu.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Maud Spierings <maud_spierings@murena.io>, linux-rockchip@lists.infradead.org, Icenowy Zheng <zhengxingda@iscas.ac.cn>, Byron Stanoszek <gandalf@winds.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, linux-riscv@lists.infradead.org, Graham Markall <hello@big-grey.co.uk>, Owen O'Hehir <oo.hehir@gmail.com>, linux-arm-kernel@lists.infradead.org, Marek Szyprowski <m.szyprowski@samsung.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -129,113 +129,55 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On some SoCs the HDMI controller does not own its register window. The
-StarFive JH7110 documents one 64 KB block, u0_hdmitx, that holds both
-the controller and the PHY, so the parent device maps it and owns the
-regmap while the two children share it.
+The Innosilicon HDMI driver supports platform-specific behavior through
+the `inno_hdmi_plat_ops`. While it provides an `.enable` hook for
+platform-specific power up sequences (like enabling PHYs), it lacks a
+corresponding hook for power down.
 
-Access the registers through a regmap. Use the one supplied by the
-parent device when there is one, and otherwise create an MMIO regmap
-over our own resource. The MMIO regmap uses 32-bit accesses with a
-4-byte stride, matching the readl_relaxed() and writel_relaxed() calls
-it replaces, so the Rockchip platforms see the same register accesses.
+This patch adds a new `.disable` op to the `inno_hdmi_plat_ops` struct
+and calls it at the beginning of `inno_hdmi_bridge_atomic_disable()`.
 
+This allows platform specific drivers, such as the StarFive JH7110,
+to implement their own power down sequence (e.g., calling
+phy_power_off() and clk_disable_unprepare()).
+
+Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/Kconfig     |  1 +
- drivers/gpu/drm/bridge/inno-hdmi.c | 39 ++++++++++++++++++++++++++++++++------
- 2 files changed, 34 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/bridge/inno-hdmi.c | 4 ++++
+ include/drm/bridge/inno_hdmi.h     | 1 +
+ 2 files changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-index c7da6b02d7b6b281f328fb3016ea2f167f8da093..34bcee88170317a4796178452ab5d2e673daf1fd 100644
---- a/drivers/gpu/drm/bridge/Kconfig
-+++ b/drivers/gpu/drm/bridge/Kconfig
-@@ -105,6 +105,7 @@ config DRM_INNO_HDMI
- 	select DRM_DISPLAY_HDMI_HELPER
- 	select DRM_DISPLAY_HELPER
- 	select DRM_KMS_HELPER
-+	select REGMAP_MMIO
- 
- config DRM_ITE_IT6263
- 	tristate "ITE IT6263 LVDS/HDMI bridge"
 diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index a3824e23a46093494bad2c70a3b10e223bd18516..b1087f3e86a6a83335c8f59e0f0ff70498bb481b 100644
+index b1087f3e86a6a83335c8f59e0f0ff70498bb481b..556edb5282a780efd88c3fcf79e41d338ab87f64 100644
 --- a/drivers/gpu/drm/bridge/inno-hdmi.c
 +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -395,7 +395,7 @@ struct inno_hdmi {
- 	struct drm_bridge bridge;
- 	struct clk *pclk;
- 	struct clk *refclk;
--	void __iomem *regs;
-+	struct regmap *regmap;
- 	struct regmap *grf;
- 
- 	struct inno_hdmi_i2c *i2c;
-@@ -467,14 +467,25 @@ static int inno_hdmi_find_phy_config(struct inno_hdmi *hdmi,
- 	return -EINVAL;
- }
- 
-+static const struct regmap_config inno_hdmi_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+};
-+
- static inline u8 hdmi_readb(struct inno_hdmi *hdmi, u16 offset)
+@@ -881,6 +881,10 @@ static void inno_hdmi_bridge_atomic_disable(struct drm_bridge *bridge,
+ 					    struct drm_atomic_commit *state)
  {
--	return readl_relaxed(hdmi->regs + (offset) * 0x04);
-+	u32 val;
+ 	struct inno_hdmi *hdmi = bridge_to_inno_hdmi(bridge);
++	const struct inno_hdmi_plat_ops *plat_ops = hdmi->plat_data->ops;
 +
-+	if (regmap_read(hdmi->regmap, offset * 4, &val))
-+		return 0;
-+
-+	return val;
++	if (plat_ops && plat_ops->disable)
++		plat_ops->disable(hdmi->dev);
+ 
+ 	inno_hdmi_standby(hdmi);
  }
+diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
+index 507d5e999183ca02e7dcbe4ce7568acc21426a89..0864f0d8862a4325821a84db6d04f14011d9aa78 100644
+--- a/include/drm/bridge/inno_hdmi.h
++++ b/include/drm/bridge/inno_hdmi.h
+@@ -16,6 +16,7 @@ struct platform_device;
  
- static inline void hdmi_writeb(struct inno_hdmi *hdmi, u16 offset, u32 val)
- {
--	writel_relaxed(val, hdmi->regs + (offset) * 0x04);
-+	regmap_write(hdmi->regmap, offset * 4, val);
- }
+ struct inno_hdmi_plat_ops {
+ 	void (*enable)(struct device *pdev, struct drm_display_mode *mode);
++	void (*disable)(struct device *pdev);
+ };
  
- static inline void hdmi_modb(struct inno_hdmi *hdmi, u16 offset,
-@@ -1079,6 +1090,7 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
- {
- 	struct device *dev = &pdev->dev;
- 	struct inno_hdmi *hdmi;
-+	void __iomem *regs;
- 	int irq;
- 	int ret;
- 
-@@ -1094,9 +1106,24 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
- 	hdmi->dev = dev;
- 	hdmi->plat_data = plat_data;
- 
--	hdmi->regs = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(hdmi->regs))
--		return ERR_CAST(hdmi->regs);
-+	/*
-+	 * On platforms where the controller shares a register space with
-+	 * other blocks, the parent owns the regmap. Otherwise map our own
-+	 * resource.
-+	 */
-+	if (dev->parent)
-+		hdmi->regmap = dev_get_regmap(dev->parent, NULL);
-+
-+	if (!hdmi->regmap) {
-+		regs = devm_platform_ioremap_resource(pdev, 0);
-+		if (IS_ERR(regs))
-+			return ERR_CAST(regs);
-+
-+		hdmi->regmap = devm_regmap_init_mmio(dev, regs,
-+						     &inno_hdmi_regmap_config);
-+		if (IS_ERR(hdmi->regmap))
-+			return ERR_CAST(hdmi->regmap);
-+	}
- 
- 	hdmi->pclk = devm_clk_get_enabled(hdmi->dev, "pclk");
- 	if (IS_ERR(hdmi->pclk)) {
+ struct inno_hdmi_phy_config {
 
 -- 
 2.34.1
