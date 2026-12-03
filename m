@@ -2,72 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21A7606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 09:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468F6606A33C
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 12:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q8BvPKfg;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOkt1UCS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PSMf3QD2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyZ/Pd0q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:MIME-Version:
-	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bZ2s8gewCJn7Dwxz1WXfJxgbtsnEY5r8w8ITOEHU98s=; b=q8BvPKfgBnM42cyKxO4VLKN4R8
-	VxiiV6gJ3fnfBHQqRXa4SXmupxAxOY+ee/vSHodLNaBpUbyXfAuYor7rarVAbWtyUC4VpYUHrhi7g
-	vRlHXJUbXbSj8CPDeTHOzY5OW0Z5AYDr38dtxiudetu9LxQZHeH2ogNHhlR4xrOsD14AFuQRdAEDS
-	pDWdKj3pjBaddbq5HgmrNBDoy3yLC0iBVxzRgciPLz1a8KQ1Nb3NeozvaPwAuWCA4MQ4DvING7yHr
-	lTXJF6Lmr1djdZIbdoxwVE6PDVv7GAhO8n1vd/eBA017GkEo9BIX7SubJVQGVvi3RkwteSf0r5x33
-	b52mk6NA==;
+	bh=kqf15cnS0CvlseNT0A9FsFU+nZuuED7pXw+mwqWHEPo=; b=PSMf3QD2h8uOUvobE9dZL8V07R
+	7VzW/KSvWcbx7VV8LhgRU2JPLzaP4rDPQc1WMwjKFPtfI2zU+Qo9BDRneUoZ8aFbJDJG0+i5ZivhV
+	URZJYRIucz347HviBpyj5e6tJRNWqGCVn4qGMT+jx3P1gR8mIpn/hZqqKeHVJQ+IILvL9n/zAW1gz
+	0QVuDei54+VkpLBaGbRq97MtfMchRrMgruHP4HCJHN6g2Qd8IiP+xeKbb0RZawdnefvyhg6yhEkHO
+	Xyy2ctaGx0xfo607xrO/3EZhLi2htCR3xkj3r20TRwhdGX6Cwv4rzFDWZ/Z6J8HdC96ewMFjOhc5Q
+	FSohuTfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2rH-0000000DxAL-0FqN;
-	Thu, 03 Dec 2026 09:12:07 +0000
-Received: from m16.mail.163.com ([220.197.31.2])
+	id 1xZ5rl-0000000EZVi-1HoC;
+	Thu, 03 Dec 2026 12:24:49 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2rB-0000000Dx9H-2cyT;
-	Thu, 03 Dec 2026 09:12:04 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=u4rGscN/FD/7Y1lQBwXNORFOe2gGL88pRdp1Gw8+XV8=;
-	b=nOkt1UCSKsEUfXYYb+tSilIRsA8Z7ZhifNcNxuHawOY97pR6uICUtGWxsJoP2v
-	/ZTxY3GaAzFX7evHHRR7CCX9rTaHCBmfLoEcP9wGL4tNbTqZUs4HY7OtuBM6Et1b
-	O4dKQ4zcvTvKOAHY2MxsUVmQCo5ytdGy+yFp2YhI9h35Y=
-Message-ID: <31e7f688-fa8d-4aad-b7ed-d03a06758ac1@163.com>
-Date: Thu, 3 Dec 2026 17:11:12 +0800
+	id 1xZ5ri-0000000EZSp-3qO5
+	for linux-rockchip@lists.infradead.org;
+	Thu, 03 Dec 2026 12:24:48 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-385c497bf94so4769376eec.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 04:24:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796300686; x=1796905486; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=seGvA9TcMyUIpDfQMFDJ4t0lNLAt7vKjYrs1NfM3/4U=;
+        b=lyZ/Pd0qpsL9bqNgg9o47jhP+FGffCJikYkqlc7d9fKRExGXpYp9AKWg6GsqCf2oLb
+         UY/BrO6NwXlT6NRfYqgVES41IJQWlDxquWQoo5Tk9cmjnCPEykV3+187oc1AEadAM8gv
+         iHJ1nmRxa0A97ePDAcHJEzmWFPWERV1mn6TPNHKM9JKA5RxhV04MxuagTPxmSm1pSHXF
+         2oVjiqUEBfSC6KL4099zBqtwcuYto4mcOB7loJ640902g+MVx3E/vq5XV/gIGZlYOVVL
+         3L/mtSsUMDpaSdUBGJi3qHb3asxckhcgmdYfqHAdzxvPFVnYHzFJycqLdqBDYyOyrcVg
+         q0nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796300686; x=1796905486;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=seGvA9TcMyUIpDfQMFDJ4t0lNLAt7vKjYrs1NfM3/4U=;
+        b=mdsOsmB/8FlIzQM9vJa4TvdTZaaT2x147paVQz9Uh/h7HsukXlalS/pjpxLjWMAlwp
+         BPOf7XDW9s7NOTGi0ulS6HuhKO63Cy41CghsdJwyF50tWvMBOK1DuwR/SyNyMq7jj2it
+         vzIf5DYGdhaW+z0+pPgeWit2PSaNjtvadTzbwebDxnvEtCGU/vEsUjakyWbqvwPkTaQW
+         EU7bM86VemIm1PAXUATybvxKBc9hzrguE52vvGxNVfWUsij1tYjuo+kuxbeToF/AkHog
+         PXI0Zym7r98OtjYd3LgRR2gz8/tLwZ5GOt1MgL6kT4G0q42aN6/1e6IX8rl/fKslPCgK
+         RKJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiQsOWEyL0+Qey2J8dWlvL+TndcRELDL56iUPa2358NeOmrgmsjmr5LeSEYsTpwh1dqP5+avods9g3qiv5gA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9wWl+VS8wTMYsqFoDDxBVFzwyl8kndhi2fkejp4inf1z3mysiV
+	kZgoXBlMr55id6DsUhLbd7/N1pwAbGZfVq47poLaXBpfGc0i6nevKlYp
+X-Gm-Gg: AZFdTZe2L1Mgh8YsW/1oCtVSbd/w//dqG929Ynap/7A/+Re0nwtnzYI8P2zuGZuTeob
+	DVB+ZPUDE+LUmmKlZQWxU5LHOe/DmvoJXxs3yD3s+vNE4ycH71vxhbXi0MEgB/fn2a7V1qN8i/r
+	heSaFcL6s3FL5vd2ZrsvCfmnjdnmX1buKmR1C8jGgj8R/4X1qpfdJwuekclnjxijx54ZMrZOh4z
+	CkAZ6MJ+eHkvnpN6r8RKmdVDVhXcSxvjFMqRHwCeEmfN8YhXPQ3C0zqdZ4qkWY7VYFG7caTesXS
+	MQYdaGqCJzHPTZgLQ6PFBZqTvLi+akUDAAtnUj1C4TR7GbTRYeT6ak9/b5Vf8q6kz3AHpkka9s1
+	OTPqV0Wrh3nxPU2VpCVRG3N7XpOdo1RWwoXBAE8l0ueNRYuRcAeKUfGl/eoK/FLWjv8yNxksyh+
+	IXY3U09Nul7yIXUuBB9dxDedan10Vg2TLyhkAPPt+LaGrRTfl+YNwGPZdgmFVR+3uu2ApboAifB
+	IQOaD6nPaqJlkDcVQmKYn58AThNEdxcllRK8wSYgf9O15aYR5Zl6amKDo2PDDGAX0bq0Cjktb0B
+	c9zHiC6SgXsPEiHj6JjO3hsZh2YN63o45n1DyRD/lHwxm3RIxKZNq/vZzrYYAPgrfSjGWo3Lahc
+	=
+X-Received: by 2002:a05:7300:ce11:b0:381:a037:b060 with SMTP id 5a478bee46e88-3856e63b3dfmr44427406eec.9.1796300685606;
+        Thu, 03 Dec 2026 04:24:45 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm108777099eec.25.2026.12.03.04.24.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:24:45 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Ondrej Jirman <megi@xff.cz>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH 0/2] nvmem: rockchip-otp: Add support for the RV1106
+Date: Thu,  3 Dec 2026 12:24:10 +0000
+Message-ID: <20261203122416.682071-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] PCI: dw-rockchip: Enable async probe by default
-To: Robin Murphy <robin.murphy@arm.com>, Danilo Krummrich <dakr@kernel.org>
-References: <20260226101032.1042-1-linux.amoon@gmail.com>
- <177260693908.10259.13055467642416391434.b4-ty@kernel.org>
- <87bc37ee-234c-4568-b72e-955c130a6838@arm.com>
- <f7tfshf7riljjibuqge4ubfjmludubpyh3ppdf6lasurzdzbtj@sw4xxagfhnn3>
- <5d88fb5b-e771-4ea6-8d2c-c5cfd21e5860@arm.com>
- <qwanhqrpztzkudik5fmberhabnzaly7v53677dohqzj5nq4wi2@6ndpiubyxcbi>
- <DGZXF3LPSRK6.2QYN63QTKUQAX@kernel.org>
- <cp5uktfqdf6zs53qsye57ior2ikmssgevxxdtevkzpisaif22h@7mrxspkuibow>
- <DH09EDBW3X6T.2996UB1CFCAW2@kernel.org>
- <55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com>
- <DH0TM60TVX5D.20W4O1X696ALA@kernel.org>
- <6cfe4bda-036f-4bb9-8a08-ed75f61cae24@arm.com>
- <DH1QCLS89ADR.3H0XABP0GEFQT@kernel.org>
- <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
-Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
-X-CM-TRANSID: QCgvCgDHjJgwMhFrDOB1Jg--.21591S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKrWkGw43KF1fZFW7WrW7urg_yoWxGFWxpF
-	W5JayYvFZ8JrWxZr17tF4SvFyFyw4xAr45Wrn5JryUZas0yFnavrWxtay5uFyDur18Ga4j
-	vr1jga43uFyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZ0eLUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BK3W2sRMjLG8gAA3c
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_011203_284355_03C86A68 
-X-CRM114-Status: GOOD (  31.52  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261203_042446_959753_D1782B58 
+X-CRM114-Status: UNSURE (   9.69  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,130 +104,49 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiko Stuebner <heiko@sntech.de>, "Rafael J. Wysocki" <rafael@kernel.org>, linux-pci@vger.kernel.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, Niklas Cassel <cassel@kernel.org>, Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, linux-rockchip@lists.infradead.org, Shawn Lin <shawn.lin@rock-chips.com>, driver-core@lists.linux.dev, Manivannan Sadhasivam <mani@kernel.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, Grimmauld <grimmauld@grimmauld.de>, Bjorn Helgaas <bhelgaas@google.com>, linux-arm-kernel@lists.infradead.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CgpPbiAzLzE0LzI2IDAxOjM2LCBSb2JpbiBNdXJwaHkgd3JvdGU6Cj4gT24gMjAyNi0wMy0xMyAy
-OjM5IHBtLCBEYW5pbG8gS3J1bW1yaWNoIHdyb3RlOgo+PiBPbiBGcmkgTWFyIDEzLCAyMDI2IGF0
-IDI6MTUgUE0gQ0VULCBSb2JpbiBNdXJwaHkgd3JvdGU6Cj4+PiBPbiAyMDI2LTAzLTEyIDEyOjU5
-IHBtLCBEYW5pbG8gS3J1bW1yaWNoIHdyb3RlOgo+Pj4+IE9uIFRodSBNYXIgMTIsIDIwMjYgYXQg
-MTo0OCBQTSBDRVQsIFJvYmluIE11cnBoeSB3cm90ZToKPj4+Pj4gT24gMjAyNi0wMy0xMSA5OjA5
-IHBtLCBEYW5pbG8gS3J1bW1yaWNoIHdyb3RlOgo+Pj4+Pj4gwqDCoCBGcm9tIGEgZHJpdmVyLWNv
-cmUgcGVyc3BlY3RpdmUgSSB0aGluayB3ZSdyZSByYXRoZXIgbGltaXRlZCBvbiAKPj4+Pj4+IHdo
-YXQgd2UgY2FuIGRvOwo+Pj4+Pj4gd2UgYXJlIGFscmVhZHkgaW4gYXN5bmMgY29udGV4dCBhdCB0
-aGlzIHBvaW50IGFuZCBjYW4ndCBtYWdpY2FsbHkgCj4+Pj4+PiBnbyBiYWNrIHRvCj4+Pj4+PiBp
-bml0Y2FsbCBjb250ZXh0Lgo+Pj4+Pj4KPj4+Pj4+IFNvLCB0aGUgb25seSB0aGluZyBJIGNhbiB0
-aGluayBvZiBpcyB0byBraWNrIG9mZiB3b3JrIG9uIGEgCj4+Pj4+PiB3b3JrcXVldWUsIHdoaWNo
-IGluCj4+Pj4+PiB0aGUgZW5kIHdvdWxkIGJlIHRoZSBzYW1lIGFzIHRoZSBkZWZlcnJlZCBwcm9i
-ZSBoYW5kbGluZy4KPj4+Pj4KPj4+Pj4gSG1tLCBpbiBmYWN0LCBpc24ndCB0aGUgZGVmZXJyZWQg
-cHJvYmUgbWVjaGFuaXNtIGl0c2VsZiBhY3R1YWxseSBxdWl0ZQo+Pj4+PiBhcHByb3ByaWF0ZT8K
-Pj4+Pgo+Pj4+IFllcywgSSd2ZSBhbHNvIG1lbnRpb25lZCB0aGlzIGluIFsxXSwgaW5jbHVkaW5n
-IHRoZSBmYWN0IHRoYXQgaXQgCj4+Pj4gdGVjaG5pY2FsbHkKPj4+PiBldmVuIGNvbXBsaWVzIHdp
-dGggdGhlIGd1YXJhbnRlZXMgZ2l2ZW4gYnkgUFJPQkVfRk9SQ0VfU1lOQ0hST05PVVMuIAo+Pj4+
-IEkuZS4gdGhlCj4+Pj4gZG9jdW1lbnRhdGlvbiBzYXlzOgo+Pj4+Cj4+Pj4gwqDCoMKgwqBVc2Ug
-dGhpcyB0byBhbm5vdGF0ZSBkcml2ZXJzIHRoYXQgbmVlZCB0aGVpciBwcm9iZSByb3V0aW5lcyB0
-byBydW4KPj4+PiDCoMKgwqDCoHN5bmNocm9ub3VzbHkgd2l0aCBkcml2ZXIgYW5kIGRldmljZSBy
-ZWdpc3RyYXRpb24gKHdpdGggdGhlIAo+Pj4+IGV4Y2VwdGlvbiBvZgo+Pj4+IMKgwqDCoMKgLUVQ
-Uk9CRV9ERUZFUiBoYW5kbGluZyAtIHJlLXByb2JpbmcgYWx3YXlzIGVuZHMgdXAgYmVpbmcgZG9u
-ZQo+Pj4+IMKgwqDCoMKgYXN5bmNocm9ub3VzbHkpLgo+Pj4+Cj4+Pj4gSG93ZXZlciwgSSdtIHN0
-aWxsIG5vdCBzdXJlIGhvdyBJIGZlZWwgYWJvdXQgdGhpcywgc2luY2UgSSBjb25zaWRlciAKPj4+
-PiB0aGlzIHRvIGJlCj4+Pj4gbW9yZSBsaWtlIGEgd29ya2Fyb3VuZCB0aGF0IGp1c3QgbW92ZXMg
-dGhpbmdzIHRvIGEgIm1vcmUgYXBwcm9wcml0ZSIgCj4+Pj4gYXN5bmMKPj4+PiBjb250ZXh0Lgo+
-Pj4KPj4+IEkgZ3Vlc3MgdGhlIHVuZGVybHlpbmcgcHJvYmxlbSB0aGVyZSBpcyB0aGF0IHRoZXJl
-IGFyZSBhdCBsZWFzdCAzCj4+PiBkaWZmZXJlbnQgc2lnbmlmaWNhbnQgYXNwZWN0cyB0byB3aGF0
-ICJzeW5jaHJvbm91cyIgY2FuIG1lYW46Cj4+Pgo+Pj4gLSBsaXRlcmFsbHkgaW4gdGhlIGNvbnRl
-eHQgb3IgZGV2aWNlL2RyaXZlciByZWdpc3RyYXRpb24gYXMgZG9jdW1lbnRlZC4KPj4+IE9mZi1o
-YW5kIEknbSBub3QgcmVhbGx5IHN1cmUgd2hhdCB1c2VmdWwgcHJvcGVydHkgbWF5IGJlICpzcGVj
-aWZpYyogdG8KPj4+IHRob3NlIGNvbmRpdGlvbnMgdGhhdCBhIGRyaXZlciBtaWdodCByZWx5IG9u
-LCBvdGhlciB0aGFuIGZvcgo+Pj4gc3VwZXItc3BlY2lhbCBjYXNlcyBsaWtlIHBsYXRmb3JtX2Ry
-aXZlcl9wcm9iZSgpLgo+Pgo+PiBJJ20gbm90IHdvcnJpZWQgYWJvdXQgdGhpcyBvbmUsIGFzIGl0
-IGlzIGFscmVhZHkgc3BlY2lhbCBieSBub3QgYmVpbmcgCj4+IGNvbXBhdGlibGUKPj4gd2l0aCBk
-ZWZlcnJlZCBwcm9iZS4gSS5lLiB0aGUgY2FsbGVyIGFscmVhZHkgaGFzIHRvIHByb21pc2UgdGhh
-dCB0aGUKPj4gY29ycmVzcG9uZGluZyBwcm9iZSgpIGNhbGwgd2lsbCBuZXZlciByZXR1cm4gLUVQ
-Uk9CRV9ERUZFUi4KPj4KPj4gVGhpcyBpcyBhIG11Y2ggbW9yZSBlcnJvciBwcm9uZSByZXF1aXJl
-bWVudCB0aGFuIGp1c3QgImRvbid0IGNhbGwgdGhpcyAKPj4gZnJvbQo+PiBhc3luYyIgYWxyZWFk
-eS4KPj4KPj4+IC0gc2VyaWFsaXNlZCwgaS5lLiBwcm9iZXMgb2YgbXVsdGlwbGUgZGV2aWNlcyB3
-b24ndCBoYXBwZW4gY29uY3VycmVudGx5Cj4+PiBvbiBtdWx0aXBsZSB0aHJlYWRzLiBUaGlzIGlz
-IHByb2JhYmx5IHRoZSBvbmUgaGlkaW5nIHRoZSBtb3N0IGRyaXZlcgo+Pj4gYnVncywgZS5nLiBp
-bnRlcm5hbCBzaGFyZWQvZ2xvYmFsIHN0YXRlIHdpdGhvdXQgc3VmZmljaWVudAo+Pj4gc3luY2hy
-b25pc2F0aW9uLiBJIGd1ZXNzIHRoaXMgZmFsbHMgb3V0IGFzIGEgc2lkZS1lZmZlY3Qgb2YgdGhl
-IGZpcnN0Cj4+PiBjb25kaXRpb24sIGJ1dCBBRkFJQ1MgaXQgKmNhbiogYWxzbyBzdGlsbCBwcm92
-aWRlZCBieSBkZWZlcnJlZCBwcm9iZQo+Pj4gKGdpdmVuIHRoYXQgaXQncyBhIHNpbmdsZSB3b3Jr
-IGl0ZW0gaXRlcmF0aW5nIGEgbGlzdCBvbmUtYnktb25lKQo+Pj4KPj4+IC0gaW4gc29tZSByZWd1
-bGFyIHRocmVhZCBjb250ZXh0IHRoYXQgaXNuJ3QgbGlhYmxlIHRvIGhhdmUgaXNzdWVzCj4+PiBz
-eW5jaHJvbmlzaW5nIGFnYWluc3Qgb3RoZXIgYXN5bmNfZnVuYyB3b3JrZXJzIChpLmUuIHRoZSBy
-ZXF1ZXN0X21vZHVsZQo+Pj4gY2FzZSkuIEFnYWluLCBkZWZlcnJlZCBjYW4ndCBoYXZlIGEgcHJv
-YmxlbSBoZXJlLCBvciBpdCB3b3VsZG4ndCBoYXZlCj4+PiB3b3JrZWQgcHJvcGVybHkgaW4gZ2Vu
-ZXJhbCBmb3IgdGhlIGxhc3QgZGVjYWRlLgo+Pj4KPj4+IFNvIGl0J3Mgbm90IHRoYXQgd2UnZCBi
-ZSByZWx5aW5nIG9uIHNvbWUgZHViaW91cyAiZGVmZXJyZWQgaXMgYWx3YXlzCj4+PiBzeW5jaHJv
-bm91cyIgYXNzdW1wdGlvbiAtIEFGQUlDUyBkZWZlcnJlZCAqY2FuKiBsYXVuY2ggYXN5bmMgaWYg
-dGhlCj4+PiBkcml2ZXIgcGVybWl0cyBpdCAtIG1vcmUganVzdCByYXRpZnlpbmcgdGhhdCBkZWZl
-cnJlZCBpcyBzdGlsbCBhYmxlIHRvCj4+PiBlZmZlY3RpdmVseSBob25vdXIgYWxsIHRoZSB1c2Vm
-dWwgcHJvcGVydGllcyBvZiBQUk9CRV9GT1JDRV9TWU5DSFJPTk9VUwo+Pj4gb3RoZXIgdGhhbiAi
-ZHVyaW5nIHJlZ2lzdHJhdGlvbiBvZiB0aGUgdGhpbmciLgo+Pgo+PiBZZXMsIGFuZCBhcyBtZW50
-aW9uZWQgYWJvdmUsIEVQUk9CRV9ERUZFUiBoYXMgYWx3YXlzIGJlZW4gYSB2YWxpZCBwYXRoIAo+
-PiBmb3IKPj4gUFJPQkVfRk9SQ0VfU1lOQ0hST05PVVMsIHdoaWNoIGlzIHdoeSBJIGJyb3VnaHQg
-aXQgdXAgYXMgYSBhIAo+PiB3b3JrYXJvdW5kIGluIHRoZQo+PiBmaXJzdCBwbGFjZS4KPj4KPj4g
-KFRoZSByZWFzb24gd2h5IEkgc3RpbGwgc2F5ICJ3b3JrYXJvdW5kIiBpcyBiZWNhdXNlIG5vdGhp
-bmcgYWN0dWFsbHkgCj4+IG5lZWRzIHRvIGJlCj4+IGRlZmVycmVkLikKPj4KPj4gQW55d2F5cywg
-YXMgSSBtZW50aW9uZWQuLi4KPj4KPj4+PiBPbiB0aGUgb3RoZXIgaGFuZCwgZXZlbnR1YWxseSB3
-ZSB3YW50IGV2ZXJ5dGhpbmcgdG8gd29yayB3aXRoCj4+Pj4gUFJPQkVfUFJFRkVSX0FTWU5DSFJP
-Tk9VUywgc28gbWF5YmUgaXQncyBhbHNvIGdvb2QgZW5vdWdoIGZvciB0aGUgCj4+Pj4gdGltZSBi
-ZWluZy4KPj4KPj4gLi4ucGx1cyB0aGVyZSBhcmUgbm90IGEgbG90IG9mIFBST0JFX0ZPUkNFX1NZ
-TkNIUk9OT1VTIGxlZnQgYW55d2F5cy4KPj4KPj4gRG8geW91IHdhbnQgdG8gc2VuZCBhIHBhdGNo
-Pwo+IAo+IFN1cmUsIEkganVzdCB3YW50ZWQgdG8gY2hlY2sgdGhhdCB5b3UgZGlkbid0IHNlZSBh
-bnl0aGluZyBvYnZpb3VzbHkgCj4gd3Jvbmcgd2l0aCBteSByZWFzb25pbmctYnktaW5zcGVjdGlv
-biAtIGlmIHlvdSdyZSBzdWZmaWNpZW50bHkgaGFwcHkgCj4gdGhlbiBJJ2xsIHdyaXRlIHRoaXMg
-dXAgYXMgYSBwcm9wZXIgY29tbWl0IG1lc3NhZ2UgYW5kIHBvc3QgdGhlIHBhdGNoIAo+IChsaWtl
-bHkgb24gTW9uZGF5IG5vdykgc28gd2UgY2FuIGFsbCBuaXQtcGljayB0aGUgZGV0YWlscyA6KQo+
-IAoKCkhpIFJvYmluLCBEYW5pbG8sIERtaXRyeSwKCkkgaGF2ZSB0aGUgZXhhY3QgYXN5bmMtcHJv
-YmUtdnMtcGh5bGliIGNhc2Ugb24gdGhlIENpeCBTa3kxIFNvQzogdGhlIApQQ0llIGNvbnRyb2xs
-ZXIgKHBjaS1za3kxLmMpIHNldHMgUFJPQkVfUFJFRkVSX0FTWU5DSFJPTk9VUywgYW5kIHByb2Jp
-bmcgCmEgUmVhbHRlayBSVEw4MTI2QSBOSUMgYmVoaW5kIGl0IGhpdHMgV0FSTl9PTl9PTkNFKHdh
-aXQgJiYgCmN1cnJlbnRfaXNfYXN5bmMoKSkgaW4gX19yZXF1ZXN0X21vZHVsZSgpLCByZWFjaGVk
-IGZyb20gCnBoeV9kZXZpY2VfY3JlYXRlKCkgLT4gcGh5X3JlcXVlc3RfZHJpdmVyX21vZHVsZSgp
-LiAgU28gSSB0ZXN0ZWQgdGhlIApkZWZlcnJlZC1wcm9iZSBpZGVhIGZyb20gWzFdLgoKQXMgcG9z
-dGVkLCBpdCBkb2Vzbid0IGFjdHVhbGx5IHdvcms6IHRoZSBjaGlsZCBkZXZpY2UgaXMgc2lsZW50
-bHkgCmRyb3BwZWQg4oCUIG5ldmVyIHByb2JlZCBhbmQgbmV2ZXIgcXVldWVkLiAgZHJpdmVyX2Rl
-ZmVycmVkX3Byb2JlX2FkZCgpIApiYWlscyBvdXQgaW1tZWRpYXRlbHkgd2hlbiBkZXZfY2FuX21h
-dGNoKCkgaXMgZmFsc2UsIGFuZCBpbiB0aGlzIHBhdGggCnRoYXQgZmxhZyBpcyBvbmx5IHNldCBs
-YXRlciBpbiBfX2RyaXZlcl9wcm9iZV9kZXZpY2UoKSwgd2hpY2ggdGhlIGVhcmx5IApyZXR1cm4g
-aW4gX19kZXZpY2VfYXR0YWNoX2RyaXZlcigpIG5ldmVyIHJlYWNoZXMuICBUaGUgZGV2aWNlIGVu
-ZHMgdXAgCm5laXRoZXIgYm91bmQgbm9yIG9uIHRoZSBkZWZlcnJlZCBsaXN0LgoKVGhlIG9uZS1s
-aW5lIGZpeCBpcyB0byBzZXQgdGhlIGZsYWcgZmlyc3Q6CgogICAgICAgICBpZiAoIWFzeW5jX2Fs
-bG93ZWQgJiYgY3VycmVudF9pc19hc3luYygpKSB7CiAgICAgICAgICAgICAgICAgZGV2X3NldF9j
-YW5fbWF0Y2goZGV2KTsKICAgICAgICAgICAgICAgICBkcml2ZXJfZGVmZXJyZWRfcHJvYmVfYWRk
-KGRldik7CiAgICAgICAgICAgICAgICAgcmV0dXJuIDA7CiAgICAgICAgIH0KCldpdGggdGhhdCwg
-b24gU2t5MSAodHdvIFJUTDgxMjZBIE5JQ3MpIGJvdGggTklDcyBiaW5kIGFuZCBsaW5rIHVwLCB0
-aGUKX19yZXF1ZXN0X21vZHVsZSgpIFdBUk4gaXMgZ29uZSwgYW5kIGJvb3QgdGltZSBpcyB1bmNo
-YW5nZWQgKGJvdGggTklDcyAKdXAgYXQgMi4xM3MgLyAyLjE1cywgdnMgMi4yMnMgLyAyLjQ0cyB3
-aXRoIHRoZSBXQVJOIGluIHRoZSBiYXNlbGluZSkuCgpEbWl0cnksIHRoaXMgcmVzcGVjdHMgdGhl
-IHByaW5jaXBsZSB5b3UgcmFpc2VkOiBhIGRyaXZlcidzIHByb2JlIHR5cGUgaXMKaXRzIG93biBw
-cm9wZXJ0eSwgbm90IHRoZSBwYXJlbnQncyDigJQgdGhlIGRlZmVyIG1ha2VzIHRoZSBkcml2ZXIg
-Y29yZSAKaG9ub3IgYSBzeW5jaHJvbm91cyBjaGlsZCBldmVuIHdoZW4gdGhlIHBhcmVudCBwcm9i
-ZXMgYXN5bmNocm9ub3VzbHkuIApEZWZlcnJlZCByZXByb2JpbmcgaXMgYWxyZWFkeSB0aGUgZG9j
-dW1lbnRlZCBleGNlcHRpb24gdG8gClBST0JFX0ZPUkNFX1NZTkNIUk9OT1VTJ3Mgc3luY2hyb25v
-dXMtcmVnaXN0cmF0aW9uIGd1YXJhbnRlZS4gIFRoZSAKc2VwYXJhdGUgcXVlc3Rpb24gb2Ygd2h5
-IFBDSSBkb2VzIGluaXRpYWwgcHJvYmluZyBkaWZmZXJlbnRseSBmcm9tIGV2ZXJ5IApvdGhlciBi
-dXMgaXMgYSBkZWVwZXIgaXNzdWUsIGJ1dCB0aGlzIHBhdGNoIGlzIHRoZSBnZW5lcmFsIGRyaXZl
-ci1jb3JlIApmaXggZm9yIHRoZSBjaGlsZC1jb250ZXh0IHByb2JsZW0uCgpSb2JpbiwgeW91IG1l
-bnRpb25lZCBbMl0gd3JpdGluZyB0aGlzIHVwIGFzIGEgcHJvcGVyIHBhdGNoIOKAlCBkbyB5b3Ug
-CnN0aWxsIHdhbnQgdG8gc2VuZCBpdCB5b3Vyc2VsZiwgb3Igd291bGQgeW91IGxpa2UgbWUgdG8g
-cG9zdCBpdD8gIEVpdGhlciAKd2F5IEkgY2FuIHByb3ZpZGUgYSBUZXN0ZWQtYnkgKFNreTEgLyBS
-VEw4MTI2QSkgYW5kIHRoZSAKZGV2X3NldF9jYW5fbWF0Y2goKSBkZWx0YS4KClsxXSAKaHR0cHM6
-Ly9sb3JlLmtlcm5lbC5vcmcvZHJpdmVyLWNvcmUvNTVjMjgyMTgtMTYzOC00YjkwLWE5Y2QtYTE3
-N2ZiNWFiY2I2QGFybS5jb20vClsyXSAKaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvZHJpdmVyLWNv
-cmUvNGY5ZmRmYzktZjJhZC00OWIxLWE2YjktYWU2NGFhYTQ3Y2ZkQGFybS5jb20vCgpUaGFua3Ms
-CkhhbnMKCgoKCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJh
-ZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51
-eC1yb2NrY2hpcAo=
+The RV1106, and the RV1103 which shares its blocks, has the RK3568's
+OTP controller behind six clocks and six resets. These two patches add
+the compatible to the binding and its data to the driver; the device
+tree node can come with the RV1106/RV1103 dtsi, which is under review
+(Simon Glass's series).
+
+Tested on a Luckfox Pico Plus (RV1103) on 7.3.7 with an out-of-tree
+RV1103 device tree that has the node as in the binding: the OTP's 0x80
+bytes read the same as with the vendor's clock and reset names, the
+board's dtb validates against the binding, and dt_binding_check passes.
+
+The driver data matches Rockchip's own driver for the RV1106 (size,
+read routine, clocks); Ondrej Jirman's port of it to 6.x was the start.
+Written with the help of an AI assistant (Claude), as each patch's
+Assisted-by says: the binding's rules and the commit messages, from our
+out-of-tree patch; reviewed, built and tested on the board by me.
+
+Weihong Guan (2):
+  dt-bindings: nvmem: rockchip,otp: Add RV1106
+  nvmem: rockchip-otp: Add support for RV1106
+
+ .../bindings/nvmem/rockchip,otp.yaml          | 38 +++++++++++++++++--
+ drivers/nvmem/rockchip-otp.c                  | 16 ++++++++
+ 2 files changed, 50 insertions(+), 4 deletions(-)
+
+
+base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
+-- 
+2.47.3
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
