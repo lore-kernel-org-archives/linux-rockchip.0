@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809BE606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C51606A322
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUV8HR5Y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IwP9ET71
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4cHwLPzM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UEZGi+5i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,77 +14,77 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=L0UHqBkwftiW1Z/v2UTIEA/257j71PHhfRQhcmdx9AA=; b=LUV8HR5YxvXgMvr/q5y+7ScOId
-	hBG3n3rxfK//WUX+3XuYQWcgClDf0f0UWv9mFpEwPcPKu+k4cpzYf6fcSHwvfEJAi27y1jjmRuZjm
-	Fudg74dVv4qfxSvYB6jW9C/deSvqA67+Z4vLeDVq3WHQt/rQGK2Uad39pG4TXKN+qPQ4mQpv6Y2zT
-	2aL6a44ON0DUyaU3Uef8y7jmfyAmm2lNxHxPSlivu5f3xcEMANwY+K1b2Lwn49YODe5kJjwJAJz1g
-	z1mDXjb+/M3+7DmrCqVvZku78cPxhuwFc4YDQYvej58PR65D2tn4NEDTx+3B2ZaTBWr32fYJKBln+
-	/ed1apoQ==;
+	bh=c6g23NMfXkvUKpou1318kVXOn7+yH7m5T36jWzPIJAA=; b=4cHwLPzMbzlLVT/TbZqzXTFRSx
+	Ls2YiF6qUKEBsfJplr3d8ihV/tk2kBj18/EqawyF7Hf8wNBOeqW9ELv2LK3FpwbKOQTEStfRX9jY8
+	AhtFhDY4DRPstTcCQk4sjdCtzCwvyQvcBOVtkmsPEwsVmQrqYxLJaf0JQzYpW/P/PkiqywvvHOSLG
+	dYv1YLpNaHyVGMAHWER0AHuDuLt3oxm4/5cFJnPzW/xAyG0OF+IGcN/1RpCJtk5beHn0lpgjYWl7y
+	UHhqJngJpA+z9N8blmomQiTeawW37bPocnlDzaT2j4XzOcOKVzhIw3+WNrrEao8rljs88GBsDEGZ+
+	ELjicXxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAQF-0000000FPj2-3YU5;
-	Thu, 03 Dec 2026 17:16:43 +0000
-Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAQC-0000000FPfP-0YzP
-	for linux-rockchip@lists.infradead.org;
+	id 1xZAQD-0000000FPgq-2XRo;
 	Thu, 03 Dec 2026 17:16:41 +0000
-Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-386a65fca25so14569468eec.0
-        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 09:16:37 -0800 (PST)
+Received: from mail-dy1-x1347.google.com ([2607:f8b0:4864:20::1347])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZAQ9-0000000FPf5-2R6u
+	for linux-rockchip@lists.infradead.org;
+	Thu, 03 Dec 2026 17:16:40 +0000
+Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-341eff9e381so21789009eec.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 09:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318197; x=1796922997; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796318195; x=1796922995; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=99oTDeLGAhqTVXE1m30lk1oKomPMmxSsXT0iWa8Ivzs=;
-        b=IwP9ET71nRtjNT+lkBvOTmwrwgL/ISADV0ldYIlIHQuUUSmCBM3p2P3EH+DewtlGZ/
-         nTCN883RjZuJE7wMAWWTkMcfZlTwcXRkyhUx9wgznrk4/foTFkCTImw6kONB0vkJD35w
-         gtIrjKbvXL+vE1L03QfdTYdKip4DafgAHVHPzK7BmS5QLdD2K0XiAcJXY2t4oecCuykG
-         2WpPWXk4SUR4drCUC9E8HLiCwFNEj02PFzN0svqqoq69Z6fhrMFy4nWiW4aGUeWythUe
-         PWwcyfwyvUG8hCSb+tahYlJ9jqgEJjbbuZYOfPN2RNKB8Vt5pTjwPnz+HJuHxADBRrSE
-         NUug==
+        bh=A2hHHPneY8iXmPjjs4xZU09h2Xm4dVl2EcBJQptlGgQ=;
+        b=UEZGi+5ifMGWOefSg4gjtwXYmcqdioFkx/IQBvsQv7JeWqMhz3extTcy15pRKjhyqu
+         yfKQ6IgMOKttsW8fZvSZgWltRI23QgMB+gNWSUrQ97AjDhj91xDE2BJR1e0KN3HhNeIH
+         8th11pgQ6MJb3TmwE5RkOGBypbvyO1kXp5zitWrh2JKLnSNLGxGwRG9V7g5TDnwaaY5B
+         2xGB5LDxSqfoQarDtH3S7/+Q6FjmkDT7b7M37uBZsCSRFrypOtzCVXjU7q6wnmueImcr
+         KVXR5kkIvTyQztznFfaG6dZejnJy7zIbqY9+1V3d68J07J5Wx5VqXN5eN2YWGC0Jic5w
+         947A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318197; x=1796922997;
+        d=1e100.net; s=20260707; t=1796318195; x=1796922995;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=99oTDeLGAhqTVXE1m30lk1oKomPMmxSsXT0iWa8Ivzs=;
-        b=dXDNXqQo/AM6kg2JGgx3Zn4uSu9hl3MF5v8Hekmn4lLq+WZpHhzd0LySUf1K19PYnM
-         kKkqxIBHvr32Rd2Mb0hl7BgFpfHxJSVwQlI8YUIYhAGiqycvTowrEzfN6JOglthS3RId
-         MU8SsspPNlast/7N8yigSfB3wBzf1Emo1eaMz51xxbmSLrIFjxWDNGlIOKveMmiyKP3+
-         ldGZI3jdfN8dzyGzWbkNHEO4ilCtPB+C9qvutXkh5a5KaniXb/UqgWXd05C37Fbgynfs
-         EutlkE0AZEwcNq8x4hjZMKao+LqXXvh++bO7QBpZPPPdWME2/D0cAkumAcylUU5Zdzm+
-         /Kkg==
-X-Forwarded-Encrypted: i=1; AL+hErE3IQcP0GupeLLYWIiAj1AB78FJ6Y8ZxA0fpD3MITr2XtxXFmVtHPwRcx/E01NNdN8mlkMxEMdHJiy/H+zx0A==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+RL4N6qDiXd0x88VOVRLTVXws56LnZXqTFNimPRxlijjRUu9Ae
-	6NXkmYFOJSzTm3NiFs4QFo6FEQsIvuR4zyABPqMt9DBmj0k54W2ztlQ9Vift9vwZinDLd5i+bX0
-	GcxywLjnrJA==
-X-Received: from dycib13.prod.google.com ([2002:a05:7301:d60d:b0:387:c8d:1ab6])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7c08:b0:384:3123:a0cb
- with SMTP id 5a478bee46e88-3856ff5b880mr66669854eec.27.1796318196627; Thu, 03
- Dec 2026 09:16:36 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:15:45 -0800
+        bh=A2hHHPneY8iXmPjjs4xZU09h2Xm4dVl2EcBJQptlGgQ=;
+        b=oAQv+zoqZJ245stOnKSWelXvhXizOvYG2rfHMBN6RnjLvnxqFtcJGrCxPc6DKZ09TM
+         MN+qF5u7aWDFb/Ak/9Zckb3tCsd2gPpPyJAFepwfXHjVx86eI5Tr/8hX+WXH4X2LIv1F
+         lLYzY1fMoTubOzf8prH3MtLSJt/Ny3trctAlHJ/ukabR+4FmpawhxuYnz+EK3XgVzyQs
+         YEK7ykUiKoAP00lYTNx1NTT0p9iL5alas/GgUacKsuoHoov6zRlk22lcz2lmR+btQflh
+         hmRDpCNvF3AuA93UlFu1XYOfxsIdvMhJp09hEd22ResYxY/vjpJyRvnDlQFLddA56EEB
+         w8MA==
+X-Forwarded-Encrypted: i=1; AL+hErHjilwKiXVlTD9OLkEUtePBdOstfo22Zr1NqmtaXBrKMddUw1+pUvN99HeJQqp0YZwhrcEgyypp98UJcDmJXg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/reKx0Ac/vAc395pcY8X8HpWJFuxFv2xdXhdH1bo8zqd/PwDT2
+	QHd6YOSXJOE1r4Epj2dmtEavy1V2ztBMtivRIOGLFpK2wtND/5VLq0XEr5BaEaLhug4wT7eWOQB
+	SHqiiHXC78w==
+X-Received: from dykf2.prod.google.com ([2002:a05:7300:6902:b0:387:4d44:7a5b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d086:b0:387:4455:b38b
+ with SMTP id 5a478bee46e88-3874455b988mr2307365eec.24.1796318194500; Thu, 03
+ Dec 2026 09:16:34 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:44 -0800
 In-Reply-To: <20261203171549.438355-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203171549.438355-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171549.438355-4-irogers@google.com>
-Subject: [PATCH 3/5] media: rkisp1: Set .owner = THIS_MODULE in v4l2_file_operations
+Message-ID: <20261203171549.438355-3-irogers@google.com>
+Subject: [PATCH 2/5] media: rockchip: rkcif: Set .owner = THIS_MODULE in v4l2_file_operations
 From: Ian Rogers <irogers@google.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
 	Sakari Ailus <sakari.ailus@linux.intel.com>, 
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Dafna Hirschfeld <dafna@fastmail.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Jacob Chen <jacob2.chen@rock-chips.com>, Eddie Cai <eddie.cai.linux@gmail.com>, 
-	Allon Huang <allon.huang@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>, 
-	Yichong Zhong <zyc@rock-chips.com>, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
+	Mehdi Djait <mehdi.djait@linux.intel.com>, Michael Riesch <michael.riesch@collabora.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Gerald Loacker <gerald.loacker@wolfvision.net>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_091640_178251_7D45E530 
-X-CRM114-Status: GOOD (  12.86  )
+X-CRM114-CacheID: sfid-20261203_091637_626186_370838FD 
+X-CRM114-Status: GOOD (  10.87  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,60 +113,27 @@ When .owner is omitted in a const struct v4l2_file_operations,
 vdev->cdev->owner is NULL and the driver module is not reference counted
 on open().
 
-Set .owner = THIS_MODULE in rkisp1_fops, rkisp1_params_fops, and
-rkisp1_stats_fops, found with Clang's require_explicit_initialization
-attribute.
+Set .owner = THIS_MODULE in rkcif_stream_file_ops, found with Clang's
+require_explicit_initialization attribute.
 
-Fixes: 56e3b29f9f6b ("media: staging: rkisp1: add streaming paths")
-Fixes: bae1155cf579 ("media: staging: rkisp1: add output device for parameters")
-Fixes: 9a28dbd65a88 ("media: staging: rkisp1: add capture device for statistics")
+Fixes: 501802e2ad51 ("media: rockchip: rkcif: add abstraction for dma blocks")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c | 1 +
- drivers/media/platform/rockchip/rkisp1/rkisp1-params.c  | 3 ++-
- drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c   | 3 ++-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ drivers/media/platform/rockchip/rkcif/rkcif-stream.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-index 20d88865081c..29a1f99046f0 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-@@ -1503,6 +1503,7 @@ static const struct v4l2_file_operations rkisp1_fops = {
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+index 3130d420ad55..329c38d284f1 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+@@ -506,6 +506,7 @@ static const struct v4l2_file_operations rkcif_stream_file_ops = {
  	.unlocked_ioctl = video_ioctl2,
  	.poll = vb2_fop_poll,
  	.mmap = vb2_fop_mmap,
 +	.owner = THIS_MODULE,
  };
  
- static void rkisp1_unregister_capture(struct rkisp1_capture *cap)
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-index 042b759eba62..034470afadfd 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-@@ -2806,7 +2806,8 @@ static const struct v4l2_file_operations rkisp1_params_fops = {
- 	.unlocked_ioctl = video_ioctl2,
- 	.poll = vb2_fop_poll,
- 	.open = v4l2_fh_open,
--	.release = vb2_fop_release
-+	.release = vb2_fop_release,
-+	.owner = THIS_MODULE,
- };
- 
- static int rkisp1_params_init_vb2_queue(struct vb2_queue *q,
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-index d5fdb8f82dc7..02dc144152e5 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-@@ -85,7 +85,8 @@ static const struct v4l2_file_operations rkisp1_stats_fops = {
- 	.unlocked_ioctl = video_ioctl2,
- 	.poll = vb2_fop_poll,
- 	.open = v4l2_fh_open,
--	.release = vb2_fop_release
-+	.release = vb2_fop_release,
-+	.owner = THIS_MODULE,
- };
- 
- static int rkisp1_stats_vb2_queue_setup(struct vb2_queue *vq,
+ static int rkcif_stream_init_vb2_queue(struct vb2_queue *q,
 -- 
 2.56.1.839.g22a8290db9-goog
 
