@@ -2,105 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73D8606A330
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 05:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06BC606A336
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 05:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AX7VhpxB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z3nlxIjt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJlqyJ7+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sjvvFnR6xP9goZcM5kplktyKC0pQFP3LrvkNjjG4HP4=; b=AX7VhpxBkxtVQlw+pg7jxwEPoS
-	9fL+4cAmPubTZ/giDq0jCZtPNk9HORdD5fK2x7/DwAQOK5PNGAHpGtLY11Kv6mUNFSlq8IMk3EG0e
-	pN9aHy4jmnSzuXNW3d5siYu2YPIpf6UaEyejMTlx7VlKNaecEJMye8Q9vwmWtgnQw55Pd0HUtS4Aq
-	1EOaDiSiOoP7o/tOHmeX8RwsuGvguCju9ajD7lGkYS0B6Eq5HUL15q4mPRgWyL2jGhI9E4YaTLoFU
-	YVroWULKDmyzcB82HuG7r2nwpciV4F3QW05lEHrucn6fcqsjXnzdF/bd92pIvU9h7eCjjfYgbzCID
-	aa9WxqhQ==;
+	bh=yBteN449IsItATwLqDLA2MPRpH9xfoYt1dU4wfdh9xc=; b=Z3nlxIjt1YQHmof75SSKfKK4/c
+	rAZHlE8sDY10feEHOc+dyaix2zq8DTTKdTMFIDu4EbLL0KJIt0jq6vMQuyoKpHfFgA4ivBocngKoc
+	Nm6LPg4bqpwnz2HNPeXcIrSlPLVO3SmbOy9Oc4F7gjQfrltAm68kJGeuf09wrWLucjytE/CEzv0f2
+	b50KvJ/UqQF7TggWUPOwIuxZuA5BrtDxLTsXYcbCKzebtkLv16+mdOungfhYA8A+U0pBlB8gOE/Hm
+	aWDCXu4CYixDt6lSGB66NNnrWL1KGwv/ytEG755N76+8XEkaLxHafPgs6EIJ2T0TE1/CX3zfnDuAq
+	QrlZ+Tqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzH2-0000000Da2k-1I7x;
-	Thu, 03 Dec 2026 05:22:28 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYzTE-0000000DbX1-1N8X;
+	Thu, 03 Dec 2026 05:35:04 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzH0-0000000Da2A-2Vcs;
-	Thu, 03 Dec 2026 05:22:26 +0000
+	id 1xYzTD-0000000DbWV-1JDW
+	for linux-rockchip@lists.infradead.org;
+	Thu, 03 Dec 2026 05:35:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 57BEE41FA4;
-	Thu,  3 Dec 2026 05:22:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BBD674337F;
+	Thu,  3 Dec 2026 05:35:02 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796275345;
-	b=J4HrahTlC7bcveQ3N4nzurVWifxbFFOkwd/z79+7xCDb+W3JllBDlXDjvOSqTPW3UQBM
-	 51CaYZpP2bXBUfb0FD2j67zsuQO1wVd0l2HUNpVJC5VLrWrVD6bz4GYjhQFRZrpEHpFpf
-	 y5Cm2kihLyQJEEDGapUoXuSQP+aOQc8iSvvsrogBVFdcWvyvDE5S4PShqs9kFkdExCrMl
-	 T68IQZndZJ5zw7lX7r84w8gAHqEwtGzpcdMDBIINepY8dgUbdwskNe12ROBklZn3HmEJw
-	 lAEDjY1DQoSF/C+JAvex+uc3DzlA1ZRAwGk5ZQh9SK1HhYvqpxH2hLrnadcrLVuC5rQ==
+	t=1796276102;
+	b=KyWePGXS+6sYOtuhpEkWbNjjZRFECAC1ys/GVye+PEYVkA16S/iKQ6mEBCoPlcm1yvB/
+	 Tp0OLwVynhcfMZoOT0mVtty3bWobkr3D1v5si8jTzIid8fWOQZlFDUy3P1JvyrP/yH+9j
+	 sSozNYMrWWNsyay/VxgZbw6rR9UqqbWf0a+sCrzuelnNABDav4ivQMg3Ye73Fiq+xjes2
+	 dtkSZZkvK7ISftw13sMP3WSzsfLUlM77VO+1VYpp6PY73cSPgSmS1UZXWQ2SbVS1nzGlx
+	 iE407jB6o9EomGB7xQ+4u9Da8SHHf4QR5WaV/YwPQCmRkF567kw5JGKsdKHVSG1JZsA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796275345;
+	c=relaxed/relaxed; t=1796276102;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
-	b=L3fZAhMD9kwUoSUi6+TAkpeif0LAa6grbcHnrXI6Q9IkHY7/MMYtLqT+O077wqPi9Agb
-	 +aaNqlkhNE+6z5uEYYZ1M0UHEsxHuFDphLkcDOOmisipGNlMPXpst2cGg2lD+hn9dXY+0
-	 eWHILKuC5f1oz4lzUozkjHyTDUyPftimabiZ6D5Qtq96xsuz9ZDF38au5nW1Iav1cKSSl
-	 Ke3LHPvKnAmhmuwo7sGO0gFoM1uvl0pakzsqSPe065NrRbNR4q5hMUkx35Ccbu951ihDt
-	 3hRkkM1oJpWBKLp4MzzETdlKXDDhy3bwxyrKU/VoqiWCxEBOifJCAmYaUGEZ7Xpe0Yg==
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=PmirouzODEyle04u/6mhybJIEqqIX3A/kkGpsilWBcdYl8zQ9GWwsdYDtehkU/uRHlHC
+	 EyMbBFJV9zZ3n5LEptPjhKEBv6sdcqDogEuyd9v6IqSPe0tjZlxYZsxZ68/tAeiSZkZDq
+	 XBjzIBXKzC6bSx1xNDWSBPBxflqPRJNIni/6poSI9VpEBMTnBE3Jze72k+/8u+ZG4SRst
+	 uQE8kQnNA23bTMxOyl+lgEnhcAktmSd5MauCz4VVz48fzgHAar3qA1l2/Dw4EE35/v2iy
+	 rJIwmvpgi27mr7IEQ9JcOqvhUMrbHpHrqd/DtjwA34O1iRHTK2RexAI+5ljb3sbxBog==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B88B91F00896;
-	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B5451F00899;
+	Thu,  3 Dec 2026 05:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796275345;
-	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Gf1sWc50fQCa7kwyxMXu9/jnLUkYK5V9fBuntNaUx0U9dEf3EDN5GchYAmQVklSF7
-	 NVJmv08mI5MOAYCJsRjb6gwSGhx4XjzwGnSrdy88IgXB1AGd0YwZKLjMTOgyL9nIb8
-	 QuB5/HXLm/221dan2K//q173uZXP4qD4pktaRfCYDzCILNRnd2tIkfD/KoauhpGP3N
-	 0pk1uzLJYFsO6kzSEuXPcptXfBbXaXI3khY5dLtKSt8j04YgFcfB1lbl6UxZp95fiF
-	 3PArAyzFcbOfarvsBw6NUh+mdyeiH8ZziX5zgBIrBBeP4Y6tBX16XLfP4yz6/c6ap9
-	 NyrMl7koDaHnQ==
+	s=k20260515; t=1796276102;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jJlqyJ7+Cnmd/YQX5/PLBW8EPJxuTRQNxQdDWkwpLX39F5iMhvXhpDv5qSRufpAB/
+	 rL16K4AVomWsh3XZBUQI2tl4Nszy3QvOBfTh0NcOx4cBC/BqIBdRVLJsHfbRr2HMED
+	 miibsB2RJBT63GIxbnvOuHveR5N7cLyGsCxkjotxfCSnvhleuJLVEmLFJV9Y92TuSS
+	 +h1esxfSeBCUB9TqL4pc/hSEJ8TVN80k0UPaI9Jdo3+T9mhx11OO8JGON9a6Si0Rz3
+	 dxKxfcf1A5D1lrK1psctgWBaqIrzX+6uBoRCgjtdbuJTw6Pc9jc2mqBbt5mJE5Cqdv
+	 jhoTI3qeGYwyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1474F4F7EA;
-	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 13:20:42 +0800
-Subject: [PATCH v2] dt-bindings: serial: snps-dw-apb-uart: Add RK3572
+	by lkml.kernel.org (Postfix) with ESMTP id EC66E4F7FF;
+	Thu,  3 Dec 2026 05:35:00 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 05:35:00 +0000
+Subject: [PATCH v2 2/4] media: verisilicon: Don't use a reference smaller
+ than the CAPTURE format
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261203-add-board-ok3572-c-serial-v2-1-4e5205e92e43@qq.com>
-X-B4-Tracking: v=1; b=H4sIACn8EGsC/22Nyw6CMBBFf8V07ZiZNiBx5X8YFn0MUh9UWiQaw
- r9LYevyJPeeM4nE0XMSp90kIo8++dAtIPc7YVvdXRm8W1hIlCVJVKCdAxN0dBDuqjhKsJAV+gG
- VUdSgIyZViuX/itz4z+q+1Bunt7mxHbIwL1qfhhC/a3ykvNs6KOW/zkiAgAYbVxVaEfO57w82P
- EU9z/MP6l9w48oAAAA=
-X-Change-ID: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Cunhao Lu <1579567540@qq.com>
+Message-Id: <20261203-hantro-dec-size-check-v2-2-94b63c6251a4@gmail.com>
+References: <20261203-hantro-dec-size-check-v2-0-94b63c6251a4@gmail.com>
+In-Reply-To: <20261203-hantro-dec-size-check-v2-0-94b63c6251a4@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796275341; l=1440;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=qAARlx264eMG+GLqpq+OxuW42qg7i8K1mcTKXIAKYY0=;
- b=Z1uSgmSAjeq6eMg0OuA747mpZekf/rSY+ARHSUUTaxNVLzgF6gg0n4l6WOdZXes3codTmPNBV
- hw+LlL7w6nPB6fzJqMUaO+ne2KMvYl7jkyv6LflFKjPYdWd4QpB9wy4
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796276100; l=1164;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=p2N58lvm8YBSZKuoMO9/MnUsD+atc6ZQGsFyYv2JSIg=;
+ b=KHixW1VvonOd0dQPeRuR8Fqut4tlsti/mcCn2R3cpf0CtFA5HcCuhN38xuFrpmrxj7AIHmSyz
+ cZM1sg5zXnfCQ+d+eZNg5CB4fnuJAUPB1UNCuTjzttVSt8x78z3ROux
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,7 +112,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: 1579567540@qq.com
+Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -122,46 +124,39 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cunhao Lu <1579567540@qq.com>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Add the RK3572 UART compatible using the Synopsys fallback.
+hantro_get_ref() returns a CAPTURE buffer by timestamp without checking
+its size. A buffer decoded before the CAPTURE format grew, or one whose
+job was refused for being too small, is then read as a reference at the
+new size, past its end.
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Treat such a buffer as a missing reference: the callers then use the
+current picture.
+
+Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-This is one of the subsystem submissions for RK3572 support.
+ drivers/media/platform/verisilicon/hantro_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This patch documents the RK3572 UART compatible. The controller uses
-the existing snps,dw-apb-uart fallback in Devicetree.
----
-Changes in v2:
-- Split the original RK3572 support series by subsystem.
-- Link to v1:
-  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
----
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 6e2a90dfc639..573818ecc9d8 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -66,7 +66,7 @@ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ 	struct vb2_buffer *buf;
+ 
+ 	buf = vb2_find_buffer(q, ts);
+-	if (!buf)
++	if (!buf || !hantro_dec_buf_fits(ctx, buf))
+ 		return 0;
+ 	return hantro_get_dec_buf_addr(ctx, buf);
+ }
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba..777abf72bcd0 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -79,6 +79,7 @@ properties:
-               - rockchip,rk3528-uart
-               - rockchip,rk3562-uart
-               - rockchip,rk3568-uart
-+              - rockchip,rk3572-uart
-               - rockchip,rk3576-uart
-               - rockchip,rk3588-uart
-               - rockchip,rv1103b-uart
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
+-- 
+2.55.0
 
 
 
