@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C51606A322
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F66A606A32F
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 17:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4cHwLPzM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UEZGi+5i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nmYP5jxQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjFbJbz4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,77 +14,79 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=c6g23NMfXkvUKpou1318kVXOn7+yH7m5T36jWzPIJAA=; b=4cHwLPzMbzlLVT/TbZqzXTFRSx
-	Ls2YiF6qUKEBsfJplr3d8ihV/tk2kBj18/EqawyF7Hf8wNBOeqW9ELv2LK3FpwbKOQTEStfRX9jY8
-	AhtFhDY4DRPstTcCQk4sjdCtzCwvyQvcBOVtkmsPEwsVmQrqYxLJaf0JQzYpW/P/PkiqywvvHOSLG
-	dYv1YLpNaHyVGMAHWER0AHuDuLt3oxm4/5cFJnPzW/xAyG0OF+IGcN/1RpCJtk5beHn0lpgjYWl7y
-	UHhqJngJpA+z9N8blmomQiTeawW37bPocnlDzaT2j4XzOcOKVzhIw3+WNrrEao8rljs88GBsDEGZ+
-	ELjicXxQ==;
+	bh=V4W9etZfFSQe20vXNTBKLf3D6Hx/yD//Q/3zkaRpyxQ=; b=nmYP5jxQw7Ii6mmB1f9SCnTpQ6
+	9sdWpD5ji30bCS9O4LDVT1RthpnflIYDgmpChD+fdrRJhGT45hR8T4vfDqBPyB45In7L1lFrjOv8J
+	ZzsWEBRKR830Z9RK/tYs09lapuxclQZoHyrwkGWKb7Ebn0zeHpJUzZWCLdUa1IS30qvxqgwzm6Ec0
+	QdPl4ck50O012T+ht+xIBjbkClTVKs7DgOSQMfDoqM9hu570d8Uu1atZoNWl4BdcUHwN4Ge9pCx5l
+	Qk8As2l3d2H4fkdPz69s9tz1U2FVpJc3L9ghf6KFGUgHBKLC+VB29UO3uZthoptTk6pBzFJ4GAWrY
+	09lryyyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAQD-0000000FPgq-2XRo;
-	Thu, 03 Dec 2026 17:16:41 +0000
-Received: from mail-dy1-x1347.google.com ([2607:f8b0:4864:20::1347])
+	id 1xZAR2-0000000FQAK-3GJC;
+	Thu, 03 Dec 2026 17:17:32 +0000
+Received: from mail-oo1-xc46.google.com ([2607:f8b0:4864:20::c46])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAQ9-0000000FPf5-2R6u
+	id 1xZAR0-0000000FQ8c-42U9
 	for linux-rockchip@lists.infradead.org;
-	Thu, 03 Dec 2026 17:16:40 +0000
-Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-341eff9e381so21789009eec.1
-        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 09:16:35 -0800 (PST)
+	Thu, 03 Dec 2026 17:17:32 +0000
+Received: by mail-oo1-xc46.google.com with SMTP id 006d021491bc7-71ad7f06ab4so14472357eaf.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 09:17:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318195; x=1796922995; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796318249; x=1796923049; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A2hHHPneY8iXmPjjs4xZU09h2Xm4dVl2EcBJQptlGgQ=;
-        b=UEZGi+5ifMGWOefSg4gjtwXYmcqdioFkx/IQBvsQv7JeWqMhz3extTcy15pRKjhyqu
-         yfKQ6IgMOKttsW8fZvSZgWltRI23QgMB+gNWSUrQ97AjDhj91xDE2BJR1e0KN3HhNeIH
-         8th11pgQ6MJb3TmwE5RkOGBypbvyO1kXp5zitWrh2JKLnSNLGxGwRG9V7g5TDnwaaY5B
-         2xGB5LDxSqfoQarDtH3S7/+Q6FjmkDT7b7M37uBZsCSRFrypOtzCVXjU7q6wnmueImcr
-         KVXR5kkIvTyQztznFfaG6dZejnJy7zIbqY9+1V3d68J07J5Wx5VqXN5eN2YWGC0Jic5w
-         947A==
+        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
+        b=KjFbJbz4bRyJUOs+u3CXmjQQZoE/iDILAe0TLJxlZoLy5uuC+cOm/GrcdsMhVfbG8C
+         ooL0ZtJtBxxQVwx2tXjYoPMSgG2Y/tpcQe0JlfL6w06sZ/XVQJS/Y+bqCo+roqFHLpFM
+         Un9SvgKm3JYsF0pIX/wD5ToTsMS+j+xYWwqA+/v2auSK0jL1ajKq0t+mR4jI3+AGhmiY
+         ENtGlvC6g6z4l6fAbjr+TXNrBoY1T03FRHUYdzsNJVCqrnX0/JicEAVXdkW3VGz4JX3g
+         g4WThfiUK58AEaK+OalG7ytY9t006gZ7Gw802Px6yxczYnJ7Y6Mfznq2YJVt6t21shiw
+         LZyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318195; x=1796922995;
+        d=1e100.net; s=20260707; t=1796318249; x=1796923049;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A2hHHPneY8iXmPjjs4xZU09h2Xm4dVl2EcBJQptlGgQ=;
-        b=oAQv+zoqZJ245stOnKSWelXvhXizOvYG2rfHMBN6RnjLvnxqFtcJGrCxPc6DKZ09TM
-         MN+qF5u7aWDFb/Ak/9Zckb3tCsd2gPpPyJAFepwfXHjVx86eI5Tr/8hX+WXH4X2LIv1F
-         lLYzY1fMoTubOzf8prH3MtLSJt/Ny3trctAlHJ/ukabR+4FmpawhxuYnz+EK3XgVzyQs
-         YEK7ykUiKoAP00lYTNx1NTT0p9iL5alas/GgUacKsuoHoov6zRlk22lcz2lmR+btQflh
-         hmRDpCNvF3AuA93UlFu1XYOfxsIdvMhJp09hEd22ResYxY/vjpJyRvnDlQFLddA56EEB
-         w8MA==
-X-Forwarded-Encrypted: i=1; AL+hErHjilwKiXVlTD9OLkEUtePBdOstfo22Zr1NqmtaXBrKMddUw1+pUvN99HeJQqp0YZwhrcEgyypp98UJcDmJXg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/reKx0Ac/vAc395pcY8X8HpWJFuxFv2xdXhdH1bo8zqd/PwDT2
-	QHd6YOSXJOE1r4Epj2dmtEavy1V2ztBMtivRIOGLFpK2wtND/5VLq0XEr5BaEaLhug4wT7eWOQB
-	SHqiiHXC78w==
-X-Received: from dykf2.prod.google.com ([2002:a05:7300:6902:b0:387:4d44:7a5b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d086:b0:387:4455:b38b
- with SMTP id 5a478bee46e88-3874455b988mr2307365eec.24.1796318194500; Thu, 03
- Dec 2026 09:16:34 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:15:44 -0800
-In-Reply-To: <20261203171549.438355-1-irogers@google.com>
+        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
+        b=CFL6qHLYDap8q8GJQJuR2jIQ+Pcdun5WfKRbef7Bp1tXAJzr9w5oOGPcPpNmdw3m0Y
+         KQrsqRyfIqOGLtbOBQu8wupr9Xr/8GVsLZZzDC2snXSPpXcUc+QhCnYMO3rykoUWyCxZ
+         ljVF14FyFZTg93cAnYL+lijZLfzchZ9iL8H9TyUFnGdSoSl2VoFs/9rPvQ288YG7pgRi
+         lBz0KN6h2C5UbE2v9NsaIFWiaPNK8XHZrWH26B/aAaoLM3tJOGQZQ319YwYwDdUkc205
+         IJeWyz2S26L5Pc7TiOuqIilEfvbb5ZfV0vk4ArrMG3JYVqI1nVv5i2geJritSmM5oKHS
+         56Fw==
+X-Forwarded-Encrypted: i=1; AL+hErFKkIHMCfTdmJl9TluXE81blvcXhxqdkGIdZBSlF2WTCNbusXaGb5Xn0KAUGS3aknuLG3db8i6htyRYbCrw1w==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+uy9KP+mi/GvmS6x9Aqo3IJH7F0a/nUy1W+7r3aEVA/0IH/2Rq
+	fCvQjvOhWcL961RLITIDCQbRQgokxbos3UIgJzQ2zsOI07QCM4c5Xpr85qeiG3Qs25KzCZ3gVt+
+	IwuNnyEA6kA==
+X-Received: from otbek7.prod.google.com ([2002:a05:6830:7107:b0:826:a87e:af1b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:441a:b0:71a:f498:3048
+ with SMTP id 006d021491bc7-71b394384c4mr34060941eaf.25.1796318249042; Thu, 03
+ Dec 2026 09:17:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:16:41 -0800
+In-Reply-To: <20261203171642.440891-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261203171549.438355-1-irogers@google.com>
+References: <20261203171642.440891-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171549.438355-3-irogers@google.com>
-Subject: [PATCH 2/5] media: rockchip: rkcif: Set .owner = THIS_MODULE in v4l2_file_operations
+Message-ID: <20261203171642.440891-3-irogers@google.com>
+Subject: [PATCH 2/2] PCI: endpoint: Set .owner = THIS_MODULE in remaining pci_epc_ops
 From: Ian Rogers <irogers@google.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Mehdi Djait <mehdi.djait@linux.intel.com>, Michael Riesch <michael.riesch@collabora.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Gerald Loacker <gerald.loacker@wolfvision.net>, 
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org
+To: Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: Rob Herring <robh@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-pci@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, Jingoo Han <jingoohan1@gmail.com>, 
+	Marek Vasut <marek.vasut+renesas@mailbox.org>, 
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Shawn Lin <shawn.lin@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_091637_626186_370838FD 
-X-CRM114-Status: GOOD (  10.87  )
+X-CRM114-CacheID: sfid-20261203_091731_004250_1561244C 
+X-CRM114-Status: UNSURE (   9.68  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,34 +108,83 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-video_register_device() passes vdev->fops->owner to
-__video_register_device(), which sets vdev->cdev->owner = owner so
-chrdev_open() pins the V4L2 driver module while the device node is open.
-When .owner is omitted in a const struct v4l2_file_operations,
-vdev->cdev->owner is NULL and the driver module is not reference counted
-on open().
+pcie-designware-ep, pcie-rcar-ep, and pcie-rockchip-ep are currently
+bool Kconfig options (where THIS_MODULE is NULL), so omitting .owner in
+their struct pci_epc_ops definitions does not affect runtime module
+reference counting today.
 
-Set .owner = THIS_MODULE in rkcif_stream_file_ops, found with Clang's
-require_explicit_initialization attribute.
+Initialize .owner = THIS_MODULE in all three for consistency across all
+struct pci_epc_ops definitions and to prepare for annotating
+pci_epc_ops::owner with Clang's require_explicit_initialization
+attribute.
 
-Fixes: 501802e2ad51 ("media: rockchip: rkcif: add abstraction for dma blocks")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/media/platform/rockchip/rkcif/rkcif-stream.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pci/controller/dwc/pcie-designware-ep.c | 2 ++
+ drivers/pci/controller/pcie-rcar-ep.c           | 2 ++
+ drivers/pci/controller/pcie-rockchip-ep.c       | 2 ++
+ 3 files changed, 6 insertions(+)
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-index 3130d420ad55..329c38d284f1 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
-@@ -506,6 +506,7 @@ static const struct v4l2_file_operations rkcif_stream_file_ops = {
- 	.unlocked_ioctl = video_ioctl2,
- 	.poll = vb2_fop_poll,
- 	.mmap = vb2_fop_mmap,
-+	.owner = THIS_MODULE,
+diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
+index e6060bb0bbbd..d5223597b5c9 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-ep.c
++++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/align.h>
+ #include <linux/bitfield.h>
++#include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/overflow.h>
+ #include <linux/platform_device.h>
+@@ -949,6 +950,7 @@ static const struct pci_epc_ops epc_ops = {
+ 	.get_features		= dw_pcie_ep_get_features,
+ 	.get_aux_resources_count	= dw_pcie_ep_get_aux_resources_count,
+ 	.get_aux_resources	= dw_pcie_ep_get_aux_resources,
++	.owner			= THIS_MODULE,
  };
  
- static int rkcif_stream_init_vb2_queue(struct vb2_queue *q,
+ /**
+diff --git a/drivers/pci/controller/pcie-rcar-ep.c b/drivers/pci/controller/pcie-rcar-ep.c
+index e33c66caa1a6..b9df4699178c 100644
+--- a/drivers/pci/controller/pcie-rcar-ep.c
++++ b/drivers/pci/controller/pcie-rcar-ep.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/module.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
+ #include <linux/pci.h>
+@@ -463,6 +464,7 @@ static const struct pci_epc_ops rcar_pcie_epc_ops = {
+ 	.start		= rcar_pcie_ep_start,
+ 	.stop		= rcar_pcie_ep_stop,
+ 	.get_features	= rcar_pcie_ep_get_features,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static const struct of_device_id rcar_pcie_ep_of_match[] = {
+diff --git a/drivers/pci/controller/pcie-rockchip-ep.c b/drivers/pci/controller/pcie-rockchip-ep.c
+index a20536d50c9c..4a6c9dfeab83 100644
+--- a/drivers/pci/controller/pcie-rockchip-ep.c
++++ b/drivers/pci/controller/pcie-rockchip-ep.c
+@@ -14,6 +14,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/kernel.h>
+ #include <linux/irq.h>
++#include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/pci-epc.h>
+ #include <linux/platform_device.h>
+@@ -704,6 +705,7 @@ static const struct pci_epc_ops rockchip_pcie_epc_ops = {
+ 	.start		= rockchip_pcie_ep_start,
+ 	.stop		= rockchip_pcie_ep_stop,
+ 	.get_features	= rockchip_pcie_ep_get_features,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static int rockchip_pcie_ep_get_resources(struct rockchip_pcie *rockchip,
 -- 
 2.56.1.839.g22a8290db9-goog
 
