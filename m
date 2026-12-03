@@ -2,66 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA65606A322
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 20:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4B7606A322
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 21:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GmfxEkIZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy1yIvh5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DOmvRrFU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0huNgN4jdap0p2zrY3GZaeWppLkONLC01fpK9MSYVzM=; b=GmfxEkIZ+rIl0QDrk1rNgvO6KN
-	rIZoue0BsRi1zHt3U4bTpuQEOHWYThNVutEeuBxWY7Lur7DUoBmSBjEJpqB9kPFYA04IJ8qC1Hx+M
-	Hgzz7sFXXxYt4OUaDBo3QD1w2o8hbZl4OQeaZR5O07OIY1ujfBARF8jHcMQxVgNHH6fT63BKs6n0u
-	BZJr1WcUepdwk4mWVhtUZb4VwVpCUYzlwjh0zkQfp6HZPFyU7SHvQtRHva4b17e2uAQ9YQuGm5PmB
-	noQ6lAEONRo1cNuU0kynTI7sI/VS4JuA90o6YPvOb+kYLPX8eBZG8UQwJ1ZMnQl8jbCekQKNriQp6
-	fwTD8+kw==;
+	bh=VW4lnCzwJwULpr6TpGGQfXoT8NEwS/hWCXNAoHs/+k4=; b=DOmvRrFUzYGaAndDD4pxU7N9K+
+	YRNlLCE2LBh5Las1Ia/W28TNtkNgQ5kQM3Cqtf1x0HfFS7B1i9D7nFZADr/b7qAqmlOZvyeCEAcr5
+	qXWbZghwPQKqq0HsJN7crIX+HehrG8BNgap6FkQFC0H+kloYjxLvdMf/adms5HzO/xcjpCqCpRX1f
+	4pJda7uTARGEZXWY/QoVJ25aUYLLj3oLCnQnfpC43ODtLk50VYFxPn0CarNXPe78phGpBbMTBAwY0
+	L4nGSsddFHw/4DmqCHeHAw+YDgXcgD/T2oFfiQmgI2iEJCbkQr5yUiz9fVtmoNM3HY8LAYttFE+ry
+	VYH1R9kQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDrK-0000000FyVJ-3eiE;
-	Thu, 03 Dec 2026 20:56:54 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZDlj-0000000FxLp-3jys;
+	Thu, 03 Dec 2026 20:51:07 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDrJ-0000000FyUo-1Y8j;
-	Thu, 03 Dec 2026 20:56:53 +0000
+	id 1xZDlf-0000000FxKz-4AOE;
+	Thu, 03 Dec 2026 20:51:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8AF14614C2;
-	Thu,  3 Dec 2026 20:56:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982251F000C2;
-	Thu,  3 Dec 2026 20:56:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 672FD45360;
+	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796331063;
+	b=oQkHMAWG97DTMMdkB6qUK/0zOuEfnLFLSoFIzKcz+SIUZY/3PjvOEhbZKgbq/PvFtMye
+	 tOBDUPpScvPq9yj1KaNT6j0cqFmuakGgLPEiyaJMYHeVE+F1YNEUv4hd3EwbjyVQn7GeZ
+	 lqk49dapdvQ2o9JbFi1pUoGDOsjBYotTsY2rKP2oKFtftZvVp+DWRkXDL+iUQguKNUaN8
+	 Rmqp4MR8CiQe0H+/eUOdcwstXX8zf8loF4SeBr5FiqLbvv0188Mb1fAG1jKhD0QcEU701
+	 70NcsMB8QtFBNLJSRbs9REtWbOHXOTm+EFOewegjm3QTDytRDYMg6FVQHdke3iFtVAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796331063;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=ny1wZARj8QIipSOT432o3+IbKbRm3rSybXpUDwuSRZce8YgYDZh8+uF5waK3dD5ULaYm
+	 W6r+p9wzru2u6C7TD0ow2TeLUPNhKyIOcGFkkdH0Fv84ChcdjYBHdQoFjpDiSDnYsAOfi
+	 Whi6TL5yivmsJwuhOHp+v3OCzml2qnlm53h/PvhCrnlPmg0f4nHdl5TXv+HscdZwROhsF
+	 JNWhOVwIpCIo5JCQJ1JU2aQZo9M/lmKzFOyrGZg5ZFeP4M+AK5HBVHckTvvPCHAOTnMEE
+	 5Hebwh4kSmRos1kaeUhssaUoifAUS0+84/qF0i1tIWI2fg8GM3NldkA6cn4Mhp5AY8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C62CF1F000CE;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331412;
-	bh=o8sl/3IvuiBdECTjdvtjkGarZGiaZuuNsHHX8RRWGR8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hy1yIvh5KWvRY6rT1LkmqCa/6oFsX6WBToN4vyYmJjQ4e10TyX+0ezODxs4eDJxi6
-	 OcLN0C2IljVk71qcmNfWT5Nk6HSbBud06x/TC74Z+aj/KdkFAFe1EsAZgHnbHrWMbA
-	 F2ZwFakXpUb+5ZEIvMnOyrcroMJQiXWPS+QfemsD3YCpOCwx6rUGWp0KwtxO18ewp1
-	 btxxf6h6zvUbyR02ajJWdy8hq6obVpSM47iewy3jym4wUSXUH02yAzztc0QN7NyUeT
-	 QzYM6cCeXmhTnH9QVRXWZoCMTFrdgbwflSXEfy/Sl8wBZk21MiZR9vptiJblXiHnRZ
-	 bVv4jXpkp9yiA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 04/10] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-Date: Thu,  3 Dec 2026 20:55:02 +0000
-Message-ID: <20261203205606.3905705-5-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261203205606.3905705-1-lee@kernel.org>
-References: <20261203205606.3905705-1-lee@kernel.org>
+	s=k20260515; t=1796331063;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Rps+MKda8FXy37INMsN2uYluPHZM2VZ8LjE2YWHesEJghWdi9Tz6fGHFnV05ozQdX
+	 mNqH0g5DOEgm19ExFARbvX8LlFBXSgoKKVfs4dldSmnCSsFtmcHOmjF2LgMrn4Hzac
+	 vL5Vv/mw09p9OwvpYFnUSrdJ4pRe9qhfesSCeMkCgX+rBvGHaw8wNim/BA94JpP7mK
+	 3vwIti4cmUS140v/nXZKUP9kS0ibFVNgRKSXS4avyZqqMLmOjfo7BDk9MFS5MvOMn0
+	 b0CrBlWHSg6+LYCQMkyHowUmTRci+dAYHXD3Heeh38sTexu9Q30Bp2SyTrv8X/p1OP
+	 zuuqv2eHIA3rA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 553164FAFA;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH 0/4] Fix the USB hub description on Kobol Helios64
+Date: Thu, 03 Dec 2026 20:50:58 +0000
+Message-Id: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIADLWEWsC/x3MSwqAMAwA0atI1gba+kG9irioNtpAUWlUBPHuF
+ pdvMfOAUGQS6LIHIl0svK0JOs9g8nZdCNklg1Gm1kYV6OsSTxlxtmc4MJATpMqN1BSubSsLKdw
+ jzXz/03543w8J5I7uZAAAAA==
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anand Moon <linux.amoon@gmail.com>
+Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1305; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=AsYo/g3/4l8CHMmMXvPybZwgXT8oKTv3TKA7j6xgh4c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC14yvTEvSkLgUfnDp0bhYCYFVWk05akG39rIYXxO/t
+ rlw2p6nHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6/YxMlx0nSISZhO40vjf
+ gQUJoQl3ulat8swS+Sgpp1GprrBpMgPDH94yoTrDCVvdwleXPI/P2Xj+QU9pRO+a/wHSS36sfOG
+ cwAQA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,60 +111,48 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
-fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
-directly when the parent pinctrl node or device cannot be found,
-skipping the fail label that calls gpiochip_remove().
+The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
+of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
+half only, and describes the USB-A connectors as child nodes, which the
+USB core has taken for hard-wired devices since v6.9.
 
-Jump to the fail label on both error paths so the GPIO chip is properly
-unregistered on probe failure.
+Patches 1 and 2 extend the vl817 binding; patch 3 needs them only for
+dtbs_check. VL815 gets no onboard_usb_dev entry: the board has no reset
+GPIO and keeps the hub supply on. Patch 4 is independent.
 
-Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
-Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
+nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
+fault LED blinks on panic.
+
 ---
- drivers/gpio/gpio-rockchip.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Igor Velkov (4):
+      dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+      dt-bindings: usb: vialab,vl817: Add VL815
+      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
+      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 714604c11d78..a620c98718de 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
- 		struct device_node *pctlnp = of_get_parent(bank->of_node);
- 		struct pinctrl_dev *pctldev = NULL;
- 
--		if (!pctlnp)
--			return -ENODATA;
-+		if (!pctlnp) {
-+			ret = -ENODATA;
-+			goto fail;
-+		}
- 
- 		pctldev = of_pinctrl_get(pctlnp);
- 		of_node_put(pctlnp);
--		if (!pctldev)
--			return -ENODEV;
-+		if (!pctldev) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
- 
- 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
- 					     bank->pin_base, bank->nr_pins);
+ .../devicetree/bindings/usb/vialab,vl817.yaml      |  25 ++-
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
+ 2 files changed, 179 insertions(+), 18 deletions(-)
+---
+base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
+
+Best regards,
 -- 
-2.56.1.911.g883d8bcb20-goog
+Igor Velkov <iav@iav.lv>
+
 
 
 _______________________________________________
