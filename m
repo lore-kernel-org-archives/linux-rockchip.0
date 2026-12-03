@@ -2,73 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D32D606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 02:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83794606A322
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 03:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NgzfAwGi;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8ZWQmqI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dTXHshWF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRJLi1Xu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L1WnvEZIOkkhPDIeNC9Uu21AJUtUSHHKNTQ2XICdm7I=; b=NgzfAwGidGR2Kn8hAktgH/Gwhd
-	RA0HkhwEyu9Mqln8jKuIHrjHstRIAVK+HA6UHOl6190ZpIc7rAhGmCUOoKxWyGtWjKU987RaAcT3/
-	4rVoypiXzL6yejL2U+eThMTEj6Y0HmF0JL667rmc4llJTtvrD4Y9gIwTUfHrHC12mcrHIQjoEk28G
-	yqSkexPdSMahhYgdAnGjbJm1hzWQ8DwcZYcRoZ6PrYEdROA7KKajNyhWxabUKbvodYbV7GBTAILNs
-	77OIkZ5+bxZoSOq4NuZgmJUUXcC3q4jseaXuqdeOC3HvcG92UNmL/pv0GQ1EE53TYfiZoA86Loq3n
-	Rx+oLW1Q==;
+	bh=DiLl1oS2lXVevOkW8Xjj71VmnEa0zCALhN+pFZQDVY0=; b=dTXHshWFPTaCK5FN6vlWELwhP6
+	ZZYsO1m5ElfksT7Rn2LRU6ttK2OXcpzZbJpMut1/vjNOzOJgbrJA81DIye7I1oom6PtfmNOCqkAws
+	4YbmpHRdnb11mvP51b60+7Br11Ms5fYCN9lhheoRAkIfFOIkTP2i78ZMDCQVZpp7Ph5eVkKpTRxkP
+	U8IslpO1JKFol+c81ref+w/PR0QrvCjkWoMhHeGdEluyJWSfXfFJ9oGzc3cOdLd1E+4hdhZuCRifI
+	VkgMehdwgJSIP+8IIy4esc1KDAQptxEdHk+NSoOwEDGdA6TzLTA0k9zsvnaH6f7mLOsrzR9WOd0DE
+	bNZxRFKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwpi-0000000DGup-1RN1;
-	Thu, 03 Dec 2026 02:46:06 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xYxAR-0000000DJYQ-1lE5;
+	Thu, 03 Dec 2026 03:07:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwpb-0000000DGrH-3kHX;
-	Thu, 03 Dec 2026 02:46:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Vc
-	YD2N8iN02d+qVXno/dNEGXGfPzb0+ZrMyUxbKj2+M=; b=W8ZWQmqITswcgenQ9U
-	Xjlb3yvXuVaG94hLlIthm6XZbOl7CMVLsMKWZBR8+PpqxgNTbnp0Fu3Rtwx3QN7C
-	d9v9x0xzC2kvSDvPd25zHUt9APyper2uS2kMFmFo7bTH4LSK8A9PRbP/znpaG0hK
-	DixD9MvTvYiYRsFZnOzJ8aS14=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnrMzG1xBrc1b6Lg--.33375S2;
-	Thu, 03 Dec 2026 10:45:28 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: heiko@sntech.de,
-	maxime.chevallier@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	david.wu@rock-chips.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH net-next v2] net: stmmac: rk: Fix clock reference leak on probe failure
-Date: Thu,  3 Dec 2026 10:45:25 +0800
-Message-Id: <20261203024525.586218-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xYxAQ-0000000DJY8-3iwI;
+	Thu, 03 Dec 2026 03:07:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6B2CB417EA;
+	Thu,  3 Dec 2026 03:07:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796267250;
+	b=3TAerUdeBAOmG4ai3fCQynMhD6f6VqVsfkVhNlQxFoAJdnC/TN6a+W4U350Bg4QWWOhI
+	 f3ZJfzBniaAgzd5NFO1Dsce1PgRg9Qu0bI06PVwFw6yGRNcW5dA2ebuTWeqddtfHKOI6Q
+	 Ico+a8InsKGQcus0WCNB3aqwnWeSlSr4JnKWLOwlDD6LjBGxtJBlpdFnJfjN/8jAGLyFe
+	 lZmguVyfy0dU7VRK9c6yFmgqwVaommPUEOCiGBu4KfQKj7jhpGwM7gQFS/80AAAZIsClj
+	 Vp1RKi1NWrWRvxJqHMxrw13HG07FquTsAXIZTzhxe9EHuRWfjllgmbNps7V7/JrVWrA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796267250;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TPFG+lYosqmIv6D2K8pX05y2uD57VUWe9zSeuUa5hcY=;
+	b=YlYlaY77QfGAxKUN5bZznDLkAhbk9J3PjZzelZE3eJ0sUI/7c60IY8FGdBHQ68kEJy4L
+	 bTYGKcQBV03wu8FchEQvE74Qh5BVgq0sqqvfEXxfuqc862UnKVIxycRakhsmFfNO2GKx1
+	 PiUasocKTqvL5WPXGxT53EGIsVNX+h2tpqXZuj3eF9Jua0NRqXydR8PV9sI/MA7tXz2yw
+	 CAyV7qCiz/cek/uB7nIzCWEjmVSxnm4rP2h8te4+CwIm54iJG5mo96OlvLHNA5Lm7IPAK
+	 kE5yD6PM2KjarcOWAV+6SiPDtnmh7wBb+qacg1U1doxO8rUTo0V4RtDzH547DSni8pg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BA9421F000C1;
+	Thu,  3 Dec 2026 03:07:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267250;
+	bh=TPFG+lYosqmIv6D2K8pX05y2uD57VUWe9zSeuUa5hcY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nRJLi1Xu2tDV5MaP2hco+C9YMBDMInOmhJMvXd5h5q5pl5EmcZ+Dic+4paIPExaTd
+	 ubDHq2Hbq0/Py48qqsyqN39n4TSPr1zWKBESCOA+0o9xR8BVquPUQoYVezFeGz9RX5
+	 HRVgJttyP2Zl0JvmpQo7YtaCLU5hcwizOFSUK8/jdmxm0JXoPA9UQqzr/hMXvLkcSh
+	 JruQ+4poGtpkSkVvOVH2Dcd4qAV/l53QH+UQSdS7B5KDLkt7BGsXYZu8thsB5opnn7
+	 vkTKm8pz8FD7UhWKL86xGpNwl9WbTpMeiNV5p6MUDmU9qbjYWH97lqyI+Lb3guml8e
+	 GiPpdzrO7/Iig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1A7884F76D;
+	Thu,  3 Dec 2026 03:07:29 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Thu, 03 Dec 2026 11:07:26 +0800
+Subject: [PATCH v2] dt-bindings: i2c: rk3x: Add RK3572
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wDnrMzG1xBrc1b6Lg--.33375S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18uFW3Aw43Jw1rCr47twb_yoW8CF1rpa
-	9rAa47tr1xXr1xK3Z8trW8ZFyrA34IkFWFgw1Syws3WFn3CrWUtryqvFWvyF15ArWkW3W3
-	Jw1UJFn7Ca1DGrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ue6wNUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QgHpmsQ18h6oAAA36
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_184600_390340_3AC394E3 
-X-CRM114-Status: GOOD (  10.49  )
-X-Spam-Score: -1.8 (-)
+Message-Id: <20261203-add-board-ok3572-c-i2c-v2-1-507083440946@qq.com>
+X-B4-Tracking: v=1; b=H4sIAO3cEGsC/22NQQ6CMBBFr0Jm7ZjONKC48h6GRWkHqUYqLRIN4
+ e4Cbl2+5P/3JkgSvSQ4ZRNEGX3yoVuAdxnY1nRXQe8WBlZcECuNxjmsg4kOw13nB0aLni3qkqj
+ IbWlKMrCcn1Ea/97El+rH6VXfxA6rbV20Pg0hfrbySOvuF1HM/yIjoUJVq8Ydc6NJ5Nz3exseU
+ M3z/AWoYszoxwAAAA==
+X-Change-ID: 20261203-add-board-ok3572-c-i2c-391165c9a91a
+To: Heiko Stuebner <heiko@sntech.de>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, 
+ devicetree@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267248; l=1408;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=66i7jWqUxDJQ+rCKQVUr0J9nhCAAFfZJFLyWVxDXe3g=;
+ b=uB67eWLP1RcWlS9kgE1+wA1OvtdNraHmwOXiEqb+UJI+ycmk7AeZM2p4g5a0p4JbzqgOT1Ndi
+ y+F4mYqPhPPBPWocBoZbVR3BSfYTtRZt3jNDandwYNB1Zp4ua0rtO8d
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,67 +109,60 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: 1579567540@qq.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rk_gmac_clk_init() acquires a clock reference using of_clk_get().
-If the subsequent platform init callback fails, stmmac_dvr_probe()
-returns without calling rk_gmac_exit(), leaking the clock reference.
+From: Cunhao Lu <1579567540@qq.com>
 
-Fix this by using devm_get_clk_from_child() and removing the
-explicit clk_put() from rk_gmac_exit().
+Add the RK3572 I2C compatible using the RK3399 fallback.
 
-Found it by self-developed static analysis tool and compile-test
-passed.
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Andi Shyti <andi.shyti@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
 
-Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+This patch documents the RK3572 I2C controller compatible with
+rockchip,rk3399-i2c as its fallback in Devicetree.
 ---
 Changes in v2:
- - Change to net-next. Thanks, Maxime!
+- Split the original RK3572 support series by subsystem.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index a37df5767d84..67561252224a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
- 	}
- 
- 	if (plat->phy_node && bsp_priv->integrated_phy) {
--		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
-+		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
-+							    plat->phy_node, NULL);
- 		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
- 		if (ret)
- 			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
-@@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
- 
- static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
- {
--	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
- 	struct rk_priv_data *bsp_priv = bsp_priv_;
- 
- 	rk_gmac_powerdown(bsp_priv);
- 
--	if (priv->plat->phy_node && bsp_priv->integrated_phy)
--		clk_put(bsp_priv->clk_phy);
--
- 	reset_control_put(bsp_priv->phy_reset);
- }
- 
--- 
-2.25.1
+diff --git a/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml b/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
+index 91805fe8f393..bec2b9cfdd11 100644
+--- a/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
++++ b/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
+@@ -41,6 +41,7 @@ properties:
+               - rockchip,rk3528-i2c
+               - rockchip,rk3562-i2c
+               - rockchip,rk3568-i2c
++              - rockchip,rk3572-i2c
+               - rockchip,rk3576-i2c
+               - rockchip,rk3588-i2c
+               - rockchip,rv1126-i2c
+
+---
+base-commit: 289279370eae1cc84a77c2fd508482b09f17b480
+change-id: 20261203-add-board-ok3572-c-i2c-391165c9a91a
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
+
 
 
 _______________________________________________
