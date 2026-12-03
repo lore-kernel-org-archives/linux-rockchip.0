@@ -2,104 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A290606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 02:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D32D606A32C
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 02:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FOursMcM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KK6WprtL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NgzfAwGi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8ZWQmqI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=a5LDZ/DYWSBvyLqOcMAr7uISqUCuiRL46d42mNN/Q0k=; b=FOursMcMrZlhjg8BzsrnSEQ8f0
-	mImOvDap2kU7GUdyi7//BiXOG/f4zn6NMo0HhkSinPFyH9c2+b8Z0LtzSmWSvQ++XM/EhwE49lSJa
-	BdLP5GzoYs6+8LL2W7zbuN9imYYGbsgi7H+cpvV6sUyFqNkPR3n0tmpxqCX/8+6wx5GVs/tjycIbc
-	McX080bat1uRNF8xBe0bzEeB0THTsseiqNIJpYIvebtNRu5SKlIBYHVXWyJMpP/RWcv7bwAcFG494
-	5J3m4vz0h6RMf/E7C6BtjZw6T/XD/ccwc9m0tgHK8yw3BVZB0nv0/lMao6h5SnrZ4Xd18Ske/6lri
-	PQI4Ol+w==;
+	bh=L1WnvEZIOkkhPDIeNC9Uu21AJUtUSHHKNTQ2XICdm7I=; b=NgzfAwGidGR2Kn8hAktgH/Gwhd
+	RA0HkhwEyu9Mqln8jKuIHrjHstRIAVK+HA6UHOl6190ZpIc7rAhGmCUOoKxWyGtWjKU987RaAcT3/
+	4rVoypiXzL6yejL2U+eThMTEj6Y0HmF0JL667rmc4llJTtvrD4Y9gIwTUfHrHC12mcrHIQjoEk28G
+	yqSkexPdSMahhYgdAnGjbJm1hzWQ8DwcZYcRoZ6PrYEdROA7KKajNyhWxabUKbvodYbV7GBTAILNs
+	77OIkZ5+bxZoSOq4NuZgmJUUXcC3q4jseaXuqdeOC3HvcG92UNmL/pv0GQ1EE53TYfiZoA86Loq3n
+	Rx+oLW1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwhx-0000000DFhy-0Ncg;
-	Thu, 03 Dec 2026 02:38:05 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYwpi-0000000DGup-1RN1;
+	Thu, 03 Dec 2026 02:46:06 +0000
+Received: from m16.mail.163.com ([117.135.210.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwhv-0000000DFhE-0ZUD;
-	Thu, 03 Dec 2026 02:38:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C7B243B96;
-	Thu,  3 Dec 2026 02:38:02 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796265482;
-	b=RVbdEJ2fYgspBO4Zk/1oA1HCkTYGi+7ILIlrfuR8J5GD8+DTWYKwj65heTyeoy6Sq4Zb
-	 M6wkQV9yUI7yJ6YE9Z8cbLCWLZqz6/MnZtJHDadUDmRZV46sykV4U2haGH+Wm+SdaW1QP
-	 M/qbHVuaA3HW0Wc4k9hlcH/CkV7sD6p4PwrHsZuhwtG1VPIgh7V1jaFt+oB0gS0EFFac3
-	 nEblxlQiCenwCA+uEmOno9Qqh0nozcs/NP4x6DDOV/lpYx0ebTP/ic2GufuICn5uA6Sq2
-	 1VkIrYlwoLdnhXblfjjRYAl5no9FyDcbDuvc1Reqy6Y1cyYZWuW4eIJruJWc1msV12Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796265482;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cFqqSwOWskUZsbu0uWI2YF/cfh0W1OAY6+s9PWNFthw=;
-	b=OKMOJkBx4aIKZae/gukQlSZXLWL7eUkhTkMs4aCMmUq2iMv48lq1H4VqpX+6g2KmfIqA
-	 7u6dXSQFLpncf+GI9WOgae6iNLmC39tUR1YHTZ0ZFxSogGL3qtPkJC8h0sT0dSPxiK9rt
-	 3wHq/p+hH7KJ5y5TNZ0N7P7Vy+oOMmY1/wK75RWUPcGg3QxNEznYJKYoLWBssjh4EaK3o
-	 NUB3hoipL7a4UEfP+4BPLhw2Aqbf+uQB+Xh2HJPZ5WODCbGpUqK0wwgQr4LxIYcb4mlLm
-	 bXLkxgUN1wtboKYkauCHdtnyXW3idbDy/er8okkNMBszPIcfZnE9MuBS7OdXaT+U3Ow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA17C1F000C1;
-	Thu,  3 Dec 2026 02:38:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796265482;
-	bh=cFqqSwOWskUZsbu0uWI2YF/cfh0W1OAY6+s9PWNFthw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=KK6WprtLQVkc/JDcclB1XHhACdP4iW8e0mC/Wm4qYJU8DFIGT/4MvsS3A60qhEzO7
-	 mhjUeQmAojO3OlHCracJs7Bg6qbyU9q9Cuvucv3VYzkiTGBoNcjluhNIlyBaIq/iPj
-	 0EwpN5gb7PmvxHWkDVg44J5JVov5Y7ZAlGHxFOxqHqkOL19PFSgXLKVDn0+tBxslwq
-	 6VSUN+dEEzE0DmKZZYUbKrRYpRvoZkeH0gAoRAlwDE2Z+7ja3JxgzOovKyqYsZmYDq
-	 MEFiyueYd3kbvtsOMLuyNc8i58OYARETVY8pqeGHE3VdFC9XAlLUvjXppRAkDizu4y
-	 dfYU7DWONBElw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 356814F774;
-	Thu,  3 Dec 2026 02:38:01 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] iommu/rockchip: page fault and reset handling fixes
-Date: Thu, 03 Dec 2026 02:38:00 +0000
-Message-Id: <20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com>
+	id 1xYwpb-0000000DGrH-3kHX;
+	Thu, 03 Dec 2026 02:46:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Vc
+	YD2N8iN02d+qVXno/dNEGXGfPzb0+ZrMyUxbKj2+M=; b=W8ZWQmqITswcgenQ9U
+	Xjlb3yvXuVaG94hLlIthm6XZbOl7CMVLsMKWZBR8+PpqxgNTbnp0Fu3Rtwx3QN7C
+	d9v9x0xzC2kvSDvPd25zHUt9APyper2uS2kMFmFo7bTH4LSK8A9PRbP/znpaG0hK
+	DixD9MvTvYiYRsFZnOzJ8aS14=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnrMzG1xBrc1b6Lg--.33375S2;
+	Thu, 03 Dec 2026 10:45:28 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: heiko@sntech.de,
+	maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	david.wu@rock-chips.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net-next v2] net: stmmac: rk: Fix clock reference leak on probe failure
+Date: Thu,  3 Dec 2026 10:45:25 +0800
+Message-Id: <20261203024525.586218-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0K6dkwHUIwr7mFY9GeAUUpJC0RDu
- LuAB3D5kve9bxGRAlMU92QRgWaO7PsN0lMiTKv6hoDtxiKV6RURJbB3boLgzcu0PECtpm6MIA1
- SjibLyBZi2w6Ban4f3Uf14zjpJ5lxj+1Gy3H04XMcz7h7/z5mBAkarVWXIrda38rGKe7OxjtRr
- ev6BX9jIxrMAAAA
-X-Change-ID: 20261110-iommu-rockchip-faults-0c1e41c33ed7
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
- Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796265480; l=1861;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=VlM6nvv6bE2mo4PRTBD4H58lsnLLEF2vi5gjYqMeDvo=;
- b=otyUFKSZRoaeqoXz3wuHgKza0iY8Y2JEj7Xyby/YCgF0SmOZK1+jXET+/M4mbUXjrSJBpakGI
- f9Syo+gmUetBDxbczUVjLzp1AZ3aV7O/wyPqr50vLdbSG82i2TBy/ek
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+X-CM-TRANSID: _____wDnrMzG1xBrc1b6Lg--.33375S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18uFW3Aw43Jw1rCr47twb_yoW8CF1rpa
+	9rAa47tr1xXr1xK3Z8trW8ZFyrA34IkFWFgw1Syws3WFn3CrWUtryqvFWvyF15ArWkW3W3
+	Jw1UJFn7Ca1DGrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ue6wNUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QgHpmsQ18h6oAAA36
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_184600_390340_3AC394E3 
+X-CRM114-Status: GOOD (  10.49  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,64 +78,67 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes for the Rockchip IOMMU, found on an Orange Pi 5 (RK3588S) with
-codec jobs that fault (Hantro VEPU121 JPEG encoder, rkvdec VDPU381):
-the fault reports are rate-limited, FORCE_RESET had its poll period and
-timeout swapped, and the stall/paging helpers skipped a bank whose
-state differed from the other bank's.
+rk_gmac_clk_init() acquires a clock reference using of_clk_get().
+If the subsequent platform init callback fails, stmmac_dvr_probe()
+returns without calling rk_gmac_exit(), leaking the clock reference.
 
-The faulting encoder job itself is recovered by the Hantro series
-"media: verisilicon: Recover the Rockchip VPUs from faults and
-timeouts":
-https://lore.kernel.org/r/20261113-hantro-robust-v3-0-82383c722ad2@gmail.com
+Fix this by using devm_get_clk_from_child() and removing the
+explicit clk_put() from rk_gmac_exit().
 
-Tested on the same board with bad JPEG encode jobs.
+Found it by self-developed static analysis tool and compile-test
+passed.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
-
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
 Changes in v2:
-- Drop v1 patch 1 (log_iova() on a reset IOMMU): superseded by
-  b62f4603b0d5 ("iommu/rockchip: do not walk the page tables of a
-  disabled MMU").
-- Drop v1 patch 5 (hold the master in a fault storm): it masked the
-  fault interrupt, and Sashiko found races in it; the cause is fixed in
-  the Hantro series above.
-- Rebase on iommu next.
-- Add a Fixes tag to the bank patch (Sashiko).
-- Shorter commit messages and comments.
-- Link to v1: https://patch.msgid.link/20261110-iommu-rockchip-faults-v1-0-b1dda574dbb8@gmail.com
-
+ - Change to net-next. Thanks, Maxime!
 ---
-Arun Iyengar (3):
-      iommu/rockchip: Rate-limit the page fault reports
-      iommu/rockchip: Fix the poll period and timeout of FORCE_RESET
-      iommu/rockchip: Don't skip a bank whose state differs from the others
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
- drivers/iommu/rockchip-iommu.c | 82 ++++++++++++++++++++++++++++++------------
- 1 file changed, 59 insertions(+), 23 deletions(-)
----
-base-commit: 052bac98639386c83fc5d6d74a645fd993855fbc
-change-id: 20261110-iommu-rockchip-faults-0c1e41c33ed7
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index a37df5767d84..67561252224a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
+ 	}
+ 
+ 	if (plat->phy_node && bsp_priv->integrated_phy) {
+-		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
++		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
++							    plat->phy_node, NULL);
+ 		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
+@@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+ 
+ static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
+ {
+-	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
+ 	struct rk_priv_data *bsp_priv = bsp_priv_;
+ 
+ 	rk_gmac_powerdown(bsp_priv);
+ 
+-	if (priv->plat->phy_node && bsp_priv->integrated_phy)
+-		clk_put(bsp_priv->clk_phy);
+-
+ 	reset_control_put(bsp_priv->phy_reset);
+ }
+ 
+-- 
+2.25.1
 
 
 _______________________________________________
