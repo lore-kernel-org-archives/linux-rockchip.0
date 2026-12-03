@@ -2,77 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 996FE606A32C
-	for <linux-rockchip@archiver.kernel.org>; Wed,  2 Dec 2026 22:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AD0606A684
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 01:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ALh1OI/G;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cB1EMXMT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hswkRoMM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBrl/epf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YYfwzyj0hHxs6Erfd1/x6qGziLL1gQvFttzPLtr1iIk=; b=ALh1OI/GOwiVhCtduLQf9MnjrB
-	fw14ZEUSagMY+f4NeL7t+UCcPs6qZAb03jJU+/JABe3lP0Hg8Ms/p1XufHxwx6PFR/yg60152c7Db
-	5cX4oDLOS0sHWCn75F38LWkdJofPUizAseX6DxD7Oq/KI5/bp9TfNtGpmhwhsrBg25I0dN6GX3yMl
-	qXkzU7KhFYRb37HmVjnJqMtAehRBwgej8TUcBRzRsNeIGQvrJIliigzxxBnnhYvguLn46kwVAgp/y
-	Gyrqz3ROJR4OpyYwGemcD3hZgr3nrmhpxwIvE+KIRci3NCQzqZFFemfT0YmInnf/IyioWOoU+GRwS
-	Uwbb4S/w==;
+	bh=uWQ44iWrBl7C5Ujz7cYCD1GC+9pesPzCyJfyPsPmqVY=; b=hswkRoMM/5I1M6AfEzUAQwk2iN
+	ri2407Adndij9IOVF/LuuVFPGbOOrf9pUdFEoLsb1Re4y8JuLhOYUOnbCd83GLYrm53ZECsB9sGP3
+	7r83bF97o9QDUsOsIoEZrDPYTHKYWVcuMmHEczlOIk3SReoaOGYCHZfFgTEhvsMnkpiXZGTQ+OskB
+	a12LecseAhyk4Q1RFx25+eNcMOUKf82eKKFeBAhVQfnTm2k/0YW8buFOhR7KdmfANQqmfIkkf42Bz
+	yEC+ViVy7XPkNH++rqOw9fXiSkZOjMKUw9oxjnZXcUjvu45XfaA4+zRxzGIiCQf+ghgNz17fKMVjJ
+	kj1Nralg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsic-0000000CvNW-1Ck8;
-	Wed, 02 Dec 2026 22:22:30 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYvhY-0000000D8EZ-1b5Q;
+	Thu, 03 Dec 2026 01:33:36 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsiY-0000000CvMZ-20W5;
-	Wed, 02 Dec 2026 22:22:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796250143;
-	bh=FWzIy7Cm/yIoqfX8OFaMuKNHl9X5wLMiXD1jLpWbn3o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cB1EMXMTk7C0xT205IveJ6DwaRXk9tJMkaw8amGMs1IE3yOahXVIJ3gqCO6fvrSHw
-	 n789ZHanvp0J9NnNBUAuwF+Ru5H1KClw0Rc32/TJu83+bUcx37D00iYKFcNGQ9BCrB
-	 53Vxcz07pqpubeDB6QBhQyG2X1MxYA7IEAwbGM6rEapeeXzwBT3CXrgl3RhONaWJgN
-	 SQ56Fq7hnmE/daZciStutm+XprbpwuHmErjuLa73iqzExjGd2LgwPYYzRIcA9m/2Bh
-	 yP3Loz9j+11VDGHoXoScwVsqjAOwryLeKXRPzi+FtpMCtDndFn7tseGEnSIMxGHG2v
-	 yGjYE0GvNOm6w==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3153D17E03F1;
-	Wed, 02 Dec 2026 23:22:23 +0100 (CET)
-Message-ID: <0dd82ce5-5b0a-45a9-aff5-cee64b31429d@collabora.com>
-Date: Thu, 3 Dec 2026 00:22:22 +0200
+	id 1xYvhV-0000000D8Cp-40Io
+	for linux-rockchip@lists.infradead.org;
+	Thu, 03 Dec 2026 01:33:35 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-48e47347279so8451351f8f.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 02 Dec 2026 17:33:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796261612; x=1796866412; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LpY/78TCyANwdnOitGQIpsrWsiYRyOThXWOPPSvpLow=;
+        b=KBrl/epfP1ghiV5ze0ZDWWw1FhtkBEk+r+23I3dcVfRsQEhlDo5rx7QR/tfsY7nXNf
+         KRpLQMgvI2MPNx1MEmEx0f8I7CY2nctMTyj6OgtUn91WfmhBYPoS7QjLTC6Z1kjl995y
+         7LfOjcbdSuRlJ8kfH02mXV02dCSYhl4+UCrqiT3XtEfWvh18G0kiHSZZhB0aIcqnOtOM
+         ii3vnYv01UnZaYrjQPWolpwdQNe168Aprmxxc6Du4VP0X4ONkElzE6euWlhDUQh143yA
+         nePCoeLkDWehZVpAFay1WscWEgkdhkEVyyxl/NPqGP5GY66MsW1zbsfhtnVcZrP+96TW
+         tjHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796261612; x=1796866412;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LpY/78TCyANwdnOitGQIpsrWsiYRyOThXWOPPSvpLow=;
+        b=CjupPG8TWvL/QcgWSKRnm4E9Doszc16j8RDuD9leHJHNM/hIG5+v02N7EVILzJjV0I
+         B7Mc7qZv+t+XJr+eJk1UY6UjlAuVUWu5htI8+CgBoxFPXTlmb5baVrVvKYusCSAqavnt
+         nsoET0sZESsSnn7eiYoImvpHusZzABPxqrd8f6rItsuyCXicQ9llGwWhR/fYNPxpG7mN
+         EXIxH2lmgvzqffz30ImU+6TdN9WitpQlnzo94GXvvDhVSAoorI7ZY0HgyV/ijM0UFhS3
+         IkhvfXGmk3ANkRT6ICN7CBjLhvmlh5C2kiILXM9DXZSGAftM2z1a6o6kuE5iImZ/2I3S
+         ymXA==
+X-Forwarded-Encrypted: i=1; AL+hErEomV0GCx0XJDsOIJ6rcaY82d8JckJBFATafctvF7HhXJfkTRqCKEcwC8ity2TYgLg0Dxv1cS0/0tOjofcinw==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/X9lpvPHSWRv71L/zmmreORF/1pd1FyYL4XimRn6xIcjhV5DB3
+	rasW4zzPaE36Mq67dUJHEE6UICYvBOQqiYGNJELXhcDHCo/QEyH4wjI=
+X-Gm-Gg: AZFdTZeVilVyxzbBAa7mu8T8JITLBXgP0Ytp5OEo/ezljuJIY3Qo6mLRMWLW7hc/l//
+	vfLxbsYF/nzHXfp9ut3oPJw/az0mY2fwh8fv5t+z+V8FNS3VHZiqPsmVp5cfpCwSUeBfxgGGat4
+	qV2zUSQvzBvOD5D+2k5aHfNv8wia2VpwYOSGqnuD+wVY2RgKbcnbMG9/EkLQ4WTV+aMVGR7a+xM
+	8ZepI+gJV7E6UH/fFb+yEHFvkebW9Qskg3xq/sVZLas9nvr+TMiztrsTWDWrQ0YJjiN5gWeflHO
+	zlahT5PJORaSxU22KEfwhA/h4NjdgL09QZdrRuY8dAPH0bmqvnoQ7qLAStQCwfth/M38k90CLA+
+	KPEEd8SMkm+HlQYNpLF9jM7hve3q02BctAAeBawHxxka7DK89oQcYnbLZdNz3usK8kNuTwXB6kG
+	j+cUqsikg8wu6dPzldZG7vMEnNN3On9wCKf6v9R8890KptaPvr9J6Ety2M7rPjsra4xvIpVroNY
+	S2Y7OaAv2TEurgElbmyvtYYysO+Nw7XNmDLzT2cbTAvMPIHTMK2EFiR/6H13h3V753eYczBVbjq
+	Gp1zUX628pRaEkKzwsD8yGoetRxj7AI9S4NmGqdCAlh+2kEnO1UaGJLcMs+bBWJitXD/qwKs4Yu
+	LEaNBqqhoOVIgDEVjF4SuaZuYfNcP+g4AgECdSA==
+X-Received: by 2002:a05:6000:26c1:b0:48e:5e20:1371 with SMTP id ffacd0b85a97d-4abacfea2c9mr85870834f8f.4.1796261611616;
+        Wed, 02 Dec 2026 17:33:31 -0800 (PST)
+Received: from localhost.localdomain ([193.207.118.159])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm78226989f8f.38.2026.12.02.17.33.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 17:33:31 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Heiko Stuebner <heiko@sntech.de>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/2] drm/bridge: Add Rockchip RK628 video interface bridge support
+Date: Thu,  3 Dec 2026 02:33:22 +0100
+Message-Id: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Tim Surber <me@timsurber.de>, Heiko Stuebner <heiko@sntech.de>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang
- <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Andy Yan <andy.yan@rock-chips.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Daniel Stone <daniel@fooishbar.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- kernel@collabora.com, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261202200037.309413-1-me@timsurber.de>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261202200037.309413-1-me@timsurber.de>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_142226_681581_0F29BDE3 
-X-CRM114-Status: GOOD (  13.81  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_173334_039875_64B5604E 
+X-CRM114-Status: GOOD (  12.19  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,45 +117,60 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 10:00 PM, Tim Surber wrote:
-> Asserting the AXI reset in vop2_disable(), while the IOMMU is still
-> attached, can hang RK3588 hard when buffers are mapped into or unmapped
-> from the VOP's IOMMU domain at the same time, e.g. when a KMS client
-> exits and fbcon takes the display back.
-> 
-> Assert the reset after the IOMMU is detached instead. Mapping and
-> unmapping buffers then no longer goes through the VOP's IOMMU, so it
-> cannot race with the reset.
-> 
-> Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+This series adds device tree bindings for the Rockchip RK628 (RK628D and
+RK628F) multi-interface video bridge IC and an atomic DRM bridge driver
+implementing HDMI-to-LVDS mode.
 
-We should also add:
+The RK628 integrates an HDMI 1.4/2.0 receiver, a bidirectional parallel
+RGB/YUV/BT.1120 interface, an internal clock and reset unit (CRU) with
+fractional dividers, a line-buffered post-processor (scaler, timing
+generator, and CSC), a dual-channel combo TX PHY (LVDS, MIPI DSI, MIPI
+CSI-2 TX, or GVI), and an HDMI 1.4/2.0 transmitter.
 
-Suggested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Patch 1 documents the complete hardware DT binding (port@0..port@4,
+supplies, optional reference clock, interrupt, and reset) for
+rockchip,rk628d and rockchip,rk628f so future support for the remaining
+input/output interfaces can be added without DT ABI changes.
 
-> Signed-off-by: Tim Surber <me@timsurber.de>
-> ---
-> Changes in v2:
-> - Keep the reset in vop2_disable(), after the IOMMU is detached, instead
->   of moving it to vop2_enable() (Chaoyi Chen)
-> - Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
-> 
+Patch 2 adds the atomic DRM bridge driver (drivers/gpu/drm/bridge/rockchip-rk628.c)
+for the HDMI RX (port@0) to single- or dual-link LVDS TX (port@1,
+port@2) pipeline, tested on NXP i.MX8MP hardware driving a 1920x1080
+dual-link LVDS panel via RK628D.
 
-[...]
+Hardware note on HDMI RX vs. DVI framing:
+Unlike simpler HDMI 1.4/DVI receivers, the RK628 HDMI receiver requires
+true HDMI TMDS framing (preambles and guard bands) to lock symbol
+alignment and color depth; raw DVI TMDS signalling is not supported.
+When chained directly to an upstream HDMI transmitter bridge with
+DRM_BRIDGE_ATTACH_NO_CONNECTOR (where no HDMI sink EDID/VSDB is read),
+the upstream transmitter must emit HDMI framing rather than defaulting
+to DVI mode.
 
-As previously discussed, I confirm that this solves the problem, and I also
-didn't notice any regressions during manual testing.  In the meantime, I
-verified again on my ROCK 5B board with over 1K cycles of the reproducer script.
+Gianfranco Mariotti (2):
+  dt-bindings: display: bridge: Add Rockchip RK628 video interface
+    bridge
+  drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
 
-Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+ .../display/bridge/rockchip,rk628.yaml        |  253 +++
+ MAINTAINERS                                   |    9 +
+ drivers/gpu/drm/bridge/Kconfig                |   16 +
+ drivers/gpu/drm/bridge/Makefile               |    1 +
+ drivers/gpu/drm/bridge/rockchip-rk628.c       | 1907 +++++++++++++++++
+ 5 files changed, 2186 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
+ create mode 100644 drivers/gpu/drm/bridge/rockchip-rk628.c
+
+-- 
+2.25.1
+
 
 _______________________________________________
 Linux-rockchip mailing list
