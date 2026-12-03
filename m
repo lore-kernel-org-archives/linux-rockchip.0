@@ -2,101 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A6E606A332
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 12:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB21606A332
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 13:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zg9bfTn6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHtoZYgb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K2nyReFA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV8J5WZ9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ggooeJQznj8moOfUMeJjKv7YmMdxl30X2EzGwQ1rp6M=; b=Zg9bfTn6G41okAlSLKuCFYMJh+
-	s3z27QGZgs+GHNrbn0CvYy8GNcw3isJoWNXOiDjcw32fmP+J4KYNGFEVR7c2u/iKjIO/HglY6+kl9
-	mJShh85ymu8wEOgpPP9A/3km9vaaafU3b8ZfbAIaQOkvoTx10UogQUg2HO3TbF5LAyfzqTWFBWQGk
-	1FWiXKmqUC02WZc66x2cZl3KE/nxSF6WYMuDCAf3ALsJY7HfARggoR7EvXHWmj6gwiNNZFxZAG+0B
-	OrOHLGQaDg1Gext1Bu/dvtzuef2/0TUrTBOlEwdbUYR5S9wSO2H1LSqQLjDQJ1pN342AwNnRFG6IX
-	xgzFYPUA==;
+	bh=DvXsnUT+ognXnpHsNV4Qh3sRkvb3HZZbLeuTaYpXO3Q=; b=K2nyReFA2HQmNhYmP1I37YK0Du
+	GAqB2emejodQkjFeoqNvKKDtXI+UistLxX2i5avM3zEpX/IPuDPwNwR4Vpsjl8RNg14rzsfSulUF8
+	uoOLO2SBAJYoABOGQJsPmJQssEmnPSeQ8/rYnlF/ZZDpAxcI3XlEWKabzXJPcvGnM/CFIu1iLP/E1
+	k4MuIi5x+TwxBXeUSRZuZmDQ6wxlWcSBpm2y+FUtl8F84N/jQ5RLC7SvV/0b0dAI4huaSJAmYCGHy
+	9yOyaNt1F97wdTvPmP6X5WRPHobLeTppzj7Vc3blHgYY48i6RDnPI1d36GNDBXuneTMBwN5nsu2QE
+	sTei/x6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5rp-0000000EZZL-3LS9;
-	Thu, 03 Dec 2026 12:24:53 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xZ6W6-0000000Eg40-3xlA;
+	Thu, 03 Dec 2026 13:06:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5rk-0000000EZUC-1Rv3
-	for linux-rockchip@lists.infradead.org;
-	Thu, 03 Dec 2026 12:24:50 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-386ab9ab619so21632820eec.1
-        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 04:24:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300687; x=1796905487; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gGBPYJUqehUDRD0Q6zVqhjZO2b5MRuXk6nL7JCDo0tY=;
-        b=QHtoZYgbrd1HA0/bSbEarqnIZwCDb8w1+kTJh33IJhQPbsYC/mxKhN96gc4N3V44Be
-         2xK2xO1TbjtyNGCnVK98yvmLnSXTJv/cEAdExvC6JzEJ4ISiaU91luwKl8R6EIvFnj2F
-         3GgWuZA0UnPpxc2ob9j3SoIUs1uOO6iTN3zVVmj2ZSbcynW+D2vU36ltzzEn2sG2IxZU
-         +BFS5+HgT2JTPF0u4IihrPKs30QnQdMnNYmBPhbY3s6EwuIg8i7idmQKX02g9PkZLB35
-         +0FJw/4pF8m/nMgjKPvfiRHZKSWqCGwHPGTzJKAqtRcjgTSW/rHHQ/R9C2F6kWQnoQZ1
-         a0xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300687; x=1796905487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gGBPYJUqehUDRD0Q6zVqhjZO2b5MRuXk6nL7JCDo0tY=;
-        b=v1WiZYO/JLhK//Guh4XC8Tj06GbJzuUSGgjIf2w3LkFF5yMNFsOOnA0Ct7ODcY4+EC
-         3lJ3RivsZUnQQ/Hzo8rGEgCQ+80+SESLbuWCoZaeHe4AfwAbIEOtu7CZJWvm+Y1clnq1
-         vyu3Wf7+rzANmGqrk7IjBDY6O/e9rqwltd2gTnjvojnQHG86w6B9KmVcwgATxl54DcjI
-         UYGilWEWJs3s7mXoliDvJ4qvvgV9+zlJQZpZqsvcVddIk33xbU0rT5J4zVM1tzBegoVN
-         GL6M77SIdzbo/x4fL8qjJm2yQ0FoqZsbqYmIlMCw7v3CxK6FX/Ijd0XDC6Duk74TeD9I
-         duDw==
-X-Forwarded-Encrypted: i=1; AL+hErHSE2xbywXeXc5uFDgs/1UTDELu4291TZGoPo+IMAkxvPMTP1jgVcrT+/KN9OddDTNZXAizxB4bXSsCd/x5LQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+Ghz7fY4cqVzuaTAHFBm8plVLd7ccAyCJzgGW9HSNGEpZVE5UX
-	cSBEFHCx6ZIovi0bPBTGirfnw+2MTo3g/vy350Zjlu0i8C2UgR8DfhPjVQNJNQrI
-X-Gm-Gg: AZFdTZeT30WgItF9jjHwvxbLUnuOpN1J25gHMBkUWbFSpr7w8bKf2MnLVxCJ8KUWvY3
-	eLQU4RX0Agu0G8fYe0sdFqum0mbAKpCBmOmnuvrXHxAnqRggEORO4VkksFkKCd3jUnJIuPkBnCh
-	LFkxWMKe/c7puyeqqepVkozAoUE6wFSsblpAvC9YiVaKLya+Ha/WoBDKmEJzxQdTHFK5DpIR8Vb
-	OsH2gObEr3OV2opBLGFd/MPs4juwgpLixP32BPG8bqhautmDwvRrSNqcHUfLzwi2b6BrfTTuYSk
-	QQedrf921B+S5VzrvF3K4TSsLc7bWVQhFszBsaTcd2TsQTAoEnoT4DYTsZfOA62/VIrFe5Kjo9d
-	HOrkXJoKcbo0yvBiLORaBwBDr45X2qHS37MnSrul78l+KY1+7kEBVo8u5NsHwqFbb/4tUu+fW5U
-	q7E2BCdCL+kQFg96rsSc5UX838CNcddIeh/nco7VJTQBw/0jsuW7g4wA9r1gnT3IdbFxBaqFhm0
-	//umXgGstnQ095pEYvGTJm+BkLC49njCHuK0umls/ytH4MCoBdatrAFGSPT3L0iUCGIKSBlJVRu
-	BhQAsfKuHH3cAmlQd/WbDnHYtspnko5MgdbUxEaWDdg8UicRox7T5Vq424aIgEb9F8CV2DBJGf0
-	=
-X-Received: by 2002:a05:7300:c011:20b0:386:b100:467f with SMTP id 5a478bee46e88-386b1004ac7mr38142055eec.11.1796300687378;
-        Thu, 03 Dec 2026 04:24:47 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm108777099eec.25.2026.12.03.04.24.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:24:46 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	id 1xZ6W5-0000000Eg2H-1hqP;
+	Thu, 03 Dec 2026 13:06:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4692B400B4;
+	Thu,  3 Dec 2026 13:06:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5469D1F00899;
+	Thu,  3 Dec 2026 13:06:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796303188;
+	bh=2mN7gT2t/mJro9RU11E/95sbMIT3YIYIHualoViV5Bk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HV8J5WZ9bhRuST0xOhLmaBHBdWsObhCCvtCijiy+FxmEIPqp6mhAiR3xvVQr2owTT
+	 IVpMaPv3SKWA0fm+EIyGOZmCzGhL6nxTN/vLldjAPfrC/gyNxwsIuy5XITqCfnpjaS
+	 ZFdU0IOU1zrWTvAepSspslZZlED+uHGzXr3LTUDLb48rNih7SElIrSELKStjG6zoNK
+	 pEJJcTjoEuo9a5BWU3mF5rvLgXS0pblWyg6xljheFZH9rMXvDA/TpoSTb8yiJQmTYL
+	 Bhk6KyS4WstFE8ws4HxFvk89Y7ZBVGwC2/CyxS5BACFvgmmizsS2e1ud5YnahPBKTa
+	 mo8SLW8z8J3bw==
+Date: Thu, 3 Dec 2026 14:06:23 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Ondrej Jirman <megi@xff.cz>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
-Date: Thu,  3 Dec 2026 12:24:12 +0000
-Message-ID: <20261203122416.682071-3-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203122416.682071-1-weihong.guan@gmail.com>
-References: <20261203122416.682071-1-weihong.guan@gmail.com>
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axFpTwBnyAb4Otuc@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_042448_410644_356BCAAF 
-X-CRM114-Status: GOOD (  12.23  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,65 +77,52 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RV1106's OTP is read as the RK3568's: 16-bit words through the same
-user-mode sequence, 0x80 bytes, as in Rockchip's own driver for it. It
-only needs two more clocks, so add its data with its six clocks and the
-compatible. The RV1103 uses the same block and compatible.
+On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
+> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
+> the RK3568 TRM "is asserted after power-on reset until first link up".
+> The bit is thus already pending when the driver unmasks the interrupt
+> after resetting the controller, both in probe and in .reset_root_port(),
+> so the interrupt fires as soon as it is unmasked, even though the link
+> is up. Since each recovery resets the controller again, this results in
+> an endless loop, as seen on a Quartz64 Model B (RK3566):
+> 
+>   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+>   pcieport 0000:00:00.0: Root Port has been reset
+>   pcieport 0000:00:00.0: AER: device recovery successful
+>   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> 
+> Clear the bit before unmasking the interrupt, and in .reset_root_port()
+> only unmask it once the link is back up, like in probe. Also keep the
+> interrupt masked while .reset_root_port() resets the controller, so the
+> link down caused by the reset itself is not reported.
+> 
+> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
+> Reported-by: James Le Cuirot <chewi@gentoo.org>
+> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
-Tested on a Luckfox Pico Plus (RV1103), the node as in the binding: the
-OTP reads "RV" 0x1103 at offset 0 and again at 0x68.
+(snip)
 
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
- drivers/nvmem/rockchip-otp.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
-diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
-index 7eb834516..43712b6f0 100644
---- a/drivers/nvmem/rockchip-otp.c
-+++ b/drivers/nvmem/rockchip-otp.c
-@@ -387,6 +387,18 @@ static const struct rockchip_data rk3588_data = {
- 	.reg_read = rk3588_otp_read,
- };
- 
-+static const char * const rv1106_otp_clocks[] = {
-+	"otp", "apb_pclk", "phy", "sbpi", "arb", "pmc",
-+};
-+
-+static const struct rockchip_data rv1106_data = {
-+	.size = 0x80,
-+	.word_size = sizeof(u16),
-+	.clks = rv1106_otp_clocks,
-+	.num_clks = ARRAY_SIZE(rv1106_otp_clocks),
-+	.reg_read = rk3568_otp_read,
-+};
-+
- static const struct of_device_id rockchip_otp_match[] = {
- 	{
- 		.compatible = "rockchip,px30-otp",
-@@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
- 		.compatible = "rockchip,rk3588-otp",
- 		.data = &rk3588_data,
- 	},
-+	{
-+		.compatible = "rockchip,rv1106-otp",
-+		.data = &rv1106_data,
-+	},
- 	{ /* sentinel */ },
- };
- MODULE_DEVICE_TABLE(of, rockchip_otp_match);
--- 
-2.47.3
 
+Ping on this patch, since it is a recent regression, it is targeting the
+current release 7.4 and is based on v7.4-rc4.
+
+Looking at the changes in pci/for-next, I think there might be conflicts
+if you try to queue it for the next release instead of the current release.
+
+
+Kind regards,
+Niklas
 
 _______________________________________________
 Linux-rockchip mailing list
