@@ -2,140 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA25606A330
-	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 16:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62B2606A322
+	for <linux-rockchip@archiver.kernel.org>; Thu,  3 Dec 2026 17:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NKIDYz78;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VRzjrMLL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jaO6u5My;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IwPVsNzL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4DGeUfCSiv0Ck/S8HIlSHtMe4af2YzrI2vyy0KW4mLw=; b=NKIDYz78PkKFF8T/cT/9dCe1sG
-	NZyRn/xrXYCahRd0AtichBCukaL1YXT58wZQ6rkd9N1lUV8KO4bgtIAjGzJaWTV3IwqwugTdKH5go
-	cxyiHi/jGTguFXZ0h6DyxXZXWpxytGFkwyornx+QyRWr1WaWu7D3ybRgfjU7+5XE46RyUAa+uF5mZ
-	tlZ28R2UVdw8XdJo5wEQlD0B+EcRgiR6yDMHvigNa3kZuIdJS2QMzUn2qxXqb4fTlZ8HZyH/DTWjc
-	4lcqy/0WOl0ZAlRQhPSZt5BF03UVSJrCbd9iF5OxDahODeHpHwNAmoPQxNj/YvMgsG32Gp9AyCK2Y
-	74kHwWUg==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=tE8cGlXsab4+FX2lOG+DP9gTM6mAlABfBeOKiwNUBAo=; b=jaO6u5Mycs6VqwmKeDS5RgdVME
+	tQP0KDeCwbblkYOUyzaRLSC1kHpWHgKOfbKAnVaNRqFoJq9YEWHPOzCymVUgQC84PiaSZwDeuves3
+	b5xR+a8rMP/2lCzF7GQ9Q2+PFoQAKVLsYWaTWsDRNGzuVW3kWSTaIx+z1lqt6nlRtLCdykSCs02Yq
+	YfxwQZEZiNP5gRt//ID+DWZxU45y0SjMI0s7xbGaYxbJKFBzJT84SRAkVm2lSWoTcrLlCLuUMJIBx
+	qIQpYHbfEhJ4Xx0a81+dxozsypxs0YuQVlSxaU6GstAB1pss3qizs/qGPtestf0suDm54jLHgEwVv
+	zYOED7IA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZA5N-0000000FLWp-3Rnc;
-	Thu, 03 Dec 2026 16:55:09 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xZAPS-0000000FPX2-1Aqe;
+	Thu, 03 Dec 2026 17:15:54 +0000
+Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZA5L-0000000FLWK-0xCj;
-	Thu, 03 Dec 2026 16:55:08 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NoJO45Amm/Qb21qgSakgmbY1VINpAGTkobyUzJjKmprL4MPSnL6Puan7tm11oGcd5OOKY3TU1CmwRMlSMGu6Bxc9VDNeWAwzl1MS2dFqTCb9r4mDTprpjgDANte13WnlHU7jeqS6d9fdC6uLC39QFJ4JZ6tzUjMnt4S66e18jhAwQsW/nxY61Kgx8r7j2iFs0HPzfp/4ifDDmwQxmHwROH3MB6f8I9O/Lq/yy1sIIlRVuUmqd5XlxMQM25jddDENqV+hS6/gmL2+njyOxdKPxVOMcZjMhDM15DvI1Djt+n8ODBEZ1h/JnmCUn1PEOBlKyl37QY4yf9+iJ6WLwJGnvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6FqAiZ7DVS7QyF6l6WN1eVRjI2pnxSNutqoFbIDzW7g=;
- b=uvJ8GaolbGGUGqlD9dgDd4/IFWBgqlXUdratv+qh+A5yO1j71kcOedFLLUBiHtjaDGcChmvEAOyCNh/BgEKa5TLZp3tpMy2D6syckn6wA+xUAwzBt/tXCJfFG3huGS3Z/XmgUQx3GMX7FrjrKRUCONqXFiJZKYLzQQP65kEYT75xb3KzTjjCiWAytpT36zHs9u/CRt0tKGy+EYVarvcNvQ5OCvWwegcys2Fdid9PGDcgczbuCTxSXL5IyZGkJaYhQG0RaeN6SmUr3sQInEff2Bk0yWnEHzEH7JyHt9Qj/7IuzJ8NMSF5LuM5XfIVduZz8anHvbugZyD9BN2DHHGOiQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6FqAiZ7DVS7QyF6l6WN1eVRjI2pnxSNutqoFbIDzW7g=;
- b=VRzjrMLL/9Ku2H2F/dVdYlrKm9IZ+oi7ucFaiGMz46chiJ6gSogngHd7sL7aQmS1wd1YHdf1u37k7pwPOoMst3oh//EeXMyK7veDJllOIEB5d1TjKUnQuPTlCiNJibGJIZYbaTo84sc2sS640kZSIaUuHMyBuf84o/5a3Jp8v0djaRKYG4Vc0M2yk89otABY4WIvD3IjCLqXgZCPXVpXLF+K8MsyrkeHY6QDhBhaNUkDRC5njwug3wgtVT4nehixuOBmYh9qhffTFdNFeZhTukw7C4/BsSKslXfFgeXSgxjwejyYhfya6blNlNGKq/HWhYSH5Kg11ZndoAY3ESwEag==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AMBPR04MB417675.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
- 2026 16:54:59 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 16:54:59 +0000
-Date: Thu, 3 Dec 2026 10:54:50 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sameer Pujar <spujar@nvidia.com>,
-	Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org,
-	patches@opensource.cirrus.com, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-tegra@vger.kernel.org,
-	Wentao Liang <vulab@iscas.ac.cn>
-Subject: Re: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
-Message-ID: <axGe2lzUc4_W2qDr@SMW015318>
-References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
- <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-Content-Disposition: inline
-In-Reply-To: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
-X-ClientProxiedBy: CPBP307CA0020.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::6)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	id 1xZAPP-0000000FPUu-29FS
+	for linux-rockchip@lists.infradead.org;
+	Thu, 03 Dec 2026 17:15:53 +0000
+Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-386c3309469so13048183eec.0
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 09:15:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796318147; x=1796922947; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w45c5m7XJ9W4DMhvMTlc/pibphl4+SBryw8cOxtMD5w=;
+        b=IwPVsNzLd1ZdkLFHQTiEEBpb2zxG/B0tJ48iOFwsPTeh74qEv3oh4zXHTk5qBzWl5B
+         uIcKa81GgnZyqz8v9Ge7TT1+ev2AhEv7LiDTuSq5BSA5TuP+zi2KvMFUDuKyPxrpwV14
+         oaFP77pNHziZG2MlZWYBoUEJZkwTxqT+oCjSJaR8+34t72wV0xO+iwWm06L3VGGKLQWX
+         YE83aFlYqQHgz9vl5YzoffW/gs54Ool5coX6maJhSV8VMftzx8FhP55TD4xbJgH9wUVT
+         CEq0MbnZMrEfbpV2buZ+MJOdL5heSjnFklvI4PD7AzTdG+VuSiREn8ep4bp0N28wSKZa
+         RlzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318147; x=1796922947;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w45c5m7XJ9W4DMhvMTlc/pibphl4+SBryw8cOxtMD5w=;
+        b=F3K/N52mKhu/zU3T3tFZzPFE9Tb+m+sP2fM2jLg2LkVcECPR2MCQAlY7eCIgsps/lF
+         OAHVfY8QBeBJx20KFUFIU4LRvX1LIP1kamuinZoeFPVe6s4BHiDzbDu4eW0pmpsi2ksS
+         ahcfkZrJBzeM3ACuJ0d3VW3w0QCph0DD2/KpXiw2HnJX9EeAek1EqvFcLTZ4FnXLHLap
+         40cVY05Zv2SvgxckXuAJq85zFnsifMFdXl461f2+Z9WvS2LNVT8MqOq536T1VNA4wHnQ
+         lm74iBvi10vlQy9w5aP+vK34XjYrDPIvPcoiLMnHBph6pPwV+V/6spSrc4qcOMvfWRg5
+         96cQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJCZr8gDPE+GopAhHcYfIv0BsP7NmfS38NbRoBdllRUZ48vs4AceL6bF3xtfuQx2wL7UWnpiAG9wBgjt4ngA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z957hbufxuJ8i9cDF9eg/MmR3xGStZ4GTqwm8mnXnRoPL7A7J56
+	YfVt7jv5boOqLVn/lVNaUt3EcPUUnJUS2+Aan7RPDZ4YxtcwITinc7NLbzmbxWWeyVcj+VLyCc7
+	Y/IaVdGJ1NA==
+X-Received: from dycnr11-n2.prod.google.com ([2002:a05:7300:e9cb:20b0:387:46b7:3e71])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6908:b0:382:f0d4:1e77
+ with SMTP id 5a478bee46e88-38571219f03mr43062138eec.36.1796318147079; Thu, 03
+ Dec 2026 09:15:47 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:03 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMBPR04MB417675:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b0b01825-e9c5-4fdd-ba10-4c57b0cd8ea8
-request-id: 5b8d6522-8666-4ca2-6d06-08df515e2aa4
-X-MS-Office365-Filtering-Correlation-Id: 5b8d6522-8666-4ca2-6d06-08df515e2aa4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|5023799004|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: Gl43ladb7/aouUhW464Nxi29ahBmDNN3hNSsTHIW/9do3hqGQ1Riw02h8sbtjEEfi7Xdyq+LFfjYE1Q+zBW7BXhcbcrfSRNRH/qnv18apUnaizXACj01A+ZCzYHZdq2rI844cHRN1XfJtx+RMBBYbCXOVeM5Xvj0tEvf+CZTpn7y8lwhWCNjXeS8Lok0vKvTOVXfo1XFTTYZpiOo8U1LwKIDdWP5O/hfsjN8As6fJkOqRWEb+e4vlxfDpYKazFsN9h5NtXteifvrMgUhoNlHh82hqXBcfdwsC16q9ipuMDmTKgAf6gfvbCVlS+x3kOLqVlwGPoCo/2ejtlFItzJMhlwALKNLCSA1tBzsGj4ucybp+gGactQE9KbfPE1dfWzTmbGv11D2HNJoSuBiM8P+csI1wweCv8mk7kZBL/zMcFT6qg6SoNTPzQIka4i1++x717mULjZJZzffTnJY6zVfIYdpNgfOewNF7qMZRZDjEtGCqc/uro1gcT0M6+i31RQDEL6yyRQqrKopqvAxUOlk1ESMlM+UAfD/KU/b0XeyLsIfVOwn6R4r6c5aYSW1imYOCb5fXtyxPF0TM7ufMkCx/ICO58v9mxmM3slyZNC4zQc5ImcP9B3p0zWDCoBqm1KP
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(5023799004)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bLMWCIFGri2QINOvn5owAeEPiA/9dOK5/yUGWS2bKb13egkNS+/X50pMmBty?=
- =?us-ascii?Q?jU5S64khAnFLzxhWeJlLDez0/5hu8pySJXdnClHRRyUTE2bWHuQUbvIX7tXS?=
- =?us-ascii?Q?9/5ztC8h+9eln+c1rZMWePIlV0BjM11KZ2AkfAT/SCgmU7y7EIqvondkOO1+?=
- =?us-ascii?Q?mdlCReCBBQLEK01oiaaBSOlFrsRPKgFj3yHnkLckYfYNEBE9gOblMdQOiquy?=
- =?us-ascii?Q?/2RpmXuQu6nP5DN6Z7UFNYy4jo9Iyss2GunJW6jof2raStLDgxfqZ6aCOaUX?=
- =?us-ascii?Q?tUgA8sAtjMD/wfDLI+rR23enIgxKQSIvPDPWhbk7tcf3huCxniwPi7t0cIV6?=
- =?us-ascii?Q?zLxrU+cz7w/Kps+EzgwnZCMdA7QkexEH4/avxjd+leA8eisvl4yNu6esEt0R?=
- =?us-ascii?Q?odMyHHfg3yyGhE+RfhgbA1OIM+qeWq5A28S0BwMm1QMEYaXpecujj10b5OOY?=
- =?us-ascii?Q?b4afFy6H2/sAr+QBwDiczR5Pqlpzr2PBjbJ2f5wvhgklX53U+Ic0PvRj/sk7?=
- =?us-ascii?Q?zHtVyqk5Ub2g6rZbDvFqZg9nV1b8s5txtarPV0Y7I0V0wRT7gTmNfn4W3hmU?=
- =?us-ascii?Q?garU2XdW8LMHLN4rRCdZSe0O6EbeO9XQXk3T006dOGJp6O7cSnkgYFhFYRpr?=
- =?us-ascii?Q?eHyV2DkqmY7JH24kg29Cj8wkkIpaV5zUbsSYpaZgDpw3eK3x/m/gE/DnRHPN?=
- =?us-ascii?Q?9IFAy+RHAPbRgrvGvSaIALoN6Cl+Yf9jKrbT8FFX1y2R6JwRUqvJgpXqB3nY?=
- =?us-ascii?Q?j0031cqXjEQ1IcWkSX0nPTBwD7Y2eHcIVGPnYg5G2/ZtxPkwkams4CJf5evJ?=
- =?us-ascii?Q?LVJHAfaHqIwVimdn5pACfKwhCpyaVtPLuM24AClhAQ3eywJjSzTn2qgM+nDc?=
- =?us-ascii?Q?N61sU/GeI3rIbb/7Jdpe/mIb0cf7AvJBg10ub7bW7UQM4qB4SazxB0r4Amoe?=
- =?us-ascii?Q?HB+tBoTfIkzmvWwPdqn51kqYDF41tZ4NJJxyw6kzf8vI1UFCOZaCtNJcEJne?=
- =?us-ascii?Q?8mS8cdaOFO6Cbyw7lUE/Pl/mmZXKHk3vPdK5hcrVlGRnZyL+PlIMcUllUNGn?=
- =?us-ascii?Q?VvF+/NqTkKbLV1DLHOW7tH7auDFKc0t25hRev+CAjbAWlsoTaBiMao4KPmoT?=
- =?us-ascii?Q?JsDAmzENdp7ThtO6z/T/X5MY9KR+o7Z7aNYyfmBtGqwx0CTvuMuDLednN/QN?=
- =?us-ascii?Q?JsB11tOr9w0xlzYLfJkSlGuw6v5dKrJS+Fowfa9lIOrEwmnnf5U00puQb5M8?=
- =?us-ascii?Q?uJXsDIjCIF8gJacRucmb3GQJsfZ6O8ew93Hqn/noDLIoFmelgfBEyqZu1ioV?=
- =?us-ascii?Q?Qc3J0pQxSJWADPCVFRLoMFuIO7OmT0L25zcgOtDV9WUTNm9gbg9lp9GtvDPA?=
- =?us-ascii?Q?w/9D3r6ZZH+kQqCplG2/llAHxNEAJqQroDUvEfT0wow3jaZOuOCKvuDwr2GF?=
- =?us-ascii?Q?9rFf4vkt82RB1trYqDZ4ZTN/D0Pfk2OQ9nb8Z7fJfPkvnculNnHbgD2SzfGP?=
- =?us-ascii?Q?5PcJhsSZE0KZhzU3fKbokpA1TLrobkA2+8UFkO/Zf+N8WDkHFHY0qik/f1FU?=
- =?us-ascii?Q?hd9io22jCjBg/P7ajn/0oU9BbDUj4e8R/1YF3cUGodTY/X0tg+cRaoT6nOFk?=
- =?us-ascii?Q?9DBKXhMdNglx84hjGxtuyIcjGsGBC6W3qfA0yqYpRY+X8VoTPkIpGrPafmWh?=
- =?us-ascii?Q?eBShFfAy14V628v2J0lfUv5Po6XGJG+imiBFIz03YG1kcWfTFrY0QUvaxCYh?=
- =?us-ascii?Q?V/b0sShcyHGkduE0ro0CldpDSP/wOftSTs7zR4hg0Z0+MGu9/VyF?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b8d6522-8666-4ca2-6d06-08df515e2aa4
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:54:59.6675
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gPZS1Kz+maW8htrO4QQky23E26PKbqFzQgLpDEfFkL3R2jZwDVwAs+1QmmFM8n2OhxxUjRFTaHfVeiApZUfz+b4taxWrzk2G7wuwZDEI5RaEGjaf6AD+qQkLvg649wvs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB417675
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171504.437153-1-irogers@google.com>
+Subject: [PATCH] drm/rockchip: dsi: Set .owner = THIS_MODULE in dw_mipi_dsi_dphy_ops
+From: Ian Rogers <irogers@google.com>
+To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Nathan Chancellor <nathan@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_085507_267763_7907D065 
-X-CRM114-Status: GOOD (  15.60  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261203_091551_637875_57D564BE 
+X-CRM114-Status: UNSURE (   8.20  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,46 +93,51 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 11:23:35PM +0400, Arina Kharlamova via B4 Relay wrote:
-> [You don't often get email from devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> mxs_saif_mclk_init() registers the "mxs_saif_mclk" divider and an OF
-> clock provider for it, and nothing unregisters them. The divider uses
-> saif->base + SAIF_CTRL as its register and saif->base is mapped with
-> devm_platform_ioremap_resource(). When probe fails later, for example
-> with -EPROBE_DEFER from the DMA PCM registration, or the driver is
-> unbound, the clock stays registered and points into a mapping that is
-> gone.
->
-> On the next probe clk_register_divider() returns -EEXIST, which
-> mxs_saif_mclk_init() treats as success, so the clock keeps the old
-> register address.
->
-> Register the divider with devm_clk_hw_register_divider() and the
-> provider with devm_of_clk_add_hw_provider(). Both are then removed
-> before the register mapping when the driver is unbound or probe fails.
->
-> Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
-> ---
-> This also covers the error path fixed by Wentao Liang's patch; only one
-> of the two is needed:
-> https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
->
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while the PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). When CONFIG_DRM_ROCKCHIP=m and
+CONFIG_ROCKCHIP_DW_MIPI_DSI=y, dw-mipi-dsi-rockchip.o is linked into
+rockchipdrm.ko, so omitting .owner leaves phy->ops->owner NULL and does
+not pin the module when used as a standalone D-PHY provider.
 
-Your s-o-b need before --- and just after Fixes, other it will be discard
-when apply patch.
+Set .owner = THIS_MODULE in dw_mipi_dsi_dphy_ops, found with Clang's
+require_explicit_initialization attribute.
 
-Frank
+Fixes: 71f68fe7f121 ("drm/rockchip: dsi: add ability to work as a phy instead of full dsi")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
+
+ drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c b/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
+index 30d6f83cd5da..d0e2c8338d87 100644
+--- a/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
+@@ -1366,6 +1366,7 @@ static const struct phy_ops dw_mipi_dsi_dphy_ops = {
+ 	.power_off	= dw_mipi_dsi_dphy_power_off,
+ 	.init		= dw_mipi_dsi_dphy_init,
+ 	.exit		= dw_mipi_dsi_dphy_exit,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static int __maybe_unused dw_mipi_dsi_rockchip_resume(struct device *dev)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.839.g22a8290db9-goog
+
 
 _______________________________________________
 Linux-rockchip mailing list
