@@ -2,75 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0D4606A32C
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 17:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83069606A322
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 17:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p/QdXT+i;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=psK5Hzhd;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:Subject:From:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1HIN5t4k3SnyfxJdIbX1s8z4UeQ7iwepvkQ1dp8voxY=; b=p/QdXT+i/mJckDtwCpeCXsoph+
-	RaZda3C7uM+bWsg7A6QR5DMLLGdDSBDg9qFtZcWrduTPXVfYnQR8PXuWgWIUBRlgLu6lpaesNvB5U
-	xGQu1Ko9Tq9TSbDIWJmpuFZRtzmyiGrwx3ZuqhkaMAVU4gMv52YOqSjK/Q1KuMV62ns9ZFUgtBCO0
-	yBmUqkN/3oPdBs17Azsz82Lobw+xg/9J+98n2Dr0/la1T8LCY+XEUB2a8NAy446Lou1K4hMWWXv6x
-	vCiVpvDEOHmcC13nE/zw/33Zo1i9sE0Frslvbmy/xxGLSIDfSAFU7fcUlngUKwrxluus7MpZsVnJA
-	wB+h0NnA==;
+	bh=ehjR5wcgSqMQHeSNjWIuBddGgZ7zQpA2VwhGQ0Bs//g=; b=psK5Hzhd6xysy4dzrS4LgAE6Y5
+	mHcfLeKvqh84VBzoMq2HK1bowtF/lqh91Hxhzeh+rhcCiASxYrJTArjkNtsyJzznZf/wl3XIWwX24
+	vkEhGQy8UiS35tAPBx/DMOg1YoqjzXbDhxUncd69iaoqQVDWtfkKXMA8OcHmYWA6PJiZz7BegeT5q
+	oaT9urj8FbYLHz0LQxD1CrVe5yV9n0rSSs6s4mAKTwb29n0UlV8TFu1OShPf+Hqj+/SV+IsZJ+qm8
+	f0EVOh9gXzq6aztzEYsip5RaudIlDJvhSIB+sdSCAGk+m4rtNMGuPYaEQOFOYx0lRuvjQMg5uNuV1
+	ZW1ikW7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWdg-0000000105B-2YQB;
-	Fri, 04 Dec 2026 17:00:04 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWdI-00000000zwQ-3YLI;
-	Fri, 04 Dec 2026 17:00:02 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796403559; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=FZ3LlZL8WQTxF5slO522j0X0Bx83cl+1hlCt7BCvNXi9s3zPBewtzs9LahpibUwu7z6c2D7CQc3M7AQaS8i9eAl6RlZpRAILLnOvpUP991RSC195rkFJhZxHLykkQt2k5e0C/H0evDoTQqXPtMwYb96P1Yn7VdWQ6KoCSodvhco=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796403559; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; 
-	b=VCMEoXTjydMiJ2nH8UV3vr0AkH9nblF4e/ZMnd3Pl5IaJo7ZYl75NWOyMsynzLdgEnySJmL9lXavpW7W7A459rdN5cUcka/yo5RtyXoSyQbyqPVbY1dh/Q0hzdaZR7iBSrhpPcUsyARsLYX2WJo51t+85NL8Ie7RjCtyT+qa/cg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=jsRYrkmh9OkcUlIV8omzK8r6VqhV1nCytGuXZsBGSyHPfAok8RGbUqOjJYA+b5k/p0tb+x9qrnczkqsmQDSV0p2uAKDUAbfqkm7sqov59eweXES/bwDcU9aPHKpJo5rOXnXkogXoQxx+kquqaSUzTjiqjJ2IJWD22G03wDKoafU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796403556961796.5645903062077;
-	Fri, 4 Dec 2026 08:59:16 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 66E8518205D; Fri, 04 Dec 2026 17:59:12 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:59:12 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Igor Paunovic <royalnet026@gmail.com>, 
-	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-phy@lists.infradead.org, kernel@collabora.com
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-Message-ID: <axLsanr0m83u7uEd@venus>
-References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
- <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
- <2026120340-designing-playroom-0d07@gregkh>
+	id 1xZWrZ-000000011rF-1IXx;
+	Fri, 04 Dec 2026 17:14:25 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWrP-000000011ga-26a4;
+	Fri, 04 Dec 2026 17:14:18 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13F151576;
+	Fri,  4 Dec 2026 09:14:10 -0800 (PST)
+Received: from [10.0.128.22] (unknown [10.0.128.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B61813F86F;
+	Fri,  4 Dec 2026 09:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796404452; bh=9F2I2uudZf09IBY3rKLqL9P+fgppPQW/f/AyL/FnAKo=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=qOJ6wVqK3zjbGoHZ94jMflw4rssf/SmMasFlwkXxZYHumZvtnPRxSGG0XMLClbqmO
+	 V4Yg753o6bd1YzbH7rgWXqgsQA4QOFNtsWlcxTDAGq8/QdbMNSkHRhnGUYsjJ2elTV
+	 8cIGrZZaG9vqjdo3zy1k8+7n9KZhsFwm59gFBoHg=
+Message-ID: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Date: Fri, 4 Dec 2026 17:14:06 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <2026120340-designing-playroom-0d07@gregkh>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.394.11
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+From: Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+Content-Language: en-GB
+In-Reply-To: <20261204153227.7794-1-pavone.lawyer@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_085945_035258_FD0C1278 
-X-CRM114-Status: GOOD (  22.76  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_091417_096866_D24D3363 
+X-CRM114-Status: GOOD (  18.51  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,113 +78,57 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============3546234483969513767=="
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+> Hi Robin,
+> 
+> On 2026-12-04 12:00, Robin Murphy wrote:
+>> If you reach the point of creating private abstractions of entire
+>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>> think "Why aren't other drivers doing this?"
+> 
+> Thank you. That was blunt, and it was right. I went and looked: no
+> driver outside drivers/iommu walks the reserved regions the way my
+> patch does.
 
---===============3546234483969513767==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bazzrm5meahfrfhd"
-Content-Disposition: inline
+Heh, sometimes it's hard to see the wood for the trees when you're 
+working backwards from one very specific symptom of a larger issue.
 
+> I am withdrawing the series.
+> 
+> The driver already does the standard takeover. I think the real gap
+> is smaller: the VOP2 is not stopped before it is attached to the
+> IOMMU domain, while the older VOP driver resets itself first. I will
+> look at that instead, and only send something if it removes the
+> faults on my board.
 
---bazzrm5meahfrfhd
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-MIME-Version: 1.0
+I don't doubt that both the IOMMU driver and the VOP drivers might need 
+a bit of smoothing out to make this properly work, it's just one of 
+those scenarios where I'm almost certain that taking a step back to do 
+things the "right" way will end up being easier.
 
-Hello Greg,
+And that's not to say that this "minimal glitch" approach of pre-mapping 
+the initial framebuffer prior to attaching the domain (and ideally 
+unmapping it again as soon as we're sure it's out of use) isn't still 
+potentially worth exploring, just that I'd hope we could pull the 
+relevant config straight out of the VOP registers, or at worst add a 
+DRM-appropriate way to query any existing sysfb aperture. But yeah, if 
+just stopping the thing for the duration of driver registration is good 
+enough for now, even simpler!
 
-On Thu, Dec 03, 2026 at 05:48:53PM +0100, Greg Kroah-Hartman wrote:
-> On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
-> > Update dwc3_enable_susphy() to take dwc->lock while updating
-> > GUSB3PIPECTL to protect the read-modify-write cycle from other users
-> > accessing the same register, which is soon introduced.
-> >=20
-> > Note: technically there is already dwc3_ss_phy_setup() as a second user,
-> > but it runs and finishes before any call to dwc3_enable_susphy() should
-> > happen.
-> >=20
-> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > ---
-> >  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
-> >  drivers/usb/dwc3/glue.h |  2 +-
-> >  2 files changed, 16 insertions(+), 5 deletions(-)
-> >=20
-> > diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> > index daf5aec07fbf..0cb1b33a7c98 100644
-> > --- a/drivers/usb/dwc3/core.c
-> > +++ b/drivers/usb/dwc3/core.c
-> > @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
-> >  	return 0;
-> >  }
-> > =20
-> > -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
-> > +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
-> >  {
-> >  	u32 reg;
-> >  	int i;
-> > =20
-> > +	lockdep_assert_held(&dwc->lock);
->=20
-> Can't you also use __must_hold()?
-
-That sure works and looks quite sensible to me. As this is the only
-feedback for the v19, would it be okay to send that as follow-up?
-
-The merge window comes close and I would love to see this series
-landing in v7.5. It ensures USB-C keeps working on recent Rockchip
-SoCs when the cable is hotplugged in opposite direction (which is
-broken with upstream since USB support got introduced for the
-platform) and unblocks further fixes on the PHY side as well as
-USB-C DP AltMode DRM series at the same time.
-
-Greetings,
-
--- Sebastian
-
---bazzrm5meahfrfhd
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsS8VwACgkQ2O7X88g7
-+prwHRAAhbzS/N9LEG+erP7QOYJb/+MobNxLM0THr2f0/TQGAKkzfqmHMNBYpL3S
-2RA+lcWBC38ztQHcqkIZZ1tvdkXTk6P5CiQjZOiQYMskF64MT7Yy6biVGJ2/Zqrz
-eR+fcaipaJ0lapfUs9pgL6rSgmZpzGqQxyhUigHA+PxMvoJ3ktYYHCzhathQQEyO
-9pCFGjN9F11CJNJwCtBGoOy6AIcFOXKHCSq6rS0WFHmf2maZAA3CmfadHYEKSVJy
-XBdK73FvLx4jPFo3kVWBavxxbzaX4fq+zj6ktpq2Rrt81UHYbKNkluPxkeY1/wnS
-rHjBllUxtlETj0hDs9I2XfgFsd0hQBoC1BfhKHJWd7VzKiHbrd8lHPcPelsDyAy7
-rZu6Tqdt8O6p5QarX/a41woMZsBRBJb3Xkv4SXeWSgsbiaF9awt4ScbmAS/6bzp0
-mk0S5n6L3mbRexb52tC/n9Bmkg+7aE2FBjRXhV7BcT3ACaMOQL7Cx8H6970GgAn1
-GMsH3zGsoY3Q8LXlG+4xRHSXkhpCHv636Kne6BGFPmqYxV9Ml5hSpaiUQgMGDII5
-pt+hSSykFQOIlhIWbewgFNck3zcyd8LYNtah0wpg7kYgf0KvRmZ6+xbbsQGPOOi7
-SAWjRkuVUENUbR8kHzKaaNciAf1a6RMadZHXENitvg6i9IoxxBw=
-=RSU4
------END PGP SIGNATURE-----
-
---bazzrm5meahfrfhd--
-
-
---===============3546234483969513767==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Cheers,
+Robin.
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============3546234483969513767==--
-
