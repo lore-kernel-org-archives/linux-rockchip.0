@@ -2,73 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3188606A339
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 12:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9664F606A322
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 12:08:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LmJq5SPp;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YowePsds
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OTY1wKaV;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Uxzc7I7/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=csWeG3psERomhr4rPIVr3mYFCa/KGZzTIG4tCcAIxb4=; b=LmJq5SPpTQTAEpDQ5XC7LxhpPV
-	l3nIqY8zHYv/pY8O+liXyxpQGpKh1IrsE6YscU69CQ8VHpkBBd55v3lOZ2YOX0GYndmYtSRiu8S1z
-	RzjLTMGf7pYISW4aQ8RlNoGmMirGaPQ4iRK2LkbO9b1nXLnmboz9mwT+HzAwmYwUmpLVCR+K6GI4P
-	Th8HoXrOoV6mwayh0ewi5l12IWZvRTkYH2lJneOIVOnOpb8ENwrmjz5pRcpdKilgsYSLI3BJ4c6nR
-	T4VLxrOyLQXYlaaKF6G40ceI5IItlEKTtMhh90C+kNQjsP2grFgfzDRPXsgwcmdYY5zapfWGIF1KJ
-	EeJz7nQw==;
+	bh=cjtp9VmzKyRIRRSnsA9K8GbFJhbvHHMLfNbFZWR+zac=; b=OTY1wKaVtTzuZ52B0oAYY8hviH
+	q4pwZuxOKnHM3+W6SnTcWn1ER6vuuQ3Gc7Z3zJ/CnxLTuzYogx2o4I5FOpKL/Aq9V+wHl7ohMBGps
+	wyUfr+BSOJMFKNPvhtmuId9TjqwAsQLSwkGt35xlw6JOUkf7dxgHelpWZlC6iFWQtv4L3t9EeLWYf
+	oZpTEAwzR2f613oqiCWNtbQMlnJfODLwi/U1+cmN10KQrj0UvxjVPfMLYlg1m0B1puGyXStkEEioN
+	UH8bSdewDdDnGuiNHn/nfP5PNU5M0q/qP+EWg8B9SXhi1agXrp8q2XTTFQREhX+U4YT4Y9HddQe8n
+	3I8xj21Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZS08-00000000Dlc-0vWq;
-	Fri, 04 Dec 2026 12:02:56 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRy4-00000000DZT-181y;
-	Fri, 04 Dec 2026 12:01:20 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 47AB314BF;
-	Fri,  4 Dec 2026 04:00:44 -0800 (PST)
-Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 224053F632;
-	Fri,  4 Dec 2026 04:00:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796385647; bh=+xWzmwsSpCz6RlMSw+cshEkFCXfb9mZDm3Sguk41iu4=;
+	id 1xZS5c-00000000ETb-0Yi4;
+	Fri, 04 Dec 2026 12:08:36 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZS5Y-00000000ESd-18q8
+	for linux-rockchip@lists.infradead.org;
+	Fri, 04 Dec 2026 12:08:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796386109;
+	bh=sXoYeYAlGSAtZ7dbltPr9XajpeiVEu4g+tKcNBP01Jk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YowePsdsX9PCf1aj2XUidwvecK2wNLZiB4L+Wq9mxSSRO4Vw0Kwf9WVoIZA9mt+xU
-	 fa+vESkVFrX4tMBmepA5JUWrWPIEfBJC7Yy7Hy9B7N4n4a4sJY5EbwA0jDpPAVAILF
-	 CqeX/e2fXplucXAIQcLE1uIoOIxN2qwnlm/O94fI=
-Message-ID: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
-Date: Fri, 4 Dec 2026 12:00:40 +0000
+	b=Uxzc7I7/nG/LW/17/AeGGiTpQJW9K2ENQlTpqKqZLzOcSRO8G4J3Pr47g6SmXrL6k
+	 nbOowAqdm40HfjIKZxyteNyFwdYZjnfT8RHK9W48qG3BlCTMDMe+U7T9NPOfAZw04A
+	 KS5omNEGSbL9a86BqCZX5ruVpSyR0m1YQmxW8rnfNh+9PEBpnq88rJwUl66OcRhxAo
+	 jqvERBl58tW5MXWkp+ES+eJz9UEEKpAtEF/1fz3l7OD/8bbEnvwpZb+93ARTMkrOp9
+	 dsdidp+V1ZjY7Mm2PTw3FcvJgX2o2kRWFLPSKVNFNvDDl+6uUQQJ3nanottuVzUboV
+	 3fbTvZAaSX+AQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0375C17E0192;
+	Fri, 04 Dec 2026 13:08:28 +0100 (CET)
+Message-ID: <5029d8bc-1ed6-47e8-9f1c-45c33ea2e93e@collabora.com>
+Date: Fri, 4 Dec 2026 14:08:28 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
- <20261204102757.47697-4-pavone.lawyer@gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261204102757.47697-4-pavone.lawyer@gmail.com>
+Subject: Re: rockchip-devel 7.4-rc4: no HDMI signal on an LG TV, fbdev client
+ involved
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-rockchip@lists.infradead.org
+References: <780DED67-E098-4F6B-AE69-36BDBA980F04@gmail.com>
+ <f1c0401c-08a5-4bb0-9630-ab6e6b0fe16b@collabora.com>
+ <6064D479-9DB7-46F0-85AD-636937BE7980@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <6064D479-9DB7-46F0-85AD-636937BE7980@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_040102_049344_5B7DEC94 
-X-CRM114-Status: GOOD (  35.25  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261204_040832_568871_F14FD154 
+X-CRM114-Status: GOOD (  26.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,346 +75,138 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-04 10:27 am, Francesco Saverio Pavone wrote:
-> The driver attaches the VOPs to its own IOMMU domain. A framebuffer
-> left scanning out by the bootloader has no mapping there, and the VOP
-> faults on it until the first new frame is latched.
+Hi Francesco,
+
+On 12/4/26 8:16 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
 > 
-> Collect the reserved regions of each VOP at bind. Before any VOP is
-> attached, merge overlapping regions, keep the result out of the drm_mm,
-> rounded out to whole IOMMU pages, so that no GEM object gets those
-> addresses, and map the direct ones 1:1 in the DRM domain, with the same
-> rounding as the iommu core.
+>> It would help if you could give it a quick try and see whether the
+>> issue is still reproducible.
 > 
-> A direct region outside the aperture, or overlapping one with a
-> different prot, is not mapped, with a warning. The mappings stay until
-> the domain is freed, because the driver does not know when the old
-> buffer is read for the last time.
-
-Surely a bootsplash screen should be described by a simple-framebuffer 
-device, and that the standard DRM mechanisms used to take over from that?
-
-If you reach the point of creating private abstractions of entire IOMMU 
-API concepts inside a DRM driver, you should probably stop and think 
-"Why aren't other drivers doing this?"
-
-Thanks,
-Robin.
-
-> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-> ---
->   drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 227 ++++++++++++++++++++
->   drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   6 +
->   2 files changed, 233 insertions(+)
+> It is. I built cristicc/hdmi-frl at fa08aea4573a with my board config
+> and booted it three times on the ROCK 5B+, same TV, same cable,
+> 2560x1440@120.
 > 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> index ba417f7e9e474..95eebd2d3e060 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-> @@ -13,6 +13,7 @@
->   #include <linux/module.h>
->   #include <linux/of_graph.h>
->   #include <linux/of_platform.h>
-> +#include <linux/overflow.h>
->   #include <linux/component.h>
->   #include <linux/console.h>
->   #include <linux/iommu.h>
-> @@ -88,6 +89,224 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
->   	iommu_detach_device(private->domain, dev);
->   }
->   
-> +struct rockchip_drm_resv {
-> +	struct list_head list;
-> +	u64 start;
-> +	u64 length;
-> +	int prot;
-> +	bool direct;
-> +};
-> +
-> +/* A merged range, kept out of the drm_mm or mapped 1:1 */
-> +struct rockchip_drm_range {
-> +	struct list_head list;
-> +	struct drm_mm_node node;
-> +	u64 start;
-> +	u64 end;
-> +	int prot;
-> +	bool mapped;
-> +};
-> +
-> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
-> +					      struct device *dev)
-> +{
-> +	struct rockchip_drm_private *private = drm_dev->dev_private;
-> +	struct iommu_resv_region *region;
-> +	struct rockchip_drm_resv *resv;
-> +	LIST_HEAD(regions);
-> +
-> +	iommu_get_resv_regions(dev, &regions);
-> +
-> +	list_for_each_entry(region, &regions, list) {
-> +		if (region->type != IOMMU_RESV_DIRECT &&
-> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE &&
-> +		    region->type != IOMMU_RESV_RESERVED)
-> +			continue;
-> +
-> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
-> +		if (!resv) {
-> +			drm_warn(drm_dev, "cannot record the reserved regions of %s\n",
-> +				 dev_name(dev));
-> +			break;
-> +		}
-> +
-> +		resv->start = region->start;
-> +		resv->length = region->length;
-> +		resv->prot = region->prot;
-> +		resv->direct = region->type != IOMMU_RESV_RESERVED;
-> +		list_add_tail(&resv->list, &private->resv_list);
-> +	}
-> +
-> +	iommu_put_resv_regions(dev, &regions);
-> +}
-> +
-> +/*
-> + * The range kept out of the drm_mm is rounded out, so that no partly
-> + * reserved page is handed out. The range mapped for a direct region is
-> + * rounded like iommu_create_device_direct_mappings() does, so that it gets
-> + * the same mapping as in the default domain; it may be empty.
-> + */
-> +static int rockchip_drm_resv_range(const struct rockchip_drm_resv *resv,
-> +				   u64 pgsz, u64 *start, u64 *end,
-> +				   u64 *map_start)
-> +{
-> +	u64 end_excl;
-> +
-> +	if (check_add_overflow(resv->start, resv->length, &end_excl))
-> +		return -EOVERFLOW;
-> +
-> +	*start = ALIGN_DOWN(resv->start, pgsz);
-> +	*end = ALIGN(end_excl, pgsz);
-> +	if (*end < end_excl)
-> +		return -EOVERFLOW;
-> +	if (*start >= *end)
-> +		return -EINVAL;
-> +
-> +	*map_start = ALIGN(resv->start, pgsz);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Add [start, end) to a sorted list of disjoint ranges, merging it with the
-> + * ranges of the same prot that it overlaps or touches. An overlap with a
-> + * range of another prot is refused.
-> + */
-> +static int rockchip_drm_add_range(struct list_head *head, u64 start, u64 end,
-> +				  int prot)
-> +{
-> +	struct rockchip_drm_range *range, *tmp, *new;
-> +	struct list_head *pos = head;
-> +
-> +	list_for_each_entry(range, head, list)
-> +		if (range->prot != prot && range->start < end &&
-> +		    start < range->end)
-> +			return -EBUSY;
-> +
-> +	new = kzalloc_obj(*new);
-> +	if (!new)
-> +		return -ENOMEM;
-> +
-> +	list_for_each_entry_safe(range, tmp, head, list) {
-> +		if (range->end < start ||
-> +		    (range->end == start && range->prot != prot)) {
-> +			pos = &range->list;
-> +			continue;
-> +		}
-> +		if (range->start > end ||
-> +		    (range->start == end && range->prot != prot))
-> +			break;
-> +
-> +		start = min(start, range->start);
-> +		end = max(end, range->end);
-> +		list_del(&range->list);
-> +		kfree(range);
-> +	}
-> +
-> +	new->start = start;
-> +	new->end = end;
-> +	new->prot = prot;
-> +	list_add(&new->list, pos);
-> +
-> +	return 0;
-> +}
-> +
-> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
-> +{
-> +	struct rockchip_drm_range *range, *tmp;
-> +
-> +	list_for_each_entry_safe(range, tmp, &private->resv_maps, list) {
-> +		if (range->mapped)
-> +			iommu_unmap(private->domain, range->start,
-> +				    range->end - range->start);
-> +		list_del(&range->list);
-> +		kfree(range);
-> +	}
-> +
-> +	list_for_each_entry_safe(range, tmp, &private->resv_holes, list) {
-> +		if (drm_mm_node_allocated(&range->node))
-> +			drm_mm_remove_node(&range->node);
-> +		list_del(&range->list);
-> +		kfree(range);
-> +	}
-> +}
-> +
-> +/*
-> + * Keep the reserved regions of the VOPs out of the drm_mm, and map the
-> + * direct ones 1:1, for as long as the domain exists.
-> + */
-> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
-> +{
-> +	struct rockchip_drm_private *private = drm_dev->dev_private;
-> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
-> +	u64 pgsz = 1ULL << __ffs(private->domain->pgsize_bitmap);
-> +	struct rockchip_drm_range *range;
-> +	struct rockchip_drm_resv *resv;
-> +	u64 start, end, map_start;
-> +	int ret;
-> +
-> +	list_for_each_entry(resv, &private->resv_list, list) {
-> +		ret = rockchip_drm_resv_range(resv, pgsz, &start, &end,
-> +					      &map_start);
-> +		if (!ret)
-> +			ret = rockchip_drm_add_range(&private->resv_holes,
-> +						     start, end, 0);
-> +		if (ret) {
-> +			drm_warn(drm_dev, "ignoring reserved region %#llx+%#llx: %d\n",
-> +				 resv->start, resv->length, ret);
-> +			continue;
-> +		}
-> +
-> +		if (!resv->direct || map_start >= end)
-> +			continue;
-> +
-> +		ret = rockchip_drm_add_range(&private->resv_maps, map_start,
-> +					     end, resv->prot);
-> +		if (ret)
-> +			drm_warn(drm_dev, "reserved region %#llx+%#llx not mapped: %d\n",
-> +				 resv->start, resv->length, ret);
-> +	}
-> +
-> +	list_for_each_entry(range, &private->resv_holes, list) {
-> +		start = max(range->start, geometry->aperture_start);
-> +		end = min(range->end - 1, geometry->aperture_end);
-> +		if (start > end)
-> +			continue;
-> +
-> +		range->node.start = start;
-> +		range->node.size = end - start + 1;
-> +		ret = drm_mm_reserve_node(&private->mm, &range->node);
-> +		if (ret)
-> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
-> +				 start, end, ret);
-> +	}
-> +
-> +	list_for_each_entry(range, &private->resv_maps, list) {
-> +		start = range->start;
-> +		end = range->end;
-> +		if (start < geometry->aperture_start ||
-> +		    end - 1 > geometry->aperture_end) {
-> +			drm_warn(drm_dev,
-> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
-> +				 start, end - 1);
-> +			continue;
-> +		}
-> +		if (end - start > SIZE_MAX) {
-> +			drm_warn(drm_dev, "reserved region [%#llx-%#llx] is too large to map\n",
-> +				 start, end - 1);
-> +			continue;
-> +		}
-> +
-> +		ret = iommu_map(private->domain, start, start, end - start,
-> +				range->prot, GFP_KERNEL);
-> +		if (ret)
-> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
-> +				 start, end - 1, ret);
-> +		else
-> +			range->mapped = true;
-> +	}
-> +}
-> +
->   void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
->   				  struct device *dev)
->   {
-> @@ -100,6 +319,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
->   
->   	if (!IS_ERR(private->iommu_dev))
->   		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
-> +
-> +	if (device_iommu_mapped(dev))
-> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
->   }
->   
->   static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
-> @@ -127,6 +349,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
->   		  start, end);
->   	drm_mm_init(&private->mm, start, end - start + 1);
->   	mutex_init(&private->mm_lock);
-> +	rockchip_drm_map_resv_regions(drm_dev);
->   
->   	return 0;
->   }
-> @@ -138,6 +361,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
->   	if (!private->domain)
->   		return;
->   
-> +	rockchip_drm_unmap_resv_regions(private);
->   	drm_mm_takedown(&private->mm);
->   	iommu_domain_free(private->domain);
->   }
-> @@ -170,6 +394,9 @@ static int rockchip_drm_bind(struct device *dev)
->   	}
->   
->   	drm_dev->dev_private = private;
-> +	INIT_LIST_HEAD(&private->resv_list);
-> +	INIT_LIST_HEAD(&private->resv_holes);
-> +	INIT_LIST_HEAD(&private->resv_maps);
->   
->   	ret = drmm_mode_config_init(drm_dev);
->   	if (ret)
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> index 4705dc6b8bd7d..42e0c0de93006 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-> @@ -67,12 +67,18 @@ struct rockchip_crtc_state {
->    * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
->    * @num_pipe: number of pipes for this device.
->    * @mm_lock: protect drm_mm on multi-threads.
-> + * @resv_list: reserved regions of the VOPs, as reported by the IOMMU.
-> + * @resv_holes: merged reserved ranges, kept out of @mm.
-> + * @resv_maps: merged direct ranges, mapped 1:1 in @domain.
->    */
->   struct rockchip_drm_private {
->   	struct iommu_domain *domain;
->   	struct device *iommu_dev;
->   	struct mutex mm_lock;
->   	struct drm_mm mm;
-> +	struct list_head resv_list;
-> +	struct list_head resv_holes;
-> +	struct list_head resv_maps;
->   };
->   
->   struct rockchip_encoder {
+> With the fbdev client on, two boots of two: the kernel console shows on
+> the TV, then the screen goes to "no signal" when the desktop starts.
+> The log has the same lines as before, at 33.6 s and at 12.9 s:
+> 
+> rockchip-hdptx-phy fed60000.phy: invalid hdmi params for phy configure
 
+Hmm, that's totally unexpected. I tested with both Weston and Sway and couldn't
+reproduce.
+
+Also verified all the modes supported by my display, including one that is
+similar to what you've been using, with both 8 and 10 bpc:
+
+* Mode uses TMDS (+ scrambling) for 8 bpc
+
+[ 2120.722272] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_configure TMDS rate=497750000 bpc=8
+[ 2120.770691] rockchip-hdptx-phy fed60000.phy: power_off
+[ 2120.790482] rockchip-hdptx-phy fed60000.phy: clk_unprepare
+[ 2120.790506] rockchip-hdptx-phy fed60000.phy: PHY disable
+[ 2120.790778] rockchip-hdptx-phy fed60000.phy: clk_prepare
+[ 2120.790806] rockchip-hdptx-phy fed60000.phy: rk_hdptx_tmds_ropll_cmn_config rate=497750000 mdiv=104 sdiv=1 sdm_en=1 k_sign=1 k=29 lc=84
+[ 2120.791372] rockchip-hdptx-phy fed60000.phy: PHY clk ready
+[ 2120.791603] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_clk_determine_rate req=497750000 par=24000000 cfg=497750000 dirty=0
+[ 2120.791633] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_clk_determine_rate req=497750000 par=24000000 cfg=497750000 dirty=0
+[ 2120.791655] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_clk_determine_rate req=497750000 par=24000000 cfg=497750000 dirty=0
+[ 2120.791679] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_clk_set_rate req=497750000 par=24000000 cfg=497750000 dirty=0
+[ 2120.791700] rockchip-hdptx-phy fed60000.phy: rk_hdptx_tmds_ropll_cmn_config rate=497750000 mdiv=104 sdiv=1 sdm_en=1 k_sign=1 k=29 lc=84
+[ 2120.792190] rockchip-hdptx-phy fed60000.phy: PHY clk ready
+[ 2120.792240] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_clk_recalc_rate from_pll=497750000
+[ 2120.792405] dwhdmiqp-rockchip fde80000.hdmi: dw_hdmi_qp_rockchip_encoder_atomic_enable port=0 tmds=497750000 frl=0x0 bpc=8
+[ 2120.798332] dwhdmiqp-rockchip fde80000.hdmi: scrambler enabled
+[ 2120.798368] dwhdmiqp-rockchip fde80000.hdmi: dw_hdmi_qp_bridge_atomic_enable mode=HDMI:2560x1440@120Hz fmt=RGB rate=497750000 bpc=8 scramb=1 frl=0x0
+[ 2120.798410] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_power_on rate=497750000 bpc=8
+[ 2120.798992] rockchip-hdptx-phy fed60000.phy: PHY lane locked
+
+* Mode uses FRL for 10 bpc
+
+[ 2083.998562] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_configure FRL rate=4000000000 bpc=8
+[ 2084.001833] rockchip-hdptx-phy fed60000.phy: power_off
+[ 2084.006027] rockchip-hdptx-phy fed60000.phy: clk_unprepare
+[ 2084.006042] rockchip-hdptx-phy fed60000.phy: PHY disable
+[ 2084.006728] rockchip-hdptx-phy fed60000.phy: clk_prepare
+[ 2084.006748] rockchip-hdptx-phy fed60000.phy: rk_hdptx_frl_lcpll_cmn_config rate=4000000000
+[ 2084.007245] rockchip-hdptx-phy fed60000.phy: PHY clk ready
+[ 2084.007640] dwhdmiqp-rockchip fde80000.hdmi: dw_hdmi_qp_rockchip_encoder_atomic_enable port=0 tmds=742500000 frl=10x4 bpc=10
+[ 2084.008285] dwhdmiqp-rockchip fde80000.hdmi: dw_hdmi_qp_bridge_atomic_enable mode=HDMI:3840x2160@50Hz fmt=RGB rate=742500000 bpc=10 scramb=0 frl=10x4
+[ 2084.008332] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_power_on rate=4000000000 bpc=8
+[ 2084.008981] rockchip-hdptx-phy fed60000.phy: PHY lane locked
+[ 2084.015250] rockchip-hdptx-phy fed60000.phy: rk_hdptx_phy_configure ffe_level=0
+
+What's your exact use case, i.e. what does "desktop starts" involve?
+
+> dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
+> dwhdmiqp-rockchip fde80000.hdmi: Failed to set PHY FRL rate: -22
+> rockchip-drm display-subsystem: [drm] *ERROR* FRL LTS:2 configure failed: -22
+> phy phy-fed60000.phy.6: Runtime PM usage count underflow!
+> 
+> fb0 is registered at about 0.45 s without any message from the PHY, and the
+> console stays visible until the lines above. SCDC read from the TV
+> afterwards, in the first of the two boots: 0x20 = 0x03, 0x21 = 0x00,
+> 0x31 = 0x00, 0x40 = 0x40.
+> 
+> With drm_client_lib.active=, one boot: no FRL lines, the desktop is on
+> the screen, and SCDC reads 0x20 = 0x03, 0x21 = 0x01, 0x31 = 0x00,
+> 0x40 = 0x4f.
+> 
+> One more thing on this base, in all three boots: a NULL dereference
+> when the sound cards probe,
+> 
+> pc : mutex_lock+0xc/0x60
+> lr : snd_soc_dapm_add_routes+0x2c/0x8c
+> Call trace:
+>  mutex_lock+0xc/0x60 (P)
+>  hdmi_dai_probe+0xa8/0x1d8
+>  snd_soc_pcm_dai_probe+0x68/0xe4
+>  snd_soc_bind_card+0x4b0/0x86c
+> 
+> between 7 and 15 s. The udev worker dies and a normal reboot then
+> hangs. Your branch does not touch sound/ and I do not see this on
+> v7.4-rc5 (17 boots today), so I take it to come from the v7.4-rc2
+> base. I build with GCC 16.1.1, so it may be what d00ba321499c
+> ("ASoC: soc-core: reset rtd->num_components after allocation") fixes
+> in v7.4-rc3. I have not tried the branch with that commit on top. The
+> boot with the client off has the same Oops and the picture is fine, so
+> I do not think it is related to the FRL failure.
+
+Yeah, that seems to be unrelated and should be investigated separately.
+
+> Tell me which debug options you want and I will run them. The three
+> logs are ready if you want them.
+
+Please proceed with the following steps:
+
+1. Build the kernel with dynamic debug support (skip if already enabled)
+CONFIG_DYNAMIC_DEBUG=y
+
+2. Add the following to the kernel cmdline:
+rockchipdrm.dyndbg=+psl dw_hdmi.dyndbg=+psl dw_hdmi_qp.dyndbg=+psl phy_rockchip_samsung_hdptx.dyndbg=+psl
+
+3. Deploy the updated kernel (if needed) and reboot 
+4. Unplug the screen from the HDMI port
+
+5. Open a console terminal (via serial or SSH) and run: 
+echo 0x4 > /sys/module/drm/parameters/debug
+
+6. Plug the screen back
+7. Start your desktop app(s)
+8. Wait a few seconds, confirm the issue reproduced
+9. Get the kernel log for me to check what's going on
+
+Cristian
 
 _______________________________________________
 Linux-rockchip mailing list
