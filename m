@@ -2,61 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E83606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 13:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BEB606A687
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XUhSCSP5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=c1j5k3Ky
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jtVg4JPG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RCw79iD5etmH+ATWjJltmPiLPemL4N9sT8Zwcs7WBNE=; b=XUhSCSP5grud+trDwPLpEPidJE
-	xn7pytRuVZvb2M4RjD00HhNkIG/595qhHgxnRURI9ctobvk9BBceCegpqiPTREbBRQiN0jysfwsLy
-	b6EWn5Gs4AKQ1+zvzL+t81gvPGLH1weWds22tTB355LKXHKkNxm0J2efjx7jNon1p/LRL99vTgdNf
-	i3pnlVTWa77EQdX+UmF+DENpE5jxmhwtSWtkTmmXk3n9rHsEM51oQCOryCXTqDjgbPHeXsWd+o04K
-	Kas4f8dBvzhlgx7eK0Y6m0vYyLi+i8SrurgmLIvN4y0h//ODTqKQHsaswhw2bmRHApqoBSP7viAva
-	tzVyIS9Q==;
+	bh=f9iqfnJgqaacroZ+y6NMGFmugI9bD0O0xqkDuUPADYY=; b=jtVg4JPGUtzYkZI/OxQr/ydwAk
+	x2+QZ5MO+4WIZrdKktmXxsJyiGFt54IN9TeEsHNNtE09t8DIF38gAITYqmkrLHgoK2XqqioYJwekj
+	sPF0aWSqQQhbHIqYS4VwUIH3W4S9VEoJ9bBwBgZfMVEcdbdYZYT967sEiTE3F574Q7OmBKln3YlE1
+	C3uaweTAJhldCjLk7T1hIiK5VbYBPp5tXv4J8CdvVyIadvVedbglXKV0oumYPjIgzX7GKetA7Gb9q
+	+/R1Ggug6DIc/ImrtsYw24yvT1AzO8mLSN+2E/6/kVRjBJutlO1USv8qvez7C7aoVO+bPixFnC3Xv
+	KUf7zVvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTf5-00000000TKc-3f3i;
-	Fri, 04 Dec 2026 13:49:19 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xZTfr-00000000TYJ-2bkI;
+	Fri, 04 Dec 2026 13:50:07 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTeg-00000000TFm-2Kq8;
-	Fri, 04 Dec 2026 13:49:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=BLxqPpjHxIRWwkWsCq/A8l445f28XTo8DyPzcE297Wo=; b=c1j5k3KyKf9QUCv0C1PdNaXoSY
-	z780GO8JacQDrPld7Ern1SrFpKscNcSEP7L54Lj63ST3Exl/Onz3ABbSueFICYvutl360QG8QA7eh
-	94mJ780J6j/KWwUnNbPYAl1SsSU2/n0LFnA67gHKwqJOJYTpv8Eb/+ZJeY908dlhIBWf4LgOILIuK
-	CBVvt+l5i6WBch2lubibbS7M3jRi9buRcKy3Zk//427mwQqRonsgUNdanRmaCXvR5Dcdd0iadmukx
-	4k9qM9rz8Bstw8e2cQR6tbFbXo9TGZMvFH4FhvBUdnXOkTdy/v+1Agr0Ro+Rsw38BLQnRIIGAh63R
-	UhmV5paA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, John Clark <inindev@gmail.com>,
- Detlev Casanova <detlev.casanova@collabora.com>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 0/7] arm64: dts: rockchip: Updates to RGMII PHYs on Sige5 and
- NanoPi M5
-Date: Fri, 04 Dec 2026 14:48:46 +0100
-Message-ID: <AXdsrwhBTt6858K1mivVWA@sntech.de>
-In-Reply-To: <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
-References: <20261120-rk3576-phys-v1-0-6382cd14e3dc@flipper.net>
- <Cu3H0uEZRa63R-pg_rJRCw@sntech.de>
- <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
+	id 1xZTfl-00000000TUO-14kX;
+	Fri, 04 Dec 2026 13:50:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ACFFD43896;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392200;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
+	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
+	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
+	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
+	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
+	 SHewZIjlR2WHQ==
+Date: Fri, 4 Dec 2026 07:49:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Han Gao <gaohan@iscas.ac.cn>, linux-kernel@vger.kernel.org,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	dri-devel@lists.freedesktop.org, Robert Foss <rfoss@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-rockchip@lists.infradead.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+	Jonas Karlman <jonas@kwiboo.se>, Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Icneowy Zheng <uwu@icenowy.me>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
+ MIPI DSI controller
+Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
+References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
+ <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_054855_830000_1C8C9974 
-X-CRM114-Status: GOOD (  21.07  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,72 +84,33 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGV5IEFsZXhleSwKCkFtIERvbm5lcnN0YWcsIDMuIERlemVtYmVyIDIwMjYsIDE1OjU0OjE3IE1p
-dHRlbGV1cm9ww6Rpc2NoZSBOb3JtYWx6ZWl0IHNjaHJpZWIgQWxleGV5IENoYXJrb3Y6Cj4gT24g
-VGh1LCBOb3YgMjYsIDIwMjYgYXQgMjowOOKAr0FNIEhlaWtvIFN0w7xibmVyIDxoZWlrb0BzbnRl
-Y2guZGU+IHdyb3RlOgo+ID4gQW0gTWl0dHdvY2gsIDI1LiBOb3ZlbWJlciAyMDI2LCAyMjo1ODow
-OSBNaXR0ZWxldXJvcMOkaXNjaGUgTm9ybWFsemVpdCBzY2hyaWViIEFsZXhleSBDaGFya292Ogo+
-ID4gPiBPbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCAxMjoyMeKAr0FNIEhlaWtvIFN0dWVibmVyIDxo
-ZWlrb0BzbnRlY2guZGU+IHdyb3RlOgo+ID4gPiA+Cj4gPiA+ID4KPiA+ID4gPiBPbiBGcmksIDIw
-IE5vdiAyMDI2IDE0OjQ4OjA4ICswNDAwLCBBbGV4ZXkgQ2hhcmtvdiB3cm90ZToKPiA+ID4gPiA+
-IEJvdGggQXJtU29NIFNpZ2U1IGFuZCBOYW5vUGkgTTUgYm9hcmRzIHVzZSB0aGUgc2FtZSBSZWFs
-dGVrIFJHTUlJIFBIWXMKPiA+ID4gPiA+IHdoaWNoIGN1cnJlbnRseSBzaGFyZSBhbiBpc3N1ZSBw
-cmV2ZW50aW5nIHRoZW0gZnJvbSBlbnVtZXJhdGlvbiB1bmxlc3MgYW4KPiA+ID4gPiA+IGVhcmxp
-ZXIgYm9vdCBzdGFnZSBsZWZ0IHRoZW0gb3V0IG9mIHJlc2V0OiBhdCBwb3dlci1vbiwgdGhlaXIg
-cmVzZXQgbGluZXMKPiA+ID4gPiA+IGFyZSBhc3NlcnRlZCwgc28gdGhleSBjYW5ub3QgYW5zd2Vy
-IGFuIE1ESU8gcHJvYmUuIFVudGlsIHRoZXkgYW5zd2VyLCB0aGUKPiA+ID4gPiA+IE9TIGNhbm5v
-dCBsb29rIHVwIHRoZSBJRCB0byBtYXRjaCBhIGRyaXZlci4gQW5kIHVudGlsIHRoZSBPUyBoYXMg
-YSBkcml2ZXIsCj4gPiA+ID4gPiBub3RoaW5nIHJlbGVhc2VzIHRoZWlyIHJlc2V0IGxpbmUuCj4g
-PiA+ID4gPgo+ID4gPiA+ID4gWy4uLl0KPiA+ID4gPgo+ID4gPiA+IEFwcGxpZWQsIHRoYW5rcyEK
-PiA+ID4gPgo+ID4gPiA+IFsxLzddIGFybTY0OiBkdHM6IHJvY2tjaGlwOiBEZXNjcmliZSBOYW5v
-UGkgTTUgRXRoZXJuZXQgUEhZcyBieSB0aGVpciBJRAo+ID4gPiA+ICAgICAgIGNvbW1pdDogNjkz
-ZTBjNGYwMDM4OWEwOTdkNzEwNTc3ZWQ1YzI0YzRhYzNmNzVhNwo+ID4gPiA+IFsyLzddIGFybTY0
-OiBkdHM6IHJvY2tjaGlwOiBEZXNjcmliZSBTaWdlNSBFdGhlcm5ldCBQSFlzIGJ5IHRoZWlyIElE
-Cj4gPiA+ID4gICAgICAgY29tbWl0OiA1ZDgzOWFkOTU1M2Y5MGM3MjcxNTdjNDU0NzFhOTExZjY0
-Y2QwNjdhCj4gPiA+ID4gWzMvN10gYXJtNjQ6IGR0czogcm9ja2NoaXA6IERyb3AgTmFub1BpIE01
-IFBIWSByZWZlcmVuY2UgY2xvY2tzCj4gPiA+ID4gICAgICAgY29tbWl0OiA5YzgzYjUzZTZjODU4
-YTlhOGYwMGNhODJlY2QxZjQ2ZDJkNzIzYjcwCj4gPiA+ID4gWzQvN10gYXJtNjQ6IGR0czogcm9j
-a2NoaXA6IEVuYWJsZSBBTERQUyBvbiBOYW5vUGkgTTUgRXRoZXJuZXQgUEhZcwo+ID4gPiA+ICAg
-ICAgIGNvbW1pdDogNjIwYWQ1YjA5YmVjNWFiZDgzZDM1YmYyM2MxYWYxZmI2OGVlZDgwYgo+ID4g
-PiA+IFs1LzddIGFybTY0OiBkdHM6IHJvY2tjaGlwOiBFbmFibGUgQUxEUFMgb24gU2lnZTUgRXRo
-ZXJuZXQgUEhZcwo+ID4gPiA+ICAgICAgIGNvbW1pdDogZTQ4ZjFkMzA0ZjdiNjliNDdjNmY5OGI3
-MDFhYTZmOGM4NGZmYmI5YQo+ID4gPiA+IFs2LzddIGFybTY0OiBkdHM6IHJvY2tjaGlwOiBTaG9y
-dGVuIE5hbm9QaSBNNSBFdGhlcm5ldCBQSFkgcmVzZXQgdG8gZGF0YXNoZWV0IHRpbWluZwo+ID4g
-PiA+ICAgICAgIGNvbW1pdDogNWVmYWI5ZTdjMjg0NDhmNjAzNWU3MjE2MjU1ZjdiNzZiMjhmZjk3
-Ygo+ID4gPiA+IFs3LzddIGFybTY0OiBkdHM6IHJvY2tjaGlwOiBTaG9ydGVuIFNpZ2U1IEV0aGVy
-bmV0IFBIWSByZXNldCB0byBkYXRhc2hlZXQgdGltaW5nCj4gPiA+ID4gICAgICAgY29tbWl0OiBh
-MmEzOTBlN2ZhOWU3M2ZmMDdkMmE5ZmMwMDIxMTRlMjk5NDgzMjAyCj4gPiA+Cj4gPiA+IFdvdWxk
-IHlvdSBtaW5kIGRyb3BwaW5nIHRoZSBsYXN0IHR3byBwYXRjaGVzIGhlcmU/IFNhc2hpa28gcG9p
-bnRlZCBvdXQKPiA+ID4gdGhhdCBhIGxhdGVyIHJldmlzaW9uIG9mIHRoZSBkYXRhc2hlZXQgcHJl
-c2NyaWJlcyBsb25nZXIgcmVzZXQgdGltaW5ncwo+ID4gPiB2cy4gdGhvc2UgaW4gdGhlIHJldmlz
-aW9uIEkgaGFkLCBhbmQgd2l0aCB0aG9zZSBpbiBtaW5kIGl0J3Mgbm90IHdvcnRoCj4gPiA+IHRo
-ZSBjaHVybi4KPiA+ID4KPiA+ID4gVGhlIHJlc3Qgc2hvdWxkIGJlIGZpbmUuCj4gPgo+ID4gSSd2
-ZSBub3cgZHJvcHBlZAo+ID4gYTJhMzkwZTdmYTllIGFybTY0OiBkdHM6IHJvY2tjaGlwOiBTaG9y
-dGVuIFNpZ2U1IEV0aGVybmV0IFBIWSByZXNldCB0byBkYXRhc2hlZXQgdGltaW5nCj4gPiA1ZWZh
-YjllN2MyODQgYXJtNjQ6IGR0czogcm9ja2NoaXA6IFNob3J0ZW4gTmFub1BpIE01IEV0aGVybmV0
-IFBIWSByZXNldCB0byBkYXRhc2hlZXQgdGltaW5nCj4gPgo+ID4gZm9yY2UtcHVzaGVkIHRoZSBi
-cmFuY2ggYW5kIHJlLWNyZWF0ZWQgbXkgZm9yLW5leHQgYnJhbmNoLCBzbyB0aGV5Cj4gPiBzaG91
-bGQgYmUgZ29uZSBub3cgOi0pCj4gCj4gU29ycnkgZm9yIHRoZSBiYWNrIGFuZCBmb3J0aCBoZXJl
-LiBJJ3ZlIGp1c3QgcnVuIGludG8gYSBTaWdlNSBib2FyZAo+IHdoaWNoIGNhcnJpZXMgTW90b3Jj
-b21tIFBIWXMgaW5zdGVhZCBvZiBSZWFsdGVrLCBzbyBwYXRjaCAyIGJyZWFrcyBpdHMKPiBFdGhl
-cm5ldCBjb25uZWN0aW9uLiBJdCdzIHJldmlzaW9uIDEuMyBhbmQgdGhlIHNjaGVtYXRpYyBzdGls
-bCBuYW1lcwo+IFJUTDgyMTFGLUNHIChsaWtlIHRoZSBvbmUgSSBoYXZlIG9uIG15ICJtYWluIiBT
-aWdlNSksIGJ1dCBhcHBhcmVudGx5Cj4gQXJtU29NIHN3YXBzIHRoZW0gcmFuZG9tbHkuCj4gCj4g
-Q291bGQgeW91IHBsZWFzZSBkcm9wICJbMi83XSBhcm02NDogZHRzOiByb2NrY2hpcDogRGVzY3Jp
-YmUgU2lnZTUKPiBFdGhlcm5ldCBQSFlzIGJ5IHRoZWlyIElEIiBhbmQgIls1LzddIGFybTY0OiBk
-dHM6IHJvY2tjaGlwOiBFbmFibGUKPiBBTERQUyBvbiBTaWdlNSBFdGhlcm5ldCBQSFlzIiwgdG9v
-PwoKZHJvcHBlZCBub3cuIEhvcGVmdWxseSB0aGF0J2xsIGJlIHRoZSBsYXN0IGNoYW5nZXMgOi0p
-CgpIZWlrbwoKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-XwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFk
-ZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4
-LXJvY2tjaGlwCg==
+
+On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
+> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+> 
+> Add a binding document for them, referencing the common dw-mipi-dsi
+> binding file.
+> 
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
+>  1 file changed, 103 insertions(+)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
