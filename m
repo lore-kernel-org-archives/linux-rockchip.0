@@ -2,68 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31841606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 03:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE3B606A338
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 06:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=riYGd09K;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWgU2C13
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P7S1GSb9;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Vw8R+pNK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=urVPdUWUelW/kGN6rmdWhk7wJAjtPXQHdLV8M2qjoa0=; b=riYGd09KXNGG/kJcxOuGnbHEJd
-	YDS6XsM66yNdk6Qrbcl2XxeD93doPDGtJxzuBg5s0ykzFhLVpG2i/5xaSw4hvxpDgisRC2bnG319h
-	HGNTNyTWsDqvKcmubc2PF+1bTjidljkZuRCabJJfEHS9ZKgPiBvGAMSDsx+IV5/82vom8t3akE43/
-	6Fn83DliqDU8nnIIURTYTKTfo1I+N3Zy5cvF+i76ewuaXjjhNOCnr8+NKCQT65O3fKUJow5voLYCE
-	ozQ8PIEVsatOtHjk7Uq4GZkHmcdGcglUGrWsTKIR6yGGTt6IwzdjF82HTvHtmiDdwwWIGO7MNI9l8
-	7LEs+L/A==;
+	bh=f53hNPvrRxnPmZVqH7toMofct5fzl2QCFPD2grv0RCM=; b=P7S1GSb9L9jCPBDR02Q87aUZG9
+	ObLJ6DYH55vnOImItc9BQmRKgXNEeIf6TV96vGDEIsO0RdHerdQ0wcN94wtgs6MzM+w2E9oWNY/w+
+	Ns8K60WgnRtcZgS4fnZeXC4E+p7n+sm+xn0YNANFEZA+tpqpA6CbZx1KFak4iqqQjYqAelPipHNKR
+	l8riQP8KqgcU4VO1e7pTgDBFA+ZVslY4qTBwrwzMaY8copxt6/MKtVLOfCZEzYMr6IrnAvLL1UCdG
+	yzgW6Yt2COJO2buXH8/9vAkUouqWzX3xRC73JUmGdI8GNDrA823LlY3tB0kl1NPHTglARj9SG7+nX
+	OvTehdHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJsI-0000000GWDe-2LRE;
-	Fri, 04 Dec 2026 03:22:18 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZMQx-0000000Gks5-3Odc;
+	Fri, 04 Dec 2026 06:06:15 +0000
+Received: from abb.hmeau.com ([180.181.231.80])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJsC-0000000GWCH-41sM;
-	Fri, 04 Dec 2026 03:22:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7FF614414D;
-	Fri,  4 Dec 2026 03:22:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B9B1F000CE;
-	Fri,  4 Dec 2026 03:22:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354532;
-	bh=8h5x4XydBmC4yWPcqRdUciuWmuriYXJLN2lRcdVByyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LWgU2C13DnSRlSTwRPsMrnIJ8RAhjjrv7vz6p8MoGZFBS+QrbRwL4NuqGAvGZBswP
-	 jNIzf5qdXXe8CRIbvFtF33h2t7nEqEIx13lJ/XEyqjL6mP8YvRqLQ0P0ynH8yTVBGe
-	 +4fNl0sGryM4MO9F48nO6yMQFeufZnp0cGxUKSVs=
-Date: Thu, 3 Dec 2026 17:48:53 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-phy@lists.infradead.org,
-	kernel@collabora.com
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-Message-ID: <2026120340-designing-playroom-0d07@gregkh>
-References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
- <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
+	id 1xZMQS-0000000Gknw-3AuA;
+	Fri, 04 Dec 2026 06:05:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=EqTAg1SqggMjCAYKzPf8bbXYRQXhvlTxdmQ3eRKNwak=; b=Vw8R+pNKx+4Zx3sVswkhHwrv36
+	SMb8clW/Yzg5qDGPlBNvafPeWoGiG4FIvZExE1gkP+WNEeABSUUBp5jTAwHAFJFD5DFXzshPd6dBT
+	9kU5ybJ169dQlIRC9Sz5hTlZN7XKovLIUK33TPOiOQoU6dBb+UXB6VACJI3hAT8TVF/eL4RRh+EAA
+	6hsrdYJR6UYlXjktHe2R4IslXwy8oIcKZgUcUVI8//do7lD09jH20XbiBS47cTfQ1ZdcRAUAPMWQl
+	ay7NIk9tQ4fkx2gLuARZmfqf8LeKqOaiOp1SyhPyMSLAnlqhrsuSC/A2G3o3jp80FeEkPv815+hMC
+	qlQgw87g==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZMQO-00000005FBg-0KP9;
+	Fri, 04 Dec 2026 14:05:41 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:05:40 +0800
+Date: Fri, 4 Dec 2026 14:05:40 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: shyckless@gmail.com
+Cc: clabbe@baylibre.com, heiko@sntech.de, davem@davemloft.net,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-crypto@vger.kernel.org, linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] crypto: rockchip - Drop the runtime PM reference on DMA
+ mapping errors
+Message-ID: <axJYNOru3FostXVK@gondor.apana.org.au>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
+In-Reply-To: <20261124-rk-crypto-v1-1-8fb89152fac0@gmail.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_220548_994358_683A8504 
+X-CRM114-Status: GOOD (  13.70  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,48 +73,45 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
-> Update dwc3_enable_susphy() to take dwc->lock while updating
-> GUSB3PIPECTL to protect the read-modify-write cycle from other users
-> accessing the same register, which is soon introduced.
+Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
-> Note: technically there is already dwc3_ss_phy_setup() as a second user,
-> but it runs and finishes before any call to dwc3_enable_susphy() should
-> happen.
+> rk_cipher_run() takes a runtime PM reference with
+> pm_runtime_resume_and_get() at the start of every request. The normal
+> exit path drops it again at the theend label.
 > 
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> If dma_map_sg() fails, the function jumps to theend_sgs or theend_iv
+> and returns the error without calling pm_runtime_put_autosuspend().
+> Each such request leaves one usage count behind, so the device can no
+> longer runtime suspend.
+> 
+> Drop the reference on this error path too.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 9dcd71c863a6 ("crypto: rockchip - Add support for RK3399")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 > ---
->  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
->  drivers/usb/dwc3/glue.h |  2 +-
->  2 files changed, 16 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> index daf5aec07fbf..0cb1b33a7c98 100644
-> --- a/drivers/usb/dwc3/core.c
-> +++ b/drivers/usb/dwc3/core.c
-> @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
->  	return 0;
->  }
->  
-> -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
-> +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
->  {
->  	u32 reg;
->  	int i;
->  
-> +	lockdep_assert_held(&dwc->lock);
+> Compile tested on arm64 (W=1). I don't have the hardware.
+> ---
+> drivers/crypto/rockchip/rk3288_crypto_skcipher.c | 1 +
+> 1 file changed, 1 insertion(+)
 
-Can't you also use __must_hold()?
-
-
+Patch applied.  Thanks.
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
 
 _______________________________________________
 Linux-rockchip mailing list
