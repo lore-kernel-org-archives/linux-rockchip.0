@@ -2,98 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49FC606A32C
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 16:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0D4606A32C
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 17:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pPE9KMMq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=fakxvSC+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p/QdXT+i;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uu0iTATx9bB0Fv9t8uPVE7P5LYW0A629LBdyMDcm7xY=; b=pPE9KMMqvqqbinMr78hsAQ997O
-	AaDYWRo7/VCJBaZt3UiakbQ39i6gSaBfEBWyyxbnt35esPy+/IbmCQXCcCg2UzaLuQDtm7odvggXJ
-	Cm4rkUlD0eOtmk2+4XEr4rBxN+fkV7jmylRwXsG4l97/bmzq+VYuLHSX8+xV1cQHNpO64KaBcx5K3
-	9aH7m/BF68OW92LgC7cj+N5bK9OLKBzNB5MstkCf2iG7enQYXbPT+OzJidWhT8rdtl+6csqQbOvjx
-	IP0UL7eu2iGe1WvmxxeGFEyemN7VSie00iA/cj0ro103QoHRnSp2A4wTIe+WbOvAy5z0e4KyNCGtK
-	bT0qYf4A==;
+	bh=1HIN5t4k3SnyfxJdIbX1s8z4UeQ7iwepvkQ1dp8voxY=; b=p/QdXT+i/mJckDtwCpeCXsoph+
+	RaZda3C7uM+bWsg7A6QR5DMLLGdDSBDg9qFtZcWrduTPXVfYnQR8PXuWgWIUBRlgLu6lpaesNvB5U
+	xGQu1Ko9Tq9TSbDIWJmpuFZRtzmyiGrwx3ZuqhkaMAVU4gMv52YOqSjK/Q1KuMV62ns9ZFUgtBCO0
+	yBmUqkN/3oPdBs17Azsz82Lobw+xg/9J+98n2Dr0/la1T8LCY+XEUB2a8NAy446Lou1K4hMWWXv6x
+	vCiVpvDEOHmcC13nE/zw/33Zo1i9sE0Frslvbmy/xxGLSIDfSAFU7fcUlngUKwrxluus7MpZsVnJA
+	wB+h0NnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWXG-00000000z4h-3NOj;
-	Fri, 04 Dec 2026 16:53:26 +0000
-Received: from mail-dy1-f175.google.com ([74.125.82.175])
+	id 1xZWdg-0000000105B-2YQB;
+	Fri, 04 Dec 2026 17:00:04 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWXA-00000000z23-0KA8
-	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 16:53:21 +0000
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-385c497bf94so2572783eec.1
-        for <linux-rockchip@lists.infradead.org>; Fri, 04 Dec 2026 08:53:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1796403199; x=1797007999; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuRQJbM9uEtCmqqmtlrQi3VlXqtlB6CeADDM05aNV9A=;
-        b=fakxvSC+2YK8r2ecAe1V24thIs34eXoKfqRJems092MpqKovCBB97CUi3vCyPmCAnP
-         hAySehWwwcLxfSoii5kDj1R0xrTBtNcpVaW0awIEwgpuKUjGgVk5wVlu6ahRjLKOPS0u
-         qJGuHRF2Py6asIkyVIiWQFa50VLSL6jwrcHF8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403199; x=1797007999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuRQJbM9uEtCmqqmtlrQi3VlXqtlB6CeADDM05aNV9A=;
-        b=TCL6aOLL6zXDv9txAGDVpNscrsmvIJfgvm7MIeg7fhm468tmiKpJRQ5i/yUSKInDMG
-         dnLZKgH7pcZkQaz3JbnWnSEJ4DKRX/DF+4213T45FjtpVn4/WcbBQtjMEKvvycxWHh9D
-         Y3tMdejTviy+T9P6TNuDANMcLSnWVw1/DH0ImksTjjtBfTaoNdg4YqiTOUSoCtu9Cfss
-         zswoySlK3qxoft8b3PwB5NXHfPv2bgGXFtGyltd4f+JDw9TTEsfyHJCvJBNtoAw2WXZG
-         jXmfDoZ4PLMWKIR516E0MJ08Msr+7PJ77SFlgw3EvDPdkRrzwx6NXloIdHXAp+11D+QT
-         4Vfg==
-X-Forwarded-Encrypted: i=1; AL+hErEy+XqiLJhPEHGfBhONDjsRu80b88r5iegaDMhlXpK7y8BtUaFUXWqfvdvBmaHzDCW39/HoMRDuws0gVw0kJw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFZ+vYWZHmigpM2maEPdp9+83w83dVvr4n+mfMTn7g1xQ4WMTJh
-	Ei063f7GfLNY7P9vvP1Ki3O9oTxPUpZzGzf0144gm0+kOmQGelD8VwfFQEmzElfBOrw=
-X-Gm-Gg: AZFdTZcV09xQjsrAJEtY311c7JocAx0vgSoJTU5/W2Y+jHJmTsWprTl/da5I7QL2k6K
-	aB3dy56dvT+sUBjalhO5DuD70h33EKjXZ6xy63j+U/ynjfO9kUYl2251UPbDHl6OJ3WWH2bG9OX
-	qE/VGCh03i17mWNCmMhFeOGDzV/qA0thTQzMV3S1TEhDew8pcrJ0fSSSEpc5cWFJcOTlY3hrDkA
-	Mi8EHDRW1eLcMz21pEwchKcpqzBQ1zUGay24ScSxs0ptbTsZpMNnoIIR8xZ7go6nKoXeUW8PxHN
-	Y+CvwBjiBEj45Lzgj8lHrBjR22XEVreQWzjR8u+BslnW7Lr1pirntrmBUFSY2TiAicpJOdcZ0tf
-	PAHP7BQ1L/UMGIoEiBbFvCiL9jE8Z8itGh7wOu6ll/H1Z+FZRwzfp/I8M/Vjh0vUfHTxJwzJ9xd
-	RAR2eDUpEjIUDplwNR/eqT3Bzrex+qAO8qYHiJyI5hrSYNPR7duCX0Lw1H24OOmMcymsvMnBRvD
-	EezLlgkPOgS907lnniFSGUKv+z8CwC1mmd+fzMeAPTzHhwvow8jBzmkfGRErCd26ZofYnKtbk6/
-	GJo+Mun/YBOqjvbzMC0jTxQQ2GsRPJD9ze3+9ummYavxm6iXeIjxbXqLqWkgIiSpJP6Saxqaobp
-	QvUOvbbt8v/ZE
-X-Received: by 2002:a05:7301:2b5:b0:387:46bf:8df4 with SMTP id 5a478bee46e88-387521d41b5mr2153514eec.28.1796403198887;
-        Fri, 04 Dec 2026 08:53:18 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm9116848eec.1.2026.12.04.08.53.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:53:18 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Haoming Gao <Naixumogu@whut.edu.cn>,
-	Hu Xinyao <huxinyao@kylinsec.com.cn>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] accel/rocket: Reject zero-sized BO creation
-Date: Sat,  5 Dec 2026 01:53:03 +0900
-Message-ID: <20261204165303.262993-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128063844.1537615-2-sidong.yang@furiosa.ai>
-References: <20261128063844.1537615-1-sidong.yang@furiosa.ai> <20261128063844.1537615-2-sidong.yang@furiosa.ai>
+	id 1xZWdI-00000000zwQ-3YLI;
+	Fri, 04 Dec 2026 17:00:02 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796403559; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FZ3LlZL8WQTxF5slO522j0X0Bx83cl+1hlCt7BCvNXi9s3zPBewtzs9LahpibUwu7z6c2D7CQc3M7AQaS8i9eAl6RlZpRAILLnOvpUP991RSC195rkFJhZxHLykkQt2k5e0C/H0evDoTQqXPtMwYb96P1Yn7VdWQ6KoCSodvhco=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796403559; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; 
+	b=VCMEoXTjydMiJ2nH8UV3vr0AkH9nblF4e/ZMnd3Pl5IaJo7ZYl75NWOyMsynzLdgEnySJmL9lXavpW7W7A459rdN5cUcka/yo5RtyXoSyQbyqPVbY1dh/Q0hzdaZR7iBSrhpPcUsyARsLYX2WJo51t+85NL8Ie7RjCtyT+qa/cg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=jsRYrkmh9OkcUlIV8omzK8r6VqhV1nCytGuXZsBGSyHPfAok8RGbUqOjJYA+b5k/p0tb+x9qrnczkqsmQDSV0p2uAKDUAbfqkm7sqov59eweXES/bwDcU9aPHKpJo5rOXnXkogXoQxx+kquqaSUzTjiqjJ2IJWD22G03wDKoafU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796403556961796.5645903062077;
+	Fri, 4 Dec 2026 08:59:16 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 66E8518205D; Fri, 04 Dec 2026 17:59:12 +0100 (CET)
+Date: Fri, 4 Dec 2026 17:59:12 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Igor Paunovic <royalnet026@gmail.com>, 
+	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-phy@lists.infradead.org, kernel@collabora.com
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+Message-ID: <axLsanr0m83u7uEd@venus>
+References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
+ <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
+ <2026120340-designing-playroom-0d07@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <2026120340-designing-playroom-0d07@gregkh>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.394.11
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_085320_141414_D2AEED52 
-X-CRM114-Status: UNSURE (   9.61  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261204_085945_035258_FD0C1278 
+X-CRM114-Status: GOOD (  22.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,39 +80,113 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============3546234483969513767=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 03:38:41PM +0900, Sidong Yang wrote:
-> When args->size is 0, drm_gem_shmem_create() succeeds with obj->size == 0.
-> drm_gem_shmem_get_pages_sgt() then calls drm_gem_get_pages(), which
-> returns ZERO_SIZE_PTR from kvmalloc_objs(..., 0), and passes it with
-> n_pages = 0 to sg_alloc_append_table_from_pages(). That function
-> unconditionally sets chunks = 1 and dereferences pages[0], crashing the
-> kernel with a page fault on ZERO_SIZE_PTR.
 
-Sorry, this is wrong. drm_gem_shmem_create() fails with -ENOSPC for a
-zero size in drm_gem_create_mmap_offset(), so
-drm_gem_shmem_get_pages_sgt() is not reached and nothing crashes. An
-unpatched kernel returns ENOSPC here.
+--===============3546234483969513767==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bazzrm5meahfrfhd"
+Content-Disposition: inline
 
-Hu Xinyao's patch makes the same change with the right description:
 
-https://lore.kernel.org/r/2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn
+--bazzrm5meahfrfhd
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+MIME-Version: 1.0
 
-Please drop this one. I'll send v2 of the series without it.
+Hello Greg,
 
-Thanks,
-Sidong
+On Thu, Dec 03, 2026 at 05:48:53PM +0100, Greg Kroah-Hartman wrote:
+> On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
+> > Update dwc3_enable_susphy() to take dwc->lock while updating
+> > GUSB3PIPECTL to protect the read-modify-write cycle from other users
+> > accessing the same register, which is soon introduced.
+> >=20
+> > Note: technically there is already dwc3_ss_phy_setup() as a second user,
+> > but it runs and finishes before any call to dwc3_enable_susphy() should
+> > happen.
+> >=20
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
+> >  drivers/usb/dwc3/glue.h |  2 +-
+> >  2 files changed, 16 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> > index daf5aec07fbf..0cb1b33a7c98 100644
+> > --- a/drivers/usb/dwc3/core.c
+> > +++ b/drivers/usb/dwc3/core.c
+> > @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
+> >  	return 0;
+> >  }
+> > =20
+> > -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> > +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> >  {
+> >  	u32 reg;
+> >  	int i;
+> > =20
+> > +	lockdep_assert_held(&dwc->lock);
+>=20
+> Can't you also use __must_hold()?
+
+That sure works and looks quite sensible to me. As this is the only
+feedback for the v19, would it be okay to send that as follow-up?
+
+The merge window comes close and I would love to see this series
+landing in v7.5. It ensures USB-C keeps working on recent Rockchip
+SoCs when the cable is hotplugged in opposite direction (which is
+broken with upstream since USB support got introduced for the
+platform) and unblocks further fixes on the PHY side as well as
+USB-C DP AltMode DRM series at the same time.
+
+Greetings,
+
+-- Sebastian
+
+--bazzrm5meahfrfhd
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsS8VwACgkQ2O7X88g7
++prwHRAAhbzS/N9LEG+erP7QOYJb/+MobNxLM0THr2f0/TQGAKkzfqmHMNBYpL3S
+2RA+lcWBC38ztQHcqkIZZ1tvdkXTk6P5CiQjZOiQYMskF64MT7Yy6biVGJ2/Zqrz
+eR+fcaipaJ0lapfUs9pgL6rSgmZpzGqQxyhUigHA+PxMvoJ3ktYYHCzhathQQEyO
+9pCFGjN9F11CJNJwCtBGoOy6AIcFOXKHCSq6rS0WFHmf2maZAA3CmfadHYEKSVJy
+XBdK73FvLx4jPFo3kVWBavxxbzaX4fq+zj6ktpq2Rrt81UHYbKNkluPxkeY1/wnS
+rHjBllUxtlETj0hDs9I2XfgFsd0hQBoC1BfhKHJWd7VzKiHbrd8lHPcPelsDyAy7
+rZu6Tqdt8O6p5QarX/a41woMZsBRBJb3Xkv4SXeWSgsbiaF9awt4ScbmAS/6bzp0
+mk0S5n6L3mbRexb52tC/n9Bmkg+7aE2FBjRXhV7BcT3ACaMOQL7Cx8H6970GgAn1
+GMsH3zGsoY3Q8LXlG+4xRHSXkhpCHv636Kne6BGFPmqYxV9Ml5hSpaiUQgMGDII5
+pt+hSSykFQOIlhIWbewgFNck3zcyd8LYNtah0wpg7kYgf0KvRmZ6+xbbsQGPOOi7
+SAWjRkuVUENUbR8kHzKaaNciAf1a6RMadZHXENitvg6i9IoxxBw=
+=RSU4
+-----END PGP SIGNATURE-----
+
+--bazzrm5meahfrfhd--
+
+
+--===============3546234483969513767==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============3546234483969513767==--
+
