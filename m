@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCB1606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 10:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0779606A32C
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 10:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hkj36hP7;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jTw20wlh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hOwiHwNO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=qa5gm/63
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=76XjZDA1LNSadL3KpcFYZ0bWclWWwGZpomYYNwbSfZM=; b=hkj36hP71dDoQNN0+gLJSCKI7n
-	0YCi+9S84leUNtUPWIbkMzm6BqR2GzznaCBENuAM4sOjtPXObjnxyJwTvHTFMeePlU/WMmSyoaXT/
-	ugu9gdI/0M2fDlPv31SvOxjNt3785UJUfIWaA8buHhvwMuTFAXRmtz2U2Upr2uyvqRCU3MLbnKzo+
-	ATJk5SQbtvhUAka25JjLiQQdSkTRWgly3aWLRFLfKDIAo81kzc6PDXGX3NCryPlvugVX5Vk+nE1gK
-	D++D5eM3AxDNJZ+C5MBM5cFW4LIzmfb8ps8vBEkXfAgrRKhByu9yCUvYPS3M0PqgZ+QPIhTToDOGM
-	gVA8l8iQ==;
+	bh=ORI8vPi1G2N9st5dWjHXjd1ND54JFZEd+AKGlIfzmz0=; b=hOwiHwNOu9hpnbIhuMT0Qw8rAc
+	E47IdjO1Uh8/HNLmwh5mz6jqL5D3cLXyZoGHOe6Ahn2CKaI32XGhzo/ZBsnc8Ruk/yRsf2um+cJsv
+	ntUxCdyRJxqwsD1/U+lI/dNQ39Ybd3wtK4qvvipOEUe3duq/25FoYYOpvshLxD6v2zdj2jGvTLjgI
+	jLAy05bBAxCTfyH+q9KWL0vW4xqOkzl6C5EowOv1vrQy+AO6fQMv5mJD3b1fmQuDXG3LUFbs55Mvj
+	H2mZ/80iFdD8/FwpqaMIS7s5okvMwDu/e5ez/OaCxkx+Rbwov2/tAIAQUMdqbWZOgm3GGUvKacOY5
+	Q4TWMNDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQCB-0000000HU5J-2yKf;
-	Fri, 04 Dec 2026 10:07:15 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xZQJN-0000000HV74-1C4V;
+	Fri, 04 Dec 2026 10:14:41 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQC6-0000000HU2A-09xJ;
-	Fri, 04 Dec 2026 10:07:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=V+
-	eHeK0ZU/e+IPoYTs/zc77ucM6jGFGChbbM6RtWRwA=; b=jTw20wlhSmP+EA/oNp
-	VYHm+lCAd48FwRQCLJvWq8s+SAkBhMI6b3HFevX+5xlPF8Hio5HkPQfW+vv6GDWe
-	E0dhhHFMjkufTj957/rIXj9HTmABqbIMykA/NQ9sfzWm8UdWH0Hmw7F1rlbVBH5V
-	rxespPku8ppTryI1mwBwsKaQQ=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDH9nuLkBJrGkSEJw--.10209S2;
-	Fri, 04 Dec 2026 18:06:05 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: clabbe@baylibre.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	heiko@sntech.de,
-	zain.wang@rock-chips.com
-Cc: linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] crypto: rockchip - fix algorithm rollback on registration failure
-Date: Fri,  4 Dec 2026 18:06:01 +0800
-Message-Id: <20261204100601.1674032-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xZQJ6-0000000HV1h-3eph;
+	Fri, 04 Dec 2026 10:14:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=eKzf+r9zPwFfm/hNdAAfADxKBFoPZPEqlFdF7apl4PQ=; b=qa5gm/63mhXoByWMNEEq/jpEqN
+	N0RpcpiQdqzYTVTCRjfzgMd/Fn8Wv9n7awAmIW+R296HqrIXhBlBHlkGYeAEXH1l5+2cvM+rG7RqO
+	knCfMG5tdnC8zfpgyWfz4funa7OQzolJOrzfqh0smu9lan+mTXp613i5Kq65jJPFceV7eclChZ2fq
+	nnnZzP+eFANUbRACTAPVYTw4w829s8xZrrTa9uI9o44bv/ybiWBXs3bFx0cmdNBRQpeZ0AkU/4KK1
+	JEmHaYL+nQ56+cnpaU72RMyf1WG5jHE2+wq7zNW3DLGu4AAjK3hWjdKQnXgNDdiLgfxommjI6iglR
+	9jkTBrYg==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Lee Jones <lee@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Thomas Abraham <thomas.ab@samsung.com>,
+ Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Jerome Brunet <jbrunet@baylibre.com>
+Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
+ notifier
+Date: Fri, 04 Dec 2026 11:14:10 +0100
+Message-ID: <010ICbrATgGeRZaQVEZmbA@sntech.de>
+In-Reply-To: <179623822878.3767986.14190863098513127419.b4-reply@b4>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261130145138.GB90630@joneslee-mac.roam.internal>
+ <179623822878.3767986.14190863098513127419.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: PygvCgDH9nuLkBJrGkSEJw--.10209S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urW3Kr4kAw4kuw4fXr1kZrb_yoW8Jw4Upr
-	9xK3ykAFn8CF47K3yrt3Z3AFyrWF93uF43CrWxG3y3KrnFvryxKrW2vryDZF1YqFyfAFW2
-	yrs2yw15uayUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uoa0QUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7g2mRmsSkI1SXAAA3p
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_020710_547950_105B84D7 
-X-CRM114-Status: GOOD (  10.83  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261204_021424_949697_5143099A 
+X-CRM114-Status: GOOD (  13.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,51 +69,33 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The rollback loop uses i, the index of the failed registration, for
-the type check and hash unregistration. Use the loop index k in both
-places to clean up the algorithms that were successfully registered.
-
-Found it by self-developed static analysis tool and compile-test passed.
-
-Fixes: bfd927ffa219 ("crypto: rockchip - add hash support for crypto engine in rk3288")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
- drivers/crypto/rockchip/rk3288_crypto.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/crypto/rockchip/rk3288_crypto.c b/drivers/crypto/rockchip/rk3288_crypto.c
-index bb23a179c257..b981ae481410 100644
---- a/drivers/crypto/rockchip/rk3288_crypto.c
-+++ b/drivers/crypto/rockchip/rk3288_crypto.c
-@@ -279,10 +279,10 @@ static int rk_crypto_register(struct rk_crypto_info *crypto_info)
- 
- err_cipher_algs:
- 	for (k = 0; k < i; k++) {
--		if (rk_cipher_algs[i]->type == CRYPTO_ALG_TYPE_SKCIPHER)
-+		if (rk_cipher_algs[k]->type == CRYPTO_ALG_TYPE_SKCIPHER)
- 			crypto_engine_unregister_skcipher(&rk_cipher_algs[k]->alg.skcipher);
- 		else
--			crypto_engine_unregister_ahash(&rk_cipher_algs[i]->alg.hash);
-+			crypto_engine_unregister_ahash(&rk_cipher_algs[k]->alg.hash);
- 	}
- 	return err;
- }
--- 
-2.25.1
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+SGkgSmVyb21lLAoKQW0gTWl0dHdvY2gsIDIuIERlemVtYmVyIDIwMjYsIDIwOjAzOjQ4IE1pdHRl
+bGV1cm9ww6Rpc2NoZSBOb3JtYWx6ZWl0IHNjaHJpZWIgSmVyb21lIEJydW5ldDoKPiBPbiAyMDI2
+LTExLTMwIDE0OjUxOjM4KzAwOjAwLCBMZWUgSm9uZXMgd3JvdGU6Cj4gPiBPbiBTdW4sIDI5IE5v
+diAyMDI2LCBIZWlrbyBTdHVlYm5lciB3cm90ZToKPiA+IAo+ID4gPiBBbSBGcmVpdGFnLCAyNy4g
+Tm92ZW1iZXIgMjAyNiwgMjA6MjU6MjkgTWl0dGVsZXVyb3DDpGlzY2hlIE5vcm1hbHplaXQgc2No
+cmllYiBMZWUgSm9uZXM6Cj4gPiA+IAo+ID4gPiBub3RoaW5nIGFnYWluc3QgdGhpcyBwYXRjaCwg
+YnV0IGl0J3MgaW50ZXJlc3RpbmcgdGhhdCBzYXNoaWtvIGRpZCBub3QKPiA+ID4gbm90aWNlIHRo
+YXQgcm9ja2NoaXBfY2xrX3JlZ2lzdGVyX2NwdWNsa19tdWx0aV9wbGwoKSBoYXMgYSBzaW1pbGFy
+Cj4gPiA+IHBhdHRlcm4/Cj4gCj4gVGhvc2UgYW5kIHRoZSBvdGhlciBwcmUtZXhpc3RpbmcgaXNz
+dWVzIGNhbiBhZGRyZXNzZWQgd2l0aCBmb2xsb3d1cHMuCj4gVGhlIHJvY2tjaGlwIGNoYW5nZXMg
+YXJlIHRoZSBvbmx5IG9uZSB0aGF0IHdvdWxkIG5vcm1hbGx5IGdvIHRocm91Z2ggYSBzdWJ0cmVl
+Lgo+IAo+IEhlaWtvIGRvIHlvdSBwcmVmZXIgdG8gaGFuZGxlIHRoZXNlIDIgY2hhbmdlcyB5b3Vy
+c2VsZiA/IGl0IG1pZ2h0IGJlIGJlc3QgaWYgeW91Cj4gaGF2ZSBvdGhlciBjaGFuZ2VzIGZvciB1
+cyBpbiB0aGlzIGN5Y2xlLiBPdGhlcndpc2UgSSBjYW4gcGljayB0aGlzIHVwIGRpcmVjdGx5LgoK
+WWVhaCwgSSBhZ3JlZSB3aXRoIHRoYXQgKGZvbGxvdyB1cCBwYXRjaGVzKSBhbmQgZG8gcGxhbiB0
+byBhcHBseSB0aGlzCnBhdGNoIG15c2VsZiwgYXMgdGhlcmUgYXJlIG1vcmUgY2xvY2sgY2hhbmdl
+cyBwZW5kaW5nIHRvby4KCgpIZWlrbwoKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2No
+aXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
+L2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
