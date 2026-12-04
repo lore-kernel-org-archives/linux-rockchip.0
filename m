@@ -2,103 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E36B606A32C
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 07:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D4E606A332
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 07:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DCqPrm0k;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ9MMRbR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UIZ1CgY6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UR+3gfVy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9W02izv0rMKCQ9TOcNYsCnCLIRYxBtJDlcIjdCEWSvw=; b=DCqPrm0kIXe6MjqJRYB+SGeAm+
-	8M/zQ0RTCNI6u+AAfA4gBZN8ipePpJj6t4t7jk9COcRa/HK07/aYyVqSpy3kmqbnaNeLci8I4wiPr
-	+eYHEsOVAEv3unkuA+J5vE+dpc5MNYXdRaW6lwWQOmB28gCliSKZtcguhqFtSNFIbjmHyxFWP0lwD
-	PdJPqAWBxcUZRRXDNHiiIxYYNdM2upbif7fjP3mV+HStwsrG2L/KR87ccv2v1kRwty8zgYdJA9Syu
-	0ZQb0Mnv+HnvQubpGSfyB67jHram9Nl4Zpc5UAHYZkURWJCfcNLBHK8jzMwRN2qLT7sw2aFohU/gv
-	ZZx1PegA==;
+	bh=RINqHUo3WHvHeERvKp4LcrypjIj6V4kePpmLW7vsonU=; b=UIZ1CgY6t7JeFI/Ch7gyMNkD7N
+	DyMKMB5tOTFVqyuPGpz+fJJAZ7uUm4m64PPm4cVh3Gt6n6pJDIB0lD8Xe95UTRis5a/xkSUeXh7H+
+	wAMXXtlJZ9C5IGZ1cbhEnMFY0fnZ7cEBgwJc5fEymAhvdc6L0LnZFBdUURNB1ajMMDjCbxqamdd4U
+	qRgYMwMyDnBcHfPbU3Z168+JK3+9JlBkbkOylcbrJFmvmJbyQm+559OCT6u4GbRLfXoeOfww9DqJJ
+	B55tvuXFVRj8lPceU2W8IIPeoMm7KUAFNNOH37cPj4dcR0+adqM2bV6D12ObpwouXY9YJke1wEP2Y
+	FKaCPDdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNUE-0000000GtWM-3k6Q;
-	Fri, 04 Dec 2026 07:13:42 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZNVg-0000000Gtxa-1C9B;
+	Fri, 04 Dec 2026 07:15:12 +0000
+Received: from mail-m118103.qiye.163.com ([115.236.118.103])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNT6-0000000GtNH-2Flx;
-	Fri, 04 Dec 2026 07:12:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4BDC043BC3;
-	Fri,  4 Dec 2026 07:12:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796368352;
-	b=E1A7REXx96FlG6ZL2Je+QZOZxKuyKoMn/sse32SlBBnjZwBoqrhwqnEpbJNtUsVg9iRs
-	 4Un8vClgcLImjsZDkpBzKnyKd0VzENIlyNsfqXqKX04fVuBO0NKjtQPh97F3mbaFNfsW+
-	 TC1f3tVhLuWv7WvWcStdwJLTAy3BE3Ss7WZy1JkTVd1W6jXiEPefiY+eNr7fSSWpvb+qQ
-	 F3pOBtwKxZdNOUwCeO0MKY+x0b0yNY0Kw55L5fzOz+hrBEh3n+mAUO1OU6UIsdd7AWOEW
-	 IEiglFAVk/eNCrhjl1BT6wDR7ezPQqNwKAOTmgCFK5kdPHJrLtuYCFmW1JJ8HMBvgqQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796368352;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3Q6hZXMZ6Htyumq51YGS3O9NlUTKmwlKay9gDMZjtGI=;
-	b=0Dor1aFno2dGkUjYRG7DlkkOGBLzCmHSU8K9ucig64WljkrJZcOQ2cBV3hRwX8gMpE77
-	 LPlo/BvafLdBPGcap+louHkWwY/2d7G+oNs7vD0h9ePdV/R+C8IapK9Bjf+h3Io+IIVdl
-	 OFdJntM1ORUOcMyWhCnLJdOp+xbD6GCGnDcATD34VZjhkUz24nga96elfFye9hQ6Q/FEE
-	 47b9RSOn8J9yPqB6mvCP/TPZEbEmqLGGNEihbdnzjDKNXIBdx079xm9tiM2STwlOiJc1b
-	 jx1X1krcYtpVW3XQC+V6BBpuq9d7GUYJlTSxp3rzwzggV+q1lSVMXVeYF2TN2/7FAVA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E7E71F00897;
-	Fri,  4 Dec 2026 07:12:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796368352;
-	bh=3Q6hZXMZ6Htyumq51YGS3O9NlUTKmwlKay9gDMZjtGI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MZ9MMRbRpVhMsy/UqSDGLOaBFO1fSqMSoEavaPdDbi55txKEA79h+cIjre9n0Qm9A
-	 haDsO4ISyEbcQIbeaRJ0r0Lerl4SvYdvZ4lx18MSs4GgcHIBvK2dNPtZzpA8BZo9bw
-	 PNEl1EZlGAkdjyRe8xKnQ40QTKgYHcUwPlqsN1Q0I9ANXKC7AByy52L/vkQM7ieahU
-	 bVkWFRqk1KRenS5n4TprQCv0WUBLF5h9MLCROU5sCWmo4A46IuW/THoKaH7YH/WUQl
-	 bBrmDeuHSSDuPPkwTUE7EV3DNyA5tbHKVfwa1K8bM54iYS3eEwshzbOf143YAawc1r
-	 L8oYw9GzIt5Lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E70524D98C;
-	Fri,  4 Dec 2026 07:12:30 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 07:12:31 +0000
-Subject: [PATCH 1/2] media: verisilicon: Match the VPU981 line stride
+	id 1xZNV1-0000000GtuE-1htZ;
+	Fri, 04 Dec 2026 07:14:46 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 57178cbf4;
+	Fri, 4 Dec 2026 15:14:24 +0800 (GMT+08:00)
+Message-ID: <2e35a072-45ff-4438-a5d9-cd67cf8d1424@rock-chips.com>
+Date: Fri, 4 Dec 2026 15:14:23 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-av1-ref-stride-v1-1-5d86fb6d6858@gmail.com>
-References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-In-Reply-To: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368350; l=6214;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=IZQdOIh+UZ6Yv4SwCs21fyRZGj42gorLKsN8161FqXQ=;
- b=jiz0I/KovZL1Lq0L6e1Q2o7U6P6HjzUIvjqKbxA5DjfN3Vq/qHdEPy3RRMSM4ePDuEsGOzq+v
- lUIu5Mc7vXGBNd0WG+Ixw6Sw5ytPSik9/23BBlD7TdRNsupzuNvFNev
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 3/3] drm/rockchip: Map the reserved regions 1:1 in the
+ DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796334467.git.pavone.lawyer@gmail.com>
+ <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <43f9ba0b26794fc58762d4e3188796fbf92becd2.1796334467.git.pavone.lawyer@gmail.com>
+X-HM-Tid: 0aa23fe7788003a7kunm3c70811e109fc6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNMVkxISkNCHx8eSBhPHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=UR+3gfVySNx35psjeUDrVGYruDrE8ZM65OjJbHoi+i2ybJMDpPexOZtbWlYpWqLV2uvLP08d6IzQ0MaqDvefqUg2aqF2ub0oumV6ZDAKo/b8PieukEM0ZOWEicXpr3uhj85nDbZpGHQ2y4J2JVnsT/iF7EAUHf1B7T/8PC4rIN8=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=2W8CBKpuqV8mqRvdkEb26mzIoWSfvumWSHFhdKsBRAA=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_231432_315080_63CAD089 
+X-CRM114-Status: GOOD (  37.49  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,162 +79,252 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Hi,
 
-The VPU981 writes its 4x4 tile rows with a line stride of
-ALIGN(ALIGN(width, 8) * depth, 128) / 8 bytes. The driver took the
-stride from the width rounded up to 16 pixels, without alignment:
+On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
+> The driver allocates its own IOMMU domain and attaches a VOP to it on
+> the first CRTC enable. If the bootloader left a window scanning out of
+> its own framebuffer, that buffer has no mapping in the new domain, and
+> the VOP reads it until the first new frame is latched. On a ROCK 5B+
+> started from EDK2, with the buffer mapped in the default domain only,
+> this shows at the first modeset as
+> 
+>   rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810400 of type read
+> 
+> and the two "Enable stall request timed out" lines come back later,
+> when the compositor takes over.
+> 
+> When the devicetree describes the buffer as a reserved region of the
+> VOP ("memory-region" with "iommu-addresses"), the iommu core maps it
+> 1:1 in the default domain. Collect the direct-mapped regions of every
+> VOP when it is bound, then give them the same mapping in the DRM domain
+> before any device is attached, and reserve the range in the drm_mm so
+> that no GEM object is given those addresses.
+> 
+> A region that does not fit in the aperture of the domain is skipped
+> with a warning. The mappings are kept until the domain is freed: the
+> driver does not know when the last read of the old buffer happens.
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 
-- 10-bit widths that are not a multiple of 64 got a shorter stride, so
-  the luma overran the chroma and the chroma the motion vectors.
-  av1-1-b10-23-film_grain-50 (352x288) decodes wrong from its second
-  frame.
-- 10-bit widths that are not a multiple of 16 can get a longer one:
-  NV15_4L4 at 328x288 has bytesperline 420, the decoder uses 416.
+Again, please consider condensing your commit message.
 
-Align the 4L4 strides to 16 bytes and round the AV1 and 4L4 widths up to
-8 pixels. The post-processed formats keep their 16 pixel step, so check
-the frame size against the reference format, which can now be narrower.
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 121 ++++++++++++++++++++
+>  drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   2 +
+>  2 files changed, 123 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> index ba417f7e9e474..aed22787c05e2 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> @@ -88,6 +88,121 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+>  	iommu_detach_device(private->domain, dev);
+>  }
+>  
+> +struct rockchip_drm_resv {
+> +	struct list_head list;
+> +	struct drm_mm_node node;
+> +	int prot;
+> +};
+> +
+> +/*
+> + * Remember the direct-mapped reserved regions of a VOP. The iommu core maps
+> + * them 1:1 in the default domain of the device; rockchip_drm_init_iommu()
+> + * gives them the same mapping in the DRM domain.
+> + */
 
-Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-For stable: hantro_av1.c and its size check are not in 7.4 or older;
-drop that hunk there.
----
- drivers/media/platform/verisilicon/hantro.h          |  2 ++
- drivers/media/platform/verisilicon/hantro_av1.c      |  8 ++++----
- drivers/media/platform/verisilicon/hantro_v4l2.c     | 10 ++++++----
- drivers/media/platform/verisilicon/rockchip_vpu_hw.c |  8 +++++---
- 4 files changed, 17 insertions(+), 11 deletions(-)
+Drop this comment.
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 1efa032506e1..8597a8611d8d 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -285,6 +285,7 @@ struct hantro_ctx {
-  * @frmsize:	Supported range of frame sizes (only for bitstream formats).
-  * @postprocessed: Indicates if this format needs the post-processor.
-  * @match_depth: Indicates if format bit depth must match video bit depth
-+ * @stride_align: Byte alignment of the line stride written by the decoder
-  */
- struct hantro_fmt {
- 	char *name;
-@@ -296,6 +297,7 @@ struct hantro_fmt {
- 	struct v4l2_frmsize_stepwise frmsize;
- 	bool postprocessed;
- 	bool match_depth;
-+	u8 stride_align;
- };
- 
- struct hantro_reg {
-diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
-index 2e79de145f48..d83a182f8a28 100644
---- a/drivers/media/platform/verisilicon/hantro_av1.c
-+++ b/drivers/media/platform/verisilicon/hantro_av1.c
-@@ -413,13 +413,13 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
- 	/*
- 	 * The frame size comes from userspace. The decoder writes a frame of
- 	 * that size, upscaled to upscaled_width, into buffers that are made
--	 * for the CAPTURE format, so the frame has to fit in that format. As
-+	 * for the reference format, so the frame has to fit in that format. As
- 	 * the format is within the limits of the decoder, this also keeps the
- 	 * frame height in the range the tile column buffers can be sized for.
- 	 */
--	if (ctrls->frame->frame_width_minus_1 >= ctx->dst_fmt.width ||
--	    ctrls->frame->frame_height_minus_1 >= ctx->dst_fmt.height ||
--	    ctrls->frame->upscaled_width > ctx->dst_fmt.width)
-+	if (ctrls->frame->frame_width_minus_1 >= ctx->ref_fmt.width ||
-+	    ctrls->frame->frame_height_minus_1 >= ctx->ref_fmt.height ||
-+	    ctrls->frame->upscaled_width > ctx->ref_fmt.width)
- 		return -EINVAL;
- 
- 	ctrls->film_grain =
-diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
-index 8d9545423c65..d6e5834e39ab 100644
---- a/drivers/media/platform/verisilicon/hantro_v4l2.c
-+++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
-@@ -141,8 +141,9 @@ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
- 	ctx->ref_fmt.height = ctx->src_fmt.height;
- 
- 	v4l2_apply_frmsize_constraints(&ctx->ref_fmt.width, &ctx->ref_fmt.height, &fmt->frmsize);
--	return v4l2_fill_pixfmt_mp(&ctx->ref_fmt, fmt->fourcc,
--				   ctx->ref_fmt.width, ctx->ref_fmt.height);
-+	return v4l2_fill_pixfmt_mp_aligned(&ctx->ref_fmt, fmt->fourcc,
-+					   ctx->ref_fmt.width, ctx->ref_fmt.height,
-+					   fmt->stride_align ?: 1);
- }
- 
- const struct hantro_fmt *
-@@ -364,8 +365,9 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
- 
- 	if (!coded) {
- 		/* Fill remaining fields */
--		v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, pix_mp->width,
--				    pix_mp->height);
-+		v4l2_fill_pixfmt_mp_aligned(pix_mp, fmt->fourcc, pix_mp->width,
-+					    pix_mp->height,
-+					    fmt->stride_align ?: 1);
- 		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE &&
- 		    !hantro_needs_postproc(ctx, fmt))
- 			pix_mp->plane_fmt[0].sizeimage +=
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 614d54e3a8ef..1248f9086ff1 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -330,10 +330,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.fourcc = V4L2_PIX_FMT_NV12_4L4,
- 		.codec_mode = HANTRO_MODE_NONE,
- 		.match_depth = true,
-+		.stride_align = 16,
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
-@@ -343,10 +344,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.fourcc = V4L2_PIX_FMT_NV15_4L4,
- 		.codec_mode = HANTRO_MODE_NONE,
- 		.match_depth = true,
-+		.stride_align = 16,
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
-@@ -359,7 +361,7 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
- 		.frmsize = {
- 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_width = FMT_4K_WIDTH,
--			.step_width = MB_DIM,
-+			.step_width = 8,
- 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
- 			.max_height = FMT_4K_HEIGHT,
- 			.step_height = MB_DIM,
+> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
+> +					      struct device *dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_resv_region *region;
+> +	struct rockchip_drm_resv *resv;
+> +	LIST_HEAD(regions);
+> +
+> +	iommu_get_resv_regions(dev, &regions);
+> +
+> +	list_for_each_entry(region, &regions, list) {
+> +		if (region->type != IOMMU_RESV_DIRECT &&
+> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE)
+> +			continue;
+> +
+> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
+> +		if (!resv)
+> +			break;
+> +
+> +		resv->node.start = region->start;
+> +		resv->node.size = region->length;
+
+This looks somewhat similar to iommu_create_device_direct_mapping().
+Consider aligning the address range to page_size?
+
+> +		resv->prot = region->prot;
+> +		list_add_tail(&resv->list, &private->resv_list);
+> +	}
+> +
+> +	iommu_put_resv_regions(dev, &regions);
+> +}
+> +
+> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
+> +{
+> +	struct rockchip_drm_resv *resv;
+> +
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		if (!drm_mm_node_allocated(&resv->node))
+> +			continue;
+> +
+> +		iommu_unmap(private->domain, resv->node.start, resv->node.size);
+> +		drm_mm_remove_node(&resv->node);
+> +	}
+> +}
+> +
+> +/*
+> + * Map the reserved regions of the VOPs 1:1 in the DRM domain and keep their
+> + * addresses away from the GEM objects, so that a scanout left running by the
+> + * bootloader keeps working when a VOP is moved over to this domain. The VOP
+> + * reads the old buffer until the first new frame is latched, so the mappings
+> + * stay for as long as the domain does.
+> + */
+
+Drop this comment.
+
+> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
+> +	unsigned long pgsz = 1UL << __ffs(private->domain->pgsize_bitmap);
+> +	struct rockchip_drm_resv *resv, *other;
+> +	u64 start, end;
+> +	int ret;
+> +
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		/* Same rounding as the direct mappings of the iommu core. */
+> +		start = ALIGN(resv->node.start, pgsz);
+> +		end = ALIGN(resv->node.start + resv->node.size, pgsz);
+
+Oops, it looks like you perform the alignment here, but isn't that 
+too late for your subsequent comparison?
+
+> +		if (start >= end)
+> +			continue;
+> +
+> +		/* Two VOPs may point at the same region. */
+> +		ret = 0;
+> +		list_for_each_entry(other, &private->resv_list, list) {
+> +			if (other == resv)
+> +				break;
+> +			if (drm_mm_node_allocated(&other->node) &&
+> +			    other->node.start == start &&
+> +			    other->node.size == end - start)
+> +				ret = -EEXIST;
+> +		}
+> +		if (ret)
+> +			continue;
+> +
+
+Hmm, this doesn't seem to handle overlapping cases,
+but it's sufficient for now.
+
+> +		if (start < geometry->aperture_start ||
+> +		    end - 1 > geometry->aperture_end) {
+> +			drm_warn(drm_dev,
+> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +
+> +		resv->node.start = start;
+> +		resv->node.size = end - start;
+> +		ret = drm_mm_reserve_node(&private->mm, &resv->node);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +			continue;
+> +		}
+> +
+> +		ret = iommu_map(private->domain, start, start, end - start,
+> +				resv->prot, GFP_KERNEL);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +			drm_mm_remove_node(&resv->node);
+> +		}
+> +	}
+> +}
+> +
+>  void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>  				  struct device *dev)
+>  {
+> @@ -100,6 +215,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>  
+>  	if (!IS_ERR(private->iommu_dev))
+>  		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
+> +
+> +	if (device_iommu_mapped(dev))
+> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
+>  }
+>  
+>  static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+> @@ -127,6 +245,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+>  		  start, end);
+>  	drm_mm_init(&private->mm, start, end - start + 1);
+>  	mutex_init(&private->mm_lock);
+> +	rockchip_drm_map_resv_regions(drm_dev);
+>  
+>  	return 0;
+>  }
+> @@ -138,6 +257,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
+>  	if (!private->domain)
+>  		return;
+>  
+> +	rockchip_drm_unmap_resv_regions(private);
+>  	drm_mm_takedown(&private->mm);
+>  	iommu_domain_free(private->domain);
+>  }
+> @@ -170,6 +290,7 @@ static int rockchip_drm_bind(struct device *dev)
+>  	}
+>  
+>  	drm_dev->dev_private = private;
+> +	INIT_LIST_HEAD(&private->resv_list);
+>  
+>  	ret = drmm_mode_config_init(drm_dev);
+>  	if (ret)
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> index 4705dc6b8bd7d..f107342527c6d 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> @@ -67,12 +67,14 @@ struct rockchip_crtc_state {
+>   * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
+>   * @num_pipe: number of pipes for this device.
+>   * @mm_lock: protect drm_mm on multi-threads.
+> + * @resv_list: reserved regions of the VOPs, mapped 1:1 in @domain.
+>   */
+>  struct rockchip_drm_private {
+>  	struct iommu_domain *domain;
+>  	struct device *iommu_dev;
+>  	struct mutex mm_lock;
+>  	struct drm_mm mm;
+> +	struct list_head resv_list;
+>  };
+>  
+>  struct rockchip_encoder {
 
 -- 
-2.55.0
-
-
+Best, 
+Chaoyi
 
 _______________________________________________
 Linux-rockchip mailing list
