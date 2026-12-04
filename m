@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BBB606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 06:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2D0606A322
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 06:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o4AJ06aJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atGI8uuE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=joLOZ2l+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gX/3Qyjr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,81 +14,97 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gWPXreGqNViT7aqtjUjCkPoq5gZ6AIZ+6lF0dbTF9TE=; b=o4AJ06aJLQbkAhgwmLokNv5Oj0
-	E7tYjYl1ArNnwai9izj1yDO2sJcXKMrvHCwd5b78+sTMonyId0S18v6j8xFxcTZYqoH+4fwWgBPts
-	hQ9odm7OrfLESrnan0GS26Lt+iPx/yjdlAjIEtqjJ2JK8ULAwt3qzKPO2tel3HCRingpiVNWna0Yx
-	zjZFRfpeWsQBkh/1mh7GVKCLyEz/ABHiKN9wHBW7j0yo0cO+hAVXdJbcdLyIn2sh3k+kFzTDpQvJ6
-	ornvjU27ZKnGWeJPKmj2QWjel3drCSSDMRXzUmsZFrbh00z9IEFqeq5A1PVCXA/mLPpsh1KBwAhOT
-	GEflcKPg==;
+	bh=mnn05VvR8Ep1Fo4VYdkPvlJ2TR9NIz3mVT9JwZitqaI=; b=joLOZ2l+QtbDNm75MQ+mob2/Jm
+	b9TbMpxNF9h5o/qEPyJ/ok29RA51RH7jjI12wWOBR/XoWLZ7V6x0WSSgdkkLWSVt7jVMuY37EvgFQ
+	Lf4VMRvJTQm00dKsakB7Mtbf2jAP4Iec2+FIUfodStR+LfiKABAgPMEtKIxeBJWP9wWDjyztlqdVz
+	Qy4jDR4ICXw89hsjdgDxFgaa6J/wjdmeeaeNJsS3itUzorWTSSgNbWdQclZPlcm6WS3FxrxSLg11v
+	nR7AXBttOQwNbhkJRkfklNe12P3cicQnHijotFP22Qo9PGHv631SBdsydHTeHH/PaZdIBe2yEbvS0
+	0Jm0/L4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMhy-0000000GmcU-3uLu;
-	Fri, 04 Dec 2026 06:23:50 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xZMic-0000000GmnC-2Mi0;
+	Fri, 04 Dec 2026 06:24:30 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMgy-0000000GmXq-0COn
+	id 1xZMiV-0000000GmkK-2KIS
 	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 06:23:08 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so2637185e9.1
-        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 22:22:47 -0800 (PST)
+	Fri, 04 Dec 2026 06:24:28 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso3206965e9.2
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 22:24:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365366; x=1796970166; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796365462; x=1796970262; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pf1B0pCYwg7QThdGYjRPRMUk3KxiMXewQc8ASXOOocA=;
-        b=atGI8uuEAjpN9wA4r2x8ZFtPkNAYzkO+mruFO4E0hSe6nD7+w4y6wX7oU9ssw6JNpw
-         JGiRgMuWJT2TPloSt4SHQsFqXVFuTRFBz4v8Tsa29D2cl0eax16+l0iLDM/Qt2cTVqkl
-         dKPx3YTBZ6DX9B5vPSODDyNaba5hQEJk4NtzEImu5IOcxbyzC/+/Tzb7wF6rYDQ59EAu
-         p/+VH0yZkQClGj3G6+mrm2z3tM/YzYJObDq3V9dr/Ev1VIOz7PcfiPcjFVfgCfSNhEPc
-         wr4U91psc+FZzP7ZonoeeqqRN9LBBSoNSk/jOBxy9fGn3knEo+KrhFlGkpjZDCK1xw9j
-         QTHA==
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=gX/3QyjrSAzF67WZd9k+zbb9l2/M21aT7mis68J928YV+LgLI51irHOtIkF0bzEqxz
+         oZ9l0D+lyDTeYbbOe/3Mf0RHwRvpEqWi02Xr34mPEyUaSFlM1jovuuyrDHo2oJtUKdGT
+         +NrwB5gfVZQr+XtuXgLuUp8NTG0iuUeGN08TVo9epJg6PPq4IJ+7oPSS+rHzbXoduEjq
+         Ou2m/QtOHQVmWZXVzyNuYe62Q9AkOaTdT/kLsM5SubjwHRoUMYm85eMh/lRWVDN17SzD
+         /QcIhh45pUbVJ29CXZK1ViBQXunOP/YMOXuPSVAXLHVmlEodoEFNOeYaCP2ietkhxDwN
+         7r9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365366; x=1796970166;
+        d=1e100.net; s=20260707; t=1796365462; x=1796970262;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Pf1B0pCYwg7QThdGYjRPRMUk3KxiMXewQc8ASXOOocA=;
-        b=yzFvGrRhtXnLFm7aOmTIXNChTJaiv1U5JfaJQG6sAXnlV6lVMgMMmQS9XwSz0L1c8W
-         drkFE8D+xfI29uL/xsmrPF+ZGYW0+VSfjW2m6d4xxX9qjbnvjSDvE0gZst6HHHOTTDDn
-         KIMSyIhb60w51RawUWZUIcTSX492HHqGCzxGBMUZI62P9SGvXyMLQUhZZeblTnMipyEC
-         YPr6tSYiHFzTADkHZ9+ORaWDH/BT+OGQ1efc00JILpFuvPDx1uIkkYsQaxeDeetD2cIt
-         H0mui43K8i4p0j54EzmF/9zBbcgn8ZP92NLXkxLfNsJegM+5rkBchABQz9xA1oNbXtCK
-         +YMA==
-X-Forwarded-Encrypted: i=1; AL+hErG2kIDN1wtDkasRApRU5Gg+gJ8JgyQ2Nqw5GA/Q5bD3FML/spGiPXvXquoUCVLK3Ol/YjHt+WL6q1DeM83RjQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9T++I0fJb1KvTVU9sb6qmQXxDW4pqUSvMcimOanoCF7UMlirsP
-	fIXIoH+P6RkW/ff0E1CQ0gs28hcmfMu42LUkm5sEjtkhdBalB1/miH45TZjK
-X-Gm-Gg: AZFdTZe48iJBNmXCgEU+9LRltRyFRnpz2MXTz442Qnlsw/2yUGnCD1b2cGHd5poomOd
-	YenSnSo0hq0p4QQmmRlULQ/TqLNZ4q6kX9AKdbAoNeHtJBkT8tlPWoXRYmBhotcTyr1cYv+QMEv
-	q29puDhgvcH1bjL/nN+NmF5o+CD554lqKgrHaHw38Xomi2Shbu4jYHyQf9i9BwiCNE4bxKN4KJt
-	FeSR5P8IFMqJSru7uo/KZqnVzprSW8VlgiZ2ffp2OFXo6DGwku6HzSG6PHHexEjJs6u+0B4eAgh
-	blWVqEzfEV+xhqsGU4jQ2LipmAXLFIWSeaPKaQe60v+TQQMwg4baVzmFy27Eu5XwNaYy78iXRWJ
-	bQn/d1brYokFHKgXwYafIx564vsAsMgU5Ynmab/vinhlwBKtu5Rmwkigk+uT0QLRAazCdAOkDev
-	PiSJVhHpkB3e9LON2v+WJokZqHEN6/yKGtKCdnkR3xlxa0S4od8gJThucc5MOKIKr8Sw76MFXfP
-	EzzIJBAXi5AiSA1fIbvTVCwjOsfX4sN9/NjMTRa0lWLMSx4JEdLgFEQclZvXr1q24TDmPeIqlPH
-	CwFrJvPTVhuuhQirTYf/BGDXjkPZEUrxiq7Wy5t7N4QLnReAjl8cgQJz+uM9J/z9lohFEZMm/ME
-	F2tcXh6FN09A=
-X-Received: by 2002:a05:600c:3543:b0:4a2:a9:ed5a with SMTP id 5b1f17b1804b1-4bbeb8cf033mr14016455e9.8.1796365366045;
-        Thu, 03 Dec 2026 22:22:46 -0800 (PST)
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=B6T/Lle7/4NZ9y7fJndrt8E1xCzU61qSR68XZhV6VEJRWuYmNymRUUoXJps7zXjF3k
+         /XKSXZv6G47+500c3rFQsI13RhvfTJkQAwhI0Grck2oZJ2C8hxJMzUs3tIh26wpOXt/a
+         gpzkW+4Z2kDIHbmyIJ+aQyYyWE9TPnqdTDhb2xSQzowfacSWN+2zAtQfl0WK3mEZdGGp
+         1UHZj9hPwIEEY4w/Znsz7LSdG/t3UkMj1SD+Byojby4H5B43NW/1MfiVW3KGBEdFVTPz
+         16YU+6DYy354uBOzU9g1X7JD8mqphrhavkFHmMX4IcbGnGPFtI21FlEPG0ed7A6Rvcsu
+         uhVg==
+X-Forwarded-Encrypted: i=1; AL+hErEDpaEediL4VDrlTry9ddQYNc5np842q1N0yi7yFc2PfHJ5jZUFWUqC5KnGyfUdYwIoUjKzUCnl0/EMoMAPHg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+WIaVcESTdH5elsUqNkLB4bTlnGmz6RMjjSar7hqc6NNKM1FhQ
+	7i0CF1eFWrDVdgHSVq7885vythL+CUZvrdx/YS4wgri8K2vEQG5hfZ0=
+X-Gm-Gg: AZFdTZdAL6XCt3BxMygCpt63txdwKkJ2pVHqqwe2UlSgYWr2y6okuLYPAOFdISsHVbx
+	AyOUnd+GMKbiIJKJIjWV+KDKi+4xMy3JbrjlsLbHJIz/0TBS1TaJJUoxin6HygfWzpvr2I9F5pp
+	UsJIikZ+otVGmWmm/J2gNl70ME8eFnxTKhA4kYnv0q0YlkVMdzkUfJ/YkIIq5ZvMAqr2WxpFQPN
+	beEVfYE+N2KuHjmnszTHFOU+avDfTDeaaZQbLGDcXKHvTrri28jN9te5NjJfEBVL4NlTRMTAQbv
+	cJPq/YUnB7QPWQ9ijufUg/ppwDVZzgSEuuFd4JbNXejujkM28OrxipdnEptjrBMaeVX7w5gDZff
+	RD+9bJqMU5DfRYcQ7M/+2t3UAANvfV4hBS4JH9ENav8wWcQBmtse1oL2EkqOaiotonSnE0zSc6A
+	q8ILPXS7+ZJEkT8QILmSRHAHs3TByZJ79fOjRaB/1SwpSP6h7B/aw+VDA6i4J58JCQn6VmFFlJq
+	8fhR/0cVX4HCkht4LzemoQINPhfHqYQW2lTbdApFbcJdF0ppcH8nLxbMTy8W0Vhx997uOc0KW/e
+	N/bTJ4n+Y3NvL+qpRnlm121vSjNhohxdhtmLs6h5cIR0rz++jaJnlG3VXHy09Xd3v+kVYNbSkBT
+	WV0winzZrml8=
+X-Received: by 2002:a05:600c:4e93:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bbeb8c4879mr15642085e9.23.1796365461529;
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
 Received: from localhost.localdomain ([151.43.68.108])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f8casm31453425e9.9.2026.12.03.22.22.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm3271445f8f.54.2026.12.03.22.24.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 22:22:45 -0800 (PST)
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-mmc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH] mmc: dw_mmc: Demote the data timeout message to dev_dbg
-Date: Fri,  4 Dec 2026 07:22:28 +0100
-Message-ID: <20261204062230.10387-1-pavone.lawyer@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [RFC PATCH 0/3] rockchip: keep the bootloader framebuffer mapped behind the VOP IOMMU
+Date: Fri,  4 Dec 2026 07:24:07 +0100
+Message-ID: <cover.1796334467.git.pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_222258_029405_C0409297 
-X-CRM114-Status: GOOD (  15.01  )
+X-CRM114-CacheID: sfid-20261203_222426_469757_DC6685D9 
+X-CRM114-Status: GOOD (  27.77  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,64 +118,127 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit ec0db371236e ("mmc: dw_mmc: convert DTO onto the central
-watchdog") the driver prints a warning when the data timeout watchdog
-fires:
+Hi,
 
-  dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
+This is the series Chaoyi asked for in [1]. On a ROCK 5B+ (RK3588)
+started from EDK2 the firmware leaves one VOP2 window scanning out of
+its framebuffer, and the VOP MMU faults on it: first when the default
+DMA domain is installed with an empty page table and, with the fbdev
+client on, again when the VOP is moved to the private domain of the
+DRM driver.
 
-On a ROCK 5B+ (RK3588) this shows up once per boot, while the SD card
-is being tuned. A tuning command whose data never arrives ends in this
-timeout, the request fails with -ETIMEDOUT and the tuning goes on to
-the next phase. In 17 boots of v7.4-rc5 the warning was there once in
-each, right before "Successfully tuned phase".
+Patch 1 makes rockchip-iommu report the reserved regions from the
+devicetree, so the core maps them 1:1 in the default domain. Patch 2
+lets a VOP2 node carry memory-region. Patch 3 gives the same regions a
+1:1 mapping in the DRM domain and keeps them out of the drm_mm.
 
-State 3 is STATE_DATA_BUSY. The old dw_mci_dto_timer() handled a
-timeout in that state without printing anything, and the data errors
-reported by the controller itself are already dev_dbg(). Use dev_dbg()
-here too.
+Tested on v7.4-rc5 on the ROCK 5B+, with this node added to the board
+DTS by hand (not part of the series):
 
-Fixes: ec0db371236e ("mmc: dw_mmc: convert DTO onto the central watchdog")
-Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
-Link: https://lore.kernel.org/all/613ac7d8-4bce-4764-9234-7686351200fb@rock-chips.com/
-Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
----
-The "Command timeout" message next to it stays a warning: I have not
-seen it in these boots and the old code was silent there only in some
-states.
+  reserved-memory {
+    fw_fb: framebuffer@e6810000 {
+      reg = <0x0 0xe6810000 0x0 0x00e10000>;
+      iommu-addresses = <&vop 0x0 0xe6810000 0x0 0x00e10000>;
+    };
+  };
 
-One boot of v7.4-rc5 with this patch on the ROCK 5B+: the line is gone
-and the card is tuned as before (phase 70). I did not turn the debug
-message on to see it.
+  &vop {
+    memory-region = <&fw_fb>;
+  };
 
-Claude (Anthropic) wrote the patch and ran the boots on my board. I
-checked the logs.
+Boots with rk_iommu errors in the log:
 
- drivers/mmc/host/dw_mmc.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+                              fbdev client off   fbdev client on
+  v7.4-rc5                    3 of 3             2 of 2
+  series, no node             2 of 2             2 of 2
+  series, node                0 of 4             0 of 4
 
-diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
-index ff0b25d287a94..897936252ea08 100644
---- a/drivers/mmc/host/dw_mmc.c
-+++ b/drivers/mmc/host/dw_mmc.c
-@@ -150,8 +150,7 @@ static enum hrtimer_restart dw_mci_watchdog_fn(struct hrtimer *t)
- 	}
- 
- 	if (host->wd_events == DW_MCI_WD_DATA_EVENTS) {
--		dev_warn(host->dev,
--			 "Data timeout, state %d\n", host->state);
-+		dev_dbg(host->dev, "Data timeout, state %d\n", host->state);
- 		host->data_status = SDMMC_INT_DRTO;
- 		set_bit(EVENT_DATA_ERROR, &host->pending_events);
- 		set_bit(EVENT_DATA_COMPLETE, &host->pending_events);
+The two "series" rows are the same kernel image with a different DTB.
+With the client off the errors are the two "Enable stall request timed
+out" lines at 0.2 s. With the client on the same two lines come back
+when the compositor starts, in all four boots, and there are one to
+three page faults on the firmware buffer (0xe6810000 and up), at 0.4 s
+and in two of the four boots again at that point. With the node, the
+VOP group lists the region 0xe6810000-0xe761ffff as direct in
+reserved_regions and the log has no rk_iommu line at all.
+
+I watched one boot with the series, the node and the client on: the
+TV shows the firmware logo, then the kernel console, then the desktop,
+and never loses the signal.
+
+Robin, on the points you raised in [2]:
+
+ - rk_iommu_probe() does not touch the hardware. For the default
+   domain the page table is first loaded from the runtime resume, when
+   the VOP resumes through the device link, and by then the core has
+   already created the direct mappings. rk_iommu_enable() still does a
+   force reset first, with the window running; I have not changed
+   that.
+ - The switch to the DRM domain is different: it happens with the VOP
+   active, so rk_iommu_attach_device() turns paging off, resets and
+   loads the new table. Patch 3 has the region mapped in that table
+   before the attach. The logs above show no fault across it, but the
+   reset with a live window is still there.
+ - The IOMMU starts runtime suspended and I found nothing that resumes
+   it before the consumer link exists. On suspend the driver turns
+   paging off, which for a 1:1 region addresses the same memory, and
+   on resume it loads the same table again.
+
+What this does not cover, and where I would like your opinion:
+
+ - Patch 1 uses of_iommu_get_resv_regions() directly, not
+   iommu_dma_get_resv_regions(), so that patch 3 can read the regions
+   on 32-bit ARM, where IOMMU_DMA is not there. On 32-bit ARM the core
+   maps nothing (the default domain is the identity domain) and the
+   ARM DMA mapping installed for the VOP is empty, so until the DRM
+   attach nothing is mapped there. Compile-tested only on 32-bit ARM.
+ - The region is reported as direct, so the core keeps it as a
+   required direct mapping for the life of the device. Is that
+   acceptable for a buffer that is only needed until the first frame?
+ - The IOVA space is 32 bits. A buffer above 4 GiB cannot be mapped
+   1:1; patch 3 skips it with a warning, patch 1 does not check.
+ - Patch 3 calls iommu_get_resv_regions() from a DRM driver, which no
+   other driver does. Should this be a helper in the iommu core?
+ - The mapping and the hole in the IOVA space stay until the domain is
+   freed, because the driver does not know when the old buffer is read
+   for the last time.
+ - The power domain of the VOP is switched off as unused when the DRM
+   driver binds late, as a module. The picture is lost then, whatever
+   is mapped. I saw that on v7.4-rc4; not retested with the series.
+ - Nothing in mainline writes the node. The address depends on the
+   mode the firmware picked, so the firmware has to add it, the way
+   the exynos7870 boards describe theirs for the decon.
+ - VOP1 resets itself and turns its windows off at bind, so I left
+   rockchip-vop.yaml alone. Not tested on VOP1 hardware.
+
+dt_binding_check is clean for rockchip-vop2.yaml (dtschema 2026.9),
+and so is CHECK_DTBS for the board DTB with the node added.
+
+The patches were written with Claude (Anthropic). I ran the boots
+above on my board and checked the logs.
+
+[1] https://lore.kernel.org/all/2148a630-6aec-40ee-9c82-3541c65e87bc@rock-chips.com/
+[2] https://lore.kernel.org/all/2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com/
+
+Francesco Saverio Pavone (3):
+  iommu/rockchip: Report the reserved regions from the devicetree
+  dt-bindings: display: vop2: Allow memory-region
+  drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
+
+ .../display/rockchip/rockchip-vop2.yaml       |   6 +
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.c   | 121 ++++++++++++++++++
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h   |   2 +
+ drivers/iommu/rockchip-iommu.c                |   2 +
+ 4 files changed, 131 insertions(+)
+
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
