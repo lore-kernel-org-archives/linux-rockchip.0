@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFFB606A32D
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 03:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB92606A322
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 03:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=upnGTh/n;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=mNOT5k1Q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYxga0Vc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZsImne6x;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zdwnQbMB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,89 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ovYJpoqg1Fh0W3oR85zy3xPM9jC5LuZAdikJvboww1E=; b=upnGTh/nCTKWbCsLH4COsfo34A
-	tuQWsJtGsED543Fx4SoupQ7XRfmg3CqGWvdVy/88eesXMgd9m8sSdnZwP91rSlhlMRmnsGD9J8yXp
-	qnT2d9I3f28PQdhjhquiU4EWhiW3hT17lVNBQRFjhp+/CSUYVKYLgVA4DGJkfN/rSRm2j1YqEG3Qj
-	yUOwkwQQr56+NkL0/Pp7CD7nL9XmKNTd8SaKTxjsYHzSyw8weVuLdQ9lAmBAar3rlAv9NW4UoG6xQ
-	i2weO4C/tNTSVW0lBU//2YTRY9lhzxt6J+adDq0696grTPmyoRDhEfjTAeeyVFnjVHpvodKf36inQ
-	E46y7aLg==;
+	bh=7vzQYf37ys5kH4OXDM+8lJetxVEdogdl0aCnaZAt/Vc=; b=ZsImne6x1TUbVwf/r7Sfw0EMOn
+	kDXeboe8/WkQQKZVyaD9+fHk80/QOaGz/IXBgEdVk/lCtPXyjJFzWYDBvsuV7xGwmJopNw+st7rr0
+	cawRZTuJBJPFmo/7iRjWht4/r+jvB/AVroYBkUcf8w1p81aFosSl2PA6lcF8jHurP8DfbW+xyW8Pu
+	01hHv5wknQMNpboUFs3yeQoXqZOHPpaMrEndrPZqMD69qkd5DUoNEUnpTkGoYLeceg/+ckSEClKXO
+	o7NUfQSGC6YzwXjmsxCIo/UZooiG7xpeGKVqN9+a8c/fgzL8oIwGiemB3dl+f9GtDuOs6S9xByJjg
+	82jlgHhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpj-0000000GUdN-371w;
-	Fri, 04 Dec 2026 03:19:39 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZJpz-0000000GUnL-2ysq;
+	Fri, 04 Dec 2026 03:19:55 +0000
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpY-0000000GURS-40qS
-	for linux-rockchip@bombadil.infradead.org;
-	Fri, 04 Dec 2026 03:19:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=; b=mNOT5k1QHw6QegBJzRyxgV847l
-	DX4KJJQdas2gkqX8MlgKRrTIiIlzuqPZvmEi61EUxMvqlAYep0PS0o23TygCaoYluYbHQx2l/L/li
-	UmxzXIK+hYAkWpUinQRPX20jqOh2U2XAMRPbk5adWLKabVnPcF1awrkp0ApjFjDx8lpcpjTTxjISA
-	XA1uSU4DmuLByU/PSfr/kD5jKfnS9AxY2LRgDxzD6P1lrOafcSru0WbgpyueSPzevkVP3VM6UiXxP
-	FHdGVZtRMYgEH2bmJdmlmh4brdG8JpOBLai6VYbocmHuLrHCnSwCUoCG3NLEZ3G4/P0uBk9/b3n/f
-	L5C1AD1w==;
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpV-0000000DtbE-3Eh5
+	id 1xZJpL-0000000GUOR-1X9C
 	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 03:19:27 +0000
-Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3b557590835so92071a91.2
-        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 19:19:24 -0800 (PST)
+	Fri, 04 Dec 2026 03:19:30 +0000
+Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-cdb86da313cso87960a12.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 03 Dec 2026 19:19:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354363; x=1796959163; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796354355; x=1796959155; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=;
-        b=NYxga0Vcy3oiLG6V/fLGopIwVX+TuLGCN8DNHGhFyqvcHzYDLX7gN1nyjdoVqx2QD/
-         tUwLQbVzlco6t3z0eyVEULK83KnJbVNCSyX44LGKv5SXtW+mWuL8vU5KeCgA1rN2SAOO
-         QFshfnccprQi10zbALAw1C0afNgIXYyEYizTavbrnJE2IN6q3rZ3J2VFgOxmbe62qAM2
-         5hnOT1joz5m8OUC1+73GFStbq2Bd+toawLkOZNRTHgFBs0UjyecJmtH7mHAo5EyEGjBT
-         fSHXl1TsgB6jc6nskDL0QfEbNsMKqAax/R8uimobsOjXIyyQkxWP4TX6DwYJMU5IC0x1
-         gFyw==
+        bh=QV7/azGZskXYhWhh8bvjrBkzYwv/Uf2HoCpYkbr0EGk=;
+        b=zdwnQbMBPSREBEt8E0h0yL4rfQD/ycPWSI2Ss8tFpTcTcFgtGIjaz7//hK5PJYx3hq
+         Mj9wx0534eOy2rpddNgCrpRQ35oUZRWiBzxT2W09krjFdbYi14u5JO12aIP3eY15cyZ8
+         9tXfkUKZTvF1alB6PlPrpNVwR85BBl7TAR1oSy45x3SxfIGASwRzF56BrV610Cr94vgr
+         z44OOgXBTQBhcJ1ZQhjs+zDwCFu0OqnObQ/u/tMai/tZLNnrSsbLsEZtmEbFslEWets9
+         Mp2WfHoHrw9vNwQWkQBIbY28/zKIoPbfmPEAiq0lPDEKpHB9cT4FgnKykrdBZh7gTvaz
+         IO+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354363; x=1796959163;
+        d=1e100.net; s=20260707; t=1796354355; x=1796959155;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=;
-        b=xyxxBsibcAi6R6+F1Dp//pFb2hZhP2G9mFZmNguSdkxb1pNqyh93jKFSdsE3UQi94l
-         SeuXtr5QatliCM8m+x1iLRQ1yi3+O9KvsoDKRwyT07LENt5qJXZvNfU8cYD4PA00lq//
-         MQWQCfXEZR8Yr6aGWgujRxpgJwkgNLdt0fOBdyJjkWQ3lfddCQlyL6C/7UFa1iGOyQ8R
-         FRiGLzGnRe42nCMT5c4VBUAx38AvmYFPAMG/KKIhLFtrdTzVP96YA+WEA/GiJOzmYBdj
-         jZ4k5a4c83kATydlIRHSiDtButWhylkXy04PIKP6++Z8jHETftPZ/qIT0rnrAJuE/ms4
-         cS8w==
-X-Forwarded-Encrypted: i=1; AL+hErEI9zV8e31trSEGevgOsjw8PvMV51vXUJxiuzzPrj0XCB9ke4v01pjJ/YklJ1MtsEXCL1/XwAoLLXFzD6c2vg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8VFcwBgF/bU8jB2dvsI/0OlZmTW6T27YKZAp98rK5I45yeDQtw
-	irwIndxugMhrY1bwaoFMikTbO4bjzv3ZnOEgpvkQw1zquTy8vVEILN6U
-X-Gm-Gg: AZFdTZchLKBHdFzg8QBw6pwndfgdLWBfO+F7cr0A7xJjTEg970YZUJu8Htl+vagIFwn
-	iWn3knawlgXxkxfn8OvR/qXsizHos8ArUYOhrRUSXjDNUGenUV7hfX4jXHotSTmvMRlMAgVH6Ho
-	PQ08qpHuMA20vkUk9vN0ekGJzYMbYjUWe00hrrB6FhYaUCcd5gSFtmFsS4Icdh6zQmB9yjJRJ3f
-	ATAATvrteLpXg0LTCzQi6GxEnaDCq+8exGc7QfZ6Uo75LGPOrR/z6u4IyoPa24yC7F+68ah6pxH
-	MwTKkrjeSTaIIikIOH0Q+HDnshXsZD7940hA6n2qZHa+WkrCS7/HVKdo9wdmm1KYO2OTcO4qkKz
-	JXcvJQQLk2+WSjl9vGyPxAqWMLgyqPQ93U4gE+lAuYomV53NDagmf44x87SHg1oe56/BqZQY6UH
-	1nurgsdbqUjTkshAJK1da2Da1GRf8QP2135jYG3l4P4DxY2bppHu7SWKjDuIZVJASSEeEmyzdz2
-	nBaWGxGltovH47t9N5hja0M22XvDxxq7H7IqzBUxEuvukiQ00rRUcFoh3NfnRmfzZaiQ5TTeoC2
-	MS5qWWehrDMEm6tIwMA8R0ERPjuSyiXvQJTR+0HsoxTIl6clTdrqX7IPVUPKwNqM5/buPPTDO6x
-	BBfogA34MCzUf/deTaov0
-X-Received: by 2002:a17:902:d510:b0:2e9:5714:607b with SMTP id d9443c01a7336-2f1b9bec47amr10032105ad.0.1796354362296;
-        Thu, 03 Dec 2026 19:19:22 -0800 (PST)
+        bh=QV7/azGZskXYhWhh8bvjrBkzYwv/Uf2HoCpYkbr0EGk=;
+        b=klHBfOiIZc/D2T8f/LCMq1mcxVtmWjy7i4UuSjVHlTqJN8NSYxnd7HssQDYC2ci9eN
+         Ex6GB6XajAtThlC5Gy7PPPyDODAjiRNUnundjtuqJnUIE0dvYwZillkncTzraEsKOQrJ
+         DVnSVqtO3Hyod5sgRtoHIUz+NfYQ9YbcZKUS8QDiMVXuKLgchyradRKcEKJ9BORxpBcb
+         K9tNhudMmyMeI/B5jEfQa6nkUo4IzYiR2P2H1j2o2pySxAPDmW2mpDym3QCm2XRHPi9S
+         0h3JpaXINwK+4bYu01ItEqbM9EM9DqIEh80N748Eenp3dktD5MKztYTDW8Jgg+VD1rLS
+         AjZg==
+X-Forwarded-Encrypted: i=1; AL+hErG9lTvPlyqglXbJ/+nkBo5fYsy8Lq276rLnm5QKgoKBoQK9s/KeC8vjzEmz4nLuABDlCKbXiRl/h7ZaonlNFA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ywCa7u9uFcjByT9WnBwwksHQoNbxsiTyQ+HXsGYeJSTM1rtbZ
+	9WrbUkNhScZ3qON9k5cVqz1qXKyOd8Wy0oq7K6x+iNq7Dfnf2110pTr3
+X-Gm-Gg: AZFdTZe1QOcpFyi9etZIRsGw+B1F2u7wPj2a7txQa/T/Uj961WbUosQ11bI18hYkyNQ
+	G85QXsb4cXETWlkCdAWVP6tnK1ssJec2qrY4JbPJ3MbLnsydNkv/ha/870HCZgF89CpjDJcXKhw
+	iX50VZF7dUcyiZyI2dA/mG9jxyxC5f4KN/Bh9637gylN6WAbWyWKoXKxoRQKM4Jvx4fd5dFJENW
+	fW/QeuNsaUhvcTBOLOyF8f+UWtijtCFlEyubFw47497onzOQuBQ+p9aDtWnlX85mHqd7eydcSd2
+	TU1q2wsya4PY4+jEDA2EMMdeaVzSpS4dI/oNBHwtmn6H5oAB427xeY06t5qYXnh5bQJSQwA4qEQ
+	ll5AdYOSSLObxdE1u7HMH9Fpfk44AxXuIekzJyrBRVRQE6gR7zO+/yrtKBYtVe343XCO5R1r5BX
+	6dL8F/J5qu3/oucOJ6KXNev9gZdKHjwjiKgbjw5XbkE+gxQONyX0E/hR+7+Y9gZeDSniS55g++3
+	y138xQao7Qbs2dBUeunZS+y5ghEEUXZeNyaM/IbLYQGsyFddAKG7YTlTvPZ0j1nytrD4SnOoINT
+	y6Eihs7OqCxY7JcASx4R6q+4qwZ7BV2jEZb39nV4C/7cjm8CXyYOmzOToifTwHw4SGvnP9GHRU9
+	nxFV2DAGyVLNkx/Dadyod
+X-Received: by 2002:a17:903:240c:b0:2ef:de59:1af9 with SMTP id d9443c01a7336-2f1ba0c8808mr10026995ad.2.1796354354165;
+        Thu, 03 Dec 2026 19:19:14 -0800 (PST)
 Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:19:21 -0800 (PST)
+        Thu, 03 Dec 2026 19:19:13 -0800 (PST)
 From: Jason Yang <jason98166@gmail.com>
-Date: Fri, 04 Dec 2026 11:18:55 +0800
-Subject: [PATCH v9 05/10] phy: rockchip-samsung-dcphy: Move block-level
- setup to runtime resume
+Date: Fri, 04 Dec 2026 11:18:53 +0800
+Subject: [PATCH v9 03/10] phy: rockchip-samsung-dcphy: Unwind power-on on
+ PLL lock failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-dcphy-rx-v1-v9-5-fad1cfe7f536@gmail.com>
+Message-Id: <20261204-dcphy-rx-v1-v9-3-fad1cfe7f536@gmail.com>
 References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -113,19 +97,19 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
  Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jason Yang <jason98166@gmail.com>
+ Sashiko <sashiko-bot@kernel.org>, Jason Yang <jason98166@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=2576;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=1650;
  i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=jtUxPRys/dBRdscqaMmdtwL+bhADXEXJWj8FzO882mw=;
- b=L4AYoSXmhGE5f5uhzoMlEU3FMra14I5JF4eoH4KTc2yLsTz1YXxPtEFzgEawh3QwxfGQh9jaf
- fa6qbdMOCKwChD9pW6yezknfuMLIoqSvPI1aiB0Dehc7659NYNVsQU9
+ bh=W4uqFjWfli07BWEGnXyu4qteuMVlaJHZHz3TMUadK50=;
+ b=qQISLB6G0QS/VgtCLn5NewIZN9qxhG2F3JI/o2yhUvD3zqol5cIicOJh5WMePLZ94lF0Jpe/1
+ cS6fcvDTN4UDum0qnfQuClktEYdoN83XQnHG12Fwv2szSt68ZtbbtEU
 X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
  pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031926_048525_C1EE2AFA 
-X-CRM114-Status: GOOD (  12.87  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261203_191928_169796_C1B20CB0 
+X-CRM114-Status: GOOD (  13.09  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,68 +130,43 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The APB reset and the BIAS references have to be treated as block-level
-[1]: both the transmitter and the receiver need them, and they only have
-to be programmed once. They are programmed from the transmitter's
-power-on path today.
+samsung_mipi_dphy_power_on() returns on a PLL lock timeout with PLL_EN
+set and m_phy_rst still asserted, and the PHY core does not call
+power_off after a failed power_on.
 
-A later change registers one struct phy for each of them, and a second
-consumer coming up would then reset the block underneath a PHY that is
-already running.
+Today the APB reset at the start of the next power_on cleans this up.
 
-Program them from runtime resume instead, where whichever of the two
-comes up first brings the block up and a second one no longer resets it.
+A later change moves that reset to runtime resume, so the leftover
+PLL_EN would stay set, and regmap_update_bits() would not even write
+it again.
 
-This puts the BIAS writes ahead of the per-PHY reset assert, where the
-TRM's worked example has them after [1]. That is safe: neither M_RESETN
-nor S_RESETN covers the BIAS registers, and the values written are those
-registers' reset defaults.
+Unwind the power-on before returning the error.
 
-[1] RK3588 TRM: sections 22.4.1 (address map), 22.4.2 (reset values),
-    22.6.1.2 (reset) and 22.6.4.1 (D-PHY transmitter start-up)
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-174059@kernel.org/
 Signed-off-by: Jason Yang <jason98166@gmail.com>
 Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
 Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 2-lane IMX219, CSI0 2-lane OV5675+DSI
 ---
- drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-index 7a009d87a665..d6acc3e2d448 100644
+index 7382043e1f31..ce1bc62497c5 100644
 --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
 +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-@@ -1346,7 +1346,6 @@ static int samsung_mipi_dphy_power_on(struct samsung_mipi_dcphy *samsung)
- 
- 	reset_control_assert(samsung->m_phy_rst);
- 
--	samsung_mipi_dcphy_bias_block_enable(samsung);
- 	samsung_mipi_dcphy_pll_configure(samsung);
+@@ -1343,8 +1343,11 @@ static int samsung_mipi_dphy_power_on(struct samsung_mipi_dcphy *samsung)
  	samsung_mipi_dphy_clk_lane_timing_init(samsung);
  	samsung_mipi_dphy_data_lane_timing_init(samsung);
-@@ -1373,10 +1372,6 @@ static int samsung_mipi_dcphy_power_on(struct phy *phy)
- {
- 	struct samsung_mipi_dcphy *samsung = phy_get_drvdata(phy);
- 
--	reset_control_assert(samsung->apb_rst);
--	udelay(1);
--	reset_control_deassert(samsung->apb_rst);
--
- 	switch (samsung->type) {
- 	case PHY_TYPE_DPHY:
- 		return samsung_mipi_dphy_power_on(samsung);
-@@ -1667,6 +1662,12 @@ static __maybe_unused int samsung_mipi_dcphy_runtime_resume(struct device *dev)
+ 	ret = samsung_mipi_dcphy_pll_enable(samsung);
+-	if (ret < 0)
++	if (ret < 0) {
++		samsung_mipi_dcphy_pll_disable(samsung);
++		reset_control_deassert(samsung->m_phy_rst);
  		return ret;
- 	}
++	}
  
-+	reset_control_assert(samsung->apb_rst);
-+	udelay(1);
-+	reset_control_deassert(samsung->apb_rst);
-+
-+	samsung_mipi_dcphy_bias_block_enable(samsung);
-+
- 	return 0;
- }
+ 	samsung_mipi_dphy_lane_enable(samsung);
  
 
 -- 
