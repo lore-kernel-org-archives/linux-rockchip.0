@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1895C606A322
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A0A606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ofPEKYcn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwSvEAc0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RcvDVByO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZJGosWK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,58 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=10SNEjLX4bdMKD3qkI6G4F8IWtG4MWnbzdj3pU2LOS4=; b=ofPEKYcnUMhSzamDOpoZOXHPAS
-	/Q0tcfBGGGdzJqUJbY1IRrmC42lXQrPjr3qQZw2X0lxSq4Xz6bjMKZ9s+GOzTpo98V6c1Hy5PO14s
-	9rvxWovcAVZbPT0D8TKDxebNdVCF8AXxmgz3zhRABNvYJPVs4dQmTSw5htkBcxuVwZGf2eQEvfX00
-	HzDoko4r0Xsx8H2Ti32YJuuX0D0ZAMfRQIFTVtTJ0AZM7B7bCKT/qd9nYqBWMsouhpew7X8eYOFEe
-	qm+CK4XPSOB9hcPA/JkrcJcDvsK3jCzAay4v6xKWzpoG4r/r5t6i7ciz3Mcsj1a0tAxnhRlOeQACG
-	YMM9wbjQ==;
+	bh=xp806Qv5vXyTo56rbjR4FdUxx4Yonxt25V4uW0Yt+kA=; b=RcvDVByO/MCVAFQ32k7P1z1ai8
+	Revp0WoThsEY28LCo3xqGfn5dgdgZfjnXGHYTypaPinUAmokux0cyD0zYDt791kix3qdUqWnVHr5i
+	bKZuX84Y4t1sjgMrcSaVK/F61Capf5h7yJGP8TAVn/GO5EUzrj7OX/oiIKgF3RxrDdultcfQdde4u
+	QMPx62ZkT1xKr1glS4r1nVdJ3jR7wv0MpJv8H7Z1/C7nG0pgLDnUTBieA+NqG0m0kXRIVw3mMsUvf
+	CDU/UrbRWYj3+DrTYMwPFSF23VQGrDiH2UkUenIHEU248dkb+Md6axi29VSfO9mZhNNtOK/0x6z+s
+	ezntaHFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYF9-00000005hwS-3H2t;
-	Mon, 07 Dec 2026 12:54:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaYFS-00000005i8T-1DOJ;
+	Mon, 07 Dec 2026 12:55:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYF8-00000005hvu-0R34;
-	Mon, 07 Dec 2026 12:54:58 +0000
+	id 1xaYFQ-00000005i6N-04LH;
+	Mon, 07 Dec 2026 12:55:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D8D2A40456;
-	Mon,  7 Dec 2026 12:54:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CDF1F00936;
-	Mon,  7 Dec 2026 12:54:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 40C58620E7;
+	Mon,  7 Dec 2026 12:55:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39B751F00A14;
+	Mon,  7 Dec 2026 12:55:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648097;
-	bh=ZRswfuI7SqA6Qfz/8CmyNaVEqlX7iD6F0aQkGJBXowo=;
+	s=k20260515; t=1796648115;
+	bh=w22Nnhzt4RYcI8Az6HXH5WwxAy4+Nyt9XJZOrQYYL5s=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=EwSvEAc0UGq/ZghhNhc8CFqUQ4kGZukXkG+sTLpEOEbTaMTDQPf8TOsdBrGMfjb41
-	 8twNZbK/vl1Uv+DWHrnNFaFB5gth+wRCfJn1HaIGaLhO5XDwIwht0sNeEAmfXT/HH0
-	 L7w7l1JHk0dDM1WEPcwJoaQLzONA2Z+U9OFdJElpOheqcOS4+4PEW4yHtVyGfWjmGC
-	 ZrPbACHzEBmgL4za92SuyPXRHjSJcRSa1av3zDo7B//5WfktDJZ/rGKECH0pogAnmt
-	 RpgUl/x6HHFHEffUj9qky7SHZ6I8jskoFxgr8wmVKkjFiNdCXvIV3VZ/qyOXBYZXTD
-	 4uicKaQSwtb4Q==
+	b=OZJGosWKXKmEtvoNC4UFYfW6Y/cjgOyDDxmeUSEnLf3UWDiqT6hC06NeiGvoCWfMy
+	 mZXhLv5VoB4xIyrNTJbAOw/T6mv5HVsNNwcsqg6fNw5nTecmvlFpb0/96pHGvRFVtz
+	 88icLpukq/K1PpDhgjQan6WKiXO1Fv+MvMJVGoelMcppfpH6rPIsV6ugQmX1yzC07s
+	 Su6ehOt00JO1jQgWEeCHt73mu4v7IHIFI59V5SzK8Jkb52tn7U6yOVeViNrCB14A+I
+	 1QmBfHQ4b2mWqpKcGQYbGoyLKb2QEWc+AFDeY1UFKWMgyhUwZiBjy3eIJuFSa0esRK
+	 EOE0vwiXtVp4g==
 From: Mark Brown <broonie@kernel.org>
-To: Yang Siyuan <hsyysy@163.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, 
- Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
- linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261127153024.2348805-1-hsyysy@163.com>
-References: <20261127153024.2348805-1-hsyysy@163.com>
-Subject: Re: [PATCH] ASoC: rockchip: i2s-tdm: add I2S_XFER to register
- defaults
-Message-Id: <179641086940.164407.13443811624907943907.b4-ty@b4>
-Date: Fri, 04 Dec 2026 19:01:09 +0000
+To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
+References: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
+Subject: Re: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
+ enabling runtime PM
+Message-Id: <179641005737.164407.4973463250856589939.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:47:37 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
- h=from:subject:message-id; bh=oSwuN4dPbGUgR9iKTUEXyYWrPaqEEHz6BkRgiNl3iyg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1syzWsuW4Omctyer7F39u6yeD9/P5b+LPDpFaP46k
- WNnMqYd6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEuPYw/JW3692zZNMvhz0H
- l7sd2fPcrtg0+O2+4NPPGQ5OtWiQ22HHyHAw2VOD7enu/SJ6/I4VfnOnv+y7qH9zJl/kS5sOnrc
- B71kA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1166; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=QLYK/dh9CVdYaTupLoPTu8N+rtPncbibcHinTpBnE9s=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1qyPX26Z9vCOzb8FJR/5ucWfxbG/vebatukbk4qjs
+ af9T0b2jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyE3ZCRYdLpz/9WTGPPlKks
+ 5Fe41VOQmHT2eOqM6xUlCb0l4WuunGX4X6GrNb/Hw8PKfXn28SenXzP/XH//RebvVSeeHvJ6OS1
+ 3LxMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -88,8 +87,8 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 23:30:24 +0800, Yang Siyuan wrote:
-> ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
+On Sun, 29 Nov 2026 18:58:22 +0000, Arun Iyengar wrote:
+> ASoC: rockchip: i2s-tdm: Mark the device active before enabling runtime PM
 
 Applied to
 
@@ -97,8 +96,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
-      https://git.kernel.org/broonie/sound/c/56d213a97606
+[1/1] ASoC: rockchip: i2s-tdm: Mark the device active before enabling runtime PM
+      https://git.kernel.org/broonie/sound/c/b8b4b5b0bf11
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
