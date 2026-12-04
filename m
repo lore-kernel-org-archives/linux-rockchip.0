@@ -2,97 +2,258 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762C8606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 17:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9615606A33B
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 18:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OfweQC9l;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=FQGFLYkm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j9UNNMlo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=cq2hwNt4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=rBUxk2+M;
+	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=eGWN36jA;
+	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=XBYqHZTZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-ID:In-Reply-To:
+	References:Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=P0xI08FDLhsj/GHBQZizAwXCJ9gurn23hImPrHXHkvk=; b=OfweQC9lRDCL7f1amZvR6KmwhT
-	hfAmbt4xsQyY1Yp9EjGLircBwVquH0Rihqq8/3GgfkRoov/0ltRTsIRapYxlQXDEispRI0FI5eHkY
-	KDH8a5Q/XjxVSGUAxxEeYCrMVr9B2aop7aS9jB5zCWAtVTAwMhVBUEAQlqgj+Yb80dCv+2ejhrIK6
-	/NlvQJaMgEkq9mUJT/VJMWtHNG7svvmc+77WiMnHLwHyNHonH6KxpxYFkDWUG21pspkvbCJfOXnZG
-	2A5GwUWDDoVAXKX3wwu2DA7anEpZCQjK3qBfMu5Ewp7FJ/ZTlp6QXFGwKWkzeJNE8qI/GR7G+bZ0+
-	1HQtA1fw==;
+	bh=qjDXKq7K1xUohVTruJwGEhY2VGRtCpfskMuwdT+ZR3k=; b=j9UNNMloWlfiSuxd1ucwX8xTy5
+	I67dSdB7gLDJJNzkFdDyOPwQA0RGHvIn6JgitUfmHZtK/00PjDGlowi1lPD0MCNKon8lwsn/r6KZ+
+	jDNc0eyv5GSQ23oXA/DWXyiX1TCV6cFI6E2vSNPFq4ufhMdtI5QQY6l6bA3joomiVl9Y4HDIRYK3s
+	jywfWh1Cxk80eDQX9OU586kv/P76rF/XDvv+TFvF9Jt3krQV468CUfBUFv1kYnfeGfUM49prhfke9
+	AV0niFJKOSHuezeSKwwxRjio91kekpdpazUIKL8h81PAiSAlKFCtRAggr/NUffgSqflyM3dRkAMPE
+	zITqi+dA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXH8-000000015MI-1sWY;
-	Fri, 04 Dec 2026 17:40:50 +0000
-Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
+	id 1xZY6r-00000001AhQ-3cUI;
+	Fri, 04 Dec 2026 18:34:17 +0000
+Received: from desiato.infradead.org ([90.155.92.199])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXGr-000000015FK-2Rxj
-	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 17:40:40 +0000
-Received: by mail-pl1-x631.google.com with SMTP id d9443c01a7336-2f04e3bf46dso11214915ad.2
-        for <linux-rockchip@lists.infradead.org>; Fri, 04 Dec 2026 09:40:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1796406032; x=1797010832; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rfmyun7YDA3cp3oLOvS63YzGW7WbIR0UYnU0V34ung4=;
-        b=FQGFLYkmPQlfG7g4jeLYFgdxaAIVse7gOYwpq6Yhn9SnGJBXV7+kb4rpR9e5mSnlCO
-         mM7y3fpqIDH7m0KCGNGiB9htaf6+wjnRq1pzozRUWM15BYObSRu5X6CPeSkrTQw02ABs
-         cda3C9TRmu2vmKZEQY+npNyXUObZM8XP8Mh5Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406032; x=1797010832;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rfmyun7YDA3cp3oLOvS63YzGW7WbIR0UYnU0V34ung4=;
-        b=qspQs/4JLaO4eOkEszPoEa6qbK0HqHNCiFfqNCEYR9lhtvrJIpR5+arzOsNW35zzwb
-         pEZ+Uh4O6pbsVysVceJo/zC2oVUZvGMrZaYhqEYCy+Hw0HSOsL1z1KEqBSw1LOZ093b2
-         4FXbHRC9geZ1ipQDmvD08O0rS0e8uiQZ5RqyRY5Gxg8Dr4uHs5imJgIsB0JLILjVFwfU
-         0PaRA3FJ2u7bazASn0bWiRIRq60SVO9Whfa9RczO1/Geh9AxDHKK/u/CWLsKGUnnUdrC
-         n8xlHsvAmpEdogrvUN+tLaV1Ed70l0c+eWODBMMWDUxr7dGrbPdwNp8Eyxb2suXAonJO
-         t8IA==
-X-Forwarded-Encrypted: i=1; AL+hErEdBIAfKqskxfOwqCYRdys+uKuZ+ncta1Wxe9a0YuEg6t9sxn5pzqjooU/5dK/X14ZQ8nOzFTpftZuVG6PDgw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDcNM33CdB7V8G/IY01db2IRld7GgZiqSUU99HJ5FGmq3I4+NP
-	+aBcEtYC9RDDAHj1Ef6wXogu0HL2PWH86jn8WZgPjkf/4MSzvKyxygVH6gYYPs6wYIA=
-X-Gm-Gg: AZFdTZcEZzbpCSA+ouRBjYdcXWJ8xU44N/G6cRRYt5OL41jP2hjPI1VcqnYw51aq0eZ
-	ZTjAhhem2fQQ0GvyhpVqmWglfDYs7KvyZFos4pCWjiBGRX0ZeQGb6T0/0aOhpjCV79E+JOrse/H
-	QifqXOe3CqgUsa7bu6fMrlUbopAZfaOS/cEzLQ05XbCDgwQjx11/TzUt6PoXDu93tb3o19z69WZ
-	wLiFYwjr4TcnYuEuXll3IM5AH1B64VE7reyfvZu6mqgFwoudVgQ1s+GqHRyvnmModXHIa5ufduw
-	DL8KgJ6a4LqdYHdxNczoJxdd8RoCrS08ZEuKlsHK7joBe7AAu1VKkEMN3JrzKrMUMybYWBwZTLr
-	5hMkENTvxrOKtdLzPhum7ERsryBXg9Te7QmgUFENzgQnPX3EH7U71AXpE3eXkhq2WXl3qFEcuF1
-	MVsuOP4fHap8ELm3Ze914IF/lFbhiBnpknzGR+Qtdw+3GdIeypWm6Lcfz8iGTz3QnZrk3UDOYIp
-	ibjIB6zVA8RdrsfFFtz322KUoQeJVa6OAAY2+JdVDRTe1OSH1GoJzTTak1F+c45ZLHO+i5kvK5t
-	dGElcRwsa5O0QUxWBPaFflM+Egx/wPMsWo6vzNVDIloy3UD5lbQCj8vD9PjZaDzdYY0X2/Bze0x
-	cn0ks7ybXBpbclgkPzSzd5ilgKV3+LG0CyA==
-X-Received: by 2002:a17:90b:224e:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b5e063ee1amr2398872a91.19.1796406032419;
-        Fri, 04 Dec 2026 09:40:32 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:40:32 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Haoming Gao <Naixumogu@whut.edu.cn>,
-	Hu Xinyao <huxinyao@kylinsec.com.cn>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] accel/rocket: Skip CPU cache sync when prep_bo wait fails
-Date: Sat,  5 Dec 2026 02:40:08 +0900
-Message-ID: <20261204174009.274509-3-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204174009.274509-1-sidong.yang@furiosa.ai>
-References: <20261204174009.274509-1-sidong.yang@furiosa.ai>
+	id 1xZY12-00000001AHW-0VHK;
+	Fri, 04 Dec 2026 18:28:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=MIME-Version:Content-Transfer-Encoding
+	:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To
+	:From:Sender:Reply-To:Content-Description;
+	bh=KnPCn2ZatPXma9UXsBgaVryT73976lclqwuaeKp+ytw=; b=cq2hwNt48kR1MudU582nTzCwCv
+	pbD/JJ6I/g5bjzrfPA/fAlQD9PtBIgZ1Vxa6nCEBuMhn8OIVHQ0RZBXBgfRwV2UA50cDpM6bxHwIh
+	vjmrUOV31F/cKANoGN+iLAPp38qeOojmyauUHIT3S0Ue3vJHIynwacZB545X+ztEOXX0xBg1Mz+bn
+	+umzGNfzutdW8hylwCwiBDgxy8Om/0bFxIzX2o39RqqQXVwR1S4UzKQGjFiNh6qw/n++UPh1OmFzL
+	l2/dKbU79mKW3qL1CgcpkYz8do+Es2NHhJ6m4bdHna8Kale7qHVyd1IGcYaxj8vmoXeKGZLTwlVYd
+	rFE1luqQ==;
+Received: from mx0b-00230701.pphosted.com ([148.163.158.9])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZY0y-0000000EgjJ-02CM;
+	Fri, 04 Dec 2026 18:28:14 +0000
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I9PHp126326;
+	Fri, 4 Dec 2026 10:27:59 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-id:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	pfptdkimsnps; bh=KnPCn2ZatPXma9UXsBgaVryT73976lclqwuaeKp+ytw=; b=
+	rBUxk2+MK7rK51K9NyQS+p9+aasmwumk6pEwi9Ed47XC4ipVk82Aev4+1agdUbC4
+	9DQSdyM7Ekm4478VqEnwY7p/uWFEO4CBCnyjZ4fX4unXxj8pxzXRKfGsaItGOW/a
+	kptt11yjYGJNTnUYG5dOJ5gESd1yNiAVezNo93TdnF6h2nxFEAwalszNKhvFqgjk
+	/SnWoph8Fid4nawnFBATzvfWaZHMqr5/7lySkWeMxxMxgSWpo+JYwzGipSuz9TOn
+	5Jie7EmVKgVQSUJICQncPVa90u58Ema9zhXh+yUGAOpWvfjVBOawIyancoO7UKSR
+	89F/kZZDH1WVYgQ8jchN4w==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4jbq9kfgs8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 10:27:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796408873; bh=KnPCn2ZatPXma9UXsBgaVryT73976lclqwuaeKp+ytw=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=eGWN36jANby5mPbEDsX++3dYXElKaxljelrx8sL6rgj2Q5UwDx2y6Mc5IeSDdShVD
+	 eDqOViivv0bxa5y218J+g7ux1aFrBKgGkuykxxIpZj5ez6cbe0cOLChMzptXzasq9r
+	 NdpG9WE5ENJ4ONuEhDOKRaKmNeJ+06MNpq8jT9z/kE0m6+JEfEYbZa7R9CB0uF8e2b
+	 t87unyBcykucOsvWqhV6e06E2TGvEGq6q3TQQ8Y/AgJO5SHX1Qtw1FEtGl6+KjgCLr
+	 yNPXwKxFJOgVZq9QcQYlbPz+pCnwQXkfQFloZ/PszYpi5OvAOTbMrphhufhtTA52ng
+	 hiVBct/IXXnvg==
+Received: from mailhost.synopsys.com (badc-mailhost1.synopsys.com [10.192.0.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 49C2340833;
+	Fri,  4 Dec 2026 18:27:52 +0000 (UTC)
+Received: from o365relay-in.synopsys.com (us03-o365relay1.synopsys.com [10.4.161.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
+	by mailhost.synopsys.com (Postfix) with ESMTPS id 44102A00CD;
+	Fri,  4 Dec 2026 18:27:51 +0000 (UTC)
+Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com;
+	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=XBYqHZTZ;
+	dkim-atps=neutral
+Received: from BL0PR07CU001.outbound.protection.outlook.com (mail-bl0pr07cu00101.outbound.protection.outlook.com [40.93.4.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
+	by o365relay-in.synopsys.com (Postfix) with ESMTPS id BA6664014A;
+	Fri,  4 Dec 2026 18:27:49 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LxEFePSk4ckmyZz8qJEKJVBVlPXX076Krv3iMAaXoQI/LD8HNTq2EQCoXp/jDYqe1FzygVIkUGa7+NQ4Ha2yTvYkEAsNJkTh4SUj7h8ZzrZ1045Q/KOK8gJVWrkFC0tkHg8V9bCO0P/Qo00ExX3MT/AFXZAYYHWrA70YeRWCZ2/pyLAQpA9CAS0yGVfUSl7tlGPkSfGBmkqegzEAXdd6sGR/vuXftf49EflRMEnbJEq9Iv0+6+2erre0TeHWgXe1tjve87mEw8RBS6Ey3gpZ5Jxfn1I7J+DsfbxLz9veyMfX9tLGc2l+rfT8UbyyObrhFpUw7vVYdi33MlOlikhtrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KnPCn2ZatPXma9UXsBgaVryT73976lclqwuaeKp+ytw=;
+ b=AJWgLU6/3dTaQ0VDddE144jJOyCYfFq2SKQAXnqa/tloGnfasEHKesrpz01TGZrOvDbFWviJfWQXcR30uh4Cnd1MFqw2gVqI90ycNAs25mc5Q2BUruKbpEAbNebeQWcqQ0NOnVJ1cjE+RgyebVxRCTMbf4UhwQ47awem98RbGgAqLzOXjv9nIMC0z2A0ZZGqsPluvm2bELpxR5vE1FzCs1btJaCCptG8LVr/69gYy85z7PY71mYmiomzu8DfvMTFYQOH5xVycMfbFOrgK+41F734wrTvchEpn0cLvn2zsFOsQhwaYg8bF3NyiwVuZLqOKTDEQ37TsVHvVhP1MkY94w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
+ dkim=pass header.d=synopsys.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KnPCn2ZatPXma9UXsBgaVryT73976lclqwuaeKp+ytw=;
+ b=XBYqHZTZ7KdBaZYmc/kDfOPZXcc/OWlciiDhacAKMbYfAj3h3PovvA+T7xmc6V7GjATGQYMwQ1lVfn6PCkjc7ZIRi1ERU9E9g2Z5TZI9uBmrq3kQhzlfi7jh45kd4SuVhdsrSQGxvFnUjg/mlIax9aIi0Wj4kZeSSauEfnQ45i0=
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
+ by LV3PR12MB9332.namprd12.prod.outlook.com (2603:10b6:408:20f::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 18:27:43 +0000
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:27:43 +0000
+X-SNPS-Relay: synopsys.com
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+CC: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+        Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+        Igor Paunovic <royalnet026@gmail.com>,
+        Alexey Charkov <alchark@flipper.net>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+        "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+        "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+        "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
+        "kernel@collabora.com" <kernel@collabora.com>
+Subject: Re: [PATCH v19 3/6] usb: dwc3: rockchip: introduce glue driver
+Thread-Topic: [PATCH v19 3/6] usb: dwc3: rockchip: introduce glue driver
+Thread-Index: AQHdc9PiclVeOycPw0mnKCvDX+wqKbdNUmYA
+Date: Fri, 4 Dec 2026 18:27:42 +0000
+Message-ID: <axMD6CbxsIyfsnol@vbox>
+References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
+ <20261114-b4-rockchip-dwc3-rockchip-glue-v19-3-b79fb5f4b42a@collabora.com>
+In-Reply-To: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-3-b79fb5f4b42a@collabora.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=synopsys.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|LV3PR12MB9332:EE_
+x-ms-office365-filtering-correlation-id: f9e174f0-646c-46c0-0a4f-08df5234493e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|11063799006|22082099003|18002099003|260925022911599003|260925021911599003|260925021311599003|10067099003|261026121527099003|261022075727099003|56012099006|38070700021;
+x-microsoft-antispam-message-info: yxIwto6To/uXO8cnaIHb8enHq3lyGfIT7oWoYrKIqmWyDR/gmZ+sl0IoEWjDsnmC5EN72ViojOjyEtX+CqwmePhbWKBU31Y15yCNrIhNjQx/D3ZNtTnYclGK1Uwh5vyYc5/fU/cDWD/rQKeofR/ooue+ue2sKJcSgTlHxZxdOTEVp+eGxeVQ/5Kkz4W5NJG0YiRbeqw654n6WrcZFcx9yf8VfwGSsQzYkg7Nqfv8qkWObM/0Gev0ylTSF7kEVeDiz6PUz7qqFB537so09thLsHd6sEbkXpDcNuqvh8ceEehflxOAwU0UJnbTUZsDN4okxtNmZ//d/KZF1SnY+oQLiCmBxFCYba8fDCgWylxNloZsuHBrSGM0ouKIWhlO1YYOsA3xCaMlKmo+pqfaB9Xtg2K2G9hgNKHGHIXABpxFvF1rmGk4///B279FCdCakyHPCUZQsUSrKl1ImvdbV1VaVaav003XpFrQEF8sJJLgYMTdQ3seULrACNzKr8jI+cDVhRsXRPaBXqHt2Umf4C+1HRMKD8Vy/YZt7M4pgkxjquRYy5jfd1k1YRH9HgkZwyozd+Zrh9z+pvOk6mz8ycBQflsjQbHU33tfQ8mIlIMkZpsrUOgT0LWcmsZetHmq3f10Z01AZcK+XdEuY6h/sc5E5jT4PLH1m2rxyEeveXHMQSV0xKdt7R+QeisC0VXNcsaC
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(22082099003)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(261026121527099003)(261022075727099003)(56012099006)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?RDkvVlpIbW8yQWxDSE9SYXdIU0Z2L0ozMzlpZ1ZtcW1hRTdJbWZWNjV5Q3gr?=
+ =?utf-8?B?bCtadGhJbGNIR1hlQnNXNE56RnZJT3dGWVNoZGNqcmlaTldEZXhqcllnVVhx?=
+ =?utf-8?B?bDRGYldLUEo4Skl4UFU3VVVhUnVuT3dOR1NQZGYya21rcWRRZi9jbEFlTjhm?=
+ =?utf-8?B?bEdNamk3ZDB5N3pHSUhUYXE1ZnZtTmZBTEdwTWRIbjJXaXFHMUFDMHV0bHlD?=
+ =?utf-8?B?TXVMTjV6TENJcEhFakhrcytpR0REcGNCc0FBN3F0bk1TbU1MQW4xUVJkNkRy?=
+ =?utf-8?B?VTBJZ2hOQUczVU1mNkVHMFN5K1pSdEV1SDdHb3o5ckZBUzFwaS9IeEM1cG4z?=
+ =?utf-8?B?VmNqN3BzRU5rQzlXbEJJT0pYYXZXUHFXRWZpOHRrKzMvNDZXdURJNFdKQlJF?=
+ =?utf-8?B?NjBueVN3cjRpQnJxM3pkOEV3Snd5TzhxcktXVmZjbVhXTjFlMEFUUENaajNF?=
+ =?utf-8?B?U3BoNng0QkF2bkVFNWFPSUNkeWR2d2l2NytrdTJFcm1JNGpjbnpZTG5Edkx6?=
+ =?utf-8?B?ZGkyaVBRVzRQTGdHcEpCK0taTFEwWUN0elcyQkRPTEViOHZ1ZnpYdWZnbFR2?=
+ =?utf-8?B?TllwaHYyT0NtNkRXWXRjcmJSeUlraW1UQS9qbVBVQXlCTVBCMjkzS1IwbTN3?=
+ =?utf-8?B?Vm05L3lBV2I3a0tOY0xyRmFydGs1N3dDQWF0TDluVndoRE5uVlQ4SWM3SDNq?=
+ =?utf-8?B?ODJrdlZ2NS9jbEhsR1ZRSzU4MlFIeDVPWlBJeFYxZXZHSEwzSlBHN2lFdU9K?=
+ =?utf-8?B?NXFsK0VIYWN0Ni9JQS9xdkFCMU52enYyNzUvZVZNeUtjNnd1MjIrL1lQZmps?=
+ =?utf-8?B?THE0SlFIaTFqeisvQXA5elJHTk1LOTJQclZDekVKZVFYZ25FSU13WGkwdmtV?=
+ =?utf-8?B?UVRENVpIazlrVm1QN0ozS2J5RTJBRGxiSjNJd3g3OXc2SzJZcFJoT0pGQW5C?=
+ =?utf-8?B?Z3NOMVFxc0hmcVFRM2Nmc01RVGZ6ckphdWRLemdmTWszcGlSYkw4ZjNrT3pR?=
+ =?utf-8?B?VGRFRHVPdVRhU1NzMitTbVZJbGtQd0xDendlSjFUbWVSaSttTXZEdDVzd0cv?=
+ =?utf-8?B?eGtTQW4yQkxEYnl1SnlaOGJld1pBY2w3MGhwNEtmVzlnWmJiRzZ0WG9QbW5p?=
+ =?utf-8?B?elUvcVZ1bktScTFkMEphRXgrVWI2UHdQU3NZOHV6SkMyWlV4UkVrdGhnRzRW?=
+ =?utf-8?B?RXpra3IxNzZseXk0djVlQXAzdVpFdW5Jd2QyOHYweGNmdFA2Qnd2dHBlUjk3?=
+ =?utf-8?B?OEcvV1hxaEhDWm0reWxIR0Y1K0htUDhZZWZLZzlzbk1DWmxxbnM3SFBnSVBs?=
+ =?utf-8?B?V0pudDBNM3lxY2xWRWNzTUdYQllkRFMzeHRnN0hhMVgvT2hmc2V3SkNPZHdo?=
+ =?utf-8?B?WDNtMXVhbDlIdWRHRWFrZFp5OTQ0cXVQUmJZdlFMMTBVOTJmL3Y0Y045OEZm?=
+ =?utf-8?B?VFV4dVhualExaG9hb283cFo4UExZSmxJR1NtSkVWeTlST3B6ek01bEJ5R01P?=
+ =?utf-8?B?MUgvT1BzMmlraGVOYzMwV1lkNVBmeTA1bGY2bmpleWVLZloyYTl0WXozM3F2?=
+ =?utf-8?B?OHduVHZzenBUMDNEQndRcVhValV3STVQU2tabjN0YUliWVRMd1Y4c3VHNUN5?=
+ =?utf-8?B?RmVVZ09vNWpqamNUQ1JiVkhocmhwb2xsOGRmUDNmVUxvcmhTYTR6R2FqRUpy?=
+ =?utf-8?B?Tkxyamx2WUdjYjlXQW5MS0t4UnFSR0xZTTEwNFVNWUdQSzNnbEczYzZxQmZQ?=
+ =?utf-8?B?T1d4cU8zY3M4R2FRK1VBd2svbjdrcTh2RDQ5bFhXM1R3ZDJKaUlYQXFETjk5?=
+ =?utf-8?B?Ym9FVjhSNWVFQU11T0diMk8xellsTTFnWVNaSEZVSE9peVlOV2Z5eGhib1Fu?=
+ =?utf-8?B?OGFUOFYxQWZBdXZGdkhFc0hUQUZpQmUza28zRVEwWTlBQUdwbWo3RVowY2Ry?=
+ =?utf-8?B?Y01SVlJzYmVWYVdrSlhqcXNhU0ljcElHVjRLVldYYldJbkRwRTVETk1qeS9I?=
+ =?utf-8?B?S0grb3pOcmM1b2Z2UWIrendCVlROOEIrVnJ1cnRtQ0F6ejJxMzFqRU80MWEx?=
+ =?utf-8?B?SlF1ZmdRb3NMQ2RRM3BoR0VERllFUnpqU0ZpMXMzeUZNcHVmYjJ5NlBnN1cv?=
+ =?utf-8?B?cjg0eXlYV3ZQdm1XemxWN05NOW90NmhjM3gyb0RFaDUvcm5BOXZYU3NSV2N0?=
+ =?utf-8?B?ZG00VDBDQ0hWb0x6dVJRdEU5VWJ1NEhvN0ljWkVLMWpYSElLYjc0VzE1ekZS?=
+ =?utf-8?B?M3dPT21xZGNFWEUxRUxJSXFTdFFkblo1dmFSNlkrOVdnOXZFT0RZaTA5MW9W?=
+ =?utf-8?B?cVV1RGE4SzNYSTZnTkRUWVhabUNCcUhJckE3dGhYNVY3NXRJNDg1UT09?=
+Content-ID: <66F412D5EB27D9458BDDE540F5FC14B3@namprd12.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: Q1jdcpI1uW8LIl5C1XnBrz3oXxw984wbT3F/5I+hBGKGDKjcTC12qu6V3Bmz0SI9UyeWV3M42/2W9hwhp9/gLJ53i8tdXw0h5mMp4Sk+Tkso+P0aq6PNpgQxYFyGnFe21O8HMd30D71Fsor6+tW9Rl979jzwLH8AkjHjt6glWjDd4KY5j8/zjtE8aYYjUHwhp3bwycwnNSb+4u91OIQLTN3SWfvRVQOHpDeB4zxBWQ7TvVe35ZnnR7DNridePdz41da3sFP6SYjI7oJ1N9VjLozQBqNFw3CZVTz5kB461LTUMsTRV04DPCuS6k1A5BcsiBSnKAI3RAKJV9krD9mMOg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: YTmDYyJsstRFv7yS2WQl8tlZy8SsevfnSgVvnkADqXZgifzMf9zlQ51as/rZUAX2S11VWm0igDXJ9JMG5JUvV9ko8haXxLG6SsTv1VzYZLlCczGZ91uL/rl/rhBAVeCP+QBxUUc7xCkt7L1+Z/Annx3HdHxAu/vgb6/SHsDRUbjPFvOk8I4WK5m4mzVvhF62JA9WsRZHYuCGEE19l8xUrYe0VqwaLYYy86IPyxHRBhawKOLRh3LClpaCdCbf/8Xuo5ZeQJprj8N9nKKFbQqARJ6d90vdQXZ8AQT16WLXPFXJJPNkrLQuMf0tvu6e0E1yBK29bufCgUgH8no6NM6UNYimzoukkn4imxWvcQ3cTFfGg+48aUJ3rMD55ZFoSIGBTEI521fymh2zCqEXzlEY3Ke+DLCrRL1HqTYKRlsi71O8BTJXWU5dOzQc/gAPJhf5Iu1Bt/aNBlK2zbByJ+ylQHdliy7rfbzndFhzPCpspaRvjNcCmtF0qbRnKDBonwUIk35ZCqiu5I9kNFh+U20tKG8Argv7SXNv4EmJ0OWchfMGMOcI1XO1I6YYpyzr/iggmoQ95qGuKZMYI2Y3DcrXaSgqRfmx+UUXgBfCSOIuXl4AYZHGL0gGgvDVRC0s+Z1BDKyQWQRiC/JKQ/YnzJXvMg==
+X-OriginatorOrg: synopsys.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f9e174f0-646c-46c0-0a4f-08df5234493e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 18:27:42.9390
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: zR+CqRacSaZZ4G9PgLaHmQlTgGc/y1KtgijXpKJKTbShQ1CZFqad+7FWK3NNuYGZaCVahlIna3vm8XTThL6/jQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9332
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MyBTYWx0ZWRfXyiIRQcPCA5es
+ QtGlAxN1PTAUbsg8zxduCr985m86Vkti+WX6c9jlSGeB6jQlOonmS30Xusu3jevyvyy8MpxsRIJ
+ hZFs+6E5ygwbBL1fev2P83OjXE7vz1CdzLAJnNlgB/IIpACRdPtnJAxmzuFtb7pwi3uQs0a+rQm
+ lWSfEincqdgt4msqkGwmLatNnwMN5N8d+AXDyvQJJ65vNYyfau3FbhTrIZUqcOReSAp29pMJ4wS
+ SzadxQ/ZR2st8SIyWIoE08IkALj5F4Z4zZl0CWqyWwcsVUr4nVXa6ZuqRDYEMMuo+UciOpGm8o7
+ tnRcswbZdo7tL458+B0+l3iphkt4TvXr/L9GbjaSR/o1b7vvwxTTw68xhkSxxAYOgGzeC+lRnID
+ PAXRgOstnvcpXsl0T/ojOYYejppIGlVpXoWmAgAC5SUQPETTPIaUYLYKwcsX/BPfeRzKtosiiIk
+ Em4eM6gV5YzDmdZ2oCA==
+X-Proofpoint-ORIG-GUID: pCttZmSg2GSxNDJiuRRWAAXVeuVxgCIM
+X-Proofpoint-GUID: pCttZmSg2GSxNDJiuRRWAAXVeuVxgCIM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MyBTYWx0ZWRfX9RY3KfmfxpAe
+ mTSIdhAK7uSchkZmSLRpskUbpRJnkLZifjMmH1fM0uN1itDd0TyIpNccC3t+QVMK4Hl61pGL+Xx
+ V8GtcQNApgXOaViHym8PcRXo+wYWphs=
+X-Authority-Analysis: v=2.4 cv=T5IZ3PKQ c=1 sm=1 tr=0 ts=6b13062e cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22
+ a=VwQbUJbxAAAA:8 a=jIQo8A4GAAAA:8 a=pGLkceISAAAA:8 a=s8YR1HE3AAAA:8
+ a=QX4gbG5DAAAA:8 a=MRKSmyAL5b2b4vzqCzwA:9 a=QEXdDO2ut3YA:10
+ a=jGH_LyMDp9YhSvY-UuyI:22 a=AbAUZ8qAyYyZVLSsDulk:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 spamscore=0 clxscore=1011
+ impostorscore=0 malwarescore=0 phishscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2611040001 definitions=main-2612040073
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_094038_831407_43A222B4 
-X-CRM114-Status: GOOD (  12.21  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_182812_525414_4BAD9775 
+X-CRM114-Status: UNSURE (   8.53  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,52 +266,41 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rocket_ioctl_prep_bo() calls dma_sync_sgtable_for_cpu() unconditionally,
-even when dma_resv_wait_timeout() fails with -ETIMEDOUT, -EBUSY, or
--ERESTARTSYS.
+On Sat, Nov 14, 2026, Sebastian Reichel wrote:
+> Introduce Rockchip specific glue code for the Synopsys DWC3 USB driver.
+> For now this handles things identical to the default glue.
+> 
+> After this change the glue driver is mandatory for Rockchip RK3588 and
+> RK3576; it does not make sense to fallback to the core driver as the
+> whole purpose of the glue driver is fixing race conditions resulting in
+> SErrors and non-functional USB.
+> 
+> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+> Tested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
 
-When the wait fails, the job may still be running and the device still
-owns the buffer, so it must not be synced for CPU access. The caller
-gets an error and cannot use the buffer anyway.
+...
 
-Only sync the buffer for CPU access when the wait succeeds.
+> 
+> +	probe_data.properties = DWC3_DEFAULT_PROPERTIES;
 
-Fixes: 525ad89dd904 ("accel/rocket: Add IOCTLs for synchronizing memory accesses")
-Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
----
- drivers/accel/rocket/rocket_gem.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+FYI, this conflicts with my series [1], which removes this. I can rebase
+mine if this goes first.
 
-diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
-index c50b685bf6df..2fdf9cf6548b 100644
---- a/drivers/accel/rocket/rocket_gem.c
-+++ b/drivers/accel/rocket/rocket_gem.c
-@@ -167,9 +167,11 @@ int rocket_ioctl_prep_bo(struct drm_device *dev, void *data, struct drm_file *fi
- 	else if (ret > 0)
- 		ret = 0;
- 
--	shmem_obj = &to_rocket_bo(gem_obj)->base;
--
--	dma_sync_sgtable_for_cpu(dev->dev, shmem_obj->sgt, DMA_BIDIRECTIONAL);
-+	if (!ret) {
-+		shmem_obj = &to_rocket_bo(gem_obj)->base;
-+		dma_sync_sgtable_for_cpu(dev->dev, shmem_obj->sgt,
-+					 DMA_BIDIRECTIONAL);
-+	}
- 
- 	drm_gem_object_put(gem_obj);
- 
--- 
-2.53.0
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
+BR,
+Thinh
 
+[1] https://lore.kernel.org/linux-usb/cover.1796406074.git.Thinh.Nguyen@synopsys.com/
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
