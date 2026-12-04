@@ -2,79 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BEB606A687
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A585606A337
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 13:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jtVg4JPG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E6tvuVaL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=nK9lg/ul
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f9iqfnJgqaacroZ+y6NMGFmugI9bD0O0xqkDuUPADYY=; b=jtVg4JPGUtzYkZI/OxQr/ydwAk
-	x2+QZ5MO+4WIZrdKktmXxsJyiGFt54IN9TeEsHNNtE09t8DIF38gAITYqmkrLHgoK2XqqioYJwekj
-	sPF0aWSqQQhbHIqYS4VwUIH3W4S9VEoJ9bBwBgZfMVEcdbdYZYT967sEiTE3F574Q7OmBKln3YlE1
-	C3uaweTAJhldCjLk7T1hIiK5VbYBPp5tXv4J8CdvVyIadvVedbglXKV0oumYPjIgzX7GKetA7Gb9q
-	+/R1Ggug6DIc/ImrtsYw24yvT1AzO8mLSN+2E/6/kVRjBJutlO1USv8qvez7C7aoVO+bPixFnC3Xv
-	KUf7zVvA==;
+	bh=21BF9Gswy2pmUD89EJQ6r9xHubeHoERDslC42cnYSks=; b=E6tvuVaLy14HfvzKVDM9AcEn8l
+	hF7aO9fn+wsncJxbzyDc4GjPgarBjMorzjLugbCKRgrr2fsSG5zl9me9I3wr9Xj1EHaTSP0nQ8oZV
+	/uXe9zZRm9oXVFNQIk8/CiSPIsgy4yqKv6HBYqu3XkFsdlUyhpdnHucFM6bdpBYu3JVm7eivjtgj7
+	ov1lI8w7z8xYOLFcCSjt3qZeP4qZwlwbZEzQv7VYlEcykELMa+xcpv4BNsTt2eZDCo23FRMGTPYb5
+	kNcZIYTyl/XzX9UxpltgqaxIvKu3dM3gLGAYLbGtv4HPPYEXECI1NsUmN65L4mQ/XAjVdx4Y36Hg3
+	edV9jYDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfr-00000000TYJ-2bkI;
-	Fri, 04 Dec 2026 13:50:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZTjS-00000000UHU-2GTN;
+	Fri, 04 Dec 2026 13:53:50 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfl-00000000TUO-14kX;
-	Fri, 04 Dec 2026 13:50:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ACFFD43896;
-	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
-	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392200;
-	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
-	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
-	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
-	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
-	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
-	 SHewZIjlR2WHQ==
-Date: Fri, 4 Dec 2026 07:49:58 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Cc: Han Gao <gaohan@iscas.ac.cn>, linux-kernel@vger.kernel.org,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	dri-devel@lists.freedesktop.org, Robert Foss <rfoss@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	David Airlie <airlied@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	id 1xZTjK-00000000UFi-1wqP;
+	Fri, 04 Dec 2026 13:53:49 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=WVc/bATpzcC3rAdDG5SXsSbrren8sRecfzU0YaE+5oA=; b=nK9lg/ullyN1TWtCvVWKGDa/so
+	1ipwT1nNyNPIkmrydIfv3S/NylVYg/eaHnWoA7qSyU021uevM27pwp0tRxoq3d+qkmh3iInVeFjmk
+	MMhj/KwtAKI2JxPkaqfJwQbKB33dPCpLrHTRQp5lPUoFXB09XjlkIEqE0S44d8r/aNe/HQT7sR88W
+	btRpSeP83XKdtg3eC5jmjsujWjeKpg1Y8s+/MqzNYvxdn1cHV4trbMP2Nmj/g9f5ZG3qzA4Disjp0
+	kipA8HfAtgF+E2clXz6TUHLARgWKoQ2VQLi9iCHinADCd5+bzkxYqJI205i8z1L+uYVW0+IlsJ8MM
+	y1g0OFlA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Dustin Lundquist <dustin@null-ptr.net>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	linux-rockchip@lists.infradead.org,
-	Maxime Ripard <mripard@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
-	Jonas Karlman <jonas@kwiboo.se>, Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Icneowy Zheng <uwu@icenowy.me>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
- MIPI DSI controller
-Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
-References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
- <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Jagan Teki <jagan@edgeble.ai>,
+	Elaine Zhang <zhangqing@rock-chips.com>
+Subject: Re: [PATCH] clk: rockchip: pass the mux mask, not its width, for table muxes
+Date: Fri,  4 Dec 2026 14:53:24 +0100
+Message-ID: <179639229708.1423707.10803507705453788086.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e3be928630ea2c4f8b97c744cc1ae9380087252f.camel@null-ptr.net>
+References: <e3be928630ea2c4f8b97c744cc1ae9380087252f.camel@null-ptr.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_055347_938984_165D4B4F 
+X-CRM114-Status: GOOD (  10.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,28 +76,37 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
-> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+On Mon, 30 Nov 2026 20:26:05 -0800, Dustin Lundquist wrote:
+> rockchip_clk_register_branches() passes the mux width to
+> clk_register_mux_table(), whose argument is a mask. A 2-bit table mux
+> therefore gets mask 0b10, and because Rockchip muxes use HIWORD write
+> enables, bit 0 of the field is never written.
 > 
-> Add a binding document for them, referencing the common dw-mipi-dsi
-> binding file.
+> The only MUXTBL user is RV1126's rgmii_mode_clk (CRU_GMAC_CON[3:2],
+> table { 2, 3, 0, 1 }). Selecting the /5 parent for 100 Mbit/s RGMII
+> writes 0b11, which lands as 0b10, the /50 parent. The clock framework
+> reports 25 MHz while the MAC's TX clock runs at 2.5 MHz, so at
+> 100 Mbit/s the link comes up and receives, but nothing sent arrives.
+> 1000 Mbit/s (0b00) and 10 Mbit/s (0b10) are unaffected.
 > 
-> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> ---
->  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
->  1 file changed, 103 insertions(+)
-> 
+> [...]
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Applied, thanks!
 
+[1/1] clk: rockchip: pass the mux mask, not its width, for table muxes
+      commit: fd87367af7d8d13d7b2469d968ef77be5badb51d
+
+Best regards,
+-- 
+Heiko Stuebner <heiko@sntech.de>
 
 _______________________________________________
 Linux-rockchip mailing list
