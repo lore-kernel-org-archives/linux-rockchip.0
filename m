@@ -2,106 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5E9606A333
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 11:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3188606A339
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 12:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TW2Xm/d6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSxsTWEC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LmJq5SPp;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YowePsds
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0iKKu+EO6gkUKxywwFFFP8dSkw2lp1xTJ3cfgYXT0Ic=; b=TW2Xm/d6I1CxFT+M+FngoXIwBg
-	wprorAOZNAp+vtuiPPJGI9KG0s2F95qn1xzsUPI55BRgFqA8b/Hlg/6FA2KtoERk7HyuxPEf0q63N
-	d8soTXSA6d3FrVz8uTcOaGTv7CAbGVVTA4aKnujmvSA44EhZg0W9ckcKycD115poalgts+KXAW98Z
-	8F5Dt8aug2pNqLBG9jow1R9f6BWzTvrGArK4A4pjAq7iVvoe3euONv/5RNlAAheb2sJeanB/DtO7K
-	F4NT7dZ60CA2T8rXmau2hJpNRsz9GQ/fxHC+Vot5bl8QuoAZpNFSBRTArlnHz3oiU9fuAqq9pL5Kt
-	z7XGWh6g==;
+	bh=csWeG3psERomhr4rPIVr3mYFCa/KGZzTIG4tCcAIxb4=; b=LmJq5SPpTQTAEpDQ5XC7LxhpPV
+	l3nIqY8zHYv/pY8O+liXyxpQGpKh1IrsE6YscU69CQ8VHpkBBd55v3lOZ2YOX0GYndmYtSRiu8S1z
+	RzjLTMGf7pYISW4aQ8RlNoGmMirGaPQ4iRK2LkbO9b1nXLnmboz9mwT+HzAwmYwUmpLVCR+K6GI4P
+	Th8HoXrOoV6mwayh0ewi5l12IWZvRTkYH2lJneOIVOnOpb8ENwrmjz5pRcpdKilgsYSLI3BJ4c6nR
+	T4VLxrOyLQXYlaaKF6G40ceI5IItlEKTtMhh90C+kNQjsP2grFgfzDRPXsgwcmdYY5zapfWGIF1KJ
+	EeJz7nQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRqq-00000000BBW-0E8c;
-	Fri, 04 Dec 2026 11:53:20 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRnA-00000000ArD-3lqD;
-	Fri, 04 Dec 2026 11:49:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D9B463087;
-	Fri,  4 Dec 2026 11:49:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796384972;
-	b=0SF0sl32UmNqr8pAFoeRuIPaQQjp0prTfw5U/EaR2bY3OzSSuoqTtOikBFC+SLwTGoY7
-	 ZVZBHBjVeR5BdLVOtjRZ/f6mGUUKgcin+PDFJu40hUCHXBnlvo8aMZz+a1SdKqpocy/DN
-	 lvg1paA21/be+/AGJ2D/JmqZwaL/PW6AQg4m+jWehSSsEV9iW18NKjzgu3y+K7en6P6yv
-	 VlysMmcxUrTd9mMsB/9fmtqd/mH5pQH8g6k3R9sBpvWsgXCb69PueDgG47csr+mLpT1R3
-	 tM7uExgiNxwX1RrZ16AKKkrl33q9g7QBkS04HppbB/559J4off8b399o9kDA9TiU0uA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796384972;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EeJ48geYej0y9c+bhZcsRV80LEzh6Sje3C3EYMYas3s=;
-	b=r8p/LUhHyggwED2atuqJykZE8r9tjUzCAGroH6CzQNVqeDUgwwHdpVYQio9blwc+bKJI
-	 Ca5ZV8GUX3vGe8qZEieajoTrsiX/B7Nym6Ob7QlHHnrqnOxgz4DhF5glhxLiQxN/P0b/v
-	 PFOd+BWUgt9kqNWG6LYZ4M0KDdnVlcyTb3ga98crOqhHrIJihj1vQSOn7H0VtyPyaDsq/
-	 PAf6D4QuY5zW+fY2CPMgi0QSkGK8ehrf1QeWu4J/tbOCHaIBraTmrTR5OjasllNEskfr2
-	 yC3vC95bqEp+cTEbE8dHMPaqaO4Xu/2FaDN4uta4T2mYnEkcbljUysB0YSvK3OaZ/pg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B54F41F000C2;
-	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384972;
-	bh=EeJ48geYej0y9c+bhZcsRV80LEzh6Sje3C3EYMYas3s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RSxsTWEC8PMtUBtBjNUBpBYDtdBMP5ZtvQ+bBEQniRrIPyhfgXf5yBWuPmSMwkaRN
-	 IzSXS/4k+e1db2wgcQFh+JntM13lu3UBj1MUP6IX63rYCBq4wwaEcvkmPlyIGIPgly
-	 LnhF/qkTd3Mp/vHoZRYK7Wmlx9aZt/IOZOWE3HuDh9I6XVt93BvXEHklwjXzsaJQax
-	 rEtm/lw9nAs1XPuBlyk4lzX7h7Y2kdP0PBzD0+i5a5eL5WN8JSlunFjjGwz3i1AQIu
-	 E18z2wwQSEFNp1ReeSjNYt7xdvNXPbClfAeFf0u+xAzJvgeUTXXneiDab5bdlVTUPx
-	 OhAJz9ox6k4EA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 413C94DAA3;
-	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
-From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Fri, 04 Dec 2026 12:49:10 +0100
-Subject: [PATCH v2 2/2] arm64: dts: rockchip: Add Seeed Studio reComputer
- RK3576 Dev Kit
+	id 1xZS08-00000000Dlc-0vWq;
+	Fri, 04 Dec 2026 12:02:56 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZRy4-00000000DZT-181y;
+	Fri, 04 Dec 2026 12:01:20 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 47AB314BF;
+	Fri,  4 Dec 2026 04:00:44 -0800 (PST)
+Received: from [192.168.1.102] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 224053F632;
+	Fri,  4 Dec 2026 04:00:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796385647; bh=+xWzmwsSpCz6RlMSw+cshEkFCXfb9mZDm3Sguk41iu4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=YowePsdsX9PCf1aj2XUidwvecK2wNLZiB4L+Wq9mxSSRO4Vw0Kwf9WVoIZA9mt+xU
+	 fa+vESkVFrX4tMBmepA5JUWrWPIEfBJC7Yy7Hy9B7N4n4a4sJY5EbwA0jDpPAVAILF
+	 CqeX/e2fXplucXAIQcLE1uIoOIxN2qwnlm/O94fI=
+Message-ID: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+Date: Fri, 4 Dec 2026 12:00:40 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-rk3576-recomputer-devkit-v2-2-d44d449c100e@pardini.net>
-References: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
-In-Reply-To: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=28498;
- i=ricardo@pardini.net; h=from:subject:message-id;
- bh=sE7hpuK6N1WRGBZOqBdpQ5AYziF4yzAgptcSLUUkgNw=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrEqi2+OTMC0MyH67ynd8GbhoQuiuckH6l19UlF
- KS5bD5q8VCJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxKotgAKCRA7Xj/jnsft
- 6ZIXCACbYI84nL50W//qKmgDj8e4+nTtrCVldi+FjRurW/8SkeBOHOqCMIHxzlDqEB24HeptQhE
- SRvPqvyOPNNCo5SA4LRcVTZ9HYkFPl6pe5IyMpOGrqxOVRGkpFWXUKZUHPAhA1IDLx1cjqTg5qr
- +k+sf/JVBS1Hxr6GlTEBc9o0k1tetsN2AGN8ojGm7zDu/xU588QT/JSXTeqDgzzgHQMHmCls8uM
- LpKiJf2/7QMrbx+FVCWKxgyOMRbeZQw/Bt7a1jQHa7rbLo0yawAJHwir//gkwkzKKWETTiPwV/L
- Rly0TZOd1ePHrG74KytYKfyLkg7G5TRLTJr+AJJYDeiMOTiU
-X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
- fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
-X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
- auth_id=588
-X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
+ <20261204102757.47697-4-pavone.lawyer@gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261204102757.47697-4-pavone.lawyer@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_040102_049344_5B7DEC94 
+X-CRM114-Status: GOOD (  35.25  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,1246 +78,345 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: ricardo@pardini.net
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ricardo Pardini <ricardo@pardini.net>
+On 2026-12-04 10:27 am, Francesco Saverio Pavone wrote:
+> The driver attaches the VOPs to its own IOMMU domain. A framebuffer
+> left scanning out by the bootloader has no mapping there, and the VOP
+> faults on it until the first new frame is latched.
+> 
+> Collect the reserved regions of each VOP at bind. Before any VOP is
+> attached, merge overlapping regions, keep the result out of the drm_mm,
+> rounded out to whole IOMMU pages, so that no GEM object gets those
+> addresses, and map the direct ones 1:1 in the DRM domain, with the same
+> rounding as the iommu core.
+> 
+> A direct region outside the aperture, or overlapping one with a
+> different prot, is not mapped, with a warning. The mappings stay until
+> the domain is freed, because the driver does not know when the old
+> buffer is read for the last time.
 
-The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
-built around the Rockchip RK3576 SoC.
+Surely a bootsplash screen should be described by a simple-framebuffer 
+device, and that the standard DRM mechanisms used to take over from that?
 
-Specification:
-- Rockchip RK3576 SoC
-- 4/8/16 GB RAM
-- SPI NOR flash
-- microSD card slot
-- 2x 1000Base-T Ethernet (GMAC0/GMAC1, RGMII, RTL8211F)
-- HDMI 2.1 output
-- USB Type-C with USB 3.0 and DP alt mode (source only)
-- USB 3.0 and USB 2.0 Type-A host ports
-- M.2 M-key with PCIe 2.1 x1
-- ES8311 audio codec with headphone jack
-- PCF8563 RTC
-- RGB status LED, maskrom and recovery buttons
-- 40-pin GPIO header
+If you reach the point of creating private abstractions of entire IOMMU 
+API concepts inside a DRM driver, you should probably stop and think 
+"Why aren't other drivers doing this?"
 
-Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
----
- arch/arm64/boot/dts/rockchip/Makefile              |    1 +
- .../boot/dts/rockchip/rk3576-recomputer-devkit.dts | 1181 ++++++++++++++++++++
- 2 files changed, 1182 insertions(+)
+Thanks,
+Robin.
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 9cbe2730e116..dbec4ff46746 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -187,6 +187,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-lckfb-tspi-3m.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-luckfox-omni3576.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-nanopi-m5.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-nanopi-r76s.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-recomputer-devkit.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-roc-pc.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-rock-4d.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-rock-4d-radxa-cam4k.dtbo
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts b/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts
-new file mode 100644
-index 000000000000..eb047f5a5c5a
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-recomputer-devkit.dts
-@@ -0,0 +1,1181 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 Ricardo Pardini <ricardo@pardini.net>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <dt-bindings/soc/rockchip,vop2.h>
-+#include <dt-bindings/usb/pd.h>
-+#include "rk3576.dtsi"
-+
-+/ {
-+	model = "Seeed Studio reComputer RK3576 Dev Kit";
-+	compatible = "seeed,recomputer-rk3576-devkit", "rockchip,rk3576";
-+
-+	adc-keys-0 {
-+		compatible = "adc-keys";
-+		io-channels = <&saradc 0>;
-+		io-channel-names = "buttons";
-+		keyup-threshold-microvolt = <728000>;
-+		poll-interval = <100>;
-+
-+		button-maskrom {
-+			label = "maskrom";
-+			linux,code = <KEY_SETUP>;
-+			press-threshold-microvolt = <0>;
-+		};
-+	};
-+
-+	adc-keys-1 {
-+		compatible = "adc-keys";
-+		io-channels = <&saradc 1>;
-+		io-channel-names = "buttons";
-+		keyup-threshold-microvolt = <1800000>;
-+		poll-interval = <100>;
-+
-+		button-recovery {
-+			label = "recovery";
-+			linux,code = <KEY_VENDOR>;
-+			press-threshold-microvolt = <0>;
-+		};
-+	};
-+
-+	aliases {
-+		ethernet0 = &gmac0;
-+		ethernet1 = &gmac1;
-+		mmc0 = &sdmmc;
-+	};
-+
-+	/* Headphone output switch */
-+	hp_amp: audio-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio2 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_con>;
-+		sound-name-prefix = "Headphone Amp";
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:1500000n8";
-+	};
-+
-+	es8311_sound: es8311-sound {
-+		compatible = "simple-audio-card";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_det>;
-+		simple-audio-card,name = "reComputer ES8311";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,mclk-fs = <256>;
-+		simple-audio-card,aux-devs = <&hp_amp>;
-+		simple-audio-card,hp-det-gpios = <&gpio2 RK_PB7 GPIO_ACTIVE_HIGH>;
-+		simple-audio-card,widgets = "Headphone", "Headphones",
-+					    "Microphone", "Headset Mic";
-+		simple-audio-card,routing = "Headphones", "Headphone Amp OUTL",
-+					    "Headphones", "Headphone Amp OUTR",
-+					    "Headphone Amp INL", "OUT",
-+					    "Headphone Amp INR", "OUT",
-+					    "MIC1", "Headset Mic";
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&sai1>;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&es8311>;
-+			system-clock-frequency = <12288000>;
-+		};
-+	};
-+
-+	hdmi-con {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_INDICATOR;
-+			gpios = <&gpio_xten 8 GPIO_ACTIVE_HIGH>;
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_INDICATOR;
-+			gpios = <&gpio_xten 10 GPIO_ACTIVE_HIGH>;
-+		};
-+
-+		led-2 {
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+			gpios = <&gpio_xten 9 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	vcc3v3_pcie: regulator-vcc3v3-pcie {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio0 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pcie_pwr_en>;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vcc3v3_pcie";
-+		startup-delay-us = <5000>;
-+		vin-supply = <&vcc5v0_sys_s5>;
-+	};
-+
-+	vcc3v3_sd_s0: regulator-vcc3v3-sd-s0 {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&sdmmc_pwr_en>;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vcc3v3_sd_s0";
-+		vin-supply = <&vcc_3v3_s3>;
-+	};
-+
-+	vcc5v0_device_s0: regulator-vcc5v0-device-s0 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc5v0_device_s0";
-+		vin-supply = <&vcc5v0_sys_s5>;
-+	};
-+
-+	vcc5v0_host: regulator-vcc5v0-host {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio_xten 2 GPIO_ACTIVE_HIGH>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc5v0_host";
-+		vin-supply = <&vcc5v0_device_s0>;
-+	};
-+
-+	vcc5v0_otg: regulator-vcc5v0-otg {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio2 RK_PB6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&vcc5v0_otg_en>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc5v0_otg";
-+		vin-supply = <&vcc5v0_device_s0>;
-+	};
-+
-+	vcc5v0_sys_s5: regulator-vcc5v0-sys-s5 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc5v0_sys_s5";
-+		vin-supply = <&vcc12v_dcin>;
-+	};
-+
-+	vcc5v0_usb30_host: regulator-vcc5v0-usb30-host {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio_xten 1 GPIO_ACTIVE_HIGH>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-name = "vcc5v0_usb30_host";
-+		vin-supply = <&vcc5v0_device_s0>;
-+	};
-+
-+	vcc12v_dcin: regulator-vcc12v-dcin {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-name = "vcc12v_dcin";
-+	};
-+
-+	vcc_1v1_nldo_s3: regulator-vcc-1v1-nldo-s3 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <1100000>;
-+		regulator-max-microvolt = <1100000>;
-+		regulator-name = "vcc_1v1_nldo_s3";
-+		vin-supply = <&vcc5v0_sys_s5>;
-+	};
-+
-+	vcc_2v0_pldo_s3: regulator-vcc-2v0-pldo-s3 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <2000000>;
-+		regulator-max-microvolt = <2000000>;
-+		regulator-name = "vcc_2v0_pldo_s3";
-+		vin-supply = <&vcc5v0_sys_s5>;
-+	};
-+
-+	vcc_3v3_s0: regulator-vcc-3v3-s0 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vcc_3v3_s0";
-+		vin-supply = <&vcc_3v3_s3>;
-+	};
-+
-+	vsys_3v3_exp: regulator-vsys-3v3-exp {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio2 RK_PA7 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&vsys_3v3_exp_en>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "vsys_3v3_exp";
-+		vin-supply = <&vcc5v0_sys_s5>;
-+	};
-+};
-+
-+&combphy0_ps {
-+	status = "okay";
-+};
-+
-+&combphy1_psu {
-+	status = "okay";
-+};
-+
-+&cpu_b0 {
-+	cpu-supply = <&vdd_cpu_big_s0>;
-+};
-+
-+&cpu_b1 {
-+	cpu-supply = <&vdd_cpu_big_s0>;
-+};
-+
-+&cpu_b2 {
-+	cpu-supply = <&vdd_cpu_big_s0>;
-+};
-+
-+&cpu_b3 {
-+	cpu-supply = <&vdd_cpu_big_s0>;
-+};
-+
-+&cpu_l0 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l1 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l2 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&cpu_l3 {
-+	cpu-supply = <&vdd_cpu_lit_s0>;
-+};
-+
-+&dp {
-+	status = "okay";
-+};
-+
-+&dp0_in {
-+	dp0_in_vp1: endpoint {
-+		remote-endpoint = <&vp1_out_dp>;
-+	};
-+};
-+
-+&dp0_out {
-+	dp0_out_con: endpoint {
-+		remote-endpoint = <&usbdp_phy_dp_in>;
-+	};
-+};
-+
-+&gmac0 {
-+	clock_in_out = "output";
-+	phy-handle = <&rgmii_phy0>;
-+	phy-mode = "rgmii-id";
-+	phy-supply = <&vcc_3v3_s0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&eth0m0_miim
-+		     &eth0m0_tx_bus2
-+		     &eth0m0_rx_bus2
-+		     &eth0m0_rgmii_clk
-+		     &eth0m0_rgmii_bus>;
-+	status = "okay";
-+};
-+
-+&gmac1 {
-+	clock_in_out = "output";
-+	phy-handle = <&rgmii_phy1>;
-+	phy-mode = "rgmii-id";
-+	phy-supply = <&vcc_3v3_s0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&eth1m0_miim
-+		     &eth1m0_tx_bus2
-+		     &eth1m0_rx_bus2
-+		     &eth1m0_rgmii_clk
-+		     &eth1m0_rgmii_bus>;
-+	status = "okay";
-+};
-+
-+&gpio0 {
-+	/* USB 2.0 hub reset */
-+	usb-hub-reset-hog {
-+		gpio-hog;
-+		gpios = <RK_PC3 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "usb_hub_reset";
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_gpu_s0>;
-+	status = "okay";
-+};
-+
-+&hdmi {
-+	frl-enable-gpios = <&gpio4 RK_PC6 GPIO_ACTIVE_LOW>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&hdmi_txm0_pins &hdmi_tx_scl &hdmi_tx_sda &hdmi_tx_on_h>;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&hdptxphy {
-+	status = "okay";
-+};
-+
-+&i2c1 {
-+	status = "okay";
-+
-+	pmic@23 {
-+		compatible = "rockchip,rk806";
-+		reg = <0x23>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <6 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pmic_pins
-+			     &rk806_dvs1_null
-+			     &rk806_dvs2_null
-+			     &rk806_dvs3_null>;
-+		system-power-controller;
-+		vcc1-supply = <&vcc5v0_sys_s5>;
-+		vcc2-supply = <&vcc5v0_sys_s5>;
-+		vcc3-supply = <&vcc5v0_sys_s5>;
-+		vcc4-supply = <&vcc5v0_sys_s5>;
-+		vcc5-supply = <&vcc5v0_sys_s5>;
-+		vcc6-supply = <&vcc5v0_sys_s5>;
-+		vcc7-supply = <&vcc5v0_sys_s5>;
-+		vcc8-supply = <&vcc5v0_sys_s5>;
-+		vcc9-supply = <&vcc5v0_sys_s5>;
-+		vcc10-supply = <&vcc5v0_sys_s5>;
-+		vcc11-supply = <&vcc_2v0_pldo_s3>;
-+		vcc12-supply = <&vcc5v0_sys_s5>;
-+		vcc13-supply = <&vcc_1v1_nldo_s3>;
-+		vcc14-supply = <&vcc_1v1_nldo_s3>;
-+		vcca-supply = <&vcc5v0_sys_s5>;
-+
-+		rk806_dvs1_null: dvs1-null-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_dvs1_pwrdn: dvs1-pwrdn-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun2";
-+		};
-+
-+		rk806_dvs1_rst: dvs1-rst-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun3";
-+		};
-+
-+		rk806_dvs1_slp: dvs1-slp-pins {
-+			pins = "gpio_pwrctrl1";
-+			function = "pin_fun1";
-+		};
-+
-+		rk806_dvs2_dvs: dvs2-dvs-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun4";
-+		};
-+
-+		rk806_dvs2_gpio: dvs2-gpio-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun5";
-+		};
-+
-+		rk806_dvs2_null: dvs2-null-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_dvs2_pwrdn: dvs2-pwrdn-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun2";
-+		};
-+
-+		rk806_dvs2_rst: dvs2-rst-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun3";
-+		};
-+
-+		rk806_dvs2_slp: dvs2-slp-pins {
-+			pins = "gpio_pwrctrl2";
-+			function = "pin_fun1";
-+		};
-+
-+		rk806_dvs3_dvs: dvs3-dvs-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun4";
-+		};
-+
-+		rk806_dvs3_gpio: dvs3-gpio-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun5";
-+		};
-+
-+		rk806_dvs3_null: dvs3-null-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun0";
-+		};
-+
-+		rk806_dvs3_pwrdn: dvs3-pwrdn-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun2";
-+		};
-+
-+		rk806_dvs3_rst: dvs3-rst-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun3";
-+		};
-+
-+		rk806_dvs3_slp: dvs3-slp-pins {
-+			pins = "gpio_pwrctrl3";
-+			function = "pin_fun1";
-+		};
-+
-+		regulators {
-+			vdd_cpu_big_s0: dcdc-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-enable-ramp-delay = <400>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-name = "vdd_cpu_big_s0";
-+				regulator-ramp-delay = <12500>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_npu_s0: dcdc-reg2 {
-+				regulator-boot-on;
-+				regulator-enable-ramp-delay = <400>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-name = "vdd_npu_s0";
-+				regulator-ramp-delay = <12500>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_cpu_lit_s0: dcdc-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-name = "vdd_cpu_lit_s0";
-+				regulator-ramp-delay = <12500>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+					regulator-suspend-microvolt = <750000>;
-+				};
-+			};
-+
-+			vcc_3v3_s3: dcdc-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc_3v3_s3";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <3300000>;
-+				};
-+			};
-+
-+			vdd_gpu_s0: dcdc-reg5 {
-+				regulator-boot-on;
-+				regulator-enable-ramp-delay = <400>;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd_gpu_s0";
-+				regulator-ramp-delay = <12500>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+					regulator-suspend-microvolt = <850000>;
-+				};
-+			};
-+
-+			vddq_ddr_s0: dcdc-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-name = "vddq_ddr_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_logic_s0: dcdc-reg7 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-name = "vdd_logic_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_1v8_s3: dcdc-reg8 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc_1v8_s3";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1800000>;
-+				};
-+			};
-+
-+			vdd2_ddr_s3: dcdc-reg9 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-name = "vdd2_ddr_s3";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vdd_ddr_s0: dcdc-reg10 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <550000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-name = "vdd_ddr_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca_1v8_s0: pldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca_1v8_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_pldo2_s0: pldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca1v8_pldo2_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda_1v2_s0: pldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-name = "vdda_1v2_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca_3v3_s0: pldo-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcca_3v3_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vccio_sd_s0: pldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vccio_sd_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_pldo6_s3: pldo-reg6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca1v8_pldo6_s3";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <1800000>;
-+				};
-+			};
-+
-+			vdd_0v75_s3: nldo-reg1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-name = "vdd_0v75_s3";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+					regulator-suspend-microvolt = <750000>;
-+				};
-+			};
-+
-+			vdda_ddr_pll_s0: nldo-reg2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-name = "vdda_ddr_pll_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda0v75_hdmi_s0: nldo-reg3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <837500>;
-+				regulator-max-microvolt = <837500>;
-+				regulator-name = "vdda0v75_hdmi_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda_0v85_s0: nldo-reg4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <850000>;
-+				regulator-max-microvolt = <850000>;
-+				regulator-name = "vdda_0v85_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda_0v75_s0: nldo-reg5 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <750000>;
-+				regulator-max-microvolt = <750000>;
-+				regulator-name = "vdda_0v75_s0";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+/* 40-pin header */
-+&i2c3 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c3m0_xfer>;
-+	status = "okay";
-+};
-+
-+&i2c4 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c4m3_xfer>;
-+	status = "okay";
-+
-+	es8311: audio-codec@18 {
-+		compatible = "everest,es8311";
-+		reg = <0x18>;
-+		clocks = <&cru CLK_SAI1_MCLKOUT_TO_IO>;
-+		clock-names = "mclk";
-+		assigned-clocks = <&cru CLK_SAI1_MCLKOUT_TO_IO>;
-+		assigned-clock-rates = <12288000>;
-+		#sound-dai-cells = <0>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&sai1m0_mclk>;
-+	};
-+
-+	gpio_xten: gpio@21 {
-+		compatible = "nxp,pca9535";
-+		reg = <0x21>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-line-names = "MIPI_DPHY_CSI0_IO1", "USB_USB30_PWREN_H",
-+				  "USB_HOST_PWREN_H", "BRD_ID_WP",
-+				  "LTE_RESET", "", "", "LoRaWan_SX1262_CS",
-+				  "USER_LED_R", "USER_LED_B", "USER_LED_G", "",
-+				  "", "", "", "";
-+		vcc-supply = <&vsys_3v3_exp>;
-+	};
-+
-+	usbc0: typec-portc@22 {
-+		compatible = "fcs,fusb302";
-+		reg = <0x22>;
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PB4 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usbc0_int>;
-+		vbus-supply = <&vcc5v0_otg>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 1000, PDO_FIXED_USB_COMM)>;
-+
-+			altmodes {
-+				displayport {
-+					svid = /bits/ 16 <0xff01>;
-+					vdo = <0x00001c46>;
-+				};
-+			};
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					usbc0_hs: endpoint {
-+						remote-endpoint = <&usb_drd0_hs_ep>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usbc0_ss: endpoint {
-+						remote-endpoint = <&usbdp_phy_ss_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					usbc0_sbu: endpoint {
-+						remote-endpoint = <&usbdp_phy_dp_out>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	rtc@51 {
-+		compatible = "nxp,pcf8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+		clock-output-names = "pcf8563";
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PA5 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pcf8563_int>;
-+		wakeup-source;
-+	};
-+
-+	eeprom@57 {
-+		compatible = "atmel,24c256";
-+		reg = <0x57>;
-+		pagesize = <16>;
-+		vcc-supply = <&vcc_1v8_s3>;
-+	};
-+};
-+
-+&mdio0 {
-+	rgmii_phy0: ethernet-phy@1 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <0x1>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&gmac0_rstn>;
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <100000>;
-+		reset-gpios = <&gpio2 RK_PB3 GPIO_ACTIVE_LOW>;
-+		realtek,clkout-disable;
-+	};
-+};
-+
-+&mdio1 {
-+	rgmii_phy1: ethernet-phy@0 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <0x0>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&gmac1_rstn>;
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <100000>;
-+		reset-gpios = <&gpio2 RK_PB4 GPIO_ACTIVE_LOW>;
-+		realtek,clkout-disable;
-+	};
-+};
-+
-+&pcie0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie_reset>;
-+	reset-gpios = <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc3v3_pcie>;
-+	status = "okay";
-+};
-+
-+&pd_gpu {
-+	domain-supply = <&vdd_gpu_s0>;
-+};
-+
-+&pinctrl {
-+	gmac {
-+		gmac0_rstn: gmac0-rstn {
-+			rockchip,pins = <2 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		gmac1_rstn: gmac1-rstn {
-+			rockchip,pins = <2 RK_PB4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	gpio-exp {
-+		vsys_3v3_exp_en: vsys-3v3-exp-en {
-+			rockchip,pins = <2 RK_PA7 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	hdmi {
-+		hdmi_tx_on_h: hdmi-tx-on-h {
-+			rockchip,pins = <4 RK_PC6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	headphone {
-+		hp_con: hp-con {
-+			rockchip,pins = <2 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		hp_det: hp-det {
-+			rockchip,pins = <2 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	pcf8563 {
-+		pcf8563_int: pcf8563-int {
-+			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	pcie {
-+		pcie_pwr_en: pcie-pwr-en {
-+			rockchip,pins = <0 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		pcie_reset: pcie-reset {
-+			rockchip,pins = <2 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	sdmmc {
-+		sdmmc_pwr_en: sdmmc-pwr-en {
-+			rockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	usb {
-+		vcc5v0_otg_en: vcc5v0-otg-en {
-+			rockchip,pins = <2 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	usb-typec {
-+		usbc0_int: usbc0-int {
-+			rockchip,pins = <0 RK_PB4 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+
-+		usbc0_sbu1: usbc0-sbu1 {
-+			rockchip,pins = <4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+
-+		usbc0_sbu2: usbc0-sbu2 {
-+			rockchip,pins = <4 RK_PC5 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+	};
-+};
-+
-+&sai1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&sai1m0_lrck
-+		     &sai1m0_sclk
-+		     &sai1m0_sdi0
-+		     &sai1m0_sdo2>;
-+	rockchip,sai-rx-route = <0 1 2 3>;
-+	rockchip,sai-tx-route = <2 1 0 3>;
-+	status = "okay";
-+};
-+
-+&sai6 {
-+	status = "okay";
-+};
-+
-+&saradc {
-+	vref-supply = <&vcca1v8_pldo2_s0>;
-+	status = "okay";
-+};
-+
-+&sdmmc {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;
-+	disable-wp;
-+	max-frequency = <200000000>;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&vcc3v3_sd_s0>;
-+	vqmmc-supply = <&vccio_sd_s0>;
-+	status = "okay";
-+};
-+
-+&sfc0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&fspi0_pins &fspi0_csn0>;
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <50000000>;
-+		spi-rx-bus-width = <4>;
-+		spi-tx-bus-width = <1>;
-+		vcc-supply = <&vcc_1v8_s3>;
-+	};
-+};
-+
-+/* 40-pin header and miniPCIe, shares pins with uart5 */
-+&spi3 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi3m1_pins &spi3m1_csn1>;
-+	status = "disabled";
-+};
-+
-+&tsadc {
-+	status = "okay";
-+};
-+
-+&u2phy0 {
-+	status = "okay";
-+};
-+
-+&u2phy0_otg {
-+	status = "okay";
-+};
-+
-+&u2phy1 {
-+	status = "okay";
-+};
-+
-+&u2phy1_otg {
-+	phy-supply = <&vcc5v0_usb30_host>;
-+	status = "okay";
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0m0_xfer>;
-+	status = "okay";
-+};
-+
-+/* 40-pin header and miniPCIe, shares pins with spi3 */
-+&uart5 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart5m0_xfer &uart5m0_ctsn &uart5m0_rtsn>;
-+	uart-has-rtscts;
-+	status = "disabled";
-+};
-+
-+&usb_drd0_dwc3 {
-+	usb-role-switch;
-+	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+
-+			usb_drd0_hs_ep: endpoint {
-+				remote-endpoint = <&usbc0_hs>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+
-+			usb_drd0_ss_ep: endpoint {
-+				remote-endpoint = <&usbdp_phy_ss_in>;
-+			};
-+		};
-+	};
-+};
-+
-+&usb_drd1_dwc3 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usbdp_phy {
-+	mode-switch;
-+	orientation-switch;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&usbc0_sbu1 &usbc0_sbu2>;
-+	sbu1-dc-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
-+	sbu2-dc-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_HIGH>;
-+	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+
-+			usbdp_phy_ss_out: endpoint {
-+				remote-endpoint = <&usbc0_ss>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+
-+			usbdp_phy_ss_in: endpoint {
-+				remote-endpoint = <&usb_drd0_ss_ep>;
-+			};
-+		};
-+
-+		port@2 {
-+			reg = <2>;
-+
-+			usbdp_phy_dp_in: endpoint {
-+				remote-endpoint = <&dp0_out_con>;
-+			};
-+		};
-+
-+		port@3 {
-+			reg = <3>;
-+
-+			usbdp_phy_dp_out: endpoint {
-+				remote-endpoint = <&usbc0_sbu>;
-+			};
-+		};
-+	};
-+};
-+
-+&vop {
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi_in_vp0>;
-+	};
-+};
-+
-+&vp1 {
-+	vp1_out_dp: endpoint@a {
-+		reg = <ROCKCHIP_VOP2_EP_DP0>;
-+		remote-endpoint = <&dp0_in_vp1>;
-+	};
-+};
-
--- 
-2.47.3
-
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+> ---
+>   drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 227 ++++++++++++++++++++
+>   drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   6 +
+>   2 files changed, 233 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> index ba417f7e9e474..95eebd2d3e060 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
+> @@ -13,6 +13,7 @@
+>   #include <linux/module.h>
+>   #include <linux/of_graph.h>
+>   #include <linux/of_platform.h>
+> +#include <linux/overflow.h>
+>   #include <linux/component.h>
+>   #include <linux/console.h>
+>   #include <linux/iommu.h>
+> @@ -88,6 +89,224 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
+>   	iommu_detach_device(private->domain, dev);
+>   }
+>   
+> +struct rockchip_drm_resv {
+> +	struct list_head list;
+> +	u64 start;
+> +	u64 length;
+> +	int prot;
+> +	bool direct;
+> +};
+> +
+> +/* A merged range, kept out of the drm_mm or mapped 1:1 */
+> +struct rockchip_drm_range {
+> +	struct list_head list;
+> +	struct drm_mm_node node;
+> +	u64 start;
+> +	u64 end;
+> +	int prot;
+> +	bool mapped;
+> +};
+> +
+> +static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
+> +					      struct device *dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_resv_region *region;
+> +	struct rockchip_drm_resv *resv;
+> +	LIST_HEAD(regions);
+> +
+> +	iommu_get_resv_regions(dev, &regions);
+> +
+> +	list_for_each_entry(region, &regions, list) {
+> +		if (region->type != IOMMU_RESV_DIRECT &&
+> +		    region->type != IOMMU_RESV_DIRECT_RELAXABLE &&
+> +		    region->type != IOMMU_RESV_RESERVED)
+> +			continue;
+> +
+> +		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
+> +		if (!resv) {
+> +			drm_warn(drm_dev, "cannot record the reserved regions of %s\n",
+> +				 dev_name(dev));
+> +			break;
+> +		}
+> +
+> +		resv->start = region->start;
+> +		resv->length = region->length;
+> +		resv->prot = region->prot;
+> +		resv->direct = region->type != IOMMU_RESV_RESERVED;
+> +		list_add_tail(&resv->list, &private->resv_list);
+> +	}
+> +
+> +	iommu_put_resv_regions(dev, &regions);
+> +}
+> +
+> +/*
+> + * The range kept out of the drm_mm is rounded out, so that no partly
+> + * reserved page is handed out. The range mapped for a direct region is
+> + * rounded like iommu_create_device_direct_mappings() does, so that it gets
+> + * the same mapping as in the default domain; it may be empty.
+> + */
+> +static int rockchip_drm_resv_range(const struct rockchip_drm_resv *resv,
+> +				   u64 pgsz, u64 *start, u64 *end,
+> +				   u64 *map_start)
+> +{
+> +	u64 end_excl;
+> +
+> +	if (check_add_overflow(resv->start, resv->length, &end_excl))
+> +		return -EOVERFLOW;
+> +
+> +	*start = ALIGN_DOWN(resv->start, pgsz);
+> +	*end = ALIGN(end_excl, pgsz);
+> +	if (*end < end_excl)
+> +		return -EOVERFLOW;
+> +	if (*start >= *end)
+> +		return -EINVAL;
+> +
+> +	*map_start = ALIGN(resv->start, pgsz);
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Add [start, end) to a sorted list of disjoint ranges, merging it with the
+> + * ranges of the same prot that it overlaps or touches. An overlap with a
+> + * range of another prot is refused.
+> + */
+> +static int rockchip_drm_add_range(struct list_head *head, u64 start, u64 end,
+> +				  int prot)
+> +{
+> +	struct rockchip_drm_range *range, *tmp, *new;
+> +	struct list_head *pos = head;
+> +
+> +	list_for_each_entry(range, head, list)
+> +		if (range->prot != prot && range->start < end &&
+> +		    start < range->end)
+> +			return -EBUSY;
+> +
+> +	new = kzalloc_obj(*new);
+> +	if (!new)
+> +		return -ENOMEM;
+> +
+> +	list_for_each_entry_safe(range, tmp, head, list) {
+> +		if (range->end < start ||
+> +		    (range->end == start && range->prot != prot)) {
+> +			pos = &range->list;
+> +			continue;
+> +		}
+> +		if (range->start > end ||
+> +		    (range->start == end && range->prot != prot))
+> +			break;
+> +
+> +		start = min(start, range->start);
+> +		end = max(end, range->end);
+> +		list_del(&range->list);
+> +		kfree(range);
+> +	}
+> +
+> +	new->start = start;
+> +	new->end = end;
+> +	new->prot = prot;
+> +	list_add(&new->list, pos);
+> +
+> +	return 0;
+> +}
+> +
+> +static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
+> +{
+> +	struct rockchip_drm_range *range, *tmp;
+> +
+> +	list_for_each_entry_safe(range, tmp, &private->resv_maps, list) {
+> +		if (range->mapped)
+> +			iommu_unmap(private->domain, range->start,
+> +				    range->end - range->start);
+> +		list_del(&range->list);
+> +		kfree(range);
+> +	}
+> +
+> +	list_for_each_entry_safe(range, tmp, &private->resv_holes, list) {
+> +		if (drm_mm_node_allocated(&range->node))
+> +			drm_mm_remove_node(&range->node);
+> +		list_del(&range->list);
+> +		kfree(range);
+> +	}
+> +}
+> +
+> +/*
+> + * Keep the reserved regions of the VOPs out of the drm_mm, and map the
+> + * direct ones 1:1, for as long as the domain exists.
+> + */
+> +static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
+> +{
+> +	struct rockchip_drm_private *private = drm_dev->dev_private;
+> +	struct iommu_domain_geometry *geometry = &private->domain->geometry;
+> +	u64 pgsz = 1ULL << __ffs(private->domain->pgsize_bitmap);
+> +	struct rockchip_drm_range *range;
+> +	struct rockchip_drm_resv *resv;
+> +	u64 start, end, map_start;
+> +	int ret;
+> +
+> +	list_for_each_entry(resv, &private->resv_list, list) {
+> +		ret = rockchip_drm_resv_range(resv, pgsz, &start, &end,
+> +					      &map_start);
+> +		if (!ret)
+> +			ret = rockchip_drm_add_range(&private->resv_holes,
+> +						     start, end, 0);
+> +		if (ret) {
+> +			drm_warn(drm_dev, "ignoring reserved region %#llx+%#llx: %d\n",
+> +				 resv->start, resv->length, ret);
+> +			continue;
+> +		}
+> +
+> +		if (!resv->direct || map_start >= end)
+> +			continue;
+> +
+> +		ret = rockchip_drm_add_range(&private->resv_maps, map_start,
+> +					     end, resv->prot);
+> +		if (ret)
+> +			drm_warn(drm_dev, "reserved region %#llx+%#llx not mapped: %d\n",
+> +				 resv->start, resv->length, ret);
+> +	}
+> +
+> +	list_for_each_entry(range, &private->resv_holes, list) {
+> +		start = max(range->start, geometry->aperture_start);
+> +		end = min(range->end - 1, geometry->aperture_end);
+> +		if (start > end)
+> +			continue;
+> +
+> +		range->node.start = start;
+> +		range->node.size = end - start + 1;
+> +		ret = drm_mm_reserve_node(&private->mm, &range->node);
+> +		if (ret)
+> +			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
+> +				 start, end, ret);
+> +	}
+> +
+> +	list_for_each_entry(range, &private->resv_maps, list) {
+> +		start = range->start;
+> +		end = range->end;
+> +		if (start < geometry->aperture_start ||
+> +		    end - 1 > geometry->aperture_end) {
+> +			drm_warn(drm_dev,
+> +				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +		if (end - start > SIZE_MAX) {
+> +			drm_warn(drm_dev, "reserved region [%#llx-%#llx] is too large to map\n",
+> +				 start, end - 1);
+> +			continue;
+> +		}
+> +
+> +		ret = iommu_map(private->domain, start, start, end - start,
+> +				range->prot, GFP_KERNEL);
+> +		if (ret)
+> +			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
+> +				 start, end - 1, ret);
+> +		else
+> +			range->mapped = true;
+> +	}
+> +}
+> +
+>   void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>   				  struct device *dev)
+>   {
+> @@ -100,6 +319,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
+>   
+>   	if (!IS_ERR(private->iommu_dev))
+>   		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
+> +
+> +	if (device_iommu_mapped(dev))
+> +		rockchip_drm_collect_resv_regions(drm_dev, dev);
+>   }
+>   
+>   static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+> @@ -127,6 +349,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
+>   		  start, end);
+>   	drm_mm_init(&private->mm, start, end - start + 1);
+>   	mutex_init(&private->mm_lock);
+> +	rockchip_drm_map_resv_regions(drm_dev);
+>   
+>   	return 0;
+>   }
+> @@ -138,6 +361,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
+>   	if (!private->domain)
+>   		return;
+>   
+> +	rockchip_drm_unmap_resv_regions(private);
+>   	drm_mm_takedown(&private->mm);
+>   	iommu_domain_free(private->domain);
+>   }
+> @@ -170,6 +394,9 @@ static int rockchip_drm_bind(struct device *dev)
+>   	}
+>   
+>   	drm_dev->dev_private = private;
+> +	INIT_LIST_HEAD(&private->resv_list);
+> +	INIT_LIST_HEAD(&private->resv_holes);
+> +	INIT_LIST_HEAD(&private->resv_maps);
+>   
+>   	ret = drmm_mode_config_init(drm_dev);
+>   	if (ret)
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> index 4705dc6b8bd7d..42e0c0de93006 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+> @@ -67,12 +67,18 @@ struct rockchip_crtc_state {
+>    * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
+>    * @num_pipe: number of pipes for this device.
+>    * @mm_lock: protect drm_mm on multi-threads.
+> + * @resv_list: reserved regions of the VOPs, as reported by the IOMMU.
+> + * @resv_holes: merged reserved ranges, kept out of @mm.
+> + * @resv_maps: merged direct ranges, mapped 1:1 in @domain.
+>    */
+>   struct rockchip_drm_private {
+>   	struct iommu_domain *domain;
+>   	struct device *iommu_dev;
+>   	struct mutex mm_lock;
+>   	struct drm_mm mm;
+> +	struct list_head resv_list;
+> +	struct list_head resv_holes;
+> +	struct list_head resv_maps;
+>   };
+>   
+>   struct rockchip_encoder {
 
 
 _______________________________________________
