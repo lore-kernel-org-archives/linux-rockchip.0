@@ -2,113 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251EE606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 10:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3B0606A322
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 11:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KnRcFnN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0HHdj5+Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F2sa4CAN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NZkmBvap
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zI/IKovVxDNTkeq6nSQnZVMh7NF79tn37WtHat2e3Ew=; b=0KnRcFnNhNNZDR59m8pK78F7Xa
-	/W7pky1Abt0d4nbRkwLADaZsHpsDE8FEEtQpxXq0mErEjzKo0I7Nt7dPnkKtLTPiIYEs7TDfwxsvZ
-	ozCzluZd+Cp7YXYztY8P3FQ/9EBqsgvFOrxx4KYCNtx9ZBsKgOBTauEPwjL0oCPjsREyS0wtk+86P
-	qWyHMbXcgXNL5N645a6xVA2B5h7qMqy+F5EqbrC7cpBXNQxbjGYxrECA45TzF7amiQX0qVUAqVS29
-	blgawBnl59iKItSByfzdgSiyG7ztWrJiVKwhOmdjyMZoE+7yXFL+AEBEau8NoE0oskyOK+HeG9ePM
-	/g4Z8HHA==;
+	bh=JHKiBSWb//9mwZLnO0Dko28izRLJdyqB/bWLi8fKDLg=; b=F2sa4CAN/w2me9tEezK75yB4oM
+	DdbRYf8L7HlnyJ3YgvqH+ZXZjNYRIyhyvDgo2tM2B/tcWDkh4qfZKG9ZOpLZm34HKYqdb92rfr1Cz
+	7vbbFjSSplRfZOTExgDYF+zVkzt3LdHRMUI1Bm+FN6iPqTwXJc+XNPWpXs6FkMwAbFFiVPpFC/JWk
+	0oYYGaqQF9mCEuyftuZuHCOcP5NyltYbfbQF0rw+iUIpu8/TXR+B40duQzwsY9D4ksufXujboxTar
+	sUbWXenSSIw8IIy1v2kldjz79cOA7tkbogyxWitVZxxwq2yAg2E1mL97ENNCovqKEWFqLJkxwmxAz
+	iI6eFTqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQWf-0000000HXLy-2lkQ;
-	Fri, 04 Dec 2026 10:28:25 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xZRBz-000000005aL-1Z4r;
+	Fri, 04 Dec 2026 11:11:07 +0000
+Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQWY-0000000HXDU-0b7Z
+	id 1xZRBu-000000005Yk-3IbU
 	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 10:28:19 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so4956955e9.2
-        for <linux-rockchip@lists.infradead.org>; Fri, 04 Dec 2026 02:28:17 -0800 (PST)
+	Fri, 04 Dec 2026 11:11:04 +0000
+Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1b59dfe466bso1359421c88.1
+        for <linux-rockchip@lists.infradead.org>; Fri, 04 Dec 2026 03:11:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380096; x=1796984896; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s3DDp37ACVyZrqZArjBDJO1FV/TkF6+w+0R1EYBFMdE=;
-        b=0HHdj5+ZyKCrj6EaG4k/SO1oMi46x0Y5shcpuL1x2+6v5aU+iwb92aLzI4+kEoiIqO
-         6CnXvnQoqNZZs4Spti3cmP5eQ5k3u+3+fTQWbtTqWPen7J2CL04Wqlm1Q6uOxY0EYlgi
-         pUb2O0AKmcsQf9GL4lpm06XZYPI5GTHmi1kWwkFlJvz/lninZNnqo5oBZEKkvFfT8o7G
-         GqMREEYOIbsR8r++JXmJDqEZ3vzbfUFbsc7IZt2PUb4HQmVjF4tEG7pYx1uZdDJJra6D
-         AyO/wo1skExM+3GpCA1yf+RJgP1kJ6pCBh6r/r9RnOfdvy32stLwdwFcqL+voOnQ66RT
-         ZFKg==
+        d=gmail.com; s=20260707; t=1796382662; x=1796987462; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=456ChJeCMVz9kkw/cTy8SurIDU8luN+oBSy9OrVhj6U=;
+        b=NZkmBvap8572iXkFJLCb7bihcVWFeHmdathlnJn4ChA7hbe5XNTKxvhtWoM9xQbKCh
+         3r32abbxdRvycG6rnpNDZ+sfOUdsyJ2S9SHYqdQlzB9wurD0B06eqyUrkEsFley4j1rs
+         juOy7Fg2YL/+8XQp/xvsv4uVM61mcILLesPcuYLGMjW0NEmYNqw/41zdGMrfrHJBVrjp
+         CuPlzuVtSvzDBersv7IiJltIKun2JxSOo9SR3b9xg6YOBKlCjv0x2ehQsQwPMY/juyfi
+         JIVX/+7XXqQ3E8re/3K8ktgzYH+JQ8uJDpzwZPzvAxE7JfYY/zxKUZzlKKOBCTQ9jMKy
+         /CkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380096; x=1796984896;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s3DDp37ACVyZrqZArjBDJO1FV/TkF6+w+0R1EYBFMdE=;
-        b=tsDq92Vtmp/VuFvJt23l9YJWQC+TAiavbdaTz911DSOZumEOAv7tI7MREbf8gKkeTt
-         iPjClh+zQOxaAjEdOllS8qAF/IJCpGwxFrvO17DRFkDflU2doc4G2y9AiFJSNCwBZ79d
-         8DD11BdG4GF1H89BSEdKq0IaFu25Aoou3IdGv6UIRdnI0VH7chN40Rk23o3CLgkidmbU
-         cc2+OqRs6Gy6HPwE/TRdKxeX2jwBJ/V1HvL7fPVa7O4Y9Y1QuuutrH65l9ERk41AUBTZ
-         fdHx9Xe2CP1wTd8NtCfLXFUAyvejHu48Z+oVh8SM5aYHevOqjK7g/JApwbCdPhSgBx8e
-         AQSg==
-X-Forwarded-Encrypted: i=1; AL+hErENMI9QdCY9c+HWkrYBen0Ipw/KLZyQZeHhUIMUakDqPzma3tctaWFntqMiHfNqp8gWJfsG0fOG2EEV9D1pAw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+iAUmfd6E3a4kux+dBvydvaphA9QahBROsS6WVVhtnYB7v0WmN
-	SCtbEisnL7u12mVE+hUufqP2tsUoOi/yrt5HxBpVelaNL9SP+OyG/uc=
-X-Gm-Gg: AZFdTZc/KGko+Efy//aakmOgI2QD88AJRSo9Tgs8qKgmWwfcufTPGS+xUMkTJXWOthT
-	dcApJufHbucphb9XsbIN/Ho/cu6DEjngC1+8ro9yUZRmzoR9fKMP7wDBrVuA8MLfcj7Hlu8ZecT
-	+KJiIc57AUs+MvB6+ky4O3N3rkRfB7AbjmhtCBmPoKfX901qnnKxVcSzDlzanG8bfFlbJArXfvI
-	K9UEBZTwuRxLGzuBUYCMNyWs0ErwneN2PdFG3rFOrS+YsisCzrSaNYUrHbA6FkG77DDsuKfnwLu
-	Lqyz1ouc32jTHM/suGlpWtAoaKVc15r+ZgpsgsLSa7fk6e3PmNqEtTfCyVc0adSg2iQNZmGO4f8
-	iMVszrP80UJFPPGWhUS22LPrdBf9JnZgVPwj9Fwu3TL4Ea0MH7qOvypNL9xqdHAgo0fhgrH1xAO
-	GndHaC51ExtcbVYGZUan4czEZIbAWgOvujVnWu3ozAg/Nc2eEgGkuyWrKWjuzW+fKz8ZSknsHrw
-	6lg6PrfXqFqQoKRpT4XAwQYsPjVLBHITVIUy2y0HhnIbd9Dy7wVg3DFEBD+vNbpJvWb1Wy2YBg/
-	saJHwc4j9K+zO1VXlUGONFenUlcJcvLJAQ6FMVv8UxzDaErfToQP9B4tQ9ooq7qjy5rEI6RdD5s
-	R9CZy3+I+kJ+O+TPN
-X-Received: by 2002:a05:600c:8b70:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bbeb6fcb33mr27137665e9.2.1796380096339;
-        Fri, 04 Dec 2026 02:28:16 -0800 (PST)
-Received: from localhost.localdomain ([151.57.87.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm157625515e9.14.2026.12.04.02.28.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 02:28:15 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Sandy Huang <hjc@rock-chips.com>,
+        d=1e100.net; s=20260707; t=1796382662; x=1796987462;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=456ChJeCMVz9kkw/cTy8SurIDU8luN+oBSy9OrVhj6U=;
+        b=s1hOMYr/2JO2ZAQD2X992LtwOBkMmEovPOjUVBeazHw2qbgyiQz5KrgSKKyBl7K4EU
+         uAS/y9CCCHFO5FU6M0VRXxQKYZ6jvgxp3qeQZIbCrE9d+4MSwo2ty1sDN6+YUeH30CJe
+         C8cxRKiDmpF5HO2kGLp4eh9lqAXp1xRod7THEpfpH9i/HSsy+1w7iSZBRKgFn5eEt3Hc
+         1+gOR6GC32AgIdXMThGebqpNUxwsM5aIQRhSqoib66q1tHFz75WsZa9uoKfCs/OYYeF5
+         NeaFxHrIGtzcnTGFmF8SQ7hwnH/7oFltmwLTkKObg6zlTDYxEWSXZoMxwMSf8nydtrU9
+         INwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMZgNKePfkmDM7UvgqKIRd7DThCuxBsAchHqQvvPVW7ic5TXxBZmdD9zZMtwh9Yd9K9wUUCrSOTGJFEMLA/g==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+zvsc7PJ8zJw8P5JFhLmDYNmeMKIqHs0TtFyPgILDyWsnrvirh
+	2oUbk5LBksEoFmFb/PeNCz2B1j8HtsNFAwDy/4IhWeT2BzE74tmzn4JNhM3XEaq4
+X-Gm-Gg: AZFdTZfu1wsQ0qQYJ4dUmERUJvrP5zSW6ESGYTJOO+FBfe8mhRRByv8yBf4s6ngvf3Y
+	Cm9NAN3j6R0ZTLZpIwo4AdcbF4IxARHRsregr437MvcqOXZqXwC90jxFrmGEHzKOTVkqY5ilHIi
+	vnq3f/M+0pLSUG+MDGALpANYeEY1lE1UcU7SDcwTwVqmRMdwvzI4V6ncP3uc2XHKO5lnRHPa7FE
+	t3xd62xWGb79TA2y9P910vflOXNnv3rOplN1Bsg5Wt9svzPFM+/zlttgo1nvklHdtktOewCrhfp
+	VPNIh1e88bvPQE3lXORuou6aZnMemllzvPuY7vntPFcVV+AeF+PfHHDUb5+r6KH6sEblNYcX2/i
+	eyTRqPiT8uVa1aSv8PqPgzOjR4yDMVU9EgGG87KioPVPlVjeB4U6LxqdP3SSo/3iOt+SDcLANWI
+	bryEydciYFLqEu4fvsJ1VxAMV5+Beq+sltEatCx+UUj/HkESwd2jgJE5NJUkxvs2m62HYu8+EnH
+	jgwfBGoo4kDZxBG0hdRNy9abs2AhhgDZp81HkgH0BlXQX2UyGa9snaCOOKy1vFYB2erPqxunMqJ
+	ktVGxyKk3ZtD2tqcJ1ckWsrSelvMZH5FV1wdHbqsepRd7wA1bu9Mg6qt
+X-Received: by 2002:a05:7301:4e45:b0:386:b494:8642 with SMTP id 5a478bee46e88-387520ebe2emr1527915eec.13.1796382661426;
+        Fri, 04 Dec 2026 03:11:01 -0800 (PST)
+Received: from LAPTOP-LJ15R92N.localdomain ([152.56.181.33])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm7187808eec.23.2026.12.04.03.10.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:11:01 -0800 (PST)
+From: Akshat Rawat <akshatrawat095@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Nuno Sa <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: Damon Ding <damon.ding@rock-chips.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
+	linux-iio@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
-Date: Fri,  4 Dec 2026 11:27:53 +0100
-Message-ID: <20261204102757.47697-4-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204102757.47697-1-pavone.lawyer@gmail.com>
-References: <20261204102757.47697-1-pavone.lawyer@gmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Akshat Rawat <akshatrawat095@gmail.com>
+Subject: [PATCH] iio: adc: rockchip_saradc: disable vref on resume failure
+Date: Fri,  4 Dec 2026 11:12:37 +0000
+Message-ID: <20261204111238.425-1-akshatrawat095@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_022818_255683_520F107A 
-X-CRM114-Status: GOOD (  25.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_031102_821232_06BADD34 
+X-CRM114-Status: GOOD (  10.61  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,324 +113,53 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver attaches the VOPs to its own IOMMU domain. A framebuffer
-left scanning out by the bootloader has no mapping there, and the VOP
-faults on it until the first new frame is latched.
+In rockchip_saradc_resume(), info->vref is enabled before preparing and
+enabling info->pclk and info->clk. If enabling either clock fails, the
+error paths return without disabling info->vref, leaving its enable
+count unbalanced.
 
-Collect the reserved regions of each VOP at bind. Before any VOP is
-attached, merge overlapping regions, keep the result out of the drm_mm,
-rounded out to whole IOMMU pages, so that no GEM object gets those
-addresses, and map the direct ones 1:1 in the DRM domain, with the same
-rounding as the iommu core.
+Add an error unwind path to disable info->pclk (when enabling info->clk
+fails) and info->vref, matching rockchip_saradc_suspend().
 
-A direct region outside the aperture, or overlapping one with a
-different prot, is not mapped, with a warning. The mappings stay until
-the domain is freed, because the driver does not know when the old
-buffer is read for the last time.
-Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Fixes: 44d6f2ef94f9 ("iio: adc: add driver for Rockchip saradc")
+Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_drv.c | 227 ++++++++++++++++++++
- drivers/gpu/drm/rockchip/rockchip_drm_drv.h |   6 +
- 2 files changed, 233 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-index ba417f7e9e474..95eebd2d3e060 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.c
-@@ -13,6 +13,7 @@
- #include <linux/module.h>
- #include <linux/of_graph.h>
- #include <linux/of_platform.h>
-+#include <linux/overflow.h>
- #include <linux/component.h>
- #include <linux/console.h>
- #include <linux/iommu.h>
-@@ -88,6 +89,224 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
- 	iommu_detach_device(private->domain, dev);
- }
+Compile-tested (x86_64 gcc 15.2.0, W=1, CONFIG_WERROR=y) with
+CONFIG_PM_SLEEP=y and CONFIG_PM=n; not tested on hardware.
+
+ drivers/iio/adc/rockchip_saradc.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
+index 5c45fae11890..f2f901017359 100644
+--- a/drivers/iio/adc/rockchip_saradc.c
++++ b/drivers/iio/adc/rockchip_saradc.c
+@@ -613,12 +613,18 @@ static int rockchip_saradc_resume(struct device *dev)
  
-+struct rockchip_drm_resv {
-+	struct list_head list;
-+	u64 start;
-+	u64 length;
-+	int prot;
-+	bool direct;
-+};
-+
-+/* A merged range, kept out of the drm_mm or mapped 1:1 */
-+struct rockchip_drm_range {
-+	struct list_head list;
-+	struct drm_mm_node node;
-+	u64 start;
-+	u64 end;
-+	int prot;
-+	bool mapped;
-+};
-+
-+static void rockchip_drm_collect_resv_regions(struct drm_device *drm_dev,
-+					      struct device *dev)
-+{
-+	struct rockchip_drm_private *private = drm_dev->dev_private;
-+	struct iommu_resv_region *region;
-+	struct rockchip_drm_resv *resv;
-+	LIST_HEAD(regions);
-+
-+	iommu_get_resv_regions(dev, &regions);
-+
-+	list_for_each_entry(region, &regions, list) {
-+		if (region->type != IOMMU_RESV_DIRECT &&
-+		    region->type != IOMMU_RESV_DIRECT_RELAXABLE &&
-+		    region->type != IOMMU_RESV_RESERVED)
-+			continue;
-+
-+		resv = devm_kzalloc_obj(drm_dev->dev, *resv);
-+		if (!resv) {
-+			drm_warn(drm_dev, "cannot record the reserved regions of %s\n",
-+				 dev_name(dev));
-+			break;
-+		}
-+
-+		resv->start = region->start;
-+		resv->length = region->length;
-+		resv->prot = region->prot;
-+		resv->direct = region->type != IOMMU_RESV_RESERVED;
-+		list_add_tail(&resv->list, &private->resv_list);
-+	}
-+
-+	iommu_put_resv_regions(dev, &regions);
-+}
-+
-+/*
-+ * The range kept out of the drm_mm is rounded out, so that no partly
-+ * reserved page is handed out. The range mapped for a direct region is
-+ * rounded like iommu_create_device_direct_mappings() does, so that it gets
-+ * the same mapping as in the default domain; it may be empty.
-+ */
-+static int rockchip_drm_resv_range(const struct rockchip_drm_resv *resv,
-+				   u64 pgsz, u64 *start, u64 *end,
-+				   u64 *map_start)
-+{
-+	u64 end_excl;
-+
-+	if (check_add_overflow(resv->start, resv->length, &end_excl))
-+		return -EOVERFLOW;
-+
-+	*start = ALIGN_DOWN(resv->start, pgsz);
-+	*end = ALIGN(end_excl, pgsz);
-+	if (*end < end_excl)
-+		return -EOVERFLOW;
-+	if (*start >= *end)
-+		return -EINVAL;
-+
-+	*map_start = ALIGN(resv->start, pgsz);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Add [start, end) to a sorted list of disjoint ranges, merging it with the
-+ * ranges of the same prot that it overlaps or touches. An overlap with a
-+ * range of another prot is refused.
-+ */
-+static int rockchip_drm_add_range(struct list_head *head, u64 start, u64 end,
-+				  int prot)
-+{
-+	struct rockchip_drm_range *range, *tmp, *new;
-+	struct list_head *pos = head;
-+
-+	list_for_each_entry(range, head, list)
-+		if (range->prot != prot && range->start < end &&
-+		    start < range->end)
-+			return -EBUSY;
-+
-+	new = kzalloc_obj(*new);
-+	if (!new)
-+		return -ENOMEM;
-+
-+	list_for_each_entry_safe(range, tmp, head, list) {
-+		if (range->end < start ||
-+		    (range->end == start && range->prot != prot)) {
-+			pos = &range->list;
-+			continue;
-+		}
-+		if (range->start > end ||
-+		    (range->start == end && range->prot != prot))
-+			break;
-+
-+		start = min(start, range->start);
-+		end = max(end, range->end);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+
-+	new->start = start;
-+	new->end = end;
-+	new->prot = prot;
-+	list_add(&new->list, pos);
-+
-+	return 0;
-+}
-+
-+static void rockchip_drm_unmap_resv_regions(struct rockchip_drm_private *private)
-+{
-+	struct rockchip_drm_range *range, *tmp;
-+
-+	list_for_each_entry_safe(range, tmp, &private->resv_maps, list) {
-+		if (range->mapped)
-+			iommu_unmap(private->domain, range->start,
-+				    range->end - range->start);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+
-+	list_for_each_entry_safe(range, tmp, &private->resv_holes, list) {
-+		if (drm_mm_node_allocated(&range->node))
-+			drm_mm_remove_node(&range->node);
-+		list_del(&range->list);
-+		kfree(range);
-+	}
-+}
-+
-+/*
-+ * Keep the reserved regions of the VOPs out of the drm_mm, and map the
-+ * direct ones 1:1, for as long as the domain exists.
-+ */
-+static void rockchip_drm_map_resv_regions(struct drm_device *drm_dev)
-+{
-+	struct rockchip_drm_private *private = drm_dev->dev_private;
-+	struct iommu_domain_geometry *geometry = &private->domain->geometry;
-+	u64 pgsz = 1ULL << __ffs(private->domain->pgsize_bitmap);
-+	struct rockchip_drm_range *range;
-+	struct rockchip_drm_resv *resv;
-+	u64 start, end, map_start;
-+	int ret;
-+
-+	list_for_each_entry(resv, &private->resv_list, list) {
-+		ret = rockchip_drm_resv_range(resv, pgsz, &start, &end,
-+					      &map_start);
-+		if (!ret)
-+			ret = rockchip_drm_add_range(&private->resv_holes,
-+						     start, end, 0);
-+		if (ret) {
-+			drm_warn(drm_dev, "ignoring reserved region %#llx+%#llx: %d\n",
-+				 resv->start, resv->length, ret);
-+			continue;
-+		}
-+
-+		if (!resv->direct || map_start >= end)
-+			continue;
-+
-+		ret = rockchip_drm_add_range(&private->resv_maps, map_start,
-+					     end, resv->prot);
-+		if (ret)
-+			drm_warn(drm_dev, "reserved region %#llx+%#llx not mapped: %d\n",
-+				 resv->start, resv->length, ret);
-+	}
-+
-+	list_for_each_entry(range, &private->resv_holes, list) {
-+		start = max(range->start, geometry->aperture_start);
-+		end = min(range->end - 1, geometry->aperture_end);
-+		if (start > end)
-+			continue;
-+
-+		range->node.start = start;
-+		range->node.size = end - start + 1;
-+		ret = drm_mm_reserve_node(&private->mm, &range->node);
-+		if (ret)
-+			drm_warn(drm_dev, "cannot reserve [%#llx-%#llx]: %d\n",
-+				 start, end, ret);
-+	}
-+
-+	list_for_each_entry(range, &private->resv_maps, list) {
-+		start = range->start;
-+		end = range->end;
-+		if (start < geometry->aperture_start ||
-+		    end - 1 > geometry->aperture_end) {
-+			drm_warn(drm_dev,
-+				 "reserved region [%#llx-%#llx] is outside the IOMMU aperture\n",
-+				 start, end - 1);
-+			continue;
-+		}
-+		if (end - start > SIZE_MAX) {
-+			drm_warn(drm_dev, "reserved region [%#llx-%#llx] is too large to map\n",
-+				 start, end - 1);
-+			continue;
-+		}
-+
-+		ret = iommu_map(private->domain, start, start, end - start,
-+				range->prot, GFP_KERNEL);
-+		if (ret)
-+			drm_warn(drm_dev, "cannot map [%#llx-%#llx]: %d\n",
-+				 start, end - 1, ret);
-+		else
-+			range->mapped = true;
-+	}
-+}
-+
- void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
- 				  struct device *dev)
- {
-@@ -100,6 +319,9 @@ void rockchip_drm_dma_init_device(struct drm_device *drm_dev,
- 
- 	if (!IS_ERR(private->iommu_dev))
- 		drm_dev_set_dma_dev(drm_dev, private->iommu_dev);
-+
-+	if (device_iommu_mapped(dev))
-+		rockchip_drm_collect_resv_regions(drm_dev, dev);
- }
- 
- static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
-@@ -127,6 +349,7 @@ static int rockchip_drm_init_iommu(struct drm_device *drm_dev)
- 		  start, end);
- 	drm_mm_init(&private->mm, start, end - start + 1);
- 	mutex_init(&private->mm_lock);
-+	rockchip_drm_map_resv_regions(drm_dev);
- 
- 	return 0;
- }
-@@ -138,6 +361,7 @@ static void rockchip_iommu_cleanup(struct drm_device *drm_dev)
- 	if (!private->domain)
- 		return;
- 
-+	rockchip_drm_unmap_resv_regions(private);
- 	drm_mm_takedown(&private->mm);
- 	iommu_domain_free(private->domain);
- }
-@@ -170,6 +394,9 @@ static int rockchip_drm_bind(struct device *dev)
- 	}
- 
- 	drm_dev->dev_private = private;
-+	INIT_LIST_HEAD(&private->resv_list);
-+	INIT_LIST_HEAD(&private->resv_holes);
-+	INIT_LIST_HEAD(&private->resv_maps);
- 
- 	ret = drmm_mode_config_init(drm_dev);
+ 	ret = clk_prepare_enable(info->pclk);
  	if (ret)
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-index 4705dc6b8bd7d..42e0c0de93006 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
-@@ -67,12 +67,18 @@ struct rockchip_crtc_state {
-  * @crtc: array of enabled CRTCs, used to map from "pipe" to drm_crtc.
-  * @num_pipe: number of pipes for this device.
-  * @mm_lock: protect drm_mm on multi-threads.
-+ * @resv_list: reserved regions of the VOPs, as reported by the IOMMU.
-+ * @resv_holes: merged reserved ranges, kept out of @mm.
-+ * @resv_maps: merged direct ranges, mapped 1:1 in @domain.
-  */
- struct rockchip_drm_private {
- 	struct iommu_domain *domain;
- 	struct device *iommu_dev;
- 	struct mutex mm_lock;
- 	struct drm_mm mm;
-+	struct list_head resv_list;
-+	struct list_head resv_holes;
-+	struct list_head resv_maps;
- };
+-		return ret;
++		goto err_disable_vref;
  
- struct rockchip_encoder {
+ 	ret = clk_prepare_enable(info->clk);
+ 	if (ret)
+-		clk_disable_unprepare(info->pclk);
++		goto err_disable_pclk;
++
++	return 0;
+ 
++err_disable_pclk:
++	clk_disable_unprepare(info->pclk);
++err_disable_vref:
++	regulator_disable(info->vref);
+ 	return ret;
+ }
+ 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.54.0
+2.56.1.windows.2
 
 
 _______________________________________________
