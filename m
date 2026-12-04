@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27BE606A322
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 06:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A126606A330
+	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 06:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nlRYMmbs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy9g4ZjC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2LTwJXw3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI+I47GG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,89 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7uwN0Gz7K1cL1/UnILfqTdeSXouTqzynGKDQPo8qYXA=; b=nlRYMmbs55U9zzCj7arVtXtTlb
-	8Kh+feqfHtj/twUQR3rSSz5ySPV057dt29ejvAI6iFe71JM7KvNnp1lRd3uPxcUBMlLyze7vG+rDt
-	Om5K8bSux2H64JXQzvKt8jJ+OZ69Lx/qYs2f0T9ArvA6FlFM8lfCyoBR6MsjPddFh6NxGLuUqFJon
-	n4tNcXebkBzGensYRiZer4hhvpwVZ+TLagjDuvFXss9Trt1n8K/eXpM6TtG9eXsjDWxjVJlfhBq1C
-	b6e7aiCNgpt+rYzYxh8uyeokGNpRJ929CihLMlT/Kdfm6mlPx30coPLpGLHQ8n0C36TZHU85mtzSe
-	WqJTquUw==;
+	bh=yBteN449IsItATwLqDLA2MPRpH9xfoYt1dU4wfdh9xc=; b=2LTwJXw3Vrl1yGuNi+zN+n+BfV
+	+x9scO2dFd42wDLZtL4fXCnFbM/ax+twcVcLCcfMwZnaU0iI48fyfW/t5WgNg1Rcv2h9k/766rwvu
+	4S5mGF5VUkLyEQbTgR1lFwn/+3m+GXqd5uxJ82Euz0wACXBQFOlGf1aF4IEgBABsVfsUkNmqUF9Gv
+	ECvpOBMZTwEgQZC0LvjljUBCfT3Fl7bd6NqKsTBL7Nioe4Ap6xtborTAzc7Li6qTcXfr/OHa9x3Yu
+	PPOfKfAxKNDmhRo2xDqjfkaUCOY4AKGeu7gS3II4OYV+cgWCzL1YPnvvTAiKRotAgpv8M2Q3mgwde
+	c3/ODHrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMtC-0000000GofB-40b9;
-	Fri, 04 Dec 2026 06:35:26 +0000
+	id 1xZMvp-0000000GpJY-1rKb;
+	Fri, 04 Dec 2026 06:38:09 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMss-0000000GoXQ-30oO
+	id 1xZMvR-0000000GpEy-1g8s
 	for linux-rockchip@lists.infradead.org;
-	Fri, 04 Dec 2026 06:35:20 +0000
+	Fri, 04 Dec 2026 06:37:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7172243A05;
-	Fri,  4 Dec 2026 06:35:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2A654458B5;
+	Fri,  4 Dec 2026 06:37:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366106;
-	b=j8XcU31lXZaglOQf7Bl2zu3AkYdQqcJZlZcfu/utD7P2eeuhqSuHOaqhEliUkUNDHud/
-	 pmiICwN6Rb5qW88nVT9p0vmXgIUGs7pyLb62mwyHNe5OzN1LbBdKH/Xdz4n4CMwuR2PJ3
-	 vgul76vDU2VWKtamExo4O4U/N5+CxHIllGSAgaYEuDqhO+Y+mTiPo24d5WYUrA3jl8SKm
-	 8e3Hz8TA025fa2wPV1XTQoErQEhdJuPMHMZPZjlJ0gtVKkUgQ7Yc4ukzs5D3KbkhEyA6z
-	 +HqGjTFPbv08+EYaUrwoI0djGhtDkQG5ATqyBTg+7zFHnUbTjbssAtSFeWQci5QlPqQ==
+	t=1796366265;
+	b=Oy3qxFWYox3nNULTsou/+CxbINkj6iqk9kU26ibaYv+nhQ9FWfwWjvFHRFc60pnTX3f4
+	 6fm4k6N11Lm6lHOmuQ0S1h5f9J2BhoKMhRpyGDApMfha2JJenP38K/2+ovfQrxkfe4+G1
+	 fTAocGscDIpCuQXFicQzEUklylsiffDxvFBrPhILcVSSrRkYIi02yFgoLL5+lDJLi3bzX
+	 U7MPvy5IzYf19zwiMKA/MiWPNp9l4xp3tdpvo6Rd6TA15PRKXlha6eB0Y6mZY4AoYs5c+
+	 FM/kJUVR98ctjXvAZf/xc1yE9oOwlFCtlV8cC6XJcTI/kzho+PlxWUHNwY/UJTEsLxQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366106;
+	c=relaxed/relaxed; t=1796366265;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AmKgPy6YwzPf2JHGLSikVd01x69uqd26rLigtXf6RDY=;
-	b=jyJ7s8UrR0K1MQ7eDyP2ZmU3BCRcNTEhe+x47EEc8+sK6v6RGtvZHwLdo+SdSGU8AEp+
-	 QVInXu7kvWOyAq1umLcSy9jdq8Kbgyf/MQqqlvO+Ric7mQRURJhiPTswxbM1MP05fB3zE
-	 QvVmkHNHUfs4jNxWXM1+4XgIuGXf8EYtth5i7vPzvvXARzDAomw7GzyiB10Wn5YKLe/2N
-	 1WY0uiql2RDQU+u+F5h9UER+ypR3yKfGe9T8ML0PyGtzzVJo5y79O367ByYB9QsxjHkyN
-	 mHfJRBebq+pNxJEbXwlqwXOG7zSfnaa05VCC0PbgIhCj2YT2ihhxOMkkigkPnpxk60A==
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
+	b=ebgeK0R2FGH+EieZtkjgC/NHfddNMgc4g8pbKh8uQXhkUcHNpeC0MS05nHzIMoOn+T13
+	 bN/mnpkl1wBcS0CBqMBfJMByJbvMb330ck/2vN+fqIRULEJOYFlKHNmo+GpbcPN9rStM7
+	 8NKA5S0M5q/044O0YSzSU8ZQG5/vJyxnQw1afAqMomZ+OgpZbi0jvJwhbruel7A0320VW
+	 e4v4cIf6f6QPKVPjzkptA8C4YLQbvkYPaWY203mx5KqTcoju7R1BxGwpNz29BCZj4hxfk
+	 7cKb0K5jSw1u9LCBoJn0gNJC+X4gUqIU/GwOqfnOwYUuBioHfeEXB/3eMko+NNM5aTg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 929B51F00935;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 86AC51F0092C;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366106;
-	bh=AmKgPy6YwzPf2JHGLSikVd01x69uqd26rLigtXf6RDY=;
+	s=k20260515; t=1796366265;
+	bh=RHGseqD8MkckILcr/9859m9v/3KlRKUQHk2VdeC9BbA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fy9g4ZjCT1YBRKyvqzTsSJVrEu+cRxCoMkQJ/XPKrhbqtgbmzKANKcnRvh6pL0dXl
-	 HxUqEej68+pLBlSxxbZkPuJdKVmQEZPW9o5uA5OPzrEiLUskgrglc9MxJnt9gVJCQY
-	 C0DOunk4wGIKOZaz8geth5uLpwXIokMtrHiY/o3zVm/mqlWY3gcKkNXDgAZEUI7mKn
-	 z78YD7j4KhzKFw0EwtdmWxDLIj8r6HNNM9vqLAYwsVP/tK99ShjfQxohjEuukzPBI2
-	 2CVx5CV8pzJ8nd7IVklp614Os/Z3HQCzYckux7OSchuDdveaLMGKzBoS8Yisnj19d+
-	 7jg1i5ZTZdKSg==
+	b=ZI+I47GGiXGx6zx+V/Rui+inT5sWBdFW/WJ6CTxYK3Hqg9ryqdZEw3cidUNxwSw6M
+	 1eSNU3c6WyyNr5ZQd5OglJ5Sc4PzcHtlCIiJXiE603YxRIiJDechXKTxbn82ncxuUI
+	 1OTovwckBA2gNsO00sufDnR1K7Nw1vHrxDMkXNtt95+Iwhf4/S1f4EvkegrF2aQYHT
+	 XAucVNL0fuKZ55nxM48PfxHSaTcxczFKtkIdHlywBy1BERERM+JyIAQ9O/FlZ1CeNf
+	 4TAVdsZlLXhw7TnT272vjDPb8Td3bcnJAeki3CvN96X1N2ecdJvBAtafmiw0k5iBbF
+	 SdkjrUJMhVEXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DC984D973;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 13CC64D97C;
+	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:35:07 +0000
-Subject: [PATCH v2 4/4] accel/rocket: Reset the core at unbind
+Date: Fri, 04 Dec 2026 06:37:42 +0000
+Subject: [PATCH v3 2/4] media: verisilicon: Don't use a reference smaller
+ than the CAPTURE format
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-rocket-fixes-v2-4-e9f9bb6f1304@gmail.com>
-References: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-In-Reply-To: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+Message-Id: <20261204-hantro-dec-size-check-v3-2-06a758c784e7@gmail.com>
+References: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+In-Reply-To: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=2340;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366261; l=1164;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Llwnpz7lemGq3AKXsu1LSt8XvlhCvCFXNmpRcx0n730=;
- b=o6T14GfuL8zDdfZEm/UbHL74hTRfxyGwxhDSCvjTpOqbVznb4JL2VcLVTSDSWnDt6Lhu2B8Uz
- RyLZA5V2+jlD/2uxOyHMwmsd7Cm9AXyzYsSBZbq6BUbSCGIQRgFRZxZ
+ bh=p2N58lvm8YBSZKuoMO9/MnUsD+atc6ZQGsFyYv2JSIg=;
+ b=Y7IBfdFPVnmamU9J4OkBHjTesnNlvrG5mieCcNEqH5lvCk4ZJzpOgn0HFP6Xfff/VTqDJVBlO
+ db3JqrpYcqQD3PdeLI4yydMrRoWCKZ8KGsxwVGzrC1ln/P6LzYsPuQI
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -125,73 +126,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-drm_sched_fini() leaves the job on the NPU running. If it completes
-before devres frees the interrupt, rocket_job_handle_irq() detaches
-a NULL IOMMU group. If it hangs, its fence never signals and a file
-close waiting for it blocks forever.
+hantro_get_ref() returns a CAPTURE buffer by timestamp without checking
+its size. A buffer decoded before the CAPTURE format grew, or one whose
+job was refused for being too small, is then read as a reference at the
+new size, past its end.
 
-Reset the core before stopping the scheduler, as on a timeout, and
-do not start jobs after that.
+Treat such a buffer as a missing reference: the callers then use the
+current picture.
 
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
 Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/accel/rocket/rocket_core.h |  2 ++
- drivers/accel/rocket/rocket_job.c  | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
+ drivers/media/platform/verisilicon/hantro_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 0b7e82ae7ef2..6bbdba221e9e 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -64,6 +64,8 @@ struct rocket_core {
- 		atomic_t pending;
- 	} reset;
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 6e2a90dfc639..573818ecc9d8 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -66,7 +66,7 @@ dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ 	struct vb2_buffer *buf;
  
-+	bool removing;
-+
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 8bc0b80d9190..2d636f983ced 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -334,6 +334,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
- 	if (unlikely(job->base.s_fence->finished.error))
- 		return NULL;
- 
-+	if (READ_ONCE(core->removing))
-+		return ERR_PTR(-ENODEV);
-+
- 	/*
- 	 * Nothing to execute: can happen if the job has finished while
- 	 * we were resetting the NPU.
-@@ -515,6 +518,7 @@ int rocket_job_init(struct rocket_core *core)
- 	int ret;
- 
- 	INIT_WORK(&core->reset.work, rocket_reset_work);
-+	core->removing = false;
- 	spin_lock_init(&core->fence_lock);
- 	mutex_init(&core->job_lock);
- 
-@@ -554,6 +558,15 @@ int rocket_job_init(struct rocket_core *core)
- 
- void rocket_job_fini(struct rocket_core *core)
- {
-+	/*
-+	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
-+	 * timeout queue, serialised with timeouts; that cancels pending jobs.
-+	 */
-+	WRITE_ONCE(core->removing, true);
-+	atomic_set(&core->reset.pending, 1);
-+	queue_work(core->reset.wq, &core->reset.work);
-+	flush_work(&core->reset.work);
-+
- 	drm_sched_fini(&core->sched);
- 
- 	cancel_work_sync(&core->reset.work);
+ 	buf = vb2_find_buffer(q, ts);
+-	if (!buf)
++	if (!buf || !hantro_dec_buf_fits(ctx, buf))
+ 		return 0;
+ 	return hantro_get_dec_buf_addr(ctx, buf);
+ }
 
 -- 
 2.55.0
