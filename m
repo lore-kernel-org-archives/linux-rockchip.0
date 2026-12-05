@@ -2,110 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EE8606A336
-	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 06:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17512606A333
+	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 08:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DH/6XsUh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wah3Xr4u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OfBpxeIc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF7u61hp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HZufsKdGcfejLUGw1yXiixuq35QKAetGcGaFk9PonoM=; b=DH/6XsUhj9lP2U12EDKJ/826D2
-	vVyIkzhhrPUw0CEwzQezhmva7xhcD1Iv5A3GVr9HxZiXjkGTftwygyfzLPDTjyyx0Z24nnxSu4qPP
-	c9MBFIw6zGG3h+vxBpAXXAPuhgb1MYxkS6x0zkXlGvLtubfLnY0n9+ArEEd3RK8WfG8WHWkR7/0EG
-	LD14R/pJObP+U8aFJYt3ndkxygZcyR33HPWLlk8Ntcwepkoe7gA6Y4cSG3DimLYKRJrNhoGMA7tt6
-	CdeBMLJp7gNSD6U4rMHllH5KA74RenaTKoPtOu4uDjbexWyFvOWccEIaXigskXci5vKwXDrXHFytq
-	PZkinoig==;
+	bh=KxPn98M1kjpbmt00PJyGnXMoQq0xWkJpA0J8qqMZF5c=; b=OfBpxeIckJ8RDKRdvw5+zeVgH4
+	ySYMwWQ2RnOwttuMzM6Wo6pze9+3B8XcHi6iXYD0dCvlMa9ZU0C0l5fIrDxDqIFxPkMYjIFkWRa0q
+	aQB8cXU+yxBui675Q6LfXCDas/YllKfZYiWxcj1wuiJz5BeD/Q37WHeDcHTXWpJkeS//S0Hi0BXyr
+	oc+eaXTkeC2fF5cTsSADsfrdmDWtwBvmM1uXIipt9/hoJ7EuqLa7s4lTqwPhpbWefJYvKZ90Vr8P5
+	fu+nkhfd2733lZeQyVkRuJwMlkE+Nd4ap8Pl4JBxz4bW3Wf4kuVU3PTnJV8b9Ftu05CYLrjyBtA2b
+	paYKtREQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZjcK-000000025YT-2Xgu;
-	Sat, 05 Dec 2026 06:51:32 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZl19-0000000293w-1uM2;
+	Sat, 05 Dec 2026 08:21:15 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZjcE-000000025VL-44Ln;
-	Sat, 05 Dec 2026 06:51:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69E6160A70;
-	Sat,  5 Dec 2026 06:51:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796453486;
-	b=Bkiw1T0w6fK0ZzpS7oXab7pYI6DsajbCstzv1O8dT/5XTWOo9YrDPJmQjTyysNP5HCNU
-	 oJHhwa/Vv+z5e2PjC9ohwj8jgE+JfJP3RIVAtP/qrnFYhlbcgFRwCs7STf446pGfxpctV
-	 8QhMv3u25O74ImDKEAzzcT9MuY5t6xgvxNU/Nl0ncFLMWsGQPK4HmRAR+jwzxqXX6pRlp
-	 iH0qZa0q+vBBY8JOxn8ctxePFSSQlydXUje39qL+P4Sv24ybZVmoqd7z+skisJSM69NYh
-	 t+30xSEAym9inltcrBhro/bKIKdcnVUokPFURKpsYt1+yKwMcLuCreVfcQHlHG/WBvA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796453486;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DStHvsdFhMhwJFitkhrh4rF6svz2i0ZcCqhQSS2YCqI=;
-	b=tSU5POfjYMWrcIJ4LjtsFpuP7KW90ZvTiNgfhMC60vKvzYzkkmEew7RcdtccraOAaQKJ
-	 lFk9LlwltAZJ3OToZpy3McnT5+GU/Ade4gwAQxGax5nlG/OANL9FE/p0ZqXxw8B1K8A/9
-	 MZVcGaU7ooLzu17C7mxvSRB0dDI3kOLYMgXW/lJoBAZoOzpAr5X45JincEVBAvlQ5bBwF
-	 wcVeuJAgzjdc3EiMKQNTeFzSjSnHkp9lJwrIxWVu+LSL8K82UDQCDYNAf08DcuAppd0WJ
-	 VKibl9ETOCxnSWmaqio4oyLCJgvFlKFGGsDe1EsLj3zXYtimVA2TUAk65ZQiHDzAOBw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 919DC1F00A07;
-	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453486;
-	bh=DStHvsdFhMhwJFitkhrh4rF6svz2i0ZcCqhQSS2YCqI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Wah3Xr4uRB+0lo5N/nXq5P68ZVtqdCTxdg3wmmmVYihJaGyi912NNWrGG7fAQ5LOi
-	 /YArItDL7PACdg+3ClotrD2ONHpcAnX86bgh8q97MBETwFU8D6NEaE5y+HvD6zwToq
-	 a9AdOozgECKvY3yeZt/BJ0C0GrSO9ulnMyoUZ0qTZyZdzDGT+2Ah7g+UN98N9wp3By
-	 mWLVExRpheRw+2EykuWlAIW8rOBl6bbMBKy3Kj9lkiz47jqrOgKsR1tLQrCv8sYYEZ
-	 /bgDHcGsWHtY1/bVSNthbLcJDV5vOxt30hqCi9F/A/f/fC6UtdtKCNX/gCq98/BN3X
-	 R8t3oego9/Hyg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24F07501C6;
-	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v6 0/2] media: verisilicon: Fix VDPU2 decoder error
- handling
-Date: Sat, 05 Dec 2026 06:51:23 +0000
-Message-Id: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
+	id 1xZl16-0000000291z-0Qfm
+	for linux-rockchip@lists.infradead.org;
+	Sat, 05 Dec 2026 08:21:13 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-385d8a00598so2398100eec.1
+        for <linux-rockchip@lists.infradead.org>; Sat, 05 Dec 2026 00:21:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458870; x=1797063670; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5aQn4q+qEl8OSFNdwXpp6JKbQzpZUX2VQxcyQRcOzqY=;
+        b=DF7u61hpjJDguT24WXdiGoH3ObSRfEbEw12F4D+btGssMZDUKuIki/JrNmzB48Mcjv
+         5CfhivROUFok5tY0g4GIIJEGfbCz7FYWycIMnu0VrqR6m5Y0s/ETc7i3yb2gnScmvnUX
+         mqSrk3lNOsrNQqQik58ZfPFR3GwlFrtzBU4xEosmmcS+rdbQIW8EG5i26TF+OPWWIyqR
+         Uf/kDEo3amac1yM4Rv7iN/LS+WiEUZyk5PlGZNFbTRAuqLzWUMFcET6M8ZIRpZrsrl/H
+         4wLahoca/pmoUWufg1LiWocv8jNH/s+uNTtlriZ3VLvosK3aE3LQh4nOvy/RVf7cyLnB
+         H//w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458870; x=1797063670;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5aQn4q+qEl8OSFNdwXpp6JKbQzpZUX2VQxcyQRcOzqY=;
+        b=JLtn0IAq7YIax+rFlOfijrU3dhPgGJcoZ5V+sMj95RU43J7G6JWsq2Foxx5uyYJWJf
+         UbPt1quFBSNQN6ZxcX6VRUJM2wGBlOaxUxYAUJxdP+aTLS+7FGIV/rSNpn/IKXxQwWFv
+         RfW64PxvARDcmscJoDU9bWgmkL4YyuE7aJrOIFQD6JjTcAG8sfl9/1nZy+5fjRZ9QVty
+         KJtzwXsGCNL7z4wnAhREuR30jyhV7VXxkdf67Zb7PWWeB8J4Lix8vMYg1f0Dvsm0tZfe
+         Gu4A/MQZ+SEASrAv/J+TNdbQyjHEq89X0Yvie37oJXjG3T3PeV5YtZjw9TrVgoVLmwPH
+         c1+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGDM3s265mFjEfgNBL0Kw1RHaxUAdJyzPo88eDCeK8JzEMBO2Yw2IebFoqxaQEdorBSJpFsWY9GNAxJlVHGAA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtf53tMYos02oW4tDeNjIzEUjLysXOOaXhRS6QgQW/085Sb1ri
+	zX6zhO1HsGyjVqBjQM5eML+/TqSvwwEeOTkC6MQTVxBx9m7TVpZmgbr3
+X-Gm-Gg: AZFdTZeRbBM5zsdNXWEEyC31umdRh/E8zEiduK1b6g0RJWaXflgI6Sk/gMMYiFHMdFo
+	UveKb/yzKLr6V+Xd7O5P5xZ+LIvVUZe78xfKY0AzskMC249ig/DQwFziHv5NSaaqudDQxMzlPR7
+	Q7dUv9duTBwPlhXaUzsr1h62vpdAaAN7R4WiqwqeKPX0GWirCMJxbaKQQVmCUGZNLP1f9XKrEoT
+	EBGFjBnhCIrjqDewKO/5zaV25latHdTmt3/+uLsv69pWZdlN+P9p74I79/rye/QakzPt9+ILo61
+	e51fzo0Guo6xaIuyh1SM+IG8rugcUSyfp+OyXZMVVBuJU6b/ZeDNz1LYDkFj1Ws30Z4ikwHQ+Y5
+	B/fKMjT6gZAkFSIexPQuHCOxA/HevkStMlVOdjKODJpVebbAsolh/6cNJewur6DbglAVuaqV+A+
+	engggo3dGVW4GDNRgH99xbGrk7V2ZLlXESFRIzJhPF9yEzeu6nY7n3d3NvRA7iOqfjQuIBrv8pv
+	VBU/n7abs+n/uaKFmSd2BNhFjuu3m6WMlwEHLF62/H22bSBomx1xzF7AKSXpjXD4lwrOsVbd/2e
+	dX5vGYa7esi8o+1s8vOt2xm+kkO1+uw/lgkuev5gBjeb9J4CFusd8Ad6kejOkSOvXO4=
+X-Received: by 2002:a05:7301:5f8a:b0:387:4e3b:1f69 with SMTP id 5a478bee46e88-38752139c13mr5683608eec.14.1796458869570;
+        Sat, 05 Dec 2026 00:21:09 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm22511426eec.7.2026.12.05.00.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:21:09 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: rockchip: Skip PLL lock wait when GRF regmap is unavailable
+Date: Sat,  5 Dec 2026 00:21:07 -0800
+Message-Id: <20261205082107.2597142-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <sashiko-outbox-251172@kernel.org>
+References: <20261205064016.2525825-1-praneethb2002@gmail.com> <sashiko-outbox-251172@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XPy2rDMBAF0F8JWldBr5HlrvofpQs9RolKEwfJE
- S3B/x45IdTYm4ELc+4wN1IwJyzkfXcjGWsqaTi3oN92xB/t+YA0hZaJYEJzzoHWcLkKijlnLDh
- So43pGJO9tJI0dMkY0++j8PPrmcvVfaMf55Z545jKOOS/x8XK571Xeb8ur5wyGk20ikmnrbQfh
- 5NNP3s/nMhcXsWCC7bhonETFUYA1AFxzeWS8w2XjbNOOkBwIWi15mrJ9Yarxm0P4Lg3rn235vD
- PBVMbDo2jB8f6zrbplnyapjuGK1h7ugEAAA==
-X-Change-ID: 20261115-vdpu2-errreset-8688700393a3
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453484; l=2923;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=0h4MqftdtYBNSK78RD6wet/Iw2915Q28UyGTaL+oyiU=;
- b=vuJ6jbaEuEF3EOOTh277mM2bn9ox3NHgQrsZBXSTU2w9T/mfDPz5l1dVfrgb5F8Dm2X3xTupe
- kPOmhku/yKOCFMWorXVMfQE26c6BcpdH1OkSMwjWU3smZN0ZkjnMlEG
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_002112_138142_5683664C 
+X-CRM114-Status: UNSURE (   8.52  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,86 +105,32 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VDPU2 decoder reports failed decodes as done, and after an error
-its interrupt handler can finish a job while the decoder may still be
-active.
+On Sat, 05 Dec 2026 06:58:51 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can returning 0 immediately here let downstream consumers run on an
+> unlocked PLL?
 
-Tested on Orange Pi 5 (RK3588S, VPU121) with KASAN and lockdep: an
-MPEG-2 request with an all-zero payload, run twice, raised buffer
-empty; the handler reset the decoder, the request failed and the next
-one completed, with no IOMMU fault or timeout. 88 MPEG stream decodes
-are identical to the unpatched kernel. Two of the 88 are 16x16 and
-32x32, below the driver's 48x48 minimum: their output was garbage before
-and is unchanged, and every frame now returns an error. 1300 + 186 error
-interrupts, no
-reset timeout. H.264 MR8_BT_B 25/25 and VP8 61/61 pass, JVT-AVC_V1
-results are unchanged.
-Build-tested on media next. Buffer empty was hit with MPEG and H.264
-streams; VP8 never raised it. RK3399 and RK3568 untested.
+Yes. Please do not apply this version. Without the GRF there is no way
+to see the lock bit, so v2 does not let Linux gate these PLLs at all.
+It adds rk3066 PLL ops with only .recalc_rate and .is_enabled and uses
+them when the GRF is missing. The PLL then stays as the bootloader left
+it. I did not use a fixed delay, since I could not find a lock time to
+base it on.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
-
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Changes in v6:
-- Patch 2: soft-reset only if DEC_E is still set, the bit G2 also
-  tests; poll the reset bit every 1 us; log ASO errors; add Fixes
-  (Sashiko)
-- Link to v5: https://patch.msgid.link/20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com
-
-Changes in v5:
-- Patch 2: also reset and fail the job on buffer empty, dropping the
-  keep-job branch (v2) and the DEC_E read (v3): on buffer empty the core
-  does not reset itself and stays enabled waiting for stream a stateless
-  job cannot supply, so keeping the job leaves a running decoder that can
-  only end in a timeout (on RK3588 it read IOVA 0 into an IOMMU fault)
-- Rebased on media next
-- Link to v4: https://patch.msgid.link/20261126-vdpu2-errreset-v4-0-a955b1c8b119@gmail.com
-
-Changes in v4:
-- Patch 2: soft-reset the decoder after a bus, stream or ASO error
-  or a timeout, before finishing the job (Nicolas)
-- Rebased on media next
-- Link to v3: https://patch.msgid.link/20261121-vdpu2-errreset-v3-0-073b5e5bdd64@gmail.com
-
-Changes in v3:
-- Patch 2: read DEC_E before clearing the status, as G2 does (Sashiko)
-- Link to v2: https://patch.msgid.link/20261120-vdpu2-errreset-v2-0-8f4ef55e6dee@gmail.com
-
-Changes in v2:
-- Patch 2: no reset after an error; handle the interrupt like the G2
-  handler instead (Nicolas)
-- Link to v1: https://patch.msgid.link/20261119-vdpu2-errreset-v1-0-f8fa403b6a3a@gmail.com
-
----
-Arun Iyengar (2):
-      media: verisilicon: Don't report VDPU2 decoder errors as success
-      media: verisilicon: Reset the VDPU2 decoder after an error
-
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 39 ++++++++++++++++++++--
- 1 file changed, 36 insertions(+), 3 deletions(-)
----
-base-commit: d99d0a5a82f54a169b45b81a5da8a0985008a205
-change-id: 20261115-vdpu2-errreset-8688700393a3
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+v2 also fixes the comment above rockchip_pll_wait_lock(), cites
+9be83448951a in Fixes, names rockchip_rk3066_pll_enable() and says that
+rockchip,grf is optional in the bindings.
 
 _______________________________________________
 Linux-rockchip mailing list
