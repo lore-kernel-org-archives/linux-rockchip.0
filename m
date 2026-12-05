@@ -2,87 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C269606A333
-	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 21:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84EB606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 21:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uxYrBkbi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/CgUtAD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=of9SGKrh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbw11c8Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=00L4EVI1R+g4PRUgNwzGVfRWXxPF9CA3RXE2r/wZbwY=; b=uxYrBkbi5A9DLMh2mn38y7OSD3
-	driMfjTCnQ6/UJESXwEoZSik5tjhDJ+3d3Vn8ToUCbVPU3cODVKQdxKMa+2XdFhfR9uERvRElgikU
-	3G0OPgKC02R1Q44iyqoASFbPsx1Ig7d+ozttKxlQwg8iUGU/EH+CcG797i1pfu7dt2Fjz6dQ+p8MZ
-	UxFD62xJdTn9XyCgpFsiVOktM9R8bRvmZMRAeUP8yBd8HUeoNvjZW9CK/+mMuFs9Gke2YTKmPdlFd
-	ktTa+wC61hacp1KEpNSXMcKNFKkBBV+wtOjO7sovZhVbBw5jgGwK2fChTBjPYRNYuXA1ZO+cf5B07
-	jPSnL3tA==;
+	bh=/7woAhSi7FBTZ7D7RFGFwiUEsvS/XIgpzIafP8iiq78=; b=of9SGKrhr8qp+hzRF9LWR10o+k
+	YNtfnApYhK8dQTwgnHyY+7rBHh3irZFFAcVjJnjVUOnDcH8+0/nwoqWAuZR3pIWY7AM+tRS0u7xAU
+	KVswp2m23p5zQglq3Ol+5h4+bLe1eCIHJJifAQaQkgyRi1syojsAuYnNxDUyrzMTq7dEGbaNV/WfD
+	51CgiuDvK6WIS0GDxNtXzrOcjPOHVpG74i4hBJrt3FY09enG7U4kmprP1Fj+5fy7g6HJ5IkW5eYrp
+	Bl/lrP9WwOuBDdBkBKSvv5VNtjh0OvtkwqJaSd/G4DEoVu0ff2uTNHjRxk0cxu22QRKOIFPQeR4C/
+	GRmtBxFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxcY-00000002uee-38f6;
-	Sat, 05 Dec 2026 21:48:42 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxcV-00000002ucM-2N1R;
+	id 1xZxcV-00000002ucP-1YOp;
 	Sat, 05 Dec 2026 21:48:39 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZxcT-00000002ubX-3TjE;
+	Sat, 05 Dec 2026 21:48:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6D1A760E58;
-	Sat,  5 Dec 2026 21:48:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 32EB7418DB;
+	Sat,  5 Dec 2026 21:48:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796507318;
-	b=utl8GJj+79uy3L/PPEnObn0A4HHXINvvSrZTitiksSNBI70XNz7nnYKm9qM9+Dj9FVsw
-	 5Lpxzjgsz3IktQTCAqzQYB9fEDPb2jXA1vV1sFlXL3qrI1plwNs/nLtruhcwg2/p1dW7I
-	 TduFrrUhxwgc53r1Pv0NDUyZHUEEvyScjCIL/D/oo+tgVOhz89I08QpTbw49tdv34SdCZ
-	 fJyx4AAgKhtx65xwpuDGfhtjErTVVJAqUznVMGnYQ6guV0OO1yHqHktO69A5FRMEMKpHt
-	 erOMkyVdR5wxeZefzZSWarpjW/GJ1caouHbA7rbwk66LoUBFcMPptNCKLAnP4/zXLtg==
+	t=1796507317;
+	b=T2lN8vT3EzjgboOisexsyu+p7ZU0PGEWSnSKJqJO2acSsCMtdBT0OpGno3Z4DHULsKFq
+	 WC61t+pUtYL7xL34LUiMK9NMR/iZerWLIj9rQxUhY5VOirbrKIi5NjNMX8SsR/yDIi4U+
+	 KyR/EX7lhSHWTPiXw3ggGJCBHiS3r8XPFCxVamhq0XsSCckSIqH4CaX8VOO7vgz8bdazK
+	 cwI4csj/8fmsn/m7E2lPIt5PArvDihmjagcdNrVNewC4JQpWZCNMy2eZnbX9xq7hMaqIE
+	 qMUQjvGtpZ8x8BqRR8/qC2mnPKgUChTe3OA+pyDsMrAEjUmABIgFfxuS6SXDRW9Qsxg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796507318;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WnsxW1NoMcjymIN02FFp0qv6nvNGpO0e65ia5hODrF8=;
-	b=r2u7N74pFu78+qXZL0+Oi6jhLzmXmLwifAO926s4gGMhcISHYfo1Ilj5Vct84SX2nahE
-	 93KaCJF2V7TZGF6Bh3O1t+heeKTDJ2ykHn1d0V7At2mRS4JJDJw5RsGQVUM9dqmw/EX7Q
-	 T/AR8eDA89K2mWsfPrVE9Ef6q0UCzYgVA4HNhHVuwO7NOZAsXlCemUYf/JcGH3MY3P0rt
-	 T5LDOvm4O+OT1mS5oJOb0aQlsmvn/wWSHsRSQogn91o47q2qKzxzIGRGZpQUjcOrrvBm5
-	 yQhPko7dHA44nY/YKuiFozYEgCRIw3UULJz8VT2nAs1+bxy8Q3tjyNeKOcNyhfyLO1w==
+	c=relaxed/relaxed; t=1796507317;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WcHiidAQPgcpCgRMQ5Nrq+LpolHoss9hZG0QdvSgG9A=;
+	b=BgR7Rc9HBkonXnpx91Sfj7ZBlwrANyTRZv/wcN5/1hmLfZRurB9TJsoBuXlbSSQ+vWWu
+	 6aD7rU2P4iBOo/5AgVbhLdVJ7ac+lzSZX9F4pvHPLyNbVWC3eRxnuMRdKZo7BF4Z6qSqZ
+	 fxVFn8muIAaoyD796eHlnPzEyGqg18QU+G/85onfQqIVCPVmn/5lydRUyYa0VTyCBRACu
+	 FUPAAx85FSnK7OUP1JJbK1P5x8AlEY8JBN5T6H3TGXL91d6f1YGF4jw9Jl+Yx3vQgkBS8
+	 BOZyuYigJiyNQUMioTeXsQbfSUYOCJEJQYjgK8sY/O8XC6Wr/dsKDnl4TVMWj9J6Hfw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8BEBE1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 932AA1F00936;
 	Sat,  5 Dec 2026 21:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796507318;
-	bh=WnsxW1NoMcjymIN02FFp0qv6nvNGpO0e65ia5hODrF8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=j/CgUtADUm+eBmk26EcMhTcLk/TtKcZ5NB+rbAhADr+UyunpUseCrHeNDB7GddMr3
-	 QMPq0u+aRLjysYEDiOT1lvrx35VggqXyfdkqOIBXLbesFnOAHxozt1EguU4sUru0JE
-	 Qhoq8OAh29naiy6xHWebUXbLA2rLbm/Hy+wixj1cOBA5FALcgs4Slvb7VLnG3FJFXN
-	 fDOEyJCzHV/ZXj+9FLZgnf/M0nJOvyyY1DN0NocOPOdibZrf/J6MlL1VKWuLhyxn6T
-	 4p9Gg7u+I+xcmiFB0Ua60kpi0F2MfLIvf1CqfOuMMAiKZeiQ6i6wVHwy4mE7STBzDd
-	 V0d02Wn6AEo6Q==
+	s=k20260515; t=1796507317;
+	bh=WcHiidAQPgcpCgRMQ5Nrq+LpolHoss9hZG0QdvSgG9A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gbw11c8YYy/GFGxMUVEPIqSyqHpdR8H51xnRH4QT4G0ykbNEeHHcNtI9fIfOd1qAh
+	 zjBE/dK8xGS1BbGYHTMDOKu+oatsehcDOjS4bt+yMvuPh/2v4Kg+0WoJBcyD27CL1l
+	 XO6qGyF+yG3ELp55mYPrdzLtJHnKdTeFoSBCmtSu1JtYCZQi4DT3c593LWpOSzF47c
+	 93zLAE1QcuKYbTcgEtx+VifnGwLX6HWreHXLfCBBNNE9IirPGgKn0sFlA3U1m5qjqT
+	 dqvs/WYnM3flegxCGcx+SgANqBMsdYLAXS35Hequ+XrET5yQRMzy1MTmHHnmipIr18
+	 eKn11CTdCx5fw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E0248504C3;
-	Sat,  5 Dec 2026 21:48:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1F40E504C2;
+	Sat,  5 Dec 2026 21:48:36 +0000 (UTC)
 From: Sylvain LE FLOCH via B4 Relay <devnull+vantom.protonmail.ch@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: rockchip: NanoPi Zero2: enable PCIe, fix
- the microSD sample phase
-Date: Sat, 05 Dec 2026 22:45:33 +0100
-Message-Id: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
+Date: Sat, 05 Dec 2026 22:45:34 +0100
+Subject: [PATCH 1/2] arm64: dts: rockchip: Enable PCIe for the M.2 slot on
+ NanoPi Zero2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNT3arUonwj3ZSSYl3DpBTLtFTLpCTjpFQloPqCotS0zAqwWdGxEH5
- xaVJWanIJyACl2loAxoYgRm0AAAA=
-X-Change-ID: 20261205-zero2-dts-1bd9fe9bb3be
+Message-Id: <20261205-zero2-dts-v1-1-eb08c4eb5ab3@protonmail.ch>
+References: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
+In-Reply-To: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
  Jonas Karlman <jonas@kwiboo.se>
@@ -90,11 +88,11 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Sylvain LE FLOCH <vantom@protonmail.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796507315; l=1759;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796507315; l=1592;
  i=vantom@protonmail.ch; s=20261205; h=from:subject:message-id;
- bh=41DmCkEg3NkK/K+W+hCXRae/Ig0ypZ1SI4vSDOxuUV8=;
- b=7DWeXn/XtZPZQ7SFHs1z4GF4y+Qltlymz+eT6PMgmpoC5OqwPMEZXMDRaF3hdpCXORW0hB77O
- /P5Yc92lmvvA4NOrPlA5mVBghKXh8BZBTimHBOl3HK0khy9YeR1Pt7L
+ bh=K6J8fs9x+pIe7kRyTz5GwPQlQsbxH1SMGSKMVrKy2Cw=;
+ b=4ondFVEHYvFBKQrmy3F41ZVEZbJcpbQ250RH5A+6k2dGTaTAGkwklSskv4KXAKe3cDqPzJuF7
+ 1qoHmSV8Dg3B27sJuK9h2P//Lfcr3qk0VPdow+GYacDBUjAKrrPlREK
 X-Developer-Key: i=vantom@protonmail.ch; a=ed25519;
  pk=ORBr5XNfveJmgl+kBwhJe88MWmutg2SXHQM+1fWxdMk=
 X-Endpoint-Received: by B4 Relay for vantom@protonmail.ch/20261205 with
@@ -113,52 +111,66 @@ Reply-To: vantom@protonmail.ch
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two independent changes to the NanoPi Zero2's device tree. Both go in
-rk3528-nanopi-zero2.dts rather than the shared rk3528-nanopi.dtsi: the
-M.2 slot is the Zero2's own, and the sample phase depends on how the
-board routes the microSD lines.
+From: Sylvain LE FLOCH <vantom@protonmail.ch>
 
-Patch 1 enables the PCIe controller for the M.2 Key-E slot.
+The NanoPi Zero2 has an M.2 Key-E 2230 slot for Wi-Fi/Bluetooth cards,
+wired to the RK3528's PCIe 2.1 x1 controller through the combo PHY, on
+the PCIe pins of mux 1: CLKREQ# GPIO1_A0, WAKE# GPIO1_A1 and PERST#
+GPIO1_A2.
 
-Patch 2 sets the microSD's default sample phase to 270 degrees. When
-tuning finds that every phase works, dw_mmc-rockchip falls back to the
-default, 90 degrees from rk3528.dtsi, and at that phase reads fail on
-this board.
+Enable the combo PHY and the PCIe controller with the pciem1_pins group,
+PERST# driven as a GPIO, and the slot powered from vcc_3v3, as on the
+Radxa E20C, which uses the same pins.
 
-Testing: two boards (RK3528A, 2 GB), one booting from microSD with an
-empty M.2 slot, the other with an eMMC module and an RTL8822CE Wi-Fi
-card in the slot, and two microSD cards (SanDisk Extreme and Samsung
-EVO Plus, 32 GB). The tests ran on Linux 7.3.7 with the same nodes,
-before the common NanoPi parts were split out. On for-next, the series
-builds and passes CHECK_DTBS without a warning.
+Tested on two boards: with an empty slot, the controller probes and
+reports that no device is found; with a Realtek RTL8822CE card, the link
+comes up at 2.5 GT/s x1, the card's limit, and rtw88_8822ce brings up
+its Wi-Fi.
 
-These patches were prepared with an AI coding assistant (Claude Code).
-It read FriendlyElec's vendor device tree and the upstream device trees
-of other RK3528 boards to find the PCIe pins, wrote the changes and
-their descriptions, and wrote the diagnostic image that ran the read
-tests. I ran the tests on my boards and reviewed the patches.
-
+Signed-off-by: Sylvain LE FLOCH <vantom@protonmail.ch>
 ---
-Sylvain LE FLOCH (2):
-      arm64: dts: rockchip: Enable PCIe for the M.2 slot on NanoPi Zero2
-      arm64: dts: rockchip: Fix the microSD's default sample phase on NanoPi Zero2
+ arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
- arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
----
-base-commit: ef6427a0fcc86af4f434bc92b9d01fdc5c094e5c
-change-id: 20261205-zero2-dts-1bd9fe9bb3be
+diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
+index 05ae03622e85..2e43f1f4c2f3 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
+@@ -45,12 +45,24 @@ usb2_host_5v: regulator-5v0-usb2-host {
+ 	};
+ };
+ 
++&combphy {
++	status = "okay";
++};
++
+ &led1 {
+ 	default-state = "on";
+ 	function = LED_FUNCTION_STATUS;
+ 	linux,default-trigger = "default-on";
+ };
+ 
++&pcie {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pciem1_pins>;
++	reset-gpios = <&gpio1 RK_PA2 GPIO_ACTIVE_HIGH>;
++	vpcie3v3-supply = <&vcc_3v3>;
++	status = "okay";
++};
++
+ &pinctrl {
+ 	usb {
+ 		usb20_host1_pwren: usb20-host1-pwren {
 
-Best regards,
---  
-Sylvain LE FLOCH <vantom@protonmail.ch>
+-- 
+2.53.0
 
 
 
