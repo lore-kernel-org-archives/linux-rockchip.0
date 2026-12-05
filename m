@@ -2,73 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92EDA606A32F
-	for <linux-rockchip@archiver.kernel.org>; Fri,  4 Dec 2026 23:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56489606A330
+	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 02:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JYDiMfrr;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gttHO4oL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJ+n7tyt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h56TofR5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cz+/Osh674eBkn39EYNTU7YDyTyC/fQBEkPRESsKS5o=; b=JYDiMfrrTRVYybFbk+cD5eDjhw
-	5UkUat3uW5Nk8DoWlxDFvesUeET2GkgiAwP2ozmQ7Rs4iUO4nhr3/GTrpZBIpeUDFITDol25VIC8v
-	TF30TX8xvCf2eBFBHEx63IkNTiYigoJ5lzt6eGxWDH89NKQ7OXMJKSvztn9SC4f9M5QiBFWa9wPca
-	fd92rbHAxP1YswP4WrtsVcwknROyzeHX7u1Ma3PQr2cGgSHIzRJaxRKPZPkgGZT94Me0kjvhaWJ+4
-	Vh4TUgQ0Bvi1ckCaaVpGA+osM5Utbo+BD+LoUs6q/+oj++43SYBcBfckG8B418ceExieSt5ex1Xlo
-	QpQflxew==;
+	bh=+PGPbKaSFmgz852v6QONy6hDolWjWjAcgU0UjubmCBg=; b=yJ+n7tytgx14kEZTAudQ9u8K/I
+	yfwZbYW1wtRZ1jnV8awMhHKvyL6Gp+iZMmG33cpqHYU1pME8cvcXXauwz+KBPPKybYKZoYz+xf5V/
+	gTQkk96WW63n63r0hx5HJHwsr2s46q+tRZqvhl9SX8lgGpnYh1LhqqSGT5PMPQ9znxTn7rbQCG936
+	fn7i4Ic3s4GgMNlDpZMG0/KmJwu6LHFLZBEphQNRmL2vtxqHqaiLxkrQr+GFKcSkEah/BJrnex3xG
+	+B1dWQMGjC5iwK/aE0AciwTeDKwkp09TgErf6Ap6QHZWI+hMBn2HXXYM7hGr+QS04v0CiipyemNea
+	v9TIGrpA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZcHV-00000001ia6-1ORm;
-	Fri, 04 Dec 2026 23:01:33 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xZfNC-00000001tlp-1nsN;
+	Sat, 05 Dec 2026 02:19:38 +0000
+Received: from mail-m82234.xmail.ntesmail.com ([156.224.82.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZcHR-00000001iZ2-37B1;
-	Fri, 04 Dec 2026 23:01:31 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796425280; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Jm7mDuzZTi/Sg5L5oePGrGtWP1lvlw2JspxOWv93U0ajp2PLnvs1FH/XYpk6cx9oz7pVImZarXZg0Rw0YsKT29fZpDb9WEDFfGDkllJ2TiPDordBOqAsRH/XcWADir32E0Q+gvAoQq+wzIHPd6nC0lLKT5oCp1O5U82HP+uRgxo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796425280; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; 
-	b=P2B07g6SAUFSyTGJJ/q+BNIxWFhRqPmWD6WVGOq9L0cyPJS6D0OagOJdYrTfHxsztxDaoL6H/Ll01KYslxqjauMBFfJToJZALOQ1TBpECVE08y7oe+ODA+lsZiIkaBDn8B1B5CltRAKrBXaYVFSU0Htj7nfNqsY+TkpF3YAtYVM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=gttHO4oLzxs0pRBWh9BlhG5gJZd4M2zaRLUxDRU7Dj3/XegCh4gKEk7351xjd2HVorTx7sHpCl9mDMV8o32o6amFxN/nt07FWGoZFao/0tQBaLF6LU5NcJc4bSb0FJZGs75brmLj9n7A0pILDIevzF2OAwiRTimzTHhGR3+tYE0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796425277650312.83747197888715;
-	Fri, 4 Dec 2026 15:01:17 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 5E5AD18205D; Sat, 05 Dec 2026 00:01:12 +0100 (CET)
-Date: Sat, 5 Dec 2026 00:01:12 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Jason Yang <jason98166@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Guochun Huang <hero.huang@rock-chips.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Michael Riesch <michael.riesch@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
- receiver
-Message-ID: <axNDWigNGkmijrtu@venus>
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+	id 1xZfN1-00000001tjz-3OzC;
+	Sat, 05 Dec 2026 02:19:33 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fce62210;
+	Sat, 5 Dec 2026 10:19:09 +0800 (GMT+08:00)
+Message-ID: <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
+Date: Sat, 5 Dec 2026 10:19:07 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.417.51
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Robin Murphy <robin.murphy@arm.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+ <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+X-HM-Tid: 0aa243ff87ec03a7kunmba5229301f6d88
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkwZVkkfTRlMGUpJSU9JTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=h56TofR5Z8QAWLPISpQQeZGGMmPekI2RnJykBkFRyg/NJwBCO01h62iTtLV+bBzfWC5yxWgNY7Bm4HZG65FNwTYorR7YSbVS9v4v7fF372bkzaafe2CB+LoQKx99fOs31AN9K7kHq1H/IXqk+T2vSDgAaAADBt0CV9bFSZbK19E=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_150129_872804_5B5CFDE4 
-X-CRM114-Status: GOOD (  48.43  )
+X-CRM114-CacheID: sfid-20261204_181931_323595_9A3A8958 
+X-CRM114-Status: GOOD (  19.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,299 +80,93 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============5575937792823700358=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---===============5575937792823700358==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="a4qqh3ragpqzh5la"
-Content-Disposition: inline
-
-
---a4qqh3ragpqzh5la
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
- receiver
-MIME-Version: 1.0
-
 Hi,
 
-On Fri, Dec 04, 2026 at 11:18:50AM +0800, Jason Yang wrote:
-> The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
-> for DSI and a receiver for CSI-2. Both can be used at the same time.
->=20
-> Mainline only supports the transmitter and models the block as a single
-> struct phy. The PHY core refcounts power_on() per struct phy, so the
-> receiver cannot be powered independently of it, and the single
-> devicetree cell selects the mode, so the provider cannot tell which of
-> the two a consumer refers to.
->=20
-> This series registers a struct phy for the PHY transmitter and one for
-> the PHY receiver, and implements the D-PHY receiver. As suggested in
-> the v5 review, the single cell of the binding now selects the PHY
-> transmitter or the PHY receiver. The cell values are the new generic
-> PHY_DIRECTION_TX and PHY_DIRECTION_RX constants. The PHY transmitter
-> and the PHY receiver cannot run in different modes. A phy-type property
-> of the PHY node therefore sets the mode of the whole block, D-PHY by
-> default.
->=20
->   1/10  adds PHY_DIRECTION_TX and PHY_DIRECTION_RX to the generic header
->   2/10  changes the single cell of the rockchip,rk3588-mipi-dcphy binding
->         to select PHY_DIRECTION_TX or PHY_DIRECTION_RX, adds phy-type for
->         the mode of the whole block, and keeps PHY_TYPE_DPHY and
->         PHY_TYPE_CPHY as deprecated values
->   3/10  unwinds the PHY transmitter power-on when the PLL fails to lock
->   4/10  always writes the rate-dependent registers of the PHY transmitter
->   5/10  moves the block-level setup (APB reset, BIAS) to runtime resume
->   6/10  explicitly requests exclusive reset controls (no functional chang=
-e)
->   7/10  names the transmitter helpers and ops (no functional change)
->   8/10  takes the PHY mode from phy-type and the PHY from the cell, and
->         keeps the deprecated cell values on the PHY transmitter
->   9/10  registers the receiver's struct phy, takes PHY_DIRECTION_RX in
->         of_xlate() and implements the D-PHY receiver bring-up
->   10/10 adds the MIPI CSI-2 receiver nodes on RK3588 and connects them
->         to VICAP
->=20
-> 10/10 has to wait for 1/10 to 9/10. It uses PHY_DIRECTION_RX from 1/10,
-> and the csi nodes need a PHY driver with receiver support.
->=20
-> Compatibility
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> In 2/10 and 8/10, the old cell values PHY_TYPE_DPHY and PHY_TYPE_CPHY
-> remain valid as deprecated values. They select the PHY transmitter, so
-> existing DTs keep working on a newer kernel.
->=20
-> New DTs following 1/10 and 2/10 are an ABI break on an older kernel. The
-> older kernel ignores phy-type and takes any cell value as the mode of
-> the block. A DSI node with PHY_DIRECTION_TX therefore gets no display,
-> and a CSI-2 node with PHY_DIRECTION_RX gets no camera.
->=20
-> In 10/10, the dsi nodes keep PHY_TYPE_DPHY, which older and newer kernels
-> both accept. With the csi nodes disabled, the display therefore keeps
-> working on either kernel.
->=20
-> The csi nodes in 10/10 have no older value to keep and have to use
-> PHY_DIRECTION_RX. Enabling csi0 or csi1 therefore needs a PHY driver
-> with receiver support. Since v7.0, a CSI-2 host driver probes the csi
-> nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
-> that drives the display. The camera gets no frames, and the display can
-> stop working as well.
->=20
-> Testing
-> =3D=3D=3D=3D=3D=3D=3D
->=20
-> Tested on an RK3588 board, with a DSI panel and an IMX219 camera on
-> DCPHY0, and an LVDS panel behind a DSI-to-LVDS bridge on DCPHY1.
->=20
->   - The PHY transmitter and the PHY receiver run at the same time: with
->     9/10 and 10/10, both panels light from boot, and the camera stream is
->     shown live on the DCPHY0 panel.
->   - The two can be powered independently: the DCPHY0 panel is turned
->     off and back on during a 1200-frame capture, and the capture
->     completes.
->   - The PHY receiver does not need the PHY transmitter: with dsi0
->     disabled, the camera alone brings the block up and streams, which
->     relies on 5/10 moving the block-level setup to runtime resume.
->   - Existing device trees keep working: with a single PHY_TYPE_DPHY
->     cell in dsi0 as before this series, the DCPHY0 panel lights.
->   - The DT of 10/10 keeps the display working on an older kernel: with
->     the csi nodes disabled and without this series, both panels light.
->   - The new cell works for the PHY transmitter: with PHY_DIRECTION_TX
->     in dsi0, with and without phy-type =3D <PHY_TYPE_DPHY>, the DCPHY0
->     panel lights.
->=20
-> No WARNING, underflow, "Internal error" or Oops in dmesg in any of
-> these.
->=20
-> Not covered: the receiver of DCPHY1 (tested by Quentin Schulz on v6),
-> the 3- and 4-lane receiver paths, and RK3576. 3/10 and 4/10 fix states
-> found by reading the code. Those states were not reproduced on
-> hardware.
+On 12/5/2026 1:14 AM, Robin Murphy wrote:
+> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+>> Hi Robin,
+>>
+>> On 2026-12-04 12:00, Robin Murphy wrote:
+>>> If you reach the point of creating private abstractions of entire
+>>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>>> think "Why aren't other drivers doing this?"
+>>
+>> Thank you. That was blunt, and it was right. I went and looked: no
+>> driver outside drivers/iommu walks the reserved regions the way my
+>> patch does.
+> 
+> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
+> 
+>> I am withdrawing the series.
+>>
+>> The driver already does the standard takeover. I think the real gap
+>> is smaller: the VOP2 is not stopped before it is attached to the
+>> IOMMU domain, while the older VOP driver resets itself first. I will
+>> look at that instead, and only send something if it removes the
+>> faults on my board.
+> 
+> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
+> 
+> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
+>
 
-Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # RK3588 EVB1
+Yes, this depends largely on what we are trying to achieve. 
 
-That's DCPHY0 with IMX415 (4 lane mode) with the DCPHY0 also driving
-a DSI panel in parallel.
+If we merely want to eliminate the IOMMU warnings, then resetting the
+hardware before attach, or stopping the DMA, would easily accomplish that.
 
-Greetings,
+But if we want the display to remain completely continuous throughout the
+entire boot process and to transition smoothly from IOMMU disabled to
+IOMMU enabled, then it may require more effort.
 
--- Sebastian
+I saw some interesting examples:
 
-> This series was prepared with Claude through Claude Code:
->=20
->   - It checked the driver against the vendor driver and the TRM.
->   - It drafted the code. I reviewed and reworked it before committing it
->     to my tree.
->   - It checked the wording and spelling of the commit messages and this
->     cover letter.
->   - After I ran the basic pipeline tests, it generated more test cases
->     and ran them on my board.
->=20
-> ---
-> Changes in v9:
-> - New 6/10: use devm_reset_control_get_exclusive() for all four reset
->   controls instead of devm_reset_control_get(). (Philipp)
-> - Keep the Reviewed-by tags on 7/10 and 9/10, as the changes there only
->   follow the getter change of 6/10.
-> - Link to v8: https://patch.msgid.link/20261127-dcphy-rx-v1-v8-0-9ddfef99=
-221d@gmail.com
->=20
-> Changes in v8:
-> - 1/9 and 2/9: drop the Tested-by tag. (Krzysztof)
-> - Link to v7: https://patch.msgid.link/20261118-dcphy-rx-v1-v7-0-8de1adac=
-3a74@gmail.com
->=20
-> Changes in v7:
-> - Collect the Reviewed-by and Tested-by tags. Keep them on 6/9 and 8/9,
->   as the changes there only rename and move fields as Michael suggested.
-> - 6/9: also give the PLL helpers the tx_ prefix, and move the master
->   reset and the PLL state, which only the transmitter uses, into
->   struct samsung_mipi_phy. (Michael)
-> - 8/9: put the receiver-only and the transmitter-only fields of struct
->   samsung_mipi_phy in a union, and move the slave reset there as well.
->   (Michael)
-> - 8/9: use a single space before =3D in the receiver's phy_ops. (Michael)
-> - 9/9: restrict the commit message to what the patch does and how it
->   affects an older kernel. (Michael)
-> - Thanks to Quentin Schulz for testing v6 and for pointing out that the
->   U-Boot SPLL fix is merged.
-> - Test with mainline U-Boot v2027.01-rc2 and drop the note about the
->   SPLL fix.
-> - Link to v6: https://patch.msgid.link/20261110-dcphy-rx-v1-v6-0-d681ba20=
-b36a@gmail.com
->=20
-> Changes in v6:
-> - Rebase onto phy/next (v7.4-rc1).
-> - Collect the Reviewed-by tags on 1/9 and 6/9.
-> - 2/9: move the mode from the first cell to a phy-type property.
->   (Michael, Heiko, Rob)
-> - New 3/9: power_on relied on the APB reset, which 5/9 moves to
->   runtime resume, to clean up after a PLL lock failure. (Sashiko)
-> - New 4/9: power_on also relied on that reset to clear the
->   rate-dependent registers, found while checking power_on for 3/9.
-> - 5/9: keep BIAS_CON4 with the other BIAS writes. (Michael)
-> - New 7/9: support the new phy-type and direction binding of 2/9.
-> - 8/9: merge v5's 5/8 and 6/8. (Michael)
-> - 8/9: trim the comments and name the magic numbers.
-> - Drop v5's 7/8: the dsi nodes keep PHY_TYPE_DPHY. (Michael, Krzysztof)
-> - 9/9: use a single PHY_DIRECTION_RX cell in the csi nodes.
-> - Describe the ABI break of new DTs in 2/9, 9/9 and the cover letter.
->   (Rob, Krzysztof)
-> - Drop the Assisted-by tags.
-> - Link to v5: https://patch.msgid.link/20261016-dcphy-rx-v1-v5-0-e63b49ea=
-be2d@gmail.com
->=20
-> Changes in v5:
-> - Rebase onto phy/next. The runtime PM fix this series applied on top
->   of is now commit 261e84f9278f ("phy: rockchip-samsung-dcphy: Enable
->   runtime PM at PHY core level"), so it is no longer carried here.
-> - 1/8: use PHY_DIRECTION_TX and PHY_DIRECTION_RX instead of
->   PHY_TYPE_DSI and PHY_TYPE_CSI. (Michael)
-> - 2/8: use PHY_DIRECTION_* for the second cell and rewrite the
->   description.
-> - Drop v4's 5/7: it has no benefit over the switch, and it moved a
->   DC-PHY shared function into a D-PHY helper. (Michael)
-> - 5/8: rename protocol to direction in of_xlate() to follow 1/8.
-> - 6/8: use a switch in the receiver's power_on() and power_off(), as
->   the transmitter does.
-> - New patches 7/8 and 8/8: switch the RK3588 DC-PHYs to two cells and
->   add the MIPI CSI-2 receiver nodes.
-> - Link to v4: https://lore.kernel.org/r/20260821-dcphy-rx-v1-v4-0-f179763=
-4233d@gmail.com
->=20
-> Changes in v4:
-> - Put the second cell back: the first cell selects the mode, the
->   second the transmitter or the receiver.
-> - Drop the private use count and mutex; the runtime PM usage count
->   does the same job.
-> - New patch 3/7: move the block-level setup to runtime resume.
-> - Split v3's 3/5 into 4/7 and 5/7.
-> - of_xlate() rejects a mix of D-PHY and C-PHY consumers.
-> - The runtime PM probe-order fix is now a separate patch [1] that this
->   series applies on top of.
-> - Bryan O'Donoghue's Reviewed-by from v2 is not carried over; that
->   patch was rewritten.
-> - Link to v3: https://lore.kernel.org/r/20260810-dcphy-rx-v1-v3-0-a2d25c2=
-9adfc@gmail.com
->=20
-> ---
-> Jason Yang (10):
->       dt-bindings: phy: Add PHY_DIRECTION_TX/RX definitions
->       dt-bindings: phy: rockchip,rk3588-mipi-dcphy: Select TX or RX, add =
-phy-type
->       phy: rockchip-samsung-dcphy: Unwind power-on on PLL lock failure
->       phy: rockchip-samsung-dcphy: Always write the rate-dependent regist=
-ers
->       phy: rockchip-samsung-dcphy: Move block-level setup to runtime resu=
-me
->       phy: rockchip-samsung-dcphy: Explicitly request exclusive reset con=
-trols
->       phy: rockchip-samsung-dcphy: Name the transmitter helpers and ops
->       phy: rockchip-samsung-dcphy: Support the new phy-type and direction=
- binding
->       phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
->       arm64: dts: rockchip: add the dcphy mipi csi-2 receiver nodes to rk=
-3588
->=20
->  .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml   |  18 +-
->  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  68 +++
->  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c  | 663 +++++++++++++++=
-++----
->  include/dt-bindings/phy/phy.h                      |   3 +
->  4 files changed, 636 insertions(+), 116 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20260721-dcphy-rx-v1-9af57f3edfd9
->=20
-> Best regards,
-> -- =20
-> Jason Yang <jason98166@gmail.com>
->=20
+- Exynos uses a default domain. 
+- Msm mdp4/mdp5 disable display before attaching IOMMU.
+- i915 wraps the reserved region as a GEM object (DRM framebuffer)
+  and displays it.
 
---a4qqh3ragpqzh5la
-Content-Type: application/pgp-signature; name="signature.asc"
+If we adopt an i915-style takeover, perhaps we need to do the following:
 
------BEGIN PGP SIGNATURE-----
+{
+  rockchip_gem_alloc_object() /* alloc object */
+  drm_mm_reserve_node() /* optional? reserve old iova */
+  iommu_map_sgtable() /* map old iova to new GEM */
+  /* copy old fb data to new GEM */
+}
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsTRjQACgkQ2O7X88g7
-+ppBahAAoTvFw3NQeJSMT70vY17GfMK1XbvHQSE3V7XpATcLdgySRXB6tbLzBYku
-bqARSk3zv/B7wT8Ekr30YKpHHg3CBkeThS2KRQDZxJDlVy4laVuSV21ccEegNGi/
-ASAnyaFIraN+KCHzduKM8qbpvGVqnzCbRCrYui6bs2PxB3kxejp1FPNYIpSWI0YW
-N62W6NDV2T3OGDnGxWAzdXkYeHPYE4xCj+D7tvlliJeIb27y4uST+iIsGQQkPH3P
-vJ9+uVaTgUCN3gHqEV6FV7nmVjAxw8mPpgn2bb5hLhB3HD8BPVFhzmmrpsspysYA
-rXJGlufTcyZ7uH6kFzOJbGJhdfZ6PyLT+l+z1wpeR0yzsaha+94Wo0C+arYLhHq1
-w7A43boL65fSNgclES8OiCjFkSzxmo0A9dtHCrE4wBEMe87SjrJQ+oe0T9R5K9ic
-lkeEv59BTD3prd+3S0VqWNRVBx50upspme1KBtmTSq85Fa3Uocxh0hlM/jLVR6My
-yoTzsKAILGGPEU9r/ruleDj0WQfwO5Hp4dJtJK25TLsBQXVwUEeLeWofXppPVcWS
-O9il/sVykwMtL0hbH1cE7hEpUuM38LpQi7TlB+0KMCLNm5SldptB46TEvHF/8orF
-MEOVxB30QkG3o7m3SmTFjf9pK9psUiTDaU3lGad0BSY5PJmF3cg=
-=pMQ/
------END PGP SIGNATURE-----
+/* Now iova is in private domain */
 
---a4qqh3ragpqzh5la--
+rockchip_drm_dma_attach_device() /* IOMMU take over! */
 
+/* after userspace take over */
+{
+  iommu_unmap();
+  drm_mm_remove_node();
+  drm_gem_object_put();
+}
 
---===============5575937792823700358==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+This looks more like something done in the DRM world. 
+Robin, what do you think of this? Thank you.
+
+> Cheers,
+> Robin.
+
+-- 
+Best, 
+Chaoyi
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============5575937792823700358==--
-
