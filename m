@@ -2,74 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56489606A330
-	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 02:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE83606A322
+	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 02:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJ+n7tyt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h56TofR5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VJ/oM5ze;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HSxCQ43d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+PGPbKaSFmgz852v6QONy6hDolWjWjAcgU0UjubmCBg=; b=yJ+n7tytgx14kEZTAudQ9u8K/I
-	yfwZbYW1wtRZ1jnV8awMhHKvyL6Gp+iZMmG33cpqHYU1pME8cvcXXauwz+KBPPKybYKZoYz+xf5V/
-	gTQkk96WW63n63r0hx5HJHwsr2s46q+tRZqvhl9SX8lgGpnYh1LhqqSGT5PMPQ9znxTn7rbQCG936
-	fn7i4Ic3s4GgMNlDpZMG0/KmJwu6LHFLZBEphQNRmL2vtxqHqaiLxkrQr+GFKcSkEah/BJrnex3xG
-	+B1dWQMGjC5iwK/aE0AciwTeDKwkp09TgErf6Ap6QHZWI+hMBn2HXXYM7hGr+QS04v0CiipyemNea
-	v9TIGrpA==;
+	bh=bx/Nvkh/n4yFQaE/sPwIU/VJOiIeukHmc/ie/NzAxBA=; b=VJ/oM5ze7T5541t6ouHZj0rj99
+	fNz0VZl8FZv2SQyliE077QoGnas1vw5vlwa2GrEnKNeFxkgjGZIFtwBpGKUJHfXbvow0D+qybjB6b
+	kQPI5ah7/NukFke2FaxdKxjud/lvjh2dcIWwoS+HidvwbbaPPUC/g7dHgWqFQr524Ph0svM+SP1eO
+	+YsOE2s30LfdPYzSA0p13x6DV4ej/feqmub2tJNtGmW93u50Voo9eVHBH7QMGRWedps0nw6VlGh6H
+	zDYFqmktzH7ju2WqpgFsZ5Q8pCxlQfoUGidVYg1KhvD08Jc47xZp0wb2wOjnO7ocxmCVW1EAGVA3Z
+	Tlgd1LJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfNC-00000001tlp-1nsN;
-	Sat, 05 Dec 2026 02:19:38 +0000
-Received: from mail-m82234.xmail.ntesmail.com ([156.224.82.234])
+	id 1xZfOn-00000001tyk-39Lm;
+	Sat, 05 Dec 2026 02:21:17 +0000
+Received: from m16.mail.163.com ([220.197.31.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfN1-00000001tjz-3OzC;
-	Sat, 05 Dec 2026 02:19:33 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fce62210;
-	Sat, 5 Dec 2026 10:19:09 +0800 (GMT+08:00)
-Message-ID: <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
-Date: Sat, 5 Dec 2026 10:19:07 +0800
+	id 1xZfOZ-00000001twv-1H66
+	for linux-rockchip@lists.infradead.org;
+	Sat, 05 Dec 2026 02:21:16 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kh
+	TcOaW3mVrksg6kqn9/Z3+BY/1TpTFzsIP9raWn0gY=; b=HSxCQ43doQLboYxwQd
+	vEDy+L2yB1xbfL00RM5kAqF5Bod9GKDYcGQSTIiuNQe1VoYCEfBwiLAtwiWIVylO
+	5C8B51RijPyWjsZVN9aHqdwRwRtyUaMd+dfn/+HUSYKzBxI/g2o7V7zRgClUCwF5
+	LBh23N5SbF41DWOyz3iswLY3M=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wC3LqIGdRNrF+XIMA--.455S2;
+	Sat, 05 Dec 2026 10:20:55 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Sandy Huang <hjc@rock-chips.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] drm/rockchip: avoid division by zero in the scaler factor helpers
+Date: Sat,  5 Dec 2026 10:20:53 +0800
+Message-ID: <20261205022053.19-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Robin Murphy <robin.murphy@arm.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
- <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-X-HM-Tid: 0aa243ff87ec03a7kunmba5229301f6d88
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkwZVkkfTRlMGUpJSU9JTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=h56TofR5Z8QAWLPISpQQeZGGMmPekI2RnJykBkFRyg/NJwBCO01h62iTtLV+bBzfWC5yxWgNY7Bm4HZG65FNwTYorR7YSbVS9v4v7fF372bkzaafe2CB+LoQKx99fOs31AN9K7kHq1H/IXqk+T2vSDgAaAADBt0CV9bFSZbK19E=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID: _____wC3LqIGdRNrF+XIMA--.455S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWxZF1fXr4rGry8Jw15twb_yoW8CrWrpw
+	s7CrWYyrWqkFWjvwsrXwn3ZrW5C3Z2kayakFnrAwnIgF1IqwsFgFW3Ka4FgrsIqF129F45
+	ArZ0q34DCF42yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zMWlvbUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7Qf9PGsTdQfL1AAA3+
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_181931_323595_9A3A8958 
-X-CRM114-Status: GOOD (  19.54  )
+X-CRM114-CacheID: sfid-20261204_182112_357778_B0ADE8CD 
+X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,88 +75,65 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+scl_cal_scale2() is called unconditionally on the non-ext VOP path
+(including when src == dst) and scl_cal_scale() on the scale-up/-down
+path, both dividing by (dst - 1) where dst is the plane destination
+size.  Two reachable cases hit a zero divisor:
 
-On 12/5/2026 1:14 AM, Robin Murphy wrote:
-> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
->> Hi Robin,
->>
->> On 2026-12-04 12:00, Robin Murphy wrote:
->>> If you reach the point of creating private abstractions of entire
->>> IOMMU API concepts inside a DRM driver, you should probably stop and
->>> think "Why aren't other drivers doing this?"
->>
->> Thank you. That was blunt, and it was right. I went and looked: no
->> driver outside drivers/iommu walks the reserved regions the way my
->> patch does.
-> 
-> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
-> 
->> I am withdrawing the series.
->>
->> The driver already does the standard takeover. I think the real gap
->> is smaller: the VOP2 is not stopped before it is attached to the
->> IOMMU domain, while the older VOP driver resets itself first. I will
->> look at that instead, and only send something if it removes the
->> faults on my board.
-> 
-> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
-> 
-> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
->
+ - dst == 1 is a legal one-pixel destination, so (dst - 1) is 0.  This
+   is the extreme down-scale; saturate to 0xffff, the maximum 16-bit
+   factor, like vop2_scale_factor() does for dst < 2.
 
-Yes, this depends largely on what we are trying to achieve. 
+ - scl_cal_scale2() also runs when src == dst.  The original formula then
+   evaluates to 1 << 12, the fixed-point 1.0 factor for this register
+   (scl_vop_cal_scale() uses 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT as the
+   no-scale default).  Return that value explicitly so a 1x1 plane no
+   longer computes 0 / 0.
 
-If we merely want to eliminate the IOMMU warnings, then resetting the
-hardware before attach, or stopping the DMA, would easily accomplish that.
+Note the VOP2 driver encodes 1:1 differently (scale factor 0 together
+with a separate SCALE_NONE mode register), so its "return 0" for
+src == dst is not the value to use here; the non-ext VOP has no such mode
+register and represents 1:1 with 1 << 12.
 
-But if we want the display to remain completely continuous throughout the
-entire boot process and to transition smoothly from IOMMU disabled to
-IOMMU enabled, then it may require more effort.
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-I saw some interesting examples:
-
-- Exynos uses a default domain. 
-- Msm mdp4/mdp5 disable display before attaching IOMMU.
-- i915 wraps the reserved region as a GEM object (DRM framebuffer)
-  and displays it.
-
-If we adopt an i915-style takeover, perhaps we need to do the following:
-
-{
-  rockchip_gem_alloc_object() /* alloc object */
-  drm_mm_reserve_node() /* optional? reserve old iova */
-  iommu_map_sgtable() /* map old iova to new GEM */
-  /* copy old fb data to new GEM */
-}
-
-/* Now iova is in private domain */
-
-rockchip_drm_dma_attach_device() /* IOMMU take over! */
-
-/* after userspace take over */
-{
-  iommu_unmap();
-  drm_mm_remove_node();
-  drm_gem_object_put();
-}
-
-This looks more like something done in the DRM world. 
-Robin, what do you think of this? Thank you.
-
-> Cheers,
-> Robin.
-
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..785d28b 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,11 +355,17 @@ enum vop_pol {
+ 
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
++	if (dst < 2)
++		return 0xffff;
+ 	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
+ }
+ 
+ static inline uint16_t scl_cal_scale2(int src, int dst)
+ {
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
+ 	return ((src - 1) << 12) / (dst - 1);
+ }
+ 
 -- 
-Best, 
-Chaoyi
+2.53.0
+
 
 _______________________________________________
 Linux-rockchip mailing list
