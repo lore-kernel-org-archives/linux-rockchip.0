@@ -2,98 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A240606A32F
-	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 08:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441BC606A32F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  5 Dec 2026 09:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4VvrxNeE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZQcpkoo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HLxdBXL8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiyXqeel
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nU2/hsoDmjItJpiKRAblN+F+FKlkLgIl7KCfDVD/6/U=; b=4VvrxNeEUvzVJS5kt9qzB4NPe3
-	oESjYXRqeBlbICMMLVb3T+g9y7dU1F/iOqMCctHBdjTLp7+6tRZaeNNmUxTnOCt8hdU1WJY8WZ954
-	KgyA68ngJsW9SOi9p4m9QoGbxlN1ppK7Q4p50KGoq/9zGH/nzbWxiAN25BhrDp6mJw37cmGQJ7cD4
-	KswXMWgxw90uMmmyvx3LZGbhg4l91NNXOBK3zJH3mRZZmmWfSTVpo8AMfyc0GwQulDLpc4Kcts/F8
-	VoEBiQ4JxPEGPqMkAOD7zhcxUcEJ/8hj8WdsOYV0e9lBI8O5kxaYRFUY/VRouiXEeC+ti7mvK+prt
-	VEKxYTyA==;
+	bh=TyC2crS1ORvXZoWWqHDpZ3pPlzzbDeKZGBB6XK/DYNk=; b=HLxdBXL8p6PwvBrky5tnLkBuKt
+	65MOrepSJNEUTD+XzcpWvOt0QjV8JHgSujKJyYGCqEln1tD059u5oPy5J7c4bl3XriWE2x0jTIs7V
+	IYvNnRI0hX7k8Mhcf2hY3jLDDZbmGASJRRQpu0AvwQAW86yGCj0XDuCahqmwvZG+feZGWnbyI744i
+	FJ6KQV9CBbGmo5FTy45dvv7wlnGXZwbvZn5wyDHA/DwalUe+7teCOk5Q6w0+jI3d9cKCps6bshkrc
+	qHm23GPZ2Rc0IsgXLE1YRnxFtgGvLpL4yAvP366eOnO7VbZEVh1UDTHjW3VKCtvDwvrVNz8vSteok
+	cTwhyinQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlB2-000000029fq-17mc;
-	Sat, 05 Dec 2026 08:31:28 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xZmMJ-00000002FIl-1B6q;
+	Sat, 05 Dec 2026 09:47:11 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlAy-000000029fB-34uO
-	for linux-rockchip@lists.infradead.org;
-	Sat, 05 Dec 2026 08:31:26 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-386c71feeeaso2198869eec.0
-        for <linux-rockchip@lists.infradead.org>; Sat, 05 Dec 2026 00:31:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796459484; x=1797064284; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5VYtERQnlqR6z0RfgEBN3eiSddueMFHwx7JIcHZ/34Q=;
-        b=AZQcpkooJIPaklNejKdYABX+YAUvsL7g5G3OsQK8Mp+73BGrfeOhwKBeldMTIsefjU
-         gxlvyE79UJsxA1SfAYcIQrY0dnq3/6Ik+9x8bW+BBzk+U4lek2PToLLUBYjJZcila0lR
-         Hz/45fHAegfdoZaaxgxDTEMeTzURLkq0rmXK1J5Hy/TYJnC9ycYaltW1bu0w3gI/z8r7
-         680xrnO+HN4J1+nmBuiyuUs2NQnSg5ZoTy8AFKH7ZDl7xTzpuZczDHdk7xebofo4EXxO
-         yCjq4cnOEHcg/cwQIjY8Jtf7J01kuUdi5py06katY2XIrT2vo74MD7ojwDRbaectYGot
-         38jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796459484; x=1797064284;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5VYtERQnlqR6z0RfgEBN3eiSddueMFHwx7JIcHZ/34Q=;
-        b=GyfYnXnPnLQrHnr4F5Jar4f/ojqSRV31SeT8eR97m69d1YblZjlubHYvzOiyyV5P6k
-         xwCF5/A3Is2XK8kUE+jKJUiChzht42pSvinx2yZptOUKLo+FqkvaviLugGZvjS4tp8ry
-         keyeDU0uKISWV6oO9UuObEQhLJjJMC+d4nP0EQL7fFEuctpRIDyTyY3vAwijftQzdzVs
-         lcyBauqhJa7OpjxxDnbRmcQ4K+tUS6vfUFUJa8mYAdYk7hrWQFEkVfVh9V+Is1fHZrq0
-         ZS27NffVFehc2wThv+meP0ZoEt9QYwfiz7dB3yFQBWZogTKRXU7cnhKZsP3Tra38MqZJ
-         a2/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFn+iDk71f0gMWGm8VZpa9kozOo/ellQv5NGYB8I/Y/HxMkFgJe+Tlb1MJcngTVgtKZCZ6WWRTcogVfdg3leA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHmAB0xo02BKcXrEzpA5GIM4YXhiUv5Nh6kGKKumZVlWhHvG3s8
-	cl+283ZioH+nQLVuKrslVHc8MR/vPyycKXyCVAZ2UFOjUIGRCDik7QXf
-X-Gm-Gg: AZFdTZdmr2rTTbpuyjQrhpMRWHlkrgvpsLsbBe+p2w+uesGa85rXkwvvMux/3Xf0ZPo
-	WlJXae8upAJEh550HwNyp/E2nqZ3LsYtAQS+hao4AXV/xcAWqHhamRpoO6ykxqxP7wmO8Atwhg+
-	J7ynh4AZrKIrrrV+AGbHh8jk2//avNsnWR3mdr0sRJDGWQedd01alVZi57gyYewnoR3DjcPRajX
-	QyVleqqmo17IBF2N9jBSgqlcS68QExs1tW72oeFNrsthkMK61+C2eS/LUyfhkRBZwDJu+JJMT5R
-	JEzrZ202EJayevnGx1f/A15YqSUpjO3gM7VgDYKYJqGNFN97cqihOYtPDX13ZVRpgpJU5AdiZtj
-	G62xBCol0Cfgu40mq/W/KTBkfj5ZPUn5dU099TUyJSnY0Aade3O2I+HuQ69f11xRRI2ls+uIb0I
-	YZUKKWOmOAWdWv55ozpZVKsiup36PDris12u2jg16MvLds83gsYTR0H+UJyFNauZ3rtHw7Cc5IU
-	sAWmbKuJ/Id36uBtsA0TOe8tRIlMHhpHklgeNiEbQKvxRrxRIgdR36RMritAHow4FELiaTq806U
-	mKMbXtBovzw4CNWAiKPEtD8c1YhYI6n5RiQ2LWknjeBk5K3BoL48jiXti9DxLfqJtJjNXyN58bf
-	645vjxJd7v8EH+w==
-X-Received: by 2002:a05:693c:87c7:10b0:386:a217:aade with SMTP id 5a478bee46e88-387521e272emr4423907eec.29.1796459483557;
-        Sat, 05 Dec 2026 00:31:23 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm18908053eec.21.2026.12.05.00.31.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:31:23 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
-Date: Sat,  5 Dec 2026 00:31:17 -0800
-Message-Id: <20261205083117.2603316-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xZmMH-00000002FHl-1jnX;
+	Sat, 05 Dec 2026 09:47:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D267443E56;
+	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796464028;
+	b=YHlIIHF8tIdDusHJM9Owd3H//Mzr719OQ0YCIdSB4/gOEd4fn4iNlwHxRpupEpijfrr8
+	 BAtyDCZ49a4fzeN8q8Guwh1Qu/aPJtgEQ50j63h69LNFmFmW20i38D+RxJVh6D5/SvPj/
+	 89ouQi8N1RGnnnD2P1EUMuHcP283waU6Gq/1oQMisMZ5vt3pSJzjaTT+pkVNznOp/uh8G
+	 +ZTmgThX+ObKGMNSJUQuxFpfQnH5YKgblivcWOGoeuEBMBXqikeCdynvDatLnzqBUBlXX
+	 3C+ISIxR4zEJpszTChhRCOT0BsNHvu5N1nkvUOe5Z9vy6yDn+t1beFptrVExi4ITzmA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796464028;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
+	b=YU8c8FXc79nEt7tBGpV77f1ivwSp42Jr5alsx/0xmtGUulVXnm87hH6ZxmadAA0pfdVt
+	 rUdUmswL/Jr4hq5Y5U18zNT2fsfTLYzMnnKtltEnBjerPGc8TUqKGM8HQz5tdIGokv4kK
+	 8SLvqRiShBLh+9H+ScN9tcC8m07eUr3FA0FT2jjQMiEpx9yOKieEs5ehoVcfsB3ABZOJB
+	 ApWItpX7txGVi9vAN5NglYvO3d+RM83sYJMmDbH9xTKGQ6ikNLad36zOofB2w+XEmeXvH
+	 O9Zret0lcAy+DpPypdUw8iFkrOVwnDblUj28luGddRsR+wDGP+fVzKYzpJA239nkV0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 02C3D1F00936;
+	Sat,  5 Dec 2026 09:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796464028;
+	bh=q2UM0cNGCS5hOVQofXRsNKAjurJCFvW57i4Ae+1nqzA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kiyXqeelTNtab89T31pJNbyHX3mO3+QeNL8q0l3+bJxONAZpu4uCgKLRdX6xm0+6f
+	 S3u0UmFiyhcU5IP00cYz4619aPV3wLCf5uE7/yRmw4oAC2LVd/QI2yApEFX4qepdvl
+	 xzC0mrhtBCxWvO7HoUL+9XxhlRZUDprjB3qMzFCm3UXHoDAAcZE73OrGEchues3hzb
+	 jNp/0UySmnx4HjuWN3GwHGKhiV/9GBkbOfhyh0xjjZOMLWOkildIsO10XPgdd8t/4e
+	 NHx5ihSskxEeYmYo7NkCOcjHE0VsmQ9nK2MXfuxlxK2ZjJ5vn9P6szEqMVsoOhvxMv
+	 S9KYgpe+sbfyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 870015027E;
+	Sat,  5 Dec 2026 09:47:07 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 09:47:06 +0000
+Subject: [PATCH v2 1/2] media: verisilicon: Match the VPU981 line stride
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_003124_798616_CD2ECAB0 
-X-CRM114-Status: GOOD (  22.04  )
-X-Spam-Score: -1.8 (-)
+Message-Id: <20261205-av1-ref-stride-v2-1-e8bd05192673@gmail.com>
+References: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
+In-Reply-To: <20261205-av1-ref-stride-v2-0-e8bd05192673@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796464026; l=6254;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=Kdy8Ola7nrO5IgG82BZsJw1CI0Eu6cKNm+/CfPmgrXM=;
+ b=XQULIC4jRCFE29wtrg0sXCJM9JMTERdAe8igiw5U/z0Xvqji180Gt44SNj0GWfzjW9Q1MNpoG
+ /CzCKPvIa1YBjypEU9xB8yLyDqUD0ia8cR52aGpuHt/BotzkhRVkpNH
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,116 +108,162 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The rockchip,grf property of the RK3188, RK3288 and RK3368 CRU nodes is
-optional in the DT bindings. When it is absent,
-syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
-For rk3066-type PLLs the registration code then selects the no-rate ops.
-Those ops still install the .enable callback.
-rockchip_rk3066_pll_enable() calls rockchip_pll_wait_lock(), which
-passes the error pointer to regmap_read_poll_timeout(). All in-tree DTs
-set the property, so this needs an out-of-tree DT.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The lock bit lives in the GRF. Without it there is no way to know when a
-PLL is locked after power up. So do not power these PLLs up or down at
-all. Add ops with only .recalc_rate and .is_enabled and select them when
-the GRF is missing. The PLL then stays in the state the bootloader left
-it in. The set_rate path that also uses the GRF was already excluded.
+The VPU981 writes its 4x4 tile rows with a line stride of
+ALIGN(ALIGN(width, 8) * depth, 128) / 8 bytes. The driver took the
+stride from the width rounded up to 16 pixels, without alignment:
 
-rockchip_pll_wait_lock() used to be reached only from the set_rate and
-init callbacks, which are not installed when the GRF is missing. Commit
-9be83448951a ("clk: rockchip: add pll_wait_lock for pll_enable") added
-the call in the enable path.
+- 10-bit widths that are not a multiple of 64 got a shorter stride, so
+  the luma overran the chroma and the chroma the motion vectors.
+  av1-1-b10-23-film_grain-50 (352x288) decodes wrong from its second
+  frame.
+- 10-bit widths that are not a multiple of 16 can get a longer one:
+  NV15_4L4 at 328x288 has bytesperline 420, the decoder uses 416.
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+Align the 4L4 strides to 16 bytes and round the AV1 and 4L4 widths up to
+8 pixels. The post-processed formats keep their 16 pixel step, so check
+the frame size against the reference format, which can now be narrower.
 
-Fixes: 9be83448951a ("clk: rockchip: add pll_wait_lock for pll_enable")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
+Cc: stable@vger.kernel.org # 7.2+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
+For stable: before 7d5e38c070e2 the check is in
+rockchip_vpu981_av1_dec_prepare_run(); change ctx->dst_fmt to
+ctx->ref_fmt there.
+---
+ drivers/media/platform/verisilicon/hantro.h          |  2 ++
+ drivers/media/platform/verisilicon/hantro_av1.c      |  8 ++++----
+ drivers/media/platform/verisilicon/hantro_v4l2.c     | 10 ++++++----
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c |  8 +++++---
+ 4 files changed, 17 insertions(+), 11 deletions(-)
 
-Notes:
-    Changes in v2:
-    - Reworked. v1 returned 0 from rockchip_pll_wait_lock() when the GRF is
-      missing, so a PLL could be used before it locked again after a
-      re-enable (Sashiko). v2 installs no enable, disable or rate callbacks
-      without the GRF, so Linux never gates these PLLs. Fixes now names
-      9be83448951a. The changelog has the right function name and says the
-      property is optional in the bindings.
-    
-    v1: https://lore.kernel.org/all/20261205064016.2525825-1-praneethb2002@gmail.com/
-    
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. The v2 changes were made with Claude Opus 5.5 after it checked the
-    Sashiko review against the source. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-
- drivers/clk/rockchip/clk-pll.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
-index d371c66800df..5f60516b2791 100644
---- a/drivers/clk/rockchip/clk-pll.c
-+++ b/drivers/clk/rockchip/clk-pll.c
-@@ -86,8 +86,7 @@ static int rockchip_pll_determine_rate(struct clk_hw *hw,
- 
- /*
-  * Wait for the pll to reach the locked state.
-- * The calling set_rate function is responsible for making sure the
-- * grf regmap is available.
-+ * The caller is responsible for making sure the grf regmap is available.
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 1efa032506e1..8597a8611d8d 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -285,6 +285,7 @@ struct hantro_ctx {
+  * @frmsize:	Supported range of frame sizes (only for bitstream formats).
+  * @postprocessed: Indicates if this format needs the post-processor.
+  * @match_depth: Indicates if format bit depth must match video bit depth
++ * @stride_align: Byte alignment of the line stride written by the decoder
   */
- static int rockchip_pll_wait_lock(struct rockchip_clk_pll *pll)
- {
-@@ -575,6 +574,15 @@ static const struct clk_ops rockchip_rk3066_pll_clk_norate_ops = {
- 	.is_enabled = rockchip_rk3066_pll_is_enabled,
+ struct hantro_fmt {
+ 	char *name;
+@@ -296,6 +297,7 @@ struct hantro_fmt {
+ 	struct v4l2_frmsize_stepwise frmsize;
+ 	bool postprocessed;
+ 	bool match_depth;
++	u8 stride_align;
  };
  
-+/*
-+ * Without the GRF the lock bit cannot be read, so the PLL is left as the
-+ * bootloader set it: it is never powered down, powered up or reprogrammed.
-+ */
-+static const struct clk_ops rockchip_rk3066_pll_clk_nogrf_ops = {
-+	.recalc_rate = rockchip_rk3066_pll_recalc_rate,
-+	.is_enabled = rockchip_rk3066_pll_is_enabled,
-+};
-+
- static const struct clk_ops rockchip_rk3066_pll_clk_ops = {
- 	.recalc_rate = rockchip_rk3066_pll_recalc_rate,
- 	.determine_rate = rockchip_pll_determine_rate,
-@@ -1161,7 +1169,9 @@ struct clk *rockchip_clk_register_pll(struct rockchip_clk_provider *ctx,
- 			init.ops = &rockchip_rk3036_pll_clk_ops;
- 		break;
- 	case pll_rk3066:
--		if (!pll->rate_table || IS_ERR(ctx->grf))
-+		if (IS_ERR(ctx->grf))
-+			init.ops = &rockchip_rk3066_pll_clk_nogrf_ops;
-+		else if (!pll->rate_table)
- 			init.ops = &rockchip_rk3066_pll_clk_norate_ops;
- 		else
- 			init.ops = &rockchip_rk3066_pll_clk_ops;
+ struct hantro_reg {
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
+index 2e79de145f48..d83a182f8a28 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.c
++++ b/drivers/media/platform/verisilicon/hantro_av1.c
+@@ -413,13 +413,13 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
+ 	/*
+ 	 * The frame size comes from userspace. The decoder writes a frame of
+ 	 * that size, upscaled to upscaled_width, into buffers that are made
+-	 * for the CAPTURE format, so the frame has to fit in that format. As
++	 * for the reference format, so the frame has to fit in that format. As
+ 	 * the format is within the limits of the decoder, this also keeps the
+ 	 * frame height in the range the tile column buffers can be sized for.
+ 	 */
+-	if (ctrls->frame->frame_width_minus_1 >= ctx->dst_fmt.width ||
+-	    ctrls->frame->frame_height_minus_1 >= ctx->dst_fmt.height ||
+-	    ctrls->frame->upscaled_width > ctx->dst_fmt.width)
++	if (ctrls->frame->frame_width_minus_1 >= ctx->ref_fmt.width ||
++	    ctrls->frame->frame_height_minus_1 >= ctx->ref_fmt.height ||
++	    ctrls->frame->upscaled_width > ctx->ref_fmt.width)
+ 		return -EINVAL;
+ 
+ 	ctrls->film_grain =
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 8d9545423c65..d6e5834e39ab 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -141,8 +141,9 @@ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
+ 	ctx->ref_fmt.height = ctx->src_fmt.height;
+ 
+ 	v4l2_apply_frmsize_constraints(&ctx->ref_fmt.width, &ctx->ref_fmt.height, &fmt->frmsize);
+-	return v4l2_fill_pixfmt_mp(&ctx->ref_fmt, fmt->fourcc,
+-				   ctx->ref_fmt.width, ctx->ref_fmt.height);
++	return v4l2_fill_pixfmt_mp_aligned(&ctx->ref_fmt, fmt->fourcc,
++					   ctx->ref_fmt.width, ctx->ref_fmt.height,
++					   fmt->stride_align ?: 1);
+ }
+ 
+ const struct hantro_fmt *
+@@ -364,8 +365,9 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 
+ 	if (!coded) {
+ 		/* Fill remaining fields */
+-		v4l2_fill_pixfmt_mp(pix_mp, fmt->fourcc, pix_mp->width,
+-				    pix_mp->height);
++		v4l2_fill_pixfmt_mp_aligned(pix_mp, fmt->fourcc, pix_mp->width,
++					    pix_mp->height,
++					    fmt->stride_align ?: 1);
+ 		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE &&
+ 		    !hantro_needs_postproc(ctx, fmt))
+ 			pix_mp->plane_fmt[0].sizeimage +=
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 614d54e3a8ef..1248f9086ff1 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -330,10 +330,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.fourcc = V4L2_PIX_FMT_NV12_4L4,
+ 		.codec_mode = HANTRO_MODE_NONE,
+ 		.match_depth = true,
++		.stride_align = 16,
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
+@@ -343,10 +344,11 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.fourcc = V4L2_PIX_FMT_NV15_4L4,
+ 		.codec_mode = HANTRO_MODE_NONE,
+ 		.match_depth = true,
++		.stride_align = 16,
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
+@@ -359,7 +361,7 @@ static const struct hantro_fmt rockchip_vpu981_dec_fmts[] = {
+ 		.frmsize = {
+ 			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_width = FMT_4K_WIDTH,
+-			.step_width = MB_DIM,
++			.step_width = 8,
+ 			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
+ 			.max_height = FMT_4K_HEIGHT,
+ 			.step_height = MB_DIM,
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.25.1
+2.55.0
+
 
 
 _______________________________________________
