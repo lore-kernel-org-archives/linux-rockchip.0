@@ -2,85 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9001606A321
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24EE606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 06:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nv89ijPf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UA9pmuP5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TLnLTmUA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MT/47iR0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HP5b+ynUMTcc+0Gm8i0UozkAaFahi7Kr1b1c5Ownbzs=; b=nv89ijPfwv6Txqrf2NuA2pef+s
-	p5emP/DMnfPNUMv8UUNbtaeuSvq8XaWrfCywPwtyU9Mjy5W0T4dFA96l/1qjGap5tGMSzBHEiyk6k
-	umTq8XuhFNP+yoZ99FWsdVP7Pu7l3jEWEoYjKN+Ot7xUOieLKqbqmXlymvx/zTzj4eNg/W8bJXGN3
-	sQkNTXi0OviYhbNjdYKyLX1s5vhOtqowh8StrspOA6Ojbo9YEqwqZBQN7txOczLJ7thybl2r2iFYB
-	7AKxfPeMHHItM5zcfdDBXBEcK7hl+RkvMYfvxwsHdxhmz72XsJ+qXHB2lAkqoBjUmvecKwRPUCFKd
-	IGGaCPHA==;
+	bh=LAV7GysyLgM9nOJ+5zqZCFiU+bGRssFF2xwEGwKqcrU=; b=TLnLTmUAg6M/CqbgN88nEVMJ3a
+	Ge+cLpeaK2kfJlZp3qvL+o8iWua+TjZs26msGn1HEBXeyVfYLQBmftfxhnWVrd3lnSzdjm+LRbVFh
+	02pD0RVBvQjcgllR8mS5b3pkRMAmIebObM/vosubElXmDPevESKQXAVBkcrAkHX7dHNgyzpqAt7nD
+	vIFXqH/gJ3YoBadRc044GtQgyaYhzrFIUlpJg/w+gUnrwXflidpO7NGvxgwpT+unc/ReFKccG5OQO
+	kLoPC8BcLyYyjuHWAoSCW9t3sFBWKwzRy8/0TZcSajUD8EoeszJM5mjHp8KH4/fRdIyDFoU2ZM+XP
+	Dhh23MsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5HB-00000003If6-1xOB;
-	Sun, 06 Dec 2026 05:59:09 +0000
+	id 1xa5Fl-00000003Gm6-0GsA;
+	Sun, 06 Dec 2026 05:57:41 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fz-00000003HCV-2Pqc;
-	Sun, 06 Dec 2026 05:57:55 +0000
+	id 1xa5Fk-00000003Gl9-0KXV;
+	Sun, 06 Dec 2026 05:57:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 313AB40A7C;
-	Sun,  6 Dec 2026 05:57:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 75424452BD;
+	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536675;
-	b=py7qfitD3m+0gjkBSIxrg7Py70YZu/OVRWVGZl5QXyw8cYdB1vI52ZMVDHHHLihBNz0V
-	 OVjkjkgqonBSYO6OyaoaY8ZZnws0AGydCPvKs2zSuT8VOGCQumfhDBo5MLbIw1auwl7SR
-	 QYetkrded1nx4l3rTyQzLdgRma/td6DXc25wOGaiafenw0KzRMEue7fbr6rSc3m6C7Kdg
-	 my4pGiS8iHx+3J53N0q7Zpm6bk2k5dnh8lS+D7ttff6WH3iMllBkTOBDAYtn4hqZE2OKr
-	 SgF1yEBCjhhysCzoRRUHjxEM7K6yd7UzjuvdJddZ6lpVil1g8JN88eK0o9U8Sd5c0VA==
+	t=1796536659;
+	b=JbcIXsxjroxklwJAYRl0yKxRshJqY7V4d0IG/UxTTmhALnv5ZrjwOQyUY2A5UM7ofSW3
+	 HS6ocuiPEgBiyFBYgL0fLrAjkSqlK5EZcvD/Sj/kMNh4tbIh+fDgzMYMfHERyMTWq3Ig3
+	 jZEVUsDaQBR/ACgX+DmOjsXgEIPBuS4bA2udApULtmZiM+6ZiHPr/NUv/ftRFCPaIhOKH
+	 CAdsruT91T77qBc+xJlj3orkfMVT9JYkNlTxOtK4fAV1WBa0ZaX/5r42RKSm94T+SgA+V
+	 MrfeAWZHIxFTrvqItvd/pNwcQEx5iIAS9GXQThNJoXoVRk4/Sc9wpcOCW+dl6NjJnwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536675;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CSBPD4hLHmIsBqaGd7xqrBXP4Aq4+Ig/xIrXG17nuIU=;
-	b=EnAB1xPVxez0fOdRmWkTa+ogQ3U3HnlUCJgojzA1oZ70XiJHjKvT8b6POM4gckJ2Hn1b
-	 y5oQ5PlsyrtqpaFph/S6ScHyjbcfhf3wQX9+2KYoir3VtcT9tRB9s8Hz2ahctYbaFLzOg
-	 0IH49Y8HiXBmg/ZSS+vb2JJ8oDSjSAp24Y4uNykgLbDA8cVXlUKzW/88rjeYonH6zD5hB
-	 mI2PAI4Zxv0XVTOEXDH7nUw/t2UsLV8JMO5m5uqELxKMrtXUNF5jj5RVbdu43JYvYeOD1
-	 qFXYiLVaKt14bzG1O21RtF1T3h+hFjDnI0n0SoyLPbYGtvlYOy0rTpkJ+nTG4nZrBVw==
+	c=relaxed/relaxed; t=1796536659;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=k+XXdGRVH/txJ2hsro2qZidtwh+25GMhAi6On63f9eE=;
+	b=Qx3Mq563u8+Ybh4FMMvPjmmfEsG9WmWRnVi0nhXsJkrSeN2fyZd5sxpYHdvoG/kjaNsX
+	 VTVworSPbbzD9nFpUEJtIIMMpW0Zpgk8vu7QieSJUzRGIMHDd9Rlk+M9COtzzYzMGt5O0
+	 fa2ZsAcjVTXT2cLZRDP11xf14onR1+cC7EzGDhBSMZCnhqfXcTlr3TRwhZa+kh9BufyaR
+	 K6Fo/PdTJaLm28CwY1N45SXz/JHIo0DbFdw2guc+JKY8LlKpBT7i7HNMGr6Ms1lqJbbbp
+	 ms0L2AEAWruBQgDS6KAKwLlzHisjx0AVnDTrHwD7/8ucBMG+kfdOELKwSiaugpw8giQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 72A401F00A1E;
-	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A2AD1F0092B;
+	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536675;
-	bh=CSBPD4hLHmIsBqaGd7xqrBXP4Aq4+Ig/xIrXG17nuIU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UA9pmuP5SdgTiFh03qVhuDiMvaOV89vB8UIKSee9mWfn8BmRI8yd628pe7Ci3j/I8
-	 FgE9qNjzaO9CSOhNb6idLVqDj2wP1xz4HGWXoOoYOo2U3J/T9mnUz5DJM38YUEHR6A
-	 PWbDw6JLYOcflN9v6RwxPTtuUBbicapWI9qkwyeUSyl1hb618JTIJ6bjKdq3wgwnfK
-	 kkLVvpgKZX6+hkACMqGkBLg9vg1b+m8ZK1AOTyT5mDWUM2TRdumiVW/f8AvoM7apCF
-	 ym2oXKKEhlLlIzgXE27GFgfFjNYcLWUlaxN9Kxr64DXb+xcP2ifRwxgF9SJRvFtLh6
-	 brTTx/qNDzW0Q==
+	s=k20260515; t=1796536659;
+	bh=k+XXdGRVH/txJ2hsro2qZidtwh+25GMhAi6On63f9eE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MT/47iR0mmuyyQ5AILymJ+ZG9OHsVSrMvApmtJyktnDT7T7suM953soi58ySrummw
+	 aX75ZHc/BZJurEOHII54ZRV81SCWmcNN9G/m5XELzZFgYoa0qyih4mfoUke7EKKh/S
+	 Gm6Z74jgSPpQevVePdZyBsb0G42VJm/WpoeliXy2tC7VAGg44s73Sgb3nh9lW6ZMYp
+	 AdfNcOk4+nAaB3BY2N4kp65qD2Rz7cBLsKp+c7ShuIJzn7KIyLNi4BI+z/Ub1rkF10
+	 NilHWwcONo1TWxMzEYfXm4jhR6VlQWP1hJQC5TBMOYvzBAU8h8h+vGB+fAEnxT527K
+	 Mo6n3/hg+DwKg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E38855064A;
-	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D929D50611;
+	Sun,  6 Dec 2026 05:57:37 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:52 +0000
-Subject: [PATCH v4 17/18] media: verisilicon: Reset the RK3588 AV1 decoder
- after an error
+Subject: [PATCH v4 00/18] media: verisilicon: Recover the Rockchip VPUs
+ from faults and timeouts
+Date: Sun, 06 Dec 2026 05:57:35 +0000
+Message-Id: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-hantro-robust-v4-17-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XN0Q6CIBQG4FdxXEeDgxJ11Xu0LgBBaSkNlNWc7
+ x7ajXPr8j/7v/9MKJrgTESXYkLBJBed73MoDwXSrewbg12dMwICnFJKcD4OwePg1RgHzCXXorR
+ GKcJRNq9grHuve7f7L8dRPYwelpGl0bo4+PBZHya69P5tJ4oJ5ooDP2tSKSuvTSfd86h9h5btB
+ FsNew1ZU1FxautSCCb2mm0122uWtQAmmD4ByBq2ep7nLwsCy9M4AQAA
+X-Change-ID: 20261110-hantro-robust-6a6c84febb06
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
  Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>, 
@@ -101,13 +104,15 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
  Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
- Arun Iyengar <aiyengar1990@gmail.com>
+ Arun Iyengar <aiyengar1990@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=12476;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536656; l=5993;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=3h6I6PvectnAxoujnZ6F9wjZ7UtZAblem+Y0NizB/cg=;
- b=L19ZDJmuJ3tc8Fal7Dt6bygTEQQ09pdP6iK1VXIKSYPzKIPEFRZqeDVxkQRSODaKK2+CqBo3j
- 2mYWdK+w5PMAP0CF9FHy+69KRY423+Sg0jLCRY2MtcvDBFX3xABI1XT
+ bh=zqekW1Zhvfopn2dOim+j2IZyLANmpYdab5s3Yf7GzLQ=;
+ b=9MMFuCG0dmAhoi8u65sUb5bc1XkMMD5DuZlHQcIL4p1mhy/hElEVD5eaSYi69j535UCZuMhN9
+ QmR2oUg5Ly8AYGJl3PcW0hsDTzBXsyRGIa/1dUtlfuHI3ZR47d7w1YZ
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -134,354 +139,114 @@ X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On the RK3588, later jobs time out after a VEPU121 IOVA fault or AV1 error.
 
-Nothing resets the AV1 core after an error interrupt, and the frames
-after it time out: 50 watchdog timeouts in one AV1 test run.
+1, 7-9, 13: reset a VEPU121 core on a timeout, restore its IOMMU and IRQ
+2-4, 6: NULL match in probe, request left queued, stale timestamp, probe
+clock unwind (2, 3, 6 found by Sashiko). 5: no reset assert on remove.
+10-12, 14: AV1 resets on its IOMMU too, held only in use (Philipp Zabel)
+15-18: reset the AV1 decoder after an error; 18 replaces [1], 17 needs it
+and ecceb7dba63c (v7.4-rc5). 15 (via media, needs a pmdomain ack) follows
+"soc: rockchip: power-domain: export idle request" by Randy Li, Caesar
+Wang and Jeffy Chen (not merged). Patches 1 to 14 do not need 15 to 18.
 
-Reset the core from the watchdog work as the vendor driver does: its AXI
-and APB lines only, with the bus of its power domain stopped and its
-interrupt masked. A reset of all four lines without the bus stop left
-the domain unable to go idle, and an SError followed.
+Tested on Orange Pi 5 (RK3588S), v7.3 plus other out-of-tree Hantro
+patches. Provoked encoder timeouts and IOVA faults are reset, later jobs
+encode; all VPU cores probe, H.264 fluster unchanged, v4l2-compliance -s
+passes (JPEG encoder). A job refused after a failed IOMMU restore completes
+its request; so does a forced resume failure (3), next decode bit-exact.
+60/60 failed jobs return the right timestamp (4), 0/60 without. Forced late
+probe failure (6): clock counts unchanged, nothing registered. AV1
+unbind/rebind: SError before 5, clean with it; 20/20 with 10-12 and 14,
+s2idle 3/3, AV1 fluster and encoder recovery unchanged. 15-18 on KASAN: 216
+forced error interrupts, 216 resets, 108/108 decodes between them bit-exact
+while a second handle allocates and frees buffers; 344 forced timeouts
+reset, in 6 the abort stopped a running core; rebind 3/3, fluster unchanged
+(218/242). Forced idle-request, idle-release or IOMMU restore failure: jobs
+refused until a rebind, then bit-exact; clock failure in 15: next decode
+bit-exact; IOMMU restore failure at probe: bind fails, nothing left.
 
-Stop a core still running after a timeout with its abort first, as
-hantro_g2_reset() does: a reset during its bus transfers corrupted
-memory. If it does not stop, refuse further jobs.
+Claude (Anthropic) wrote the code and commit messages; I reviewed them all.
 
-Attach the empty IOMMU domain for the reset, so that unmaps of other
-contexts do not write the IOMMU of the stopped bus; the vendor driver
-blocks them with a lock. With two decoders, a reset failed to idle the
-domain, and a write from an unmap then raised an SError. If the bus
-does not stop or restart, keep the empty domain and refuse further
-jobs.
+[1] https://lore.kernel.org/r/20261113-rk3588-av1-reset-order-v1-1-d73f60222ff9@gmail.com
 
-Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+
 ---
- drivers/media/platform/verisilicon/hantro.h        |  7 +-
- drivers/media/platform/verisilicon/hantro_drv.c    | 51 ++++++++++---
- drivers/media/platform/verisilicon/hantro_hw.h     |  5 +-
- .../platform/verisilicon/rockchip_vpu981_regs.h    |  3 +
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 86 +++++++++++++++++++++-
- 5 files changed, 140 insertions(+), 12 deletions(-)
+Changes in v4:
+- Rebased on media next (patches 2, 5 and 9 adjusted)
+- New patch 4: copy the buffer metadata before a job can fail
+- New patch 6: disable runtime PM before unpreparing the clocks on
+  probe failure (Sashiko, v3)
+- Patch 9 (was 8): restore the IOMMU at probe too (Sashiko, v3)
+- New patches 15 to 18: reset the AV1 decoder after an error
+- Patch 2: Reviewed-by from Nicolas; patch 11: Reviewed-by from Rob
+- Link to v3: https://patch.msgid.link/20261113-hantro-robust-v3-0-82383c722ad2@gmail.com
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 5a9acc8c82a8..2d021c98f085 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -180,6 +180,7 @@ hantro_vdev_to_func(struct video_device *vdev)
-  *			dev_ macros.
-  * @clocks:		Array of clock handles.
-  * @resets:		Array of reset handles.
-+ * @core_resets:	AXI and APB resets of the core, without the bus interfaces.
-  * @reg_base:		Mapped address of VPU registers.
-  * @enc_base:		Mapped address of VPU encoder register for convenience.
-  * @dec_base:		Mapped address of VPU decoder register for convenience.
-@@ -190,7 +191,9 @@ hantro_vdev_to_func(struct video_device *vdev)
-  * @watchdog_work:	Delayed work for hardware timeout handling.
-  * @empty_domain:	Empty IOMMU domain, used to reinitialize the IOMMU after
-  *			a reset of the core. NULL if not needed.
-- * @iommu_lost:		The IOMMU couldn't be reinitialized, no job can run.
-+ * @iommu_lost:		The IOMMU couldn't be reinitialized, or the bus of the
-+ *			core hangs: no job can run.
-+ * @error_reset:	The watchdog was queued by hantro_irq_reset().
-  */
- struct hantro_dev {
- 	struct v4l2_device v4l2_dev;
-@@ -202,6 +205,7 @@ struct hantro_dev {
- 	struct device *dev;
- 	struct clk_bulk_data *clocks;
- 	struct reset_control *resets;
-+	struct reset_control_bulk_data core_resets[2];
- 	void __iomem *reg_base;
- 	void __iomem *enc_base;
- 	void __iomem *dec_base;
-@@ -212,6 +216,7 @@ struct hantro_dev {
- 	struct delayed_work watchdog_work;
- 	struct iommu_domain *empty_domain;
- 	bool iommu_lost;
-+	bool error_reset;
- };
- 
- /**
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index 26b273cd339d..bb611b414e75 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -117,10 +117,12 @@ void hantro_irq_done(struct hantro_dev *vpu,
- /*
-  * Pulsing the reset lines of a core can reset its IOMMU behind the IOMMU
-  * driver. Attaching and detaching the empty domain makes the driver reprogram
-- * it; the default domain keeps its mappings. A failed attach may leave the
-- * IOMMU without translation, so no further job may run.
-+ * it; the default domain keeps its mappings. While the empty domain is
-+ * attached, maps and unmaps of the default domain leave the IOMMU alone. A
-+ * failed attach may leave the IOMMU without translation, so no further job may
-+ * run.
-  */
--int hantro_iommu_restore(struct hantro_dev *vpu)
-+int hantro_iommu_park(struct hantro_dev *vpu)
- {
- 	int ret;
- 
-@@ -132,29 +134,55 @@ int hantro_iommu_restore(struct hantro_dev *vpu)
- 		dev_err(vpu->dev, "Failed to reinitialize the IOMMU (%d), refusing further jobs\n",
- 			ret);
- 		vpu->iommu_lost = true;
--		return ret;
- 	}
- 
--	iommu_detach_device(vpu->empty_domain, vpu->dev);
--	return 0;
-+	return ret;
-+}
-+
-+void hantro_iommu_unpark(struct hantro_dev *vpu)
-+{
-+	if (vpu->empty_domain)
-+		iommu_detach_device(vpu->empty_domain, vpu->dev);
-+}
-+
-+int hantro_iommu_restore(struct hantro_dev *vpu)
-+{
-+	int ret = hantro_iommu_park(vpu);
-+
-+	if (!ret)
-+		hantro_iommu_unpark(vpu);
-+	return ret;
- }
- 
- void hantro_watchdog(struct work_struct *work)
- {
- 	struct hantro_dev *vpu;
- 	struct hantro_ctx *ctx;
-+	bool error_reset;
- 
- 	vpu = container_of(to_delayed_work(work),
- 			   struct hantro_dev, watchdog_work);
-+	error_reset = vpu->error_reset;
-+	vpu->error_reset = false;
- 	ctx = v4l2_m2m_get_curr_priv(vpu->m2m_dev);
- 	if (ctx) {
--		vpu_err("frame processing timed out!\n");
-+		if (!error_reset)
-+			vpu_err("frame processing timed out!\n");
- 		if (ctx->codec_ops->reset)
- 			ctx->codec_ops->reset(ctx);
- 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
- 	}
- }
- 
-+/* For a failed job whose core needs a reset: the watchdog work resets it and ends the job. */
-+void hantro_irq_reset(struct hantro_dev *vpu)
-+{
-+	if (cancel_delayed_work(&vpu->watchdog_work)) {
-+		vpu->error_reset = true;
-+		schedule_delayed_work(&vpu->watchdog_work, 0);
-+	}
-+}
-+
- void hantro_start_prepare_run(struct hantro_ctx *ctx)
- {
- 	struct vb2_v4l2_buffer *src_buf;
-@@ -1152,7 +1180,12 @@ static void hantro_disable_runtime_pm(struct hantro_dev *vpu)
- 
- static void hantro_free_empty_domain(void *data)
- {
--	iommu_domain_free(data);
-+	struct hantro_dev *vpu = data;
-+
-+	/* Still attached after a failed reset */
-+	if (iommu_get_domain_for_dev(vpu->dev) == vpu->empty_domain)
-+		hantro_iommu_unpark(vpu);
-+	iommu_domain_free(vpu->empty_domain);
- }
- 
- static int hantro_alloc_empty_domain(struct hantro_dev *vpu)
-@@ -1178,7 +1211,7 @@ static int hantro_alloc_empty_domain(struct hantro_dev *vpu)
- 	vpu->empty_domain = domain;
- 
- 	ret = devm_add_action_or_reset(vpu->dev, hantro_free_empty_domain,
--				       domain);
-+				       vpu);
- 	if (ret)
- 		return ret;
- 
-diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-index d3c36948208d..b63893a17df0 100644
---- a/drivers/media/platform/verisilicon/hantro_hw.h
-+++ b/drivers/media/platform/verisilicon/hantro_hw.h
-@@ -382,7 +382,7 @@ struct hantro_postproc_ops {
-  *		should be programmed and started. Returns zero if OK, a
-  *		negative value in error cases.
-  * @done:	Read back processing results and additional data from hardware.
-- * @reset:	Reset the hardware in case of a timeout.
-+ * @reset:	Reset the hardware in case of a timeout or hantro_irq_reset().
-  */
- struct hantro_codec_ops {
- 	int (*init)(struct hantro_ctx *ctx);
-@@ -431,12 +431,15 @@ extern const struct hantro_postproc_ops rockchip_vpu981_postproc_ops;
- extern const u32 hantro_vp8_dec_mc_filter[8][6];
- 
- void hantro_watchdog(struct work_struct *work);
-+int hantro_iommu_park(struct hantro_dev *vpu);
-+void hantro_iommu_unpark(struct hantro_dev *vpu);
- int hantro_iommu_restore(struct hantro_dev *vpu);
- void hantro_irq_done(struct hantro_dev *vpu,
- 		     enum vb2_buffer_state result);
- void hantro_start_prepare_run(struct hantro_ctx *ctx);
- void hantro_end_prepare_run(struct hantro_ctx *ctx);
- void hantro_abort_prepare_run(struct hantro_ctx *ctx);
-+void hantro_irq_reset(struct hantro_dev *vpu);
- 
- irqreturn_t hantro_g1_irq(int irq, void *dev_id);
- void hantro_g1_reset(struct hantro_ctx *ctx);
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-index e4008da64f19..b88df093b5e2 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-@@ -21,6 +21,9 @@
- 
- #define AV1_REG_INTERRUPT		AV1_SWREG(1)
- #define AV1_REG_INTERRUPT_DEC_RDY_INT	BIT(12)
-+#define AV1_REG_INTERRUPT_DEC_ABORT_E	BIT(5)
-+#define AV1_REG_INTERRUPT_DEC_IRQ_DIS	BIT(4)
-+#define AV1_REG_INTERRUPT_DEC_E		BIT(0)
- 
- #define AV1_REG_CONFIG			AV1_SWREG(2)
- #define AV1_REG_CONFIG_DEC_CLK_GATE_E	BIT(10)
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index f04d3cc0c1a8..6bb85ccbf460 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -8,6 +8,9 @@
- 
- #include <linux/clk.h>
- #include <linux/delay.h>
-+#include <linux/interrupt.h>
-+#include <linux/iopoll.h>
-+#include <soc/rockchip/pm_domains.h>
- 
- #include "hantro.h"
- #include "hantro_av1.h"
-@@ -435,11 +438,23 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
- 	vdpu_write(vpu, 0, AV1_REG_INTERRUPT);
- 	vdpu_write(vpu, AV1_REG_CONFIG_DEC_CLK_GATE_E, AV1_REG_CONFIG);
- 
--	hantro_irq_done(vpu, state);
-+	if (state == VB2_BUF_STATE_DONE)
-+		hantro_irq_done(vpu, state);
-+	else
-+		hantro_irq_reset(vpu);
- 
- 	return IRQ_HANDLED;
- }
- 
-+static int rk3588_vpu981_hw_init(struct hantro_dev *vpu)
-+{
-+	vpu->core_resets[0].id = "axi";
-+	vpu->core_resets[1].id = "apb";
-+
-+	return devm_reset_control_bulk_get_optional_exclusive_released(vpu->dev,
-+			ARRAY_SIZE(vpu->core_resets), vpu->core_resets);
-+}
-+
- static int rk3036_vpu_hw_init(struct hantro_dev *vpu)
- {
- 	/* Bump ACLK to max. possible freq. to improve performance. */
-@@ -540,6 +555,73 @@ static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
- 	vepu_write(vpu, 0, VEPU_REG_INTERRUPT);
- }
- 
-+static int rockchip_vpu981_core_reset(void *data)
-+{
-+	struct hantro_dev *vpu = data;
-+	int n = ARRAY_SIZE(vpu->core_resets);
-+	int ret;
-+
-+	ret = reset_control_bulk_assert(n, vpu->core_resets);
-+	udelay(5);
-+	return reset_control_bulk_deassert(n, vpu->core_resets) ?: ret;
-+}
-+
-+static void rockchip_vpu981_av1_dec_reset(struct hantro_ctx *ctx)
-+{
-+	struct hantro_dev *vpu = ctx->dev;
-+	struct reset_control_bulk_data *rst = vpu->core_resets;
-+	int n = ARRAY_SIZE(vpu->core_resets);
-+	int irq, ret;
-+	u32 status;
-+
-+	if (!rst[0].rstc)
-+		return;
-+
-+	irq = platform_get_irq(vpu->pdev, 0);
-+	if (irq < 0)
-+		return;
-+
-+	ret = reset_control_bulk_acquire(n, rst);
-+	if (ret) {
-+		dev_err(vpu->dev, "Failed to acquire the core resets: %d\n", ret);
-+		return;
-+	}
-+
-+	/* After a timeout, keep the handler off the core and the next job. */
-+	disable_irq(irq);
-+
-+	status = vdpu_read(vpu, AV1_REG_INTERRUPT);
-+	if (status & AV1_REG_INTERRUPT_DEC_E) {
-+		vdpu_write(vpu, status | AV1_REG_INTERRUPT_DEC_ABORT_E |
-+			   AV1_REG_INTERRUPT_DEC_IRQ_DIS, AV1_REG_INTERRUPT);
-+		if (readl_poll_timeout(vpu->dec_base + AV1_REG_INTERRUPT, status,
-+				       !(status & AV1_REG_INTERRUPT_DEC_E), 100, 100000)) {
-+			dev_err(vpu->dev, "The core does not stop, refusing further jobs\n");
-+			hantro_iommu_park(vpu);
-+			vpu->iommu_lost = true;
-+			goto release;
-+		}
-+	}
-+
-+	if (hantro_iommu_park(vpu))
-+		goto out;
-+
-+	ret = rockchip_pmu_idle_reset(vpu->dev, rockchip_vpu981_core_reset, vpu);
-+	if (ret) {
-+		dev_err(vpu->dev, "Failed to reset the core: %d\n", ret);
-+		/* Bus state unknown: keep the IOMMU and the handler off it. */
-+		if (ret == -ETIMEDOUT) {
-+			vpu->iommu_lost = true;
-+			goto release;
-+		}
-+	}
-+	hantro_iommu_unpark(vpu);
-+out:
-+	enable_irq(irq);
-+release:
-+	reset_control_bulk_release(n, rst);
-+}
-+
- /*
-  * Supported codec ops.
-  */
-@@ -656,6 +738,7 @@ static const struct hantro_codec_ops rk3588_vpu981_codec_ops[] = {
- 		.init = hantro_av1_init,
- 		.exit = hantro_av1_exit,
- 		.done = hantro_av1_update_prob,
-+		.reset = rockchip_vpu981_av1_dec_reset,
- 	},
- };
- /*
-@@ -856,6 +939,7 @@ const struct hantro_variant rk3588_vpu981_variant = {
- 	.postproc_ops = &rockchip_vpu981_postproc_ops,
- 	.codec = HANTRO_AV1_DECODER,
- 	.codec_ops = rk3588_vpu981_codec_ops,
-+	.init = rk3588_vpu981_hw_init,
- 	.irqs = rk3588_vpu981_irqs,
- 	.num_irqs = ARRAY_SIZE(rk3588_vpu981_irqs),
- 	.clk_names = rk3588_vpu981_vpu_clk_names,
+Changes in v3:
+- New patch 2: check the match data in hantro_probe() (Sashiko, v1)
+- New patch 3: complete the request when the VPU can't resume
+- Patch 7 (was 5): complete the request of a job refused after a failed
+  IOMMU restore (Sashiko); fail the probe if the empty domain can't be
+  allocated
+- Patches 4 to 7 (were 2 to 5): shorter commit messages and comments
+- New patches 8 to 10, 12: the AV1 resets on its IOMMU, released
+  reset controls (Philipp Zabel)
+- Patch 11 was 6
+- Patch 1: Acked-by from Krzysztof
+- Link to v2: https://patch.msgid.link/20261112-hantro-robust-v2-0-18561fd48838@gmail.com
 
--- 
-2.55.0
+Changes in v2:
+- Patch 2: never assert the resets on remove or on the probe error path
+- New patch 3: re-enable the encoder interrupt after a VEPU1/VEPU2 reset
+- Patch 5 (was 4): restore the IOMMU only from the Rockchip encoder
+  reset, only with reset lines and a DMA domain; refuse later jobs if
+  the attach fails
+- Link to v1: https://patch.msgid.link/20261110-hantro-robust-v1-0-6b6269c05bfa@gmail.com
+
+---
+Arun Iyengar (18):
+      dt-bindings: media: rockchip,rk3568-vepu: Add the reset lines
+      media: verisilicon: Check the match data in hantro_probe()
+      media: verisilicon: Complete the request when the VPU can't resume
+      media: verisilicon: Copy the buffer metadata before a job can fail
+      media: verisilicon: Don't hold the VPU in reset after remove
+      media: verisilicon: Disable runtime PM before unpreparing the clocks on probe failure
+      media: verisilicon: Enable the Rockchip encoder interrupt again after a reset
+      media: verisilicon: Reset the Rockchip encoder cores on timeout
+      media: verisilicon: Reinitialize the IOMMU after resetting an encoder core
+      media: verisilicon: Acquire the reset lines only while using them
+      dt-bindings: iommu: verisilicon: Add the reset lines
+      iommu/vsi: Deassert the reset lines on probe
+      arm64: dts: rockchip: Add the reset lines of the RK3588 VEPU121 cores
+      arm64: dts: rockchip: Add the reset lines of the RK3588 AV1 IOMMU
+      pmdomain: rockchip: Add rockchip_pmu_idle_reset()
+      dt-bindings: media: rockchip-vpu: Add reset-names
+      media: verisilicon: Reset the RK3588 AV1 decoder after an error
+      arm64: dts: rockchip: Name the RK3588 AV1 decoder resets
+
+ .../bindings/iommu/verisilicon,iommu.yaml          |  10 ++
+ .../bindings/media/rockchip,rk3568-vepu.yaml       |  10 ++
+ .../devicetree/bindings/media/rockchip-vpu.yaml    |   7 +
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  14 +-
+ drivers/iommu/vsi-iommu.c                          |  16 ++
+ drivers/media/platform/verisilicon/hantro.h        |  10 ++
+ drivers/media/platform/verisilicon/hantro_drv.c    | 194 ++++++++++++++++-----
+ drivers/media/platform/verisilicon/hantro_hw.h     |   6 +-
+ .../platform/verisilicon/rockchip_vpu981_regs.h    |   3 +
+ .../media/platform/verisilicon/rockchip_vpu_hw.c   | 130 +++++++++++++-
+ .../media/platform/verisilicon/stm32mp25_vpu_hw.c  |   4 +
+ drivers/media/platform/verisilicon/sunxi_vpu_hw.c  |   4 +
+ drivers/pmdomain/rockchip/pm-domains.c             |  52 ++++++
+ include/soc/rockchip/pm_domains.h                  |  12 ++
+ 14 files changed, 429 insertions(+), 43 deletions(-)
+---
+base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+change-id: 20261110-hantro-robust-6a6c84febb06
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
 
