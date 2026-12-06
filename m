@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30C2606A321
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 22:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4D0606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 22:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LOKwIGcM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCTbOfC5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HNxKRg+T;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSrZ+Kh2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=13B4zMtMAI+aSGPApMCtaHRGKf6eS+lLCrwhxLrzWAI=; b=LOKwIGcMmBFfuy70FAXlftc3AD
-	hci8FUHwpbMweULtLun/6Jh+dosdSfK4k9b9lwQ2Z4pBRTodtJ2SpMEo5/PboCYu8GDhfe1Vrz3bS
-	jLQU8Yme7QIy/Ap1xfHSe3An3RvCuLsRlD566zfTaA36omgbMnzKqxgBGsahbgNcTA2rt3FNxprCN
-	9KvW6q8J3mmqY8PWixtCB7z3qR/wYcvjqjbEiORKE3vYTCdWhRATuDln5OdHIillRy/Sah9a98zE2
-	CQuvGj0KKeexJAVMxz0FjUPhAF2gvn8sC1CyuT5Xzq2A3G6HGKfyG5a8EDH46+JzDyiKbR9gKTyQO
-	sNOlvWUA==;
+	bh=SI/BDfxpl5xuYqLnREMEWlzPLybWZ7J0NSjEtpreZhc=; b=HNxKRg+Tfp/hp0lU7PxJPh0gRo
+	EpW+I5hnMCfigW+aYNLAC5S+H/xC9bkDDN5suEgcxST1eM7paHL/ADc7ZHjklUNkfjCYYGGn8XzSm
+	6z5vNSXgeZ3ScPnol85jKadc97HK2TWgKAZrp+iqMYH7eox/tjlqGsa9wuCyPHVEhkX+jrk1WrEWk
+	k5lvfaPLLknbyBbwGP9L0qjkjfwrvGTTFgZn9u/6pNCvOEMxAcHvjYSKhuPrtxzjYrC15R9BgDCD4
+	K93UEzpOU0QbiZO3KUMWgzqmBTaoWnAhzFV2YAwUGxOY23OOdvYpdaBvBcODwWQ6L79WOWc/9OtHd
+	VO6b/9zA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKhj-000000049xa-2Pdu;
-	Sun, 06 Dec 2026 22:27:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaKhp-00000004A0p-3BYX;
+	Sun, 06 Dec 2026 22:27:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKhb-000000049vJ-0p9A
+	id 1xaKhi-000000049vz-3HQe
 	for linux-rockchip@lists.infradead.org;
-	Sun, 06 Dec 2026 22:27:27 +0000
+	Sun, 06 Dec 2026 22:27:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EEC4740BC4;
-	Sun,  6 Dec 2026 22:27:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17171F0093B;
-	Sun,  6 Dec 2026 22:27:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 03A4F611BF;
+	Sun,  6 Dec 2026 22:27:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BA71F0092B;
+	Sun,  6 Dec 2026 22:27:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596046;
-	bh=aDlutYcgSg5xqcmz3SkdRQPEEeH2hJfkDgU15+uO9To=;
+	s=k20260515; t=1796596053;
+	bh=3LE6WZ0otH3YWiCoxBayU9JOxKDCPFq+S5SOeQMby6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CCTbOfC5kojPzoSSAFZgAPXM8qJgvJPuY2HB+PMm3JMtUH8qmsaGM97YxSvNjWhCe
-	 +6KxmIWN9yEHvo4cNYjjYDe/1hyK0wedAWoXPcUCBJOjFrCV57x/pSBVqpTRtjArSF
-	 BfrJ1ZPW6Ye4eFCa8l9rTE50QQP1z/sn/95vft+HvAj3jp0V+jaJVHRStfikQuA5ud
-	 v5udcI+WRRfdaCmdnqaAe6+b945H2yZSPa64nlyWC30fSZn8sEsff+rvEiW6gVuUNE
-	 eRyVkCqgcZB74hmBhyr+Zfq+nHC5y9mWvRU1Bj2RNk3+Nm+2M0jnhgqhQH1cePWB1i
-	 D07Noe0qjbUvw==
+	b=WSrZ+Kh2BpnnUMnqpsV4C/iItAmUNKX88Eo9Zb18pqqbnUUZn6uAfu7lpBst7IVfd
+	 CH3ANvf8B5kIk+76nLZNYwxAxzcnvxzZSNwTd0rajxY6Pt7ioM/jIhADZAtF2c/BBM
+	 rEvP0jvII0Uv5WoLrDcApIHw+TkgdmvpAidVtFaBh9TICQxn1F3fjMPXiZzUYQdGRg
+	 xb7lOOu3PSBLK1JoxvMq30GFjI2tcQxfLuR4JD5L+PnDkVz3PbZP6qzbwJrDpJIO41
+	 suYsyn44gx95s9i1wP3DC2Mqv9/dl6/RiAU2BBAjZFMiv3zS+bO0BpKIlH/cRdW1cd
+	 nSmkWYY0hgocg==
 From: Niklas Cassel <cassel@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -61,15 +61,15 @@ Cc: linux-pci@vger.kernel.org,
 	Heiko Stuebner <heiko@sntech.de>,
 	linux-rockchip@lists.infradead.org,
 	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 2/5] schemas: pci-bus-common: Add 'refclk-mode' property
-Date: Sun,  6 Dec 2026 23:26:09 +0100
-Message-ID: <20261206222606.2922399-9-cassel@kernel.org>
+Subject: [PATCH 4/5] PCI: dwc: Clear Slot Clock Configuration for separate REFCLKs
+Date: Sun,  6 Dec 2026 23:26:11 +0100
+Message-ID: <20261206222606.2922399-11-cassel@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206222606.2922399-7-cassel@kernel.org>
 References: <20261206222606.2922399-7-cassel@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4367; i=cassel@kernel.org; h=from:subject; bh=FOg311tjX9AOb4twYx49BMTvLKHOAezNYhb0iwU8ie8=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/yfLT45VE/2eN3EF08/WpxTWPzuvJ9ohK7TxylsT qd/N6t97yhlYRDjYpAVU2Tx/eGyv7jbfcpxxTs2MHNYmUCGMHBxCsBEXNcxMvyM5Iw2mq9roTv5 8nWtLVJ/7utvb2RM0M/vlPS6Gqy/7iYjw5zqw+9M2/k0mA6+WBFbyKi6/rnNW++nMs7fhW+Eea7 7wAcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6103; i=cassel@kernel.org; h=from:subject; bh=S1Y5pL/tx4w1SoWtDHN3G2vaLTjcW7RV/pVVYqlqkZ8=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/x3fVn+7cPMjWb6tk/0LW45zO1fI9lbUr4l9vyl8 /aW9dM3dZSyMIhxMciKKbL4/nDZX9ztPuW44h0bmDmsTCBDGLg4BWAibywZ/tk1K73os2t1XFE3 fXNp/e+9HAs491flLEn7a/OpZnVOjysjQ6vEZlvhoyrNAtPmbDGJjtFv2We2qvTM/jXX7Gbnmf4 24wAA
 X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,91 +90,183 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PCIe Base Specification defines a Common Refclk architecture, where
-both ends of a Link use the same reference clock (REFCLK), and separate
-REFCLK architectures with No SSC (SRNS) or with Independent SSC (SRIS).
-The architecture has to be known before Link training, e.g. both ends of
-the Link have to schedule SKP Ordered Sets much more frequently in SRIS
-mode, and some PHYs need a different receiver configuration for separate
-REFCLKs.
+The Slot Clock Configuration bit is HwInit, and in the DWC controller
+its value after reset is a synthesis parameter, so it can claim a
+common REFCLK on a board that uses separate REFCLKs. If both ends of a
+Link report it, the PCI core enables Common Clock Configuration.
 
-The architecture depends on how the REFCLK of each end of the Link is
-provided, which is not discoverable, and which cannot be derived
-reliably from the clocks described in DT:
-- Deriving it would require an absent clock to have a meaning, e.g. "the
-  Root Port does not supply a REFCLK" or "the endpoint uses the REFCLK
-  supplied by the host". In almost all existing DTs, an absent REFCLK
-  only means that it is not described, so such a rule would change how
-  existing DTs are interpreted.
-- A Root Port which supplies a REFCLK to a slot has the same clocks,
-  regardless of whether the device in the slot uses that REFCLK, or a
-  REFCLK of its own, e.g. an FPGA card set to use its local oscillator.
-  Describing the latter would require describing the REFCLK of a plug-in
-  card, or of another board, in the DT of the host.
-- Both ends have to operate in SRIS mode if either REFCLK uses SSC, but
-  the SSC configuration of the REFCLK of the other end is not known.
-  Always using SRIS for separate REFCLKs is not an option either, since
-  SRIS is not free, e.g. DWC based controllers do not support L0s in
-  SRIS mode.
+Parse the generic refclk-mode property, from the controller node or
+the Root Port node, and clear Slot Clock Configuration, on all
+functions of an endpoint, if the Link uses separate REFCLKs (SRNS or
+SRIS).
 
-Add a 'refclk-mode' property, which describes the REFCLK architecture of
-the Link. Who supplies the REFCLK, and its SSC configuration, are still
-described using the clock binding, so the property only describes what
-the clock binding cannot.
-
-Today, this is either hardcoded in drivers, or configured using vendor
-specific properties, e.g. "nvidia,enable-ext-refclk", "nvidia,enable-srns"
-and "rockchip,rx-common-refclk-mode".
-
-The same property is added to the PCI endpoint controller binding in
-Linux, so that both ends of a Link are described the same way.
+For a Root Port, the bit could strictly stay set if the device in the
+slot ignores the slot REFCLK (PCIe r6.0, Table 5-4), but clearing it
+is harmless and keeps the host from enabling Common Clock
+Configuration if the device reports the bit incorrectly.
 
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 ---
- dtschema/schemas/pci/pci-bus-common.yaml | 30 ++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ .../pci/controller/dwc/pcie-designware-ep.c   | 11 +++++
+ drivers/pci/controller/dwc/pcie-designware.c  | 48 +++++++++++++++++++
+ drivers/pci/controller/dwc/pcie-designware.h  | 14 ++++++
+ 3 files changed, 73 insertions(+)
 
-diff --git a/dtschema/schemas/pci/pci-bus-common.yaml b/dtschema/schemas/pci/pci-bus-common.yaml
-index bfac42a..5480c1d 100644
---- a/dtschema/schemas/pci/pci-bus-common.yaml
-+++ b/dtschema/schemas/pci/pci-bus-common.yaml
-@@ -160,6 +160,36 @@ properties:
-       not to advertise ASPM L1 Sub-States support if there is no CLKREQ signal.
-     type: boolean
+diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
+index b410f6ebed4b..13538ec10e27 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-ep.c
++++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
+@@ -1252,6 +1252,7 @@ static void dw_pcie_ep_init_non_sticky_registers(struct dw_pcie *pci)
+ 	u8 funcs = ep->epc->max_functions;
+ 	u32 func0_lnkcap, lnkcap;
+ 	u8 func_no, offset;
++	u16 lnksta;
  
-+  refclk-mode:
-+    description: |
-+      The reference clock (REFCLK) architecture of the Link, as defined by
-+      the PCIe Base Specification. It depends on how the REFCLK of each end
-+      of the Link is provided, which is not discoverable, but has to be known
-+      before Link training, e.g. to configure SRIS mode, or the receiver of
-+      the PHY.
+ 	dw_pcie_dbi_ro_wr_en(pci);
+ 
+@@ -1282,6 +1283,16 @@ static void dw_pcie_ep_init_non_sticky_registers(struct dw_pcie *pci)
+ 				     &lnkcap, func0_lnkcap);
+ 			dw_pcie_ep_writel_dbi(ep, func_no,
+ 					      offset + PCI_EXP_LNKCAP, lnkcap);
 +
-+        common: Common Refclk. Both ends of the Link use the same REFCLK.
-+        srns: Separate Refclk with No SSC. Each end of the Link uses its own
-+          REFCLK, and neither of them uses spread spectrum clocking (SSC).
-+        sris: Separate Refclk with Independent SSC. Each end of the Link uses
-+          its own REFCLK, and at least one of them uses SSC.
++			if (!dw_pcie_refclk_is_separate(pci))
++				continue;
 +
-+      Both ends of the Link use the same value:
++			lnksta = dw_pcie_ep_readw_dbi(ep, func_no,
++						      offset + PCI_EXP_LNKSTA);
++			lnksta &= ~(PCI_EXP_LNKSTA_SLC | PCI_EXP_LNKSTA_LBMS |
++				    PCI_EXP_LNKSTA_LABS);
++			dw_pcie_ep_writew_dbi(ep, func_no,
++					      offset + PCI_EXP_LNKSTA, lnksta);
+ 		}
+ 	}
+ 
+diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+index 44f8125b9251..d0486284abcf 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.c
++++ b/drivers/pci/controller/dwc/pcie-designware.c
+@@ -17,6 +17,7 @@
+ #include <linux/ioport.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
++#include <linux/of_pci.h>
+ #include <linux/pcie-dwc.h>
+ #include <linux/platform_device.h>
+ #include <linux/sizes.h>
+@@ -111,6 +112,38 @@ static int dw_pcie_get_resets(struct dw_pcie *pci)
+ 	return 0;
+ }
+ 
++static enum dw_pcie_refclk_mode dw_pcie_of_get_refclk_mode(struct device *dev,
++							   struct device_node *np)
++{
++	static const char * const modes[] = { "common", "srns", "sris" };
++	const char *mode;
++	int ret;
 +
-+        REFCLKs   SSC                          refclk-mode
-+        -------   ---------------------------  -----------
-+        common    with or without SSC          common
-+        separate  neither REFCLK uses SSC      srns
-+        separate  one or both REFCLKs use SSC  sris
++	if (of_property_read_string(np, "refclk-mode", &mode))
++		return DW_PCIE_REFCLK_MODE_UNSPECIFIED;
 +
-+      SSC is optional. If a REFCLK provided by the platform uses SSC, and the
-+      SSC is configurable, the SSC configuration can be described by the
-+      assigned-clock-sscs property of that clock. Note that both ends of the
-+      Link have to operate in SRIS mode if either REFCLK uses SSC, so the
-+      architecture cannot be derived from the local SSC configuration alone.
-+    $ref: /schemas/types.yaml#/definitions/string
-+    enum: [ common, srns, sris ]
++	ret = match_string(modes, ARRAY_SIZE(modes), mode);
++	if (ret < 0) {
++		dev_warn(dev, "Invalid refclk-mode \"%s\"\n", mode);
++		return DW_PCIE_REFCLK_MODE_UNSPECIFIED;
++	}
 +
-   aspm-no-l0s:
-     description: Disables ASPM L0s capability
-     type: boolean
++	return DW_PCIE_REFCLK_MODE_COMMON + ret;
++}
++
++static void dw_pcie_get_refclk_mode(struct dw_pcie *pci)
++{
++	struct device_node *np = dev_of_node(pci->dev);
++	struct device_node *rp;
++
++	pci->refclk_mode = dw_pcie_of_get_refclk_mode(pci->dev, np);
++
++	rp = of_pci_find_child_device(np, 0);
++	if (rp && of_property_present(rp, "refclk-mode"))
++		pci->refclk_mode = dw_pcie_of_get_refclk_mode(pci->dev, rp);
++	of_node_put(rp);
++}
++
+ int dw_pcie_get_resources(struct dw_pcie *pci)
+ {
+ 	struct platform_device *pdev = to_platform_device(pci->dev);
+@@ -198,6 +231,8 @@ int dw_pcie_get_resources(struct dw_pcie *pci)
+ 
+ 	of_property_read_u32(np, "num-lanes", &pci->num_lanes);
+ 
++	dw_pcie_get_refclk_mode(pci);
++
+ 	if (of_property_read_bool(np, "snps,enable-cdm-check"))
+ 		dw_pcie_cap_set(pci, CDM_CHECK);
+ 
+@@ -1268,6 +1303,16 @@ void dw_pcie_program_t_power_on(struct dw_pcie *pci, u32 t_power_on)
+ 	dw_pcie_dbi_ro_wr_dis(pci);
+ }
+ 
++static void dw_pcie_clear_slot_clk_config(struct dw_pcie *pci)
++{
++	u8 offset = dw_pcie_get_pcie_cap(pci);
++	u16 val;
++
++	val = dw_pcie_readw_dbi(pci, offset + PCI_EXP_LNKSTA);
++	val &= ~(PCI_EXP_LNKSTA_SLC | PCI_EXP_LNKSTA_LBMS | PCI_EXP_LNKSTA_LABS);
++	dw_pcie_writew_dbi(pci, offset + PCI_EXP_LNKSTA, val);
++}
++
+ void dw_pcie_setup(struct dw_pcie *pci)
+ {
+ 	u32 val;
+@@ -1304,6 +1349,9 @@ void dw_pcie_setup(struct dw_pcie *pci)
+ 	dw_pcie_writel_dbi(pci, PORT_LINK_CTRL, val);
+ 
+ 	dw_pcie_link_set_max_link_width(pci, pci->num_lanes);
++
++	if (dw_pcie_refclk_is_separate(pci))
++		dw_pcie_clear_slot_clk_config(pci);
+ }
+ 
+ resource_size_t dw_pcie_parent_bus_offset(struct dw_pcie *pci,
+diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+index 677e5423c5e4..46cbf40fd727 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.h
++++ b/drivers/pci/controller/dwc/pcie-designware.h
+@@ -344,6 +344,13 @@ enum dw_pcie_device_mode {
+ 	DW_PCIE_RC_TYPE,
+ };
+ 
++enum dw_pcie_refclk_mode {
++	DW_PCIE_REFCLK_MODE_UNSPECIFIED,
++	DW_PCIE_REFCLK_MODE_COMMON,
++	DW_PCIE_REFCLK_MODE_SRNS,
++	DW_PCIE_REFCLK_MODE_SRIS,
++};
++
+ enum dw_pcie_app_clk {
+ 	DW_PCIE_DBI_CLK,
+ 	DW_PCIE_MSTR_CLK,
+@@ -569,6 +576,7 @@ struct dw_pcie {
+ 	unsigned long		caps;
+ 	int			num_lanes;
+ 	int			max_link_speed;
++	enum dw_pcie_refclk_mode refclk_mode;
+ 	u8			n_fts[2];
+ 	struct dw_edma_chip	edma;
+ 	phys_addr_t		edma_reg_phys;
+@@ -665,6 +673,12 @@ static inline u16 dw_pcie_readw_dbi(struct dw_pcie *pci, u32 reg)
+ 	return dw_pcie_read_dbi(pci, reg, 0x2);
+ }
+ 
++static inline bool dw_pcie_refclk_is_separate(struct dw_pcie *pci)
++{
++	return pci->refclk_mode == DW_PCIE_REFCLK_MODE_SRNS ||
++	       pci->refclk_mode == DW_PCIE_REFCLK_MODE_SRIS;
++}
++
+ static inline void dw_pcie_writeb_dbi(struct dw_pcie *pci, u32 reg, u8 val)
+ {
+ 	dw_pcie_write_dbi(pci, reg, 0x1, val);
 -- 
 2.56.1
 
