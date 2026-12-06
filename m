@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF03606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B972606A330
 	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 06:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j0Odyy3U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9BjamXb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iUSBIXM4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdNC+OYm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ML3dDC4AVulTr/CZXXBaVAecSeSMQUQiM+VQNVFc5fw=; b=j0Odyy3UVAks4umDLJxyf2ntjF
-	o0nR/fwMFPnCr1phMe2KMCJK4Y5Q1GeqIK5wcgNXOSVkgn+fSIRkImu4p2FKHZXrMgo2wbLgmyH1a
-	5twwL+argmGA8hVM72aBoN/bT6uqv5w0lknTnK73KqqL5bawZdUPd4W2EsDFybY5gGzGdmMPXLhEa
-	s2heOWwBwED1jlMG4TLNflyLDHbV/RhC3J5KbaR8wyzSJCPTqvytEkjdXPiOTKEb5fGrNe2Cn9Zr6
-	LW2VgIie67qNI7ymyUTE4fKTWXH56pMc1oNDBdiQqMMNrahp5c7JTn8uoCrlC2u+kLos8MhEKC/ii
-	dhl+WtYw==;
+	bh=DP1Ps40WzAVnR9aOA+4TucpEJImMXvzlYYexfNExZ6E=; b=iUSBIXM418j7+NPLBUtsZlxilJ
+	zdqTIo4olrvT2PpwkQjodCtBSkG4qMf9gGvOCxtuUv9PowaY/JPov7xK0Zq5lsgQtGy8LJq/anzyK
+	5+BbFf7X/zxMAGlEZE7C7pKsjnx7N39rSMDN2NL8yfK+w4gidoEnB8tB29JJH0nECl3JoI8nT8hcQ
+	dhWnBEozwoeUd3lwyuYUSn7GAeYoXhe0E0YUGCkuA1NpaMp4XNulkt0CAclH/44X9DiNJXzb4mgkB
+	hUR561eo5w78ey4g5qGLtXYuIdZefP3MIHKbF7CFYmBIY0/BM4pym4iQVmkAct4w0l3QGgc68HBBp
+	XkhB6Gtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fq-00000003Gpi-0bbt;
-	Sun, 06 Dec 2026 05:57:46 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xa5Fr-00000003Gu2-0vSD;
+	Sun, 06 Dec 2026 05:57:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fk-00000003GlA-1Ose;
+	id 1xa5Fk-00000003Glp-3ugR;
 	Sun, 06 Dec 2026 05:57:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 78CD260A60;
-	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AE22940165;
+	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536659;
-	b=ir4/LAi1SFoCRHBo0J5aWI3S6b5jXlDLhp8RAX/EaM+3EvH7o/20meJ2Jtg33Cq+/8vx
-	 vcZ2arW4vmY7vjEr75EJol5CYscASBlR6x7uZLPAFFatbuaegoEToCdguO2Lbwbcbpa3x
-	 hasi0SQbgE+jVIigzF3er1oxBiMs4N+rDtxrhFWCDU+mC48VR/AdiBo2oJt9GV2B5mlVi
-	 g+6i4WfgUb9nw6rn7pVGkY1yB0Y4Cf/WbRecWiwzPaDK9+E94LysSfPnfuJTLmfAUPliL
-	 8kcQAKiATTGOhGJtNHXb9fQ1eFJc28f6CPRGUnlEPgzVR3GgjJFjp7KeLDW5QAvyRyA==
+	t=1796536660;
+	b=HPHx6WIr9DJyQmRBCqCIOz81dRHOc9a/WTdrwOkN1vqrPSPGAxOc4ew4IU2tXJ52YToq
+	 +BHnGgsO30cAQfJj5xKaU/cS7q3YCOfVc+BzUDOx+r4EbiVCkmq4y2WOkO9GRfFBqU0Dc
+	 gzsEeMnJwN/zviryTZB74l9oahD7MQQFfsJEuMuGfaVaGViSKMO5pCjZrYndODYEv+YEr
+	 /beFZkhSECIwR3DvK07fW5z2V2Oo8OAde4oCcWlale7XlVUO0sb550K9LTMGE8NU2k7dd
+	 JfF4NfIVJLks220I2ixXlFlGT+f9lXQ/nfCrNEGZwTBc3d56aRqqoYRlyQQ63uQSmbQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536659;
+	c=relaxed/relaxed; t=1796536660;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Yz/8g0n4NRMp1v0RG/mbf9AW0/DPBjADn4ea0vIBins=;
-	b=WzJvrMu6ATcSFZPEYEh4P944w7BGqz29svXdX0n+yv0hmLAEChvyPSauoVPaMUKh2cVA
-	 yieFP7d7S+4bPWtadWoE9MpPg4+COt9KMHYHJXs3eA859PfJCzVv/xxBWevrqTLXT236H
-	 JsLm849UcJSuZlhKuOF8pAfJeHPlZSZVpsIMDxX60U5PzplmF0PBcQ31us0LbzO4r2OSt
-	 KSM58DQYeguDHxeE2eJ8hxHTUxSDHkbyP3+R477ZVjUAKybkPk6CFhLcFQ6x1n4QURS2s
-	 JH8tyVuhdqs3QRgvylE31pmCgViQVIHwYtxAkN0JSxMvNPqqv9rmt/PmyWBQyNYUkpw==
+	bh=MEJqJOk1ljAizmL/llyImqjUZGxc5i7caLE/zJrk1Zs=;
+	b=bGc7LtLHUYskZZqRVbdGdpWF+NqNVGRc6/q0vAs9JchXJWlzVyBSvClj1/UrxVtIwlT6
+	 CSpXm7AXVH2L5ydmCGtWuUKCcH7Zo+0/IeC+yOb/M+iskQ7dqtZoIqrzdg49JmErQmu6g
+	 ACSPYg/zE+vvgDZYfKyWF5Qt1j712QqcOEE/PzO0LrhHqsmJaXhgOXmIv+9RWAYKngbSm
+	 ZqCqrzfYrYsvWyiZx47bU+6dBMLHUiWTSWIzPMxI8av9TJljj6Ehc/Nt9rZ+K7bbGWAOD
+	 BZG+AP/fmwOH3RQiY6Qri8WTyB67GPBsBKO5BV4MOSaph/Svm1fQLHMkc4R0jWr/8xQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 940691F0093B;
-	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C438C1F00A18;
+	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536659;
-	bh=Yz/8g0n4NRMp1v0RG/mbf9AW0/DPBjADn4ea0vIBins=;
+	s=k20260515; t=1796536660;
+	bh=MEJqJOk1ljAizmL/llyImqjUZGxc5i7caLE/zJrk1Zs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z9BjamXbw8dEWpY7+3WSLYVxjGDBN7jKDLNr+kpzNQB8HuBTIGhBoHk0UQ77S59KA
-	 SgWAK6NX8hqe7Y3PibOIynbcs9iW7ofx5c0Ni1QGtSzN4iwYDCU0mEpWJnUqZKFE9X
-	 Vi1/vvaf+vLg0Ccw5bqgsoBFUMIlN7oSrKj5yzdQ2FqyLV4UyBR6TsXP57NCNI8EEh
-	 Ht6DSautADgYmPYfu0675jH88cMjXkRRc2W3iyLiqsqU6k+a3t3HQqKrPxap3V9Nzt
-	 ffcWZjpf+IkANr09VSpIW319aMjHsB0GfTxArwpvAbUK1WDlUgGIJVrlv5WUlziTyW
-	 5bDdIf1EVllCQ==
+	b=TdNC+OYm3UoSRsFdDktaS+MqLsKEm8n50XjdFJX1aXeCpZ225xQH1Vk3jy1XS1CsG
+	 8kDIBdkejGPNty0c9XYBXn0WQUfghg7aR5SUbHElTu0DJaQNwCsJL+ReyBzdECWyAI
+	 I0cpsPrth2Ybbiu8TeVM8fhYkIw0VekrwQgFYkjfmNjqB93qM10C0FBqiQwzieDL1f
+	 1EHjNtcg86k7w0oIxpY8PitzhiPh7YaNH8Nk0Ix/wty8bdMr0vzrxYXkawLX2pMr4R
+	 3QZwujmHgukWCKJ0lTE8/vbxvQ02tRM5+f7WtMxcY4Q3KAqbvHxHeNRPpvOOutItL4
+	 DOT0aYfkFtPEg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1CBAE505FD;
+	by lkml.kernel.org (Postfix) with ESMTP id F13C550624;
 	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:36 +0000
-Subject: [PATCH v4 01/18] dt-bindings: media: rockchip,rk3568-vepu: Add the
- reset lines
+Date: Sun, 06 Dec 2026 05:57:41 +0000
+Subject: [PATCH v4 06/18] media: verisilicon: Disable runtime PM before
+ unpreparing the clocks on probe failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-hantro-robust-v4-1-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-6-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -101,14 +101,13 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
  Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
- Arun Iyengar <aiyengar1990@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536656; l=1209;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=4065;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=MRydKxLJI0KA7GKlYnR04VTSaxTd+BLkO918wvLJV3w=;
- b=j4phGawxT015eYdXa8Sd6oqpmrTFiy958VBCeMQNIT/uHHCJx0kwI9dNygG0XGh+tjinNxGHz
- 7GulbD0HGwYCLai8LySwBiyc1JSqNmDnQGIpcthGacGO2cgr/gdnQtx
+ bh=lb6ieJwD03fvWYlSSF3tmEbBaZCjCr5EVyt5MvAHGGg=;
+ b=4hh6HiqptDSEjYCslZs6JyP8qBMBJ/awi6vjlfC7aNkSiMGtcBL9eUXvkFVaueSGMV/h8Wgk5
+ L/+PCWO78vdDFzEVCAsetaNG8iXJVsLlY3N+utUgnrsoJgNK1PJR8gR
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -127,50 +126,131 @@ Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The VEPU121 encoder cores of the RK3588 each have their own AXI and AHB
-reset lines in the CRU (SRST_A_JPEG_ENCODERx and SRST_H_JPEG_ENCODERx).
-They are needed to recover a core that is stuck on the bus, which its
-registers can't stop.
+The probe error path unprepares the clocks before it disables runtime
+PM, so a VPU resumed through its video nodes before a late failure
+keeps its clocks enabled, or suspends after they are unprepared.
+Prepare the clocks before enabling runtime PM, and unwind like
+hantro_remove(): suspend first, then unprepare.
 
-Describe them as optional, so that existing device trees stay valid.
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- .../devicetree/bindings/media/rockchip,rk3568-vepu.yaml        | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/media/platform/verisilicon/hantro_drv.c | 53 ++++++++++++++-----------
+ 1 file changed, 30 insertions(+), 23 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml b/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
-index d246f5d38427..e9fda4373f0f 100644
---- a/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
-+++ b/Documentation/devicetree/bindings/media/rockchip,rk3568-vepu.yaml
-@@ -32,6 +32,16 @@ properties:
-       - const: aclk
-       - const: hclk
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index a5d0c09a3534..957ed7a59197 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1102,6 +1102,25 @@ static struct v4l2_m2m_dev *hantro_get_v4l2_m2m_dev(struct hantro_dev *vpu)
+ 	return v4l2_m2m_init(&vpu_m2m_ops);
+ }
  
-+  resets:
-+    items:
-+      - description: AXI reset line
-+      - description: AHB reset line
++static int hantro_runtime_suspend(struct device *dev)
++{
++	struct hantro_dev *vpu = dev_get_drvdata(dev);
 +
-+  reset-names:
-+    items:
-+      - const: axi
-+      - const: ahb
++	clk_bulk_disable(vpu->variant->num_clocks, vpu->clocks);
++	return 0;
++}
 +
-   power-domains:
-     maxItems: 1
++static void hantro_disable_runtime_pm(struct hantro_dev *vpu)
++{
++	pm_runtime_dont_use_autosuspend(vpu->dev);
++	pm_runtime_disable(vpu->dev);
++	/* Runtime PM forbidden through sysfs: the device is still active. */
++	if (IS_ENABLED(CONFIG_PM) && !pm_runtime_status_suspended(vpu->dev)) {
++		hantro_runtime_suspend(vpu->dev);
++		pm_runtime_set_suspended(vpu->dev);
++	}
++}
++
+ static int hantro_probe(struct platform_device *pdev)
+ {
+ 	struct hantro_dev *vpu;
+@@ -1211,6 +1230,12 @@ static int hantro_probe(struct platform_device *pdev)
+ 		}
+ 	}
  
++	ret = clk_bulk_prepare(vpu->variant->num_clocks, vpu->clocks);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to prepare clocks\n");
++		return ret;
++	}
++
+ 	pm_runtime_set_autosuspend_delay(vpu->dev, 100);
+ 	pm_runtime_use_autosuspend(vpu->dev);
+ 	pm_runtime_enable(vpu->dev);
+@@ -1221,16 +1246,10 @@ static int hantro_probe(struct platform_device *pdev)
+ 		goto err_pm_disable;
+ 	}
+ 
+-	ret = clk_bulk_prepare(vpu->variant->num_clocks, vpu->clocks);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to prepare clocks\n");
+-		goto err_pm_disable;
+-	}
+-
+ 	ret = v4l2_device_register(&pdev->dev, &vpu->v4l2_dev);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
+-		goto err_clk_unprepare;
++		goto err_pm_disable;
+ 	}
+ 	platform_set_drvdata(pdev, vpu);
+ 
+@@ -1275,23 +1294,17 @@ static int hantro_probe(struct platform_device *pdev)
+ 	media_device_cleanup(&vpu->mdev);
+ 	v4l2_m2m_put(vpu->m2m_dev);
+ err_v4l2_unreg:
++	hantro_disable_runtime_pm(vpu);
+ 	v4l2_device_unregister(&vpu->v4l2_dev);
+-err_clk_unprepare:
+ 	clk_bulk_unprepare(vpu->variant->num_clocks, vpu->clocks);
++	return ret;
+ err_pm_disable:
+ 	pm_runtime_dont_use_autosuspend(vpu->dev);
+ 	pm_runtime_disable(vpu->dev);
++	clk_bulk_unprepare(vpu->variant->num_clocks, vpu->clocks);
+ 	return ret;
+ }
+ 
+-static int hantro_runtime_suspend(struct device *dev)
+-{
+-	struct hantro_dev *vpu = dev_get_drvdata(dev);
+-
+-	clk_bulk_disable(vpu->variant->num_clocks, vpu->clocks);
+-	return 0;
+-}
+-
+ static void hantro_remove(struct platform_device *pdev)
+ {
+ 	struct hantro_dev *vpu = platform_get_drvdata(pdev);
+@@ -1304,13 +1317,7 @@ static void hantro_remove(struct platform_device *pdev)
+ 	media_device_cleanup(&vpu->mdev);
+ 	v4l2_m2m_put(vpu->m2m_dev);
+ 	/* Suspend first: v4l2_device_unregister() clears the driver data. */
+-	pm_runtime_dont_use_autosuspend(vpu->dev);
+-	pm_runtime_disable(vpu->dev);
+-	/* Runtime PM forbidden through sysfs: the device is still active. */
+-	if (IS_ENABLED(CONFIG_PM) && !pm_runtime_status_suspended(vpu->dev)) {
+-		hantro_runtime_suspend(vpu->dev);
+-		pm_runtime_set_suspended(vpu->dev);
+-	}
++	hantro_disable_runtime_pm(vpu);
+ 	v4l2_device_unregister(&vpu->v4l2_dev);
+ 	clk_bulk_unprepare(vpu->variant->num_clocks, vpu->clocks);
+ }
 
 -- 
 2.55.0
