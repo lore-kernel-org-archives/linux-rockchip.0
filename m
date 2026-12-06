@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EB4606A322
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2FF606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F78fr67U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3Xq6QyT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N75ZK2ag;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9qNjH4o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,70 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fOgZ5VYd5BRJmIi0kFJRgJzF4wszyOR2aklb7D072Lo=; b=F78fr67Uf/6FsS9VT6xPQt53Sc
-	taiDPfaz7swO/julvYNMne0sE3UrdwjRztIsWbJhEkDDURUrxMuUM6Z1vPJa/LjX/zE4CF0svRK1B
-	vvuzUPIio1OHzcnccBANqJb71aAMivMolztNREWXPUb3UqpE0ltIYnyEuu347WkcrBTeMkSkImyvG
-	pHTGyXAYV5ElpGTYXvkaVmVahlhfJqhP7SO0FgVINDnyOVSAM8KiXpRHwYBiYqLCnA171+ZW6U+Uf
-	u4tkSXQyupWRqC5TITVCimACq3BXj6i8gcXawuzB8R62wgIILfljh9P8EKtqZEMDIwOuzq8FUHiv2
-	4i+sdj5g==;
+	bh=hyBk0jQ01haZtS72x5lqww/6EpCIpT2at+H52LeFJgQ=; b=N75ZK2ag2BRLCC2mJVcBNfHdhb
+	3V/VagvTThc+i7Fp/1Cqp8dHm5Vy8LMJWFVt46JZXA6UZU8YnX7hM79OQOIz2l+pvuI1PA19DmOF9
+	9xiyMc+h3IREblPuUnvzDnwvPtQSts9Q7Q6y34hYudaHPYzucCv/OiMkWtrPkpN6PLWtaAJDUhPjI
+	WyEEVM+tsjZZRYY1bO0dMigkbHMfwGHyKIJI2zy5FPSczTo//uWpcoLTU3+OWoJKKY704eBVxb9Ti
+	Oy+DhhrIFbj52r0a77KKzT/ZFPVQF48sVfG38tmLXKZ4LNg0Edq1cglmDEYEkPmR1EZ1PeXBDVCPf
+	3sRZZESg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5GW-00000003I01-1MBU;
-	Sun, 06 Dec 2026 05:58:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xa5Gc-00000003I8q-3nxg;
+	Sun, 06 Dec 2026 05:58:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fo-00000003Goo-2aGV;
+	id 1xa5Fp-00000003GqK-2lMN;
 	Sun, 06 Dec 2026 05:57:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0D18F60A60;
-	Sun,  6 Dec 2026 05:57:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6A1E743998;
+	Sun,  6 Dec 2026 05:57:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536663;
-	b=xDZXkRatAdH/W5qt4tOyWeN7spyNRYpPB3dW7IOkzv6Q9u4F/EpbaXKrWQDRu+dquQ3T
-	 PTVt09oGKEjR6P/hgnHd5hhNexbuU5OG0ACXVZIWCh0wFgq0en7+QbqO8e1uWyZNDLbp4
-	 tWivkD0wjVsicc8NrdLYkXdNDkmRYdZdMM21WGB7pm9h7a4sYh8Y2vEjCG4Jr+cvUQ/hS
-	 V/J9UpEzy7DR6ZhhnwEltSqL7u1vTxmX9/pfuBJrgH7nyM0Kl6CfKQV1wTlDet2B+V2xI
-	 ySTjTw4EMJGhfJxiS+m/rcJfHBUUy/szwyNxZ3xNtIrYjTsh6byd2WY3c85QwVjvXeQ==
+	t=1796536665;
+	b=lQNcfUNRV1IP6s1ZYDZrvKVCZ0DmdNSO0ivRgy5wlCyBhp55t7ZongHdClZQOvv1r3q5
+	 24lDIa+svelQ2TuvESCEPkG80xIQUQ92iPpxqQFTm6qn30y0TWH+6uN43Nba1odzvNrCg
+	 SlV9fd6bLLBKBSOn2wxAsDVW6ZJkm1rb6iRzAR3EjLw1vbTDXOwAdewuN1zDEZjBQgkTx
+	 mS1mg2omjbR3XrDo/yvSAEAcWOcjhBad2yWLY8IvAFaNleJPFMI/LoPgVG5SFwX8ZBdtp
+	 ZeY394VdJm0pcVaFS0IRfISM7WX/f9SW1hUJDuyw9ag0FERRxyoJ57n94j/04ux3A1Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536663;
+	c=relaxed/relaxed; t=1796536665;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rgGgiwSeYzHiuMXnDDPXJVBfF0vn/KJ0FFg8BqJUXBo=;
-	b=h/PUYNeEBxoVLM2VoZ2/tIV+Te1OrJkqVjHq9GnyM9bH0hh1tL4EevZ8N8gwwrenKkjl
-	 tqzlqxxHxgUEehux/wEZBXmykfM3AIh/hXfaNdprnf4uUSkJNZMMthkwZhKAulKXSVQia
-	 iPgzXFjY1mVJ+fC9OzgppwBoM8SdTlePHT1EkkfX7iBDrdUOuXymNp+4X6RNcmbDVyw9w
-	 5sjdEFo51MvUD7I5UkNQIeUvGsG5Y6gnTbzfMgRHO8SeOjSS/ytwzMVSdeUqMe4DNjPRz
-	 85aTQsv2AJYd6iKgT3AqqzHVBfjVR8pwrYJ5z15JD8ThZeDZLpGCfHrNrbdjwGfs2eA==
+	bh=95/RwlSC5+X7JtvXqqGeeXL+oWL3Awov8zrNqDV6WhQ=;
+	b=LZrRIMGbEzIITVDwg1sg4+IbV53s8XWTxvpEqkeNOyaqwHg0U7AUN6p4ls6Pwc0jPsDy
+	 fhVX7bo6k1WhbuoX/7EZ4f6rQx/nr8t+TAM0kNcf8WcfPvpSV/e9MZHNog/s5EfPGwxT6
+	 KuAuYaww3pWYP9r5FG0qHQUOyQ0lQPGDf+X+ydGAIvU1QOAZNVQnr0LDzaOf86A3Ioovf
+	 rUkAhldvA1+pRRrXRusnG3GOmpQKYd+t/9/QTR0n8nA15CDrHeVD2X8Qe2hWbXAEijaOA
+	 LFy8BxFgoX1sQ/1zKOYFfkGnmLoHxruH0vx0WKtytGB3map0UCLqSWAmkubhoej2lCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E9C81F00A18;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D5421F00A1A;
 	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536663;
-	bh=rgGgiwSeYzHiuMXnDDPXJVBfF0vn/KJ0FFg8BqJUXBo=;
+	s=k20260515; t=1796536665;
+	bh=95/RwlSC5+X7JtvXqqGeeXL+oWL3Awov8zrNqDV6WhQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l3Xq6QyT0sg5xAWeqbmDKD7KqCVUBOafCGA0Boah8o4Sfz4peFwmcByPCBETT2oQ2
-	 Os42GTdpQ48bn5ddJ+8PGGw/ZvDGDQbroZbm84G2s7mLQeSGKVv5vHkvaaVZOAaVP+
-	 rp/3i+E7VnJQgYEhGI5jyR1FYV5oOyi+iLj5cFdYO+CDzxqWvVXWffZtzfWtvn1dLl
-	 oVUkSli1zESc3lGunGp2A8IeY55rNaUuawgGNr1bp30VlfIN4hdQjTeQg9HqWeYmhw
-	 en9tPqXqztJ0RppF6kgeEMX6Eyy7AOavGc28KnV8BjRhdeVDRaVG85dDkw4czLs3F1
-	 K/sGlEocOolqQ==
+	b=c9qNjH4ofR2RYRq7sYIYBO4V9okvQZ4pRMQ5b0CiC4marCBVgT1BHJTx+CZviO3h3
+	 C5urbSRR/L8qaBGnclcUXFC9aD0ziU6I3ce9ERzJXYkQG7Jy+7QQNs703JTvCOIPtH
+	 yLr9FiGseCswFQcs12ibCkcgAqPEQWlqcrgjirFWWa6FYdQ09TjcGRUWAMr4uXu3Xo
+	 xAk1tVjLsde8cbN+rjKFMxvCF+DS6sn2vWjX2QAN/IoAL/PbpRt4qppf55uEhjUFHa
+	 n+TjFy1TV9h3BvOIvAK0c7hXLZo5PUgEcb+JM6iXEa/9n+byH5BlFwTzYIHlVYEbuc
+	 Pz/nYaGbJ8wHw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9BC350647;
+	by lkml.kernel.org (Postfix) with ESMTP id 8F2A250644;
 	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:51 +0000
-Subject: [PATCH v4 16/18] dt-bindings: media: rockchip-vpu: Add reset-names
+Date: Sun, 06 Dec 2026 05:57:50 +0000
+Subject: [PATCH v4 15/18] pmdomain: rockchip: Add rockchip_pmu_idle_reset()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-hantro-robust-v4-16-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-15-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -102,11 +102,11 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=915;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=3657;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=4CcLsq1ziNHnpJiobBQhx+OlzcOJfOKtooMHRyEOrCI=;
- b=MCwxewgc8zyNaJmTBY8I4/PJCeIyN+a8Lg/+ZIDDA51U416jogdtLf1EJalPfdT62RcnB1/hG
- ctUQGQjb9mTAlzKOoWjIFZQYE9/laJ2B8+VxEyJCn/eECv+S4aZO+6o
+ bh=8nsXZAsnlVRWEVfwH9+ATyfwCUrfNDyobG4rP8xTCmc=;
+ b=HEdoOLyI2KVBfhkKargkaUMmwIL8Vi6dpdyPxsDFjbu7axouv79P9IcSqBSIdjTaEN1KYXADy
+ rd5O/UWKaBJBiXukzXkqRNVYm802ItQbSEQqul7zax9j0OYLt3HaR/k
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -135,32 +135,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The AV1 decoder driver resets only the AXI and APB lines of the core,
-not their bus interfaces. Name the lines so it can pick them.
+Randy Li, Caesar Wang and Jeffy Chen posted "soc: rockchip: power-domain:
+export idle request" for this in 2017 and 2019; it was not merged.
+
+A device reset during a bus transfer can hang the bus of its domain.
+Let drivers reset a device with the bus stopped, as the vendor kernel
+does: idle request, reset callback and idle release under the PMU mutex.
 
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- Documentation/devicetree/bindings/media/rockchip-vpu.yaml | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/pmdomain/rockchip/pm-domains.c | 52 ++++++++++++++++++++++++++++++++++
+ include/soc/rockchip/pm_domains.h      | 12 ++++++++
+ 2 files changed, 64 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-index 8c2501634080..533ee3eb20d2 100644
---- a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-+++ b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
-@@ -79,6 +79,13 @@ properties:
-       - description: APB reset line
-       - description: APB bus interface unit reset line
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index db3879846db6..5dc1c4c6e211 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -743,6 +743,58 @@ static int rockchip_pd_power_off(struct generic_pm_domain *domain)
+ 	return ret;
+ }
  
-+  reset-names:
-+    items:
-+      - const: axi
-+      - const: axi-biu
-+      - const: apb
-+      - const: apb-biu
++/**
++ * rockchip_pmu_idle_reset() - Reset a device with the bus of its domain stopped
++ * @dev: device with a single power domain, which must be on
++ * @reset: resets the device; must not access the domain
++ * @data: argument of @reset
++ *
++ * A reset during a bus transfer can hang the bus. The caller must keep the
++ * other devices of the domain off the bus during the call. @reset runs with
++ * the PMU mutex held and must not change the state of a power domain.
++ *
++ * Return: 0, the error of @reset or of enabling the domain clocks, -EINVAL if
++ * @dev does not have exactly one Rockchip power domain, -EIO if the domain is
++ * off, or -ETIMEDOUT if the bus did not stop or restart; its state is then
++ * unknown.
++ */
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data)
++{
++	struct rockchip_pm_domain *pd;
++	struct generic_pm_domain *genpd;
++	int ret, ret2;
 +
- required:
-   - compatible
-   - reg
++	if (!dev->pm_domain)
++		return -EINVAL;
++
++	genpd = pd_to_genpd(dev->pm_domain);
++	if (genpd->power_on != rockchip_pd_power_on)
++		return -EINVAL;
++
++	pd = to_rockchip_pd(genpd);
++	guard(mutex)(&pd->pmu->mutex);
++
++	if (!rockchip_pmu_domain_is_on(pd))
++		return -EIO;
++
++	ret = clk_bulk_enable(pd->num_clks, pd->clks);
++	if (ret)
++		return ret;
++
++	rockchip_pmu_ungate_clk(pd, true);
++	ret = rockchip_pmu_set_idle_request(pd, true);
++	if (!ret)
++		ret = reset(data);
++	ret2 = rockchip_pmu_set_idle_request(pd, false);
++	rockchip_pmu_ungate_clk(pd, false);
++
++	clk_bulk_disable(pd->num_clks, pd->clks);
++
++	return ret2 ?: ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_pmu_idle_reset);
++
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+ 				  struct device *dev)
+ {
+diff --git a/include/soc/rockchip/pm_domains.h b/include/soc/rockchip/pm_domains.h
+index 7dbd941fc937..e1f488140b12 100644
+--- a/include/soc/rockchip/pm_domains.h
++++ b/include/soc/rockchip/pm_domains.h
+@@ -6,10 +6,16 @@
+ #ifndef __SOC_ROCKCHIP_PM_DOMAINS_H__
+ #define __SOC_ROCKCHIP_PM_DOMAINS_H__
+ 
++#include <linux/errno.h>
++
++struct device;
++
+ #ifdef CONFIG_ROCKCHIP_PM_DOMAINS
+ 
+ int rockchip_pmu_block(void);
+ void rockchip_pmu_unblock(void);
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data);
+ 
+ #else /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+@@ -20,6 +26,12 @@ static inline int rockchip_pmu_block(void)
+ 
+ static inline void rockchip_pmu_unblock(void) { }
+ 
++static inline int rockchip_pmu_idle_reset(struct device *dev,
++					  int (*reset)(void *data), void *data)
++{
++	return -EOPNOTSUPP;
++}
++
+ #endif /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+ #endif /* __SOC_ROCKCHIP_PM_DOMAINS_H__ */
 
 -- 
 2.55.0
