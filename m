@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A084E606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D133606A33A
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tEPSBPXG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp7jrr/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YlwJE8FN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHDO05Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ysyPqn0HWRWVHPdxiijj85hr5m2yllb9bmQHm46cDA4=; b=tEPSBPXGm5oSt6nLcmVH4xA04K
-	CVAqgfi+Bgn6Vd4VUo6od7EFc8axPLE1+Cc+6r9Q9dSQ6RCytIuFlghc88R1ljaPOpAqz5HLoNql7
-	or0ttiwGlUMvOvG2dR2DL/OTRyxrKRWSm3wZ74fBOm7X3rV2nman8b5YWMWUKlzPeLDnVwKfAbjXd
-	zkUWHZIa2GS+nt3B2FA4/JBC2TPDCAY0qVw3HTHJ9vd0pIICaagRe8g6QmeKsFaiUtGxTDhK7Uo5O
-	rH9PcpguDlt3zxwql2Ufu/KdnQbYXJ0pjfaymbGBQNTAWPgAQK1vniLJJgseckA/MuoehZIBfc75t
-	rcKXDQ6Q==;
+	bh=bfgtM8f65NqAusNTAyuvAvmkNI9TwmgyzRuq5rzJB64=; b=YlwJE8FNHNI4qU9rxSdeqUOsy+
+	i0JSxdhAxLx2OHPGbVXqII4KBBqErp4wABB8s2XxDyljjYCTljEyGRgMUmyw7DJ+KOPhEzm1SgE/6
+	Ctjkw9LmfCvXJ72uY+KX0jhBi5tDmJZA3/plup3IVwv8dwXXSq/4Gw4Vow/ql0tWoOBL6nNs5tp+T
+	RYSuWkZQ6KV04dqwAqSkBE/DvbZIzWWOAS8JNg39kSgHiZKa+XFOzkRQK5dDsOoTPgmHxv5Uuvy5E
+	hb4iCEDYZuPE3sssrrDV4JDLnOWMv+vyivBCubpLnJVn8YSPF4ctHwSoOYjl0VhDKW3qr3XrfGyqb
+	7Pog//5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fq-00000003GrE-18E7;
-	Sun, 06 Dec 2026 05:57:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xa5GA-00000003HUk-0yf5;
+	Sun, 06 Dec 2026 05:58:06 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fk-00000003GlD-1nQs;
-	Sun, 06 Dec 2026 05:57:40 +0000
+	id 1xa5Fn-00000003Go4-32PW;
+	Sun, 06 Dec 2026 05:57:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E7328452A8;
-	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6F85845311;
+	Sun,  6 Dec 2026 05:57:43 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536659;
-	b=U1z1dwj5ntTluI7xJqDrpIP+CMkGfQ+xNYeP63UGx5IfWaaWlZYJwFNvfUtD/6dJZAql
-	 Fu/8qIx0W8xfiEENW1SgD64NvYDDbMexUh20VrlET/lSVXGHmEOgc/m/URD4y5O+ssS66
-	 mMmhAfeMiMOeNhuKek8XAPG7VFjsC1nV1uCu3R5ynol8LHPqYICIaDBiG0E1lxbo9/eqB
-	 kvvD9EpiwwwzlruZSrRB+20TbnvWO3mvv56rKkFrt940y8Dd/baaEpxa9kZaY72F2LwLZ
-	 tjVfw7T4qzOKZWMp0A1oOQm/AmFLLVdoPToRWP8r9GLHSIvuXaK5kDnh3BoMFShcuzw==
+	t=1796536663;
+	b=b+UdgY8UN/PZTI759NwdZXgerpCiJ05j23itJDAZ2iROPSItzOVaBgp85EDtbxWF9sK2
+	 pfXNR/M8Ec/7zpzwqYKu3L5D9yqTWHFXKBlPCfnQzQP6OX7MJZWw10I6InWF62c2orEXs
+	 xgHAZ84Wh3fqoGe30Kauesk4GjOfTMYjdfUy999KjiqzNUMR7FgTe4mgQxbxvawzk7tDD
+	 uAWq4mR/4Na3OW2hC6qhUzRZqx8KYElWsYOQgiuaepllUz2pt1h6X8zZfHmjDE09Ozxar
+	 4wVb/Lj+E+XNCG02MSjXcfvNlbtmZet5097U9lpWybdNXDsDwWSLUZyqtyXEZ/Rvbpw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536659;
+	c=relaxed/relaxed; t=1796536663;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RVYJCRBD6N8vQ2Gu0gRcE3m6QdNMGuT2fWtuZiOddm8=;
-	b=UXVwl/yoyUQ6XhC28YO4wLuCF500gNtzpLQQpxq0L8M4bGffZ93FzkB8vkVShYk3+Fxj
-	 pO+XP5wE6mqjn9G/uk+xQYnIu8cc+vH7rh4TBsy9lJJi6ychNfLv/GpNIqdqMhiU9uWqM
-	 otWcIE/fLWioiZKeFnIspdwh252sQKfHxzC6wdszNPwdwVE0BcOCJEASOMxz/46Hbdrk7
-	 uXYMGz1UK//l0Gy7XVUy+4u0KjBFIqCKSGjGkv+rNnyYqLeSYW8b4jM4EiT4dbOqPdaIC
-	 vPC4VTdDZWYBDGL5hxfbBTIBGydphIZtxrgFycN/GYfzvOWXoeXXyEz7Al4027Q0mDg==
+	bh=N5yU/ohYCQ/Z/zzv35dB2sDoKjEiNYE7q7v83BKvPbM=;
+	b=u5dpDtHImpeDs4J09cWH73UhmTxlwGEODlUUBE97R3w9MVgUkGdcp0ZYRhGBYX+OG1GA
+	 4/EALVjuI6zAX9MQSR8pAHefveigk40kva4bYhkbzOySHGle4m315TkLOcEN2rVZHIA3v
+	 wgriavJQech5nKbsyk4UP6oOeyVdzUh680B9Mj8WL/jjsBcOodH9eE7HxsLJHuCpgnnk3
+	 wK37c46RDPfsWJfmPjY7O5o1Q+UKqINKCgoO7Qs3gT3WWDvoVYkuEzxTrCK6pAQuTskHn
+	 Bzds2ENzbYHKABs6RetafhP33o4k2Y/HuQ68dCei7uBVaTC1o2WCN/0WLazZf/tH5fw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F58B1F00A11;
-	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69BAF1F00A11;
+	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536659;
-	bh=RVYJCRBD6N8vQ2Gu0gRcE3m6QdNMGuT2fWtuZiOddm8=;
+	s=k20260515; t=1796536663;
+	bh=N5yU/ohYCQ/Z/zzv35dB2sDoKjEiNYE7q7v83BKvPbM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fp7jrr/dEsCVtFlSdfGnkQS6JPXpq1xHR/77v2vREIWvZVbcARg0zCcQDoBALbYrN
-	 g+XLefrqBAbcvH3rcgLgZK62VFnQ9lvR+ln7K4z84PkvTHLFOmm+8sXTFcEPSZB813
-	 f6C7nUFCR9X8Q/prgRQv9ngwIvTEjICrGAG8Psgx9lCEzTNUss0PiGn06CyKe3rRBG
-	 mgHroVg5pTJ/MneTpCMg6MItHED5bqWU0I+B3pflt90dGi/102YlapyqmMGqGg8p5S
-	 wX7B2WpwcE/4dgYMKKfI/GwUneGuh3CawSn9wkTM6Amfcd2w3JI74MCBrhiq7yB2md
-	 S07kAMBIdv6fw==
+	b=bwHDO05ZeAzYTw2PKftPg3TgDOhcv8XP1p3VlGpEjWD0LEfb5DWa4LYN8Tal6hV7B
+	 yDxRydJxAXOiwc1Yi26qNLb0hsKN6wx0Ik2+gEL6GFYciQfMYodbiE3h0iSnq7hoXo
+	 vM6HpRWXPOCjihkFLtnClbKJnSkn//MV0MSNT8Kq0VQNtxDjfe0sQ/HcCrAdmquhMK
+	 qITTYznaO0sJ7mIWYzjkXCkWBKrHDIjpfd3l642joD8DkaaeCQtSW+CgcHoPF5jsI2
+	 MckYM8WUATDbPoSeqZxuG8pmHNjqxFQA1m9GU5QhhM/Mqh32Jc9QBr6TWt4poO4aJw
+	 xYsMSGSK/S96Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B0F45061D;
-	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A76ED50632;
+	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:39 +0000
-Subject: [PATCH v4 04/18] media: verisilicon: Copy the buffer metadata
- before a job can fail
+Date: Sun, 06 Dec 2026 05:57:45 +0000
+Subject: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines only
+ while using them
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-hantro-robust-v4-4-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -103,11 +103,11 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1246;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=4115;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=OB5Gtw+zjNXr0FzxiBH7YDVEnqCby3NQ2otGfQ7xI5Q=;
- b=KUxsrufjgIjI8lO+3cC+m1FYUsUD/ntPZLKeEt3QagzsiNlvs7ogLvZ2Jpx+frs7G+E6JjYKH
- CTlAgj03i4WBysXk2H+loBhYnO4Yoi/30Pwf9EuOd9mA3KBaLa69cNS
+ bh=AkCo3ckq2+dbqN4M6A18cZ1nLD5OCg2UTlkQBcOI1/Y=;
+ b=yJOB/ESQdPa9YVGA4nDSHi9VDhooyQ/steF4PGd281qCZvvFG+C5GNdK60dl2q5kYlfn5V5VO
+ eeaA4lZxqf0ASoMquLysvLASdksiwTI0QgF2H6lp6YwiWAI9Mxau7QT
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -136,38 +136,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-device_run() copies the OUTPUT buffer metadata to the CAPTURE buffer
-only after pm_runtime_resume_and_get(). If that fails, the CAPTURE
-buffer is returned with the error flag and a stale timestamp, so
-userspace that matches buffers by timestamp drops the wrong frame.
+The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
+AV1 resets with the decoder. Get them as released exclusive controls and
+acquire them only around their use, so that the IOMMU driver can
+deassert them too.
 
-Copy the metadata first.
-
-Fixes: 6c2eb77bf566 ("media: hantro: Move copy_metadata() before doing a decode operation")
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/media/platform/verisilicon/hantro_drv.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
+ drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
+ drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
+ 4 files changed, 26 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index fa867168b947..40ff60dd098a 100644
+index e268858269ff..26b273cd339d 100644
 --- a/drivers/media/platform/verisilicon/hantro_drv.c
 +++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -202,12 +202,12 @@ static void device_run(void *priv)
- 	src = hantro_get_src_buf(ctx);
- 	dst = hantro_get_dst_buf(ctx);
+@@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pdev)
+ 			return PTR_ERR(vpu->clocks[0].clk);
+ 	}
  
-+	v4l2_m2m_buf_copy_metadata(src, dst);
+-	vpu->resets = devm_reset_control_array_get_optional_exclusive(&pdev->dev);
++	/* Released: the IOMMU of a core can share its reset lines. */
++	vpu->resets = devm_reset_control_array_get(&pdev->dev,
++						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
+ 	if (IS_ERR(vpu->resets))
+ 		return PTR_ERR(vpu->resets);
+ 
+@@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pdev)
+ 	pm_runtime_use_autosuspend(vpu->dev);
+ 	pm_runtime_enable(vpu->dev);
+ 
+-	ret = reset_control_deassert(vpu->resets);
++	ret = reset_control_acquire(vpu->resets);
++	if (!ret) {
++		ret = reset_control_deassert(vpu->resets);
++		reset_control_release(vpu->resets);
++	}
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to deassert resets\n");
+ 		goto err_pm_disable;
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 02fcd74e5ee0..f04d3cc0c1a8 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -482,10 +482,16 @@ static void rockchip_vpu_enc_hw_reset(struct hantro_dev *vpu)
+ 	if (!vpu->resets)
+ 		return;
+ 
++	ret = reset_control_acquire(vpu->resets);
++	if (ret) {
++		dev_warn(vpu->dev, "Failed to acquire resets: %d\n", ret);
++		return;
++	}
 +
- 	ret = pm_runtime_resume_and_get(vpu->dev);
- 	if (ret < 0)
- 		goto err_cancel_job;
+ 	ret = reset_control_assert(vpu->resets);
+ 	if (ret) {
+ 		dev_warn(vpu->dev, "Failed to assert resets: %d\n", ret);
+-		return;
++		goto release;
+ 	}
  
--	v4l2_m2m_buf_copy_metadata(src, dst);
--
- 	ret = ctx->codec_ops->run(ctx);
- 	if (ret)
- 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
+ 	udelay(5);
+@@ -493,10 +499,12 @@ static void rockchip_vpu_enc_hw_reset(struct hantro_dev *vpu)
+ 	ret = reset_control_deassert(vpu->resets);
+ 	if (ret) {
+ 		dev_err(vpu->dev, "Failed to deassert resets: %d\n", ret);
+-		return;
++		goto release;
+ 	}
+ 
+ 	hantro_iommu_restore(vpu);
++release:
++	reset_control_release(vpu->resets);
+ }
+ 
+ static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
+diff --git a/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c b/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
+index 833821120b20..a16c43bdeb24 100644
+--- a/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
+@@ -115,7 +115,11 @@ static void stm32mp25_venc_reset(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 
++	if (reset_control_acquire(vpu->resets))
++		return;
++
+ 	reset_control_reset(vpu->resets);
++	reset_control_release(vpu->resets);
+ }
+ 
+ /*
+diff --git a/drivers/media/platform/verisilicon/sunxi_vpu_hw.c b/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
+index 02ce8b064a8f..f15ead62dc96 100644
+--- a/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
+@@ -91,7 +91,11 @@ static void sunxi_vpu_reset(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 
++	if (reset_control_acquire(vpu->resets))
++		return;
++
+ 	reset_control_reset(vpu->resets);
++	reset_control_release(vpu->resets);
+ }
+ 
+ static const struct hantro_codec_ops sunxi_vpu_codec_ops[] = {
 
 -- 
 2.55.0
