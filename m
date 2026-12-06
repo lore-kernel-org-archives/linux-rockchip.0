@@ -2,48 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3926B606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 22:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67ED4606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 22:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1OGjHST;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovozltsk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K3sXV3QL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acQGekhg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZI22j7VY7Z86d7JTRnyg81CdCBnOoxKcf4iYAOgxSbc=; b=v1OGjHSTteIK637zSYNLEMzW+f
-	O4FZUJFMfIHl51PB4HHfNQHWjTuTHljtS0MDdcYZsVDO/GKVLpMxflmv4u03FnbjdUAksHB1r21xx
-	E3fAQ9PVpDX2pS1uIYvn5hA0eNmMDo2iQ4+UsWavCdq70bON5VunVaIaCO7MG+VgWqnGXOMxiYLH3
-	RiW42EOt9f81FWV68KJNdzJ4OIjvvNTn3k+jHGwPPRX/svuGbT1EQTI2j7xk59h4ToYsRVQhBYRD7
-	JiiczNI6g7k+nKMzMxbgQGEh7gIHb4C8Ym6t14BOr/jqQW5DYl+AYNQO0f0LwF0SsLfIvDgPEGPg0
-	8Fn1ejRw==;
+	bh=7TMPAmEJP35AmuxmCiGZEqFmxudQGcrYZrVoaj0uRcE=; b=K3sXV3QLqp0gP/h4z0EGlP0dw3
+	rF9pz3Op7S/WtapBTMrOKb0oolGw1HUOpl6DT/reSvyld3DsH1symlbZeyPARod0IITck1oYTdtUD
+	eOq7Rfgy55dV2ZQbdlKotANtOdXzxsOr3fVMln6bDQ8URTTdNL1knqyO9mLfsxdadjoXsm//qxaDD
+	iOGk2Fdpumovf13wzCGypfIavpyQzbD6zEAgm6QY3kxKp/FafPoTFJVa2TmxtL6pnAS3pqKHAPBlh
+	P8q5fMtM4/BS1nC8beIC0Bvzj9kHY9/s6jtg2K/oKGNMpeNXsLIs0caoxmvoTRJQjD0cQQqyJwfwQ
+	OCdEJkEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKha-000000049uY-3Akk;
-	Sun, 06 Dec 2026 22:27:26 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaKhi-000000049vV-1yRJ;
+	Sun, 06 Dec 2026 22:27:34 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKhV-000000049u9-0pSC
+	id 1xaKhY-000000049uV-0jK5
 	for linux-rockchip@lists.infradead.org;
-	Sun, 06 Dec 2026 22:27:22 +0000
+	Sun, 06 Dec 2026 22:27:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4501960A54;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8462B40573;
+	Sun,  6 Dec 2026 22:27:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66FC81F0092B;
 	Sun,  6 Dec 2026 22:27:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F011D1F0093B;
-	Sun,  6 Dec 2026 22:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596040;
-	bh=a6bSqMwKCuy/dkMt+EFWBSywzfrtO32CFXTc1KPkxSc=;
-	h=From:To:Cc:Subject:Date;
-	b=Ovozltsk2bK1ZpK4Y6D8uJb1rf2ys4J/A9PixEI+g7B6SwH2AwSTuR+s8GQq4tXey
-	 vFaAByKPd+Ac11eJejscXpPWIfokLMs5BpGTf+423wmh2rb3efAtaxMKoa+koC2wkO
-	 VInq6rLo9ruM4ZK8XCt3X5oknwOV3V8+jfpATfIXmsR+4HNT0IyEL2k8dd5cnZuIO3
-	 2o7JZqie75gCrF90jB7KBRHrz5R5WJdeAx94AUrXtZoOnUrdkDxgAdPyKsz7E8XEAj
-	 TM50tldt3WaM034eZRUmuWQHzopRAysPpQz/MV8pVRWM11kohg2zN2mNRgUxJ0A83h
-	 00ITk7I3hHySQ==
+	s=k20260515; t=1796596043;
+	bh=WDYwsYrj1qLk2g2rSA1i4QZv038+S6G6amU38e1xO/0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=acQGekhgmcGmQ7eK6qqXsSKRFDhUjgHO0DCc8lxNOFhLE/WSdNdPF4NxAo3Fy7jYE
+	 4cnBS/MD9RNYQzKv1CwVW2LH2u/NOFCUS2qv3MVqCqA9kw0IPkdpzkjX9mJdyBaOPa
+	 ikSG+rGm5njb956Qso9ZAt9Mx3GARoh+TbU63wOrtAk2OnMAhvjD/0Vwm8r/yP0FUZ
+	 q5f8+UO9XGiKMUwVLwZ7KU2Gz6SWQhdxxxCfNUD/AE/9wMtSProaNCjqWa4GhEKfHm
+	 QmYcZukm3MGtWhdeCo0Wrc6YlkRxYv0QkupopUbrKNyhWN5shaerrq9HP6ZfNOuPEJ
+	 kIJl2sMVk3MNg==
 From: Niklas Cassel <cassel@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -61,13 +61,15 @@ Cc: linux-pci@vger.kernel.org,
 	Heiko Stuebner <heiko@sntech.de>,
 	linux-rockchip@lists.infradead.org,
 	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 0/5] PCI: Describe the reference clock architecture of a Link
-Date: Sun,  6 Dec 2026 23:26:07 +0100
-Message-ID: <20261206222606.2922399-7-cassel@kernel.org>
+Subject: [PATCH 1/5] schemas: pci: bridge: Document the REFCLK supplied to the Link
+Date: Sun,  6 Dec 2026 23:26:08 +0100
+Message-ID: <20261206222606.2922399-8-cassel@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206222606.2922399-7-cassel@kernel.org>
+References: <20261206222606.2922399-7-cassel@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6965; i=cassel@kernel.org; h=from:subject; bh=tIoXmqPQxGLiC+kKrZLvNM9EgDTpe/EYXfzlZVOrqOU=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/yr+/1s4gneOes5Dvy5/G2Ng6iGUXVfenzen9Wra ndd4NtW0VHKwiDGxSArpsji+8Nlf3G3+5TjindsYOawMoEMYeDiFICJXOpmZJjKyzz9H6P5zeMz rpqxB61don/FW9BQsXvy4hK7C7KmezsYGR6uW2n3bcGJC692/P8wYa1G7qH9Gy7uVVlUILP7b2L h74nsAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1576; i=cassel@kernel.org; h=from:subject; bh=Es0Jd7d7FxF0J9o5DXpuqIoYvBcONVn70QCG0fe3Vqs=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/ybbLSPZW+G1FntvMUC2aeqjzz3zT3x/Sm7tvqvh cn282fnd5SyMIhxMciKKbL4/nDZX9ztPuW44h0bmDmsTCBDGLg4BWAiM0MY/uf94OJY62OsuqXU P/b18ie7b2+d/1A6iE284+bR7AT9U6sY/heF3iu/8Kjw6RYtFu0niem794hsu/ig9/X2H9p7uPo OC7EDAA==
 X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,165 +83,52 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is the first non-RFC version of the ref-clk-mode proposal [1].
-Anyone is welcome to take over the series. I've personally mostly moved
-on from PCI stuff, but still want to help contribute to a generic
-binding to describe the refclock architecture.
+Several boards describe the reference clock (REFCLK) that the platform
+supplies to a slot, or to a device soldered down on the board, using a
+clocks property in the Root Port node, e.g. the R-Car Sparrow Hawk,
+Salvator-X(S), ULCB-KF and Geist boards. The Linux PCI slot power
+control driver enables this clock when powering on the slot.
 
-A generic property is still needed: S32G dropped "nxp,phy-mode" until
-we agree on a generic binding [2], and a patch for R-Car Gen4 hardcodes
-SRIS mode per SoC [3], although the reference clock (REFCLK)
-architecture depends on the board.
+Document the property in the PCI-PCI bridge schema, since the REFCLK is
+supplied to the Link of a Downstream Port, not to the host bridge. The
+spread spectrum clocking (SSC) configuration of the REFCLK can then be
+described using the standard assigned-clock-sscs property.
 
-Having a generic property would allow e.g. R-Car Gen4 and S32G to use
-this property rather than to hardcode.
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+---
+ dtschema/schemas/pci/pci-pci-bridge.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-
-Patches 1-2 are for dt-schema, patches 3-5 are for the kernel.
-
-Rob, in your review of RFC v1 [4] you wrote:
-
-> I think we're mixing SSC and clock sources which are mostly
-> independent things to describe. SSC is configuration on top of what
-> the clocking topology looks like.
-
-Agreed. The property no longer encodes SSC, nor which end supplies the
-REFCLK:
-- The REFCLK that a Root Port supplies to its Link is described with
-  the clock binding in the Root Port node (patch 1), as you suggested
-  for Marek's slot clock [5], and as several R-Car DTs already do.
-- SSC is configured with assigned-clock-sscs (frequency, depth and
-  method, not just on/off).
-- The same property is used for both ends of a Link (patches 2-3).
-
-> Let's assume we define a 'clocks' entry to represent the PCIe clock.
-> We could define no clock to mean 'using the slot clock'.
-
-I tried, but the clocks cannot reliably tell the architecture:
-1) An absent clock would need a meaning ("no REFCLK supplied", "uses
-   the REFCLK of the host"), but in existing DTs it only means "not
-   described", so this would change how existing DTBs are interpreted.
-2) A supplied REFCLK does not have to be used, e.g. by an FPGA card set
-   to its local oscillator, or by a ROCK 5B in endpoint mode. The DT of
-   the host is then correct, but does not tell the architecture, unless
-   it describes the oscillator of the card.
-3) Both ends need SRIS mode if either REFCLK uses SSC, but the SSC of
-   the other end is unknown. Always using SRIS is not free either: DWC
-   based controllers do not support L0s in SRIS mode, and send SKP
-   Ordered Sets about ten times as often.
-
-So this series adds one property, for what clocks cannot express:
-
-  refclk-mode = "common" | "srns" | "sris";
-
-i.e. Common Refclk, Separate Refclk with No SSC, and Separate Refclk
-with Independent SSC. It can replace vendor specific properties like
-"nvidia,enable-ext-refclk", "nvidia,enable-srns" and
-"rockchip,rx-common-refclk-mode", and drivers keep their default when it
-is absent. It also helps discoverability: an endpoint which does not use
-the REFCLK of the slot can report Slot Clock Configuration = 0, so that
-the host does not enable Common Clock Configuration. Patch 4 does this
-for DWC based controllers.
-
-Which value to use depends on which REFCLKs spread (both ends of a Link
-use the same value):
-
-  REFCLKs   Host SSC  EP SSC  refclk-mode  SSC setting
-  --------  --------  ------  -----------  -------------------
-  common    either    -       "common"     host, if it spreads
-  separate  no        no      "srns"       -
-  separate  yes       no      "sris"       host
-  separate  no        yes     "sris"       EP
-  separate  yes       yes     "sris"       host and EP
-
-"SSC setting" means assigned-clock-sscs on whichever clock does the
-spreading, if its SSC is configurable.
-
-Examples:
-
-  /* Sparrow Hawk: one 9FGV0441 feeds the Root Port and the M.2 slot */
-  &pciec0_rp {
-          clocks = <&pcie_clk 1>;
-          refclk-mode = "common";
-  };
-
-  /* ROCK 5B in RC mode, connected to a ROCK 5B in EP mode */
-  &pcie3x4 {
-          refclk-mode = "srns";
-  };
-
-  /* ROCK 5B in EP mode, in a host whose REFCLK uses SSC */
-  &pcie3x4_ep {
-          refclk-mode = "sris";
-  };
-
-  /* Endpoint with an on-board REFCLK that uses SSC */
-  &pcie_ep {
-          assigned-clocks = <&refclk_gen 0>;
-          assigned-clock-sscs = <31500 50 CLK_SSC_DOWN_SPREAD>;
-          refclk-mode = "sris";
-  };
-
-As in the examples, refclk-mode can be specified in a Root Port node,
-or in the host bridge node (like num-lanes), e.g. for RK3588, whose DTs
-have no Root Port node (patch 5).
-
-Tested on two ROCK 5Bs, one in RC mode and one in EP mode, using the
-overlays from patch 5. For the EP, lspci -vv on the RC showed SlotClk+
-in LnkSta and CommClk+ in LnkCtl before this series, i.e. Common Clock
-Configuration was enabled although the REFCLKs are separate, and
-SlotClk- and CommClk- with this series.
-
-Changes since RFC v2 [6]:
-- Add patch 4, which was sent as a reply to RFC v2, as a user of the
-  property, like Krzysztof asked for on RFC v1 [7].
-- Add patch 5, which sets refclk-mode in the ROCK 5B PCIe overlays.
-- Add a table of which refclk-mode to use to the binding descriptions,
-  and make it clear that SSC configuration is optional.
-- Keep refclk-mode valid in both host bridge and Root Port nodes, which
-  was an open question in RFC v2, since e.g. patch 5 uses the host
-  bridge node.
-
-Changes since RFC v1:
-- Rename ref-clk-mode to refclk-mode (Mani).
-- Drop common-clk-ep and common-clk-ep-ssc, and describe the REFCLK
-  source and SSC with the clock binding instead (Rob).
-- Add the property for Downstream Ports as well (Rob).
-
-[1] https://lore.kernel.org/linux-pci/20250425092012.95418-2-cassel@kernel.org/
-[2] https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
-[3] https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
-[4] https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
-[5] https://lore.kernel.org/linux-pci/20250410204845.GA1027003-robh@kernel.org/
-[6] https://lore.kernel.org/linux-pci/20261130225254.204664-5-cassel@kernel.org/
-[7] https://lore.kernel.org/linux-pci/51fa853a-61d6-4c8f-8636-80cce90d0a94@kernel.org/
-
-Niklas Cassel (5):
-  schemas: pci: bridge: Document the REFCLK supplied to the Link
-  schemas: pci-bus-common: Add 'refclk-mode' property
-  dt-bindings: PCI: pci-ep: Add refclk-mode property
-  PCI: dwc: Clear Slot Clock Configuration for separate REFCLKs
-  arm64: dts: rockchip: Set refclk-mode in the ROCK 5B PCIe overlays
-
- dtschema/schemas/pci/pci-bus-common.yaml                   | 30 ++++
- dtschema/schemas/pci/pci-pci-bridge.yaml                   |  9 ++
- Documentation/devicetree/bindings/pci/pci-ep.yaml          | 33 +++++
- arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   |  1 +
- arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso |  4 +
- drivers/pci/controller/dwc/pcie-designware-ep.c            | 11 ++
- drivers/pci/controller/dwc/pcie-designware.c               | 48 +++++++
- drivers/pci/controller/dwc/pcie-designware.h               | 14 ++
- 8 files changed, 150 insertions(+)
-
+diff --git a/dtschema/schemas/pci/pci-pci-bridge.yaml b/dtschema/schemas/pci/pci-pci-bridge.yaml
+index 39a53eb..38552a6 100644
+--- a/dtschema/schemas/pci/pci-pci-bridge.yaml
++++ b/dtschema/schemas/pci/pci-pci-bridge.yaml
+@@ -28,6 +28,15 @@ properties:
+     contains:
+       const: pciclass,0604
+ 
++  clocks:
++    description:
++      The reference clock (REFCLK) that the platform supplies to the Link of
++      this Downstream Port, e.g. the REFCLK of a slot or of a connector, or the
++      REFCLK input of a device soldered down on the board. The spread spectrum
++      clocking (SSC) configuration of this clock is described by the
++      assigned-clocks and assigned-clock-sscs properties.
++    maxItems: 1
++
+   port:
+     $ref: /schemas/graph.yaml#/properties/port
+ 
 -- 
 2.56.1
+
 
 _______________________________________________
 Linux-rockchip mailing list
