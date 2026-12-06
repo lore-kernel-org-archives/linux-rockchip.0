@@ -2,103 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7054B606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 11:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3C0606A338
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 11:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cjFKhFW5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfxGsyTj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Az2sD1Ud;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuTDLPjc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6i+prYlwTKX8tMwzgY2gJFewumwQSkmRATHg30CpdW8=; b=cjFKhFW5RdpUXWmlnrRtKlluHZ
-	S+Kfao4AcAxAYhXqnUXDnMIndveAmqR6MegjZovbdNpqSTmq18irruF9/lzFVInFgFu8Wq6NaBPAa
-	sp2tnngar8yNFe5R6I5fyaSXwmGnSYMbsBFR9rFkPwyoBIV94tPW+N0YZ0HSUtNSbKmz6cvDZWqVy
-	EnBN5G9yDrcHsRKodZoO+hLEO1UmmaUcjHq6+YjOC/eXRW65pHD6ucW3P1hPCEaW5TwjSxlSRknZ6
-	nZj2yu+mQQfUVNr0YA/NTT+TiAMbEKV6ZXjwg6jVOv3aFn2WyS1gqSw2vZBVLROiKllOGRm5NxBem
-	jnXgs2ig==;
+	bh=V91zppFakyFYWYXbbL7L22cVlX3PnPcTIPEF41e82Ng=; b=Az2sD1Ud2Yz/OlCqxyFM1Mcbgx
+	Pqjbiq7PyclfuWByyWJX/2ih1VROYLtBvKC9W7z8zzNMtFS3g18cyFetrW0Csv0heNbuMsGjYQ9s+
+	aI6gd4b8Did+tqRmCmERRN4xUBGJazG68KhU94OR50DJsPdbbJQuVisqe2RE+qLFgQA1Dvywjogb1
+	EHnwE+QKWs5+OVLYK70eE5a+FBZH1H+EuWvNsl1YYD34oUElQMSRhJpqWRpvSWKFP/e3kH4NkFzud
+	K0YlzCc3qmUmI1Lj7kxFySlJrQUTxE1jvdX23q2SJRbpEH2If+JbRBW1mVqMkO+Q7iQ1UM24405BW
+	CUGPM0wQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaA0B-00000003UmP-3Aou;
-	Sun, 06 Dec 2026 11:01:55 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaAF5-00000003VRs-2CR6;
+	Sun, 06 Dec 2026 11:17:19 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaA09-00000003UmB-3nqT;
-	Sun, 06 Dec 2026 11:01:54 +0000
+	id 1xaAF4-00000003VQQ-0ReE;
+	Sun, 06 Dec 2026 11:17:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D107360DAA;
-	Sun,  6 Dec 2026 11:01:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4B97B611BB;
+	Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554912;
-	b=Pc3pg22vB7bQFdPJMFBbKwY01aVGPZCUsqIQHN0Zzblvryyzx4m12s6XQDFKxuorlhW8
-	 w6OCByJh1mieipw6QE267UudD063N0whm9omFnuVUp+tU1BK4VQvAcTJb6/OzwjE4IOVf
-	 trCa2eGjeUZBjn1cvUsjELRT6fX17MTcmScKqRqXMf6p1tA5Yo99c7eN1cZcl2iADvOd+
-	 T5yrq2OlDSIzs96qs2qwznJI5Yiaf8U3ZVC2EbmLCgNR77oK4ULhU1mOa0Fkda1SCEn4W
-	 7bg/v2x1ZkGaHJSbFY57Q8hQiEWTLQyG76+flhJRFZlULNA2jZE31H9zrF+cVT26o4Q==
+	t=1796555837;
+	b=aMCVsDosTAfmjYl9feQp9sw9mX/pDl+L3h366S87cICxHYZJFYf7y9y8VUh2AhitNQgw
+	 A8vPT5kHUT/ezwYFyKEpzR0dlslsQM+qd6nkuoTboL1siyXvmmizSs8Wv+htmWoqeVwUW
+	 5dEd3lDspG5sZJ/T9F0ganWj1ulIshAayx7zdrPfN/ClHhGICgM7JBVqvTt/cQ6KzVBWw
+	 HPLqh8usIdN85kB4ivRl60QjjUmw5wetpLfSQJAQWATUuMo36N+ZcQDUx2N6ogwCoeq9M
+	 w7x7AiS6Kt1p6jYQEEvHs9Hf5lQqM1c22u7ni+3DSDNOW6d6/tH2B653bucPAkQ8VNg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554912;
+	c=relaxed/relaxed; t=1796555837;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h9/YfU8hAAogatMrjbJ4n+NFjy89klzZE5sOYB9oooo=;
-	b=0gLLWZVIvZ7IygoXqbJtJBcX4E2/PF7maEohIgNDPvrVzW7yxwHGhx9H3gRrcc80b3sW
-	 WyaohBlTLc8Fbkwc2NT8QEiheWMmkTG2nuNZArhTwLedLqI6OPh13DvGmiiJtRfmaWDw5
-	 KHUvNZ2ZuUt93LybmW4GLvZw7Lpi4ZX9qpjuEaHnkzf4Pb3AISd3D2584L/1MWm7PV5RK
-	 0yzx2G0vNyMfzCk3YFPGUXnbg7MGMa2RLSt1xZ4x4naMLk3BvmYl3rfOo6Mulzy1V3tb2
-	 3ln1YCnQeOtodK4cUSi+g3nSPMA7Pi5p47wBpIeCIZczgthIMaCde0R9iV0t/8vXmbg==
+	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
+	b=pxRrJpRIJfS5uom0y7y5yRv7MmtBqhl6KLgVf+JpJhfpKGbvt5PmFZJdtviqrKwUz3MN
+	 k/STAvTxuadxznJed4E9q0RVJ6tE6s9uwK/qh0E6cHKaA8hmrhAEL9aTlyCeCvZRZ4IJV
+	 Z+4L2IWhdWZKYBsF2EEI38HPw58rDrkr60kHqwCFmkTyl6Yy9rV9QWfxgeRQ6hNxHKQFU
+	 xCQPOkGBkPC4nskUBpwosF8lBGkBmGe/8X2qOBeED6MVZrc6fVi4U02qFXr6IlUgCE6PB
+	 iIYVWwtplaFdl/lKzSDNO/JLm+WEoGPQZHI8d5U3uw4VrSm6Kg7C1jJFSi290WDQiQw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 084421F00A07;
-	Sun,  6 Dec 2026 11:01:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 85E521F0093B;
+	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554912;
-	bh=h9/YfU8hAAogatMrjbJ4n+NFjy89klzZE5sOYB9oooo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DfxGsyTjeaaEYALPKeEBx1ms20Jv+NyqTwOSKkE+0KOc8c/Qn0R8QTGMuOvd1rNLz
-	 AwCiQBHsuT6rzkRK9hCQ7ZOTCUwawRQHw0D0eOL1iitNvHlyRUL4+Ocyoc7KVLC7ni
-	 AdgBXYcfDAm4sWGKPJa4s2vhPm9WtR9F7AgPPatuVOytfegIMtpCrp5dmz7aSYnZlR
-	 YOInbSj/HIe/ySMvjBvKIckqHPhYPUkQhS09TRTNhkKAEskH+9my5ANggf4NMYloch
-	 N7rpYkwtq1vKt5Y8ZZFwbzhm3HQLM5dF0t19s+rNPp/vgSPH/hYQrjDoZUr6/NxU+M
-	 15fp9R/oQ3uWA==
+	s=k20260515; t=1796555837;
+	bh=hLkxJsP+YBA8lD3/0pV+dBzFl6aGVfi4KB6rTgw1YLg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GuTDLPjcSkirelxxrzLC3vYm7QZ3tChLG4ngwbwptMQZFUSkBYnFpLQfO7T5fx/AT
+	 OMEAJ2lvWdFHMHyylOo1vnjwKH38BnU12GWXtQtGFkF5vJGWyPEsNp0ZyXQ2tA9Ufo
+	 C3JQ5oIfu/bpF8VgPxGrCejGZqRecS4FMQPk2A30iZ6kZlyKg0IL8uD6QUj62LLEm8
+	 apUofFHTWgyQXBUhxmy8kT/3q1y84YbgAAxXGOyVPDWlIm7xNg3HJhiSm591jh9wFa
+	 eTkSyYyzp3CaNsI6RAQdg1RtSK7bHv0PhuhQYN4tXzxXrWmRx/3OKlhUnMqezMlrfB
+	 pbRY4hpikl7Gg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59BA850711;
-	Sun,  6 Dec 2026 11:01:51 +0000 (UTC)
-From: Tobias Merkens via B4 Relay <devnull+tobias.merkens.bayern@kernel.org>
-Date: Sun, 06 Dec 2026 11:01:30 +0000
-Subject: [PATCH v2] arm64: dts: rockchip: Add SD card power-off delay to
- RK3328
+	by lkml.kernel.org (Postfix) with ESMTP id 0D3D95073C;
+	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
+From: Chiyuki Akatsuki via B4 Relay <devnull+thesnowfield.sakurapi.org@kernel.org>
+Date: Sun, 06 Dec 2026 19:17:10 +0800
+Subject: [PATCH 1/3] dt-bindings: display: rockchip-vop: Add RK3308 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-rk3328-sd-delay-v2-1-fb1262882ea1@merkens.bayern>
-X-B4-Tracking: v=1; b=H4sIAIlAFWsC/yWNS27DMAxErxJoXQYkLctyV71HkQVtMY3axi5E5
- 9fAd6/tzu4BM2+ezrRkNfe6e7qi12x5HBbgl53rTzJ8KOS0sGPkQIwByldVcQRLkPRbHkAUPVG
- SrorBLaufosd834zvh3+2S/ep/bRq1sYp2zSWx3Z5pbXnkJCRhDm12DY+AJNq1/ojNIICHmMHs
- a9rYF83nBoJXgVwy5te4KY2Ae3lLL/jYGr7fjy7wzzPf4UNByrgAAAA
-X-Change-ID: 20261206-rk3328-sd-delay-118411dab386
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Tobias Merkens <tobias@merkens.bayern>
+Message-Id: <20261206-b4-rk3308-vop-v1-1-f686c327e0e7@sakurapi.org>
+References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
+In-Reply-To: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
+To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>
+Cc: Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554913; l=1603;
- i=tobias@merkens.bayern; s=20261206; h=from:subject:message-id;
- bh=rmIvEf2q6/f/zT7V3EkuiXfJ73FBJgRt46JedqfaFo0=;
- b=hF8RYwwvDaf4bborEw7gv85ooDExkQA7zLk25ST1G9r3Y0Rpg/EDAFAtBh+nz+rlZySYQYPVk
- biDA4CqMz1iBE+mBKNpQW3pKiJ1wtJCm5eo1a2GrRou5/Nx0rTmBrou
-X-Developer-Key: i=tobias@merkens.bayern; a=ed25519;
- pk=NAfW9h4kOowd5pLzSpOvPBsYHMMgTrtHAni4dVWfe5Y=
-X-Endpoint-Received: by B4 Relay for tobias@merkens.bayern/20261206 with
- auth_id=1761
-X-Original-From: Tobias Merkens <tobias@merkens.bayern>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=963;
+ i=thesnowfield@sakurapi.org; h=from:subject:message-id;
+ bh=cerGCLWAHc39JlEjpTeWtvOWM+ZlAU6EnpyT/Itq3IY=;
+ b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ3Td2/RtfKO2lgtGRI7ZHAQuWh8SSiJ3JLR
+ as4JQd6VqmJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVENwAKCRD9EFkXzkin
+ Qi15D/9T4oJDirGEIeWCEsixG5lycFY2U7MQ+M53Qz0ydygH5BVQntEEMMIfTrA0u2glR5MkvpU
+ AvgZhoUtIVw4epMmX1gEQtXlUrqNKPUj73chFkk78eudOyHDeuxSvShUKBVrnYWYidaow4R4f+p
+ NmpIpie8SwEfftLip7xi3Jf4n+pi7EsX9Uvk6IFmKNEaRcizwbivV8z2jEVoVQqDqSB4VHk4Qza
+ wDAB9X691FpD2hn5NuERoTkhuE4QbeFgzxvUSYRLECXHwu3s6Ce/ejUSdlDQOZx+dbdUOy9mtqT
+ 4DARFPNIeDAO050GJ2qYn7UdVrqM4FxZzlvew65XhNaY788QLkTd9XHZVOxTdWNlSVzImDMSsPN
+ UKOXpOzDTQJHaN2MeuvAOIPDCLhcNPsY31HJijc1A7Yr4bj6Va/l94TFuohklpu3d6h7WQCIEzh
+ sWbpASxWgJJsrvPwZJceqqKWvf97PLlB9qAIsuYp9Rkf+19vVx1QrmKAkL+Isys4PKGg7A6Vj0Q
+ LOoo3kl3Ka/kHXnycjd1Ruv7G01vlI2RlIYXH9OU6S2f5emHuPPJUObsnXYZA96YueCT9OGFrrN
+ ybgQ3K6GVmYtsLbIQvYoV8Yu65aGH0dQpLyabjeku7od9gE3wxnq3c6nT08YjYMTt1IZJ1usyHH
+ aJGK/qaC1agANaw==
+X-Developer-Key: i=thesnowfield@sakurapi.org; a=openpgp;
+ fpr=CC4057AB72E45B7123AC537BFD105917CE48A742
+X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/default with
+ auth_id=1762
+X-Original-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,7 +120,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: tobias@merkens.bayern
+Reply-To: thesnowfield@sakurapi.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -119,52 +131,33 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tobias Merkens <tobias@merkens.bayern>
+From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 
-On a NanoPi R2S with a UHS SD card, every reboot hangs until the
-power is cycled. The board boots fine when the MMC core waits 1.5 ms
-or longer after it switched off the card supply.
+Add the compatible string for the Rockchip RK3308 Video Output
+Processor (VOP).
 
-Set power-off-delay-us to 10 ms in the sdmmc node, so every RK3328
-board gets it.
-
-Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
+Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
+Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
+Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
 ---
-Tested on a NanoPi R2S with a 32 GB UHS-I card, on OpenWrt kernel 6.12
-with the delay backport. Not tested on a mainline kernel or other
-boards.
-
-The change and the commit message were prepared with Claude
-(claude-sonnet-5-5). I reviewed both.
----
-Changes in v2:
-- Move power-off-delay-us from rk3328-nanopi-r2s.dtsi to rk3328.dtsi
-- Shorten the commit message
-- Link to v1: https://patch.msgid.link/010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com
----
- arch/arm64/boot/dts/rockchip/rk3328.dtsi | 1 +
+ Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328.dtsi b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-index 26c9f4558e..d552131632 100644
---- a/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-@@ -945,6 +945,7 @@ sdmmc: mmc@ff500000 {
- 		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
- 		fifo-depth = <0x100>;
- 		max-frequency = <150000000>;
-+		power-off-delay-us = <10000>;
- 		resets = <&cru SRST_MMC0>;
- 		reset-names = "reset";
- 		status = "disabled";
+diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
+index fdf4b1109..5dab85fc8 100644
+--- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
++++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop.yaml
+@@ -26,6 +26,7 @@ properties:
+       - rockchip,rk3188-vop
+       - rockchip,rk3228-vop
+       - rockchip,rk3288-vop
++      - rockchip,rk3308-vop
+       - rockchip,rk3328-vop
+       - rockchip,rk3366-vop
+       - rockchip,rk3368-vop
 
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261206-rk3328-sd-delay-118411dab386
-
-Best regards,
---  
-Tobias Merkens <tobias@merkens.bayern>
+-- 
+2.47.3
 
 
 
