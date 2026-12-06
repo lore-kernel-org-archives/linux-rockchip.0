@@ -2,101 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C424606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 01:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B64606A322
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 02:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zqADkw+p;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm4yOE/y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rq3HvDSs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=OqbsQhMh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LAuSHKb8LFaOt3p/yZr1dfAwud2OKS6iQNsbvk5wO4I=; b=zqADkw+pWS4EqZB7L7Z925PMsO
-	WO64rwAnTcL/wRGAXibs8LuLcPkj9eO91ANqT3xvEwyIkIZO/PjZNWVRW7+68V7KSxZ+1ToyJd/4R
-	+bo3AZywLG5qkn9my4tnCu9wHnxxVFz+pyb6zn7v1HQiv7fxeZmuwGyO741X/6tY8V8pZps70LzND
-	JwK3OZLaczKVXyIolGMCcyyvt5KUYI3xGHDYAxwhXaZpL8IdMPesbWR5KfqhqDAEiOnS178kDnbiK
-	T73RTbSFHJVMJMRhPRkCz6W8H+NxxYwZmW7QwYVxlhQxiQ3o4M85Slgc1hpImXdN+LkzAAjgz9Ftn
-	5XM9s6Yw==;
+	bh=jyCkQE73QdxfKFyZFCP2jzQC01jgUpIPX9eX53zcgOM=; b=rq3HvDSsFJ1ku5X7EK8xiCAlW1
+	TsmAbGKpi7qcfmigbIPstHATdxVNeAo3EIv1fMVeHGQS1Tiw+wa1GENLIQ+dtx+RznXKIzH7yoZqk
+	b3sWx2JejluOgbVqe2BxAvH3ttgv25NGHpoXUujFZ0aP3g8N5/IJkRFwiaAvjYkgbCa0jbPz23ZjB
+	TQWwSt19+QuIe4PXFQMWG2oWUwgtWxwjFMLeP+LQq8FdBXV1lp36lgOsCSwAtXGX9I+FkC/O0d3mM
+	LgMx3EA6TBRiLa3lhVsfFkwbfTW4SSkafyoWEkft9cbQtdFaqrRsUvbQzDRT2N+IDPh7Q20jWNbpF
+	ZDQYL75A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0t1-000000034dF-0RVW;
-	Sun, 06 Dec 2026 01:17:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xa2OU-000000039Sf-46VR;
+	Sun, 06 Dec 2026 02:54:30 +0000
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0sz-000000034cB-0uME;
-	Sun, 06 Dec 2026 01:17:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E42BA4056A;
-	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796519872;
-	b=hvbuwH8ihbhfRY8KD4QiiR7KHJ3hNM9FZ5D1CiqqviqeFN+SBIDbnimpp6+fwfZ/mazm
-	 FOeoRlQTPk79n4VjEGjA8cFCRGXGbSYwq7za+Czm3DJcN/3GC9m/gyw1puluMc6Xzy92I
-	 e/6y7axghzJ8iyhfu7+5kVBNRS71+Zsv3L0trgV2y7cN/ZbDM/5SOJm181Kr5NsnZRmaQ
-	 ljkYNEHRwIue+FWTWlfJ1gl3pM6ohEt6c67MGX5AC+UBZ6OE+Wnu4+APt/ZpZaB681WQF
-	 bSJH3CU71mu8o7jx+7S5qcod8oBCKxLJcXPKghZzuWfWdhd0JqyQs0cSM/cQ5Js32Sg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796519872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	b=xYCIi7zVBuLx95y1B2HkhtpxrPrhS9EAsBk3KR5iWZA5la5KszG7YjKfoIU69KQ24IpA
-	 MyTy8b2uAp/VjWHefYK3rJ/BiVsPoyI6WESgq7ud0gzlL+WprvF7dHwQShfJzsK/xWOqK
-	 QICZWH8mA4ozVc6Zcp9ZeOcyX+LxW8XUzRMFpPjbgHZS+LGAb9FMFemJ4TXiTaV6Iyerz
-	 zdqkkd+69INLUH3i6MtomkvkI0hzIRzuS+tDDDJDnnkAaPLlCnS05dw7zMHUpClxikVUg
-	 IaBrQQVQ8sU8vwZhkSCvuOI57E4NJRTUIzWb9VWevhI+FLMReyeJ8F76SpLvEc4WJLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 328671F0093B;
-	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519872;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Dm4yOE/yiF7YnVLnCI35Uxj+MlFdDTJHcaXaqn37Yg1aOguzBaic7weJHw+FA2u3L
-	 HT9moR34sEKbJGhLRWTJqlsph7vwvpFoWdEE484aEULveZhENhvSHOzkOKIF953SD9
-	 S82vgOAyq5pC42BUjA29OcmJk/34BJCbQ4MmAS4jOp7P/5pijqn9ejgPRMC1j6qCH4
-	 /PzcvxcJA/hFIO1d+qWoqiLzyRCBwGFpt/WxARfxBt2QjY2NoQ4cIGP7j8dyuR5biB
-	 XHOC0fBefv7N4WkueOp45EaKMLKGR5izfvh/tRKgqPEdwTidIiWjd/1vPDUvn4d8H8
-	 1N88w4UgDHyXw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B242550548;
-	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:17:52 +0000
-Subject: [PATCH v3 2/4] iommu/rockchip: Rate-limit the page fault reports
+	id 1xa2OR-000000039Rf-1oNp
+	for linux-rockchip@lists.infradead.org;
+	Sun, 06 Dec 2026 02:54:29 +0000
+Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f03f3631b2so14351465ad.2
+        for <linux-rockchip@lists.infradead.org>; Sat, 05 Dec 2026 18:54:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796525666; x=1797130466; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
+        b=OqbsQhMhYxhjYwbrFSYAo028ykSbRdViJ5rZGkSBub3sNFgkZdOlfl0w4Liy8jqeh9
+         LUKJ0xlRP2qvQUaxRrxtP2LaLNb/EN+XPxGlc0Oyvxc03SgJUUKVrn5ZfDGzeDoGF15P
+         uZ55rEDwPvJDGcF/0zlAPOI0M8kASRqZPGNQ0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796525666; x=1797130466;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9hpd3lY8Bgm4z6+UgiBAPUW3Ywj606Z24unPU+cax98=;
+        b=VNo+g6egI47Mb5aCFZEdhOWpVzWkE2ZAmzfaWT8AtkouCV5K3FDJ5guEClgq13wjuZ
+         Z2zBvnPALhwx/+IK+0xBlLPiUnrPEoU7iwnTkwMjO1o3vhGZTXXFGFjazXaaqbBdVJDV
+         Y9qQtAaJ/zi8J8zidNji9EQqKGkIynAibNBI5CmQh1C5PScfR6w1FumgWzWGckI253ic
+         2iro0uVMMqZKlorffa4lXQDJnSfqy5hJksmrmqsxXShZaG3kUI4+5Do5jvYHYD3OfSrv
+         ea1SSpHqoSOqloYU35p/QGADaQLp+UuyVSQfO6Yh+jri1SiHlSiF2Wn4alwfHD2Cs9HA
+         ZCDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdXgWswCM4oRCIAVbnUukWbEDtxykRsb6CRCy946aOK0MnWfKk4j+tJavTa4eu/SRA8FTOgkwWgxXmtXpjpg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEhOrQSVG6yXHtot4PNkvimUN33jRfX3PEBZOzqobvCBPtqhAJ6
+	KTYrzLMulvaiN3ALzqY1GfhBnFjngJzCsrqy/EFh1KsES+SDIcu8GGcemyIJRzkULKR/aQmrLPC
+	akKq2Buw=
+X-Gm-Gg: AZFdTZdCQJL9ZOL8ngyFXDQaD0Pg5dcgrpYkQ1N5rfcrSBZhDireyhzvE3bwUrx+c5F
+	ElswPuipG9oG0RTrfeeTvm/3D6RqPoUblNfhmr8igDVTG0G0JStpoX+7KB+/hvmjil6qTW+ca6E
+	Q3UsJN4VsU2nlaCfh+8HfagCWxHX3UsmBUqyb7O+xqjHOFWfkEoXdDvvmA4azjg2xkskeXPEeSv
+	AHRE08C4uOiYRvmEtKJCBucvst0Ygkbl66pzKyJL0v/XtZySU6Vde27yuV8ER6y/ajUiTQzG/6K
+	v3czXWYIRdilscNFTNd815ukxIGx2KxthxUjHSqp5uJ8zMOgSa8vcqXtmdlHqPaKLsRvTBwGauX
+	Om7iXEMrsugaQtnnEO+rlpwSkVOMrhZmAjKb/wI12IVELD3nXMw9n329h+Ou/mw0y51m54Rjn6R
+	B3ajx4c8/8p9kcfLKVycM9s1CJNN9ZUydOzAEfkwwe5MNquYFDk4jHOuLrvFiP7qZp7YhfNNtx3
+	p4XFkPl0OiiLCW9IC+AcPbxWNh2pD/r6zvB04ciO+WYTaa0HGhOE3ijcP9xWUGP3KwT2/Td4WVG
+	hfDC6mapWhbebEmnnGmuAMILl+wKg3kkIMJm38QD94vo0EiBBKfLLh1ZYAJsicekfbBxRQK5axJ
+	UWfqYOl87zK8J+g==
+X-Received: by 2002:a17:903:2284:b0:2dd:c053:82f1 with SMTP id d9443c01a7336-2f1ba13415dmr62046635ad.40.1796525666083;
+        Sat, 05 Dec 2026 18:54:26 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79405d5sm31832785ad.47.2026.12.05.18.54.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:54:25 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] accel/rocket: Count a core only after it is initialized
+Date: Sun,  6 Dec 2026 11:54:07 +0900
+Message-ID: <20261206025407.560876-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-iommu-rockchip-faults-v3-2-c74f38a3b6eb@gmail.com>
-References: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
-In-Reply-To: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
- Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=3051;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=fwvB/RVFzlkFc5G0ZU3tFcWpJLXMyAJHBgL2AXTPwVA=;
- b=pOVgBegy2nxSEyrsXk/MsYgx+K3T48Tm8oIddignapc+PXZpzr0PyIEVoZUJHyc6opanKiuTJ
- eNCZZEMoXcdAoYaKmyPtxEJJaEuS6A8o7N2tctlWQ+nNieb2wAlNABN
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_185427_508995_1FCCD6E2 
+X-CRM114-Status: GOOD (  15.47  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,105 +98,104 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+rocket_probe() increments rdev->num_cores before rocket_core_init() has
+called drm_sched_init() for that core, and the DRM device is registered
+when the first core probes. An open() during the probe of a later core
+therefore passes an uninitialized scheduler to drm_sched_entity_init().
+That is accepted today, but [1] is going to reject it with -EINVAL.
 
-rk_iommu_irq() prints three lines per page fault from the hard
-interrupt handler, now with iommu->lock held. A VEPU121 core on RK3588
-that kept faulting took 149 faults in its 2 s timeout, and a 115200
-baud console kept the CPU in the handler for about all of it.
+rocket_job_open() also reads num_cores separately for allocating the
+scheduler list, for filling it and for passing it on, while a probe can
+change it in between.
 
-Print at most DEFAULT_RATELIMIT_BURST reports per
-DEFAULT_RATELIMIT_INTERVAL and IOMMU. BUS_ERROR stays unlimited, it is
-not part of the fault storm. report_iommu_fault() is still called for
-every fault.
+Count the core once rocket_core_init() has succeeded and read num_cores
+once in rocket_job_open(). A file that is opened while cores are still
+probing only gets the cores that are ready at that time.
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://lore.kernel.org/r/20261203140128.6813-7-tvrtko.ursulin@igalia.com [1]
+Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
 ---
- drivers/iommu/rockchip-iommu.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ drivers/accel/rocket/rocket_drv.c | 14 +++++++++-----
+ drivers/accel/rocket/rocket_job.c | 10 ++++++----
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index c9e1183daa5f..1dc4fb8fb476 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -23,6 +23,7 @@
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/ratelimit.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/string_choices.h>
-@@ -117,6 +118,7 @@ struct rk_iommu {
- 	struct iommu_domain *domain; /* domain to which iommu is attached */
- 	spinlock_t lock;
- 	const struct rk_iommu_ops *rk_ops;
-+	struct ratelimit_state fault_rs; /* for the fault reports */
- };
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index 5d7805c41dc3..9252bf51ba34 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -181,19 +181,23 @@ static int rocket_probe(struct platform_device *pdev)
+ 	rdev->cores[core].dev = &pdev->dev;
+ 	rdev->cores[core].index = core;
  
- struct rk_iommudata {
-@@ -606,6 +608,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 	u32 int_status;
- 	dma_addr_t iova;
- 	irqreturn_t ret = IRQ_NONE;
-+	bool print;
- 	int i, err;
- 
- 	err = pm_runtime_get_if_in_use(iommu->dev);
-@@ -632,11 +635,14 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
- 					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
- 
--			dev_err(iommu->dev, "Page fault at %pad of type %s\n",
--				&iova,
--				str_write_read(flags == IOMMU_FAULT_WRITE));
+-	rdev->num_cores++;
 -
--			log_iova(iommu, domain, i, iova);
-+			/* A faulting master faults again at once; don't print every time */
-+			print = __ratelimit(&iommu->fault_rs);
-+			if (print) {
-+				dev_err(iommu->dev, "Page fault at %pad of type %s\n",
-+					&iova,
-+					str_write_read(flags == IOMMU_FAULT_WRITE));
-+				log_iova(iommu, domain, i, iova);
-+			}
+ 	ret = rocket_core_init(&rdev->cores[core]);
+ 	if (ret) {
+-		rdev->num_cores--;
+-
+ 		if (rdev->num_cores == 0) {
+ 			rocket_device_fini(rdev);
+ 			rdev = NULL;
+ 		}
++
++		return ret;
+ 	}
  
- 			/*
- 			 * Report page fault to any installed handlers.
-@@ -646,7 +652,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			if (domain != &rk_identity_domain)
- 				report_iommu_fault(domain, iommu->dev, iova,
- 						   flags);
--			else
-+			else if (print)
- 				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
+-	return ret;
++	/*
++	 * The DRM device is already registered: count the core only now that
++	 * it can run jobs.
++	 */
++	smp_store_release(&rdev->num_cores, core + 1);
++
++	return 0;
+ }
  
- 			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
-@@ -1278,6 +1284,8 @@ static int rk_iommu_probe(struct platform_device *pdev)
+ static int find_core_for_dev(struct device *dev);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 9dc3c1814ceb..c9aca3fcd2f0 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -533,21 +533,23 @@ void rocket_job_fini(struct rocket_core *core)
+ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ {
+ 	struct rocket_device *rdev = rocket_priv->rdev;
+-	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
+-							 rdev->num_cores);
++	/* Cores can still be probing, list the ones that are ready. */
++	unsigned int num_cores = smp_load_acquire(&rdev->num_cores);
++	struct drm_gpu_scheduler **scheds;
+ 	unsigned int core;
+ 	int ret;
  
- 	iommu->reset_disabled = device_property_read_bool(dev,
- 					"rockchip,disable-mmu-reset");
-+	ratelimit_state_init(&iommu->fault_rs, DEFAULT_RATELIMIT_INTERVAL,
-+			     DEFAULT_RATELIMIT_BURST);
++	scheds = kmalloc_objs(*scheds, num_cores);
+ 	if (!scheds)
+ 		return -ENOMEM;
  
- 	/*
- 	 * Take every clock the devicetree provides.  Most IOMMU instances
-
+-	for (core = 0; core < rdev->num_cores; core++)
++	for (core = 0; core < num_cores; core++)
+ 		scheds[core] = &rdev->cores[core].sched;
+ 
+ 	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
+ 				    DRM_SCHED_PRIORITY_NORMAL,
+ 				    scheds,
+-				    rdev->num_cores, NULL);
++				    num_cores, NULL);
+ 	if (ret)
+ 		kfree(scheds);
+ 	else
 -- 
-2.55.0
-
+2.53.0
 
 
 _______________________________________________
