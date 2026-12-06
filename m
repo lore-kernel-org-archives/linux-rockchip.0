@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4085606A321
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A83606A321
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 05:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ouh2FXoa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9HWqO0N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UoPuE6QD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uq3HdBlG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h0FVKW/xdy/5lAlP260p5FuogC4J3JWLC3CkHBU3Zp4=; b=ouh2FXoa7Nj/JJYmgyGmy1iHYQ
-	LGY+UlmQEB47Or0rqkxxELEBRN3gD/Mx+rMQiw2iSMSg8ToUYXBTAaNqccrYvwkh95kLEJQMdDbmb
-	rfX3ud+6JyvrjlSMSS695isMDIOOs3fHffctejOzdsRK7fVT/kqjdDxcaPoYayWz2NBTV4C/8nP4e
-	dSBxHp0iW9Q9XiFKf5ovjY1Vrxb7INF7Uy1RyyUs0H1iDB1MRJ/Na1o76yLqzTRjDztcPrczA1Gyt
-	OBDsHWwjYozr8H0HIvQrwBQiauPY8eQmQQfv8fmfUpyqmkIp16y/SoKVQ6/YAKec+vY6BpWe9/UkI
-	C5u8JNVA==;
+	bh=mLY21qVT4yv+L6jHYnV/ECUhGzXaGfQ5H8HQfStq4AQ=; b=UoPuE6QDmVt2ps4s+wRcQ7r7Bi
+	eRMLHQeRgI06tRC2xkQfZfPplRofJ9A089wH6rknhWKiQZFp4Ix/0McBJGQ/TI/TlycVjlKp5APZI
+	1Dk6+k/+qxyY6sT7whDLvK/RKhh4U1aZC9h3yA4fc5phxgRgg0FP+PlC19LqBIeeNuh5W7efn7ML5
+	QpEzFESYOBv6U0PLEEEnTtwM44pwDE6HSANiRnb0SLVo3B1L5swY20LVyyNvQs433WrRZsRrLV7Ll
+	Zb9hhYgWMnjIP+nTiDdl+2Faj7Mn0h0dBK8XQF4QZWkTZPgV7pABa6qVSRKz+pqPw+FoMbqTL3iNl
+	u6thBIeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Gz-00000003IQd-0hLR;
-	Sun, 06 Dec 2026 05:58:57 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xa5Gy-00000003IQS-3tjF;
+	Sun, 06 Dec 2026 05:58:56 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fq-00000003GrA-2CJd;
+	id 1xa5Fo-00000003Gpj-49ox;
 	Sun, 06 Dec 2026 05:57:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 203B5407AA;
-	Sun,  6 Dec 2026 05:57:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6B5B261180;
+	Sun,  6 Dec 2026 05:57:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536666;
-	b=lvJdJjSmx5BuAOVyHoSbeGoYspoAvqvHb6Rquldym0KkjZr/BDqrL1RcMonWK+LbxDhA
-	 kKrloP9Z/hapCMbAbu7MTUAPhJviC/5qYZI2pNYCAdjOuUZZ3Y1MpWQEF0XxLgzmzV9+N
-	 7hwsUuM3OR7ucZcGKk2wI4R9ZnMrnH6oRP3cdHYlVYex2Hh7gJPavXmmv4yIUCZ5CePMP
-	 Cx3fHQyCsi/GFQMbBy2VLXde2ohfaJP6gsz2RZpAZYlB9PhUL67Dbhv3Ya8acuJ/QxuAa
-	 xA79VL8OQqASse7JiZFAV0YyBWizZ0wRzogOL9QtOuu9ZurMaVkg6mR9FtHDcvrmn2w==
+	t=1796536664;
+	b=cdwgyijnLan1xoWjmKObkTn+Sjt9blZrJTgJQ9818YqYnO8oIFrMKbFTYoO9p1W/vI19
+	 RtOmOUyV+RONEmreFmvQCHuv6eQURTErKYWNm1thG3Ii72CfZH41C9eUQaxkbZRjkIPLz
+	 8Fp1ERjY/J9aEPTCnuMtozSNnz4/bcpyABju8zViltr3X6LkfEVfQdYaS1xHnt84lQADp
+	 0DhtptRiVmvwUHUtF7syFZnsR6uh+1BBAHjuOTowLKogZldietauhJAcjiBHRebGTzEIy
+	 3pFR7m5WYGs2bQXS2wjENGIPmNhw0wwHhed5xaRN/7lDd1CDkmqiiEInfeIdj9abJSA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536666;
+	c=relaxed/relaxed; t=1796536664;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ea52I2vnQCe6Ni6efkUTjPrh+GmNSqV3kj5+yTLJAXI=;
-	b=NJn/GV6VcOqGr0Op3lfdTAKGouVk2YZUAdnQ2d8CPIRxX1mXbFS7a6CZlaGrl+TpGY8i
-	 6/dr+/1CJHDKya/8Y6pT/lYZ+MjPkFx6X5SAQAEAofmN1as7cYB/Dqj3l5Fhram2tHnjF
-	 v/nLF+1fibBsuwtm6kilSyBNHHutkmpcsxu6eGaMtHPbbqMmS0kO06/BAxM9K+KPIaO9q
-	 M2LrvWHXJ1aViboeyVE9eiSIaUMgDHmNZYXxS0HGt5qhJ2saoGXtm/6tx1k0XtPLpcOnM
-	 PUERBWrPQ6pI6yg/d0bPGfXFKNQI8ZnmgtN9iUtPp+BxpJffJRo4R3Li6I4TqlyIiug==
+	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
+	b=FtaPfgIuf4jaFwiea8HIymw0PcgVZgXcTgn3BvLiiCVqGu+PC278gS+HVajGadhMn9uB
+	 JhXfN3JVg2aP9Cn7dujyAca4scohg3qLt5tevTNArUQvkoOSL7aAfOVrbFHQUw1bbWgFt
+	 ixhTQoKV/NnVTzd+E/pcE0mxQlzCeZOJ9D/kiaCI4JK2aqzje1SIl+SDEK7jY62dm6H3X
+	 1pkjx0OcJNk/uB4wi/VBNW1sNTo6hNI8U2gtmhglQiDHq1SWmN6ax44cP4zuoKWt3ucJp
+	 9TcCXWTRYd2juIzJzPPvcB0sNelzVAuk304C/H2MRMUJLcPwn/LdAgOMIHt38Ii+jTA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 05D661F00A07;
-	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8EFF71F00A1C;
+	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536666;
-	bh=Ea52I2vnQCe6Ni6efkUTjPrh+GmNSqV3kj5+yTLJAXI=;
+	s=k20260515; t=1796536664;
+	bh=FYkTaVV0fWzeKNMvIz4sq8rCJvyMBu+tL9eDOhLcs6U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=U9HWqO0NvosfFEgK6xkrRKzLVJ+QGstWg+Y17NaWdENqG4RuCIMWdSEwaAfsJT4dA
-	 ymLcJDXWQekIlBDLrWhqtn/PugEWf5XRL3QV8InWM62c+XkKzCEJhirw5JE/caJgu1
-	 lJj/gpGJArYNLj33Wcojoo2mJr6kpBKmy6RF6WX0fNgeoeV+RhG05ejhy94M8fp3sC
-	 QCs16cFfgdx3YD6ZeQMVtkN8fe2kPptafegkGCPL3Nqoy6VowYd3a0aHIKcLwzTOHV
-	 qoClaEoH+oUfHQqYsiG7PSii8Q24NDcvacuLsSezf61SaBs+Ys+veJ3aufomDL0lzI
-	 KFyRfqUfGEMRQ==
+	b=Uq3HdBlGf0bgJ/q1VB+HZ4Q5KFsuzSr9NgHsqdEJHtt4oMxq18aR1ZLLLxwCy9L4V
+	 OkL9HNAsVziqYTNb9CkoAgIGyccLwgbOJqsBFEouqnUJrQWT+g8Hl406SjyB7CGURy
+	 JlXEEYjcJ6lNcQHrFhJHbBdWxZCnmYkeM0UzCgDZHQJn9KDslC0qvfGd/0wumipvGT
+	 hHZj0xNspzMw12ljrru7uq4jBb0RF81TXF6bL1CNsATWqBQA38O+RQ2x+R1kepfH95
+	 fUDsyQDRTqOtkkeYskIuFmSvXOMuuEcHF9qnmRil/Yn1ZTQjiKOYEuITikyhgQL1x2
+	 8y2x6f7vEXhPQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 37FD05063C;
+	by lkml.kernel.org (Postfix) with ESMTP id 0BBE95063A;
 	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:48 +0000
-Subject: [PATCH v4 13/18] arm64: dts: rockchip: Add the reset lines of the
- RK3588 VEPU121 cores
+Date: Sun, 06 Dec 2026 05:57:47 +0000
+Subject: [PATCH v4 12/18] iommu/vsi: Deassert the reset lines on probe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261206-hantro-robust-v4-13-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-12-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -103,11 +102,11 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=2128;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1757;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=pWGgDNReqboxSyr5VfPbRCUDYTeDvzJsJNZ3jQadXZk=;
- b=/lb70SsHuhr/xlqHtkEwH6h3wporR3JVCJTabMfFroTh7amOBUFZhi0sY2o7qXd8vVgCW2VCD
- UP9mSLskQ3DA6a5Mnpa9Aljn+Y3fHH3vA0h+C+misctxd+ay9S3qxT+
+ bh=7/YPVx4qDegy0I+GiqV2r/FsoZZRHAX+0GSiqjWtgfw=;
+ b=hk64fxfd+9KuGwzr+BOYYha/0GwX56u/WgK6m0mC0sfZID3WtyQ/saERtXPfxRuA8mq3gnkIH
+ OwrGXE8OXMLBs/OBAuEI1ojUM0dY5rTQIgMAheYkXO08/RcR27NT6Rq
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -136,60 +135,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Describe the AXI and AHB reset lines of the four VEPU121 JPEG encoder
-cores, so that the driver can reset a core that is stuck after a fault
-of its IOMMU.
+The RK3588 AV1 IOMMU shares its reset lines with the decoder, and its
+registers can't be accessed while they are asserted. It writes them on
+attach, before the decoder's probe deasserts the resets.
 
-The IOMMU of each core sits in the same register block and is clocked
-by the same clocks, so these resets likely cover its bus interface as
-well. This relies on the driver not leaving the VPU in reset after
-remove ("media: verisilicon: Don't hold the VPU in reset after remove").
+Deassert the resets on probe. They are released exclusive controls,
+acquired only for that, so the decoder can still use them.
 
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/iommu/vsi-iommu.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-index aa69fd3793fd..227465d446a2 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-@@ -1325,6 +1325,8 @@ vepu121_0: video-codec@fdba0000 {
- 		clock-names = "aclk", "hclk";
- 		iommus = <&vepu121_0_mmu>;
- 		power-domains = <&power RK3588_PD_VDPU>;
-+		resets = <&cru SRST_A_JPEG_ENCODER0>, <&cru SRST_H_JPEG_ENCODER0>;
-+		reset-names = "axi", "ahb";
- 	};
+diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
+index 5dac20b143a5..a3ec2fe5ecd5 100644
+--- a/drivers/iommu/vsi-iommu.c
++++ b/drivers/iommu/vsi-iommu.c
+@@ -33,6 +33,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
  
- 	vepu121_0_mmu: iommu@fdba0800 {
-@@ -1345,6 +1347,8 @@ vepu121_1: video-codec@fdba4000 {
- 		clock-names = "aclk", "hclk";
- 		iommus = <&vepu121_1_mmu>;
- 		power-domains = <&power RK3588_PD_VDPU>;
-+		resets = <&cru SRST_A_JPEG_ENCODER1>, <&cru SRST_H_JPEG_ENCODER1>;
-+		reset-names = "axi", "ahb";
- 	};
+@@ -669,6 +670,7 @@ MODULE_DEVICE_TABLE(of, vsi_iommu_dt_ids);
+ static int vsi_iommu_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct reset_control *resets;
+ 	struct vsi_iommu *iommu;
+ 	int err;
  
- 	vepu121_1_mmu: iommu@fdba4800 {
-@@ -1365,6 +1369,8 @@ vepu121_2: video-codec@fdba8000 {
- 		clock-names = "aclk", "hclk";
- 		iommus = <&vepu121_2_mmu>;
- 		power-domains = <&power RK3588_PD_VDPU>;
-+		resets = <&cru SRST_A_JPEG_ENCODER2>, <&cru SRST_H_JPEG_ENCODER2>;
-+		reset-names = "axi", "ahb";
- 	};
+@@ -688,6 +690,20 @@ static int vsi_iommu_probe(struct platform_device *pdev)
+ 	if  (iommu->num_clocks < 0)
+ 		return iommu->num_clocks;
  
- 	vepu121_2_mmu: iommu@fdba8800 {
-@@ -1385,6 +1391,8 @@ vepu121_3: video-codec@fdbac000 {
- 		clock-names = "aclk", "hclk";
- 		iommus = <&vepu121_3_mmu>;
- 		power-domains = <&power RK3588_PD_VDPU>;
-+		resets = <&cru SRST_A_JPEG_ENCODER3>, <&cru SRST_H_JPEG_ENCODER3>;
-+		reset-names = "axi", "ahb";
- 	};
- 
- 	vepu121_3_mmu: iommu@fdbac800 {
++	/* Shared with the decoder. */
++	resets = devm_reset_control_array_get(dev, RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
++	if (IS_ERR(resets))
++		return PTR_ERR(resets);
++
++	err = reset_control_acquire(resets);
++	if (err)
++		return err;
++
++	err = reset_control_deassert(resets);
++	reset_control_release(resets);
++	if (err)
++		return err;
++
+ 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
+ 	if (err)
+ 		return err;
 
 -- 
 2.55.0
