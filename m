@@ -2,99 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AE0606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 18:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3926B606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sun,  6 Dec 2026 22:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MPCEjrZB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=ZNUG/P1k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1OGjHST;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovozltsk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ybkNZX5ZFeVE6EdD7c1ZQeYukQip+6xcrspobO1mJow=; b=MPCEjrZBpCn4ykn3dihhPLrztU
-	ld4cfjyaeIz7pW7tuYlWbY83Bih0t8e2SmsdBvcUJ0/wOAEW2RuNEPG4IqadqWq1DoOB2LId93CZ0
-	b+2KF4hjrHlYdf35Y0IudwlNWerR0NwcFksm5RoWBQmr2SbQ+t9YbenYVNKnNZin3xVchTYB54wNs
-	/jsCb0+CBZlqz1SHzubslo9OvQOR1/3drDfOMOor/eQOFHQgIEYrjrBkLjYR2S/0cyaVr5kk6vOgx
-	prPxvGIruWgykJpM1LFdNdAxsEpgdGzbkphbo3FsABb4KZe57J6TOilSMzSCP7KNWFbph8HofxMvG
-	Ck1a8eJg==;
+	bh=ZI22j7VY7Z86d7JTRnyg81CdCBnOoxKcf4iYAOgxSbc=; b=v1OGjHSTteIK637zSYNLEMzW+f
+	O4FZUJFMfIHl51PB4HHfNQHWjTuTHljtS0MDdcYZsVDO/GKVLpMxflmv4u03FnbjdUAksHB1r21xx
+	E3fAQ9PVpDX2pS1uIYvn5hA0eNmMDo2iQ4+UsWavCdq70bON5VunVaIaCO7MG+VgWqnGXOMxiYLH3
+	RiW42EOt9f81FWV68KJNdzJ4OIjvvNTn3k+jHGwPPRX/svuGbT1EQTI2j7xk59h4ToYsRVQhBYRD7
+	JiiczNI6g7k+nKMzMxbgQGEh7gIHb4C8Ym6t14BOr/jqQW5DYl+AYNQO0f0LwF0SsLfIvDgPEGPg0
+	8Fn1ejRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaH7d-00000003xTL-0mFj;
-	Sun, 06 Dec 2026 18:38:05 +0000
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
+	id 1xaKha-000000049uY-3Akk;
+	Sun, 06 Dec 2026 22:27:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaH7a-00000003xSI-1IrY
+	id 1xaKhV-000000049u9-0pSC
 	for linux-rockchip@lists.infradead.org;
-	Sun, 06 Dec 2026 18:38:03 +0000
-Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so194721166b.1
-        for <linux-rockchip@lists.infradead.org>; Sun, 06 Dec 2026 10:38:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796582279; x=1797187079; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
-        b=ZNUG/P1kM3OkaUwmB48Z0gYWbUbJGA0zb2pISMEwC4y87EYNE56vGNzy5PXvYKVEJ5
-         Dzj7GBjF4LO3jQeZGum3/3VwS3dqaQw/1Jd/YA9Dz+G/n5jnbPUCty8P7WIINM+7LHNV
-         DfPxBbjpuZy0ZehonGwLDgKZwKv3xcohozzW3rcZKM1EH0ucXEQoww1TGU3NDc8FP2X8
-         npXwsNcHZns3JW04PMzJYLkW7XNFCctcSK+CjA6/rhmrY7ss8yaPMeJhYPxkvrwhUudk
-         KX68fOu1h28FwaY/unsxkOlT/Mx0QKBtFeSx4rdUTrO+1J/Apc3kUe2I+XvrP2AK0Q94
-         ifag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796582279; x=1797187079;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rtEYNOVmKe75vPFuvwso2EwmhA54rM6vskPvW7eLJtM=;
-        b=k+7LMGOOGaFL0JqKMlkb/lqYteeGoRqOVqChsMiioZsKumEiYmLZQ+aVBPhzqluMzE
-         wBbP/a9t8Wjl+xlVtwrv5nmMCYwd8F9ZuEnEsgDwJ41BG1jlkoHjQSlmFNERKXaJ0qd6
-         bu8fbhXpoAVWHoEP6VTvcXzh3xVq6WXtv1kImd75y0dpTSu2oNUDkyNtqroEFZ+K5vO6
-         JvVjn2uv+isq5WCjfecw21rx+CYVWheFwuP/uN6bofa0vMnpbniRq8Vwb24pTfDDeG5B
-         OVZrb9q2WA2e1136C7gQ3LTg9t2WuCWIzQFBGeR7sga7oLXxAKN/8+WFJK83dAPFoiFE
-         j4Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHt2uyJ4gitKrLqLm7QS9jJ7qeNQIORakhOnDlF0yWV39kIF7rUJ17OMamRqZaocQh0Y7w58pOS6rWL64/GxQ==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9SrPAoWCmqoECTJB3bu4hOc7oJMGR6cz/uxT/UfBS4XTxAhjF7
-	h4R19kAUOo6QoqDbLqiWkmy5TpUrc6LgLgGjSRu7b7rXnW4mi912S2upjR3drt7rMQ==
-X-Gm-Gg: AZFdTZdoVjlkQPalW4rC98ulx2vwnaiMtH0/wzkjDIOOuqighQLblh6iOBngjAjK1S3
-	hIqrvOfI01I13tZfxYdGR+zIRRwhnrbzKU2xOm+v0yQ41xKeAQSvaJZbXxN5F/pw8xk27tAsbDn
-	EwiJf5iqrB0+PKWOhzuxdMp5emCGCplFArvcASFAE4yAoMgHO74ZM+otKoLwItrqe/TtMRr9Ex1
-	Q4EquCHBBonGzJdzwuLjC6rZOyUQp8Nw1lYGXTHkAMa0Jroay7eKsAZsAjsp84o/sMzZ2NGyNWt
-	pgEK/BBepIzNMdIVeaPnWFq6zXLeBTAXRvOFzuPWayng2XXilGvtydqq3QW/SE3RDGZDMs61zVl
-	yFjdL79tpF1OTqIJGI2nMWhuseh8wS0xRZccB2VbVRjIH/q9JVJH+uy++KwEXudhXhCDFONF2P6
-	ou7s2sHCSx0Zz1uDlQJNMdRJ5rYkeVNK+tH3tUSZlakKIiQHzlhIRKewqaXQnLogDQP6HMYMQ9e
-	1gVQHwuKh9yJ56q1BbhRrb9ozEJwBtdbKBuPZBlZGCbtLoSbkynuSJJSrEinDKHgVIbW5wm2n5u
-	qQSTTl1aVGkgo65Mb/oWfU3BZ2yI1GCa10Gj4yZv2YMg835elU33d2bKbIwkpg7Kvf20kIvqEDA
-	DH+W+bBpJxW31D2KjyvT0hMCfUkLECsVTsfEfcraK5HMU5MK2dtwPzCY+3CK2UGMgfCX3KVFY
-X-Received: by 2002:a17:906:3718:b0:c52:6301:f577 with SMTP id a640c23a62f3a-c526301f6cfmr353308166b.30.1796582279415;
-        Sun, 06 Dec 2026 10:37:59 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:8c4:d1d9:9134:b015? (2a02-a466-4d7a-0-8c4-d1d9-9134-b015.fixed6.kpn.net. [2a02:a466:4d7a:0:8c4:d1d9:9134:b015])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380300sm357124366b.23.2026.12.06.10.37.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 10:37:58 -0800 (PST)
-Message-ID: <b5671e2a-c7c5-41dc-9b17-3f2f4d784a9a@pardini.net>
-Date: Sun, 6 Dec 2026 19:37:58 +0100
+	Sun, 06 Dec 2026 22:27:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4501960A54;
+	Sun,  6 Dec 2026 22:27:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F011D1F0093B;
+	Sun,  6 Dec 2026 22:27:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796596040;
+	bh=a6bSqMwKCuy/dkMt+EFWBSywzfrtO32CFXTc1KPkxSc=;
+	h=From:To:Cc:Subject:Date;
+	b=Ovozltsk2bK1ZpK4Y6D8uJb1rf2ys4J/A9PixEI+g7B6SwH2AwSTuR+s8GQq4tXey
+	 vFaAByKPd+Ac11eJejscXpPWIfokLMs5BpGTf+423wmh2rb3efAtaxMKoa+koC2wkO
+	 VInq6rLo9ruM4ZK8XCt3X5oknwOV3V8+jfpATfIXmsR+4HNT0IyEL2k8dd5cnZuIO3
+	 2o7JZqie75gCrF90jB7KBRHrz5R5WJdeAx94AUrXtZoOnUrdkDxgAdPyKsz7E8XEAj
+	 TM50tldt3WaM034eZRUmuWQHzopRAysPpQz/MV8pVRWM11kohg2zN2mNRgUxJ0A83h
+	 00ITk7I3hHySQ==
+From: Niklas Cassel <cassel@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Koichiro Den <den@valinux.co.jp>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org,
+	Niklas Cassel <cassel@kernel.org>
+Subject: [PATCH 0/5] PCI: Describe the reference clock architecture of a Link
+Date: Sun,  6 Dec 2026 23:26:07 +0100
+Message-ID: <20261206222606.2922399-7-cassel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_103802_389353_0387B7DE 
-X-CRM114-Status: GOOD (  11.10  )
-X-Spam-Score: -2.1 (--)
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6965; i=cassel@kernel.org; h=from:subject; bh=tIoXmqPQxGLiC+kKrZLvNM9EgDTpe/EYXfzlZVOrqOU=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/yr+/1s4gneOes5Dvy5/G2Ng6iGUXVfenzen9Wra ndd4NtW0VHKwiDGxSArpsji+8Nlf3G3+5TjindsYOawMoEMYeDiFICJXOpmZJjKyzz9H6P5zeMz rpqxB61don/FW9BQsXvy4hK7C7KmezsYGR6uW2n3bcGJC692/P8wYa1G7qH9Gy7uVVlUILP7b2L h74nsAA==
+X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,36 +81,165 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 06/12/2026 18:38, Ricardo Pardini via B4 Relay wrote:
-> This series adds support for the Mixtile Blade 3, a single board
-> computer based on the Rockchip RK3588. It's notable as it has
-> two FUSB302, and a U.2 edge connector that, with a breakout board,
-> allows for PCIe endpoint mode.
-> [ ... ]
-> Patch 4 adds an overlay for a board-to-board PCIe link through the U.2
-> breakout board, with one board in endpoint mode (tested Gen3 x2 with
-> pci-epf-test). CHECK_DTBS gives one warning for it, vpcie3v3-supply on
-> pcie-ep, as for the ROCK 5B endpoint overlay: the driver uses the
-> supply in both modes, but the endpoint binding lacks it. I might send a
-> binding fix separately later if you all agree.
+This is the first non-RFC version of the ref-clk-mode proposal [1].
+Anyone is welcome to take over the series. I've personally mostly moved
+on from PCI stuff, but still want to help contribute to a generic
+binding to describe the refclock architecture.
 
-Actually, Rob has already sent it [1] and it's in linux-next.
+A generic property is still needed: S32G dropped "nxp,phy-mode" until
+we agree on a generic binding [2], and a patch for R-Car Gen4 hardcodes
+SRIS mode per SoC [3], although the reference clock (REFCLK)
+architecture depends on the board.
 
-Sashiko flagged it as I based on v7.4-rc5.
-
-Thanks,
-Ricardo
-
-[1] https://lore.kernel.org/all/20261109184948.477095-1-robh@kernel.org/
+Having a generic property would allow e.g. R-Car Gen4 and S32G to use
+this property rather than to hardcode.
 
 
+Patches 1-2 are for dt-schema, patches 3-5 are for the kernel.
+
+Rob, in your review of RFC v1 [4] you wrote:
+
+> I think we're mixing SSC and clock sources which are mostly
+> independent things to describe. SSC is configuration on top of what
+> the clocking topology looks like.
+
+Agreed. The property no longer encodes SSC, nor which end supplies the
+REFCLK:
+- The REFCLK that a Root Port supplies to its Link is described with
+  the clock binding in the Root Port node (patch 1), as you suggested
+  for Marek's slot clock [5], and as several R-Car DTs already do.
+- SSC is configured with assigned-clock-sscs (frequency, depth and
+  method, not just on/off).
+- The same property is used for both ends of a Link (patches 2-3).
+
+> Let's assume we define a 'clocks' entry to represent the PCIe clock.
+> We could define no clock to mean 'using the slot clock'.
+
+I tried, but the clocks cannot reliably tell the architecture:
+1) An absent clock would need a meaning ("no REFCLK supplied", "uses
+   the REFCLK of the host"), but in existing DTs it only means "not
+   described", so this would change how existing DTBs are interpreted.
+2) A supplied REFCLK does not have to be used, e.g. by an FPGA card set
+   to its local oscillator, or by a ROCK 5B in endpoint mode. The DT of
+   the host is then correct, but does not tell the architecture, unless
+   it describes the oscillator of the card.
+3) Both ends need SRIS mode if either REFCLK uses SSC, but the SSC of
+   the other end is unknown. Always using SRIS is not free either: DWC
+   based controllers do not support L0s in SRIS mode, and send SKP
+   Ordered Sets about ten times as often.
+
+So this series adds one property, for what clocks cannot express:
+
+  refclk-mode = "common" | "srns" | "sris";
+
+i.e. Common Refclk, Separate Refclk with No SSC, and Separate Refclk
+with Independent SSC. It can replace vendor specific properties like
+"nvidia,enable-ext-refclk", "nvidia,enable-srns" and
+"rockchip,rx-common-refclk-mode", and drivers keep their default when it
+is absent. It also helps discoverability: an endpoint which does not use
+the REFCLK of the slot can report Slot Clock Configuration = 0, so that
+the host does not enable Common Clock Configuration. Patch 4 does this
+for DWC based controllers.
+
+Which value to use depends on which REFCLKs spread (both ends of a Link
+use the same value):
+
+  REFCLKs   Host SSC  EP SSC  refclk-mode  SSC setting
+  --------  --------  ------  -----------  -------------------
+  common    either    -       "common"     host, if it spreads
+  separate  no        no      "srns"       -
+  separate  yes       no      "sris"       host
+  separate  no        yes     "sris"       EP
+  separate  yes       yes     "sris"       host and EP
+
+"SSC setting" means assigned-clock-sscs on whichever clock does the
+spreading, if its SSC is configurable.
+
+Examples:
+
+  /* Sparrow Hawk: one 9FGV0441 feeds the Root Port and the M.2 slot */
+  &pciec0_rp {
+          clocks = <&pcie_clk 1>;
+          refclk-mode = "common";
+  };
+
+  /* ROCK 5B in RC mode, connected to a ROCK 5B in EP mode */
+  &pcie3x4 {
+          refclk-mode = "srns";
+  };
+
+  /* ROCK 5B in EP mode, in a host whose REFCLK uses SSC */
+  &pcie3x4_ep {
+          refclk-mode = "sris";
+  };
+
+  /* Endpoint with an on-board REFCLK that uses SSC */
+  &pcie_ep {
+          assigned-clocks = <&refclk_gen 0>;
+          assigned-clock-sscs = <31500 50 CLK_SSC_DOWN_SPREAD>;
+          refclk-mode = "sris";
+  };
+
+As in the examples, refclk-mode can be specified in a Root Port node,
+or in the host bridge node (like num-lanes), e.g. for RK3588, whose DTs
+have no Root Port node (patch 5).
+
+Tested on two ROCK 5Bs, one in RC mode and one in EP mode, using the
+overlays from patch 5. For the EP, lspci -vv on the RC showed SlotClk+
+in LnkSta and CommClk+ in LnkCtl before this series, i.e. Common Clock
+Configuration was enabled although the REFCLKs are separate, and
+SlotClk- and CommClk- with this series.
+
+Changes since RFC v2 [6]:
+- Add patch 4, which was sent as a reply to RFC v2, as a user of the
+  property, like Krzysztof asked for on RFC v1 [7].
+- Add patch 5, which sets refclk-mode in the ROCK 5B PCIe overlays.
+- Add a table of which refclk-mode to use to the binding descriptions,
+  and make it clear that SSC configuration is optional.
+- Keep refclk-mode valid in both host bridge and Root Port nodes, which
+  was an open question in RFC v2, since e.g. patch 5 uses the host
+  bridge node.
+
+Changes since RFC v1:
+- Rename ref-clk-mode to refclk-mode (Mani).
+- Drop common-clk-ep and common-clk-ep-ssc, and describe the REFCLK
+  source and SSC with the clock binding instead (Rob).
+- Add the property for Downstream Ports as well (Rob).
+
+[1] https://lore.kernel.org/linux-pci/20250425092012.95418-2-cassel@kernel.org/
+[2] https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
+[3] https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
+[4] https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
+[5] https://lore.kernel.org/linux-pci/20250410204845.GA1027003-robh@kernel.org/
+[6] https://lore.kernel.org/linux-pci/20261130225254.204664-5-cassel@kernel.org/
+[7] https://lore.kernel.org/linux-pci/51fa853a-61d6-4c8f-8636-80cce90d0a94@kernel.org/
+
+Niklas Cassel (5):
+  schemas: pci: bridge: Document the REFCLK supplied to the Link
+  schemas: pci-bus-common: Add 'refclk-mode' property
+  dt-bindings: PCI: pci-ep: Add refclk-mode property
+  PCI: dwc: Clear Slot Clock Configuration for separate REFCLKs
+  arm64: dts: rockchip: Set refclk-mode in the ROCK 5B PCIe overlays
+
+ dtschema/schemas/pci/pci-bus-common.yaml                   | 30 ++++
+ dtschema/schemas/pci/pci-pci-bridge.yaml                   |  9 ++
+ Documentation/devicetree/bindings/pci/pci-ep.yaml          | 33 +++++
+ arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   |  1 +
+ arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso |  4 +
+ drivers/pci/controller/dwc/pcie-designware-ep.c            | 11 ++
+ drivers/pci/controller/dwc/pcie-designware.c               | 48 +++++++
+ drivers/pci/controller/dwc/pcie-designware.h               | 14 ++
+ 8 files changed, 150 insertions(+)
+
+-- 
+2.56.1
 
 _______________________________________________
 Linux-rockchip mailing list
