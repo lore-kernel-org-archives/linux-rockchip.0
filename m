@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106B9606A693
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 15:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F320606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 15:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a3MewTsj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ltd2NSe8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PlLuW+HZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X6RJsEsD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,43 +14,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XQLDjRuwm5NNix1Rc8At44hNQUegEo2CCjHdpazlOQw=; b=a3MewTsjbn1kXnBi7IFpX29Lh0
-	lmY94FLl+E5L2zzgszD+g4++Gzibe4a7N1IWX90HuNJyZzYiqHr0UJ33k+6fA6+WTqrKzoDfn8FKA
-	2sgtYtpCbAADye+vYDFUuXtPqzJ4WgAcrjJRPkAMmdJII5fZTT6RKAstZqRAFEpuBi1LV0pbJxzz0
-	tc5BfxsrefE8wG5am1CcgBRirm2sbntnu5+VKP/oUmdh8Vu0v7WFXKYma84jitNeQvNxgMdZNC+iv
-	Lq4wt6LmGVmMmWRL0OZ8Vgh7iCpN2xZpak4S2/qat9AoEHAMO7tRTN3gZaUQrgQWagu01UPXCm8BT
-	qkkJCvmQ==;
+	bh=c+18ZYCmWHkZ6IjYu5G0CQwQ9nKn+PBEjtBt3qhuaC8=; b=PlLuW+HZXriZoz1s4H8RvA50rm
+	kX7yMzaVcIm+rJvT7oU01J5bzGffVQ4I84nEYmZRq1RYZsBXu4iFE2BsLh/K+yl98WqdPgxKMolfR
+	tSX+rXsQ0JVMWEzWCD0DfzhTMN8+08qtNkDMC60MKZgqiWpZt0yFA92OguWeMsLQY9DgnxriL54BB
+	KVD84jITyyi509oEwieMQQmhyPZCrOMWT+HpRpW4BvwQ0DXcr9SBYndwib+Pz6W2v/lYSEw3LpzZx
+	/5Nad2iVIDUzMBVd32h7bm+zdBT36nVpflXbB1x+EsBFXutr2t7zMa0onZNCazPdfQ4kuMaYlN6eC
+	oAdzsI2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaamv-00000006Esd-3Ziz;
-	Mon, 07 Dec 2026 15:38:01 +0000
+	id 1xaan6-00000006F8T-3VTt;
+	Mon, 07 Dec 2026 15:38:12 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaamt-00000006EqP-0GHQ;
-	Mon, 07 Dec 2026 15:38:00 +0000
+	id 1xaan2-00000006Ewp-2sUP;
+	Mon, 07 Dec 2026 15:38:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796657877;
-	bh=0rfUVq+J4HlJMO96NCj6AfSNG5Ir7d0cPNPUz04njtg=;
+	s=mail; t=1796657886;
+	bh=pOycgbGPvAWv/xeaBCQYLMKNOC0hmLDkFjCCPYk8CL8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Ltd2NSe8QCw4QyB9L8a+XfZYrb9dsQMeUKYfFCG9sQGCFu5IOIVL6iFwPA1NQWlhN
-	 u30CxtqIvjIDko/oc53bu4TDESTCFiDX7sLgLjBHXkaiz6Ynj2Htlnl7V1xdTzgaqv
-	 14B+dKNN1Gj9OvIwYVCGnDGtx4md0wbxtZkqFM3saDx+j2U8zKWdeJSJDTdllIkC9S
-	 5zFmwvzZK4e+XFqgVLBOjJbxPEAtLyKMP4OOnsy1tUqP1OwbljdsoyYyaAnm3/u28a
-	 tkDlmulLSLW783gu0mfthlgrO+sLfcyXZq0ZLXS6A2ZDA+CZZbol+Q6q9C6NrbUtdU
-	 UqOWQO4RPUkdw==
+	b=X6RJsEsD+DB2wk7cRbsKufYJ7TniaoYW/oCSg8Az9Ygx4BOpnuypFF82iBOeDke8K
+	 ZI9c6U3EePQJY83dkq7zDst5XBq2Vcna2gO+ZGBe/+fMCNUhozf3BSYss/CyQEixpk
+	 HjIFQGAaX8pmS9nxUHTb0eptvWoBgWGjL1jFx/Ray2gnUI/mjcUfytMqoMGo3z8Afc
+	 j6spWZfEk4cG2OLJzjTSXf+0uz3JCla1u1fnbZs80+BGirTc6zr7oi3SVDCRvXHN9I
+	 u2LojquckaLcoxTi446Wn61wThhNGgJYGsFLrtxnDypdHHetF29Z8jkUHm4DMNGQAg
+	 jmBmHvPhmUuRA==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C8C2217E0967;
-	Mon, 07 Dec 2026 16:37:55 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4A16617E0E61;
+	Mon, 07 Dec 2026 16:38:05 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Mon, 07 Dec 2026 10:37:47 -0500
-Subject: [PATCH v5 1/6] media: v4l2: Add callback for show_fdinfo
+Date: Mon, 07 Dec 2026 10:37:52 -0500
+Subject: [PATCH v5 6/6] media: rkvdec: Add per-context fdinfo usage metrics
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261207-v4l2-add-fdinfo-v5-1-635dab3d0e5b@collabora.com>
+Message-Id: <20261207-v4l2-add-fdinfo-v5-6-635dab3d0e5b@collabora.com>
 References: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
 In-Reply-To: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -65,8 +65,8 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_073759_276485_871E4053 
-X-CRM114-Status: GOOD (  12.06  )
+X-CRM114-CacheID: sfid-20261207_073809_613376_3A07AC82 
+X-CRM114-Status: GOOD (  14.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,66 +87,112 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow v4l2 drivers to add information in the fdinfo file matching the
-opened /dev/videoX file. The core prints the standard "v4l2-driver:"
-key with the driver name and then calls the driver's optional
-show_fdinfo callback, added to struct v4l2_file_operations, to let
-drivers append their own key:value pairs.
+Add hardware utilization tracking to the rkvdec stateless codec driver,
+exposed via v4l2_metrics.
+
+Update the v4l2_metrics instance each time a job completes with the
+time it took in ns.
+
+This enables userspace monitoring tools to compute per-process decoder
+and encoder utilization. The current and max frequency keys report the
+same value today since the driver lacks devfreq support, but will
+diverge once DVFS is added, allowing userspace to approximate true
+capacity utilization without any fdinfo code changes.
 
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/media/v4l2-core/v4l2-dev.c | 10 ++++++++++
- include/media/v4l2-dev.h           |  2 ++
- 2 files changed, 12 insertions(+)
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c | 26 +++++++++++++++++++++++++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h |  1 +
+ 2 files changed, 27 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
-index fd267fb74905..35ccc1fb1c29 100644
---- a/drivers/media/v4l2-core/v4l2-dev.c
-+++ b/drivers/media/v4l2-core/v4l2-dev.c
-@@ -481,6 +481,15 @@ static int v4l2_release(struct inode *inode, struct file *filp)
- 	return ret;
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 5250dd59df2e..1b563f8b8fd9 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -25,6 +25,7 @@
+ #include <linux/workqueue.h>
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-mem2mem.h>
++#include <media/v4l2-metrics.h>
+ #include <media/videobuf2-core.h>
+ #include <media/videobuf2-vmalloc.h>
+ 
+@@ -1094,6 +1095,10 @@ static void rkvdec_job_finish(struct rkvdec_ctx *ctx,
+ {
+ 	struct rkvdec_dev *rkvdec = ctx->dev;
+ 
++	v4l2_metrics_update_hw_time(&ctx->fh.metrics,
++				    ktime_to_ns(ktime_sub(ktime_get(), ctx->start_time)),
++				    0);
++
+ 	pm_runtime_put_autosuspend(rkvdec->dev);
+ 	rkvdec_job_finish_no_pm(ctx, result);
+ }
+@@ -1174,6 +1179,8 @@ static void rkvdec_device_run(void *priv)
+ 		return;
+ 	}
+ 
++	ctx->start_time = ktime_get();
++
+ 	ret = desc->ops->run(ctx);
+ 	if (ret)
+ 		rkvdec_job_finish(ctx, VB2_BUF_STATE_ERROR);
+@@ -1304,6 +1311,8 @@ static int rkvdec_open(struct file *filp)
+ 
+ 	v4l2_fh_add(&ctx->fh, filp);
+ 
++	v4l2_metrics_set_driver_type(&ctx->fh.metrics, V4L2_DRIVER_TYPE_STATELESS_DECODER);
++
+ 	return 0;
+ 
+ err_cleanup_m2m_ctx:
+@@ -1327,10 +1336,23 @@ static int rkvdec_release(struct file *filp)
+ 	return 0;
  }
  
-+/* Override for the show_fdinfo function */
-+static void v4l2_show_fdinfo(struct seq_file *m, struct file *filp)
++static void rkvdec_show_fdinfo(struct seq_file *m, struct file *file)
 +{
-+	struct video_device *vdev = video_devdata(filp);
++	struct rkvdec_ctx *ctx = file_to_rkvdec_ctx(file);
++	struct rkvdec_dev *rkvdec = ctx->dev;
++	unsigned long rate = clk_get_rate(rkvdec->axi_clk);
 +
-+	if (video_is_registered(vdev) && vdev->fops->show_fdinfo)
-+		vdev->fops->show_fdinfo(m, filp);
++	v4l2_metrics_show(&ctx->fh.metrics, m);
++
++	// The current and max rate are the same as the DT node uses assigned clock rates.
++	v4l2_metrics_show_max_cur_freq(m, rate, rate, 0);
 +}
 +
- static const struct file_operations v4l2_fops = {
+ static const struct v4l2_file_operations rkvdec_fops = {
  	.owner = THIS_MODULE,
- 	.read = v4l2_read,
-@@ -494,6 +503,7 @@ static const struct file_operations v4l2_fops = {
- #endif
- 	.release = v4l2_release,
- 	.poll = v4l2_poll,
-+	.show_fdinfo = v4l2_show_fdinfo,
+ 	.open = rkvdec_open,
+ 	.release = rkvdec_release,
++	.show_fdinfo = rkvdec_show_fdinfo,
+ 	.poll = v4l2_m2m_fop_poll,
+ 	.unlocked_ioctl = video_ioctl2,
+ 	.mmap = v4l2_m2m_fop_mmap,
+@@ -1794,6 +1816,10 @@ static int rkvdec_probe(struct platform_device *pdev)
+ 
+ 	rkvdec->num_clocks = ret;
+ 	rkvdec->axi_clk = devm_clk_get(&pdev->dev, "axi");
++	if (IS_ERR(rkvdec->axi_clk)) {
++		dev_dbg(&pdev->dev, "No axi clock not found\n");
++		rkvdec->axi_clk = NULL;
++	}
+ 
+ 	if (rkvdec->variant->has_single_reg_region) {
+ 		rkvdec->regs = devm_platform_ioremap_resource(pdev, 0);
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+index a24be6638b6b..590e213bd800 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+@@ -157,6 +157,7 @@ struct rkvdec_ctx {
+ 	void *priv;
+ 	u8 has_sps_st_rps: 1;
+ 	u8 has_sps_lt_rps: 1;
++	ktime_t start_time;
  };
  
- /**
-diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
-index 2e0f6d2e6a78..258b3e7a76e7 100644
---- a/include/media/v4l2-dev.h
-+++ b/include/media/v4l2-dev.h
-@@ -191,6 +191,7 @@ int v4l2_prio_check(struct v4l2_prio_state *global, enum v4l2_priority local);
-  * @mmap: operations needed to implement the mmap() syscall
-  * @open: operations needed to implement the open() syscall
-  * @release: operations needed to implement the release() syscall
-+ * @show_fdinfo: operations needed to implement the show_fdinfo() syscall
-  *
-  * .. note::
-  *
-@@ -212,6 +213,7 @@ struct v4l2_file_operations {
- 	int (*mmap) (struct file *, struct vm_area_struct *);
- 	int (*open) (struct file *);
- 	int (*release) (struct file *);
-+	void (*show_fdinfo)(struct seq_file *, struct file *);
- };
- 
- /*
+ static inline struct rkvdec_ctx *file_to_rkvdec_ctx(struct file *filp)
 
 -- 
 2.56.1
