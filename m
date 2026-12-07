@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494E9606A330
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 00:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C081606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 00:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MopbOf56;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TDWZMCqW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RNIl1cV1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=WhOZ9xYC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,56 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SOz7UfJJGE3ZhjI7z6KnrLGgzH/PbINJXgeNRTJYQ+U=; b=MopbOf56lP4O8DMUOy4szX1kD8
-	L4mge3LFxMiNp3j3fbtpu20nswFoht7FUjnFz229qdgcQgE1+mEuBr6jQL6u6iBqFu3XYXnjjeAC/
-	vEw+qW6YfYC3g+n5S5m0DxbtHAjNvaq+KPUv6jhu9Qic3KCjWS4ZeLYQ3/pb6GbmMMKA3ESSYoVkk
-	vpDdDEwgeyHU3CXL/JiDutoBhaEOMqCVH+y27EEwsdYo9xb8hVgjSIPc5sLTOhJDb1U3IYeL4nEUP
-	sXcjcvXY4Qh5sVbhiqbbsrUIiylYiX/zgBdH1kk5Qb4/dxYgfr3mzfRR21tz117+/Ew0RG1bJ0K6Z
-	KvN2jakQ==;
+	bh=PgDwFDUm+QVR+n7WtW6WhebWKvb9dr0yPmJ7axpS2/k=; b=RNIl1cV13Ri1PvkA+sIQ5L6ezO
+	gyc+UbHx1TBVrJR1Oj5RN/F4+k7UiaNSHsL7TV9kmWZBghH1ilW0718jpMXgoQt4fPT5mS6AXWfCs
+	brdx6qoBBGF+Vlklpw3UB21qJnb2hwcXyfywWrqOn/mvJSR9LPQvHNzvtLETz9CN5M3Zp2BjqiWoC
+	S4fX9CErme2vD5UkAFI165NUCbi1QKETk/Pi+EWK/98WaHqblNhPAdkVOMwB1uL/JR3HVCrGRMpdB
+	5ofiPmyKW1igipyQOjMgY1W8bRmJuNiAq1T0kl3IDXV0G/dZYJgV+qqsjzDlyOu8wYUmJ7Kahlv6x
+	F+4vN+lw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaijv-00000007nKu-3DA4;
-	Tue, 08 Dec 2026 00:07:27 +0000
+	id 1xaijy-00000007nN5-0Gpk;
+	Tue, 08 Dec 2026 00:07:30 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaijg-00000007nBe-1pK3;
-	Tue, 08 Dec 2026 00:07:18 +0000
+	id 1xaiju-00000007nIW-1qZI;
+	Tue, 08 Dec 2026 00:07:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=4KinvBmvOWtQXJYAKQD4EI9RBPxWHXRSTXDo5uO8nlw=; b=TDWZMCqWQQR+VnbtKOIFS5XQHa
-	q2jZ5iN9K/rxBu6SduE9C3eZG6g7PxqJWQmbuhiqJfhlT2UV0I/mx+AugOJ8o3O3tQ3sjgCopYBxe
-	LGNtTuP4VTwCMIjTiQkl3eeYriPSL19SkffmQrppklhJpbWmhOqr/k8ZQTV2NBm2orpF+/bNeaB58
-	0mza5GxcSKul7Q2N3PcD7O4FSIfzIEimZ2HPID59VJmtSpSOf+btY6mWzbgNnWdhmDqszFmg/4FBs
-	xEs3S7hmBGhiXnotghCP6jWlAqdctA4jGPtYDyDo3//UP6lQVMflHVFpTVHYtpeyjrIxWcf9OfHLd
-	vx8IlaNg==;
+	bh=ZFuib/9sc7hu1VEfOkOgOXPWQbA2ntPtfaPBGsTsGgs=; b=WhOZ9xYC7Zo6pnTJo9cyBsBrj/
+	pz2nTbUiTjxB0xGEFfMldvRqRckfY/7Mm+hZ+noY65JUmiz5lILXPVCQbXlFyIkaM9rxvwngMukMv
+	CjCmWAbiC9jvU3nq6aCC7rtsd4iuaNODDLydRmmMtLkGgAwOugjXQl75XOmaCEWztVlJ/NHqfLOBD
+	HVJGF9KABlZibkq7K/qL7YfkcX0cKutmpuxB1LVwNWXjwEnKEuX7txduroJYYpiccOMO443Fhi1ov
+	ttfJyDXLPNSVyDq8VrM1UML31n9KOkcia5qkQzxb9zDABKr1JQsLvfv2hP4IV/tvUnkM0//cR8zQF
+	rY+4OiAw==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Tim Surber <me@timsurber.de>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>
+Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Elaine Zhang <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-Date: Tue,  8 Dec 2026 00:41:30 +0100
-Message-ID: <179668688590.2247511.8412639278047481315.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] ARM: dts: rockchip: Add ArmSoM Forge1 board
+Date: Tue,  8 Dec 2026 00:41:29 +0100
+Message-ID: <179668688564.2247511.9574251529478070034.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207215723.847452-1-me@timsurber.de>
-References: <20261207215723.847452-1-me@timsurber.de>
+In-Reply-To: <20261126192746.1595707-1-jonas@kwiboo.se>
+References: <20261126192746.1595707-1-jonas@kwiboo.se>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_160712_483922_F5509D81 
-X-CRM114-Status: GOOD (  10.04  )
+X-CRM114-CacheID: sfid-20261207_160726_493663_7535FA89 
+X-CRM114-Status: UNSURE (   9.74  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,22 +79,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 07 Dec 2026 22:57:17 +0100, Tim Surber wrote:
-> All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
-> clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
-> it, the divider cannot raise the rate of its *_src parent again once the
-> parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
-> 192 kHz stream runs at about 54% speed.
+On Thu, 26 Nov 2026 19:27:43 +0000, Jonas Karlman wrote:
+> This series adds initial support for ArmSoM Forge1 [1].
 > 
-> Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
-> and SPDIF fractional dividers and in the vendor kernel.
+> ArmSoM Forge1 is an industrial-grade product powered by the RK3506J
+> triple-core Cortex-A7 application processor. It is specifically designed
+> for industrial gateways, HMIs, PLCs, handheld POS devices, and home
+> appliance display/control applications.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-      commit: 705d87c7001913324bc963f79f4168f16a26a4fb
+[1/2] dt-bindings: arm: rockchip: Add ArmSoM Forge1
+      commit: 8fc25141492193349ecd334ca92005d6b22703b1
+[2/2] ARM: dts: rockchip: Add ArmSoM Forge1 board
+      commit: a470c5756affb7b347974cbb625d7a14f34a02d6
 
 Best regards,
 -- 
