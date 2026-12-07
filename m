@@ -2,65 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDD9606A33B
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 02:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830B0606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 04:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oj1V3cCz;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0o2mjO8b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG3MLD0A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JL37HmTFdIXrpx9FDulvMlszX7unSSuNYqh0dSnJXhU=; b=oj1V3cCzq2PTAPqZnBIGscnNOs
-	gCwEZe7wJDloDf871DzB6ATHaZdcZZUBfjlc43NEI/jyu+S3zFBVHIaULsHScdiTLv0io/vpdN5Gs
-	0vfrjhkHyqEQ8KoTfArYEfIjGxrByhAkREPlGBW8y1YDFrKXqbca57xiiFoG4U+/JK26i5+6jW5XP
-	0G1uLNuHily1ycpoNpg5Gun59hmLB+Drr+mCrt/LS3oNyazxDgcCecqJpdLxjmKsdeLjpkMWdgMe+
-	xBLRaKUhq9HZL6LcHJfeAXggaDBuyk31Jp0y6Tvwrs24NMVEv0oxk+14jTCXFAi88KLTrcVqSPWt5
-	Z9OwP3aQ==;
+	bh=+dRO4v8SDsWlB+S4JgcSXCEq0mWHgFGLVlLf5ZM6ya0=; b=0o2mjO8bRKawd4BwHzuRfO8JWf
+	APbIE8f1v3EnYaEifcPat6VgRsLOab816NNcKLDQz8sindn2Wf19/+GzXuLwoT62O4/X8FcVnR2u/
+	hVlbNIem2d0gs0ZZlPiNENcWPklg5th32D3AcbmJO94AIM5lD8TPQt6+/onm2bjYMaZ6nKzgvmqAu
+	qn8zYbSidGbv+c2jWyVtu4W7drZaMSjl8Uh+0gwmuFe/HwaNbmjsLd2M6lfehKNUV/eLCrqG6ABUd
+	Niqc2mmtwcsw61rxGtWMQ7glAA8dagwpDmhxCSELC3OArqQlEIdtyJ/5cWJBv0IPWImV4tKM1xRfP
+	/s6PR/Pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOjZ-00000004SoA-1WME;
-	Mon, 07 Dec 2026 02:45:45 +0000
-Received: from abb.hmeau.com ([180.181.231.80])
+	id 1xaQEF-00000004a5l-1Uhg;
+	Mon, 07 Dec 2026 04:21:31 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOjU-00000004Snj-1iR7;
-	Mon, 07 Dec 2026 02:45:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=; 
-	b=QuruYAZNPFhegpKwNYpXQA0DpYJJAvQt0KODo3IU8CwZ29YQHDax9xS8r0y9eRj9XAD8qIlpR0a
-	Z1m7nHt7b8M6B1GnS+t7fzcCE/cviwcKBqdOV3p3ZqEb9qzWtNqtsMYq3llwxWIoPfi3C3jduRoa9
-	JwVOeLZEIWcSH+WOji98QocCu45OaoeB23bb6Jd79b1sYkoRSYSd/ud8s7KArQvcxeVddGj54p8qZ
-	cwvyWJRjALj7pGnVdYWMYgiQAZYn+1K1f3mkrmDvW27cJOgei7qI+FBn1odRhDmUYwdLXwJrkbroF
-	JVW7entTc43QVRA4K0NeXnUO3am5E0Mi/34w==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaOjK-0000000684s-199P;
-	Mon, 07 Dec 2026 10:45:31 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:45:30 +0800
-Date: Mon, 7 Dec 2026 10:45:30 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Timur Kussainov <kusainov.timur@gmail.com>
-Cc: Corentin Labbe <clabbe@baylibre.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Heiko Stuebner <heiko@sntech.de>, linux-crypto@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
-Message-ID: <axYdyhmNP7ZkNKso@gondor.apana.org.au>
-References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+	id 1xaQEE-00000004a56-0FgL;
+	Mon, 07 Dec 2026 04:21:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 267CA6060B;
+	Mon,  7 Dec 2026 04:21:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18741F0093B;
+	Mon,  7 Dec 2026 04:21:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796617288;
+	bh=OR1NBEYY6cNC1UZDT9Y9Dt/mUcscXQRnqn+vb6cqyfs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=dG3MLD0A777JyNQ0J8YY5D68/4YIisIXMVUNYu9mLnkp+occfGjkZs4+uaff1yW7X
+	 fhK8tUWvygGiWeSDsTRORhThI9JMwcgZXswLIqNOoj/j2pvlLMGa3SuoyOs98MZ0KT
+	 YmCOvuM/s1O6BSnLSH3ISh5ryxIL51BdZensuvAbVjPjl7Wy/LHWM9IWQ5q1UAZKwb
+	 BzpmtbnHqHXKJ6T+F2avWNmxuM/wldRBpUNaavKHiJFXhHuk0WTnM8w3GfzdmGa0+U
+	 Dko2s0esvQ8pIbzrj29/jPKcdNZHYZBekDrztEzhbUIHtzuG8PITQv09l4FCFUN4v3
+	 EMoWI0glLed8Q==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_184540_448243_DB0D9FAA 
-X-CRM114-Status: GOOD (  12.95  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Mekotronics
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ricardo Pardini <ricardo@pardini.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
+References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
+ <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
+Date: Mon, 07 Dec 2026 05:21:25 +0100
+Message-Id: <179661728526.531324.2417971137323626573.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,40 +72,30 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 03:47:43PM -0500, Timur Kussainov wrote:
-> On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
-> rockchip crypto driver currently fail with "HASH idle timeout" and the
-> rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
-> completion poll that causes this.
+On 2026-12-05 19:47 +0100, Ricardo Pardini wrote:
+> Mekotronics is a Chinese manufacturer of industrial mini PCs and
+> single board computers based on Rockchip SoCs.
 > 
-> Patch 2 fixes a debugfs directory leak with
-> CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
-> stale stats file is read after the module is removed (found while
-> testing patch 1 by reloading the module).
-> 
-> Timur Kussainov (2):
->   crypto: rockchip - fix inverted hash completion poll
->   crypto: rockchip - fix debugfs leak when stats are disabled
-> 
->  drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
->  drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
->  2 files changed, 8 insertions(+), 13 deletions(-)
-> 
-> -- 
-> 2.47.3
+> Link: https://www.mekotronics.com
+> Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-All applied.  Thanks.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Krzysztof Kozlowski <krzk@kernel.org>
 
 _______________________________________________
 Linux-rockchip mailing list
