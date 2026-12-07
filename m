@@ -2,103 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6A9606A333
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 21:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5676606A32D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 21:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xVOE4wig;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec1OA/Rm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=muvzaHNx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=TsXe9Y8V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h4lJLJV2a/QLD7QmgGG6qyYbxSGXS/N2yf7/5PKSM20=; b=xVOE4wighXV3JMpSz7EtXAcEqq
-	QKcibO6QMcNovcBDMrTfJtiurvfgUBwvhhcm3EqELebGXVED1cfHcfFXiA/JYMedVfwVuOwAKnElO
-	h66w6votG5VWk2TPPrUkmZVI/FT3D2IQL5lHYdxiN61ASd2C1+KiOywAcEHSxJUiYyCW4B1vK6Xyx
-	hWK7Z3IFUOzkZnYoVWN70kl0+yiQnAuqevWvytOY/yWwkI+R5/usJAMFt3rETramZmQtNlGw7Sj8x
-	hvEX2eo3Dt7qwVZxhohTkACRPiqmFahiFNgVUVbLlx4eTsyC9YL7NzpOn4Tq7B+h5POXw6bpYG42/
-	FbJSPFtQ==;
+	bh=2u31BrWnok9cZlkxqWJiPafw0L/3vxbk9q7a0tHMfsI=; b=muvzaHNxTaCiQPwsVaqFKYGT3v
+	leIG0mluhxS/q90QgFZifjpE6m7SzpRfriaoZFFElWVdjFA7bO7yGWSYc/ewX0oTYiA9K4YYsfxpI
+	Oruulkac9/MaieOqH/GTdQmifsTngd9DM0Qa1pHxFBku0pYRTCbxzKStmEi8xPEuZvPI90sdkRYPf
+	/qCWHAH/c5DphPXEcRYibSm1pW1MZM8zL/ytKdBHTWOy5Av+2s5wcm8CaPJ+vOUPNImuV9ig/nfHo
+	tSxmUjVpHmgYN6sI7mwRIUAk+4nXR40BYesKmWSsoFXF+eXCqvWZ4MZbV/Jp24UchvcJajmaWcBkB
+	0JKJcygw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagif-00000007YNr-0pf0;
-	Mon, 07 Dec 2026 21:58:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xagje-00000007Yww-3q3v;
+	Mon, 07 Dec 2026 21:59:02 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagid-00000007YLq-22Cd;
-	Mon, 07 Dec 2026 21:57:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1EE143776;
-	Mon,  7 Dec 2026 21:57:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796680678;
-	b=G7RhkvHppsOZ5jsiyMuK6iEi4TgHv1IkDAiM3yfCxLgOc6vyPGzlarFEUaPyUBMx/7Al
-	 MHabNDUAnxQ3fukepIqni/tQ858IFTG7FP7k7dfYM+E6wD10JK/5jppo37UvNQFZHWbfH
-	 dr8elgB9rn4bOZVmR5TZFovdCCPsAL5yNPvt+nVHI75dSEnQ9mYSOEfDSRwrNjNf369yV
-	 kvNYewA1dodvWmd+ZuGeK2oB8HFk4jVSJ8st3V5f4MdXP8ObNkN3gJ4uRERxIu+3BVjTF
-	 iY7YiLakWR8nvGRBqLk+QEfxMuxP+ElOUC2k/7xBrQk/JJZ70oKN5XtIYy1vpks4Lew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796680678;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9OCC2YIKFes/6EkVO+/r+cAw+FDaIpoCd+F+w17xGLo=;
-	b=NOUkME4p3n1RXmqHf3PcnkTBdh31Hg6EY6+qAcnWpbZ0OjtZhE3i3/54ebl4HKWvdrHm
-	 oSqJuWGpfmAoFORRIvN18/OoFDpv9+ErYNnO5rGTOh5Kep34jFexYXHjyGBZWz3rDmWAS
-	 8T7GubRTYBrjMtgfmvGiIY+DNo9DcG6vQZrI0eWZdRlel2n+p5P+2Nd2pVz6PBqxWnT3h
-	 jT9b1HH+JRd5Q2PjAj1SVyv28kXDaYuJxLT9yDFMOebzs9L+LDqSqbuoh8exXg47cbDGT
-	 2MUCAYAxjVaBqGEwLvDNFAvJxM4Jz/sboa/iFcjaFVRU8lXp7+6THKV3qT/g8Km0R5w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 48F9B1F00A04;
-	Mon,  7 Dec 2026 21:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680678;
-	bh=9OCC2YIKFes/6EkVO+/r+cAw+FDaIpoCd+F+w17xGLo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ec1OA/Rm0Quib8pBqKp7E08gGM4aNGIEuRGtrxGuDF26Vl3L6aKa+N8l9B+XZDoSW
-	 /lU9UkEdExUer/43Mv0HqzHZcECQP+rkl1oUnRkNPezJLG9TR55QbhIOBemfjdFqzm
-	 UxZhWOOJy14DAkJp7C3WYrlBts3ZnQ1SivykZuVTSnoCwNMxQL9F+3j2H6AvgPze1J
-	 yyBaqWG27XGdHDsKjKMT1Jz3nm9bv7FkNBxenXQfxURCXh1p4OrbmjFtHoLaV7p+Nz
-	 +hcJqq8OIv0HSdGkBLy9O9aR7ooIHRHsFA5raScePyuIbXonezzeeLCf2Akg+LTDrq
-	 jTU1HkpoEhefg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C62CE50F32;
-	Mon,  7 Dec 2026 21:57:57 +0000 (UTC)
-From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 22:57:15 +0100
-Subject: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on
- rk3588-h96-max-v58
+	id 1xagjU-00000007YsB-33xv;
+	Mon, 07 Dec 2026 21:59:01 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=k6V5fWfygnryb2fTF9Z6QkdVX8/JjmC2hR/U47VjGPg=; b=TsXe9Y8VSNTiPHSRWXi4quznwc
+	hb2+tYeeuOA6hjFsEqkf1pg0QcpyNcnajo5Yac7iD7aWFQRXr19JLzOnrLTPAHSP2+CfNHCcXNoeX
+	raKBhoeG2e0H+ewCDViTMm4IrZSJtOej4MjkPGRGa7SfXnq6dDEWG0gedvHh2/3j7cXenpCLq70Ns
+	J47CVGqj56HXTmSQ9PIzBUniFltldAjmjvhMn8Swbn9bRMXwLx/Cc2V+PMNZ/H/K70H4WXJ0YOP9h
+	pJTRo+kwyhlzrwXcOEenZ+XWttE2c799q8fWfzf/O9VQ3R6L9pTK4FQwS50M6QXswNgKN762ZPy+T
+	bHW98fNQ==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ 1579567540@qq.com
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Cunhao Lu <1579567540@qq.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: thermal: rockchip: Add RK3572
+Date: Mon, 07 Dec 2026 22:58:43 +0100
+Message-ID: <Lu3nTtw6S8aj8gvZxvt2kg@sntech.de>
+In-Reply-To: <20261203-add-board-ok3572-c-thermal-v2-1-2f1032e09890@qq.com>
+References: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
+ <20261203-add-board-ok3572-c-thermal-v2-1-2f1032e09890@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
-References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
-In-Reply-To: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
- Viktor Oreshkin <imselfish@stek29.rocks>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, 
- Joachim Eastwood <joachim.eastwood@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796680676; l=1223;
- i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=D+PA1ucHCPIbbLcTZWRrR97EKL2p8oPOO8tOdskWUKE=;
- b=LdTApzJVWTt0B+bUT4ZTlYjrOD9SyM9X4mhdXiGrS554p6uXt1VJ7r5Wmxw50TtyYB5ZXkSqN
- I2X1En73m8wC/AbD3NG2sD5hLuI6yWoWc4OLFhWPvvePKXPimmnJjKR
-X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
- pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
-X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
- with auth_id=846
-X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_135852_770625_B7F78717 
+X-CRM114-Status: UNSURE (   6.34  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,57 +68,24 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: joachim.eastwood@gmail.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-
-Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. With
-pull-ups enabled reading EDID works fine on two tested TVs. Exactly why
-this is necessary for this board is not known. But there must be some
-kinda design flaw.
-
-Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based on RK3588 SoC")
-Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-index e869f7ecf93ce..8833d04480da5 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-@@ -348,6 +348,14 @@ hdmi {
- 		hdmi0_tx_on_h: hdmi0-tx-on-h {
- 			rockchip,pins = <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
- 		};
-+
-+		hdmim0_tx0_scl: hdmim0-tx0-scl {
-+			rockchip,pins = <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
-+		};
-+
-+		hdmim0_tx0_sda: hdmim0-tx0-sda {
-+			rockchip,pins = <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
-+		};
- 	};
- 
- 	hym8563 {
-
--- 
-2.56.1
-
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+QW0gRG9ubmVyc3RhZywgMy4gRGV6ZW1iZXIgMjAyNiwgMDg6MTA6MjYgTWl0dGVsZXVyb3DDpGlz
+Y2hlIE5vcm1hbHplaXQgc2NocmllYiBDdW5oYW8gTHUgdmlhIEI0IFJlbGF5Ogo+IEZyb206IEN1
+bmhhbyBMdSA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gCj4gRG9jdW1lbnQgdGhlIHJvY2tjaGlwLHJr
+MzU3Mi10c2FkYyBjb21wYXRpYmxlIGFuZCBpbmNsdWRlIFJLMzU3MiBhbW9uZwo+IHRoZSBUU0FE
+QyB2YXJpYW50cyB0aGF0IGFsbG93IHBlci1zZW5zb3IgY2hpbGQgbm9kZXMuCj4gCj4gU2lnbmVk
+LW9mZi1ieTogQ3VuaGFvIEx1IDwxNTc5NTY3NTQwQHFxLmNvbT4KPiBBY2tlZC1ieTogUm9iIEhl
+cnJpbmcgKEFybSkgPHJvYmhAa2VybmVsLm9yZz4KClJldmlld2VkLWJ5OiBIZWlrbyBTdHVlYm5l
+ciA8aGVpa29Ac250ZWNoLmRlPgoKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBA
+bGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
