@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0816606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B7A606A321
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xeB4M3xo;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Mr4cyToL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hRjUe+lB;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DHWB3wIc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qHNCZPrHmfXMJJjmYC6UMrac3TaWP2fhvlaIENSfqlo=; b=xeB4M3xoo3OF6zStH8WwzZwmNW
-	k2jRq724IebX2nTY07E7SPGb9VBM1OM3Hq+VLM4ikl949bo5ahidAu7refKvteF0RLngWVVtkY+Jo
-	xvoiOT0rqTNrTB6mTDADzoRPNEIC5PELF1FDKBcZ+aKpAGjTTsIMmcjBNOLbhnPxkZvBfo2zX8K/N
-	iodIBkSCc8pLG5LUQ9v56NgVD/TnzEYVg75Z9mi2jI2+vjyTRMNl1gGFa2jlrj1K5Zzz6EDkLRGwN
-	NMjqE1N9ki4gvoJ8cZ5u24ZDGY7vw6FsGlnsdhokHVKhLGLCvSMj8DEqWZ/4sxwQqYiSnKbD75LzS
-	qwRWrnUQ==;
+	bh=A1BCos0ybe71yMpIG2U0QI5HQ2BhtOZz2Bf/BL0fzAI=; b=hRjUe+lBWegXoT8LyJ12hMp3q3
+	W8WtHLq4Iw1KW9m5yA8w8wTdvpRkYIxhifUehMcUJVZfrGIInvKQOvmSD0ga3oHwvmcs7fZ0Zr8d5
+	KKhORf/ssMJe/S1Tha6g4d94dWZNDCI81xZPvYrVNUS1aNd1iELJfm7srXolCz7qa4LJBSLeIN6oB
+	2yRkTpRM7bM25ONRaTvRA92z+Pw1y4VAX9KpFKTPvwbN/kvx4vECw77ZB+QtYNyvQfABfFl90gNPn
+	ws+RE51a4YoTQjTj3ugNpfHyRvSTRhYfAkC2hKU1gnSPfXDO7xTUBK+1sookI1J07fTedIP7ZD48x
+	ogWZ+vMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWUE-00000005K0r-0sfp;
-	Mon, 07 Dec 2026 11:02:26 +0000
-Received: from mail-m60122.netease.com ([210.79.60.122])
+	id 1xaWUI-00000005K7y-2BSB;
+	Mon, 07 Dec 2026 11:02:30 +0000
+Received: from mail-m254101.xmail.ntesmail.com ([103.129.254.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTm-00000005Ips-1wXy;
-	Mon, 07 Dec 2026 11:02:00 +0000
+	id 1xaWTp-00000005Iwg-1F9z;
+	Mon, 07 Dec 2026 11:02:03 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700072d8c;
-	Mon, 7 Dec 2026 19:01:54 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700072a26;
+	Mon, 7 Dec 2026 19:01:56 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -61,27 +61,28 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 19/21] drm/bridge: analogix_dp: Drop plug status polling in analogix_dp_detect_hpd()
-Date: Mon,  7 Dec 2026 19:01:10 +0800
-Message-Id: <20261207110112.2487420-20-damon.ding@rock-chips.com>
+Subject: [PATCH v9 21/21] MAINTAINERS: Add entry for Analogix DP controller bridge
+Date: Mon,  7 Dec 2026 19:01:12 +0800
+Message-Id: <20261207110112.2487420-22-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2502ad50603a8kunm797fa635245f68
+X-HM-Tid: 0aa2502adff703a8kunm797fa635245f7b
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHU9CVkxCGEoZSk5JSxkdSFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHksaVklNTE8ZSx1LHR0aGlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Mr4cyToLQkvK6YLtCEzRkyxGwdZ+gWA8YCmTE2Ac+JbcIqBNuK+Bm9lAVkyuyUSd6EXmigZlc1H16P7pQHCvhLhzV+BjZfNLNTK5YLnAuk3pNd/mgpagFDSJ21LeMJCxw/o6cJ83WZixswTlf7yJjTPT/jeSX77yNz/D5SjfhDI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=AYsT1KGoHNtr7Cn/ig05Eph9VRcP9HgcSxt2sDEmv84=;
+	b=DHWB3wIcTvUtZnM9H5kKjgaFJWkR885rCX81QNGa+4jQlmxfQT6Ve8w8wAj0l/FdVcKxqnzVIc/RCm5w9BzonDbH4YBCZrFtemm5W/g8AHv8ZIHniJwmHW01Fv5bcDkPSu44eSB9hFxdkN5GDEjFH9ImNJDNB2ep+ZEoDcuvJgw=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=80wam7NVKgH3O2F9cshM67R6DyozoJjvMXzF6HQQCyw=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_030158_767816_7F3C4CB6 
-X-CRM114-Status: GOOD (  15.52  )
+X-CRM114-CacheID: sfid-20261207_030201_648471_70F5210A 
+X-CRM114-Status: UNSURE (   7.27  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,73 +103,37 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The polling is not needed. For the boards with "force-hpd", the plug
-status never asserts, so the polling adds an extra delay of about 100ms
-per call before applying force-hpd. For the other boards, reading the
-plug status once is enough.
-
-Read the plug status once, applying force-hpd first when it is set.
+Add a MAINTAINERS entry for the Analogix DP controller bridge, covering
+the core bridge driver, its register helpers, the public header and the
+DT binding, so that get_maintainer.pl routes related patches correctly.
 
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-
 ---
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Changes in v9:
-- Add this patch to drop the redundant plug status polling in
-  analogix_dp_detect_hpd(), to avoid the unnecessary delay of at least
-  100ms on the boards with "force-hpd" during boot and system resume.
----
- .../drm/bridge/analogix/analogix_dp_core.c    | 32 ++-----------------
- 1 file changed, 3 insertions(+), 29 deletions(-)
-
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 5d530e8a74ac..3bd7fbcab3ea 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -88,40 +88,14 @@ static void analogix_dp_init_dp(struct analogix_dp_device *dp)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 95a897dee61b..fc839f2cfebf 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8237,6 +8237,17 @@ S:	Supported
+ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+ F:	drivers/gpu/drm/sun4i/sun8i*
  
- static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
- {
--	int timeout_loop = 0;
--
--	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
--		if (analogix_dp_get_plug_in_status(dp) == 0)
--			return 0;
--
--		timeout_loop++;
--		usleep_range(1000, 1100);
--	}
--
--	/*
--	 * Some edp screen do not have hpd signal, so we can't just
--	 * return failed when hpd plug in detect failed, DT property
--	 * "force-hpd" would indicate whether driver need this.
--	 */
--	if (!dp->force_hpd)
--		return -ETIMEDOUT;
--
--	/*
--	 * The eDP TRM indicate that if HPD_STATUS(RO) is 0, AUX CH
--	 * will not work, so we need to give a force hpd action to
--	 * set HPD_STATUS manually.
--	 */
--	dev_dbg(dp->dev, "failed to get hpd plug status, try to force hpd\n");
--
--	analogix_dp_force_hpd(dp);
-+	if (dp->force_hpd)
-+		analogix_dp_force_hpd(dp);
- 
- 	if (analogix_dp_get_plug_in_status(dp) != 0) {
--		dev_err(dp->dev, "failed to get hpd plug in status\n");
-+		dev_dbg(dp->dev, "hpd status is detected as disconnected\n");
- 		return -EINVAL;
- 	}
- 
--	dev_dbg(dp->dev, "success to get plug in status after force hpd\n");
--
- 	return 0;
- }
- 
++DRM DRIVER FOR ANALOGIX DISPLAYPORT BRIDGE
++M:	Damon Ding <damon.ding@rock-chips.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	Documentation/devicetree/bindings/display/bridge/analogix,dp.yaml
++F:	drivers/gpu/drm/bridge/analogix/Kconfig
++F:	drivers/gpu/drm/bridge/analogix/Makefile
++F:	drivers/gpu/drm/bridge/analogix/analogix_dp_*
++F:	include/drm/bridge/analogix_dp.h
++
+ DRM DRIVER FOR APPLE TOUCH BARS
+ M:	Aun-Ali Zaidi <admin@kodeit.net>
+ M:	Aditya Garg <aditya.garg@linux.dev>
 -- 
 2.34.1
 
