@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4B1606A321
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC2C606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iPlR2mlK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=HDWEB5YJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EXkHCwYY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Q9Ryi79c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uNQjDJ3GdU5Q7ct3An6V4IFjAqO1szB67MhMYjxC3TU=; b=iPlR2mlKsZpysUsyrTsuGEKVWk
-	86mD6IgkRCPNX2RTYU7jPWyGsL9XlsSwMfIjQHbHcCrSb+GDbBXRh8/q0LzCpKrEpYcKqRgIh3bUc
-	QiirVJFPWaVmPRa+5ntvfwKxSJR33gBG1RBBDs7bWRrHxAGhVN6rB+TeaBRoJalrnVRTbPqG/8t56
-	NbvfHqYV7w5R6jCXHOjVkFLCfzHPequaK9OlRcTXMBCAAvRBcjjj0IlIOIpOn52T2JkJY8QftaxFU
-	xcTvLq/ZDRRw4WMZygeh6C9YpNZPIgCTl6pw1vJE/qVdnmPyKhlXpyLw3kvJ7z4L2k3Xs15Gdo4bY
-	35tGOFqw==;
+	bh=AVbtq6p58nHWwCnRYPLFzYsb6I0bZrlQL76cnRtpP1I=; b=EXkHCwYY92xa6n6SEiAOPRlYKC
+	RUoyMH144Jef6DzRWtIpqDV6CSgfD5K319GuVNx2Ih0hL1gJE8LoLGUoMBaptKxs+p4A1vuo/BDCD
+	vijvySS6eQwOSMjjqdNGlsp8ihxrPm8U6fG4S/QXwWwjAZEaz2/fgWSxeibwsw9N2r7Lb4CENTVLj
+	eMNv1Xcts9YGc0L/xGi0M0y1Qx2yme9J8QnyAABmfCeFRZeI4MAtipyEQdTf4CJMbFPqQgXvp2fIX
+	1HWWbvIesdV5YgCwSk8XE9ui1meukcoE5FkoVKfYt7cChwN2xJsl8y2XnwwMBJgP9Da/E8CnDxW+N
+	XDaOSJUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTz-00000005JQB-2A4O;
-	Mon, 07 Dec 2026 11:02:11 +0000
-Received: from mail-m81230.xmail.ntesmail.com ([156.224.81.230])
+	id 1xaWU5-00000005Jgh-2iWD;
+	Mon, 07 Dec 2026 11:02:17 +0000
+Received: from mail-m16023653234.xmail.ntesmail.com ([160.236.53.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTh-00000005Igq-29Q5;
-	Mon, 07 Dec 2026 11:01:55 +0000
+	id 1xaWTi-00000005IjJ-2scG;
+	Mon, 07 Dec 2026 11:01:56 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7000727d9;
-	Mon, 7 Dec 2026 19:01:48 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70007280b;
+	Mon, 7 Dec 2026 19:01:50 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -61,28 +61,27 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 15/21] drm/exynos: exynos_dp: Unbind bridge when connector init fails
-Date: Mon,  7 Dec 2026 19:01:06 +0800
-Message-Id: <20261207110112.2487420-16-damon.ding@rock-chips.com>
+Subject: [PATCH v9 16/21] drm/bridge: analogix_dp: Move IRQ enable/disable to bind/unbind
+Date: Mon,  7 Dec 2026 19:01:07 +0800
+Message-Id: <20261207110112.2487420-17-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2502ac0b703a8kunm797fa635245f48
+X-HM-Tid: 0aa2502ac59603a8kunm797fa635245f4f
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTB9IVk9LHk5IGU5KSk4ZGFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0pIVk8fGk1PSB5PHxpJHlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=HDWEB5YJJVJo5Wxc39ZGFJyboO3PiVM+ICwmyMjwdimw1zfd65IzRS24lCrZFVba8DsToGo5pHIXxUuuegJqcQrKrKfWNfkj9WikAJEfhyq1vhXSKybjwDkQsqvQ1UzgqtydpCAEncVum6zBNiHtx3IjbeAtUGft+UkVWnZR1sM=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=p4zmPdPsDeiWHAtXZWhH+tPhJrTy6vvnSAwhPV5ND4Q=;
+	b=Q9Ryi79cu6KQ1CUHo5Xxk+CggO0mQ91MA1EfhDiF/+f5M11lF3beM5kJ9Uca/XQiaCAY8FYb9Rq6KBoslxL2Z0jhFBqpM3NMLr5HCxZ0dyl8C0eZn0U37qyJUC0xk1jTw3SoqN73SyPM/5Pmla12z1UqyEWWvDAEieBkucWf3mo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=r1sgNTtOTxGFkviz2IS0gxx57sXQFZje7LJwFaRMU1A=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_030153_841971_84875F09 
-X-CRM114-Status: UNSURE (   8.65  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_030155_037956_5D67587F 
+X-CRM114-Status: GOOD (  15.32  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,40 +102,142 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The exynos_dp_bind() returns without unwinding analogix_dp_bind() when
-drm_bridge_connector_init() fails.  The aux device registered by
-analogix_dp_bind() is then left behind with a dangling drm_dev
-pointer, which could be accessed on later AUX transfers.
+Move enable_irq()/disable_irq() from bridge enable/disable handlers
+into analogix_dp_bind()/analogix_dp_unbind(). This keeps the IRQ
+active throughout the device lifecycle rather than only during display
+activity, which is a prerequisite for supporting HPD detection while
+the display pipeline is inactive.
 
-Call analogix_dp_unbind() in the error path to release the aux device.
+Make the interrupt fully threaded and hold a runtime PM reference in
+the threaded handler, so that no register is accessed while the
+controller is runtime suspended.
 
-Fixes: 99a49ff5ef7a ("drm/bridge: analogix_dp: Apply drm_bridge_connector helper")
+Tested-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
+Changes in v3:
+- Move this patch after mute/unmute related modification and detail the
+  commit msg.
+
+Changes in v4:
+- Add Tested-by tag.
+
+Changes in v5:
+- Use a pure threaded IRQ handler and hold a runtime PM reference in
+  it, so that no MMIO happens on the unclocked controller after
+  runtime suspend. (Sashiko)
+- Add prep patches to call analogix_dp_unbind() when
+  drm_bridge_connector_init() fails, so that the IRQ enabled across
+  the bind lifetime gets properly disabled on bind failures. (Sashiko)
+
 Changes in v6:
+- Skip the runtime PM reference in the IRQ thread for the GPIO HPD
+  mode, since it only reads the GPIO level. (Sashiko)
 - Add Tested-by tag.
 
 Changes in v7:
-- Add Fixes tag.
----
- drivers/gpu/drm/exynos/exynos_dp.c | 1 +
- 1 file changed, 1 insertion(+)
+- Do not add the redundant pm_runtime_mark_last_busy() call, as
+  pm_runtime_put_autosuspend() updates the last busy stamp since
+  commit b3db492e8335.
 
-diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-index 572e261e09da..86dc53014fff 100644
---- a/drivers/gpu/drm/exynos/exynos_dp.c
-+++ b/drivers/gpu/drm/exynos/exynos_dp.c
-@@ -121,6 +121,7 @@ static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
- 	if (IS_ERR(connector)) {
- 		ret = PTR_ERR(connector);
- 		dev_err(dp->dev, "Failed to initialize bridge_connector\n");
-+		analogix_dp_unbind(dp->adp);
- 		return ret;
+Changes in v8:
+- Simplify the error check of pm_runtime_resume_and_get().
+- Remove redundant comments in analogix_dp_irq_thread().
+---
+ .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index af855f33cf6f..f85b57bb33cd 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -700,25 +700,17 @@ static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
+ 	return ret < 0 ? ret : 0;
+ }
+ 
+-static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
+-{
+-	struct analogix_dp_device *dp = arg;
+-	irqreturn_t ret = IRQ_NONE;
+-	u32 irq_type;
+-
+-	irq_type = analogix_dp_get_irq_type(dp);
+-	if (irq_type)
+-		ret = IRQ_WAKE_THREAD;
+-
+-	return ret;
+-}
+-
+ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ {
+ 	struct analogix_dp_device *dp = arg;
+ 	u32 irq_type;
+ 	bool hpd_detected;
+ 
++	if (!dp->hpd_gpiod) {
++		if (pm_runtime_resume_and_get(dp->dev))
++			return IRQ_HANDLED;
++	}
++
+ 	irq_type = analogix_dp_get_irq_type(dp);
+ 	if (!dp->hpd_gpiod && irq_type)
+ 		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
+@@ -734,6 +726,9 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 			drm_helper_hpd_irq_event(dp->drm_dev);
  	}
  
++	if (!dp->hpd_gpiod)
++		pm_runtime_put_autosuspend(dp->dev);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -1053,7 +1048,6 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
+ 		goto out_dp_init;
+ 	}
+ 
+-	enable_irq(dp->irq);
+ 	return 0;
+ 
+ out_dp_init:
+@@ -1195,8 +1189,6 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
+ 	if (dp->dpms_mode != DRM_MODE_DPMS_ON)
+ 		return;
+ 
+-	disable_irq(dp->irq);
+-
+ 	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
+ 
+ 	pm_runtime_put_sync(dp->dev);
+@@ -1522,7 +1514,7 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 	}
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+-					analogix_dp_hardirq,
++					NULL,
+ 					analogix_dp_irq_thread,
+ 					irq_flags, "analogix-dp", dp);
+ 	if (ret)
+@@ -1608,6 +1600,8 @@ int analogix_dp_bind(struct analogix_dp_device *dp, struct drm_device *drm_dev)
+ 		goto err_unregister_aux;
+ 	}
+ 
++	enable_irq(dp->irq);
++
+ 	return 0;
+ 
+ err_unregister_aux:
+@@ -1619,6 +1613,7 @@ EXPORT_SYMBOL_GPL(analogix_dp_bind);
+ 
+ void analogix_dp_unbind(struct analogix_dp_device *dp)
+ {
++	disable_irq(dp->irq);
+ 	drm_dp_aux_unregister(&dp->aux);
+ }
+ EXPORT_SYMBOL_GPL(analogix_dp_unbind);
 -- 
 2.34.1
 
