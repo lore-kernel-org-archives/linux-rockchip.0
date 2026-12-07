@@ -2,69 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5604606A31F
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 16:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00C9606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 16:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2qvaO/jn;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=D9EKmtx2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iZFlHWpf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N9AgnqQu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zVe5nba6ff07ZJhWwcXkrWOwoRe2Z2RWe0cWhhYDPlA=; b=2qvaO/jn+G1NEhMhr9BLtsZUny
-	3ShfhcSA3EQq8kOKltePm9NgwrI9d94qNHNJ7e19Z6etp5YQS6I8L18PBYj2YkE35O0rBYVsYlxcM
-	E02P41VpL9YYCFU1WLrrjs8mBQozQ9VTuxNGj7yLYTBfYJHcOwGpPV91MjKuxJbQCq7fMIlL6Qk2I
-	M8ARUKx6aTM28jH8f7eZBwEVcLNKiGlnbvwOlHs46E6FhQPultx9JSN+g279xUMe4GhVscesoHAhv
-	T3bjVePwU1iL2G/2sDXbMABkWdUcGwR24xDS21+jzWAf+Z/NK/YLjq1nHzCDgiTJEyOeEgF7tnSNn
-	0gZVkaAg==;
+	bh=I6DnYA5dkLC6lxUwbLOlXbZGi1ZU+co/FtU+1oTucyM=; b=iZFlHWpf98+E9vo+Sr6HlhkLYi
+	ykZ9ELdmUNz9uSyxLGT1AFWxNiIpzr5spbdzKfvnhU6lCxOEBvMvc9Da0wVLU3LwtWskI8H0lHzU8
+	FX3Wz859E+asYa/XSSE1vIkDJHoRdq9Hr1IfQHTFbiRnioqkJLsVfVGAU7fQcLAcuaTc3sEdwrDt3
+	yrkw1pvSl1QWxhe9sCwQWTOrr4pKYoZue6B7hF/2xcwTqUwbhUXczJB0z4E2GeNqN0rFsRD6npc/3
+	vzND8Bf0M5rim88nbwyVrtXwxaWnzyeT5rW6QkdvmkMzjxdVj/kGvtw6T14MnZp3BHqM/5oKRFwE0
+	6DZ7rOkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabSI-00000006S3X-3V6r;
-	Mon, 07 Dec 2026 16:20:46 +0000
-Received: from sender5-op-o14.zoho.com ([165.173.182.14])
+	id 1xabVx-00000006SpV-3Yt5;
+	Mon, 07 Dec 2026 16:24:33 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabSF-00000006S1g-1nvf;
-	Mon, 07 Dec 2026 16:20:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796660428; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kVbU1Xhc5GoI0TVDtjemyJZ98zqJogtblR8qKQx+xFkyBvXvTyWieoEulftfC4/EKGAboqjAmmCNOZTQUizt6MURFMsQTxXUbaPSN5smDA4cIaynAaT2TO4oby93/lQRvA195w2oWIi2o6SkdTR6g046yqge4r1/j2gOuV4EPxI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660428; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ifWJlSgCfo2R+Ij8/jLNu1BhLLssCgS/tU0aftq4MGI=; 
-	b=HfrtUOZG4JilqVJmczbGQdaxlmLfXC+6IM2SJm8S4fdVv9f50szxOIZYgkWcaEYL3w2GTDvDB63OIdhs6TjA6Lh7zFtmCohgpMAi8DYKUB+vvwaEGa59E++VmGiTLup9XZoipjDYpx9xIwvJUdPSBOPo5/ksc5jhpBReYm3Tsss=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
-	dmarc=pass header.from=<adrian.larumbe@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=D9EKmtx2WjJVisH3VZZsgfq4trKYyxhM96Gk8+jYPbEOfYkHzRW/JumghfhJ8rFJr4Lvp4U0mcDzwkuHMnfcLK5e0bqQFztT3fCbD3oL+lS5loVq0gZWHBlYNCF0FQgxqv+nei1VG/V+Fx1X2b0GZHnYsRG7x2YGBwt348JfVtw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ifWJlSgCfo2R+Ij8/jLNu1BhLLssCgS/tU0aftq4MGI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660425399368.05243584178663;
-	Mon, 7 Dec 2026 08:20:25 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:20:20 +0000
-From: =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>
-To: iav@iav.lv
-Cc: Boris Brezillon <boris.brezillon@collabora.com>, 
-	Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	Daniel Stone <daniel@fooishbar.org>
-Subject: Re: [PATCH v3] drm/panfrost: Enable GPU_PM_RT for RK3399
-Message-ID: <axbctt5FThI07pJd@sobremesa>
-References: <20261123-panfrost-rk3399-pm-rt-v3-1-04c7c58d1140@iav.lv>
+	id 1xabVt-00000006SoH-2JhV;
+	Mon, 07 Dec 2026 16:24:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=N9AgnqQuxBvakg4MeE8bCq4VA9
+	cBKMEPtdJmpmRpb+Ne85itF+/E3aPzECp9LNJ6VCkilP248qAp3co3vh2qouQGqX4U9hvbzHQfwTM
+	RwJ/nLTl1/InPo8TECGxY1QVbgRreh4i2YzpV2NnA7OhGsI7v8AIMJrB+RK/8hmR/lMPBWMiHbThd
+	2Bdclqt9q3Go7PmcR29TS7/WT0wwJjV7sprjWOEORasd4EoiaNm22Yiub9KxHZgwssRTlW99gYyZ8
+	L6mVOnMIHnCfqKUIYyt99oS5WrXu7oo0kipbGai9a2DqAxDb627irg5yF+ZIzllJW0nJIINcBCJIB
+	8MSgkbrA==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Ricardo Pardini <ricardo@pardini.net>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Kevin Zhuang <kevin.zhuang@focalcrest.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
+Date: Mon, 07 Dec 2026 17:24:21 +0100
+Message-ID: <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
+In-Reply-To: <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
+References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
+ <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
+ <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261123-panfrost-rk3399-pm-rt-v3-1-04c7c58d1140@iav.lv>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.651.51
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_082043_659064_AA23131B 
-X-CRM114-Status: GOOD (  22.75  )
+X-CRM114-CacheID: sfid-20261207_082429_590223_389B7ABB 
+X-CRM114-Status: GOOD (  25.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,85 +67,57 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pushed to drm-misc-next.
-
-On 23.11.2026 17:33, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The RK3399 Mali-T860 matches arm,mali-t860 and gets default_data, so
-> panfrost enables aclk_gpu at probe and keeps it enabled until unbind;
-> runtime suspend powers the GPU off but leaves the clock on.
-> 
-> On ROCK Pi 4A restore from hibernation hangs in genpd_restore_noirq()
-> of the GPU when the hibernated kernel had panfrost bound and the
-> kernel that loads the image does not. There clk_disable_unused()
-> gates aclk_gpu, while the restored image still holds an enable count
-> on it, so powering the GPU domain back on does not ungate the clock.
-> With the clock gated in runtime suspend, as on the Allwinner H616 and
-> the Renesas RZ/G3L and RZ/G3E, restore completes.
-> 
-> Match rockchip,rk3399-mali to default_pm_rt_data, which differs from
-> default_data only in GPU_PM_RT.
-> 
-> Reviewed-by: Steven Price <steven.price@arm.com>
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> Tested on ROCK Pi 4A, drm-misc-next c408466a4dfa with the rkvdec fix [1]
-> applied: hibernation restores 9 of 9 with this patch (3 with an HDMI
-> mode held, 3 right after glmark2-es2-drm, 3 idle), and the GPU renders
-> after restore. With the GPU node left with arm,mali-t860 only, restore
-> hangs 2 of 2, in genpd_restore_noirq() of the GPU.
-> [1] fixes the same kind of hang in rkvdec, which otherwise hits first;
-> this patch applies and builds without it.
-> 
-> [1] https://lore.kernel.org/r/20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv
-> 
-> Changes in v3:
-> - Retitle as Steven suggested, say what GPU_PM_RT changes
-> - Add Steven's Reviewed-by, given on v1 (same code)
-> - Link to v2: https://lore.kernel.org/r/20261122-panfrost-rk3399-pm-rt-v2-1-40f1791aa1a8@iav.lv
-> 
-> Changes in v2:
-> - Name the SoCs that already use default_pm_rt_data
-> - Say why restore hangs
-> - Rebase onto drm-misc-next
-> - Link to v1: https://lore.kernel.org/r/20261030-panfrost-rk3399-pm-rt-v1-1-e94437159a9d@iav.lv
-> ---
->  drivers/gpu/drm/panfrost/panfrost_drv.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
-> index eeda113037fe..91acfa13ef42 100644
-> --- a/drivers/gpu/drm/panfrost/panfrost_drv.c
-> +++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
-> @@ -983,6 +983,7 @@ static const struct of_device_id dt_match[] = {
->  	  .data = &amlogic_data, },
->  	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
->  	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
-> +	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
->  	{ .compatible = "arm,mali-t604", .data = &default_data, },
->  	{ .compatible = "arm,mali-t624", .data = &default_data, },
->  	{ .compatible = "arm,mali-t628", .data = &default_data, },
-> 
-> ---
-> base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-> change-id: 20261030-panfrost-rk3399-pm-rt-cea3fc1790d9
-> 
-> Best regards,
-> -- 
-> Igor Velkov <iav@iav.lv>
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+QW0gTW9udGFnLCA3LiBEZXplbWJlciAyMDI2LCAxNzowMToxMSBNaXR0ZWxldXJvcMOkaXNjaGUg
+Tm9ybWFsemVpdCBzY2hyaWViIEhlaWtvIFN0w7xibmVyOgo+IEhpIFJpY2FyZG8sCj4gCj4gQW0g
+TW9udGFnLCA3LiBEZXplbWJlciAyMDI2LCAxNjo0MjoxOSBNaXR0ZWxldXJvcMOkaXNjaGUgTm9y
+bWFsemVpdCBzY2hyaWViIFJpY2FyZG8gUGFyZGluaToKPiA+IEhpIFNoYXduLCB0aGFua3MgZm9y
+IHRoZSByZXZpZXcuCj4gPiAKPiA+IE9uIDA3LzEyLzIwMjYgMTA6NDEsIFNoYXduIExpbiB3cm90
+ZToKPiA+ID4g5ZyoIDIwMjYvMTIvMDcg5pif5pyf5LiAIDE6MzgsIFJpY2FyZG8gUGFyZGluaSB2
+aWEgQjQgUmVsYXkg5YaZ6YGTOgo+ID4gPj4gRnJvbTogUmljYXJkbyBQYXJkaW5pIDxyaWNhcmRv
+QHBhcmRpbmkubmV0Pgo+ID4gPiAuLi4KPiA+ID4+ICsKPiA+ID4+ICsmc2RoY2kgewo+ID4gPj4g
+KyAgICBidXMtd2lkdGggPSA8OD47Cj4gPiA+PiArICAgIG5vLXNkOwo+ID4gPj4gKyAgICBuby1z
+ZGlvOwo+ID4gPj4gKyAgICBub24tcmVtb3ZhYmxlOwo+ID4gPj4gKyAgICBtbWMtaHMyMDAtMV84
+djsKPiA+ID4gCj4gPiA+IFRoaXMgaXMgcmVkdW5kYW50LCBhcyB0aGUgc2RoY2kgZHJpdmVyIGFs
+cmVhZHkgcmVhZHMgdGhlIHN1cHBvcnRlZCBidXMKPiA+ID4gc3BlZWRzIGZyb20gdGhlIGNhcGFi
+aWxpdHkgcmVnaXN0ZXIsIGV4Y2VwdCBmb3IgSFM0MDAuCj4gPiAKPiA+IEluZGVlZDsgdGhpcyB3
+YXMgbWVhbnQgYXMgYSAiSFM0MDAgZG9lc24ndCB3b3JrIiBtYXJrZXIgZnJvbSBhIHdoaWxlIGFn
+by4gCj4gPiBJIGZvcmdvdCBhYm91dCBpdCB1bnRpbCB5b3VyIHJldmlldy4KPiA+IFRoZSB2ZW5k
+b3Iga2VybmVsICg2LjEtcmtyNy4yKSB3b3JrcyB3aXRoIEhTNDAwLgo+ID4gCj4gPiBTbyBJIGlu
+dmVzdGlnYXRlZCBhIGJpdDsgaW4gdGhlIHZlbmRvciBrZXJuZWwsIFlpZmVuZyBaaGFvIChpbiBl
+ZDA4ZDAxZWM2YTk0KSAKPiA+IGNoYW5nZWQgdGhlIFJLMzU4OCBIUzQwMCBUWCBETEwgdGFwIGZy
+b20gMHhBIHRvIDB4OS4gCj4gPiBUaGF0IHdhcyBvbmx5IGEgZmV3IG1vbnRocyBiZWZvcmUgdGhl
+IG1haW5saW5lIHBvcnQsIHdoaWNoIGhhcyAweEEgdG8gdGhpcyBkYXkuCj4gPiAKPiA+IEkndmUg
+anVzdCB0ZXN0ZWQsIGFuZCBvbiBCbGFkZSAzLCBIUzQwMCB3b3JrcyBmaW5lIHdpdGggMHg5IGlu
+IG1haW5saW5lLgo+ID4gVW5mb3J0dW5hdGVseSwgdGhlIGRyaXZlciBpZ25vcmVzIHJvY2tjaGlw
+LHR4Y2xrLXRhcG51bSBEVCBwcm9wZXJ0eSBmb3IgSFM0MDAuCj4gPiAKPiA+IERvIHlvdSB0aGlu
+ayBJIHNob3VsZCBzdWJtaXQgYSBzZXBhcmF0ZSBtbWMgc2VyaWVzIGZvciB0aG9zZSAoMHg5IGJ5
+IGRlZmF1bHQsCj4gPiBhbGxvdyBmb3IgRFQgb3ZlcnJpZGUpPyBJIHN1c3BlY3QgaXQgbWlnaHQg
+aGVscCB3aXRoIG90aGVyIGJvYXJkcyB0b28sIGVnLAo+ID4gQXJtYmlhbiBoYXMgZG93bmdyYWRl
+LXRvLUhTMjAwIHBhdGNoZXMgZm9yIFJvY2sgNUIgYW5kIElUWCwgYW5kIEkgdGhpbmsKPiA+IFNl
+YmFzdGlhbi9Db2xsYWJvcmEgaGFzIHRoZSBzYW1lIChhZGRlZCBoaW0gdG8gQ2M6IGhlcmUpLgo+
+IAo+IFRoZSBkaWZmaWN1bHQgcGFydCBpcywgdG8gbm90IGJsZWVkIGNvbnRyb2xsZXIgaW50ZXJu
+YWxzIGludG8gdGhlIERULgo+IFNpbWlsYXIgdG8gdGhlIGdtYWMncyB0eF9kZWxheStyeF9kZWxh
+eSB2YWx1ZXMsIHRoZSAidGFwIiB2YWx1ZSBzZWVtcyB0bwo+IGRlbm90ZSAiZGVsYXkgZWxlbWVu
+dCBudW1iZXIicyBvZiBzb21lIHVuc3BlY2lmaWVkIHVuaXQuCj4gKGFuZCB0aGUgZ21hYyBkZWxh
+eXMgZ2V0IGZsYWsgZm9yIHRoYXQgZXhhY3QgcmVhc29uKQo+IAo+IFNvIGZvciB0aGUgRFQgeW91
+J2QgbmVlZCBhIHZhbHVlIHdpdGggc29tZSBzb3J0IG9mIHVuaXQgdGhhdCB5b3UgdGhlbgo+IGNv
+dWxkIGNvbnZlcnQgaW50byB0aGF0IHJlZ2lzdGVyIHZhbHVlLiBKdXN0IGhhdmluZyAicmFuZG9t
+IiBzZXR0aW5ncwo+IG9mICIweGEiIG9yICIweDkiIGluIHRoZSBEVCB3b24ndCBmbHkuCgpzaG91
+bGQndmUgcmVhZCB0aGUgY29kZSBiZWZvcmUgc2VuZGluZyA7LSkgLgoKU28gMHhhIGlzIERMTF9U
+WENMS19UQVBOVU1fOTBfREVHUkVFUywgc28gSSBndWVzcyB0aGUgdW5pdCBpcyByb3RhdGlvbgpk
+ZWdyZWVzIC4uLiB0aG91Z2ggZmluZGluZyB0aGUgZGVncmVlIC0+IHJlZ2lzdGVyIHZhbHVlIG1p
+Z2h0IGdldAppbnRlcmVzdGluZyAtIGkuZS4gd2hhdCBudW1iZXIgb2YgZGVncmVlcyBpcyBlYWNo
+IHZhbHVlLXN0ZXAuCgoKCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3Rz
+LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
+by9saW51eC1yb2NrY2hpcAo=
