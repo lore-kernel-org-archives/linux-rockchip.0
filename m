@@ -2,69 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2395F606A332
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E06606A9A6
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fxZ9OdRd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oqoJ7sZp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMtk/SEa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Subject:References:
-	In-Reply-To:Message-ID:Cc:To:From:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=SLUInXfg3RYlBxVpyDZO34D1ZRr8jx7119x+ZMdqAZE=; b=fxZ9OdRd0E4x8x0EwoKAj3CJV1
-	ujxHI1DPd8BhLwYj13AaADpXzcWfqBojKh8JK0sfo+ghKTOkp5xmWKDIW34ogCiuqsLx70KE+DsL3
-	ALXmoM0Qfz9HLVhtzIGh4IQ0SadVyVOWjrXM7c93KpKjHv733Ie1t/LHAOCqgKeFZBoTXPBNuc+2x
-	nBlkx63uC1Ej7YUV+OimvwlzoYph4FXRAyCUFUHnb5h+aPODiGl+VzK5BNeC7owEVukY+wCiz55PY
-	Xk4uaVUzbf6FKmGfGwoqbKy8wYkpkk4Z45HJUC+DNngwYou6AC+LhNIaOhB9QCSzKALYYh/YWG7iv
-	DcvpVDrw==;
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4myxJP5esoL/8JIGjMRc2beT3qu2ON+iFZTPtG/9ZHs=; b=oqoJ7sZpcTvpXTOgT6XDDBJmLT
+	ahrGG/ptKTkJmeEWfR/MVegxBpzVV5NFoB2DCWb2tnEiACb9SbimYUg76ga9oUjkQlWtw78M+zi5m
+	dSC+MIekf17JI4YMhKWoelZ/Z8GvKHMe7CtuID2Z+ZWYql8zg8b90fAetcTZWjlmo+xu2znI62f0i
+	bvRb6K4eY3mxBF6ljqEVj2R6Y7pWyIm+m9F/fY7C7aok4u3JNmkQyd3M2A8eAUEFDn0StP5eXv1cf
+	WtHTxI0Naredns7Nxdh+XPKJOb6EjytGt+ECAvuSEFNc3M1v1qdNmL930pTO/rdwL0lqMQbLnfHwh
+	BiqHa9Cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXus-00000005dKx-05MJ;
-	Mon, 07 Dec 2026 12:34:02 +0000
-Received: from sender6-of-o51.zoho.com ([165.173.180.51])
+	id 1xaY9C-00000005fws-08q3;
+	Mon, 07 Dec 2026 12:48:50 +0000
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXup-00000005dKZ-1V7A;
-	Mon, 07 Dec 2026 12:34:00 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796646829; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=O8242DLIpNdjm7PnzTgK1Z1ut7irveEvN9whY+Q+r9d/8vvgvX5YrqYU92PFetThqFNgTMFOmICLCLQMRWmDulz17TCEJlAJPWcYyf6HXufaGJLX5ZB8Me9qd0m9Tp7kHCl3FVdFpsJCrKaAoRzF/qjVHh5FPVyxYi+9+5qRRRc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796646829; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=; 
-	b=HW1o4s1VI5SHogl2z8TmugySk26AVhEZPGvgFrlYkx19MW/y+QG1JMT78q9Y4S/zs0HzlbkOrEMHtZmgHTo+EbdDBisqB2qFGhBtQuLl/zeOu5zPmcEe3QN0AmNsU4gj6WHNdsIdw6fyBH0l1pYmUFprX2h6u72IVnU9gwnszsY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	spf=pass  smtp.mailfrom=thesnowfield@sakurapi.org;
-	dmarc=pass header.from=<thesnowfield@sakurapi.org>
-Received: from mail.zoho.com by mx.zohomail.com
-	with SMTP id 1796646827576133.77591268560423; Mon, 7 Dec 2026 04:33:47 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:33:47 +0800
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-To: "Chaoyi Chen" <chaoyi.chen@rock-chips.com>
-Cc: "Sandy Huang" <hjc@rock-chips.com>, "Heiko Stuebner" <heiko@sntech.de>,
-	"Andy Yan" <andyshrk@163.com>, "Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Damon Ding" <damon.ding@rock-chips.com>,
-	"Yuanpai Zhang" <ssp97@sakurapi.org>,
-	"dri-devel" <dri-devel@lists.freedesktop.org>,
-	"devicetree" <devicetree@vger.kernel.org>,
-	"linux-rockchip" <linux-rockchip@lists.infradead.org>,
-	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>,
-	"linux-kernel" <linux-kernel@vger.kernel.org>
-Message-ID: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
-In-Reply-To: <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org> <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org> <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+	id 1xaY99-00000005fwC-17wH
+	for linux-rockchip@lists.infradead.org;
+	Mon, 07 Dec 2026 12:48:48 +0000
+Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso2517256a91.1
+        for <linux-rockchip@lists.infradead.org>; Mon, 07 Dec 2026 04:48:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796647726; x=1797252526; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q0vybhLo76EByBrgDt+TmSPQoPVjYKDHSf2ZYUOO+RA=;
+        b=FMtk/SEal54nQ6wkAXGsCmbe9Y+ugm0jp7+0ovf+QnXzXKrUqDAbkQdEbJw3iBHHXa
+         wlN+kkkKSahDW1j4nbg5n6Qvo2+E5YtS65ZUzxLr/dG7F9MnfLKqp+KqbZ21foh0M7b0
+         NEIwftOhjkWK0KDWJrYS4ukekSPnbEgaUfvj0GJ2sg1n13k/PbcwY4E3kLGXSBICU1fy
+         UtKCKkLELjL+mHWXEnYFN+neMFntxZ/MFmh6TwRg5/Z4nfr38f2Bxc1zKuAGDarrsTS/
+         DvDkgxSeAL7t59Bb8LuTBnVaRK9gnU/D4wvrawt4HaROX+CoW+FUTcVlNKog7t9dWMZ4
+         hI1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647726; x=1797252526;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q0vybhLo76EByBrgDt+TmSPQoPVjYKDHSf2ZYUOO+RA=;
+        b=Mkkn8Pajkw26S9MpruIOnotuwwNCTzwKozO0Nckgwz+JWeg8IPMMV+wog8CdCl4M/0
+         uhfwMjoDCeALbwYic6NSa4yuxrTPofL2Beqs4o2nRbHlPePPyjCiVTRpRCu7iJdMww3m
+         SloYI0nbCtnaP2wCnyZ0Pgd9MVCIOexIF9vS6Dr0S62dillpJTL2RDiHlL9lzNTLUOqq
+         4KB6lUlUJiDlgVd5nw7PV9s0MYaCyR9rKiZeW6V8d3EB2fHXm+LG+caE1urpxNN8VuPR
+         LX8Kv/7YbbJL+ezNfR1IVa9W/cRsYdniHc57b+WdzAu8o1/lbIJcyohiWUZGUFdk7ytE
+         VUuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyzw+UePrfl0D70700cZ247MVEth1RynF9qX2x63a1c3NYaO4zJ+TCJFTApRF3c4LIDFUlQM++4KvhbfYiyQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGvfg3BekarjocnWjxJrGlt2j70CXRwfGIvuE3NTNE3/kbhAsn3
+	RliiAp1mYOzLjecWi0n89QcPM3wEqjkiieWGeXFPFDFI1H57/m+a807E
+X-Gm-Gg: AZFdTZd+5YdgCADFahVXRrc76P6kvuLH5eDT8aHqApnzKQJbRhls72VeG81CNieiIS6
+	+86QOIAE/3sNd84lVKni7mQSj8mxawkueegRYZ0Di5XHe65ZScNNnbd98HNYPoeoxFUBqffVW8e
+	GqfF5NkG3dMxu6KJxFedRMZaIz/GN9TyiJMhskZv39qHIDVG65x7qUIx9w0J6rQigrCIHM1wKof
+	QF8cD1X1Ida7/EOY+z5RT5j/G0KiSLi+69XRf/zdJNlDt58ch32luudEbmG6ynrmkoT+lyPqgqS
+	cI2MnnFuDo5RJpCWiHErljaACmYZ6ADarrkrq5gfxuuqcaZKvijy0D22PQs48IYHUkhnjOMLGKV
+	z3ftNJUu5gHcLrKyy6gwyR44oLfeQVNgNeQyEXvuDoGR/q/QE/LCiotC4N8HvmrPLZaQi87tOr/
+	zjCLjEKrOBUEabMYwU6cAPu3N/ehnB9YGxflXsE8ukdb/oViFcpj9Zrl9knvSKTXmJRe1VZgHYi
+	SnTePdIn1ZDhjJ/drb2JJl74VjxISCAAWnqkgjvhN23V8dAeZQwJ6J3T0DNfuAeyGGHTtcRD5GQ
+	9eOxqu9uY7VlNP506rK9xLFshuHNCfZrauCzzzs=
+X-Received: by 2002:a17:90b:5190:b0:3a8:3f1:25db with SMTP id 98e67ed59e1d1-3b5cba76899mr9740622a91.16.1796647725769;
+        Mon, 07 Dec 2026 04:48:45 -0800 (PST)
+Received: from arch.localdomain ([152.175.35.92])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm5925705b3a.22.2026.12.07.04.48.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:48:44 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v3 0/3] arm64: dts: rockchip: Add Meibeike BeikeYun P1 support
+Date: Mon,  7 Dec 2026 20:48:35 +0800
+Message-ID: <20261207124838.434594-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_043359_451988_7F5B0A56 
-X-CRM114-Status: GOOD (  20.40  )
+X-CRM114-CacheID: sfid-20261207_044847_309509_06BCF87A 
+X-CRM114-Status: GOOD (  11.78  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,121 +104,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chaoyi,
+This series adds support for the BeikeYun P1, an RK3328 based set-top
+box from Shenzhen Meibeike Technology Co., Ltd.
 
-Thanks for the review.
+The first two patches add the Meibeike vendor prefix and the board
+compatible string, the last one adds a device tree based on unifreq's
+out-of-tree Linux v6.18 tree, reworked to follow mainline bindings and
+conventions.
 
-1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
-although other sections of the datasheet/TRM mention 1080p.
+Changes in v3:
+- Use generic node names for the vdd_arm and vdd_logic regulators.
+Link to v2: https://lore.kernel.org/linux-rockchip/20261206034545.183825-1-jerrysteve1101@gmail.com/
 
-Since there seems to be an inconsistency in the documentation,
-could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
+Changes in v2:
+- Add the new DTB to the Rockchip Makefile.
+- Add the ethernet0 alias and drop the redundant serial2 alias.
+- Use generic node names for the fixed clock and fixed regulators.
+- Add vin-supply for vccio_1v8 and vccio_3v3.
+- Drop regulator-ramp-delay from vdd_arm and vdd_logic, their settling
+  times are already described by regulator-settling-time-up-us.
+- Add compatible = "ethernet-phy-id001c.c916" to the PHY node.
+Link to v1: https://lore.kernel.org/linux-rockchip/20261205121507.52434-1-jerrysteve1101@gmail.com/
 
-If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
+Jun Yan (3):
+  dt-bindings: vendor-prefixes: Add Meibeike
+  dt-bindings: arm: rockchip: Add Meibeike BeikeYun P1
+  arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
 
-Best regards,
-Chiyuki
-
-
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-To: <thesnowfield@sakurapi.org>
-Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Date: Mon, 07 Dec 2026 10:12:05 +0800
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
-
- > Hi, 
- >  
- > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
- > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
- > > 
- > > Add VOP support for the Rockchip RK3308 SoC: 
- > > - Internal RGB LCDC output interface. 
- > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
- > > - Max output resolution of 1280x800. 
- >  
- > Why? I think the maximum resolution should be 1920x1080. 
- >  
- > > 
- > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
- > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
- > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
- > > --- 
- > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
- > >  1 file changed, 40 insertions(+) 
- > > 
- > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > index 72301e0a3..ebafdae4d 100644 
- > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
- > >      .max_output = { 1280, 1280 }, 
- > >  }; 
- > > 
- > > +static const struct vop_output rk3308_output = { 
- > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
- > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
- > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
- > > +}; 
- > > + 
- > > +static const struct vop_common rk3308_common = { 
- > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
- > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
- > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
- > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
- > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
- > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
- > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
- > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
- > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
- > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
- > > +}; 
- > > + 
- > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
- > > +    { .base = 0x00, .phy = &px30_win0_data, 
- > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
- > > +    { .base = 0x00, .phy = &px30_win1_data, 
- > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
- > > +}; 
- > > + 
- > > +static const struct vop_data rk3308_vop = { 
- > > +    .version = VOP_VERSION(2, 7), 
- > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
- > > +    .intr = &px30_intr, 
- > > +    .common = &rk3308_common, 
- > > +    .modeset = &px30_modeset, 
- > > +    .output = &rk3308_output, 
- > > +    .win = rk3308_vop_win_data, 
- > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
- > > +    .max_output = { 1280, 800 }, 
- > > +}; 
- > > + 
- > >  static const struct vop_common rv1126_common = { 
- > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
- > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
- > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
- > >        .data = &rk3188_vop }, 
- > >      { .compatible = "rockchip,rk3288-vop", 
- > >        .data = &rk3288_vop }, 
- > > +    { .compatible = "rockchip,rk3308-vop", 
- > > +      .data = &rk3308_vop }, 
- > >      { .compatible = "rockchip,rk3368-vop", 
- > >        .data = &rk3368_vop }, 
- > >      { .compatible = "rockchip,rk3366-vop", 
- > > 
- >  
- > -- 
- > Best, 
- > Chaoyi 
- >  
- > 
-
+ .../devicetree/bindings/arm/rockchip.yaml     |   5 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ arch/arm64/boot/dts/rockchip/Makefile         |   1 +
+ .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
+ 4 files changed, 266 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
 
 
 _______________________________________________
