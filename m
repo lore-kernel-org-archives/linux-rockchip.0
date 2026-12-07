@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0B260A2617
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCCB606A338
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1cH6n+R9;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NIszSNA3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u0fri/KW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=kDJBmOcW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9FlFuBNsyuPkDeeG4txaU9nPHsYv0GozmAhV7GScFkU=; b=1cH6n+R9niIAoc8xlFsQCctZfS
-	7dQuWxZenPhVOwagb7uuwqacem3gElf1md7TVnPlU9OLySKn8otPxHula9OfH5g9luCPaK06Mmled
-	f9J4fSynbNsxtjV3tG+oeBDauuvTJRlBzk5SbGTce4l62+Buv83vkVtrdpNHT96edTU70waB9OnmL
-	9OvGlRn5RlLGfi+RpQp1TCP6ZY4E8SLgK2EYL2Xt2Dqr6Xb1+DZr7pw8Oh8+gzGDAlXK5IDvhjF7u
-	NcE3LmaBhzN5JhPnL1fq8aARm5pj8EaTu2BgeQSY8NYKr8HvDNVhv20APCm9zbMATPnLUkYMlMvEw
-	pgpEuGCQ==;
+	bh=kiyexyRgQH5Ca/62dYjjtiMnBVAunNKffqcokTEqqwU=; b=u0fri/KWGxWLUzQ+sC0uiiuYjF
+	VtDcJtnBVi1Jkg/vmzm9+z2chH9MjlaSqfSQq9y3Zs1tBIATEVXxmLE7beYjkbyGuvVO/w8RixXxk
+	kG+IAqDYkQtA7Gu6ibwkjphDNNs9ocg4oQllyowRVD0OiO0JksUjI/bseeAV1nPb6Cy5MONoZd6fZ
+	rO75c5Bg7RwW5uiifEAQcDEPGNX8RC4aOWsNCxu/k0atu1MXZtAkZfMyjRcXPzBK7ah87gqbn0gAz
+	OgpDYTAByt8bqbHi210jTCMAmNYo/n7kRSfqv7uY0zSWGpCDQdYANB+Mgwtm28Rxk6PD/1TSBilaz
+	CNwmL3TA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTk-00000005Is0-3Q9F;
-	Mon, 07 Dec 2026 11:01:56 +0000
-Received: from mail-m128245.netease.com ([103.209.128.245])
+	id 1xaWTl-00000005Ism-0PpP;
+	Mon, 07 Dec 2026 11:01:57 +0000
+Received: from mail-m81193.netease.com ([47.88.81.193])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTU-00000005IT5-3E0e;
-	Mon, 07 Dec 2026 11:01:42 +0000
+	id 1xaWTX-00000005IUQ-00e7;
+	Mon, 07 Dec 2026 11:01:45 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700070539;
-	Mon, 7 Dec 2026 19:01:36 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70006eed6;
+	Mon, 7 Dec 2026 19:01:37 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -60,28 +60,29 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 06/21] drm/bridge: analogix_dp: Return bitmask from analogix_dp_get_irq_type()
-Date: Mon,  7 Dec 2026 19:00:57 +0800
-Message-Id: <20261207110112.2487420-7-damon.ding@rock-chips.com>
+	Damon Ding <damon.ding@rock-chips.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v9 07/21] drm/bridge: analogix_dp: Check all negative return values for &analogix_dp_device.irq
+Date: Mon,  7 Dec 2026 19:00:58 +0800
+Message-Id: <20261207110112.2487420-8-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2502a90a103a8kunm797fa635245ee7
+X-HM-Tid: 0aa2502a960803a8kunm797fa635245ef1
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSxlJVk8dT0kaTk9JHR4YHlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9IVkseTh9JSU5IS0pCQ1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=NIszSNA3plaK0WgfYdNF/iJ7ZcwAA1My7G+0K5AFGLrgFm+sYqZLhQjS/0oPg/CmPqFOt6Kaqp3lzQdklpodfIPzsCAM+dcXHkHxzKjKwAJ1tY4BHiGCEJvCkp2fHv0IMCdZ8Mbx4GHU/pTxDytoZNwvTPPTwOtKG7SZ9IWmsGs=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=/fWZDrM/2auWaaV7QVKGnGxuEX2g+MmW/0FaXnC1yFM=;
+	b=kDJBmOcWNQAZSnUMLuB6Wl/7zOVevYRMQ5AisnyUVVD6Rddd53vAUf45W4gFXMaJDuOjZJpPBLeio00xLtuaRGwmqD3F3inMj/JcHRzLYpvG6t8cJ1DcmQJXQLITsgiyjxYJt/9hbaksOI+LqFzZcxbg/o9BrwNNyVTXRub3eOs=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_030141_072060_71192C13 
-X-CRM114-Status: GOOD (  14.76  )
+X-CRM114-CacheID: sfid-20261207_030143_679694_C6C3C608 
+X-CRM114-Status: GOOD (  13.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,19 +103,14 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Analogix DP controllers support two sets of interrupts for hotplug
-detection: HOTPLUG_CHG, and the pair PLUG/HPD_LOST. The current driver
-logic relies on PLUG/HPD_LOST only, and the analogix_dp_get_irq_type()
-returns on the first matched interrupt flag, so the hardirq handler
-unconditionally mutes all HPD interrupts, including HOTPLUG_CHG and
-INT_HPD.
+Currently only -ENXIO is checked for dp->irq from gpiod_to_irq(),
+which ignores other possible error codes like -EPROBE_DEFER, -ENOENT.
 
-To prepare fine-grained interrupt handling, convert the return type
-from enum dp_irq_type to a u32 bitmask, accumulate all pending
-interrupt flags instead of returning early, add detection for
-DP_IRQ_TYPE_IRQ_HPD, and use zero instead of the DP_IRQ_TYPE_UNKNOWN
-sentinel to indicate no pending interrupts.
+Check for any negative value instead, and propagate the actual error
+code rather than hardcoding -ENODEV.
 
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/20260804083307.84ECA1F000E9@smtp.kernel.org/
 Tested-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
@@ -125,114 +121,46 @@ Changes in v4:
 - Add Tested-by tag.
 
 Changes in v5:
-- Simplify the commit msg.
+- Change the type of &analogix_dp_device.irq from unsigned int to int
+  to fix the dead dp->irq < 0 check, which broke the probe deferral
+  for the HPD GPIO. (Sashiko)
 
 Changes in v6:
 - Add Tested-by tag.
 ---
- .../gpu/drm/bridge/analogix/analogix_dp_core.c |  8 ++++----
- .../gpu/drm/bridge/analogix/analogix_dp_core.h |  4 ++--
- .../gpu/drm/bridge/analogix/analogix_dp_reg.c  | 18 ++++++++++--------
- 3 files changed, 16 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 4 ++--
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index b9f4e5757fc5..3ab1cf6b51d1 100644
+index 3ab1cf6b51d1..749d63e55d2a 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -704,10 +704,10 @@ static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
- {
- 	struct analogix_dp_device *dp = arg;
- 	irqreturn_t ret = IRQ_NONE;
--	enum dp_irq_type irq_type;
-+	u32 irq_type;
- 
- 	irq_type = analogix_dp_get_irq_type(dp);
--	if (irq_type != DP_IRQ_TYPE_UNKNOWN) {
-+	if (irq_type) {
- 		analogix_dp_mute_hpd_interrupt(dp);
- 		ret = IRQ_WAKE_THREAD;
- 	}
-@@ -718,7 +718,7 @@ static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
- static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- {
- 	struct analogix_dp_device *dp = arg;
--	enum dp_irq_type irq_type;
-+	u32 irq_type;
- 
- 	irq_type = analogix_dp_get_irq_type(dp);
- 	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
-@@ -728,7 +728,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- 			drm_helper_hpd_irq_event(dp->drm_dev);
+@@ -1514,9 +1514,9 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 		irq_flags = IRQF_NO_AUTOEN;
  	}
  
--	if (irq_type != DP_IRQ_TYPE_UNKNOWN) {
-+	if (irq_type) {
- 		analogix_dp_clear_hotplug_interrupts(dp);
- 		analogix_dp_unmute_hpd_interrupt(dp);
+-	if (dp->irq == -ENXIO) {
++	if (dp->irq < 0) {
+ 		dev_err(&pdev->dev, "failed to get irq\n");
+-		return ERR_PTR(-ENODEV);
++		return ERR_PTR(dp->irq);
  	}
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-index 64aaba67e669..dc189f0b7a19 100644
+index dc189f0b7a19..cc3466304531 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-@@ -120,7 +120,7 @@ enum dp_irq_type {
- 	DP_IRQ_TYPE_HP_CABLE_IN  = BIT(0),
- 	DP_IRQ_TYPE_HP_CABLE_OUT = BIT(1),
- 	DP_IRQ_TYPE_HP_CHANGE    = BIT(2),
--	DP_IRQ_TYPE_UNKNOWN      = BIT(3),
-+	DP_IRQ_TYPE_IRQ_HPD      = BIT(3),
- };
+@@ -159,7 +159,7 @@ struct analogix_dp_device {
+ 	struct drm_bridge	bridge;
+ 	struct drm_dp_aux	aux;
+ 	struct clk		*clock;
+-	unsigned int		irq;
++	int			irq;
+ 	void __iomem		*reg_base;
  
- struct video_info {
-@@ -196,7 +196,7 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
- int analogix_dp_init_analog_func(struct analogix_dp_device *dp);
- void analogix_dp_init_hpd(struct analogix_dp_device *dp);
- void analogix_dp_force_hpd(struct analogix_dp_device *dp);
--enum dp_irq_type analogix_dp_get_irq_type(struct analogix_dp_device *dp);
-+u32 analogix_dp_get_irq_type(struct analogix_dp_device *dp);
- void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp);
- void analogix_dp_reset_aux(struct analogix_dp_device *dp);
- void analogix_dp_init_aux(struct analogix_dp_device *dp);
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index ea74c37ddd88..8c5feb0c9b7d 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -412,8 +412,9 @@ void analogix_dp_force_hpd(struct analogix_dp_device *dp)
- 	writel(reg, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
- }
- 
--enum dp_irq_type analogix_dp_get_irq_type(struct analogix_dp_device *dp)
-+u32 analogix_dp_get_irq_type(struct analogix_dp_device *dp)
- {
-+	u32 irq_type = 0;
- 	u32 reg;
- 
- 	if (dp->hpd_gpiod) {
-@@ -425,17 +426,18 @@ enum dp_irq_type analogix_dp_get_irq_type(struct analogix_dp_device *dp)
- 	} else {
- 		/* Parse hotplug interrupt status register */
- 		reg = readl(dp->reg_base + ANALOGIX_DP_COMMON_INT_STA_4);
--
- 		if (reg & PLUG)
--			return DP_IRQ_TYPE_HP_CABLE_IN;
--
-+			irq_type |= DP_IRQ_TYPE_HP_CABLE_IN;
- 		if (reg & HPD_LOST)
--			return DP_IRQ_TYPE_HP_CABLE_OUT;
--
-+			irq_type |= DP_IRQ_TYPE_HP_CABLE_OUT;
- 		if (reg & HOTPLUG_CHG)
--			return DP_IRQ_TYPE_HP_CHANGE;
-+			irq_type |= DP_IRQ_TYPE_HP_CHANGE;
-+
-+		reg = readl(dp->reg_base + ANALOGIX_DP_INT_STA);
-+		if (reg & INT_HPD)
-+			irq_type |= DP_IRQ_TYPE_IRQ_HPD;
- 
--		return DP_IRQ_TYPE_UNKNOWN;
-+		return irq_type;
- 	}
- }
- 
+ 	struct video_info	video_info;
 -- 
 2.34.1
 
