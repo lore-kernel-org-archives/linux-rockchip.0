@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AE7606A6A9
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE89606A32F
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fcrRUjkd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=z7kEwbwn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AIUbL8pM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=xF9+AMff
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,31 +14,31 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AljU2Hm1wQVKQmVpYxdwEUsEwl598rZlESdzWA9pDfY=; b=fcrRUjkdeL6izUBMjMXYvk+A36
-	fIFkiGbxfrleN9OCycXwsbr7K47axogfK1Z6lKoGZNyOe+fz+ofBkP4Hf4+H4Ti8em5qjkJ4fx+XV
-	ZKhPgKS/pMPM2lKVZK13nsjmAKlRbRHlp+C1sCc6bXsu+BKqeglaHk1KQsRmXcFfY76Pvrm1M3m7V
-	EMztbk8nP5+fcxH62LQIp4uhwRZV+PpyfX4SbnqPRxDN3EkIg/z95b4aJg6Ph/G0o8wK5Ry0Oi1sH
-	YjKtA9tzM7fAuKbQ7IGlrysDuBljYtyi2M5p/KRHBXK09AbLe2KFsJEp6/5xSBVaVcOnV+NzxpVcJ
-	CI1ZNDQA==;
+	bh=WRhMJMvQWfisG+p8BfqI8b3CgSRt2VLez/rnfv5s7ac=; b=AIUbL8pMYG/vChSwQYYm7pA0/v
+	06VlLCLtgDQW9Dxjyp+9uACGXd+3WNAL3MzYUP+UI8jZxUn7ecfR3EJ1gXi/6EDlWSleu3D4aW5fy
+	bON9/EMHY6X3q/jRaifdORJSFAeK+47trdMpsMgZScq/S9OokUXAwRkUVHMDZ4TG+ND/KWsJPKpD0
+	hv/C1ORJLDs+Koj9VR+TPRbwbshIfRawb+9JVB/7YrBQoWV+t859oGzzidTBP/+CmQr2tpoWCehwn
+	AaErfuwCfEQ/53bTjE3YuaTxb2nmhEKb7eRJL1H2dHbKDK5937+WA1IxHQ4Kn9qXCCW2Yjv6X97iQ
+	Sjxg/b/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiL9-00000007kdO-2rZ1;
+	id 1xaiL9-00000007kdf-3ZeN;
 	Mon, 07 Dec 2026 23:41:51 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiL6-00000007kc0-3mR0;
-	Mon, 07 Dec 2026 23:41:49 +0000
+	id 1xaiL7-00000007kc1-1GO9;
+	Mon, 07 Dec 2026 23:41:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=4ldnrV7omiC51q5lhxLFPhYPWw7T9Y2KM3brn43K+AI=; b=z7kEwbwnKbRE9gtAFWC6vJaVUe
-	ClwPyRVDP9j4/5rQs9BTSSAdu4OgBlwj88pU2rG/uU03B/n/NYtsFf3iAMyFJR1v5S08wWapDMiga
-	RgLL3PS9VkIL/fqup/OSzMV2bV4+aW1MmYF8rRtYBpKf4YbOix3/7VGM0Eg7E3zIcvRI4eRfaB4H4
-	R0ipTyhayDWIt9UoBrcMYVVIMU0/BwH06mVgCaPQZI8YWKmnBFUomcPBvTezOIM/tCizup+3A7NRt
-	nbeL+FtNo3nlwb4X+x1e403lbCJu5Y0LQEtDlO+oS0pndg0oMqiL6xojXuBMVMp6OH810PrKonwbQ
-	7F4OF8bA==;
+	bh=bcv6dndvVq8UavdQCQIUptFrMLKwk/TVjXM2c8Mc/7s=; b=xF9+AMffk5100LZAldlMGxSbuU
+	618NVdneC0idJ1Bp/F21k6mt+sBBMmCQxRcG8U+3tgY/FTUEnOuVgWzEnjkvFyqWMWiTvZokNc+/o
+	wqgQjh2h3V8EUt9tTzfg9ZvmGPStfvO7ZAUuuJqdRLKbXefvudVEbY5iYkXLlxkzmBD+Lll2D6D1B
+	VeB6pkxtEmVk6+QaFsaQgZGUEtrYcw/bgUJfZWsqLDHMWNrOSf5YlcU8uWbUdKFQgs0jCa8qzLpNj
+	NXQSZOOiRAX/d/1Hbc9yvlWvdfO77J73lDLsgxtXzIUkaSWn8Wf66jIXFE7QpsT7RyrBDJqPCzzt9
+	kbhS/z4Q==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Cenk Uluisik <cenk.uluisik@googlemail.com>
+To: Coia Prant <coiaprant@gmail.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -46,18 +46,17 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: rockchip: Enable Wi-Fi and Bluetooth on Orange Pi 5B
-Date: Tue,  8 Dec 2026 00:41:19 +0100
-Message-ID: <179668688586.2247511.13811014121980627414.b4-ty@b4>
+Subject: Re: [PATCH v13 0/3] arm64: dts: rockchip: add RK3568 XPCS nodes and enable SGMII on Photonicat
+Date: Tue,  8 Dec 2026 00:41:21 +0100
+Message-ID: <179668688566.2247511.14353727313770950839.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261123105358.640680-1-cenk.uluisik@googlemail.com>
-References: <20261123105358.640680-1-cenk.uluisik@googlemail.com>
+In-Reply-To: <20261123165703.667564-1-coiaprant@gmail.com>
+References: <20261123165703.667564-1-coiaprant@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154148_945900_1790200B 
-X-CRM114-Status: UNSURE (   9.50  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_154149_340642_9EC5BEA4 
+X-CRM114-Status: GOOD (  10.83  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,21 +78,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 23 Nov 2026 11:53:58 +0100, Cenk Uluisik wrote:
-> The Orange Pi 5B carries an AP6275P module: a BCM43752 Wi-Fi chip on
-> PCIe plus a companion Bluetooth chip on UART9.
+On Tue, 24 Nov 2026 00:57:00 +0800, Coia Prant wrote:
+> This series adds the RK3568 XPCS node, describes the RGMII PHY LEDs on
+> the Ariaboard Photonicat, and enables the SGMII LAN port on the same
+> board.
 > 
-> Describe the Wi-Fi side below the pcie2x1l2 controller. The module's
-> WL_REG_ON line (GPIO0_PD0) is modelled as a fixed regulator and used
-> as the PCIe 3.3V supply, and the PCIe reset line (GPIO3_PD1) gets its
-> pinctrl group.
+> Changes since v12:
+> 
+> - Move the XPCS reference clock from the SoC dtsi to the Photonicat
+>   board dts (Heiko).
+> - Set rockchip,sgmii-mac-sel = <0> now that the PHY binding has landed
+>   in linux-next.
+>   https://patchwork.kernel.org/series/1180426/
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Enable Wi-Fi and Bluetooth on Orange Pi 5B
-      commit: 4c84946616ce8776c703d107e3beab23e9d3a173
+[1/3] arm64: dts: rockchip: rk3568: add XPCS node
+      commit: 30c01ae7b44bbc0c6ecf7673f77e7e221e1233d3
+[2/3] arm64: dts: rockchip: rk3568-photonicat: add RGMII PHY LEDs
+      commit: 148717bceaa24991ede8560f76457e55aed6319d
+[3/3] arm64: dts: rockchip: rk3568-photonicat: enable SGMII LAN port
+      commit: e977e7f4647222de3c528b9a5abd86d74e53bfe4
 
 Best regards,
 -- 
