@@ -2,63 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2D5606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 21:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92304606A699
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 21:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UhoTLg1b;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=D81R4qmC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WVdlGyEW;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ev+acUUd5XX6V0RhKHzqPxhWviUat00E4iM1rzdBoi0=; b=UhoTLg1b+9QM5znhA2t9cSRUwF
-	9oO2pKxrLvEMM7KNa9drEt1NOchV8rrYEBtGifIzKKTT+IZjGVHziak6o0EYlLdVIrMR0Y1TMRslY
-	E6m430aDf/vx0CM5GoAQblmzgx9ePrzzPuvs8tooPFxe/VrtoIlSljKpFbEDdSqi3aSX9wt8orFMo
-	+VraUgedFo1Gf4XvvXH3ldpn8QY6GzoZf+o5na7yR8oD31GXkHJDj/ph4SsJ9RdD3Zqv/297E+n17
-	84NRq2aOqolRydbEr5b7k1TXCmvf31e7lJS9bTzX40pYgMipcH3OUdcPTYx5hL/LPB1Vv+ScdYTSU
-	4vhjSGlg==;
+	bh=SI86oVZ7pw6v9UcV7kjaCcTRHrcdEWpYZi11NjkRIzc=; b=WVdlGyEW5gXgD3e9t5DepnFKv7
+	VbmB0EyQUB99fNc+XVWd7fV9PsNdThA03ND77pDPmyOQFZ9NT4U0nh0Hyuy5jVIlxxz5hcXSLG+8Z
+	+Qb5KMJVXWYpdiCQ83G0cHtprg+4K9gaeYJdGiYn+jMeMotCLfXxogRlNjHmWhYceiKPj1iG+uxAn
+	zHt2gIHaSVkXVTwVoFccPd/tnlrzgfTOdUhfxs8iQ3epfyOLGiMFiCtgbZ1McSnum6Opm/DNXseil
+	15z28zeiFxx87YF2GfNOTy/9EGQNr8QLmuztkjjSIcar7e/z+DNctBIRdCM3lToMlRa53Ov+Gpw72
+	1ha8nzZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagZF-00000007WXD-1pRc;
-	Mon, 07 Dec 2026 21:48:17 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xagiR-00000007YIC-1kMO;
+	Mon, 07 Dec 2026 21:57:47 +0000
+Received: from mout-p-101.mailbox.org ([80.241.56.151])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagZ4-00000007WOG-3Va8;
-	Mon, 07 Dec 2026 21:48:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=2xUmAwNjHfmkK5xiTpbqcS7CG9AshPa1RO12miNDs+8=; b=D81R4qmCiPbsnatWmLbvWD7v1z
-	ogYjSftLXJ/P/+xQ3vI4yCfbv2IIwpRWsEpQ6SZMs5c8726+dMKb7bgoKPn0g5HNv4o12n/mMk5hY
-	G65PIrbffNXB9tJ+nNDO1idOZ+VCtWIVd77+GXxICIHZFZKFI1/WasW9JJ8Em9m6xAuAcZf6u84I3
-	OUOiNyO6hAqC6dNmyYacznRskWOSah4RdZkmE2mZAokh7Pxaa2LlKUeR2PY55/yDhMiTeTyqeUQv/
-	glx6ETcastVS0Ru4GuIyeVBBKP62mq74V0WOMzokyJPLTGb6lhZ38O7GI6EEmCjreWyVaCDYKRebT
-	12Ck/StA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- Christopher Hoover <ch@murgatroid.com>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Christopher Hoover <ch@murgatroid.com>
-Subject: Re: [PATCH 1/4] dt-bindings: rockchip-thermal: Add RK3308 compatible
-Date: Mon, 07 Dec 2026 22:48:00 +0100
-Message-ID: <2F69UdpSRsKrUL-DAcDrYQ@sntech.de>
-In-Reply-To: <20261130060147.4048953-2-ch@murgatroid.com>
-References: <20261130060147.4048953-1-ch@murgatroid.com>
- <20261130060147.4048953-2-ch@murgatroid.com>
+	id 1xagiL-00000007YH8-13DO;
+	Mon, 07 Dec 2026 21:57:45 +0000
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjwv44hngz8v5n;
+	Mon, 07 Dec 2026 22:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796680656;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
+	b=IfNnuvd3c5v7uoNDPBmYsL4h/HbM+o6OZ/OdSKI98U+OGhfW/XlT0VG2xmKYKIMLL3X3KK
+	YedCJURQY+VBvXN516smw2Ua2bUP5OcgI4hYn9inpDRHD/PQGlbgO9ym4p/5wKdYsJtcZ8
+	etAT5j/ZXppVajhWMRf+IDA1/MyXWvMeOi4hbC9BVPHiMhww3hRvkydO3WS3pOokp0n9io
+	wT4ggKCKVt31iLvQ4UY03q45S4gwdQ+PT+oHFWBro4nDnuojM37e24xw7/I1tRKRxjxDdM
+	TUZN4uEbFSakewlShgczk4pgoJgN3nzz8CN+dUJEyhUKRy7J5wU50BJ8kYIjvA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Tim Surber <me@timsurber.de>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Elaine Zhang <zhangqing@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-clk@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
+Date: Mon,  7 Dec 2026 22:57:17 +0100
+Message-ID: <20261207215723.847452-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Rspamd-Queue-Id: 4jjwv44hngz8v5n
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_134806_896449_3984A377 
-X-CRM114-Status: UNSURE (   6.94  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_135743_045540_DE0A8291 
+X-CRM114-Status: GOOD (  14.08  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,23 +80,100 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QW0gTW9udGFnLCAzMC4gTm92ZW1iZXIgMjAyNiwgMDc6MDE6NDQgTWl0dGVsZXVyb3DDpGlzY2hl
-IE5vcm1hbHplaXQgc2NocmllYiBDaHJpc3RvcGhlciBIb292ZXI6Cj4gVGhlIFJLMzMwOCBoYXMg
-YSBUU0FEQyB3aXRoIHR3byBjaGFubmVscywgY29tcGF0aWJsZSB3aXRoIHRoZSBSSzMzMjgKPiBU
-U0FEQyBhcGFydCBmcm9tIHRoZSBjaGFubmVsIGNvdW50LiAgSXQgbmVlZHMgbm8gR1JGLgo+IAo+
-IEFkZCB0aGUgcm9ja2NoaXAscmszMzA4LXRzYWRjIGNvbXBhdGlibGUuCj4gCj4gU2lnbmVkLW9m
-Zi1ieTogQ2hyaXN0b3BoZXIgSG9vdmVyIDxjaEBtdXJnYXRyb2lkLmNvbT4KClJldmlld2VkLWJ5
-OiBIZWlrbyBTdHVlYm5lciA8aGVpa29Ac250ZWNoLmRlPgoKCgpfX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QK
-TGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFk
-Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
+clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
+it, the divider cannot raise the rate of its *_src parent again once the
+parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
+192 kHz stream runs at about 54% speed.
+
+Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
+and SPDIF fractional dividers and in the vendor kernel.
+
+Fixes: f1c506d152ff ("clk: rockchip: add clock controller for the RK3588")
+Signed-off-by: Tim Surber <me@timsurber.de>
+---
+Changes in v2:
+- Shorten the commit message; move the reproducer, test results and
+  vendor kernel links below the cut line
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261111220656.3603628-1-me@timsurber.de/
+
+On RK3588, 176.4 kHz playback on HDMI0 runs at about 54% speed if it
+follows a 192 kHz stream. The 24.576 MHz MCLK for 192 kHz is an integer
+divisor of AUPLL (786.432 MHz / 32), so the mux selects
+clk_i2s5_8ch_tx_src directly and sets its divider to 32. For 176.4 kHz
+the mux switches to the fractional divider.
+rockchip_fractional_approximation() sees that the parent is less than
+20 times the requested rate and computes m/n against AUPLL, but without
+CLK_SET_RATE_PARENT the parent stays at 24.576 MHz. The divider is
+programmed with m/n = 147/160, which it cannot produce.
+
+Reproducer, on any RK3588 board with HDMI0 audio enabled and a sink
+that accepts 192 and 176.4 kHz LPCM:
+
+  aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 192000 -d 1 /dev/zero
+  time aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 176400 -d 2 /dev/zero
+
+On linux-rockchip for-next the second command takes 3.7 s instead of
+2.0 s, and clk_i2s5_8ch_tx_src stays at 24.576 MHz.
+
+Tested on a FriendlyElec CM3588 NAS with HDMI0 cabled into its HDMI
+receiver, the receiver's EDID advertising 192 and 176.4 kHz.
+
+With the patch the 32 to 192 kHz rates still play at their nominal
+rate, and a frame counter played at 176.4 kHz after a 192 kHz stream
+was captured bit-exact by the HDMI receiver. I2S6 RX is not used on
+this board and was not tested.
+
+Vendor kernel, which sets the flag on both dividers:
+
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2037
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2055
+
+ drivers/clk/rockchip/clk-rk3588.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/rockchip/clk-rk3588.c b/drivers/clk/rockchip/clk-rk3588.c
+index 24baa0ef9..63aeeb501 100644
+--- a/drivers/clk/rockchip/clk-rk3588.c
++++ b/drivers/clk/rockchip/clk-rk3588.c
+@@ -2024,7 +2024,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S5_8CH_TX_SRC, "clk_i2s5_8ch_tx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(140), 10, 1, MFLAGS, 5, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(62), 6, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(141), 0,
+ 			RK3588_CLKGATE_CON(62), 7, GFLAGS,
+ 			&rk3588_i2s5_8ch_tx_fracmux),
+@@ -2043,7 +2044,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S6_8CH_RX_SRC, "clk_i2s6_8ch_rx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(146), 7, 1, MFLAGS, 2, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(63), 0, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(147), 0,
+ 			RK3588_CLKGATE_CON(63), 1, GFLAGS,
+ 			&rk3588_i2s6_8ch_rx_fracmux),
+
+base-commit: c3baae5f1a15645cddadcb2b9abddef5df291f59
+-- 
+2.55.0
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
