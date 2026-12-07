@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABB8606A32D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8A4606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ROvPype/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=JN9tUx/D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H7/0WoAw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pElbwsRk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,51 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n8Qwp96O04T6psthV71L5dx0tPXvu3XWmmeniPeFqfg=; b=ROvPype/g/oPtwgsOlJpLpI1kS
-	CPLzSZoX1QcrJxam5/ycYSrSyvVLq7jUahV7fJMQBFDDs1F2mzOG3LTwAOrirSelpA0JAKGmaFFEB
-	Y8gNQM+vkwF5ati/uU87qbu4k9J3jD2S2FgWKxbpF+FT3No41GnRv0KNvusJ0ciJ6cE+SVxqhJCu0
-	w2UzFp9D4KTjlIuwmW9UNqDDzrTitTyYs1l/LxM3kM2NKtY9QRiGxh9R9s/sxG2i+LN05LlK/364V
-	LT9QFUzVatmGzvcXz9MNhXEYS1aVeQkcney9iiCtFhkWr2c/N59cnZP9KDIH3775vGjEL67qPYOJ0
-	t4OzClrg==;
+	bh=ApjNJnpLSqtntj11mpR44WDeuKvzQgms9L9tB2ECogk=; b=H7/0WoAwiadUDrlD96ommXC2Zq
+	FvOVHc262M1nEmINTSc/q8ZFFpf78YKv2NuCeOKYWRRxgT3hw5eTdEC2o2YPK2tCSvz+4cweJ1YI4
+	zPG0dEOMudd2KvRYdZLO6AU0yWhCIoq0yIHjjjoAkeh1oOLJUKHK7FC8nhfe9kAk2a2da8uPT8TEG
+	5i2GoeH2bwmCH5j+Evv2sn4SG9686fdumuYBFgTLJ0tU89mbhHvz7E3GMuCHry07xb6qSHS4/MMKj
+	h0xVgWvho+1Ei8kbUsdiKv51yrvVZM+nb+IkYG+5sL5jNlJPv9Wk/z78GLa5KeeuZJFRYo/ccvZYC
+	Vf0Ofi/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLO-00000007kxu-0J9p;
+	id 1xaiLO-00000007kyb-19ak;
 	Mon, 07 Dec 2026 23:42:06 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLB-00000007kdW-06ir;
-	Mon, 07 Dec 2026 23:41:55 +0000
+	id 1xaiLA-00000007kd1-1WNB;
+	Mon, 07 Dec 2026 23:41:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=; b=JN9tUx/DnzrSJCo0TrSDlGwi4I
-	MIVdWNtAbi+4L0rxyWD3jQEzwFzRUvkyuoIswbsehwrrFLIyYTWEQAZR8wCumbpyYW/Y/LIC4Za17
-	wW92q9AkU+TGjZ/tYh76BnOsER08Z2vD+7ZKYhoZwjU2TULZlkMGvvyXnOuTXQ21vdx2+vvYRN5J2
-	puTkw4a9esQIlsY72xjS6IXuJ7BOku0t7rHOMB57dJ6UaAlE5X7mhZ0vYZ6Ax+L03ZBnjCJUitRS8
-	tQypHG9wnedILKd1TWDJODkjbSbw+lYsEwPDG02T+0PjNT8A5s2mAlWYCKkDWHrfTi5is+jlrRj8I
-	YsO82VCA==;
+	bh=yrBKqeN3EAUp4T1YAmLZ8ex3y5h+sDIJr4lTjCJmrb4=; b=pElbwsRkm5r2YFKwPsnKnZdAZj
+	OqUtwKuUpRO982wIWsgfrdMRq3lLeQiMiaRh9sly2r4Jz1C0eD1C/kjvBlJh7E90q1sP7K7So+F+o
+	hbGHuHQjL5xyZsMEJIzsJSfHkKtIm6J0iNwki5pxlkkkFOSIJuOpr2xaejGk/WaJohVZu6yPiewPm
+	17Do4gVLeDTZ44DhurI6RfpvK/YXEvXb/9r7Kot0PMp90qYuDUGFGijYDkrbN+C7ifh5yPxnbZkbI
+	znJljLCyLri43FUVcG1NqeGLb7huPR8AuqRdnHLJ1o6JdIWPAATtXxTKiq5PBvnfzn5rUz9pOaegw
+	W+FN+JfQ==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: linux-rockchip@lists.infradead.org,
-	Abduwaris Nurmemet <daabu@qq.com>
+To: Jiaxing Hu <gahing@gahingwoo.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-Subject: Re: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
-Date: Tue,  8 Dec 2026 00:41:22 +0100
-Message-ID: <179668688580.2247511.5688516650119709749.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5
+Date: Tue,  8 Dec 2026 00:41:24 +0100
+Message-ID: <179668688582.2247511.12045873828173015720.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
-References: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+In-Reply-To: <20261127082340.644739-1-gahing@gahingwoo.com>
+References: <20261127082340.644739-1-gahing@gahingwoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154153_098079_2FA40CB2 
-X-CRM114-Status: GOOD (  10.30  )
+X-CRM114-CacheID: sfid-20261207_154152_406924_148ACAC8 
+X-CRM114-Status: GOOD (  10.05  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,25 +79,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 29 Nov 2026 17:14:38 +0800, Abduwaris Nurmemet wrote:
-> The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
-> board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
-> 1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
+On Fri, 27 Nov 2026 21:23:40 +1300, Jiaxing Hu wrote:
+> The CM5's BCM43752 (BW3752-50B1) has its Wi-Fi described, but uart4
+> has no Bluetooth child, so hci_uart never probes it.
 > 
-> Describe those rails on the io-domains node so that the rockchip-iodomain
-> driver programs GRF_SOC_CON0 for the voltages the board actually uses,
-> and add the matching vqmmc-supply to the SDIO controller.  Without this
-> the SoC configures its SDIO pads for a 3.3 V I/O domain although the
-> module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
-> unreliable, and the card either fails to enumerate (mmc2: error -84) or
-> only links up at a very low clock rate.
+> Add it as wired on the module schematic, with the HYM8563 32.768 kHz
+> output as LPO. The binding has no BCM43752 compatible, so use
+> brcm,bcm43438-bt like rk3568-9tripod-x3568-v4.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
-      commit: c0356bf9c11851eb22ad1885221012cd36041ae6
+[1/1] arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5
+      commit: 68481fe123ff77964b53b5ef61743279fda79c6b
 
 Best regards,
 -- 
