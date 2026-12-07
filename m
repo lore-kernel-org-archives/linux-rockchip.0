@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0B6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABB8606A32D
 	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sU8XDvvg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=C+ctl3uF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ROvPype/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=JN9tUx/D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gIUKAG7Bh7jM/hzCPr+UKMyuth+vEBYVO02V3ow+ooA=; b=sU8XDvvgfS4+puOaIp/PV0zR6X
-	sibVcv8Lv8ZQnuO0HtIanE5XQnIRkAiIlCLSqhx5Dk7Uqcv+duJqCndS2mLoACnk7X1zxXG9pca0c
-	Kvbvn5XdBGXpunKBZTCNrKZRijiXGYqoiF1qjbzrtNd9clxnOE4MPzjKMnJv56x8v0CZC6O6mfRfs
-	09+jTTvEnA2pcOMlRgs8AaJawcZVKunCKYyGD4dVynxOBCDsk0ANdnBhH4e4Au5DFEF4W54dPn6iG
-	jINjgvQFM5SGWiTfnp8MW5KjkY2AjhjqReEkfXhz4UcPMS1d1HLXAiDlAMqEOepb/sAGF0o3OrhL/
-	V6P46+nQ==;
+	bh=n8Qwp96O04T6psthV71L5dx0tPXvu3XWmmeniPeFqfg=; b=ROvPype/g/oPtwgsOlJpLpI1kS
+	CPLzSZoX1QcrJxam5/ycYSrSyvVLq7jUahV7fJMQBFDDs1F2mzOG3LTwAOrirSelpA0JAKGmaFFEB
+	Y8gNQM+vkwF5ati/uU87qbu4k9J3jD2S2FgWKxbpF+FT3No41GnRv0KNvusJ0ciJ6cE+SVxqhJCu0
+	w2UzFp9D4KTjlIuwmW9UNqDDzrTitTyYs1l/LxM3kM2NKtY9QRiGxh9R9s/sxG2i+LN05LlK/364V
+	LT9QFUzVatmGzvcXz9MNhXEYS1aVeQkcney9iiCtFhkWr2c/N59cnZP9KDIH3775vGjEL67qPYOJ0
+	t4OzClrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLM-00000007kuP-3Bgr;
-	Mon, 07 Dec 2026 23:42:04 +0000
+	id 1xaiLO-00000007kxu-0J9p;
+	Mon, 07 Dec 2026 23:42:06 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLA-00000007kdD-36Yj;
-	Mon, 07 Dec 2026 23:41:54 +0000
+	id 1xaiLB-00000007kdW-06ir;
+	Mon, 07 Dec 2026 23:41:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=NVO0ndbCPi793kJWzYy/DlInPO+7hbf0ip4vKwdt8L0=; b=C+ctl3uFDm22ZDwnbdMXJs2sVB
-	gxfuwzNfaoz+VVT+SoJKXXsDfObuzqeRHe/WCYW5BZc4LDpkvkCfTQQMwOdT8cNOC4XGfWYAz5MCN
-	JLAiJQljIBtqjqTO6OLjcm3ni8wxOcKOzynPrs+o69v7QF21Niy9VZjZc3TIZLqOe1UqT0Z+Yt9WC
-	BFxDSsm8VISjBNQq5le7KYj5topddMlecWKXTHH0l8HOVZtrfiaw5Z8qyX7kmku7R64/eRLxfV9pr
-	3rGI8gslVrBIMkEr9SWkGzhwYnVzYDwrCybcHTPGfV7qKh/keW7gF6g+AkpsVLrTttZmd9dAQW60m
-	8QJ8nL7A==;
+	bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=; b=JN9tUx/DnzrSJCo0TrSDlGwi4I
+	MIVdWNtAbi+4L0rxyWD3jQEzwFzRUvkyuoIswbsehwrrFLIyYTWEQAZR8wCumbpyYW/Y/LIC4Za17
+	wW92q9AkU+TGjZ/tYh76BnOsER08Z2vD+7ZKYhoZwjU2TULZlkMGvvyXnOuTXQ21vdx2+vvYRN5J2
+	puTkw4a9esQIlsY72xjS6IXuJ7BOku0t7rHOMB57dJ6UaAlE5X7mhZ0vYZ6Ax+L03ZBnjCJUitRS8
+	tQypHG9wnedILKd1TWDJODkjbSbw+lYsEwPDG02T+0PjNT8A5s2mAlWYCKkDWHrfTi5is+jlrRj8I
+	YsO82VCA==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniele Briguglio <hello@superkali.me>
+To: linux-rockchip@lists.infradead.org,
+	Abduwaris Nurmemet <daabu@qq.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK
-Date: Tue,  8 Dec 2026 00:41:25 +0100
-Message-ID: <179668688570.2247511.5740228128156782513.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Subject: Re: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+Date: Tue,  8 Dec 2026 00:41:22 +0100
+Message-ID: <179668688580.2247511.5688516650119709749.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
+In-Reply-To: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+References: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154152_777922_C5C62D44 
-X-CRM114-Status: GOOD (  13.03  )
+X-CRM114-CacheID: sfid-20261207_154153_098079_2FA40CB2 
+X-CRM114-Status: GOOD (  10.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,29 +80,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 02 Dec 2026 10:21:08 +0100, Daniele Briguglio wrote:
-> Three changes for the Youyeetoo YY3588 that came up while checking its
-> DTS against the schematic and the other RK3588 boards.
+On Sun, 29 Nov 2026 17:14:38 +0800, Abduwaris Nurmemet wrote:
+> The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
+> board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
+> 1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
 > 
-> Patches 1 and 2 fix the board as added in v7.3. Patch 3 does not depend
-> on them and can wait for the next merge window.
-> 
-> Tested on the board with Linux 7.3.6. The LEDs show up as green:status
-> and red:heartbeat and light in those colors. Forcing the GPU and NPU
-> domains on and off switches their regulators with them, and panthor
-> comes back after an unbind/bind. Headphone playback works with the
-> codec holding the MCLK output gate.
+> Describe those rails on the io-domains node so that the rockchip-iodomain
+> driver programs GRF_SOC_CON0 for the voltages the board actually uses,
+> and add the matching vqmmc-supply to the SDIO controller.  Without this
+> the SoC configures its SDIO pads for a 3.3 V I/O domain although the
+> module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
+> unreliable, and the card either fails to enumerate (mmc2: error -84) or
+> only links up at a very low clock rate.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: rockchip: fix LED colors on yy3588
-      commit: 8b0816baa618652729f6ece18fc3653f74789f9f
-[2/3] arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588
-      commit: 399e46ea9364bbc1dd5974063f7736926031b02a
-[3/3] arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec
-      commit: 4a8e87eca56c366a7bf1554256d60bfa64e83a95
+[1/1] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+      commit: c0356bf9c11851eb22ad1885221012cd36041ae6
 
 Best regards,
 -- 
