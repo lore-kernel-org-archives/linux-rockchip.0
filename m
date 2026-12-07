@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242A4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF317606A31D
 	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQ68wmmA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=nZGTp7/y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e/tA6wd5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sHwNxF9d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DXk7KirbZgnfNG7WX1akDO8JaCd52xQTtMuYgw0EzRY=; b=nQ68wmmALQsvCGg9rve2ie1dNt
-	3ZhArNagOG7nlNKxu0Z6ttmQY7XH9zNypuc3kj4zcZZmuQlXuo/iyFe7ZI+nVyxo+EsdmKFVRa2sj
-	oAYNURPWuPX34wBHzd85CzQm0I0IBx63kERH/6Pi9SnpC+53rTQDXVdQsMNG66WiikRP9DMgfqL1b
-	IgGGbYS+yBM+JBHFzoibEYDiFaGct76h3PeCM2LyjqrkpLIECfMyMsaLBeAT0WHugm4VkFL0mEVdS
-	PZwb83L2/gbC+WMiA5AcTZfve3449lAsy0KKKvt9GJuy2K3zzuPiT9EUfBAz0hh4ERPk7IYHpiLK7
-	iQmRnxXg==;
+	bh=NJJumBncrV57vo6xGUhV0TAB842AZKgtdQae3FHlbRo=; b=e/tA6wd5EynK+CNagqVWWNgTlr
+	BBz8loHOUMDJ8u/Bon2qdceSu/HCxZyQDOPKNInLTjutuRUNGHc/GJYECq43gCm+EfLhXXT8M+wyL
+	02aCy73NrTWtGsDohgP/XMMlTylyuz3qEKuTfYHVkEdJsBRFtuYzkTAqVGMkTzAmUd16vxAqgmYA8
+	m0mT3OFhc6F3QTIXBh8xOwgHzm0jbLCz1hsrUZ38Li7zAN3csIykbhc7VGrsup1qdiy+jxPV/TWGt
+	eQascfUvI7dBjFNqDOteUq+ziRHWWlhw1v4MenZyzmkzAQ8Et4uHCk5MQVKxXVEnVcYSeS1UE55oR
+	/jjp+MOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLJ-00000007knk-44MD;
-	Mon, 07 Dec 2026 23:42:01 +0000
+	id 1xaiLL-00000007krg-1rgL;
+	Mon, 07 Dec 2026 23:42:03 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLA-00000007kcz-07eC;
-	Mon, 07 Dec 2026 23:41:53 +0000
+	id 1xaiLA-00000007kd8-2A4D;
+	Mon, 07 Dec 2026 23:41:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=ATuuUr2CH50V48vMpWAzS7AXse0Z0oe8K1jUdPiRJ0s=; b=nZGTp7/y+hLcMkMgS++yPNrOrg
-	QGf2taTNQDUjTOxFSntNMM6GUqZpLx3W3ZAW8aMBti6LvQnOU7VQqEQl6GQfDWJFwQCXJuP1bY8Lv
-	bvKvU7I4skzGuawlyI5VslFtfuisWg3E3eIiUln72BuxPMQTsiQKMrZ6J9SyKC6bQWraz1y9fkAOI
-	P+fjgntJNTgQPZGNBf3SLEE/PgvyvmUgn4wNsIPunOkM2YWOY8LYrzB3FIClHZS6YwLBywWDGRlNw
-	SMom/OzsVNRdR4kjAE2FdymNImn8K0xKISOScAoaAKEfK/TwJpmx/NyetIj2N0QACAaPGAsFdPzay
-	i4lmhW0g==;
+	bh=LtuxcUIrX5KcXu94JYhWHkXEflTlXPj96UE6chesLek=; b=sHwNxF9dDn8AZfjjwKZAabei9P
+	NP+xFtGhQTvXlEtP8xsP/j0O6q270FO38v+z6EI1F2mrPXaUaoPV5w6CADYRUKL09Uc4RfeYylyCK
+	uVEPJv7j3ikmi5w0irdh48+7xjtN9MuGCvgErO/+5bqf+id1W4LttNL0cKkTcXkNjgGgxS0pk1sgK
+	dlyFcY/w2+QfATtshBIAOCs9NmKA63we3r6JplaJuAv1n6NcFqMMmzjg5l0mmxZANk6Z5pQ9FVg20
+	xUX1q7UhNGZnxTHI5rrbkI1OimGLuI14P6tkf16J7P7vTqYQTM3DEktPmcF4pLC8/Jc8TSnKDHGN/
+	uKS8BRPg==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dang Huynh <dang.huynh@mainlining.org>
+To: Chukun Pan <amadeus@jmu.edu.cn>
 Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
-Date: Tue,  8 Dec 2026 00:41:23 +0100
-Message-ID: <179668688569.2247511.3254978346642600890.b4-ty@b4>
+Subject: Re: [PATCH 1/1] arm64: dts: rockchip: enable Type-C for 100ASK DshanPi A1
+Date: Tue,  8 Dec 2026 00:41:17 +0100
+Message-ID: <179668688574.2247511.1502483439162137904.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
-References: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
+In-Reply-To: <20261201100000.249569-1-amadeus@jmu.edu.cn>
+References: <20261201100000.249569-1-amadeus@jmu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154152_075698_899638FB 
-X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-CacheID: sfid-20261207_154152_551834_EB2FD988 
+X-CRM114-Status: UNSURE (   9.33  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -79,23 +79,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 03 Dec 2026 08:54:04 +0000, Dang Huynh wrote:
-> CD GPIO is currently not defined in Orange Pi 5, this breaks
-> SD card hotplugging.
-> 
-> The SDMMC_DET_L pin is connected to GPIO0_A4 on both OPi 5[0],
-> OPi 5B[1] and OPi 5 Pro[2].
-> 
-> [0]: https://drive.google.com/file/d/1Wsp-Q7IyG0Ky_W-z1n5oXcFG4oqIbtOb/view?usp=sharing
-> [1]: https://drive.google.com/file/d/19iPdpAXhA1vFkVOgG5Sz7L6cV8BB6004/view?usp=sharing
-> [2]: https://drive.google.com/file/d/1qs1DratHuh7C6J6MEtQIwUsiSrg8qgTi/view?usp=sharing
-> 
-> [...]
+On Tue, 01 Dec 2026 18:00:00 +0800, Chukun Pan wrote:
+> Enable the HUSB311 controller and the corresponding USB nodes on the
+> 100ASK DshanPi A1. Remove the VBUS regulator from the USB controller
+> supply, as it is managed by TCPM. Tested using a USB 3.0 flash drive.
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
-      commit: 7bab0bd1c15f998ce3d51ba3fc8df4eaccb58dc1
+[1/1] arm64: dts: rockchip: enable Type-C for 100ASK DshanPi A1
+      commit: e4421a2e1e249d26f59dbcf641b5dbb9eba2f167
 
 Best regards,
 -- 
