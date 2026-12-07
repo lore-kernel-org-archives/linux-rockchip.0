@@ -2,66 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A14D606A336
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2395F606A332
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 12:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hMc2mS80;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=i5tdtADe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fxZ9OdRd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GHNXmgwCfQimRDH4H6wAmjb4V++oL39y4P4S44YSZD0=; b=hMc2mS80K1ZMT3BT9zuA5Qtk+Y
-	FznLcrO8YQ+dYDDW1w+gG9grZ574aKe/DA5VTlmdGAQSSBwZcR0cQxzhpB7+GK3G6xUNo8iYzvu5L
-	zZ42cP6kXbESZgY287qCaB0eM17B/8MSy0tUeGVW+KqjELrjFg0yW9rhAK0wh3h1KHHrccWDUZI58
-	Oc247qXxlfic1cdA9XGH0n0SnC9hLcPkFo5iR6pJ5BTw4Q2J0oZui7RNpMJ+1p8JcNMHzr1Gg7S2q
-	R7qrk4/JaOWYspZraq57xgtVAf7bJUZg7ZrL+0/GYeMQTl/g0DwEWWH/Ksrvjlz9GC+y/VHm9rrYE
-	ldbOn3Eg==;
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Subject:References:
+	In-Reply-To:Message-ID:Cc:To:From:Date:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=SLUInXfg3RYlBxVpyDZO34D1ZRr8jx7119x+ZMdqAZE=; b=fxZ9OdRd0E4x8x0EwoKAj3CJV1
+	ujxHI1DPd8BhLwYj13AaADpXzcWfqBojKh8JK0sfo+ghKTOkp5xmWKDIW34ogCiuqsLx70KE+DsL3
+	ALXmoM0Qfz9HLVhtzIGh4IQ0SadVyVOWjrXM7c93KpKjHv733Ie1t/LHAOCqgKeFZBoTXPBNuc+2x
+	nBlkx63uC1Ej7YUV+OimvwlzoYph4FXRAyCUFUHnb5h+aPODiGl+VzK5BNeC7owEVukY+wCiz55PY
+	Xk4uaVUzbf6FKmGfGwoqbKy8wYkpkk4Z45HJUC+DNngwYou6AC+LhNIaOhB9QCSzKALYYh/YWG7iv
+	DcvpVDrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXrs-00000005cJJ-1bdD;
-	Mon, 07 Dec 2026 12:30:56 +0000
-Received: from mail-m83202.xmail.ntesmail.com ([156.224.83.202])
+	id 1xaXus-00000005dKx-05MJ;
+	Mon, 07 Dec 2026 12:34:02 +0000
+Received: from sender6-of-o51.zoho.com ([165.173.180.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXrl-00000005cBv-2XRV;
-	Mon, 07 Dec 2026 12:30:52 +0000
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7002b690a;
-	Mon, 7 Dec 2026 20:30:45 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Subject: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
-Date: Mon,  7 Dec 2026 20:30:25 +0800
-Message-Id: <20261207123026.2491912-5-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207123026.2491912-1-damon.ding@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+	id 1xaXup-00000005dKZ-1V7A;
+	Mon, 07 Dec 2026 12:34:00 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796646829; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=O8242DLIpNdjm7PnzTgK1Z1ut7irveEvN9whY+Q+r9d/8vvgvX5YrqYU92PFetThqFNgTMFOmICLCLQMRWmDulz17TCEJlAJPWcYyf6HXufaGJLX5ZB8Me9qd0m9Tp7kHCl3FVdFpsJCrKaAoRzF/qjVHh5FPVyxYi+9+5qRRRc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796646829; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=; 
+	b=HW1o4s1VI5SHogl2z8TmugySk26AVhEZPGvgFrlYkx19MW/y+QG1JMT78q9Y4S/zs0HzlbkOrEMHtZmgHTo+EbdDBisqB2qFGhBtQuLl/zeOu5zPmcEe3QN0AmNsU4gj6WHNdsIdw6fyBH0l1pYmUFprX2h6u72IVnU9gwnszsY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	spf=pass  smtp.mailfrom=thesnowfield@sakurapi.org;
+	dmarc=pass header.from=<thesnowfield@sakurapi.org>
+Received: from mail.zoho.com by mx.zohomail.com
+	with SMTP id 1796646827576133.77591268560423; Mon, 7 Dec 2026 04:33:47 -0800 (PST)
+Date: Mon, 07 Dec 2026 20:33:47 +0800
+From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+To: "Chaoyi Chen" <chaoyi.chen@rock-chips.com>
+Cc: "Sandy Huang" <hjc@rock-chips.com>, "Heiko Stuebner" <heiko@sntech.de>,
+	"Andy Yan" <andyshrk@163.com>, "Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>,
+	"Damon Ding" <damon.ding@rock-chips.com>,
+	"Yuanpai Zhang" <ssp97@sakurapi.org>,
+	"dri-devel" <dri-devel@lists.freedesktop.org>,
+	"devicetree" <devicetree@vger.kernel.org>,
+	"linux-rockchip" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>,
+	"linux-kernel" <linux-kernel@vger.kernel.org>
+Message-ID: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
+In-Reply-To: <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
+References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org> <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org> <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
+Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2507c2d1203a8kunmc4eca8ca24fdf6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSEMdVktPHU1DSk0fHktKSlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=i5tdtADencOlP4xMUkOTaB9vfRnc29su26x1Ga8lXr6p+nG66ML0IYqcnu3FcSXRCKiGxnxmwr5SuuYjn+loJtl7aIRKCxjJKfn/oP6r5IpHXOfTXUL8xmi91Hvm5tO9nWskA2pVBePVDNQGNJ/XpiEnNhWSgAvBsV1j57lelWQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=kUYR3Qu5EM0nhI1hshbt0RSTR0+FiTk3COq0Cei046k=;
-	h=date:mime-version:subject:message-id:from;
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_043050_013395_A454AE02 
-X-CRM114-Status: GOOD (  26.63  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_043359_451988_7F5B0A56 
+X-CRM114-Status: GOOD (  20.40  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,486 +75,124 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Detlev Casanova <detlev.casanova@collabora.com>, Damon Ding <damon.ding@rock-chips.com>, linux-pwm@vger.kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Amin Gattout <amin.gattout@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Hi Chaoyi,
 
-The PWMv4 capture function measures the duration of the high and low
-levels of an input waveform in PWMv4 working clock cycles.
+Thanks for the review.
 
-Add a counter driver exposing the captured HPC/LPC counts and state
-change events to userspace. It binds to the capture function child and
-uses the shared regmap, clocks and interrupt of the PWMv4 core device.
+1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
+although other sections of the datasheet/TRM mention 1080p.
 
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+Since there seems to be an inconsistency in the documentation,
+could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
 
----
+If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
 
-Changes in v6:
-- Bind to the "rockchip,rk3576-pwm-capture" function child instead of
-  relying on the MFD core to create a platform device.
-- Obtain the shared registers, clocks and interrupt from the PWMv4 core
-  device.
-- Use regmap_read()/regmap_write() instead of the removed
-  readl()/writel() helpers.
-- Keep the APB clock enabled while capture is running, as the capture
-  interrupts require it.
-- Enable the functional clock and take the rate lock before programming
-  the capture registers, and release them after stopping capture.
-- Model the PWM clock and PWM input as separate Signals, use a rising
-  edge action for the clock and none for the input, and implement
-  action_read().
-- Drop the redundant double negation in the enable comparison.
----
- drivers/counter/Kconfig                |   7 +
- drivers/counter/Makefile               |   1 +
- drivers/counter/rockchip-pwm-capture.c | 398 +++++++++++++++++++++++++
- 3 files changed, 406 insertions(+)
- create mode 100644 drivers/counter/rockchip-pwm-capture.c
+Best regards,
+Chiyuki
 
-diff --git a/drivers/counter/Kconfig b/drivers/counter/Kconfig
-index d30d22dfe577..c070e5da3345 100644
---- a/drivers/counter/Kconfig
-+++ b/drivers/counter/Kconfig
-@@ -90,6 +90,13 @@ config MICROCHIP_TCB_CAPTURE
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called microchip-tcb-capture.
- 
-+config ROCKCHIP_PWM_CAPTURE
-+	tristate "Rockchip PWM Counter Capture driver"
-+	depends on MFD_ROCKCHIP_PWM_V4
-+	help
-+	  Generic counter framework driver for the PWM capture functionality
-+	  of Rockchip's PWMv4 controllers.
-+
- config RZ_MTU3_CNT
- 	tristate "Renesas RZ/G2L MTU3a counter driver"
- 	depends on RZ_MTU3
-diff --git a/drivers/counter/Makefile b/drivers/counter/Makefile
-index fa3c1d08f706..2bfcfc2c584b 100644
---- a/drivers/counter/Makefile
-+++ b/drivers/counter/Makefile
-@@ -17,3 +17,4 @@ obj-$(CONFIG_FTM_QUADDEC)	+= ftm-quaddec.o
- obj-$(CONFIG_MICROCHIP_TCB_CAPTURE)	+= microchip-tcb-capture.o
- obj-$(CONFIG_INTEL_QEP)		+= intel-qep.o
- obj-$(CONFIG_TI_ECAP_CAPTURE)	+= ti-ecap-capture.o
-+obj-$(CONFIG_ROCKCHIP_PWM_CAPTURE)	+= rockchip-pwm-capture.o
-diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/rockchip-pwm-capture.c
-new file mode 100644
-index 000000000000..dc46cc16d05b
---- /dev/null
-+++ b/drivers/counter/rockchip-pwm-capture.c
-@@ -0,0 +1,398 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Copyright (c) 2025 Collabora Ltd.
-+ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
-+ *
-+ * A counter driver for the PWM capture function of Rockchip's PWMv4 hardware
-+ * block. It allows for measuring the high and low cycles of a PWM signal
-+ * through the generic counter framework.
-+ *
-+ * The shared registers, clocks and interrupt are owned by the PWMv4 core
-+ * driver; this function driver obtains them from its parent device.
-+ *
-+ * Authors:
-+ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-+ *     Damon Ding <damon.ding@rock-chips.com>
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/counter.h>
-+#include <linux/interrupt.h>
-+#include <linux/mfd/rockchip-pwm-v4.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#define RKPWMC_INT_MASK			(PWMV4_INT_LPC | PWMV4_INT_HPC)
-+
-+struct rockchip_pwm_capture {
-+	struct rockchip_pwm_v4 *v4;
-+	struct counter_device *counter;
-+	bool enabled;
-+};
-+
-+enum rkpwmc_signal_id {
-+	RKPWMC_SIGNAL_CLOCK = 0,
-+	RKPWMC_SIGNAL_INPUT = 1,
-+};
-+
-+static struct counter_signal rkpwmc_signals[] = {
-+	{
-+		.id = RKPWMC_SIGNAL_CLOCK,
-+		.name = "PWM Clock"
-+	},
-+	{
-+		.id = RKPWMC_SIGNAL_INPUT,
-+		.name = "PWM Input"
-+	},
-+};
-+
-+static const enum counter_synapse_action rkpwmc_clock_actions[] = {
-+	COUNTER_SYNAPSE_ACTION_RISING_EDGE,
-+};
-+
-+static const enum counter_synapse_action rkpwmc_input_actions[] = {
-+	COUNTER_SYNAPSE_ACTION_NONE,
-+};
-+
-+static struct counter_synapse rkpwmc_pwm_synapses[] = {
-+	{
-+		.actions_list = rkpwmc_clock_actions,
-+		.num_actions = ARRAY_SIZE(rkpwmc_clock_actions),
-+		.signal = &rkpwmc_signals[RKPWMC_SIGNAL_CLOCK]
-+	},
-+	{
-+		.actions_list = rkpwmc_input_actions,
-+		.num_actions = ARRAY_SIZE(rkpwmc_input_actions),
-+		.signal = &rkpwmc_signals[RKPWMC_SIGNAL_INPUT]
-+	},
-+};
-+
-+static const enum counter_function rkpwmc_functions[] = {
-+	COUNTER_FUNCTION_INCREASE,
-+};
-+
-+static int rkpwmc_hw_is_enabled(struct rockchip_pwm_capture *pc, bool *enabled)
-+{
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	u32 ctrl;
-+	u32 en;
-+	int ret;
-+
-+	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &en);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
-+	if (ret)
-+		return ret;
-+
-+	*enabled = rockchip_pwm_v4_is_enabled(en) &&
-+		   (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CAPTURE;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_enable_read(struct counter_device *counter,
-+			      struct counter_count *count,
-+			      u8 *enable)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+
-+	*enable = pc->enabled;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_enable_write(struct counter_device *counter,
-+			       struct counter_count *count,
-+			       u8 enable)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	int ret;
-+
-+	if (enable == pc->enabled)
-+		return 0;
-+
-+	if (enable) {
-+		/*
-+		 * Capture interrupts require the APB clock to stay enabled, so
-+		 * keep a reference for as long as capture is running.
-+		 */
-+		ret = clk_enable(v4->pclk);
-+		if (ret)
-+			return ret;
-+
-+		ret = clk_enable(v4->core);
-+		if (ret)
-+			goto err_disable_pclk;
-+
-+		ret = clk_rate_exclusive_get(v4->core);
-+		if (ret)
-+			goto err_disable_core;
-+
-+		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
-+		regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
-+		regmap_write(v4->map, PWMV4_REG_INT_EN,
-+			     PWMV4_INT_LPC_W(true) | PWMV4_INT_HPC_W(true));
-+		regmap_write(v4->map, PWMV4_REG_ENABLE,
-+			     PWMV4_EN(true) | PWMV4_CLK_EN(true));
-+
-+		pc->enabled = true;
-+
-+		return 0;
-+	}
-+
-+	regmap_write(v4->map, PWMV4_REG_INT_EN,
-+		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(false));
-+
-+	clk_rate_exclusive_put(v4->core);
-+	clk_disable(v4->core);
-+	clk_disable(v4->pclk);
-+	pc->enabled = false;
-+
-+	return 0;
-+
-+err_disable_core:
-+	clk_disable(v4->core);
-+err_disable_pclk:
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(false));
-+	clk_disable(v4->pclk);
-+
-+	return ret;
-+}
-+
-+static struct counter_comp rkpwmc_ext[] = {
-+	COUNTER_COMP_ENABLE(rkpwmc_enable_read, rkpwmc_enable_write),
-+};
-+
-+enum rkpwmc_count_id {
-+	COUNT_LPC = 0,
-+	COUNT_HPC = 1,
-+};
-+
-+static struct counter_count rkpwmc_counts[] = {
-+	{
-+		.id = COUNT_LPC,
-+		.name = "Low Polarity Capture",
-+		.functions_list = rkpwmc_functions,
-+		.num_functions = ARRAY_SIZE(rkpwmc_functions),
-+		.synapses = rkpwmc_pwm_synapses,
-+		.num_synapses = ARRAY_SIZE(rkpwmc_pwm_synapses),
-+		.ext = rkpwmc_ext,
-+		.num_ext = ARRAY_SIZE(rkpwmc_ext),
-+	},
-+	{
-+		.id = COUNT_HPC,
-+		.name = "High Polarity Capture",
-+		.functions_list = rkpwmc_functions,
-+		.num_functions = ARRAY_SIZE(rkpwmc_functions),
-+		.synapses = rkpwmc_pwm_synapses,
-+		.num_synapses = ARRAY_SIZE(rkpwmc_pwm_synapses),
-+		.ext = rkpwmc_ext,
-+		.num_ext = ARRAY_SIZE(rkpwmc_ext),
-+	},
-+};
-+
-+static int rkpwmc_count_read(struct counter_device *counter,
-+			     struct counter_count *count, u64 *value)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	u32 val;
-+	int ret;
-+
-+	if (!pc->enabled) {
-+		*value = 0;
-+		return 0;
-+	}
-+
-+	switch (count->id) {
-+	case COUNT_LPC:
-+		ret = regmap_read(v4->map, PWMV4_REG_LPC, &val);
-+		break;
-+	case COUNT_HPC:
-+		ret = regmap_read(v4->map, PWMV4_REG_HPC, &val);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	*value = val;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_action_read(struct counter_device *counter, struct counter_count *count,
-+			      struct counter_synapse *synapse, enum counter_synapse_action *action)
-+{
-+	if (synapse->signal->id == RKPWMC_SIGNAL_CLOCK)
-+		*action = COUNTER_SYNAPSE_ACTION_RISING_EDGE;
-+	else
-+		*action = COUNTER_SYNAPSE_ACTION_NONE;
-+
-+	return 0;
-+}
-+
-+static const struct counter_ops rkpwmc_ops = {
-+	.action_read = rkpwmc_action_read,
-+	.count_read = rkpwmc_count_read,
-+};
-+
-+static irqreturn_t rkpwmc_irq_handler(int irq, void *data)
-+{
-+	struct rockchip_pwm_capture *pc = data;
-+	u32 intsts;
-+	u32 clr = 0;
-+	int ret;
-+
-+	ret = regmap_read(pc->v4->map, PWMV4_REG_INTSTS, &intsts);
-+	if (ret)
-+		return IRQ_NONE;
-+
-+	if (!(intsts & RKPWMC_INT_MASK))
-+		return IRQ_NONE;
-+
-+	if (intsts & PWMV4_INT_LPC) {
-+		clr |= PWMV4_INT_LPC;
-+		counter_push_event(pc->counter, COUNTER_EVENT_CHANGE_OF_STATE, 0);
-+	}
-+
-+	if (intsts & PWMV4_INT_HPC) {
-+		clr |= PWMV4_INT_HPC;
-+		counter_push_event(pc->counter, COUNTER_EVENT_CHANGE_OF_STATE, 1);
-+	}
-+
-+	if (clr)
-+		regmap_write(pc->v4->map, PWMV4_REG_INTSTS, clr);
-+
-+	/* If other interrupt status bits are set, they're not for this driver */
-+	if (intsts != clr)
-+		return IRQ_NONE;
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int rockchip_pwm_capture_probe(struct platform_device *pdev)
-+{
-+	struct rockchip_pwm_capture *pc;
-+	struct rockchip_pwm_v4 *v4;
-+	struct counter_device *counter;
-+	struct device *dev = &pdev->dev;
-+	bool running;
-+	int ret;
-+
-+	counter = devm_counter_alloc(dev, sizeof(*pc));
-+	if (!counter)
-+		return -ENOMEM;
-+
-+	pc = counter_priv(counter);
-+	pc->counter = counter;
-+
-+	v4 = rockchip_pwm_v4_from_dev(dev);
-+	if (!v4)
-+		return dev_err_probe(dev, -ENODEV, "missing parent PWMv4 core data\n");
-+
-+	pc->v4 = v4;
-+
-+	counter->name = pdev->name;
-+	counter->signals = rkpwmc_signals;
-+	counter->num_signals = ARRAY_SIZE(rkpwmc_signals);
-+	counter->ops = &rkpwmc_ops;
-+	counter->counts = rkpwmc_counts;
-+	counter->num_counts = ARRAY_SIZE(rkpwmc_counts);
-+
-+	platform_set_drvdata(pdev, pc);
-+
-+	ret = rkpwmc_hw_is_enabled(pc, &running);
-+	if (ret)
-+		return ret;
-+
-+	if (running) {
-+		ret = clk_enable(v4->pclk);
-+		if (ret)
-+			return ret;
-+
-+		ret = clk_enable(v4->core);
-+		if (ret) {
-+			clk_disable(v4->pclk);
-+			return ret;
-+		}
-+
-+		ret = clk_rate_exclusive_get(v4->core);
-+		if (ret) {
-+			clk_disable(v4->core);
-+			clk_disable(v4->pclk);
-+			return ret;
-+		}
-+
-+		pc->enabled = true;
-+	}
-+
-+	ret = devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED, pdev->name, pc);
-+	if (ret)
-+		goto err_release_clks;
-+
-+	ret = devm_counter_add(dev, counter);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "Failed to add counter\n");
-+		goto err_release_clks;
-+	}
-+
-+	return 0;
-+
-+err_release_clks:
-+	if (pc->enabled) {
-+		clk_rate_exclusive_put(v4->core);
-+		clk_disable(v4->core);
-+		clk_disable(v4->pclk);
-+		pc->enabled = false;
-+	}
-+
-+	return ret;
-+}
-+
-+static void rockchip_pwm_capture_remove(struct platform_device *pdev)
-+{
-+	struct rockchip_pwm_capture *pc = platform_get_drvdata(pdev);
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+
-+	if (pc->enabled) {
-+		regmap_write(v4->map, PWMV4_REG_INT_EN,
-+			     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-+		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(false));
-+
-+		clk_rate_exclusive_put(v4->core);
-+		clk_disable(v4->core);
-+		clk_disable(v4->pclk);
-+		pc->enabled = false;
-+	}
-+}
-+
-+static const struct of_device_id rockchip_pwm_capture_of_match[] = {
-+	{ .compatible = "rockchip,rk3576-pwm-capture" },
-+	{ /* sentinel */ },
-+};
-+MODULE_DEVICE_TABLE(of, rockchip_pwm_capture_of_match);
-+
-+static struct platform_driver rockchip_pwm_capture_driver = {
-+	.probe = rockchip_pwm_capture_probe,
-+	.remove = rockchip_pwm_capture_remove,
-+	.driver = {
-+		.name = "rockchip-pwm-capture",
-+		.of_match_table = rockchip_pwm_capture_of_match,
-+	},
-+};
-+module_platform_driver(rockchip_pwm_capture_driver);
-+
-+MODULE_AUTHOR("Nicolas Frattaroli <nicolas.frattaroli@collabora.com>");
-+MODULE_AUTHOR("Damon Ding <damon.ding@rock-chips.com>");
-+MODULE_DESCRIPTION("Rockchip PWM Counter Capture Driver");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("COUNTER");
--- 
-2.34.1
+
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+To: <thesnowfield@sakurapi.org>
+Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Date: Mon, 07 Dec 2026 10:12:05 +0800
+Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+
+ > Hi, 
+ >  
+ > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
+ > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+ > > 
+ > > Add VOP support for the Rockchip RK3308 SoC: 
+ > > - Internal RGB LCDC output interface. 
+ > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
+ > > - Max output resolution of 1280x800. 
+ >  
+ > Why? I think the maximum resolution should be 1920x1080. 
+ >  
+ > > 
+ > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+ > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+ > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+ > > --- 
+ > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
+ > >  1 file changed, 40 insertions(+) 
+ > > 
+ > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > index 72301e0a3..ebafdae4d 100644 
+ > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
+ > >      .max_output = { 1280, 1280 }, 
+ > >  }; 
+ > > 
+ > > +static const struct vop_output rk3308_output = { 
+ > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
+ > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
+ > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_common rk3308_common = { 
+ > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+ > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
+ > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
+ > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
+ > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
+ > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
+ > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
+ > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
+ > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
+ > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
+ > > +    { .base = 0x00, .phy = &px30_win0_data, 
+ > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
+ > > +    { .base = 0x00, .phy = &px30_win1_data, 
+ > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_data rk3308_vop = { 
+ > > +    .version = VOP_VERSION(2, 7), 
+ > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
+ > > +    .intr = &px30_intr, 
+ > > +    .common = &rk3308_common, 
+ > > +    .modeset = &px30_modeset, 
+ > > +    .output = &rk3308_output, 
+ > > +    .win = rk3308_vop_win_data, 
+ > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
+ > > +    .max_output = { 1280, 800 }, 
+ > > +}; 
+ > > + 
+ > >  static const struct vop_common rv1126_common = { 
+ > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+ > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+ > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
+ > >        .data = &rk3188_vop }, 
+ > >      { .compatible = "rockchip,rk3288-vop", 
+ > >        .data = &rk3288_vop }, 
+ > > +    { .compatible = "rockchip,rk3308-vop", 
+ > > +      .data = &rk3308_vop }, 
+ > >      { .compatible = "rockchip,rk3368-vop", 
+ > >        .data = &rk3368_vop }, 
+ > >      { .compatible = "rockchip,rk3366-vop", 
+ > > 
+ >  
+ > -- 
+ > Best, 
+ > Chaoyi 
+ >  
+ > 
+
 
 
 _______________________________________________
