@@ -2,54 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D61606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B24E606A687
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RkUy1Sd5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TaNmpi6u;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=bNHkOYCX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xHUKtil0q5fdKSlDFIn1iLiIK09FJh2G7rPeFopTX/c=; b=RkUy1Sd5TgGZvdTL+ya+89o51H
-	gc/WusL0bwkX749V93TiLRhfUibatl9bQZB1EfpTR8iBp4yC0YPsQ+WZzFYB5Y18G71J6bPKlev3D
-	BOKNJFOxZlZiQFINehuvuHMAn+HBd2i6UVX6/Z3/4VyyqSUUcFkDKpZerVndUsqvyp8l2zJedi228
-	Qee915Qzqas8/iL3bwDIXU6bl5gIgovLPTL3GUksuLZWgbxmhNfcmn/I0Z4XMoatzUSsMJanxJpb/
-	wqiFzQcQ9cYPdC4IAEOPef17+IDBGmW50An5RDwV/s3gS6FaHZ1dCEqRLG+OlYyxTPKmrCECb8lCy
-	lQcJBT5A==;
+	bh=mFFciOFw3TOfKQJ9cjUwsNsdsaTS1Ebf1r/PvLrUqlY=; b=TaNmpi6uVcBTlruEWBWNHNaaNx
+	8XSSelbzdMMI45Hjkla6bwGLkluZxqnQHolPQdDaOZa65VVxBnybaY13dOYqjJmlmiu0EMxgQj3ST
+	otosRZVdC1TwAma56efbOlgv8zxJwpVSB7HtDZCELrxOaBTY/16/P8l7WSOPxJ2dtf/ExgcQFRWsN
+	05kQfL1qu2zMTR0F+ABjkPsX7aB/KO15mcgtWHbNDTLBenjM7YWB4kOBb//qpSKadTQf68K9Ak3Ua
+	mPjftP8vtL3dWAb81+zz3VsOfUf4H5fdkxvMFaJMBxTIkuttLcQXQ3oyd9qlPNQ1D4Zt8U20buMDl
+	7Cs+/+Gg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xahtR-00000007ib8-143C;
-	Mon, 07 Dec 2026 23:13:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaiHB-00000007kOQ-0fic;
+	Mon, 07 Dec 2026 23:37:45 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xahtQ-00000007ib1-0Sg2
-	for linux-rockchip@lists.infradead.org;
-	Mon, 07 Dec 2026 23:13:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 83920402AE;
-	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B31F1F0093B;
-	Mon,  7 Dec 2026 23:13:11 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 36603182201; Tue, 08 Dec 2026 00:13:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: linux-rockchip@lists.infradead.org, 
- Chris Morgan <macroalpha82@gmail.com>
-Cc: devicetree@vger.kernel.org, shawn.lin@rock-chips.com, 
- linux-pm@vger.kernel.org, heiko@sntech.de, conor+dt@kernel.org, 
- krzk+dt@kernel.org, robh@kernel.org, sre@kernel.org, t.schramm@manjaro.org, 
- xsf@rock-chips.com, Chris Morgan <macromorgan@hotmail.com>
-In-Reply-To: <20261207175202.3423121-1-macroalpha82@gmail.com>
-References: <20261207175202.3423121-1-macroalpha82@gmail.com>
-Subject: Re: (subset) [PATCH V6 0/3] Add Cellwise CW2217
-Message-Id: <179668518919.12445.5000556108592317706.b4-ty@b4>
-Date: Tue, 08 Dec 2026 00:13:09 +0100
+	id 1xaiH8-00000007kNq-33qF;
+	Mon, 07 Dec 2026 23:37:43 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=F7rEs8IDmzEGeYhBB1yDauFQLrafAgc6ouzjCiqLmnA=; b=bNHkOYCX44BSyFtZSwek4pdG/C
+	2AIIAclJyT1Ioxgw0mSgnpbDWBd/u99p3eSAvitFCrYBTkbb3ZXh8EwL4ryoZt+394FDC2wL4KA/n
+	dt8ihPfcQ3nUFnuQRJW1iDQZgvcRE8Z1rEWm402NkmXhq+fT8eD/Zl1TmY589rhhBlFu72R3wwEyG
+	H2TohtHcG/3qSzg4mr8FnKGoLM45q+M7l5o2p5IjJSciamJTVyy66byj8declJQ2RMsFtxn2B7QKw
+	9oAGcp8n26xKTYD9PO+ZRd1H7kzI17XMwZWy/ohX8tZ2jQa4Q2Ns4csA0f33wEeHJhugbjLsDar7E
+	s0b2nO6Q==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: heiko@sntech.de
+Cc: linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] arm64: dts: rockchip: remove mem-supply props from fet3588-c cpu-nodes
+Date: Tue,  8 Dec 2026 00:37:30 +0100
+Message-ID: <20261207233730.2238557-1-heiko@sntech.de>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_153742_792535_4E3D25AE 
+X-CRM114-Status: UNSURE (   8.22  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,35 +64,71 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The mem-supply properties are vendor inventions and not part of the
+bindings, so remove them.
 
-On Mon, 07 Dec 2026 11:51:59 -0600, Chris Morgan wrote:
-> From: Chris Morgan <macromorgan@hotmail.com>
-> 
-> Add the Cellwise CW2217 battery gauge driver. This driver is based on
-> the sources used for Rockchip's Board Support package [1] but has
-> been updated to use the regmap API and devm helpers.
-> 
-> [1] https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/power/supply/cw221x_battery.c
-> 
-> [...]
+Fixes: f7a9a80da931 ("arm64: dts: rockchip: add Forlinx FET3588-C")
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-fet3588-c.dtsi | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Applied, thanks!
-
-[1/3] dt-bindings: power: cw2015: add cw2215, cw2217, and cw2218
-      commit: c30ebaae5d05cbe7ff9ed7d0f3159220363fc2a8
-[2/3] power: supply: cw2217: Add support for Cellwise cw2217
-      commit: 0573359ca7a313cfe272982d817e128af914aac5
-
-Best regards,
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-fet3588-c.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-fet3588-c.dtsi
+index d3fb2677a855..34e3e74c045a 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-fet3588-c.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-fet3588-c.dtsi
+@@ -104,42 +104,34 @@ &combphy2_psu {
+ 
+ &cpu_b0 {
+ 	cpu-supply = <&vdd_cpu_big0_s0>;
+-	mem-supply = <&vdd_cpu_big0_s0>;
+ };
+ 
+ &cpu_b1 {
+ 	cpu-supply = <&vdd_cpu_big0_s0>;
+-	mem-supply = <&vdd_cpu_big0_s0>;
+ };
+ 
+ &cpu_b2 {
+ 	cpu-supply = <&vdd_cpu_big1_s0>;
+-	mem-supply = <&vdd_cpu_big1_s0>;
+ };
+ 
+ &cpu_b3 {
+ 	cpu-supply = <&vdd_cpu_big1_s0>;
+-	mem-supply = <&vdd_cpu_big1_s0>;
+ };
+ 
+ &cpu_l0 {
+ 	cpu-supply = <&vdd_cpu_lit_s0>;
+-	mem-supply = <&vdd_cpu_lit_mem_s0>;
+ };
+ 
+ &cpu_l1 {
+ 	cpu-supply = <&vdd_cpu_lit_s0>;
+-	mem-supply = <&vdd_cpu_lit_mem_s0>;
+ };
+ 
+ &cpu_l2 {
+ 	cpu-supply = <&vdd_cpu_lit_s0>;
+-	mem-supply = <&vdd_cpu_lit_mem_s0>;
+ };
+ 
+ &cpu_l3 {
+ 	cpu-supply = <&vdd_cpu_lit_s0>;
+-	mem-supply = <&vdd_cpu_lit_mem_s0>;
+ };
+ 
+ &i2c0 {
 -- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+2.53.0
 
 
 _______________________________________________
