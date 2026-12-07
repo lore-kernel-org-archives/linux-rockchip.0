@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA643606A32F
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 00:07:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54CD606A32F
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 00:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FIJA3Djs;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FgrJ29DO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JXMax6bv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=AKMgFHt8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,53 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Jnii9izyqv3xOcxb1ZGgtpyAkPy8EFdUOwxxVijq5xY=; b=FIJA3Djsf8v5mmA4Gv30kWOmpg
-	2l0ssBVvRZBDbtYD9BVnX+65wi3h2xFk651Dk1uAhhStt5J19T18D3AM9IO0jI46epxPhrDdWBnK9
-	EJpfcx4F3rH5ARn+72ujILzSJSpn61KEYTFbENmA9bw83YU/QL/5wGQv6cWXECHqS+uJexb1Qv2hT
-	YrTOja3vaooI8Z/NPmU5X3/bbjHf2AaZcSWjVhgZhoNpx6+gSmgBfUDQCEYtLFPJWILIUmAgj2KNV
-	a9bklZmDixcemGvEZZ6C/VbUdSZ3gWWpRjSw4Q0osrYo9ZfkYl8tsuP9uBauVzomcruvo+o3wuS6Z
-	4X60SZ0Q==;
+	bh=24qRkqhDQZb3Ae6P9VoMZdoBB06+cFLnhWd9+YbM3UQ=; b=JXMax6bv0J/cB2je4SgMGCHaV9
+	YLXXLo4DCSBR7HY5T0skH4gE+cNVi/mLZlvjG8WOWn25tOuNlTZfUmd6t7Xss8lGqsX70dqoyH4Qe
+	jLdQ0FO6QUlC3FX7jLNonVtx1plPK0MQNevnAY7ZL1HOLTdbhwYEX3uWwuTtkG5em3S1ci24DPVqj
+	RogtlfBtVGQUYMd8PdpCnII4PvzQbW9NCRKL9tDzKZNM7oPB5fd07DIa21+2VpcOGdYYDYXWPXYbx
+	Ia49qygnFMvAZ3Sj1sR12i+zcyqomFMKp1WPww5Tl0e6c5GK32oU7ABw2vMDT5uqCqQplPU4f5JpI
+	FtiankdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaijQ-00000007n6H-0ycn;
-	Tue, 08 Dec 2026 00:06:56 +0000
+	id 1xaije-00000007nAw-1oLD;
+	Tue, 08 Dec 2026 00:07:10 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaijN-00000007n5m-3KMM;
-	Tue, 08 Dec 2026 00:06:54 +0000
+	id 1xaijT-00000007n76-1Gzq;
+	Tue, 08 Dec 2026 00:07:00 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=e0KgQaQqau9ssIa/cRG7m+We/9rIzz3R17kfNUKLh8w=; b=FgrJ29DONuEx1LA2MtMHNMiPRQ
-	4aBwDXj3kG+w9w4c2y2p/6KcTEB7IgIgOhnhdNhTbY5MFJYSbdUjO08CXAFfPHp8/PRDhbngH6ze4
-	1v1h87kmrjV5XzAnmlPl5sDhp5JdBPD3s8+Ji21uirLnMa0b6x+9K5M71H6kteeVZ/VhgkZN6jccE
-	2UBqVFgSSgwc+HUQUTFI9JA2PmtULrr66WRIBMIr7CNFBUX5Or5WCioNhssP0FVvmwhTA3P0WA+OX
-	MEXN42zJaRbv0nlihYrO/KFp2yFPfuJFxlwMdBfIHxvvmA9cA/22w9vv+nlueLebmAIXEM7HVSYzx
-	fdOZiAhw==;
+	bh=g4BpRsCrCCl0fKezMXaFKbOYDGd+MCQs0L3GMPx4BnE=; b=AKMgFHt8WA6JZjMZ0/Wkz/1tq4
+	MH9nmTHRx6Z250Grx8JDc91lw/zHwAsrzvtOT3pK4dnHFy5rcFXG+nVwFpr7l9qLuWPZLfkmrta70
+	mhrrGMIUMaQ8/tXJ5SOz7FwhZkQ14deuqSCM7JZ8Qjj3iu4tJHaKhMhwWVmpGWohMmWE6w89pwbbe
+	PhGp9VCyYudF6ywN4rJGsHMjw0y7o/cxP8LAgkmPT/JHE9nJLO3C/NaLh+nc1KdSotrhTg0XonXdX
+	l3wkuq29zVEulyoMbJ3LMTtRPmtywpqTPsc0lMN4igyzEPr1GpbZIsWDeWFKkKRVfAoUXddR/CXOG
+	ti1RUdmA==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Stefan Nagy <stefan.nagy@ixypsilon.net>,
-	Dragan Simic <dsimic@manjaro.org>,
 	Igor Velkov <iav@iav.lv>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
-Date: Tue,  8 Dec 2026 00:41:27 +0100
-Message-ID: <179668688572.2247511.531007898140373486.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card
+Date: Tue,  8 Dec 2026 00:41:28 +0100
+Message-ID: <179668688575.2247511.12668320693176394319.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
-References: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
+In-Reply-To: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
+References: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_160653_841645_24375AF6 
-X-CRM114-Status: GOOD (  13.34  )
+X-CRM114-CacheID: sfid-20261207_160659_351884_996A9EB6 
+X-CRM114-Status: GOOD (  11.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,24 +79,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 02 Dec 2026 07:30:37 +0000, Igor Velkov wrote:
-> On a ROCK Pi 4A (XTX XT25F32B flash) running v7.4-rc3, reads from the
-> SPI NOR flash come back corrupted from 16.5 MHz up. With clk_spi1 at
-> 198 MHz, three reads at each of 9.9, 12.4 and 14.1 MHz match a 4 MiB
-> test image written at 9.9 MHz byte for byte; at 16.5 MHz every read
-> differs from it in 90k to 450k bytes, and at 24.75 and 33 MHz the JEDEC
-> ID reads as ff, so the flash is not probed. spi-rockchip caps the bus
-> clock at 50 MHz and divides clk_spi1 by an even number, so the 108 MHz
-> now in the device tree becomes 49.5 MHz. Raising the drive strength of
-> the SPI pins to 12 mA, or setting rx-sample-delay-ns on the controller
-> (5 to 45 ns), does not make 16.5 MHz reliable.
+On Fri, 13 Nov 2026 21:20:52 +0000, Igor Velkov wrote:
+> The SD card already switches to 1.8 V, but only SDR50 is described, and
+> clk_sdmmc0 on RK3568 is a mux without a divider: dw_mmc-rockchip asks
+> it for twice the card clock, 200 MHz for SDR50, the mux rounds down to
+> the 100 MHz parent and the card runs at 50 MHz.
+> 
+> Describe SDR104 as well. With the 150 MHz max-frequency from
+> rk356x-base.dtsi the clock comes from the 300 MHz parent and the card
+> runs at 150 MHz. Hardkernel's vendor kernel already uses sd-uhs-sdr104
+> on this board. With a SanDisk 128 GB card, direct read goes from
+> 22 MB/s to 58-64 MB/s and direct write from 20 MB/s to 47-50 MB/s.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
-      commit: 4293115a530807c207cc9a771b2d70e45b13a6bb
+[1/1] arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card
+      commit: ef7231fb334a1d4a0e75b1a7ad0c805df695f170
 
 Best regards,
 -- 
