@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0368606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242A4606A32D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gy3sn/Hu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QGngbR7p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQ68wmmA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=nZGTp7/y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JfVvg62IATnHpprfo12wbHzzSqHU2UuF4M9Grs6omsc=; b=gy3sn/HuKzA9uhmeTb9FpMq5Ow
-	rqg40yBIpECmhJJVMQWiN5DwGHqdBV0u/0I+MpmtqYq8R9/400wbcoWqkp297+U5q47eIRqxZvrP3
-	1uZNTFYDTFIafxUhi/zTPTCV8Y9m4aKMrrZhuBMMHVTL8SyJwNCA2Cb8mXWwHGePbJUZw7HRbonum
-	2TH6oNXmMmA07DiWnx+GnxVmVkMGF7S4es10LQcL/DszguvfrCjVFNy0JsrHYKGyzOdenSa0dZcXG
-	ljarVmUzLrkwxg28fDqCotAYanZkwNsx1mORW6l4EzhdBi7nXW+u3rp5301xSIPvMfsYjKYJwcQ1H
-	YQba70kA==;
+	bh=DXk7KirbZgnfNG7WX1akDO8JaCd52xQTtMuYgw0EzRY=; b=nQ68wmmALQsvCGg9rve2ie1dNt
+	3ZhArNagOG7nlNKxu0Z6ttmQY7XH9zNypuc3kj4zcZZmuQlXuo/iyFe7ZI+nVyxo+EsdmKFVRa2sj
+	oAYNURPWuPX34wBHzd85CzQm0I0IBx63kERH/6Pi9SnpC+53rTQDXVdQsMNG66WiikRP9DMgfqL1b
+	IgGGbYS+yBM+JBHFzoibEYDiFaGct76h3PeCM2LyjqrkpLIECfMyMsaLBeAT0WHugm4VkFL0mEVdS
+	PZwb83L2/gbC+WMiA5AcTZfve3449lAsy0KKKvt9GJuy2K3zzuPiT9EUfBAz0hh4ERPk7IYHpiLK7
+	iQmRnxXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLJ-00000007kmt-34Uw;
+	id 1xaiLJ-00000007knk-44MD;
 	Mon, 07 Dec 2026 23:42:01 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiL9-00000007kcu-3ykZ;
+	id 1xaiLA-00000007kcz-07eC;
 	Mon, 07 Dec 2026 23:41:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=PZvfKwMJGHeLW+R6a0kDadVRa4zB+IDqsIktFRVuneI=; b=QGngbR7pyGFVjqVGyHxmv2U9ed
-	lHzHbFE2ExjDhwABBfHRyhvZG3I0PcIh/OhFK6jzTgegk8lcEHnpkzZZjA1tZya8VOOwQD4z9okLd
-	Cd8mSuzpwHYP3HdHwM88cAYZNXIkaLWmMpgnaBCRhwtf0dEFViV19/u+fGmplBev7GnPDEw0D9QfQ
-	bV3zGUXEkH5Gkhqn6tiWxuHeTJv05RBUC3JiswJvyLfVuGgjN9GK0/M998lqVBOBMzzdveAMdsISC
-	ZMxB8HeYUn5Dzbu2468QNaKcdlA6Otd5lRl//eYSlUZtoLHGRxrI3BeQ67wDjFbESmqMpR7NLZC7Y
-	vCBVZVqw==;
+	bh=ATuuUr2CH50V48vMpWAzS7AXse0Z0oe8K1jUdPiRJ0s=; b=nZGTp7/y+hLcMkMgS++yPNrOrg
+	QGf2taTNQDUjTOxFSntNMM6GUqZpLx3W3ZAW8aMBti6LvQnOU7VQqEQl6GQfDWJFwQCXJuP1bY8Lv
+	bvKvU7I4skzGuawlyI5VslFtfuisWg3E3eIiUln72BuxPMQTsiQKMrZ6J9SyKC6bQWraz1y9fkAOI
+	P+fjgntJNTgQPZGNBf3SLEE/PgvyvmUgn4wNsIPunOkM2YWOY8LYrzB3FIClHZS6YwLBywWDGRlNw
+	SMom/OzsVNRdR4kjAE2FdymNImn8K0xKISOScAoaAKEfK/TwJpmx/NyetIj2N0QACAaPGAsFdPzay
+	i4lmhW0g==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Igor Velkov <iav@iav.lv>
+	Dang Huynh <dang.huynh@mainlining.org>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	Artem Shimko <a.shimko.dev@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: rockchip: Add the watchdog reset to RK3399
-Date: Tue,  8 Dec 2026 00:41:26 +0100
-Message-ID: <179668688576.2247511.4715662974868078569.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
+Date: Tue,  8 Dec 2026 00:41:23 +0100
+Message-ID: <179668688569.2247511.3254978346642600890.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261027-rk3399-wdt-reset-v1-1-de9615abb0ec@iav.lv>
-References: <20261027-rk3399-wdt-reset-v1-1-de9615abb0ec@iav.lv>
+In-Reply-To: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
+References: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154151_993173_52470CB5 
-X-CRM114-Status: GOOD (  11.36  )
+X-CRM114-CacheID: sfid-20261207_154152_075698_899638FB 
+X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,20 +79,23 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 27 Oct 2026 02:20:40 +0200, Igor Velkov wrote:
-> The RK3399 watchdog at 0xff848000 is reset by SRST_P_WDT0 (bit 5 of
-> CRU_SOFTRST_CON20), but its node has no resets property. Its clock is
-> gated from SECURE_GRF_SOC_CON3[8], out of reach for Linux, so without
-> the reset dw_wdt_stop() can only set WDOG_HW_RUNNING and the watchdog
-> keeps counting through s2idle: on a Kobol Helios64 and a ROCK Pi 4A,
-> s2idle longer than the watchdog timeout ends in a watchdog reset.
+On Thu, 03 Dec 2026 08:54:04 +0000, Dang Huynh wrote:
+> CD GPIO is currently not defined in Orange Pi 5, this breaks
+> SD card hotplugging.
+> 
+> The SDMMC_DET_L pin is connected to GPIO0_A4 on both OPi 5[0],
+> OPi 5B[1] and OPi 5 Pro[2].
+> 
+> [0]: https://drive.google.com/file/d/1Wsp-Q7IyG0Ky_W-z1n5oXcFG4oqIbtOb/view?usp=sharing
+> [1]: https://drive.google.com/file/d/19iPdpAXhA1vFkVOgG5Sz7L6cV8BB6004/view?usp=sharing
+> [2]: https://drive.google.com/file/d/1qs1DratHuh7C6J6MEtQIwUsiSrg8qgTi/view?usp=sharing
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Add the watchdog reset to RK3399
-      commit: df58e045be9dcdd5a51c2ebdf93d5146410bcbd5
+[1/1] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
+      commit: 7bab0bd1c15f998ce3d51ba3fc8df4eaccb58dc1
 
 Best regards,
 -- 
