@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC6E606A332
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 02:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDD9606A33B
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 02:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=es5z1nT5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UIfrMZJB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oj1V3cCz;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GaPyVQ7kB3PhOU6orvBVq7ZMvQggESxYdbn9dKCFrIY=; b=es5z1nT5ZFpD2tk5+VmHA5gfBh
-	l2ixzdcvoC2OhmJn3fM1rrG0LBbOYt2LnR9MkbMzW0fLBA6Wh6AxHsrrWNCyCFde6c7vYmRxQfPz8
-	lmWyWrmnJUqy04feT0v2LhdpBQwaPMI/1gedYMO6jjDgkYCZiwdQZCPRZ7+Y3Qesf5DviTltrpboB
-	qmaLhJjFVviX6BbiLepMDWsLoGw8RebZA5HjWmc6tNpEwEiADuZ1qaAmDV1VJD7GPh9xDStqlgAQH
-	bjh71xlWk6lT1XwFLw4oG0hNMuf18kqTpouHF9Za0gigTSJayWMViKb7i9Ahm8d/qCbfnCn8DQX6q
-	mj8Sd0vg==;
+	bh=JL37HmTFdIXrpx9FDulvMlszX7unSSuNYqh0dSnJXhU=; b=oj1V3cCzq2PTAPqZnBIGscnNOs
+	gCwEZe7wJDloDf871DzB6ATHaZdcZZUBfjlc43NEI/jyu+S3zFBVHIaULsHScdiTLv0io/vpdN5Gs
+	0vfrjhkHyqEQ8KoTfArYEfIjGxrByhAkREPlGBW8y1YDFrKXqbca57xiiFoG4U+/JK26i5+6jW5XP
+	0G1uLNuHily1ycpoNpg5Gun59hmLB+Drr+mCrt/LS3oNyazxDgcCecqJpdLxjmKsdeLjpkMWdgMe+
+	xBLRaKUhq9HZL6LcHJfeAXggaDBuyk31Jp0y6Tvwrs24NMVEv0oxk+14jTCXFAi88KLTrcVqSPWt5
+	Z9OwP3aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaODC-00000004OF3-3kNy;
-	Mon, 07 Dec 2026 02:12:18 +0000
-Received: from mail-m81131.netease.com ([47.88.81.131])
+	id 1xaOjZ-00000004SoA-1WME;
+	Mon, 07 Dec 2026 02:45:45 +0000
+Received: from abb.hmeau.com ([180.181.231.80])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOD7-00000004OER-3DLP;
-	Mon, 07 Dec 2026 02:12:16 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6feb7f837;
-	Mon, 7 Dec 2026 10:12:08 +0800 (GMT+08:00)
-Message-ID: <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
-Date: Mon, 7 Dec 2026 10:12:05 +0800
+	id 1xaOjU-00000004Snj-1iR7;
+	Mon, 07 Dec 2026 02:45:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=; 
+	b=QuruYAZNPFhegpKwNYpXQA0DpYJJAvQt0KODo3IU8CwZ29YQHDax9xS8r0y9eRj9XAD8qIlpR0a
+	Z1m7nHt7b8M6B1GnS+t7fzcCE/cviwcKBqdOV3p3ZqEb9qzWtNqtsMYq3llwxWIoPfi3C3jduRoa9
+	JwVOeLZEIWcSH+WOji98QocCu45OaoeB23bb6Jd79b1sYkoRSYSd/ud8s7KArQvcxeVddGj54p8qZ
+	cwvyWJRjALj7pGnVdYWMYgiQAZYn+1K1f3mkrmDvW27cJOgei7qI+FBn1odRhDmUYwdLXwJrkbroF
+	JVW7entTc43QVRA4K0NeXnUO3am5E0Mi/34w==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xaOjK-0000000684s-199P;
+	Mon, 07 Dec 2026 10:45:31 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:45:30 +0800
+Date: Mon, 7 Dec 2026 10:45:30 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Timur Kussainov <kusainov.timur@gmail.com>
+Cc: Corentin Labbe <clabbe@baylibre.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Heiko Stuebner <heiko@sntech.de>, linux-crypto@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
+Message-ID: <axYdyhmNP7ZkNKso@gondor.apana.org.au>
+References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
-To: thesnowfield@sakurapi.org
-Cc: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Damon Ding <damon.ding@rock-chips.com>,
- Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
- <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org>
-X-HM-Tid: 0aa24e45d1af03a7kunma7f0b4e9428a97
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSBkdVh1OSkweSh5PTB1OT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=UIfrMZJBsWMBJKDccZ8sWHKFaCZXY+VtCtnM1CfSLHpgTJ9m4aZ5zsQBfiqLEQbUHZMjRZJP4Y3r8ar0fanm1c2bN23P1Qbsx1OP0xQUggyrguRNHN0fdISYXd5RVyQCPcCAyK+axTVObEgqK37ipRbgHQUVrZtF3RYywXcjpSU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=6kN/a1fUzx5ickFNbffRuNQ/SehkU+ZzTjJPEl+2LJc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Disposition: inline
+In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_181215_064819_7DAD4613 
-X-CRM114-Status: GOOD (  13.18  )
+X-CRM114-CacheID: sfid-20261206_184540_448243_DB0D9FAA 
+X-CRM114-Status: GOOD (  12.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,98 +73,40 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote:
-> From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+On Sat, Nov 28, 2026 at 03:47:43PM -0500, Timur Kussainov wrote:
+> On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
+> rockchip crypto driver currently fail with "HASH idle timeout" and the
+> rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
+> completion poll that causes this.
 > 
-> Add VOP support for the Rockchip RK3308 SoC:
-> - Internal RGB LCDC output interface.
-> - WIN0 (primary, with scaling) and WIN1 (cursor) planes.
-> - Max output resolution of 1280x800.
-
-Why? I think the maximum resolution should be 1920x1080.
-
+> Patch 2 fixes a debugfs directory leak with
+> CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
+> stale stats file is read after the module is removed (found while
+> testing patch 1 by reloading the module).
 > 
-> Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-> Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
-> Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-> ---
->  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++
->  1 file changed, 40 insertions(+)
+> Timur Kussainov (2):
+>   crypto: rockchip - fix inverted hash completion poll
+>   crypto: rockchip - fix debugfs leak when stats are disabled
 > 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> index 72301e0a3..ebafdae4d 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = {
->  	.max_output = { 1280, 1280 },
->  };
->  
-> +static const struct vop_output rk3308_output = {
-> +	.rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0),
-> +	.rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1),
-> +	.rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2),
-> +};
-> +
-> +static const struct vop_common rk3308_common = {
-> +	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
-> +	.cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0),
-> +	.dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14),
-> +	.dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8),
-> +	.dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7),
-> +	.dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6),
-> +	.dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2),
-> +	.dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5),
-> +	.gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0),
-> +	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-> +};
-> +
-> +static const struct vop_win_data rk3308_vop_win_data[] = {
-> +	{ .base = 0x00, .phy = &px30_win0_data,
-> +	  .type = DRM_PLANE_TYPE_PRIMARY },
-> +	{ .base = 0x00, .phy = &px30_win1_data,
-> +	  .type = DRM_PLANE_TYPE_CURSOR },
-> +};
-> +
-> +static const struct vop_data rk3308_vop = {
-> +	.version = VOP_VERSION(2, 7),
-> +	.feature = VOP_FEATURE_INTERNAL_RGB,
-> +	.intr = &px30_intr,
-> +	.common = &rk3308_common,
-> +	.modeset = &px30_modeset,
-> +	.output = &rk3308_output,
-> +	.win = rk3308_vop_win_data,
-> +	.win_size = ARRAY_SIZE(rk3308_vop_win_data),
-> +	.max_output = { 1280, 800 },
-> +};
-> +
->  static const struct vop_common rv1126_common = {
->  	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
->  	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-> @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
->  	  .data = &rk3188_vop },
->  	{ .compatible = "rockchip,rk3288-vop",
->  	  .data = &rk3288_vop },
-> +	{ .compatible = "rockchip,rk3308-vop",
-> +	  .data = &rk3308_vop },
->  	{ .compatible = "rockchip,rk3368-vop",
->  	  .data = &rk3368_vop },
->  	{ .compatible = "rockchip,rk3366-vop",
+>  drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
+>  drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
+>  2 files changed, 8 insertions(+), 13 deletions(-)
 > 
+> -- 
+> 2.47.3
 
+All applied.  Thanks.
 -- 
-Best, 
-Chaoyi
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
 
 _______________________________________________
 Linux-rockchip mailing list
