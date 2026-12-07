@@ -2,62 +2,148 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E80606A31C
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 21:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D262606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 22:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dQgYgHOU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=xwSVUY7w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ne2wZcRu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MjU2QOp+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Inw0cMGU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3h+ofGipe2H0kAE7HGzBuaBlO7+Jpj3YMpUD+8/E9ZQ=; b=dQgYgHOUecLtYuDrxDJzsY7byj
-	fwZwEqv18xmRcnwfITzzhbvRKK2TP0qGytIYJQObm+g8z5oOgjFVIFPBUoeRV7EcwDs7VsPWTNA7I
-	jpEj9OT2XA3RACx4cRqatMRBeQEtjplW5Yx5VyVR4OFCptPvGq9fzRVJtexgmhQ8QpOldPBfQgnwc
-	CFP+P3DVQ3a1q0Xkw0qkU1yh+Hif+qI/S8dbqAT+PitxoMX1k/yF4/gc5iIvf9t/NqMOsvjdO1nqG
-	5fgtPiCHsYYGXW2S9Wc3vkghCcVCaXP7hRkhv/JHDY8RTbEgHXXn/52TmaJtP+U6tqEm0Pwr02YYh
-	zA5R42AA==;
+	bh=mp6GpPYQp0iBh4bxwplLCaRcvuM8pLGrirfAo9u8jIU=; b=ne2wZcRueBIe3DepdWbMze1LHA
+	YAIvDA6WW7tsVm8jFVZbWZ3HIn//FButzBeQpCUm9rYpomG904ghhxQY4NojTf9yxC+pxEZGgYfok
+	WA3Bi0utgdKPj8q53PDp8oaip3z79J2iNKxU+dmzkvZNsFtiv3B25TuMIXIe+WX7nwhbH79iq7ml4
+	13roOVWTZlcigSgMOh2ZmTU19BCbWNrVi1utPIykThOZEVPtFRRG3/CyJ6mD+Ofs7CrOA6lRwASj3
+	uNPyz+fmNGaBNIxpOE5kF8wTyXcJ48vp3NCLmmAugRtgSY5r/pTaUDL6mfWgcdonzvHVqqOWHxggu
+	UhVJ5rqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagk2-00000007Z6T-1Uql;
-	Mon, 07 Dec 2026 21:59:26 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xagl1-00000007ZL7-2w1o;
+	Mon, 07 Dec 2026 22:00:27 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagjZ-00000007Yub-2ZOk;
-	Mon, 07 Dec 2026 21:59:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=arT2+HkFgFDO8XiEMY28Tkp0bn4pGXySukEIqDly7TA=; b=xwSVUY7wqcemlPrZsxY/A2+Kc9
-	yVjf0dgHlK0IajW+QX8vsvcQolbS/egOQOwDI8QOaBMI1Gve5vj8eu/Mkny9kJX2BcNn76FXbtlpH
-	x+AILBTR9FBIzKId5m0NMgnDwCaQVP4pQcx+YMGBJ6cM/9uRl+L3n2n3hUrJRt4F6Jesm3mILK9OR
-	pcabhzdkmQX0dXVhdW534BWwuz19BLUXWJr1HvermbBBZMnqbiOOAgAIwC9heGJV5ni3SqQDERz12
-	3qgU7dhiemT88xBxHbf8lY0oSruEAb9B/RFCUNU0o7PQT5wlT/Y9ht5UqLP8vBTd3E3o/cDN+UsBm
-	2L0hBTWw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- 1579567540@qq.com
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Cunhao Lu <1579567540@qq.com>
-Subject: Re: [PATCH v2 2/2] thermal: rockchip: Add RK3572 support
-Date: Mon, 07 Dec 2026 22:58:52 +0100
-Message-ID: <xc07HWytR_yE7Z2AD0kHZw@sntech.de>
-In-Reply-To: <20261203-add-board-ok3572-c-thermal-v2-2-2f1032e09890@qq.com>
-References: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
- <20261203-add-board-ok3572-c-thermal-v2-2-2f1032e09890@qq.com>
+	id 1xagkx-00000007ZJp-1PXV
+	for linux-rockchip@lists.infradead.org;
+	Mon, 07 Dec 2026 22:00:25 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7L3PWK2264158
+	for <linux-rockchip@lists.infradead.org>; Mon, 7 Dec 2026 22:00:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=; b=MjU2QOp+Z1gO9IQw
+	3Gd0DXGLywQyx9fpUQX+9su5Iv/+RqKYkf38vCJPecvd2UsvGOZTeg4QJfLWNwio
+	glmcSAPuQ3PwQfOXfZP9dlqTT0YMRDhAsEaje8rdGNsMQCFig3kMMjixLFk7tE4X
+	neTrxNREf2tYG5RGdqJbeTloJulDgMI4TI17jUv/4qNxOmYAzxdFaZwghCNKIXtp
+	6pzMzWPu78/R8kYgeh/+06Q7RrC/nO8YQHHNwk2M010Ln4MQ6JZEPluGYUs+zUIs
+	BMnnhVBp9nMJ/og3ntg3pE3o0jlJp7KA9oJY1fJ7rthkppBbq8G6lELF5iuNmsm5
+	nvhX2A==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j38nrh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-rockchip@lists.infradead.org>; Mon, 07 Dec 2026 22:00:19 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99e93ada888so208195241.0
+        for <linux-rockchip@lists.infradead.org>; Mon, 07 Dec 2026 14:00:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796680819; x=1797285619; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=;
+        b=Inw0cMGUVbT9GohAXSrlvKF7hcIcE1kX5Z9FcQ3pAIPD/rPhhluU1/owrKj4HkQGe/
+         /n3lGY25vpgZfxtljcjGFcpgHmBbAihV+SYC5osVNCFdm1DaDAB58ka9uCzEoucrpAzc
+         Z5VX44Lh2X3OASLr/APHUa2cROG2jbbfp485lSwl4kAl0VCH0l50MM1ZKfT38sCGYluS
+         DuAckFMCnc3PgNjUfTXl+vRpGSLeCRWgGSHSljNbokJpirPhw4w6nCufyUe9ywBmKTNH
+         O5Al+pDMuoAn06qjqQO5pZWEimfizjHe06xGX4yqf/E3GU7TTvJzkqY3jdjZ9gq1Q+gv
+         LR3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680819; x=1797285619;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JrjwOjEE+QG8MLeUEOPlyF5YrnpEOMIOzC3Aw/oMXhs=;
+        b=uwpVYkwoUSMx2pw7Yl2ERuVbIkYUfVisXzQAx4b4RX71vBPx9CFlFAVzvLk4JEgadO
+         5qjrURqTa6EJBFuGzbKPRyPl5z1EU80kE6cyP3YPl25dlav5c0NeqzxJSpBnnufQxdIg
+         Z+1Nf78+mXN5uue+w720lerFzim+C1+vKANqhYDWZvKVczmARlXbGj+lPMBZcIEsz/6M
+         hunLyRCzWVBqOdJSxtDHQKIC57jSqJ0ITQkqtDlGrkBVmkVZfJaNMpXhcY/hx1niMaOK
+         ZS/Xv9YJR0jeHe6v9ZLZyUHbsXCAy3zjTmaabge75YQ4rebgsGm/3d/qW4adXqdVwbhJ
+         B2bA==
+X-Forwarded-Encrypted: i=1; AL+hErGPuA+ir/VqbjWlh3e73xLPExEc0NvL6Z9M6CxSyRwxxItZozEtVvbA+9woR5Df5Abc0r/fREiJz6/15O2EXQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGgIDsaziSQ6E+7QFJqhB5k/m5/TeurTjYRFJGSv2Aq6aAz53/C
+	zkuJRQiPp9QiiiHy9hktrbi5yhu1KLmZp0exrVZP/8zynwJ1/SXX1ysZ0Zrtk00xagPqab0oyJZ
+	vWc1p0jLLbCY5e0/k0MpZaIbviws7tIJizO64LsMAiWddYhpJF8Mc1qVobyXQXli/3GHKDnUgtK
+	s=
+X-Gm-Gg: AZFdTZeTliLxDekjU0kt7FMsuWHZWENPWh4gXXWzx7XAlCJ4vBXMzoH5ZGpI+QjLnqk
+	eDC4GroDMSyeSSUPQ929rUbD6aV5CKRZQ46LNiejr+KDZsQxVir3drm9W7fEYZDUoKyDe9eGhER
+	znwxejHp6zwGQu7tgvbB7JgrgUoerbTuKKT+6cHyEEYIS5M/uTfRYWcY4tymkHqjK1qTy8aa2ZW
+	FhOVow3FIq/UzJ3n02BFaiwH2/cIWNGXgWAfU3yp+mWuOd2b9tNGENO37eJmhJfm40OZzk3yDxt
+	4j/QK3yphHkNrDIW82M45mkI2C9Op8mMaqFgzcX+uN7wBrRAdrgUYLkpwQmBF0nPvr34Qyx92m8
+	0G3lja82EhUTcRt9QwCKqgX9b5j/MyWzsZB6TNsdHrcnGbOGbSFdFdmZRVtgaBoBR0xJHOeRzyo
+	kouYBV3oFQ4mvfhQndae0AGHn65Otdd/EQDQ==
+X-Received: by 2002:a05:6102:290b:b0:7d2:7c63:5a12 with SMTP id ada2fe7eead31-7db31914d4amr648343137.41.1796680818982;
+        Mon, 07 Dec 2026 14:00:18 -0800 (PST)
+X-Received: by 2002:a05:6102:290b:b0:7d2:7c63:5a12 with SMTP id ada2fe7eead31-7db31914d4amr648298137.41.1796680818312;
+        Mon, 07 Dec 2026 14:00:18 -0800 (PST)
+Received: from ?IPV6:2a05:6e02:1041:c10:959e:9be1:6523:696a? ([2a05:6e02:1041:c10:959e:9be1:6523:696a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm26579069f8f.24.2026.12.07.14.00.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 14:00:17 -0800 (PST)
+Message-ID: <34a60033-cf65-4d7e-a21e-ac3a72129959@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 23:00:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] Add RK3308 TSADC support
+To: Christopher Hoover <ch@murgatroid.com>, Heiko Stuebner <heiko@sntech.de>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-rockchip@lists.infradead.org
+References: <20261130060147.4048953-1-ch@murgatroid.com>
+Content-Language: en-US
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX5SaWTJm9m/U4
+ wWg/ovF33F8/odbX3ESLBFDMIPMBn8PwpkdV0d4GAdKQczbCkgoVaFo63Y7aniQyY/UNnziUkxn
+ Zo7sgT9aXLd1y2m1ubRdhMeKXfKmFh861S4JopLQMaL072diZwFb93yxSBXzahXrCl8B7DSMFee
+ GzFbVggxfglpo/KFmx2S29YNv+yko19dL4GbUPHV6dRdWRdnXJQRdpQw6zSuGalc0SBNyh4ITxW
+ pn5+/o8Yheix/3q7ynLXkN2g+5ZBvqOxWoAODjYBq0kXSJpclUbYn06mUaSrLQtkfktb40EIruu
+ mCMdsEfKqVxvmbTevITVrnQqEHbetBXuvLizV/N7Pwmh/M0rIG+ANXxE841MPPpxAiy72jyl20J
+ aFLYcsiUtNKmWqiqaHnrFyz2PjghuR7/JXBO7cBROEtwcKfK00djjvWc2+4jbWUbaFYWt5ZGNpr
+ /GSJE1QMXHB4f45AgyQ==
+X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b172c73 cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=eIi_Q0kqzExiAt-39d0A:9
+ a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-ORIG-GUID: qbxxpDXZOjbxXvgHChlRW5mq_GqvTtb0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX7kyvuiS4XMnb
+ 65qCNIOmEuap3zWsize921lZ6IQ0gMejWIClrKYv8rpjpCnF6VpymPs632gE5MNXRtCqn1UDfGs
+ 3J5zY0ZrbYPArS5qjNjEaB23My5OAe8=
+X-Proofpoint-GUID: qbxxpDXZOjbxXvgHChlRW5mq_GqvTtb0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070077
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_135900_492825_96C5A80B 
-X-CRM114-Status: GOOD (  14.99  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_140024_425887_9C8F20DE 
+X-CRM114-Status: GOOD (  20.34  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,55 +153,53 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QW0gRG9ubmVyc3RhZywgMy4gRGV6ZW1iZXIgMjAyNiwgMDg6MTA6MjcgTWl0dGVsZXVyb3DDpGlz
-Y2hlIE5vcm1hbHplaXQgc2NocmllYiBDdW5oYW8gTHUgdmlhIEI0IFJlbGF5Ogo+IEZyb206IEN1
-bmhhbyBMdSA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gCj4gQWRkIHN1cHBvcnQgZm9yIHRoZSBmaXZl
-IFRTQURDIGNoYW5uZWxzIG9uIHRoZSBSSzM1NzI6IGNlbnRlciwgR1BVL05QVSwKPiBERFIsIGxp
-dHRsZSBDUFUgY29yZXMgYW5kIGJpZyBDUFUgY29yZXMuCj4gCj4gU2lnbmVkLW9mZi1ieTogQ3Vu
-aGFvIEx1IDwxNTc5NTY3NTQwQHFxLmNvbT4KClJldmlld2VkLWJ5OiBIZWlrbyBTdHVlYm5lciA8
-aGVpa29Ac250ZWNoLmRlPgoKCj4gIGRyaXZlcnMvdGhlcm1hbC9yb2NrY2hpcF90aGVybWFsLmMg
-fCAyOCArKysrKysrKysrKysrKysrKysrKysrKysrKysrCj4gIDEgZmlsZSBjaGFuZ2VkLCAyOCBp
-bnNlcnRpb25zKCspCj4gCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdGhlcm1hbC9yb2NrY2hpcF90
-aGVybWFsLmMgYi9kcml2ZXJzL3RoZXJtYWwvcm9ja2NoaXBfdGhlcm1hbC5jCj4gaW5kZXggNWUz
-MjcwMzk2MGJhLi5lNzYyZGFhYjViMDEgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy90aGVybWFsL3Jv
-Y2tjaGlwX3RoZXJtYWwuYwo+ICsrKyBiL2RyaXZlcnMvdGhlcm1hbC9yb2NrY2hpcF90aGVybWFs
-LmMKPiBAQCAtMTMwMyw2ICsxMzAzLDMxIEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgcm9ja2NoaXBf
-dHNhZGNfY2hpcCByazM1NjhfdHNhZGNfZGF0YSA9IHsKPiAgCX0sCj4gIH07Cj4gIAo+ICtzdGF0
-aWMgY29uc3Qgc3RydWN0IHJvY2tjaGlwX3RzYWRjX2NoaXAgcmszNTcyX3RzYWRjX2RhdGEgPSB7
-Cj4gKwkvKiBjZW50ZXIsIGdwdV9ucHUsIGRkciwgbGl0dGxlX2NvcmUsIGJpZ19jb3JlICovCj4g
-KwkuY2huX29mZnNldCA9IDAsCj4gKwkuY2huX251bSA9IDUsIC8qIGZpdmUgY2hhbm5lbHMgZm9y
-IHRzYWRjICovCj4gKwkuZ3JmX3JlcXVpcmVkID0gZmFsc2UsCj4gKwkudHNodXRfbW9kZSA9IFRT
-SFVUX01PREVfR1BJTywgLyogZGVmYXVsdCBUU0hVVCB2aWEgR1BJTyBnaXZlIFBNSUMgKi8KPiAr
-CS50c2h1dF9wb2xhcml0eSA9IFRTSFVUX0xPV19BQ1RJVkUsIC8qIGRlZmF1bHQgVFNIVVQgTE9X
-IEFDVElWRSAqLwo+ICsJLnRzaHV0X3RlbXAgPSA5NTAwMCwKPiArCS5pbml0aWFsaXplID0gcmtf
-dHNhZGN2OF9pbml0aWFsaXplLAo+ICsJLmlycV9hY2sgPSBya190c2FkY3Y0X2lycV9hY2ssCj4g
-KwkuY29udHJvbCA9IHJrX3RzYWRjdjRfY29udHJvbCwKPiArCS5nZXRfdGVtcCA9IHJrX3RzYWRj
-djRfZ2V0X3RlbXAsCj4gKwkuc2V0X2FsYXJtX3RlbXAgPSBya190c2FkY3YzX2FsYXJtX3RlbXAs
-Cj4gKwkuc2V0X3RzaHV0X3RlbXAgPSBya190c2FkY3YzX3RzaHV0X3RlbXAsCj4gKwkuc2V0X3Rz
-aHV0X21vZGUgPSBya190c2FkY3Y0X3RzaHV0X21vZGUsCj4gKwkuZ2V0X3RyaW1fY29kZSA9IHJr
-X3RzYWRjdjJfZ2V0X3RyaW1fY29kZSwKPiArCS50cmltX3Nsb3BlID0gOTIzLAo+ICsJLnRhYmxl
-ID0gewo+ICsJCS5pZCA9IHJrMzU4OF9jb2RlX3RhYmxlLAo+ICsJCS5sZW5ndGggPSBBUlJBWV9T
-SVpFKHJrMzU4OF9jb2RlX3RhYmxlKSwKPiArCQkuZGF0YV9tYXNrID0gVFNBRENWNF9EQVRBX01B
-U0ssCj4gKwkJLm1vZGUgPSBBRENfSU5DUkVNRU5ULAo+ICsJfSwKPiArfTsKPiArCj4gIHN0YXRp
-YyBjb25zdCBzdHJ1Y3Qgcm9ja2NoaXBfdHNhZGNfY2hpcCByazM1NzZfdHNhZGNfZGF0YSA9IHsK
-PiAgCS8qIHRvcCwgYmlnX2NvcmUsIGxpdHRsZV9jb3JlLCBkZHIsIG5wdSwgZ3B1ICovCj4gIAku
-Y2huX29mZnNldCA9IDAsCj4gQEAgLTEzODgsNiArMTQxMyw5IEBAIHN0YXRpYyBjb25zdCBzdHJ1
-Y3Qgb2ZfZGV2aWNlX2lkIG9mX3JvY2tjaGlwX3RoZXJtYWxfbWF0Y2hbXSA9IHsKPiAgCQkuZGF0
-YSA9ICh2b2lkICopJnJrMzU2OF90c2FkY19kYXRhLAo+ICAJfSwKPiAgCXsKPiArCQkuY29tcGF0
-aWJsZSA9ICJyb2NrY2hpcCxyazM1NzItdHNhZGMiLAo+ICsJCS5kYXRhID0gJnJrMzU3Ml90c2Fk
-Y19kYXRhLAo+ICsJfSwgewo+ICAJCS5jb21wYXRpYmxlID0gInJvY2tjaGlwLHJrMzU3Ni10c2Fk
-YyIsCj4gIAkJLmRhdGEgPSAodm9pZCAqKSZyazM1NzZfdHNhZGNfZGF0YSwKPiAgCX0sCj4gCj4g
-CgoKCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGlu
-dXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5v
-cmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2Nr
-Y2hpcAo=
+On 11/30/26 07:01, Christopher Hoover wrote:
+> The RK3308 TSADC is not supported upstream: there is no compatible, no
+> driver data and no node in rk3308.dtsi.  It is an RK3328-style TSADC
+> with two channels (channel 0 logic, channel 1 CPU), as in the Rockchip
+> vendor kernel.
+> 
+> Patch 1 adds the compatible to the binding, patch 2 the driver data,
+> patch 3 the TSADC node (disabled) and thermal zones to rk3308.dtsi,
+> patch 4 enables the TSADC on the Radxa ROCK Pi S.  Patches 1 and 2 are
+> for the thermal tree, patches 3 and 4 for the Rockchip tree.
+> 
+> Tested on a Radxa ROCK Pi S V1.3 (RK3308) running 6.18 with patch 2 and
+> an equivalent TSADC node and critical trips in a board DTS: both
+> channels read, in daily use.  The passive trips and the cpu0 cooling
+> map were not exercised.  The RK3308B variant is not covered.
+> 
+> dt_binding_check (rockchip-thermal.yaml) and dtbs_check (rk3308-evb,
+> rk3308-rock-pi-s) report nothing for these changes; checkpatch --strict
+> is clean.
+> 
+> Christopher Hoover (4):
+>    dt-bindings: rockchip-thermal: Add RK3308 compatible
+>    thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
+>    arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
+>    arm64: dts: rockchip: Enable the TSADC on rk3308-rock-pi-s
+> 
+>   .../bindings/thermal/rockchip-thermal.yaml    |  1 +
+>   .../boot/dts/rockchip/rk3308-rock-pi-s.dts    |  4 ++
+>   arch/arm64/boot/dts/rockchip/rk3308.dtsi      | 70 +++++++++++++++++++
+>   drivers/thermal/rockchip_thermal.c            | 26 +++++++
+>   4 files changed, 101 insertions(+)
+> 
+Applied patch 1 & 2
+
+Thanks !
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
