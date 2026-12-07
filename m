@@ -2,101 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F848606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 17:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A5E606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 17:52:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K1LiEo1P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRPHOvVc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tJKhlw7H;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jjgrs3GZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S7spHReVhwpMk1mnEL4INEzBiUZhUXb1hhS1FQyds/Y=; b=K1LiEo1PRMhRMjt+RxCExMjlCj
-	eY2y7mu8ZTcqtQZXQ4h1aYn8LcDS7qZwN8gPeMw3aajrWB1PLHPIhUqhB1nT4V3R/8SEwy4iC0Y0q
-	xQske3mJyRGSTfWsPJIZ7uLMJf0bWkbIcKLTK/PFL4BZLhNGoD4CtX82vzM9BlJjUgQoAtsV3j3Wq
-	W3xxvGgJp+BuPcp56XfR/IGt1wTngAxI2ABrSsXO299B5zmM44t9p6rhz4rAE6KwmGuGlbaMhI+GQ
-	TUXGuF0Cg/jxC5s6NYdsgXuUA7qBc4DTLN9E8C3oKXI1w2NY2ljFkegnvO53bpETASBXyBCrHnNie
-	wfvMNq4w==;
+	bh=/GH3l2pZbli/S8FTp4EKeq5G9YQHY+cp+v8qqrynCdQ=; b=tJKhlw7Hbgszit+ztSsoGbKJXD
+	EB/8KbZA3jWJ4aSpE1YtgE/gpao6FKM8LQpcLrl4cm9Bw9M61oT1Ky3SIsY7yzOVAwtGbD+SrNSpT
+	Jj6mE9Z9E+K8SInpQTxI5vY2NOKaDisHuLIaWasHp+l4lqFs+porUJ/iYBj5WupWUPw1D8Lf35iSp
+	+KWPO27IQgXC22kQ6ZsesOx4PlnsSNepiXqZhZwsa6YO3G4PZ3fWRVmKiTQL6Z6J2xDvmXhAnYCAg
+	sefFdeFgfO0jVhSKap8gNhXMy6du4TBYK07n8eit7opwtGAoYWTo0PdZ+YnXN0gei0RJlBEON8bFQ
+	Lnfrj0CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacMu-00000006eps-32vM;
-	Mon, 07 Dec 2026 17:19:16 +0000
-Received: from mail-pf1-x42f.google.com ([2607:f8b0:4864:20::42f])
+	id 1xacsm-00000006m6p-3Khx;
+	Mon, 07 Dec 2026 17:52:12 +0000
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacMq-00000006eoO-3BXP
+	id 1xacsj-00000006m4V-2Klq
 	for linux-rockchip@lists.infradead.org;
-	Mon, 07 Dec 2026 17:19:14 +0000
-Received: by mail-pf1-x42f.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so1427232b3a.1
-        for <linux-rockchip@lists.infradead.org>; Mon, 07 Dec 2026 09:19:11 -0800 (PST)
+	Mon, 07 Dec 2026 17:52:11 +0000
+Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-843cf077f10so5250860a34.1
+        for <linux-rockchip@lists.infradead.org>; Mon, 07 Dec 2026 09:52:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663951; x=1797268751; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/BKa7G9U7NBH8EYTzpeLXRm+fZiwMEIkUquNNd0e7oU=;
-        b=FRPHOvVcI9ziKO1mYdSXovvNTihn3XzgXQdkeWYY+q7VbCb0KtpdYw8MQWb9Myit7x
-         iTKff25x95+VQAwnR936cOR5Bkd2ZRYLnZUVtTFoykOXvTRiSDVLSyrwM1xhpWpmaMpv
-         QEaKFBC3i8RGvNSvEopvwyF+jdhwa4HuNxFPtjTkCmyehLfSaKrj+3Vly0YBtLIPulEZ
-         ZAO8AXvZo/Unz5DUf6V/6ks7e+LZR09OuXt0OUBu2iIzNjS0fC+bf7hjqRHLQ15Du8Wd
-         NFhsyijxycMrCaNF59k1JG+7qnTpOwPnm6OLBsN9SA6bZMSp/6wDV+FY+us2FmG+Zi5J
-         Hq0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663951; x=1797268751;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796665928; x=1797270728; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/BKa7G9U7NBH8EYTzpeLXRm+fZiwMEIkUquNNd0e7oU=;
-        b=KYXE8AkadJnEMatXdsNs8ocWZMpHkU5wGq2cjbOsgJfgqkknDAjtEExqSyc9jt0QNb
-         ZSplLwNZFBLLN+Myc0bXGFHD7Tu+cPXeQizu7AwO0o+SLnfcm5AMDCqyMcAI/fP2O7GZ
-         Jg3mmcugU62HxIFCSVlGuyrn/5KYNiADX/IwUP1ungBqyw9aCAQzfHrRn30IFrNu9p2x
-         YexoL5Bcwow7i4FH/qnwjQSnuFqE6Rm10b1UfasWcCChUjsUuSBtp8Q7xW3cqP2zUl93
-         Kv3iOcXX3Cg2kERtFU8nEFpycgqfF3/HNkjg/4CBQ0S40VqoLnJHNa1VkaEE4xp/FHQi
-         I2SQ==
-X-Forwarded-Encrypted: i=1; AL+hErHn6BO3GOVuLIa3m7yyZ8dlgHPW3mKt6GgMNtaZjiikq6kLy9EMdIaVOP772S7MjX442jnelPYfm2kmCQV4Zw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9qeCtsX7wlntV2h6kfA/BgYKHn8z1boI1fxj1FkroEbRN/UZ+4
-	+VauZXlrGOB9s+CMaM35yH3siC1JEfO5K8LsyL/9xY8+txGs9aoMmChL
-X-Gm-Gg: AZFdTZeXuHJZyoUK8Ag2U2CPpGJq6uJ0/OByvYT7VhXa12NWJq4TAT6qsmc3JFnpqfN
-	31NtdoR1Ykuas5FJTYOEPBfKZUWrmItH+7KrEfQ0Zw3Zf7Ki/+h1h97St8JpBuncHJ4K83z+eh0
-	kjcWJGSFhvRMCZW7FCTTVdfYoAszqd774r76IWKbUwurEzWYGKBSfY91Amv/V9azZOBgbTKsydo
-	ayveYsj6rDKP4Jg2q7exzQEvQ38LB3i1Vwp97sQQbiivzy4w75CT4f/N2SYKzTYOLB4ydoIrHsG
-	6OsLEPPQW3GDcfaerCUrWbaHff7+pZPoprvPaTilpY3YSo+dH8cRlUHRnGGvI6kLiFgBFJpOHzy
-	qwNNXO5IgcaIwkPdXiTU3na4F9cXeMH5RQ/7jY8/OIar1xc/+nC2SDfJBLuyKk+ZBzt4Z6NPCyH
-	HQQnB3TBARU/64g9f3gyVT55CvY0JmZ3D7EePA/n5uTP4/ngn4ok4dQ/4slnAhZlaNIdwbWEQpU
-	oIKycQpRr7CqmXV7dLXbn/CpHV8tfvxzcMgbZKJpXHb1ZSq1OTUyNfd3cxxC50gpjVBpjOU9u5Y
-	pO6He9LhJu8I22WNfp72cAmt77NUq4NrmqYEExFZ7rz0UpChhD2RpWUDbHwHurBqFybPlh8PJ29
-	FmKHdOwF7RkLlj1IeI5/Bshg2fSbUF8jzPluiLrdotPgw9r4NjBjax8nHoTKYVJwT
-X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id d2e1a72fcca58-8de2e3dc402mr8909182b3a.48.1796663951207;
-        Mon, 07 Dec 2026 09:19:11 -0800 (PST)
-Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-592e-19d3-d0b1-8e30-d4e5.dynamic-ip6.hinet.net. [2001:b011:2005:592e:19d3:d0b1:8e30:d4e5])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e03a36398esm3382231b3a.40.2026.12.07.09.19.07
+        bh=JmMbAru76i3/EAV08D1zHQqIy9AdABlMufjy77cw/JQ=;
+        b=Jjgrs3GZxxnQWLzXONUHtqkYFN4Ulaha7/KWRAbl1BCvkrBK+bxp1tMGDGfByat/eF
+         201FHHMfOTUodN016ad6+mKjuoch8zAZLj6ziTYUhSZWKLwtRT3U3DI+mitevwP0qBOq
+         KO7/dTsjDFOfgnru0l0ag7OJ9qJF23ihPcoSDy8b9WgvysT8vyWtKIS6CNiorT/EzEQ4
+         t23LUjViS3c9VMr6xWtq9XqTbQt2CqPKNBWAJiJGoKOafJZYuqtsVrA42/eL+QuSGreJ
+         zsQZiEkEJ5MLlT8ne5Dc4jVdgGJJqYooz6tPBsdP9EPLFz6U6f3TZ5hWWP0Yo0E2YToz
+         FDXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796665928; x=1797270728;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JmMbAru76i3/EAV08D1zHQqIy9AdABlMufjy77cw/JQ=;
+        b=EMnvHiAdqA0PFYo/r/ap6pLpoEgI4UIWbgpYmEjHqGDgFS0pQzguKZuHIEFDhLl05W
+         QbG4HZwlTPxzwqkAYWAMvcO0sX0fYiUg0HlSl+THg1hOKvLiAi9kXlFfRwA98+3tm1dm
+         VqqLFUPGlk55sHIf990pZu5xCYpb17FXGUzf5RvIcJjJgQwDBS6eu587SYhjgJ74UbVk
+         6bcIicWla1dmmMoHCctSL42V3z2djrCdWq4qrtE97W5f+MUJvd2vcBeZSRx5oqHSZFG7
+         RGDUYNQUdc+wxTamA77UOe0PaaAYipgqWeAvUc2rjv69pJUpxpA7uhgPea2Xk18aD3nf
+         hEfw==
+X-Gm-Message-State: APuU4Z/Csv9Hpf3Sa0a6tPQkVhmxafIBVwZuoOlFFkt4I5kqqErtNemB
+	1tLdaeQsGSf3uXtsWEo5BocUGBX39eSxcuzmA3/TzAB5weohmDn/Ocvq4qEB7g==
+X-Gm-Gg: AZFdTZconIINo5jp91Z1oPPAFaOFFbaJr6W8V1V81JCP6wg+2kbY6ieF8QyE5JZVs//
+	abM/sxbc24EqnYg17n0cSjb3x2ZK8JQVMuAZtAuGjuNx7rjRiQvmFaGjyzGlwUztSnosXFmqsNC
+	K+6zjPCXOro91GQOCGsZcsu1JnfjPpOHADimn0HevCirDIuovka7gwhStjidZmsxbCT9M3X/Jd3
+	kuAzSi0jZ1vTOyfKERlQEWSpKqJlcBkpgdFfMyCrcsYzWFL+XxRMRzYI6KOupN4gdH5vgzIrjvs
+	/aWLlOHxQjlYlc7qGgXA8ttVjh+UWqb/LQgJjtI9MTenI7rqx60VnjvMbqnjcfQF+S3U8Pgt2o6
+	FkOOYBqsA4kaWCpCxaKP/ahn3jMS/Mywa9pE7oFPKfQxxFNl+X6cZMo9DvAhzHOMhdBKqimyFdU
+	7p+/lhcfH/LNRGOA8yFXWHbPODSBdmOdUrNTYXlL9HxFljk/ByAN88e+YYpV99bpR8R3SiaQceQ
+	h5EbrWkt8R1Sh916OlGT3xbjLnLTpzPqOdvKFuNHEWmoWV/8UcNWj7aXIIDgWRztRzRNq1p659+
+	OCrVcUzUuW0eJ6jjCEFMe+06hmoLog==
+X-Received: by 2002:a05:6830:44ab:b0:862:c9e8:576e with SMTP id 46e09a7af769-863f89dda0bmr10968796a34.21.1796665928087;
+        Mon, 07 Dec 2026 09:52:08 -0800 (PST)
+Received: from neuromancer ([75.28.21.198])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11215911a34.18.2026.12.07.09.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:19:10 -0800 (PST)
-From: Yiwei Lin <s921975628@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: linux-pm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] drm/rockchip: cdn-dp: Fix runtime PM usage counter leak
-Date: Tue,  8 Dec 2026 01:18:25 +0800
-Message-Id: <20261207171826.59058-1-s921975628@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Mon, 07 Dec 2026 09:52:07 -0800 (PST)
+From: Chris Morgan <macroalpha82@gmail.com>
+To: linux-rockchip@lists.infradead.org
+Cc: devicetree@vger.kernel.org,
+	shawn.lin@rock-chips.com,
+	linux-pm@vger.kernel.org,
+	heiko@sntech.de,
+	conor+dt@kernel.org,
+	krzk+dt@kernel.org,
+	robh@kernel.org,
+	sre@kernel.org,
+	t.schramm@manjaro.org,
+	xsf@rock-chips.com,
+	Chris Morgan <macromorgan@hotmail.com>
+Subject: [PATCH V6 3/3] arm64: dts: rockchip: Add Battery Gauge to Anbernic Vita-Pro
+Date: Mon,  7 Dec 2026 11:52:02 -0600
+Message-ID: <20261207175202.3423121-4-macroalpha82@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207175202.3423121-1-macroalpha82@gmail.com>
+References: <20261207175202.3423121-1-macroalpha82@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_091912_799204_43ADD0AF 
-X-CRM114-Status: GOOD (  10.64  )
+X-CRM114-CacheID: sfid-20261207_095210_086197_4560AF1E 
+X-CRM114-Status: UNSURE (   9.41  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,34 +118,49 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pm_runtime_get_sync() increments the usage counter even when it fails,
-and the error path here does not drop it. Use pm_runtime_resume_and_get()
-instead, which leaves the counter unchanged on failure.
+From: Chris Morgan <macromorgan@hotmail.com>
 
-Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+Add support for the Cellwise cw2217 battery gauge to the Anbernic
+Vita-Pro.
+
+Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
 ---
-Found with a Coccinelle script that checks runtime PM get/put balance on
-error paths. The patch was prepared with the help of an AI coding
-assistant (Claude).
+ .../rockchip/rk3576-anbernic-rg-vita-pro.dts  | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/rockchip/cdn-dp-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/rockchip/cdn-dp-core.c b/drivers/gpu/drm/rockchip/cdn-dp-core.c
-index 335177aacdef8..6fbd2fca16533 100644
---- a/drivers/gpu/drm/rockchip/cdn-dp-core.c
-+++ b/drivers/gpu/drm/rockchip/cdn-dp-core.c
-@@ -107,7 +107,7 @@ static int cdn_dp_clk_enable(struct cdn_dp_device *dp)
- 		goto err_core_clk;
- 	}
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts b/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
+index e66803b5399c..d4abd497f355 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts
+@@ -954,7 +954,25 @@ hym8563: rtc@51 {
+ 		wakeup-source;
+ 	};
  
--	ret = pm_runtime_get_sync(dp->dev);
-+	ret = pm_runtime_resume_and_get(dp->dev);
- 	if (ret < 0) {
- 		DRM_DEV_ERROR(dp->dev, "cannot get pm runtime %d\n", ret);
- 		goto err_pm_runtime_get;
+-	/* cellwise,cw221X battery manager at 0x64 */
++	cw2217: fuel-gauge@64 {
++		compatible = "cellwise,cw2217";
++		reg = <0x64>;
++		cellwise,battery-profile = /bits/ 8 <
++			0x5a 0x00 0x00 0x00 0x00 0x00 0x00 0x00
++			0xab 0xb5 0xae 0xc0 0xa9 0xa4 0xcf 0xaf
++			0x96 0xff 0xff 0xd7 0x9a 0x83 0x70 0x69
++			0x65 0x65 0x65 0xb8 0x81 0xd9 0xaf 0xd9
++			0xd2 0xce 0xcd 0xcb 0xca 0xc7 0xc8 0xc5
++			0xc2 0xba 0xa8 0x96 0x8a 0x85 0x7d 0x7a
++			0x7f 0x88 0x92 0x93 0x94 0xd3 0xff 0x5f
++			0x20 0x00 0xab 0x10 0x00 0x91 0x68 0x00
++			0x00 0x00 0x64 0x3c 0xa0 0x89 0x00 0x00
++			0x00 0x00 0x00 0x00 0x00 0x00 0x00 0xb2
++		>;
++		monitored-battery = <&battery>;
++		power-supplies = <&sgm41542>;
++		shunt-resistor-micro-ohms = <2000>;
++	};
+ };
+ 
+ &mipidcphy {
 -- 
-2.34.1
+2.53.0
 
 
 _______________________________________________
