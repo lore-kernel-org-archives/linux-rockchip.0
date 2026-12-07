@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8A4606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA643606A32F
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 00:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H7/0WoAw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pElbwsRk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FIJA3Djs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FgrJ29DO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ApjNJnpLSqtntj11mpR44WDeuKvzQgms9L9tB2ECogk=; b=H7/0WoAwiadUDrlD96ommXC2Zq
-	FvOVHc262M1nEmINTSc/q8ZFFpf78YKv2NuCeOKYWRRxgT3hw5eTdEC2o2YPK2tCSvz+4cweJ1YI4
-	zPG0dEOMudd2KvRYdZLO6AU0yWhCIoq0yIHjjjoAkeh1oOLJUKHK7FC8nhfe9kAk2a2da8uPT8TEG
-	5i2GoeH2bwmCH5j+Evv2sn4SG9686fdumuYBFgTLJ0tU89mbhHvz7E3GMuCHry07xb6qSHS4/MMKj
-	h0xVgWvho+1Ei8kbUsdiKv51yrvVZM+nb+IkYG+5sL5jNlJPv9Wk/z78GLa5KeeuZJFRYo/ccvZYC
-	Vf0Ofi/Q==;
+	bh=Jnii9izyqv3xOcxb1ZGgtpyAkPy8EFdUOwxxVijq5xY=; b=FIJA3Djsf8v5mmA4Gv30kWOmpg
+	2l0ssBVvRZBDbtYD9BVnX+65wi3h2xFk651Dk1uAhhStt5J19T18D3AM9IO0jI46epxPhrDdWBnK9
+	EJpfcx4F3rH5ARn+72ujILzSJSpn61KEYTFbENmA9bw83YU/QL/5wGQv6cWXECHqS+uJexb1Qv2hT
+	YrTOja3vaooI8Z/NPmU5X3/bbjHf2AaZcSWjVhgZhoNpx6+gSmgBfUDQCEYtLFPJWILIUmAgj2KNV
+	a9bklZmDixcemGvEZZ6C/VbUdSZ3gWWpRjSw4Q0osrYo9ZfkYl8tsuP9uBauVzomcruvo+o3wuS6Z
+	4X60SZ0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLO-00000007kyb-19ak;
-	Mon, 07 Dec 2026 23:42:06 +0000
+	id 1xaijQ-00000007n6H-0ycn;
+	Tue, 08 Dec 2026 00:06:56 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLA-00000007kd1-1WNB;
-	Mon, 07 Dec 2026 23:41:54 +0000
+	id 1xaijN-00000007n5m-3KMM;
+	Tue, 08 Dec 2026 00:06:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=yrBKqeN3EAUp4T1YAmLZ8ex3y5h+sDIJr4lTjCJmrb4=; b=pElbwsRkm5r2YFKwPsnKnZdAZj
-	OqUtwKuUpRO982wIWsgfrdMRq3lLeQiMiaRh9sly2r4Jz1C0eD1C/kjvBlJh7E90q1sP7K7So+F+o
-	hbGHuHQjL5xyZsMEJIzsJSfHkKtIm6J0iNwki5pxlkkkFOSIJuOpr2xaejGk/WaJohVZu6yPiewPm
-	17Do4gVLeDTZ44DhurI6RfpvK/YXEvXb/9r7Kot0PMp90qYuDUGFGijYDkrbN+C7ifh5yPxnbZkbI
-	znJljLCyLri43FUVcG1NqeGLb7huPR8AuqRdnHLJ1o6JdIWPAATtXxTKiq5PBvnfzn5rUz9pOaegw
-	W+FN+JfQ==;
+	bh=e0KgQaQqau9ssIa/cRG7m+We/9rIzz3R17kfNUKLh8w=; b=FgrJ29DONuEx1LA2MtMHNMiPRQ
+	4aBwDXj3kG+w9w4c2y2p/6KcTEB7IgIgOhnhdNhTbY5MFJYSbdUjO08CXAFfPHp8/PRDhbngH6ze4
+	1v1h87kmrjV5XzAnmlPl5sDhp5JdBPD3s8+Ji21uirLnMa0b6x+9K5M71H6kteeVZ/VhgkZN6jccE
+	2UBqVFgSSgwc+HUQUTFI9JA2PmtULrr66WRIBMIr7CNFBUX5Or5WCioNhssP0FVvmwhTA3P0WA+OX
+	MEXN42zJaRbv0nlihYrO/KFp2yFPfuJFxlwMdBfIHxvvmA9cA/22w9vv+nlueLebmAIXEM7HVSYzx
+	fdOZiAhw==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Jiaxing Hu <gahing@gahingwoo.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stefan Nagy <stefan.nagy@ixypsilon.net>,
+	Dragan Simic <dsimic@manjaro.org>,
+	Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5
-Date: Tue,  8 Dec 2026 00:41:24 +0100
-Message-ID: <179668688582.2247511.12045873828173015720.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
+Date: Tue,  8 Dec 2026 00:41:27 +0100
+Message-ID: <179668688572.2247511.531007898140373486.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261127082340.644739-1-gahing@gahingwoo.com>
-References: <20261127082340.644739-1-gahing@gahingwoo.com>
+In-Reply-To: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
+References: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154152_406924_148ACAC8 
-X-CRM114-Status: GOOD (  10.05  )
+X-CRM114-CacheID: sfid-20261207_160653_841645_24375AF6 
+X-CRM114-Status: GOOD (  13.34  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,20 +82,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 27 Nov 2026 21:23:40 +1300, Jiaxing Hu wrote:
-> The CM5's BCM43752 (BW3752-50B1) has its Wi-Fi described, but uart4
-> has no Bluetooth child, so hci_uart never probes it.
-> 
-> Add it as wired on the module schematic, with the HYM8563 32.768 kHz
-> output as LPO. The binding has no BCM43752 compatible, so use
-> brcm,bcm43438-bt like rk3568-9tripod-x3568-v4.
+On Wed, 02 Dec 2026 07:30:37 +0000, Igor Velkov wrote:
+> On a ROCK Pi 4A (XTX XT25F32B flash) running v7.4-rc3, reads from the
+> SPI NOR flash come back corrupted from 16.5 MHz up. With clk_spi1 at
+> 198 MHz, three reads at each of 9.9, 12.4 and 14.1 MHz match a 4 MiB
+> test image written at 9.9 MHz byte for byte; at 16.5 MHz every read
+> differs from it in 90k to 450k bytes, and at 24.75 and 33 MHz the JEDEC
+> ID reads as ff, so the flash is not probed. spi-rockchip caps the bus
+> clock at 50 MHz and divides clk_spi1 by an even number, so the 108 MHz
+> now in the device tree becomes 49.5 MHz. Raising the drive strength of
+> the SPI pins to 12 mA, or setting rx-sample-delay-ns on the controller
+> (5 to 45 ns), does not make 16.5 MHz reliable.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5
-      commit: 68481fe123ff77964b53b5ef61743279fda79c6b
+[1/1] arm64: dts: rockchip: Lower the SPI flash frequency on ROCK Pi 4A/B/C
+      commit: 4293115a530807c207cc9a771b2d70e45b13a6bb
 
 Best regards,
 -- 
