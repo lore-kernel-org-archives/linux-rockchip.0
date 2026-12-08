@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BCA606A339
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C96606A680
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FqcIrJI7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hk0DdGAY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2nQZNBdh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I81oL325
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KUiv4MaA5Zd4QQvcuZtM/RYk+ylvtnI8mlE1UBUM72M=; b=FqcIrJI7vmPQ2nsWlUffXk8Wpm
-	uk64rYaURFN1lJRPoQstvZGhR/4mX1PZid+zutF763WbWIC7F8NT9PAEvE8qTzW45l+LW+rFm0Bjt
-	yGA/wB0U8PMVrdVFdMQXrzdFK5WPRKWLjWw9CN2CQY/xFEf1cBp6SmR3a4wg1XfZ1CT2PqdZnD6JS
-	bokxa1c/TAi7DkoDndEVTUCClFiUCJ/USWgIKHGgds0WzH4+iW8PaolSMIeHnCkSwiwxq/lFq8V2J
-	NUUAQPqu0r8f+iXDYY76/FsfeS1A2xNMae8R6Wk4SvQ+FhLBFG4FRATdh7DutAl08ok6nG/FD2bt8
-	baQFm85A==;
+	bh=RwQYOtPYl2Nz7oVAqR5JaYwkN4eGcZG2Ur2moKlg+T4=; b=2nQZNBdhlT6DUdCeVn0KRwOBmm
+	DZpFCBpOe4xA6jJldD+LDI8sc3mwhFReM4xmKiHbHf1T1eKQSi1YzJcqXPoIbuculGLZR5H7r1ABx
+	qZwJIHkVL53ivIbb0b4bHg9sDb4C3KhNppfceigU44OjsAsIc3q81O6lPn67e1A6KJQY5msbq4Itr
+	mQD1k7JgeI82papIFOUXwQTSllg4ej71qkj/pcRREoQBh6Uz2SoU0uuf0AJnXw2wudKJPbJsD2ZwH
+	FJYZ+RMC9MM4Auy2ByN78n4TnKcfqT62+/3qW3FFrp+V3tXhr24i6ciuT37ozniZqnH8dxupifvBP
+	sL8ba5Ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayXm-00000009k8h-3RvT;
-	Tue, 08 Dec 2026 16:59:58 +0000
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+	id 1xayXw-00000009kKm-1WKO;
+	Tue, 08 Dec 2026 17:00:08 +0000
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayXj-00000009k5J-0vlS
+	id 1xayXk-00000009k6g-3mKk
 	for linux-rockchip@lists.infradead.org;
-	Tue, 08 Dec 2026 16:59:58 +0000
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-3874cf36e63so7514147eec.0
-        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 08:59:53 -0800 (PST)
+	Tue, 08 Dec 2026 16:59:59 +0000
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-387486ad5abso8661057eec.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 08:59:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749193; x=1797353993; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=og9rQtKHxy/lWG7kC7zAQYYyIuL8ktJObYpkE3VbPyA=;
-        b=hk0DdGAYWROoiCWAnYz/HffUAuZwnVrDdmDUECFcvU7zcABoRiJHLsKy1qxJ3M65tK
-         Xa2vOScojGSYz+YlzT6bs1JQS/lo7D5pn/gzrfOrG5rQ/b/GxM5Vl1KUCDjTrOD6PefA
-         rJVrxwHMfLFXznV6sH1B4UM4XaOKFmYK0JIb/EQf5WCn2mm7Aad3O5ThJl9oTQr+6VAZ
-         yBuCpB8MQvKoRnRR+JtkGkJhhGCkn/rSHVp+jj91EkLeVZw0X0cpS2jBBNqm2CWYpsTq
-         FQ3eriwa671F+30gBkU4/rRIXbsLUSOH4UFyy15BhFYKYfbnyLh1xUL7g9/AGqkTo6Qt
-         Z33g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749193; x=1797353993;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796749196; x=1797353996; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=og9rQtKHxy/lWG7kC7zAQYYyIuL8ktJObYpkE3VbPyA=;
-        b=bem7nIT9UVzaTdsyKpKoRivLE84/aJg+ZDLNSpEwk4EBQw9+iif22HdfSJOQBpVTkC
-         Dcwf2My1wZlhAKVVHrJhTUYxjsv+mQJss0+JzS2iKmzvkY0Ns3gp/B5G3mZRhXzvozID
-         i4Mb9jmq7cOypdeqeNs95y7NL19Ro9gu3fQByLyYoL4EYKh3Yr+tgucYcmFzS/aKS5mN
-         j69UvqaXErQU4T/2IR3X019ANz/m1XJ1jvzHiUzvmp+Ed1Ib5xiTPUFFLmrDgO5yeJEt
-         x9w6Thx2D/TpWUmOxbNdjsvZvNDHAio43/1Kn6lE4Ei+hR+5UuhAHZ2NuKrJm7wNXY4W
-         zsVA==
-X-Forwarded-Encrypted: i=1; AL+hErHRHem2SGfyUEbP5xLN9Jd8EP+8s3K4vkiScGWeLCkOFXuZXA0pL1nNjf5cld8Yf8TXuFscn/5920rWk/9Uyw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z9I5WOJ6yeAGbmPArur71NS2Qz1NibhdqNdfxch4JEEmTREM3Ba
-	VpEIXNu5kr9m6shR4EPkAU2AvSC8wDMN1nEg5jCcCTkd4v1R17gATQK5
-X-Gm-Gg: AZFdTZdEAu0UVB1owbEAVsE7L4oguWAYjRSedsUAUhf6BFmqskbusFMe/37yvQZgXbc
-	WJ0nP55vgMyNB2BLuQjmSliLo8hdkxfffh6GrvssyZH+Or3S1ZHakEmTn+GEL41id+eYe6/EU+9
-	HamdYsVcAcm29921sH36dQddKyWAyZZ2pPg8gSH/8qflwXha3gSryGQVrEioNepwT1cDkXaBIXR
-	Bq7dgVg2jAEt+ALkXWtgoCMrpTUeBxIy2jr8iFKzbcxFZNZjVqd8Z7RTQYpCU0vcrZFdiodV9O8
-	Rx40IJ3ULGcsZL+I3z/y7oJ1De3yn0DQKkIBi522OEc/B5OhSGTxVD47/QLcZPWSOaktj5FClTv
-	hQl4E8Ffv5YnfMEG2TlfE4QMDZ7z5qbzHjH55TzL4axJTVBA4gxYnbJjr1pQAAguppbb2U5CIn8
-	JfIiF2LRQhRU2WtosDErPKGppzQ0UaZBbf4Wx7bXpDFqfLFy++/mNzhXPM9Dukwe5jsuraBCSJm
-	euahe4oln1cMW2fkb3sZuTbtRW5ijrAnG3HjWAasNT3kmnCbML9U0LMyldqh103jyhhPsiZhE2J
-	ZfLjm2Cyj9RAvAGdSKrDSyzkYmnHCRMqcpu6gk8OsHysZxNZQQWc5CvW35+OOMnhNMoMiW4DL7A
+        bh=lxHcU+mi/xCwYqdlguC15bHr1L+n4isOdyn3LJ5c460=;
+        b=I81oL325VfoecDzUUS1/61FPWmYnt5K4Lc+M2vGOXpiFdh6m5JlGRJXRg6Eo0lnzHL
+         E3ipi2mplh1wqKFI5o5YT+b7nhBPxkeRlfxp5hFbR5127VQD/Nnkn0opbUBLSYUb3PG1
+         UHgOZBDIZ+H4rRbcSiGQq0JzT06ezckHsBfyop1qLua7BEImdVau23wYG2Xm1PUF086a
+         A2PnBvqJqEmL5dnYEuzTcZ5fPH+YpRqRROIOAg1BbawjdJJ9Kn2ynzp37KCr5GM1tjOP
+         c6Bq3dRkrV+HxVc2EGRWN9dQ3pDAZx09Ries46QVeW4RvidG449LICCUqP2z/VCGXJey
+         OMJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796749196; x=1797353996;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lxHcU+mi/xCwYqdlguC15bHr1L+n4isOdyn3LJ5c460=;
+        b=wqQzHqJS8nuX1qYNDOlrhgSjtAKuUFqOUJ21Iocm4uAMGcIYlj8WJozU1reNLsre1O
+         fqaR3+5gccoFJMiKEDbjEXVz9W7TgyoGjVL9HWVXk1qXQHwTk+t01eOEHnrk79wXgLFZ
+         DKKMqOOc7XSluQhFOJ3W28WU9YLLkp2aYauwkiawUqkIcLq8yX2R2l/QLG44oks42sUD
+         ANb12Czw52GOj7hjjL3jo9H6ZinBpX1CiuNuX5TuwuVxACVoGJXjn758ajiqgfpEcJOd
+         nhlG2q4X4LyK4A0s1H/SHnJK14JE389TfiRnn5C/FMCYPgxZJ3mhDZ48cPARQroBH5ns
+         xNmw==
+X-Forwarded-Encrypted: i=1; AL+hErE2W1WziFrbaeVG+m8jeEc9u6pQYpeQG5lnq9kZUpSN0AR81jsvPrU2fIFBafnOhGQx9+qag2amoIXInld+nA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEuRXU2Uv7kse2lJcxjwgjIGuw8Nrb0yoWRK6DPh/xj8Zo2AOOC
+	C1JKdngE9V4YARLQaXRkIaBm894WSItAdKNsssvhf5zdq4wBXfwTSMdT
+X-Gm-Gg: AZFdTZc1FBMqJ1//QMV/ezOVNhCqNnFXXptf4QlOZUMPOoBWAbMmLQcoiYavarS7MqN
+	b7X9kl5SNg3XfwsH9grA9Sr865zKaZinmzJO7+i/Sgl0L4HLemKkS+3eFVcdgIpD8NvJi/+hpDN
+	imVaWcZrZk6lTRUwNw3Rr8qHRZ/X5LhgrzEV617g0de1yodQas6z5Te3KFOJDK9iADQLisXVawN
+	0pdDmk97hS0ho1c/wuLySNh76sUC2pMj71ZP9TI0RffFYFtBhwOw5b+drdOTuwTP3tBiJtOEWBM
+	FImu0gARPxqTB6sIteQvWJAv3HK6X4e3QweefMKtXscmtfE0YeVitBGBtaSNeBFTlmUVkWJoo1E
+	T9FlQXqtZnjzeKjRjjRinW6CJKzm2cGn2BM01+e0cwCFQ0m0lflyrcf4Jtsimx3oj+uhmuZknoV
+	CxXzEk22jTzWLXr15ewk66TPtQOYP1o+J2TajsZYO/0Ur+TYG2ac1fKAU1NOZhloTEpk1n+b7Yv
+	3+OgiL4QOiV9xyBpq4z35RlxF1sCHHSUd19INe/wdA2qriDJVnCQUz+m0IHUddu3UwmX4S+KC4d
+	i1NUZGixqVs5t4NYpuxrin1UFfIr9I4Ix+3AcsW+P+JZ5e9li0Eo89Bt6ggTuKwNlyxvJyEXhsc
 	=
-X-Received: by 2002:a05:693c:69c5:b0:386:d2a2:135b with SMTP id 5a478bee46e88-389bc40ca7fmr98556eec.39.1796749192528;
-        Tue, 08 Dec 2026 08:59:52 -0800 (PST)
+X-Received: by 2002:a05:7300:e9d9:10b0:386:b54a:7f6e with SMTP id 5a478bee46e88-389bc5627dcmr83096eec.6.1796749195872;
+        Tue, 08 Dec 2026 08:59:55 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.51
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:51 -0800 (PST)
+        Tue, 08 Dec 2026 08:59:55 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>
 Cc: Rob Herring <robh@kernel.org>,
@@ -85,16 +86,20 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/4] Add support for the Rockchip RV1106 and RV1103
-Date: Tue,  8 Dec 2026 16:59:44 +0000
-Message-ID: <20261208165948.1280063-1-weihong.guan@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v4 3/4] dt-bindings: arm: rockchip: Add Luckfox Pico Mini B
+Date: Tue,  8 Dec 2026 16:59:47 +0000
+Message-ID: <20261208165948.1280063-4-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208165948.1280063-1-weihong.guan@gmail.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_085955_274894_4A2DF7FC 
-X-CRM114-Status: GOOD (  21.26  )
+X-CRM114-CacheID: sfid-20261208_085956_937416_39FBE589 
+X-CRM114-Status: UNSURE (   9.36  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,103 +113,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the devicetree support for the Rockchip RV1106, a
-Cortex-A7 SoC aimed at IP cameras, its RV1103 package variant, and the
-Luckfox Pico Mini B, a small RV1103 board.
+From: Simon Glass <sjg@chromium.org>
 
-It is v4 of Simon Glass's series [1]. The clock binding and driver from
-v3 are in mainline, as are his pinctrl series and the serial, watchdog
-and SARADC compatibles; the four patches left are the GRF compatibles,
-the SoC devicetree and the Mini B. With no v4 since July, I'm carrying
-them on as offered on v3 [2], keeping Simon's authorship, with the
-review of v3 addressed. Angelo Compagnucci has a Mini B running v3 and
-offered to test this [3].
+Add the compatible for the Luckfox Pico Mini B, a small board using
+the Rockchip RV1103 with 64MB of in-package DDR2 and a 128MB SPI NAND.
 
-Changes in v4, all in patch 2 bar the last:
-- List all four arch timer PPIs: with only the physical ones, a 32-bit
-  kernel outside hyp mode takes the physical counter for its
-  clocksource while the vDSO reads the virtual one, and with the boot
-  firmware leaving CNTVOFF nonzero user space's clock ran about 146 s
-  off the kernel's on our boards
-- Jonas's review of v3 [4]: gpio-ranges cover only the pins each bank
-  has; a comment names the GRFs the syscon node groups; the eMMC, SD
-  and SFC nodes take default pinctrl. The SARADC stays without: its
-  inputs share GPIO4_C0/C1, and the pin data (from the vendor kernel)
-  has no SARADC function to mux them to. GPIO4_A0 exists (EMMC_D7,
-  ball U3 in the RV1106 datasheet), so gpio4's first range starts at
-  A0, not A1
-- The GIC's unit address is its first reg address (Sashiko). Its other
-  two points on v3 need no change: rockchip,gpio-bank.yaml allows
-  rockchip,grf in a bank node, and for the RV1106 the pinctrl driver
-  takes each bank's IOC regmap from that node, never the parent's
-  rockchip,grf (it returns -EINVAL without one); the gpio2 delete is
-  tested below
-- The SARADC compatible is rockchip,rv1106-saradc alone, as the
-  binding has it (dtbs_check)
-- Vladislav's Tested-by on patch 2 is dropped, as the patch changed
-- Patch 4: the SD and SFC pinctrl go, now the dtsi's defaults
+Signed-off-by: Simon Glass <sjg@chromium.org>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+---
+(no changes since v3)
 
-Tested on a Luckfox Pico Mini B, on v7.4-rc6, SMP and UP builds: the
-kernel loaded into RAM by U-Boot, the root filesystem on the microSD
-card.
-- The arch timer runs from the virtual counter (PPI 11), the one the
-  vDSO reads
-- The SPI NAND: the first 10.25 MiB read through the SFC match the same
-  bytes read by a 7.3 kernel; nanddump reads as the mtd device does.
-  Nothing was written to the NAND
-- GPIO: a line that exists is requested and read; lines in the gaps of
-  the ranges (GPIO0_A7, GPIO1_A5, GPIO1_B4, GPIO3_A0, GPIO4_B2) are
-  refused
-- The pinctrl debugfs files (pins, pinconf-pins, pinmux-pins,
-  pingroups, pinmux-functions) read whole, gpio2 deleted on the
-  RV1103
-- The SD card and the SFC hold their pins from the dtsi's default
-  states (pinmux-pins)
-- reboot restarts the board
-dt_binding_check (grf, arm/rockchip) and dtbs_check with W=1 are clean.
+Changes in v3:
+- Place the entry with the other Luckfox boards, in alphabetical order
 
-A note for anyone booting this with CONFIG_SMP=n: arm_dt_init_cpu_maps()
-then WARNs ("DT /cpu 2 nodes greater than max cores 1"), since a UP
-kernel takes the MPIDR as 0 while the cpu node's reg is 0xf00. The SMP
-kernel reads MPIDR 0x80000f00 on the board, so the reg is right; the
-RV1108 is the same.
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-[1] https://lore.kernel.org/r/20260729133609.3465563-1-sjg@chromium.org
-[2] https://lore.kernel.org/r/20261203145959.700574-1-weihong.guan@gmail.com
-[3] https://lore.kernel.org/r/20261208133033.2212023-1-angelo.compagnucci@gmail.com
-[4] https://lore.kernel.org/r/77db5493-8f9b-45e3-b313-a90f7a2a8187@kwiboo.se
-
-Simon Glass (4):
-  dt-bindings: soc: rockchip: grf: Add RV1106 compatibles
-  ARM: dts: rockchip: Add support for RV1106 and RV1103
-  dt-bindings: arm: rockchip: Add Luckfox Pico Mini B
-  ARM: dts: rockchip: Add Luckfox Pico Mini B
-
- .../devicetree/bindings/arm/rockchip.yaml     |    5 +
- .../devicetree/bindings/soc/rockchip/grf.yaml |    6 +
- arch/arm/boot/dts/rockchip/Makefile           |    1 +
- .../rockchip/rv1103-luckfox-pico-mini-b.dts   |   89 ++
- arch/arm/boot/dts/rockchip/rv1103.dtsi        |   16 +
- .../arm/boot/dts/rockchip/rv1106-pinctrl.dtsi | 1398 +++++++++++++++++
- arch/arm/boot/dts/rockchip/rv1106.dtsi        |  339 ++++
- 7 files changed, 1854 insertions(+)
- create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
- create mode 100644 arch/arm/boot/dts/rockchip/rv1103.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rv1106.dtsi
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
---
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index a24949b16..2f7217051 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -852,6 +852,11 @@ properties:
+           - const: luckfox,core3576
+           - const: rockchip,rk3576
+ 
++      - description: Luckfox Pico Mini B
++        items:
++          - const: luckfox,pico-mini-b
++          - const: rockchip,rv1103
++
+       - description: Lunzn FastRhino R66S / R68S
+         items:
+           - enum:
+-- 
 2.56.1
+
 
 _______________________________________________
 Linux-rockchip mailing list
