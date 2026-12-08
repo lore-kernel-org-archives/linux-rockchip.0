@@ -2,85 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62F5606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 21:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89FF606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 21:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bYAeADAk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H4q2723a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OZmOFoZQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQAoQsu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	MIME-Version:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W49HcEOT1skMuPydUF6qXtNewXT+VardS8okNJuR1pU=; b=bYAeADAkBc4S2TTbXjNEr1fZGM
-	m3b2GFE3G+Y60pVM+f8q8whqnBZWqvQSSPDq+88whSysMmY6aW5QMK1pbCZbpRV4Mww4rmHkl5SAV
-	+AhPMHPozIJsnatnuK1+97lB/Qe+SWbSgrfOItwLGkQMBV/khnF5nN/uQ/kxr9xCMcm7Sm4eaioGD
-	RRJaOzpQXCwTYJ13KF5Mr5CtOJdFXZbN/naieHAPIWFEHLiEOCs5LUCgVqO8JYYwKfk26dObHSC4u
-	WFKX0axfS5luH5tzzYhoDqXDFEl8zenl6UThV5wRjboBK1UbxC+rjxjFQmEv4yYnYgywNndyeblHW
-	AFZrXa3Q==;
+	bh=zNx/OGsRkq2sE8Hb6kRMLxuYH/f8u3s4av+6CmkxPyM=; b=OZmOFoZQTLIMTpC3xEYTShyp2Z
+	RNja+SJK/sytWaygtZIm4ULnCByowmCVzRMVYBL05DaW/S3pczhqIOQ0AqbEP4MmvzkdhGVUxnzo6
+	EX71RE+wizYfG4AFB0SW/QvwalTkR2j9R0mrzdKJxZxAijqR655GEckEfcc2RxoPYdG0uZyLZH5Ff
+	aIMbW5pDLbRnUQipkhcLckWbfQ5a/F2hYf1Jzo6YhBbuf6+xcWBnRk8MKLR5/nWSSoFqRwchbwUQ+
+	ciQd9gna7hHukhpX075Mo/ZvL4IG84jyAEJ0AFNDs5VAMHkzDTYFTHtSJnaELkCWyeQPRTM6CxcyI
+	yNv88Ztw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2YL-0000000ANeO-0T6d;
-	Tue, 08 Dec 2026 21:16:49 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xb2dA-0000000AOL3-48vB;
+	Tue, 08 Dec 2026 21:21:49 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2YH-0000000ANdh-04RK;
-	Tue, 08 Dec 2026 21:16:47 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764601;
-	bh=a86Agmos2yl6tQVQFGCjp/8TeL/74SBK6rSOJI7mh4E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=H4q2723aDwygt+E8MWO5DBv62mxKvkf0TS9Agfsi+oZoS41qJvPiw8Nwo0ZBTMsAC
-	 t4EWalN6nUE8MUnzvzSuT8te+kJO6veKAA69oZoL62WTNTqVgO6MqQICwXECKoDUDK
-	 /fSODEd5DCZ3x0BgpMIatMJpK+c7pXGRnnpqWrr4+AdUb2WDHdR6WJnn69XAzukT2B
-	 GczkjpncqVFJQO4NT9WaybNYieQdxR+9N44vNGRJTetETtK6ONIzYtOFvBBrOoGM5G
-	 Hu+x7rT+1NT+N7hGLaqC1AHJTfgb+bwbeKa4ElT3a9OCorLfGaEZ6QYZtUTHhjMHwk
-	 NBvUzzcIRYjzg==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B689117E0035;
-	Tue, 08 Dec 2026 22:16:39 +0100 (CET)
-Message-ID: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
-Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Frank Li <Frank.li@oss.nxp.com>, Benjamin Gaignard
-	 <benjamin.gaignard@collabora.com>
-Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com, 
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com, 
-	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
-Date: Tue, 08 Dec 2026 16:16:37 -0500
-In-Reply-To: <axhjzQESlCqvTVr-@SMW015318>
-References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
-	 <20261208165810.58657-2-benjamin.gaignard@collabora.com>
-	 <axhjzQESlCqvTVr-@SMW015318>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	id 1xb2cv-0000000AOFf-0MSe;
+	Tue, 08 Dec 2026 21:21:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BD5F941593;
+	Tue,  8 Dec 2026 21:21:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3261F00936;
+	Tue,  8 Dec 2026 21:21:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764892;
+	bh=uX+4QhwiFLIIy6vwzEjPAvBw75Nt+RILTVLgZy6AS0I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=LGQAoQsuJaFc/vpR/2MeMEjO1dOSxGl1ln3IpNXS1gnd3h+G23N8vorDTG80xb+YP
+	 LBJy6DPLLqoxm730oEs6LMEprD52QDNEll4e2dN5292MKLfVv7uaEJ4OUGvmYmA0J6
+	 TxQ59K/Yb+7sb9+QPcdVLBHvu1+OD00/Ny+fdbkRourVt8ZkQqe7jLpB9D8CjrziAo
+	 0JpQldXVC0rhHLyH41GSnUF//z5tzeUR37t2wTpz4rSHWHn5FSw0a6Q+RkYS1uGdIi
+	 NwauvMLReQhnx5XmZxB1nYh/8Dj+ac8u5GnRduGartf0WqiFVb7QMD7cwD9DkuTJcv
+	 qa4sv+LYFFnJA==
+Date: Tue, 8 Dec 2026 15:21:31 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
+	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
+	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+	Mahesh Vaidya <mahesh.vaidya@altera.com>,
+	Ricardo Pardini <ricardo@pardini.net>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 3/3] PCI: meson: Remove redundant MPS configuration
+Message-ID: <20261208212131.GA1595470@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_131646_746919_6AE9E3D4 
-X-CRM114-Status: GOOD (  18.81  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261020122854.1500883-8-cassel@kernel.org>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,91 +83,140 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============9113407562048475994=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============9113407562048475994==
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-TQe7KWdvkX5fYb+4ztJt"
+On Tue, Oct 20, 2026 at 02:28:57PM +0200, Niklas Cassel wrote:
+> From: Hans Zhang <18255117159@163.com>
+> 
+> The Meson PCIe controller driver manually configures maximum payload
+> size (MPS) through meson_set_max_payload, duplicating functionality now
+> centralized in the PCI core.  Deprecating redundant code simplifies the
+> driver and aligns it with the consolidated MPS management strategy,
+> improving long-term maintainability.
 
---=-TQe7KWdvkX5fYb+4ztJt
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+*Sort of* duplicated.  It looks like meson_set_max_payload() has
+always been broken because it always set the Root Port MPS to 256,
+regardless of what downstream devices supported.
 
-Le mardi 08 d=C3=A9cembre 2026 =C3=A0 14:08 -0600, Frank Li a =C3=A9crit=C2=
-=A0:
-> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
-> > The codecs implemented for G1 hardware do not use the `hantro_reg`
-> > structure to describe registers bitflieds, unlike the codecs
-> > developed later for G2.
->=20
-> And empty line between paragraph
->=20
-> > This patch changes how hardware bitfields are described to unify
-> > the coding style across the Verisilicon driver.
-> > It also introduces a new way of programming the hardware: all values
-> > are first written to memory and then copied to the hardware in a
-> > single operation.
->=20
-> Are you sure that tolerate difference write order to register?
+This series makes the core smarter and less broken than that, so we
+should definitely remove meson_set_max_payload(), and removing it
+should actually *fix* things, e.g., downstream devices that only
+support 128B MPS.
 
-The ip only tolerate raster order for the register writing, this has been a
-common source of bug, similar to skipping a register, even if not useful
-for the specific codec used in the current operation.
+We might even consider a Fixes tag, although this area is sensitive
+enough that I would hesitate to backport to stable, at least for a
+while:
 
->=20
-> > This new approach will be used in the next generation of hardware
-> > to improve performance.
->=20
-> why? I suppose should be similar if use writel_relaxed().
+Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
 
-I guess we don't know what we are doing, and the doc says use that only if
-you know what you are doing. But to be fair, for codec we really want to go
-the shadow buffer direction as it open up bunch of optimization, including
-programming the register in ram ahead of the completion IRQ.
-
-Nicolas
-
->=20
-> Frank
->=20
+> With meson_set_max_payload() gone, meson_size_to_payload() is only used
+> for MRRS.  Rename it to meson_size_to_mrrs(), update its comment and
+> warning message, and drop the now-unused PCIE_CAP_MAX_PAYLOAD_SIZE and
+> MAX_PAYLOAD_SIZE macros.
+> 
+> Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+> Signed-off-by: Hans Zhang <18255117159@163.com>
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> ---
+>  drivers/pci/controller/dwc/pci-meson.c | 27 ++++----------------------
+>  1 file changed, 4 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+> index 8559d132dcde..48e88e425474 100644
+> --- a/drivers/pci/controller/dwc/pci-meson.c
+> +++ b/drivers/pci/controller/dwc/pci-meson.c
+> @@ -21,7 +21,6 @@
+>  
+>  #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
+>  
+> -#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
+>  #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
+>  
+>  /* PCIe specific config registers */
+> @@ -37,7 +36,6 @@
+>  #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
+>  
+>  #define PORT_CLK_RATE			100000000UL
+> -#define MAX_PAYLOAD_SIZE		256
+>  #define MAX_READ_REQ_SIZE		256
+>  #define PCIE_RESET_DELAY		500
+>  #define PCIE_SHARED_RESET		1
+> @@ -256,45 +254,29 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
+>  	meson_cfg_writel(mp, val, PCIE_CFG0);
+>  }
+>  
+> -static int meson_size_to_payload(struct meson_pcie *mp, int size)
+> +static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
+>  {
+>  	struct device *dev = mp->pci.dev;
+>  
+>  	/*
+> -	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
+> +	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
+>  	 * So if input size is not 2^order alignment or less than 2^7 or bigger
+>  	 * than 2^12, just set to default size 2^(1+7).
+>  	 */
+>  	if (!is_power_of_2(size) || size < 128 || size > 4096) {
+> -		dev_warn(dev, "payload size %d, set to default 256\n", size);
+> +		dev_warn(dev, "MRRS %d, set to default 256\n", size);
+>  		return 1;
+>  	}
+>  
+>  	return fls(size) - 8;
+>  }
+>  
+> -static void meson_set_max_payload(struct meson_pcie *mp, int size)
+> -{
+> -	struct dw_pcie *pci = &mp->pci;
+> -	u32 val;
+> -	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+> -	int max_payload_size = meson_size_to_payload(mp, size);
+> -
+> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+> -	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
+> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+> -
+> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+> -	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
+> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+> -}
+> -
+>  static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+>  {
+>  	struct dw_pcie *pci = &mp->pci;
+>  	u32 val;
+>  	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+> -	int max_rd_req_size = meson_size_to_payload(mp, size);
+> +	int max_rd_req_size = meson_size_to_mrrs(mp, size);
+>  
+>  	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>  	val &= ~PCI_EXP_DEVCTL_READRQ;
+> @@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>  
+>  	pp->bridge->ops = &meson_pci_ops;
+>  
+> -	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
+>  	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+>  
+>  	return 0;
+> -- 
+> 2.56.0
+> 
+> 
 > _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---=-TQe7KWdvkX5fYb+4ztJt
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxhztQAKCRDZQZRRKWBy
-9Ce/AP47i7+4b6wY1KaBkkN7d6I06AZBUTP3Z0T7n5nKgcNajgEAwNatqhUyj2YX
-+EVIgiugqQWeQ29SyFw8SrzpFK0Y4wE=
-=sReH
------END PGP SIGNATURE-----
-
---=-TQe7KWdvkX5fYb+4ztJt--
-
-
---===============9113407562048475994==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+> linux-amlogic mailing list
+> linux-amlogic@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-amlogic
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============9113407562048475994==--
-
