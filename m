@@ -2,62 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF40606A686
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 06:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A539606A33B
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 07:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sg4J8d4w;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=49CDr/+6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YdaY63iX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:References:To:Subject:From:MIME-Version:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:MIME-Version:
 	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gv0ZNCcRMCyLUh0vsxQNrRMe+iNrxleYIM0F9atleyI=; b=Sg4J8d4wEm8ed8VBq0bLemMlSH
-	7J2PcYO0qb2hmfNSLrZI9moKfu7ex4hFrma+ts/j2x9F6RGmS44nmbBG/wniJKicscQXx9y4zoRoa
-	B7Hb+g3N7PIdh+rSFGKC4AQ61dLvenjrf9A181a/bVtHaddIhL3UM2R4xC9qzcYwfRlUD0uBCFoIc
-	UXMcxzN8eL152OwVibBUw/qLR2QjezNLQQAQjUfWCNYcLei3vSKsmGrmuMVhtncdBy5JQjT3/ITIE
-	1KBtBdebPZEHpYbwsFgm8UfNgBEQ0ohfJwe27sbQKzdSKKRUtnRuullmuzCAfEygXJFkuifJttvZT
-	HjitGPDg==;
+	bh=tAyzDEdOwOODoSW2pSsVvewOqBeuZP+rYrGVigsDJkE=; b=49CDr/+63qLDvihbTFGQfOb/64
+	U+UPPmPGY3Cu9UeWqvcGGcz65/ZCbm9oL5rgmLDsYUyT2Ev6H6fQtnLNQTeNBR08GNTjjvdP0mrVf
+	L3FGz7pGa3T8g6yCwMmG/BMYqVkAopD3t60z9Qfzyxrg3PV2HzxtL6J5hUMzDep++3bvg2RgrdL/A
+	CETtgrVcErHRoLcuPcEMbs5C8Rn69wfEUo8YDUGp6+kqnSJcDrxz6AJ5mPlPjR/jdfd54NrrFCmK3
+	OUCL4T+m7pGcOaiDnhSfEAc6waG7lpKXxkjqjJ+sc4v5A/Ae5Ebmm4P2DkDdewKK8KWmh1Fe8EbmM
+	wje1FOfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapAz-00000008M9e-0RGJ;
-	Tue, 08 Dec 2026 06:59:49 +0000
-Received: from mail-m1973174.qiye.163.com ([220.197.31.74])
+	id 1xapEy-00000008MlB-1eXU;
+	Tue, 08 Dec 2026 07:03:56 +0000
+Received: from mail-m10157.netease.com ([154.81.10.157])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapAs-00000008M8s-224y;
-	Tue, 08 Dec 2026 06:59:46 +0000
+	id 1xapEo-00000008Mjv-3x5j;
+	Tue, 08 Dec 2026 07:03:54 +0000
 Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701e07b93;
-	Tue, 8 Dec 2026 14:54:36 +0800 (GMT+08:00)
-Message-ID: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
-Date: Tue, 8 Dec 2026 14:54:37 +0800
+	by smtp.qiye.163.com (Hmail) with ESMTP id 701e73081;
+	Tue, 8 Dec 2026 15:03:42 +0800 (GMT+08:00)
+Message-ID: <47f2b246-8071-4c5a-a50b-8e9f962b5835@rock-chips.com>
+Date: Tue, 8 Dec 2026 15:03:42 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
+Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <20261207123026.2491912-5-damon.ding@rock-chips.com>
+ <axbZ5LkpUfREBjRu@monoceros>
 Content-Language: en-US
-In-Reply-To: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
-X-HM-Tid: 0aa2546ec9f203a8kunm2aacf3342ca708
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <axbZ5LkpUfREBjRu@monoceros>
+X-HM-Tid: 0aa254771d3d03a8kunm7d6ebb5e2cbca4
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHktDVk8ZQx9NGU0YHx5KTFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkNMVhodQkhCGh0eTxlKT1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
 	5KVUpLS1VKQktCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=gJ3LA8YU4uZh4rDG3GU29Hc4EhBhTVL0MyQ/YNAxFGqz9i5Kwi/XkvVY9TQLra4kuvBWDfOGqbakJZX4u0LgXvssO7JWS5rsAoTEBI3CukKJXeSMY3MVPViSIqmaa03GJfP2CbsQYN1aD4Eeeux/rvBudFpvsTL4p1JxNEaDu9o=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
+	b=YdaY63iXvcHS1jnUoWkoWDc2oN0NbU9MAz1pmX/ZRhV+sfEB2qgFSlRWYA+22hKaG7BORzCQ8j5U9AdavLGRGJeUMWVYFs0PIkmj25fbcLfeFu2WxwZvVunityx8c44OCqFbFkC1Ms34mFmiY/j96QwEnpvlM9n+7NGUg+YTUp8=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=fRd5bh+0dde4zmrFm/G9n+CD6arltGeFKUVKmm2nTzc=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_225942_769235_3F7007F8 
-X-CRM114-Status: GOOD (  34.83  )
+X-CRM114-CacheID: sfid-20261207_230350_479943_C20F22EF 
+X-CRM114-Status: UNSURE (   8.29  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,295 +68,32 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
-
-On 12/8/2026 3:48 AM, Conor Dooley wrote:
-> On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
->> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->>
->> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
->> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
->> several new features, and consequently differs in its bindings.
->>
->> Instead of expanding the ever-growing rockchip-pwm binding that already
->> has an if-condition, add an entirely new binding to handle this.
->>
->> The PWMv4 hardware is a multi-function block: PWM generation, capture
->> and other functions share the same register range, clocks and
->> interrupt. Model the shared resources in the controller node and
->> describe the individual functions as child nodes, whose drivers live in
->> their respective subsystems. Only one function may be enabled per
->> channel at a time, so the function is selected statically by enabling
->> the matching child node.
->>
->> The controller can use the "pwm", "osc" or "rc" clock as its working
->> clock. And the interrupt is used to signal events of the individual
->> functions, such as the end of a capture.
->>
->> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> ---
->>
->> Changes in v6:
->> - Model the PWMv4 block as a multi-function controller node with
->>    function child nodes instead of a single PWM controller node.
->> - Add child bindings for the PWM generation and capture functions.
->> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->>    "ROCKCHIP PWM".
->> - Describe the clocks as controller working clocks, and select the
->>    source statically via "rockchip,clk-src".
->> - Drop the Reviewed-by tags, as the binding was substantially reworked.
->> ---
->>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
->>   MAINTAINERS                                   |  13 ++
->>   2 files changed, 153 insertions(+)
->>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->>
->> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> new file mode 100644
->> index 000000000000..b9ab894c9485
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> @@ -0,0 +1,140 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Rockchip PWMv4 controller
->> +
->> +maintainers:
->> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> +  - Damon Ding <damon.ding@rock-chips.com>
->> +
->> +description: |
->> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
->> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
->> +  signals, capturing PWM signals and several other functions that share the
->> +  same register range, clocks and interrupt.
-> 
->> +  The node describes the shared resources of a single channel. The individual
->> +  functions are described by child nodes, whose drivers live in their
->> +  respective subsystems. Only one function may be enabled per channel at a
-> 
-> Driver subsystems have nothing to do with a binding.
-> 
-
-Got it. The binding should describe the hardware instead.
-
-Will drop the driver-related comments in v7.
-
->> +  time, as they share the mode bits in the control register; the function is
->> +  selected statically by enabling the matching child node.
->> +
->> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
->> +  And the interrupt is used to signal events of the individual functions, such
->> +  as the end of a capture.
->> +
->> +properties:
->> +  compatible:
->> +    const: rockchip,rk3576-pwm
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    items:
->> +      - description: Working clock of the controller, from a configurable PLL.
->> +      - description: APB bus clock used for register accesses.
->> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
->> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
->> +
->> +  clock-names:
->> +    items:
->> +      - const: pwm
->> +      - const: pclk
->> +      - const: osc
->> +      - const: rc
->> +
->> +  rockchip,clk-src:
->> +    description: |
->> +      Select the clock source of the PWM controller. The "pwm" clock comes
->> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
->> +      RC oscillator.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, osc, rc]
->> +    default: pwm
-> 
-> Why is this a fixed property of the hardware?
-> 
-> Should this not be a runtime decision, selecting that which best matches
-> the current request?
-> 
-
-The clock source is fixed at board design time rather than chosen at
-runtime. The CRU clock provides the highest precision, while OSC and RC
-keep the PWM running in deeper suspend states. The required sleep level
-of the PWM consumer is therefore decided when the board is designed. For
-example, a breathing LED may use RC to stay active in deep suspend,
-while a regulator may use OSC to work in shallow suspend.
-
-I also considered keeping the CRU clock at runtime and switching to
-OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
-switching the clock source would break the continuous PWM output. That
-makes a runtime switch undesirable.
-
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +    description: Used by the individual functions to signal events.
->> +
->> +  "#address-cells":
->> +    const: 0
->> +
->> +  "#size-cells":
->> +    const: 0
->> +
->> +  pwm:
->> +    type: object
->> +    allOf:
->> +      - $ref: /schemas/pwm/pwm.yaml#
->> +    additionalProperties: false
->> +    description: PWM generation function.
->> +
->> +    properties:
->> +      compatible:
->> +        const: rockchip,rk3576-pwm-output
->> +
->> +      "#pwm-cells":
->> +        const: 3
->> +
->> +    required:
->> +      - compatible
->> +      - "#pwm-cells"
-> 
-> Why is this not just part of the parent node?
-> There's no conflict of resources, it looks like a convince to probe a
-> driver rather than some actual property of the hardware.
-> 
->> +  capture:
->> +    type: object
->> +    additionalProperties: false
->> +    description: PWM capture function, exposed through the counter framework.
->> +
->> +    properties:
->> +      compatible:
->> +        const: rockchip,rk3576-pwm-capture
->> +
->> +    required:
->> +      - compatible
-> 
-> Same here, no properties at all so this looks like it exists just to
-> probe a driver conveniently.
-> 
-> Why can't you drop the child nodes entirely and do your pwm v
-> tach/counter decision based on whether or not there is a #pwm-cells
-> property in the node?
-
-Agreed. Will follow your suggestion in v7.
-
-I think the boards can use /delete-property/ to make that choice, since
-there are only two functions now.
-
-For the future: when we add more functions (say an A/B phase counter or
-IR transmit), would a "rockchip,pwm-mode" property selecting the
-function be acceptable, similar to "atmel,usart-mode" in
-drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
-drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
-function driver based on the mode?
-
-Best regards,
-Damon
-
-> 
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +  - "#address-cells"
->> +  - "#size-cells"
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            #address-cells = <0>;
->> +            #size-cells = <0>;
->> +
->> +            pwm {
->> +                compatible = "rockchip,rk3576-pwm-output";
->> +                #pwm-cells = <3>;
->> +            };
->> +
->> +            capture {
->> +                compatible = "rockchip,rk3576-pwm-capture";
->> +                status = "disabled";
->> +            };
->> +        };
->> +    };
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 84cb98ef4c49..e98092b8eafe 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
->>   F:	drivers/media/platform/rockchip/rkisp1
->>   F:	include/uapi/linux/rkisp1-config.h
->>   
->> +ROCKCHIP PWM
->> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> +M:	Damon Ding <damon.ding@rock-chips.com>
->> +L:	linux-rockchip@lists.infradead.org
->> +L:	linux-pwm@vger.kernel.org
->> +L:	linux-iio@vger.kernel.org
->> +S:	Maintained
->> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> +F:	drivers/counter/rockchip-pwm-capture.c
->> +F:	drivers/mfd/rockchip-pwm-v4.c
->> +F:	drivers/pwm/pwm-rockchip.c
->> +F:	include/linux/mfd/rockchip-pwm-v4.h
->> +
->>   ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
->>   M:	Daniel Golle <daniel@makrotopia.org>
->>   M:	Aurelien Jarno <aurelien@aurel32.net>
->> -- 
->> 2.34.1
->>
->>
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+SGkgVXdlLAoKT24gMTIvOC8yMDI2IDEyOjA5IEFNLCBVd2UgS2xlaW5lLUvDtm5pZyB3cm90ZToK
+PiBIZWxsbywKPiAKPiBPbiBNb24sIERlYyAwNywgMjAyNiBhdCAwODozMDoyNVBNICswODAwLCBE
+YW1vbiBEaW5nIHdyb3RlOgo+PiArI2luY2x1ZGUgPGxpbnV4L2Nsay5oPgo+PiArI2luY2x1ZGUg
+PGxpbnV4L2NvdW50ZXIuaD4KPj4gKyNpbmNsdWRlIDxsaW51eC9pbnRlcnJ1cHQuaD4KPj4gKyNp
+bmNsdWRlIDxsaW51eC9tZmQvcm9ja2NoaXAtcHdtLXY0Lmg+Cj4+ICsjaW5jbHVkZSA8bGludXgv
+bW9kX2RldmljZXRhYmxlLmg+Cj4+ICsjaW5jbHVkZSA8bGludXgvb2YuaD4KPj4gKyNpbmNsdWRl
+IDxsaW51eC9wbGF0Zm9ybV9kZXZpY2UuaD4KPiAKPiA8bGludXgvcGxhdGZvcm1fZGV2aWNlLmg+
+IGFscmVhZHkgcHJvdmlkZXMgb2ZfZGV2aWNlX2lkLCBzbwo+IHBsZWFzZSBkb24ndCBpbmNsdWRl
+IDxsaW51eC9tb2RfZGV2aWNldGFibGUuaD4uCj4gCj4+ICsjaW5jbHVkZSA8bGludXgvcmVnbWFw
+Lmg+Cj4+IFsuLi5dCj4+ICsKPj4gK3N0YXRpYyBjb25zdCBzdHJ1Y3Qgb2ZfZGV2aWNlX2lkIHJv
+Y2tjaGlwX3B3bV9jYXB0dXJlX29mX21hdGNoW10gPSB7Cj4+ICsJeyAuY29tcGF0aWJsZSA9ICJy
+b2NrY2hpcCxyazM1NzYtcHdtLWNhcHR1cmUiIH0sCj4+ICsJeyAvKiBzZW50aW5lbCAqLyB9LAo+
+IAo+IFBsZWFzZSBkcm9wIHRoZSB0cmFpbGluZyAsIGFmdGVyIHRoZSBsaXN0IHRlcm1pbmF0b3IK
+PiAKPj4gK307Cj4+ICtNT0RVTEVfREVWSUNFX1RBQkxFKG9mLCByb2NrY2hpcF9wd21fY2FwdHVy
+ZV9vZl9tYXRjaCk7CgoKV2lsbCBmaXggaW4gdjcuCgpCZXN0IHJlZ2FyZHMsCkRhbW9uCgoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2No
+aXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDov
+L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
