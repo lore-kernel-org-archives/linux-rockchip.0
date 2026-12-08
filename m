@@ -2,85 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B20606A33B
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 14:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5135606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 14:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jwbRbxiL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4Wm32gJ+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8FZ0kpB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XgU9K2rEBrDm0Re9N1BblXSeZxWGIZQzt84APfoUJcs=; b=jwbRbxiLZiCelf9CGAZBd7Qu95
-	DUgbPGDE2ahKI3UCSeNYEZsN3AQwEGhIY47X/oR79bpBbkFAhUSbbY0WM9b5q4I9GljmUvkZHAvAR
-	vza8qcnV8PosK/1uA6fcnw6ASrpAppj40GpV4t7e2Gqor8v9JpMKwfQ4Xg4cS9K9RmbRPjUfFX5bk
-	gUDAii3VCW6C56wLz9QkoRICkipbQxtc67VuaWnZQSvfnuaPfIT6JLOF+r3UmnbmpIJoJFfgxKeKd
-	qAyYlIeHK1UnLB3bzf82omD8IQcxLPypQZi0fFNqPigSYXWVqXeNrzZ41kUfTQK4NGiVLTtP02YV6
-	80o6XkIQ==;
+	bh=n/atDkgo2ptsMExY6ruKWDCYlOiSDOROmUL9xKXELYQ=; b=4Wm32gJ+0ltj/6ZL7rr1lz61rZ
+	1oAKDVRJBfPHKpvgqPt26h44wYyul+O52ulyHQFDCWjFW2/EiSOOQ6p1e2NSzDlo/8M1EaV4mCLii
+	GzppIi+KPCFV7AzeYDEoenXNtO+XUraZ2vjsaav1g049oo7YRNRnKDuwLes/Umzb+KSdpn8B48Sg8
+	DNmdwo3lPyFDr2EEzZUcOKBWcKglzdsR0v0pp4avz0McKjgBrZK9d1EkO5dRbI5zFMAZRjDPr2cTR
+	1HEqfarla+7K0SiAWM94U08MS/XN0OfWKtPyKg/1Q/iS28vWW8UJU1V1rVME9v9Zh//QSwGEAc2pE
+	RxpoeItg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawK4-00000009Fbx-3Tr4;
-	Tue, 08 Dec 2026 14:37:40 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xawKn-00000009Fnn-2SG0;
+	Tue, 08 Dec 2026 14:38:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawK1-00000009FbN-1lH6;
-	Tue, 08 Dec 2026 14:37:39 +0000
+	id 1xawKf-00000009Flj-2iVp;
+	Tue, 08 Dec 2026 14:38:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5B3443480;
-	Tue,  8 Dec 2026 14:37:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A141F0092B;
-	Tue,  8 Dec 2026 14:37:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D64C41783;
+	Tue,  8 Dec 2026 14:38:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435E71F0092B;
+	Tue,  8 Dec 2026 14:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740656;
-	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
-	h=From:To:Cc:Subject:Date;
-	b=kDF9hqGbsPoYW63+Mdj7pAFspC7TC3kimyeJpAkE75JIQsf0AdbarBYxmf4+ZCrcH
-	 ObXTtHPsflbw5j7CO/XVAc9DhCm/yBLT7Gcpz8LgdDBvybEMTtXKMzEtREVJi5oGdG
-	 sPt7H+TktQSPe53XuaFrZYYtuieH2gxLyYskFxCoLXpwqM+05WLS3TqPP+lj2n31Kb
-	 59uZaVUbhZpSKNnXKl+9Hwx6Ms3mHeg0j+N29yIw8NY7tZ1WlOkmDuQPc1AfTgHc3M
-	 fH/8HLCl7pvC8v58dCVBVnCE5ZvC8CA1WmJVvtxf+70FhNvV4gL1hXKQVMgHIozA8V
-	 cy5B+n6+AbrlQ==
+	s=k20260515; t=1796740696;
+	bh=KqM7NaMk1k04yagOwZaS/wx7vSLkXgNUPox3aqdG65M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=N8FZ0kpByPhSoLRoWlSQSJzoDETCSac4b994gc5C/Nuf70kuKJ3yHiFeeMdoLLt+H
+	 kL6NKQE/getwDHpwPyiv1ChRjTg3Cd1ljUMr54oZrSFrhBMjME3478ESJTN8eyW+zW
+	 soOeiF6fhO+LDVmML2+5X6dU8maJCKGJU8+G2L7QSUsLBJ6sDaWEbg5Lt4CrsDXwyK
+	 S1a8UXPVS95A3f1EBvodBi6Bfz4Kv0cokgzgH/F6MaY5Fs8HMdLvodrYI94kkx0PZt
+	 NZILifQvut1BFc3XfMXMsi0E2d4HQini1wDZkKIQp4ZRMxyPSTWgccsdbJrESkidB7
+	 bFaFfuTWs08Uw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
-	"Software, Inc" <source@mvista.com>,
-	Alex Marginean <alexandru.marginean@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Breathitt Gray <vilhelm.gray@gmail.com>,
-	Grygorii Strashko <grygorii.strashko@ti.com>,
-	Jan Kotas <jank@cadence.com>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	Keerthy <j-keerthy@ti.com>,
-	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Mary Strodl <mstrodl@csh.rit.edu>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Michael Walle <michael@walle.cc>,
-	Mika Westerberg <westeri@kernel.org>,
-	Peter Korsgaard <jacmet@sunsite.dk>,
-	Rosen Penev <rosenp@gmail.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Song Hui <hui.song_1@nxp.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	William Breathitt Gray <wbg@kernel.org>
-Subject: [PATCH v2 0/9] gpio: Fix 9 critical and high bugs across GPIO drivers and gpiolib
-Date: Tue,  8 Dec 2026 14:36:20 +0000
-Message-ID: <20261208143729.732005-1-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v2 4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+Date: Tue,  8 Dec 2026 14:36:24 +0000
+Message-ID: <20261208143729.732005-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
+References: <20261208143729.732005-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -95,82 +74,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
+fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
+directly when the parent pinctrl node or device cannot be found,
+skipping the fail label that calls gpiochip_remove().
+
+Jump to the fail label on both error paths so the GPIO chip is properly
+unregistered on probe failure.
+
+Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
+Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto next-20261207
- - Drop gpio-regmap patch (duplicate of Michael Walle's earlier submission)
- - Rewrite gpiolib: acpi fix using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
- - Rework gpio: mvebu chained IRQ teardown and drop Stable tag per Andrew Lunn
- - Rework gpio: mpc8xxx to mask GPIO_IMR and guard mpc8xxx_irq_unmask() before free_irq()
- - Collect Acked-by tag from William Breathitt Gray
+ - Rebase onto next-20261207 (no functional change)
 
-Cc: "Software, Inc" <source@mvista.com>
-Cc: Alex Marginean <alexandru.marginean@nxp.com>
-Cc: Andrew Lunn <andrew@lunn.ch>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Asmaa Mnebhi <asmaa@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Breathitt Gray <vilhelm.gray@gmail.com>
-Cc: Grygorii Strashko <grygorii.strashko@ti.com>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Jan Kotas <jank@cadence.com>
-Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
-Cc: Jason Cooper <jason@lakedaemon.net>
-Cc: Jianqun Xu <jay.xu@rock-chips.com>
-Cc: Keerthy <j-keerthy@ti.com>
-Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-acpi@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-gpio@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: Mary Strodl <mstrodl@csh.rit.edu>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
-Cc: Michael Walle <michael@walle.cc>
-Cc: Mika Westerberg <westeri@kernel.org>
-Cc: Peter Korsgaard <jacmet@sunsite.dk>
-Cc: Rosen Penev <rosenp@gmail.com>
-Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-Cc: Song Hui <hui.song_1@nxp.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-Cc: William Breathitt Gray <wbg@kernel.org>
+ drivers/gpio/gpio-rockchip.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Lee Jones (9):
-  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
-    davinci_gpio_probe()
-  gpiolib: acpi: Hold gpio_device reference in
-    acpi_dev_gpio_irq_wake_get_by()
-  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
-  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-  gpiolib: Avoid undersized array bitmap in set fastpath
-  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
-    dereference
-  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
-    free_irq()
-  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
-  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
-
- drivers/gpio/gpio-davinci.c      |   6 +-
- drivers/gpio/gpio-mlxbf2.c       |  14 ++--
- drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
- drivers/gpio/gpio-mpsse.c        |  12 ++--
- drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
- drivers/gpio/gpio-pcie-idio-24.c |   2 +-
- drivers/gpio/gpio-rockchip.c     |  12 ++--
- drivers/gpio/gpiolib-acpi-core.c |  15 +++--
- drivers/gpio/gpiolib.c           |   5 +-
- drivers/gpio/gpiolib.h           |   2 +
- 10 files changed, 147 insertions(+), 83 deletions(-)
-
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index 25e46f5af8bb..1502661ad162 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
+ 		struct device_node *pctlnp = of_get_parent(bank->of_node);
+ 		struct pinctrl_dev *pctldev = NULL;
+ 
+-		if (!pctlnp)
+-			return -ENODATA;
++		if (!pctlnp) {
++			ret = -ENODATA;
++			goto fail;
++		}
+ 
+ 		pctldev = of_pinctrl_get(pctlnp);
+ 		of_node_put(pctlnp);
+-		if (!pctldev)
+-			return -ENODEV;
++		if (!pctldev) {
++			ret = -ENODEV;
++			goto fail;
++		}
+ 
+ 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
+ 					     bank->pin_base, bank->nr_pins);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
