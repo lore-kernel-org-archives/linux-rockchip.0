@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74779606A684
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DE7606A32D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=utlPkQEa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk/r9ux5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tFTe6nXO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AVEOvkUn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LtRop/S9V43eJCEBqTshrrylzLn53hyY6VyHVgioVW8=; b=utlPkQEaKOtp95RzNU6sHeRQ2S
-	5csJ2/FSn/WDwxzQnG+vVr7rJO5UZ8F5VMhBblySOCux4gZgjILc39iU5xu4lHy3tmNEWTGo60m8C
-	8HklbB5ODR/DXxCkWglbVbeLs2brF/DLcgoJUPdfV30X2fsuLXW7XM+PnZe1dfWz59DoCk2wNQrRQ
-	H7p+ALyvToYFLe5fUpOKC5UU3Etm9jWVAqsTfyGh5eNS1DXfBi90allixHm6Hr4d/yVtxpkTACzIH
-	c8lLKbIhcQCpq2IONDcNZTp7LqxwldxfbAsOjHPYrIqMnqiOGLC9WOy5k+Q6phYUMsYU0JZRdveEB
-	M2HjWo9A==;
+	bh=jo6q9nXcuoZZv9JMoFZAPEr6SaYPuUJIu3ZxXovkcRM=; b=tFTe6nXOCA+h+M3/HbzMJuUJit
+	TfDmQsTGEc18TVT6FA6OUZ9avos/ioTzahVw14NhSUzr9O7xNECWrNZ0mUYtlB5TnCTVoiy6KgMvl
+	EUJHf8JVpB2ohfAe5AWkIyshnh1PbLoNHVOSz18V7AHQiiec+3uyQ/UjMoYcCvjaGPT5Pii3PX3cD
+	1dQAajse7tr4eByXS5RNiIqQHdTj6db19N8HQlBNhPBG0Xd3/lteSR0mWzKioyKvLMkXlPSiULyi7
+	MNNH7ynZ30OlKTq3Tn36oF8znX+v9fvofAD+h0a78mi8gmxdkU+Z/X3EBYJvybBGvZuE05jyzKPPZ
+	K1IOLD3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayY6-00000009kSg-3Wby;
-	Tue, 08 Dec 2026 17:00:18 +0000
-Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
+	id 1xayYA-00000009kWS-1H4m;
+	Tue, 08 Dec 2026 17:00:22 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayXk-00000009k6C-0XlI
+	id 1xayXm-00000009k7h-0rs5
 	for linux-rockchip@lists.infradead.org;
 	Tue, 08 Dec 2026 17:00:00 +0000
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38747f42472so7411030eec.0
-        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 08:59:55 -0800 (PST)
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-15ea896ddc8so6231869c88.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 08:59:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749195; x=1797353995; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796749197; x=1797353997; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XHZ7+dCsj6hE+VBfFed5eOhJaJyUAohJ8BMyY7zhi2I=;
-        b=Xk/r9ux5qflsiUtP1AK74YtIN7AmCXBDjW7AA+Z3AVcjA3LQ6bBptCBrEZ47io7Scl
-         z9EYnrfdIQ8JLxBLHGDeGmEi0IIn1ije4+cL42DFIKeHPZJL/aFlVH9f/lTBISWu+oq1
-         D0qufIzT95vHt9IK6Xc/zdjzw2Hop/FsnwDVV8/NqvfyoDQvymjq1JOxLvxWdBGNktqp
-         jX83aDYE3HOdwrUVXT7oW6j9grLHfsMjwIMpuLpBBzRhTF+T4hS+xIycQIJML5l+t5O8
-         +2Uy9KbFoow+9tcSya/7Lgq1eGSj2aWzPEKEegVJiq8DHJwpKElFMWdFK+m9nN0TC1dE
-         AyZw==
+        bh=CBlXNYrX4I94SMmWJ1cUTijbGZMbJ/6AQaNvkaDY0wg=;
+        b=AVEOvkUnUmp/jF88LV7QdBH5PSfKcvp52ECOrpEFn8HqlDZQmh4VOhszhIfRvuk2bM
+         bNYiYhj5BBZdpd6zqFcPHLY+6y4yUcC1KBSPwg3mcHpEV+VReA4PslPlQNJiCHCzvCcO
+         mh2XH2UvLN0ROEVLtr//TVEkvaMbxnVkyn5Ht+og7Q46wAqewmExM1jtsXhQYrZ95HZ4
+         05ap74xTpePKqljc5pHSP90QjGL7UTMAbbYGSbDPc1EA3Rzuw98mawrPbXjoE097Nd1i
+         SJaIy4EtI5J8gyGp8920cPc28XnpiaJybWFNJU1VeIZSNt9Q/QDvngJ5/nchVKJ7AabV
+         YQwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749195; x=1797353995;
+        d=1e100.net; s=20260707; t=1796749197; x=1797353997;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XHZ7+dCsj6hE+VBfFed5eOhJaJyUAohJ8BMyY7zhi2I=;
-        b=hVEqDQlIgvZjduTCTYxlY+VB2TWIdtzBKHkrA81j+os5RTu8jKrRd9SyYsMPdK231k
-         O3+fiuSjdbOlm9Pf7NLREDcTpaA8nJuPpf4vszJBHhkLR/8fVNKPn8jIBwPcacm7osj1
-         QLXESKixUa4nmnqynfx0Ow+2dgnqEigx9qS4TkJLE7HwWstdODxw7c3e/2LdGHLPxFA8
-         UAGsOm35JVUyVwAgXAReJa1D2XzuPBGgaQbgsPcUEpkKqVJT1f/aAdzERWzktfCt3mMS
-         uLxtHePinAQWaiDAX2pOTxcm+77I3kozSJqSfMCo95pEKnDmNIFCQRgzIZUi3eldtomN
-         7bNA==
-X-Forwarded-Encrypted: i=1; AL+hErExFMW3S4hFgr/yKt3VTWJfjdp9l8HYucKkfALmz4qI0j7tDaErNlHE+3R0ECsK2WvmGHDrg/O2f0sGq3EjEQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGpsWZFVrOS8r+BREcL5wdw/oK0Z6IfWCGPy2UMpi7edxl0LVyO
-	yPH3Hn18IYVBIdY4KSnp/jf9xHxEfrFMDVDMdVsq2kFDzr2utnQIk3j1
-X-Gm-Gg: AZFdTZe9kx6c4dF2UfugrmiFq/uha/dwhHKakJCNGpRAU7DvByJMxF9lfzxPd+lz1lR
-	kGxHHqzCfF1ZIFXAGwaDI1AuCyUb91K0fahDBA8+uCC3VRu5218leZ4Fm2h/eeKwAD2o6OsXMsm
-	w72/jrnAHeEOf24LG5sVnpLM1ktH6uvytO74+AUfL9Q07sNJXKckbtqPUl8jHgv4SeeqdH1DjVi
-	vpBMBJvbMYRDfhoR260HsEvSSc3f1+aZz1/wO8F8/LjeHCtN4h2/iaeS9XpuVj2N8NBixKgkM0Q
-	L66keRxmcGd8cUHEE3SWMIpPdh1v2DAnOn9gcJbRGW554tq4wwqSI+yioyn4Nm6ev7zcs65uolr
-	gLf620hINt5DAYNWzb983XzbKFgSF28Lc45JFBf9m5lkCv3pHWfVEM7T3pmc8r4xhiLCwqyEI7U
-	9TETfBFu6V47ICAmQH5kq879/RFKdpE/hnmYE4Chsm4V/zItiZtpsm2jF8Dh+EOVxhhkHR7uuyc
-	OVwchMT1PsNa9ZNLpVESXAd0kNUK79WBIQW+Dimqc1auQkc2QjymmMBuHTjanuj6sEEXaHIc0Oc
-	9ULAdrlK/KJsF8EfhFjxtxRJ//7G96tigBGhwHaqzgZIxDkbxhEfQEP9Dvq8iDQf0CxTuX3fQso
-	=
-X-Received: by 2002:a05:7301:2508:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-389bc22a3f9mr131174eec.1.1796749194767;
-        Tue, 08 Dec 2026 08:59:54 -0800 (PST)
+        bh=CBlXNYrX4I94SMmWJ1cUTijbGZMbJ/6AQaNvkaDY0wg=;
+        b=NB8c14hh1KfuneiEQUi95bTsbG1KgahHqE5VcgP7fN8WQiV52B9irBFFIi9OFDnUx1
+         ACWypmgP7XzOBNYIrHk/as8YOneMFASd/qNGEL9K8JEP7M+NE2plK1jiJnC/2iar+s/s
+         LU80cphPerE8uZKddWTbkKvpLmQslfZrExc0A0TKleEnPLBrxzwk0MCwfUIUjEoMdOGC
+         z+dmQ4EowtC5FW7sXrH08lmAAwiyA0PTmHoE4v8nUbJt4PstKQUI/WgoV21Sefb2i5Sf
+         fEQ3B0aSmbNtTycNn0XdKkB+e5x44WaAMvEws220NknqYWo25XudLWShf5tPCtTOGGuG
+         5XzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEYSEuPMfdRAxslCYaki5+IjGUcbJp8UeXnJ99p7zVw2bYJ1q18kUFeU9o4W2ye56Sd9HpEFnkBxBm+jPPl9g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEnrGDy3ESn43h7oSNPPvx5cgsBwOkunNbI14qOgiCuS8IMhP3o
+	nQKxiIP+wWsrjEXNqkQpfNL27E4Ft5hHnGDtYW8SKI7WUtdf4MDSEaM8
+X-Gm-Gg: AZFdTZcoA36y4gymT+ecgA+u930iDvGEds2hZk7xTeW6+m7hMyhaB63hy2SaRnSROI8
+	ek0V/fiqRlyRppe5fynAj6UGPDXAvM9fGZo37H6eL7Iz3iLO+g5ZNeMkVKog5fZGA3naapaFJJP
+	ZJi2JEOuNsPe63F7t5jcwuHpX3LavyJl1BMpvaJACO95A2NLBL/SDjAjIXQd62K599PR3Vw2EmY
+	FOuKUJvGLoP+Z9F1m32rTkER9pXIWowMUVX8aUP+25Ay0jUrGHti88yszKG6fSIb/VQi38RolK8
+	R8mItyFfHzRjIXdkhYyJgMr0KaDKVJ78NYEG10G/qIplPVLAs1jD/1hVb/mOm2XBsodoEbP5K1Y
+	xzXgjksuJ3ZlWThyrHvdz5fDZzeM6KSJigV+F/1niLKOXE4uB1JNNl1o42DYUbzXV7L1sUuX+0H
+	+dLjB0XPQvyR1AMgMAcK23AO4MowpdPUalx9X9GZg0X9hQGwquGrT+hWGffRt2f3WJQQcyvc0W4
+	YTOFN8eiRWI58rEx6xV1lNOdojm0O/URfk60HfFzA2ea2kZk4we+OSJYL/eDd7eNo5tFjr/7kqn
+	CEQiCpiEpYDIQaScaaPshWP8arvWxMyIBhX275rRRJ6Wa6iiAKj2sjn4Ead6wndyunC1z/Sd49L
+	kNI+fZpxdmb8PAg2hP6L+
+X-Received: by 2002:a05:693c:20ce:10b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-389bc5c857amr69323eec.30.1796749196953;
+        Tue, 08 Dec 2026 08:59:56 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm51987381eec.6.2026.12.08.08.59.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:54 -0800 (PST)
+        Tue, 08 Dec 2026 08:59:56 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>
 Cc: Rob Herring <robh@kernel.org>,
@@ -87,17 +87,17 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/4] ARM: dts: rockchip: Add support for RV1106 and RV1103
-Date: Tue,  8 Dec 2026 16:59:46 +0000
-Message-ID: <20261208165948.1280063-3-weihong.guan@gmail.com>
+Subject: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Tue,  8 Dec 2026 16:59:48 +0000
+Message-ID: <20261208165948.1280063-5-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208165948.1280063-1-weihong.guan@gmail.com>
 References: <20261208165948.1280063-1-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_085956_244633_ADE55EB2 
-X-CRM114-Status: GOOD (  20.54  )
+X-CRM114-CacheID: sfid-20261208_085958_325810_632054D7 
+X-CRM114-Status: GOOD (  15.69  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,1832 +111,138 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Simon Glass <sjg@chromium.org>
 
-Add the devicetree files for the Rockchip RV1106, a Cortex-A7 SoC
-aimed at IP cameras, and its RV1103 package variant, which has fewer
-pins and no GPIO2 bank. The pinctrl data comes from the vendor kernel in
-the Luckfox Pico  SDK [1] at commit 824b817f8 (a Linux 5.10.160 kernel
-tree).
-
-[1] https://github.com/LuckfoxTECH/luckfox-pico
+Add the devicetree for the Luckfox Pico Mini B, a small board using
+the Rockchip RV1103 with 64MB of in-package DDR2, a 128MB Winbond SPI
+NAND and a microSD slot. The console is on UART2.
 
 Signed-off-by: Simon Glass <sjg@chromium.org>
 Assisted-by: Claude:claude-opus-5.5
 Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 ---
 Changes in v4:
-- List all four arch timer PPIs, as the other Cortex-A7 Rockchip SoCs
-  do: with only 13 and 14 a 32-bit kernel outside hyp mode takes the
-  physical counter as its clocksource, while the vDSO reads the
-  virtual one
-- Limit each GPIO bank's gpio-ranges to the pins that exist (Jonas)
-- Name the GRFs that the syscon node groups, in a comment (Jonas)
-- Add default pinctrl to the eMMC, SD and SFC nodes (Jonas)
-- Use the GIC's first reg address as its unit address
-- Drop rockchip,rk3588-saradc from the SARADC compatible: the binding
-  takes rockchip,rv1106-saradc alone (dtbs_check)
-- Drop Vladislav's Tested-by, as the patch changed
+- Drop the SD card and SFC pinctrl, now the dtsi's defaults
 
-Changes in v3:
-- Use the per-bank IOC compatibles
+ arch/arm/boot/dts/rockchip/Makefile           |  1 +
+ .../rockchip/rv1103-luckfox-pico-mini-b.dts   | 89 +++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
 
-Changes in v2:
-- Take the MMC drive and sample phase clocks from the CRU and drop the
-  grf-cru node
-- Give each GPIO bank a syscon for its own IOC block, referenced by a
-  rockchip,grf phandle in the bank node
-- Add gpio aliases, which the pin controller and gpio drivers use to
-  identify the bank; the rv1103 removes the gpio2 alias
-
- arch/arm/boot/dts/rockchip/rv1103.dtsi        |   16 +
- .../arm/boot/dts/rockchip/rv1106-pinctrl.dtsi | 1398 +++++++++++++++++
- arch/arm/boot/dts/rockchip/rv1106.dtsi        |  339 ++++
- 3 files changed, 1753 insertions(+)
- create mode 100644 arch/arm/boot/dts/rockchip/rv1103.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rv1106.dtsi
-
-diff --git a/arch/arm/boot/dts/rockchip/rv1103.dtsi b/arch/arm/boot/dts/rockchip/rv1103.dtsi
+diff --git a/arch/arm/boot/dts/rockchip/Makefile b/arch/arm/boot/dts/rockchip/Makefile
+index e9f9e0ac3..f1cd927e6 100644
+--- a/arch/arm/boot/dts/rockchip/Makefile
++++ b/arch/arm/boot/dts/rockchip/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += \
++	rv1103-luckfox-pico-mini-b.dtb \
+ 	rv1103b-omega4-evb.dtb \
+ 	rv1108-elgin-r1.dtb \
+ 	rv1108-evb.dtb \
+diff --git a/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
 new file mode 100644
-index 000000000..025fde5bf
+index 000000000..9f377d865
 --- /dev/null
-+++ b/arch/arm/boot/dts/rockchip/rv1103.dtsi
-@@ -0,0 +1,16 @@
++++ b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-b.dts
+@@ -0,0 +1,89 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ * Copyright (c) 2023 Luckfox Electronics Co., Ltd
 + */
 +
-+#include "rv1106.dtsi"
++/dts-v1/;
++
++#include "rv1103.dtsi"
 +
 +/ {
-+	compatible = "rockchip,rv1103";
++	model = "Luckfox Pico Mini B";
++	compatible = "luckfox,pico-mini-b", "rockchip,rv1103";
 +
 +	aliases {
-+		/delete-property/ gpio2;
++		mmc0 = &sdmmc;
++		serial2 = &uart2;
++	};
++
++	chosen {
++		stdout-path = "serial2:115200n8";
++	};
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x00000000 0x04000000>;
 +	};
 +};
 +
-+/delete-node/ &gpio2;
-diff --git a/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi b/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
-new file mode 100644
-index 000000000..289634f5a
---- /dev/null
-+++ b/arch/arm/boot/dts/rockchip/rv1106-pinctrl.dtsi
-@@ -0,0 +1,1398 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
-+ */
-+
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <arm64/rockchip/rockchip-pinconf.dtsi>
-+
-+/*
-+ * This file is auto generated by pin2dts tool, please keep these code
-+ * by adding changes at end of this file.
-+ */
-+&pinctrl {
-+	adc {
-+		/omit-if-no-ref/
-+		adc_pins: adc-pins {
-+			rockchip,pins =
-+				/* adc_in0 */
-+				<4 RK_PC0 1 &pcfg_pull_none>,
-+				/* adc_in1 */
-+				<4 RK_PC1 1 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	avs {
-+		/omit-if-no-ref/
-+		avs_pins: avs-pins {
-+			rockchip,pins =
-+				/* avs_arm */
-+				<1 RK_PA2 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	clk {
-+		/omit-if-no-ref/
-+		clk_32k: clk-32k {
-+			rockchip,pins =
-+				/* clk_32k */
-+				<0 RK_PA0 2 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		clk_refout: clk-refout {
-+			rockchip,pins =
-+				/* clk_refout */
-+				<0 RK_PA0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	dsmaudio {
-+		/omit-if-no-ref/
-+		dsmaudio_pins: dsmaudio-pins {
-+			rockchip,pins =
-+				/* dsmaudio_n */
-+				<1 RK_PD3 7 &pcfg_pull_none>,
-+				/* dsmaudio_p */
-+				<1 RK_PD2 7 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	emmc {
-+		/omit-if-no-ref/
-+		emmc_bus8: emmc-bus8 {
-+			rockchip,pins =
-+				/* emmc_d0 */
-+				<4 RK_PA4 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d1 */
-+				<4 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d2 */
-+				<4 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d3 */
-+				<4 RK_PA6 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d4 */
-+				<4 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d5 */
-+				<4 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d6 */
-+				<4 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d7 */
-+				<4 RK_PA0 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		emmc_clk: emmc-clk {
-+			rockchip,pins =
-+				/* emmc_clk */
-+				<4 RK_PB1 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		emmc_cmd: emmc-cmd {
-+			rockchip,pins =
-+				/* emmc_cmd */
-+				<4 RK_PB0 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+	};
-+
-+	flash {
-+		/omit-if-no-ref/
-+		flash_pins: flash-pins {
-+			rockchip,pins =
-+				/* flash_trig_out */
-+				<2 RK_PA6 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	fspi {
-+		/omit-if-no-ref/
-+		fspi_pins: fspi-pins {
-+			rockchip,pins =
-+				/* fspi_clk */
-+				<4 RK_PB1 2 &pcfg_pull_up_drv_level_2>,
-+				/* fspi_d0 */
-+				<4 RK_PA4 2 &pcfg_pull_none>,
-+				/* fspi_d1 */
-+				<4 RK_PA3 2 &pcfg_pull_none>,
-+				/* fspi_d2 */
-+				<4 RK_PA2 2 &pcfg_pull_none>,
-+				/* fspi_d3 */
-+				<4 RK_PA6 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		fspi_cs0: fspi-cs0 {
-+			rockchip,pins =
-+				/* fspi_cs0n */
-+				<4 RK_PB0 2 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	hpmcu {
-+		/omit-if-no-ref/
-+		hpmcum0_pins: hpmcum0-pins {
-+			rockchip,pins =
-+				/* hpmcu_jtag_tck_m0 */
-+				<1 RK_PB2 3 &pcfg_pull_none>,
-+				/* hpmcu_jtag_tms_m0 */
-+				<1 RK_PB3 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		hpmcum1_pins: hpmcum1-pins {
-+			rockchip,pins =
-+				/* hpmcu_jtag_tck_m1 */
-+				<3 RK_PA7 4 &pcfg_pull_none>,
-+				/* hpmcu_jtag_tms_m1 */
-+				<3 RK_PA6 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	i2c0 {
-+		/omit-if-no-ref/
-+		i2c0m0_xfer: i2c0m0-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m0 */
-+				<1 RK_PA3 2 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m0 */
-+				<1 RK_PA4 2 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c0m1_xfer: i2c0m1-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m1 */
-+				<4 RK_PA1 4 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m1 */
-+				<4 RK_PA0 4 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c0m2_xfer: i2c0m2-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m2 */
-+				<3 RK_PA4 3 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m2 */
-+				<3 RK_PA5 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c1 {
-+		/omit-if-no-ref/
-+		i2c1m0_xfer: i2c1m0-xfer {
-+			rockchip,pins =
-+				/* i2c1_scl_m0 */
-+				<0 RK_PA5 1 &pcfg_pull_none_smt>,
-+				/* i2c1_sda_m0 */
-+				<0 RK_PA6 1 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c1m1_xfer: i2c1m1-xfer {
-+			rockchip,pins =
-+				/* i2c1_scl_m1 */
-+				<2 RK_PB0 2 &pcfg_pull_none_smt>,
-+				/* i2c1_sda_m1 */
-+				<2 RK_PB1 2 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c2 {
-+		/omit-if-no-ref/
-+		i2c2m0_xfer: i2c2m0-xfer {
-+			rockchip,pins =
-+				/* i2c2_scl_m0 */
-+				<1 RK_PA0 2 &pcfg_pull_none_smt>,
-+				/* i2c2_sda_m0 */
-+				<1 RK_PA1 2 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c2m1_xfer: i2c2m1-xfer {
-+			rockchip,pins =
-+				/* i2c2_scl_m1 */
-+				<4 RK_PA7 4 &pcfg_pull_none_smt>,
-+				/* i2c2_sda_m1 */
-+				<4 RK_PA5 4 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c3 {
-+		/omit-if-no-ref/
-+		i2c3m0_xfer: i2c3m0-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m0 */
-+				<2 RK_PA6 5 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m0 */
-+				<2 RK_PA7 5 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c3m1_xfer: i2c3m1-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m1 */
-+				<1 RK_PD3 3 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m1 */
-+				<1 RK_PD2 3 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c3m2_xfer: i2c3m2-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m2 */
-+				<3 RK_PD1 3 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m2 */
-+				<3 RK_PD2 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c4 {
-+		/omit-if-no-ref/
-+		i2c4m0_xfer: i2c4m0-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m0 */
-+				<2 RK_PA1 5 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m0 */
-+				<2 RK_PA0 5 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c4m1_xfer: i2c4m1-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m1 */
-+				<1 RK_PC2 4 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m1 */
-+				<1 RK_PC3 4 &pcfg_pull_none_smt>;
-+		};
-+
-+		/omit-if-no-ref/
-+		i2c4m2_xfer: i2c4m2-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m2 */
-+				<3 RK_PC7 3 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m2 */
-+				<3 RK_PD0 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2s0 {
-+		/omit-if-no-ref/
-+		i2s0_pins: i2s0-pins {
-+			rockchip,pins =
-+				/* i2s0_lrck */
-+				<2 RK_PA1 2 &pcfg_pull_none>,
-+				/* i2s0_mclk */
-+				<2 RK_PA2 2 &pcfg_pull_none>,
-+				/* i2s0_sclk */
-+				<2 RK_PA0 2 &pcfg_pull_none>,
-+				/* i2s0_sdi0 */
-+				<2 RK_PA5 2 &pcfg_pull_none>,
-+				/* i2s0_sdo0 */
-+				<2 RK_PA4 2 &pcfg_pull_none>,
-+				/* i2s0_sdo1_sdi3 */
-+				<2 RK_PA7 2 &pcfg_pull_none>,
-+				/* i2s0_sdo2_sdi2 */
-+				<2 RK_PA6 2 &pcfg_pull_none>,
-+				/* i2s0_sdo3_sdi1 */
-+				<2 RK_PA3 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	lcd {
-+		/omit-if-no-ref/
-+		lcd_pins: lcd-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d8 */
-+				<2 RK_PA0 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d9 */
-+				<2 RK_PA1 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d10 */
-+				<2 RK_PA2 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d11 */
-+				<2 RK_PA3 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d12 */
-+				<2 RK_PA4 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d13 */
-+				<2 RK_PA5 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d14 */
-+				<2 RK_PA6 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d15 */
-+				<2 RK_PA7 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d16 */
-+				<2 RK_PB0 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d17 */
-+				<2 RK_PB1 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_den */
-+				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_hsync */
-+				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_vsync */
-+				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
-+		};
-+	};
-+
-+	lpmcu {
-+		/omit-if-no-ref/
-+		lpmcum0_pins: lpmcum0-pins {
-+			rockchip,pins =
-+				/* lpmcu_jtag_tck_m0 */
-+				<1 RK_PB2 4 &pcfg_pull_none>,
-+				/* lpmcu_jtag_tms_m0 */
-+				<1 RK_PB3 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		lpmcum1_pins: lpmcum1-pins {
-+			rockchip,pins =
-+				/* lpmcu_jtag_tck_m1 */
-+				<3 RK_PA4 4 &pcfg_pull_none>,
-+				/* lpmcu_jtag_tms_m1 */
-+				<3 RK_PA5 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	mipi {
-+		/omit-if-no-ref/
-+		mipi_pins: mipi-pins {
-+			rockchip,pins =
-+				/* mipi_lvds_ck0n */
-+				<3 RK_PC0 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck0p */
-+				<3 RK_PC1 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck1n */
-+				<3 RK_PB2 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck1p */
-+				<3 RK_PB3 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d0n */
-+				<3 RK_PC2 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d0p */
-+				<3 RK_PC3 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d1n */
-+				<3 RK_PB6 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d1p */
-+				<3 RK_PB7 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d2n */
-+				<3 RK_PB4 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d2p */
-+				<3 RK_PB5 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d3n */
-+				<3 RK_PB0 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d3p */
-+				<3 RK_PB1 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmic {
-+		/omit-if-no-ref/
-+		pmicm0_pins: pmicm0-pins {
-+			rockchip,pins =
-+				/* pmic_sleep_m0 */
-+				<0 RK_PA4 1 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pmicm1_pins: pmicm1-pins {
-+			rockchip,pins =
-+				/* pmic_sleep_m1 */
-+				<0 RK_PA3 1 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmu {
-+		/omit-if-no-ref/
-+		pmu_pins: pmu-pins {
-+			rockchip,pins =
-+				/* pmu_debug */
-+				<1 RK_PA1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	prelight {
-+		/omit-if-no-ref/
-+		prelight_pins: prelight-pins {
-+			rockchip,pins =
-+				/* prelight_trig_out */
-+				<2 RK_PA7 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm0 {
-+		/omit-if-no-ref/
-+		pwm0m0_pins: pwm0m0-pins {
-+			rockchip,pins =
-+				/* pwm0_m0 */
-+				<1 RK_PA2 1 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm0m1_pins: pwm0m1-pins {
-+			rockchip,pins =
-+				/* pwm0_m1 */
-+				<1 RK_PD2 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm1 {
-+		/omit-if-no-ref/
-+		pwm1m0_pins: pwm1m0-pins {
-+			rockchip,pins =
-+				/* pwm1_m0 */
-+				<0 RK_PA4 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm1m1_pins: pwm1m1-pins {
-+			rockchip,pins =
-+				/* pwm1_m1 */
-+				<4 RK_PC1 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm1m2_pins: pwm1m2-pins {
-+			rockchip,pins =
-+				/* pwm1_m2 */
-+				<3 RK_PD3 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm2 {
-+		/omit-if-no-ref/
-+		pwm2m0_pins: pwm2m0-pins {
-+			rockchip,pins =
-+				/* pwm2_m0 */
-+				<0 RK_PA1 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm2m1_pins: pwm2m1-pins {
-+			rockchip,pins =
-+				/* pwm2_m1 */
-+				<2 RK_PA6 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm2m2_pins: pwm2m2-pins {
-+			rockchip,pins =
-+				/* pwm2_m2 */
-+				<1 RK_PC0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm3 {
-+		/omit-if-no-ref/
-+		pwm3m0_pins: pwm3m0-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m0 */
-+				<0 RK_PA2 1 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm3m1_pins: pwm3m1-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m1 */
-+				<1 RK_PB0 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm3m2_pins: pwm3m2-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m2 */
-+				<1 RK_PD0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm4 {
-+		/omit-if-no-ref/
-+		pwm4m0_pins: pwm4m0-pins {
-+			rockchip,pins =
-+				/* pwm4_m0 */
-+				<1 RK_PA1 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm4m1_pins: pwm4m1-pins {
-+			rockchip,pins =
-+				/* pwm4_m1 */
-+				<2 RK_PA7 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm4m2_pins: pwm4m2-pins {
-+			rockchip,pins =
-+				/* pwm4_m2 */
-+				<1 RK_PC1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm5 {
-+		/omit-if-no-ref/
-+		pwm5m0_pins: pwm5m0-pins {
-+			rockchip,pins =
-+				/* pwm5_m0 */
-+				<0 RK_PA5 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm5m1_pins: pwm5m1-pins {
-+			rockchip,pins =
-+				/* pwm5_m1 */
-+				<2 RK_PB0 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm5m2_pins: pwm5m2-pins {
-+			rockchip,pins =
-+				/* pwm5_m2 */
-+				<1 RK_PC2 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm6 {
-+		/omit-if-no-ref/
-+		pwm6m0_pins: pwm6m0-pins {
-+			rockchip,pins =
-+				/* pwm6_m0 */
-+				<0 RK_PA6 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm6m1_pins: pwm6m1-pins {
-+			rockchip,pins =
-+				/* pwm6_m1 */
-+				<2 RK_PB1 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm6m2_pins: pwm6m2-pins {
-+			rockchip,pins =
-+				/* pwm6_m2 */
-+				<1 RK_PC3 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm7 {
-+		/omit-if-no-ref/
-+		pwm7m0_pins: pwm7m0-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m0 */
-+				<1 RK_PA0 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm7m1_pins: pwm7m1-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m1 */
-+				<1 RK_PB1 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm7m2_pins: pwm7m2-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m2 */
-+				<3 RK_PC6 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm8 {
-+		/omit-if-no-ref/
-+		pwm8m0_pins: pwm8m0-pins {
-+			rockchip,pins =
-+				/* pwm8_m0 */
-+				<3 RK_PA3 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm8m1_pins: pwm8m1-pins {
-+			rockchip,pins =
-+				/* pwm8_m1 */
-+				<1 RK_PC4 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm9 {
-+		/omit-if-no-ref/
-+		pwm9m0_pins: pwm9m0-pins {
-+			rockchip,pins =
-+				/* pwm9_m0 */
-+				<3 RK_PA2 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm9m1_pins: pwm9m1-pins {
-+			rockchip,pins =
-+				/* pwm9_m1 */
-+				<1 RK_PC5 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm10 {
-+		/omit-if-no-ref/
-+		pwm10m0_pins: pwm10m0-pins {
-+			rockchip,pins =
-+				/* pwm10_m0 */
-+				<3 RK_PA4 5 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm10m1_pins: pwm10m1-pins {
-+			rockchip,pins =
-+				/* pwm10_m1 */
-+				<1 RK_PC6 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm10m2_pins: pwm10m2-pins {
-+			rockchip,pins =
-+				/* pwm10_m2 */
-+				<1 RK_PD1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm11 {
-+		/omit-if-no-ref/
-+		pwm11m0_pins: pwm11m0-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m0 */
-+				<3 RK_PA5 5 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm11m1_pins: pwm11m1-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m1 */
-+				<1 RK_PC7 3 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		pwm11m2_pins: pwm11m2-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m2 */
-+				<1 RK_PD3 5 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	rtc {
-+		/omit-if-no-ref/
-+		rtc_pins: rtc-pins {
-+			rockchip,pins =
-+				/* rtc_clko */
-+				<0 RK_PA0 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	sdmmc0 {
-+		/omit-if-no-ref/
-+		sdmmc0_bus4: sdmmc0-bus4 {
-+			rockchip,pins =
-+				/* sdmmc0_d0 */
-+				<3 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d1 */
-+				<3 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d2 */
-+				<3 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d3 */
-+				<3 RK_PA6 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc0_clk: sdmmc0-clk {
-+			rockchip,pins =
-+				/* sdmmc0_clk */
-+				<3 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc0_cmd: sdmmc0-cmd {
-+			rockchip,pins =
-+				/* sdmmc0_cmd */
-+				<3 RK_PA5 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc0_det: sdmmc0-det {
-+			rockchip,pins =
-+				/* sdmmc0_det */
-+				<3 RK_PA1 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc0_idle_pins: sdmmc0-idle-pins {
-+			rockchip,pins =
-+				<3 RK_PA2 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<3 RK_PA3 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<3 RK_PA5 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<3 RK_PA6 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+	};
-+
-+	sdmmc1 {
-+		/omit-if-no-ref/
-+		sdmmc1m0_bus1: sdmmc1m0-bus1 {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m0 */
-+				<2 RK_PA1 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m0_bus4: sdmmc1m0-bus4 {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m0 */
-+				<2 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d1_m0 */
-+				<2 RK_PA0 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d2_m0 */
-+				<2 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d3_m0 */
-+				<2 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m0_clk: sdmmc1m0-clk {
-+			rockchip,pins =
-+				/* sdmmc1_clk_m0 */
-+				<2 RK_PA2 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m0_cmd: sdmmc1m0-cmd {
-+			rockchip,pins =
-+				/* sdmmc1_cmd_m0 */
-+				<2 RK_PA3 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m0_idle_pins: sdmmc1m0-idle-pins {
-+			rockchip,pins =
-+				<2 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<2 RK_PA1 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<2 RK_PA2 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<2 RK_PA3 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<2 RK_PA4 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<2 RK_PA5 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m1_bus4: sdmmc1m1-bus4 {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m1 */
-+				<1 RK_PC1 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d1_m1 */
-+				<1 RK_PC0 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d2_m1 */
-+				<1 RK_PC5 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d3_m1 */
-+				<1 RK_PC4 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m1_clk: sdmmc1m1-clk {
-+			rockchip,pins =
-+				/* sdmmc1_clk_m1 */
-+				<1 RK_PC2 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m1_cmd: sdmmc1m1-cmd {
-+			rockchip,pins =
-+				/* sdmmc1_cmd_m1 */
-+				<1 RK_PC3 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		sdmmc1m1_idle_pins: sdmmc1m1-idle-pins {
-+			rockchip,pins =
-+				<1 RK_PC0 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<1 RK_PC3 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_down>,
-+				<1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_down>;
-+		};
-+	};
-+
-+	spi0 {
-+		/omit-if-no-ref/
-+		spi0m0_pins: spi0m0-pins {
-+			rockchip,pins =
-+				/* spi0_clk_m0 */
-+				<1 RK_PC1 4 &pcfg_pull_none>,
-+				/* spi0_miso_m0 */
-+				<1 RK_PC3 6 &pcfg_pull_none>,
-+				/* spi0_mosi_m0 */
-+				<1 RK_PC2 6 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		spi0m0_cs0: spi0m0-cs0 {
-+			rockchip,pins =
-+				/* spi0_cs0n_m0 */
-+				<1 RK_PC0 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		spi0m0_cs1: spi0m0-cs1 {
-+			rockchip,pins =
-+				/* spi0_cs1n_m0 */
-+				<1 RK_PD2 5 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	spi1 {
-+		/omit-if-no-ref/
-+		spi1m0_pins: spi1m0-pins {
-+			rockchip,pins =
-+				/* spi1_clk_m0 */
-+				<4 RK_PA7 2 &pcfg_pull_none>,
-+				/* spi1_miso_m0 */
-+				<4 RK_PA0 2 &pcfg_pull_none>,
-+				/* spi1_mosi_m0 */
-+				<4 RK_PA1 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		spi1m0_cs0: spi1m0-cs0 {
-+			rockchip,pins =
-+				/* spi1_cs0n_m0 */
-+				<4 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		spi1m0_cs1: spi1m0-cs1 {
-+			rockchip,pins =
-+				/* spi1_cs1n_m0 */
-+				<1 RK_PB1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	uart0 {
-+		/omit-if-no-ref/
-+		uart0m0_xfer: uart0m0-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m0 */
-+				<0 RK_PA0 1 &pcfg_pull_up>,
-+				/* uart0_tx_m0 */
-+				<0 RK_PA1 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart0m1_xfer: uart0m1-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m1 */
-+				<2 RK_PB0 1 &pcfg_pull_up>,
-+				/* uart0_tx_m1 */
-+				<2 RK_PB1 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart0m1_ctsn: uart0m1-ctsn {
-+			rockchip,pins =
-+				/* uart0m1_ctsn */
-+				<2 RK_PA7 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart0m1_rtsn: uart0m1-rtsn {
-+			rockchip,pins =
-+				/* uart0m1_rtsn */
-+				<2 RK_PA6 1 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart0m2_xfer: uart0m2-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m2 */
-+				<4 RK_PA0 3 &pcfg_pull_up>,
-+				/* uart0_tx_m2 */
-+				<4 RK_PA1 3 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart1 {
-+		/omit-if-no-ref/
-+		uart1m0_xfer: uart1m0-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m0 */
-+				<1 RK_PA4 1 &pcfg_pull_up>,
-+				/* uart1_tx_m0 */
-+				<1 RK_PA3 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart1m0_ctsn: uart1m0-ctsn {
-+			rockchip,pins =
-+				/* uart1m0_ctsn */
-+				<0 RK_PA6 2 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart1m0_rtsn: uart1m0-rtsn {
-+			rockchip,pins =
-+				/* uart1m0_rtsn */
-+				<0 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart1m1_xfer: uart1m1-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m1 */
-+				<2 RK_PA5 4 &pcfg_pull_up>,
-+				/* uart1_tx_m1 */
-+				<2 RK_PA4 4 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart1m1_ctsn: uart1m1-ctsn {
-+			rockchip,pins =
-+				/* uart1m1_ctsn */
-+				<2 RK_PA0 4 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart1m1_rtsn: uart1m1-rtsn {
-+			rockchip,pins =
-+				/* uart1m1_rtsn */
-+				<2 RK_PA1 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart1m2_xfer: uart1m2-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m2 */
-+				<4 RK_PA7 3 &pcfg_pull_up>,
-+				/* uart1_tx_m2 */
-+				<4 RK_PA5 3 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart2 {
-+		/omit-if-no-ref/
-+		uart2m0_xfer: uart2m0-xfer {
-+			rockchip,pins =
-+				/* uart2_rx_m0 */
-+				<3 RK_PA3 2 &pcfg_pull_up>,
-+				/* uart2_tx_m0 */
-+				<3 RK_PA2 2 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart2m1_xfer: uart2m1-xfer {
-+			rockchip,pins =
-+				/* uart2_rx_m1 */
-+				<1 RK_PB3 2 &pcfg_pull_up>,
-+				/* uart2_tx_m1 */
-+				<1 RK_PB2 2 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart3 {
-+		/omit-if-no-ref/
-+		uart3m0_xfer: uart3m0-xfer {
-+			rockchip,pins =
-+				/* uart3_rx_m0 */
-+				<1 RK_PA1 1 &pcfg_pull_up>,
-+				/* uart3_tx_m0 */
-+				<1 RK_PA0 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart3m1_xfer: uart3m1-xfer {
-+			rockchip,pins =
-+				/* uart3_rx_m1 */
-+				<1 RK_PD1 5 &pcfg_pull_up>,
-+				/* uart3_tx_m1 */
-+				<1 RK_PD0 5 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart4 {
-+		/omit-if-no-ref/
-+		uart4m0_xfer: uart4m0-xfer {
-+			rockchip,pins =
-+				/* uart4_rx_m0 */
-+				<1 RK_PB0 1 &pcfg_pull_up>,
-+				/* uart4_tx_m0 */
-+				<1 RK_PB1 1 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart4m1_xfer: uart4m1-xfer {
-+			rockchip,pins =
-+				/* uart4_rx_m1 */
-+				<1 RK_PC4 4 &pcfg_pull_up>,
-+				/* uart4_tx_m1 */
-+				<1 RK_PC5 4 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart4m1_ctsn: uart4m1-ctsn {
-+			rockchip,pins =
-+				/* uart4m1_ctsn */
-+				<1 RK_PC7 4 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart4m1_rtsn: uart4m1-rtsn {
-+			rockchip,pins =
-+				/* uart4m1_rtsn */
-+				<1 RK_PC6 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	uart5 {
-+		/omit-if-no-ref/
-+		uart5m0_xfer: uart5m0-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m0 */
-+				<3 RK_PA7 2 &pcfg_pull_up>,
-+				/* uart5_tx_m0 */
-+				<3 RK_PA6 2 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart5m0_ctsn: uart5m0-ctsn {
-+			rockchip,pins =
-+				/* uart5m0_ctsn */
-+				<3 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart5m0_rtsn: uart5m0-rtsn {
-+			rockchip,pins =
-+				/* uart5m0_rtsn */
-+				<3 RK_PA4 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart5m1_xfer: uart5m1-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m1 */
-+				<1 RK_PD2 4 &pcfg_pull_up>,
-+				/* uart5_tx_m1 */
-+				<1 RK_PD3 4 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart5m1_ctsn: uart5m1-ctsn {
-+			rockchip,pins =
-+				/* uart5m1_ctsn */
-+				<1 RK_PD1 4 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart5m1_rtsn: uart5m1-rtsn {
-+			rockchip,pins =
-+				/* uart5m1_rtsn */
-+				<1 RK_PD0 4 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart5m2_xfer: uart5m2-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m2 */
-+				<3 RK_PD0 2 &pcfg_pull_up>,
-+				/* uart5_tx_m2 */
-+				<3 RK_PC7 2 &pcfg_pull_up>;
-+		};
-+
-+		/omit-if-no-ref/
-+		uart5m2_ctsn: uart5m2-ctsn {
-+			rockchip,pins =
-+				/* uart5m2_ctsn */
-+				<3 RK_PD2 2 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		uart5m2_rtsn: uart5m2-rtsn {
-+			rockchip,pins =
-+				/* uart5m2_rtsn */
-+				<3 RK_PD1 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	vicap {
-+		/omit-if-no-ref/
-+		vicapm0_pins: vicapm0-pins {
-+			rockchip,pins =
-+				/* vicap_clkin_m0 */
-+				<3 RK_PC2 1 &pcfg_pull_none>,
-+				/* vicap_d0_m0 */
-+				<3 RK_PB0 1 &pcfg_pull_none>,
-+				/* vicap_d1_m0 */
-+				<3 RK_PB1 1 &pcfg_pull_none>,
-+				/* vicap_d2_m0 */
-+				<3 RK_PB2 1 &pcfg_pull_none>,
-+				/* vicap_d3_m0 */
-+				<3 RK_PB3 1 &pcfg_pull_none>,
-+				/* vicap_d4_m0 */
-+				<3 RK_PB4 1 &pcfg_pull_none>,
-+				/* vicap_d5_m0 */
-+				<3 RK_PB5 1 &pcfg_pull_none>,
-+				/* vicap_d6_m0 */
-+				<3 RK_PB6 1 &pcfg_pull_none>,
-+				/* vicap_d7_m0 */
-+				<3 RK_PB7 1 &pcfg_pull_none>,
-+				/* vicap_d8_m0 */
-+				<3 RK_PC0 1 &pcfg_pull_none>,
-+				/* vicap_d9_m0 */
-+				<3 RK_PC1 1 &pcfg_pull_none>,
-+				/* vicap_hsync_m0 */
-+				<3 RK_PC3 1 &pcfg_pull_none>,
-+				/* vicap_vsync_m0 */
-+				<3 RK_PC5 1 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		vicapm1_pins: vicapm1-pins {
-+			rockchip,pins =
-+				/* vicap_clkin_m1 */
-+				<1 RK_PD0 2 &pcfg_pull_none>,
-+				/* vicap_d0_m1 */
-+				<1 RK_PA2 3 &pcfg_pull_none>,
-+				/* vicap_d1_m1 */
-+				<1 RK_PB1 4 &pcfg_pull_none>,
-+				/* vicap_d2_m1 */
-+				<1 RK_PC0 2 &pcfg_pull_none>,
-+				/* vicap_d3_m1 */
-+				<1 RK_PC1 2 &pcfg_pull_none>,
-+				/* vicap_d4_m1 */
-+				<1 RK_PC2 2 &pcfg_pull_none>,
-+				/* vicap_d5_m1 */
-+				<1 RK_PC3 2 &pcfg_pull_none>,
-+				/* vicap_d6_m1 */
-+				<1 RK_PC4 2 &pcfg_pull_none>,
-+				/* vicap_d7_m1 */
-+				<1 RK_PC5 2 &pcfg_pull_none>,
-+				/* vicap_d8_m1 */
-+				<1 RK_PC6 2 &pcfg_pull_none>,
-+				/* vicap_d9_m1 */
-+				<1 RK_PC7 2 &pcfg_pull_none>,
-+				/* vicap_hsync_m1 */
-+				<1 RK_PD1 2 &pcfg_pull_none>,
-+				/* vicap_vsync_m1 */
-+				<1 RK_PD2 2 &pcfg_pull_none>;
-+		};
-+
-+		/omit-if-no-ref/
-+		vicap_d10: vicap-d10 {
-+			rockchip,pins =
-+				/* vicap_d10 */
-+				<3 RK_PC6 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		vicap_d11: vicap-d11 {
-+			rockchip,pins =
-+				/* vicap_d11 */
-+				<3 RK_PC7 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		vicap_d12: vicap-d12 {
-+			rockchip,pins =
-+				/* vicap_d12 */
-+				<3 RK_PD0 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		vicap_d13: vicap-d13 {
-+			rockchip,pins =
-+				/* vicap_d13 */
-+				<3 RK_PD1 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		vicap_d14: vicap-d14 {
-+			rockchip,pins =
-+				/* vicap_d14 */
-+				<3 RK_PD2 1 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		vicap_d15: vicap-d15 {
-+			rockchip,pins =
-+				/* vicap_d15 */
-+				<3 RK_PD3 1 &pcfg_pull_none>;
-+		};
-+	};
++&sdmmc {
++	bus-width = <4>;
++	cap-sd-highspeed;
++	disable-wp;
++	status = "okay";
 +};
 +
-+/*
-+ * This part is edited handly.
-+ */
-+&pinctrl {
-+	vicap {
-+		/omit-if-no-ref/
-+		vicap_clkout_m0: vicap-clkout-m0 {
-+			rockchip,pins =
-+				/* vicap_clkout_m0 */
-+				<3 RK_PC4 1 &pcfg_pull_none>;
-+		};
++&sfc {
++	status = "okay";
 +
-+		/omit-if-no-ref/
-+		vicap_clkout_m1: vicap-clkout-m1 {
-+			rockchip,pins =
-+				/* vicap_clkout_m1 */
-+				<1 RK_PD3 2 &pcfg_pull_none>;
-+		};
-+	};
++	spi_nand: flash@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++		spi-max-frequency = <75000000>;
++		spi-rx-bus-width = <4>;
++		spi-tx-bus-width = <1>;
 +
-+	mipi {
-+		/omit-if-no-ref/
-+		mipi_refclk_out0: mipi-refclk-out0 {
-+			rockchip,pins =
-+				/* mipi_refclk_out0 */
-+				<3 RK_PC4 2 &pcfg_pull_none>;
-+		};
-+		/omit-if-no-ref/
-+		mipi_refclk_out1: mipi-refclk-out1 {
-+			rockchip,pins =
-+				/* mipi_refclk_out1 */
-+				<3 RK_PC6 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	lcd {
-+		/omit-if-no-ref/
-+		bt1120_pins: bt1120-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d8 */
-+				<2 RK_PA0 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d9 */
-+				<2 RK_PA1 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d10 */
-+				<2 RK_PA2 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d11 */
-+				<2 RK_PA3 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d12 */
-+				<2 RK_PA4 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d13 */
-+				<2 RK_PA5 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d14 */
-+				<2 RK_PA6 3 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d15 */
-+				<2 RK_PA7 3 &pcfg_pull_none_drv_level_2>;
-+		};
-+
-+		/omit-if-no-ref/
-+		bt656_pins: bt656-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none_drv_level_2>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none_drv_level_1>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none_drv_level_1>;
-+		};
-+
-+		/omit-if-no-ref/
-+		rgb3x8_pins: rgb3x8-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_den */
-+				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_hsync */
-+				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_vsync */
-+				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
-+		};
-+
-+		/omit-if-no-ref/
-+		rgb565_pins: rgb565-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none_drv_level_4>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d8 */
-+				<2 RK_PA0 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d9 */
-+				<2 RK_PA1 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d10 */
-+				<2 RK_PA2 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d11 */
-+				<2 RK_PA3 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d12 */
-+				<2 RK_PA4 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d13 */
-+				<2 RK_PA5 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d14 */
-+				<2 RK_PA6 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_d15 */
-+				<2 RK_PA7 3 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_den */
-+				<1 RK_PD0 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_hsync */
-+				<1 RK_PD1 1 &pcfg_pull_none_drv_level_3>,
-+				/* lcd_vsync */
-+				<1 RK_PD2 1 &pcfg_pull_none_drv_level_3>;
-+		};
-+	};
-+};
-diff --git a/arch/arm/boot/dts/rockchip/rv1106.dtsi b/arch/arm/boot/dts/rockchip/rv1106.dtsi
-new file mode 100644
-index 000000000..5c164f1cf
---- /dev/null
-+++ b/arch/arm/boot/dts/rockchip/rv1106.dtsi
-@@ -0,0 +1,339 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
-+ */
-+
-+#include <dt-bindings/clock/rockchip,rv1106-cru.h>
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	compatible = "rockchip,rv1106";
-+
-+	interrupt-parent = <&gic>;
-+
-+	aliases {
-+		gpio0 = &gpio0;
-+		gpio1 = &gpio1;
-+		gpio2 = &gpio2;
-+		gpio3 = &gpio3;
-+		gpio4 = &gpio4;
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@f00 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a7";
-+			reg = <0xf00>;
-+			clocks = <&cru ARMCLK>;
-+		};
-+	};
-+
-+	arm-pmu {
-+		compatible = "arm,cortex-a7-pmu";
-+		interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-affinity = <&cpu0>;
-+	};
-+
-+	timer {
-+		compatible = "arm,armv7-timer";
-+		clock-frequency = <24000000>;
-+		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
-+			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
-+			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
-+			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
-+	};
-+
-+	xin24m: oscillator {
-+		compatible = "fixed-clock";
-+		clock-frequency = <24000000>;
-+		clock-output-names = "xin24m";
-+		#clock-cells = <0>;
-+	};
-+
-+	pinctrl: pinctrl {
-+		compatible = "rockchip,rv1106-pinctrl";
-+		rockchip,grf = <&gpio1_ioc>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges;
-+
-+		gpio0: gpio@ff380000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff380000 0x100>;
-+			interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_PMU_GPIO0>, <&cru DBCLK_PMU_GPIO0>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 0 7>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			rockchip,grf = <&gpio0_ioc>;
-+		};
-+
-+		gpio1: gpio@ff530000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff530000 0x100>;
-+			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO1>, <&cru DBCLK_GPIO1>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 32 5>,
-+				      <&pinctrl 8 40 4>,
-+				      <&pinctrl 16 48 12>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			rockchip,grf = <&gpio1_ioc>;
-+		};
-+
-+		gpio2: gpio@ff540000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff540000 0x100>;
-+			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO2>, <&cru DBCLK_GPIO2>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 64 10>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			rockchip,grf = <&gpio2_ioc>;
-+		};
-+
-+		gpio3: gpio@ff550000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff550000 0x100>;
-+			interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO3>, <&cru DBCLK_GPIO3>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 1 97 27>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			rockchip,grf = <&gpio3_ioc>;
-+		};
-+
-+		gpio4: gpio@ff560000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff560000 0x100>;
-+			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO4>, <&cru DBCLK_GPIO4>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 128 10>,
-+				      <&pinctrl 16 144 2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			rockchip,grf = <&gpio4_ioc>;
-+		};
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges;
-+
-+		/*
-+		 * The GRFs, as one block:
-+		 *   PERI_GRF  0xff000000    PMU_GRF   0xff020000
-+		 *   VENC_GRF  0xff010000    DDR_GRF   0xff030000
-+		 *   NPU_GRF   0xff018000    CORE_GRF  0xff040000
-+		 *   VI_GRF    0xff050000    VO_GRF    0xff060000
-+		 */
-+		grf: syscon@ff000000 {
-+			compatible = "rockchip,rv1106-grf", "syscon";
-+			reg = <0xff000000 0x68000>;
-+		};
-+
-+		gic: interrupt-controller@ff1f1000 {
-+			compatible = "arm,gic-400";
-+			reg = <0xff1f1000 0x1000>,
-+			      <0xff1f2000 0x2000>,
-+			      <0xff1f4000 0x2000>,
-+			      <0xff1f6000 0x2000>;
-+			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
-+			interrupt-controller;
-+			#interrupt-cells = <3>;
-+			#address-cells = <0>;
-+		};
-+
-+		gpio0_ioc: syscon@ff388000 {
-+			compatible = "rockchip,rv1106-gpio0-ioc", "syscon";
-+			reg = <0xff388000 0x8000>;
-+		};
-+
-+		cru: clock-controller@ff3a0000 {
-+			compatible = "rockchip,rv1106-cru";
-+			reg = <0xff3a0000 0x20000>;
-+			clocks = <&xin24m>;
-+			clock-names = "xin24m";
-+			rockchip,grf = <&grf>;
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+		};
-+
-+		saradc: adc@ff3c0000 {
-+			compatible = "rockchip,rv1106-saradc";
-+			reg = <0xff3c0000 0x100>;
-+			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru CLK_SARADC>, <&cru PCLK_SARADC>;
-+			clock-names = "saradc", "apb_pclk";
-+			#io-channel-cells = <1>;
-+			status = "disabled";
-+		};
-+
-+		uart0: serial@ff4a0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4a0000 0x100>;
-+			interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART0>, <&cru PCLK_UART0>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@ff4b0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4b0000 0x100>;
-+			interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART1>, <&cru PCLK_UART1>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@ff4c0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4c0000 0x100>;
-+			interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART2>, <&cru PCLK_UART2>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@ff4d0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4d0000 0x100>;
-+			interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART3>, <&cru PCLK_UART3>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		uart4: serial@ff4e0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4e0000 0x100>;
-+			interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART4>, <&cru PCLK_UART4>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		uart5: serial@ff4f0000 {
-+			compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+			reg = <0xff4f0000 0x100>;
-+			interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&cru SCLK_UART5>, <&cru PCLK_UART5>;
-+			clock-names = "baudclk", "apb_pclk";
-+			status = "disabled";
-+		};
-+
-+		gpio1_ioc: syscon@ff538000 {
-+			compatible = "rockchip,rv1106-gpio1-ioc", "syscon";
-+			reg = <0xff538000 0x8000>;
-+		};
-+
-+		gpio2_ioc: syscon@ff548000 {
-+			compatible = "rockchip,rv1106-gpio2-ioc", "syscon";
-+			reg = <0xff548000 0x8000>;
-+		};
-+
-+		gpio3_ioc: syscon@ff558000 {
-+			compatible = "rockchip,rv1106-gpio3-ioc", "syscon";
-+			reg = <0xff558000 0x8000>;
-+		};
-+
-+		gpio4_ioc: syscon@ff568000 {
-+			compatible = "rockchip,rv1106-gpio4-ioc", "syscon";
-+			reg = <0xff568000 0x8000>;
-+		};
-+
-+		wdt: watchdog@ff5a0000 {
-+			compatible = "rockchip,rv1106-wdt", "snps,dw-wdt";
-+			reg = <0xff5a0000 0x100>;
-+			interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru TCLK_WDT_NS>, <&cru PCLK_WDT_NS>;
-+			clock-names = "tclk", "pclk";
-+			status = "disabled";
-+		};
-+
-+		system_sram: sram@ff6c0000 {
-+			compatible = "mmio-sram";
-+			reg = <0xff6c0000 0x40000>;
++		partitions {
++			compatible = "fixed-partitions";
 +			#address-cells = <1>;
 +			#size-cells = <1>;
-+			ranges = <0 0xff6c0000 0x40000>;
-+		};
 +
-+		emmc: mmc@ffa90000 {
-+			compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
-+			reg = <0xffa90000 0x4000>;
-+			interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru HCLK_EMMC>, <&cru CCLK_SRC_EMMC>,
-+				 <&cru SCLK_EMMC_DRV>, <&cru SCLK_EMMC_SAMPLE>;
-+			clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
-+			fifo-depth = <0x100>;
-+			max-frequency = <200000000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&emmc_clk &emmc_cmd &emmc_bus8>;
-+			status = "disabled";
-+		};
++			partition@0 {
++				label = "env";
++				reg = <0x00000000 0x00040000>;
++			};
 +
-+		sdmmc: mmc@ffaa0000 {
-+			compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
-+			reg = <0xffaa0000 0x4000>;
-+			interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru HCLK_SDMMC>, <&cru CCLK_SRC_SDMMC>,
-+				 <&cru SCLK_SDMMC_DRV>, <&cru SCLK_SDMMC_SAMPLE>;
-+			clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
-+			fifo-depth = <0x100>;
-+			max-frequency = <200000000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
-+			status = "disabled";
-+		};
++			partition@40000 {
++				label = "idblock";
++				reg = <0x00040000 0x00100000>;
++				read-only;
++			};
 +
-+		sfc: spi@ffac0000 {
-+			compatible = "rockchip,sfc";
-+			reg = <0xffac0000 0x4000>;
-+			interrupts = <GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru SCLK_SFC>, <&cru HCLK_SFC>;
-+			clock-names = "clk_sfc", "hclk_sfc";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&fspi_pins &fspi_cs0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
++			partition@140000 {
++				label = "uboot";
++				reg = <0x00140000 0x00100000>;
++				read-only;
++			};
++
++			partition@240000 {
++				label = "boot";
++				reg = <0x00240000 0x00800000>;
++			};
++
++			partition@a40000 {
++				label = "ubi";
++				reg = <0x00a40000 0x075c0000>;
++			};
 +		};
 +	};
 +};
 +
-+#include "rv1106-pinctrl.dtsi"
++&uart2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart2m1_xfer>;
++	status = "okay";
++};
++
++&wdt {
++	status = "okay";
++};
 -- 
 2.56.1
 
