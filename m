@@ -2,83 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C1C606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 09:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB39606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 09:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=163lJyeV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oeZyUhFX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XcIzxn9Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zv4od0IeT5Nkb4imjJq2RLWSHRElyeP+nRmRi5i5bog=; b=163lJyeVBwBIH2Lf4wwgBW4dMg
-	kzIAu7+vZ+/X3yvJCH1V1ZYycs4v/zIbFihajr78/gRzuo1jgLPOiHZhAkDbrY6Tz8VSF4+7+rW1c
-	QFzEi6giJAk5A1XyDQmHJXnNdL41LOVHFlV4SdMMuwf6lg4T2cqeT9ik+og5aEy2tkdAoepZZk3rD
-	jvMC4Zs9740KyOFDN5C0O+fcmbJX0BpL+5blzWK1YudfBnYpcIxZh64sJJAxPZu4sX0RuN9oxuwo3
-	Rk3EwoCrN7KT3NxZrt8m/bwYkqTMQFh8swM3oODv5Vw+UyR8h5NeFbvxGj0gqyHkOEuOIJ1zxNVFC
-	Rf/g+oUg==;
+	bh=OFN4xcwWeekhE25bDfqS667pxtNArPGNiAws/BCPWrw=; b=oeZyUhFXdyhEgtC0VQusgBVX3F
+	lQ/6aJRDiyLMz727gUuNM1iLALseC99kkE9Y1cHSN/Kfv9c9R7DFQ6ByY55eM8C1o1brJAv/Y39pB
+	1Ff4Ku3Al6+owXi4ljqrsbVmj1VJqUvINxZ8CYE8zluU3a9dflsc9PSBYKg5dg1PzrpjG3U6buMdQ
+	JfCw2K6Q3J9wMMNIp2asc9GBOKdlM3F1n8IdFmkTDtvNpS0eG7Pht2qbj7x7653j+jj2znoCVhPdD
+	vAIlNjMQH5y3TAUGQcbcW0pARgv4TwvWfLK0E3XTxQG3Dvh5kAlKYj0GWXg/mEtX+Aj+QtyLchIEu
+	s/oXZaUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarAD-00000008Zqu-0yuK;
-	Tue, 08 Dec 2026 09:07:09 +0000
-Received: from exchange.fintech.ru ([195.54.195.159])
+	id 1xartT-00000008fyB-2jtO;
+	Tue, 08 Dec 2026 09:53:55 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarA6-00000008ZqI-3YEW;
-	Tue, 08 Dec 2026 09:07:07 +0000
-Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
- (195.54.195.159) with Microsoft SMTP Server (TLS) id 14.3.498.0; Tue, 8 Dec
- 2026 12:06:57 +0300
-Received: from Ex16-01.fintech.ru (10.0.10.18) by Ex16-01.fintech.ru
- (10.0.10.18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Tue, 8 Dec 2026
- 12:06:57 +0300
-Received: from Ex16-01.fintech.ru ([fe80::2534:7600:5275:d3f9]) by
- Ex16-01.fintech.ru ([fe80::2534:7600:5275:d3f9%7]) with mapi id
- 15.01.2242.004; Tue, 8 Dec 2026 12:06:57 +0300
-From: =?utf-8?B?0JbQsNC90LTQsNGA0L7QstC40Ycg0J3QuNC60LjRgtCwINCY0LPQvtGA0LU=?=
- =?utf-8?B?0LLQuNGH?= <n.zhandarovich@fintech.ru>
-To: kernel test robot <lkp@intel.com>, Andrzej Hajda
-	<andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, Robert
- Foss <rfoss@kernel.org>
-CC: "llvm@lists.linux.dev" <llvm@lists.linux.dev>,
-	"oe-kbuild-all@lists.linux.dev" <oe-kbuild-all@lists.linux.dev>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
-	<jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
-	<luca.ceresoli@bootlin.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, Damon Ding <damon.ding@rock-chips.com>,
-	Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
-	=?utf-8?B?SGVpa28gU3TDvGJuZXI=?= <heiko@sntech.de>, Andy Yan
-	<andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, "linux-rockchip@lists.infradead.org"
-	<linux-rockchip@lists.infradead.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "lvc-project@linuxtesting.org"
-	<lvc-project@linuxtesting.org>
-Subject: RE: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Thread-Topic: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Thread-Index: AQHdhmGTdK9iSMlRUESD0Hqi1/vdPrdSXMeAgAB8ARA=
-Date: Tue, 8 Dec 2026 09:06:57 +0000
-Message-ID: <d2d8839bc234464dbfb56b1a5132d176@fintech.ru>
-References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
- <20261208123022.zmLnogDs-lkp@intel.com>
-In-Reply-To: <20261208123022.zmLnogDs-lkp@intel.com>
-Accept-Language: en-US, ru-RU
-Content-Language: ru-RU
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
+	id 1xartR-00000008fwF-1BY4
+	for linux-rockchip@lists.infradead.org;
+	Tue, 08 Dec 2026 09:53:54 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so3598665e9.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 01:53:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796723631; x=1797328431; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B3nG02c7d9eK7JolHT8JXm9/Cx1+G3w3FOaujWqkwqc=;
+        b=XcIzxn9Y6eNGdrgs2hjvI0cSpmCVz5NF00SPiTZoBZT979uMHcTyXWawh4i3GQl4rx
+         ZA75+nZTYZuKgprvM9vV4x4UtlRCMmlsweC+xHN0yIJbX3DpnxjuRWn822U8DDermGMv
+         F4YI3SuFG9NP/wXoso5ez0/6VzlkSBQsi9qHF0PrWkUY96Iuh2Mb4KILfX1FNVDi9LvI
+         sWIrxZyxC9TTw/bs+Eic/GVv3/D3bCVvetGldjeJlZhQQHpeRaWII2LYRp7wMEOULRXD
+         inFe1lc1xG4uQAtw7X/jVv/4YfjhGuFagr412581obBeBVyWbLa3FNdJWDS69kDWHjns
+         wczg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723631; x=1797328431;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B3nG02c7d9eK7JolHT8JXm9/Cx1+G3w3FOaujWqkwqc=;
+        b=N6+OhBtT4jrrrS/A9JajapD6stezQTP5m+cK7nroMlfpRrDAlQ/+uhPKhaa1lp98Nz
+         ZFoksRcvCzdREA+6wvu04M77w78kNgsiMpnzI4gKtQ2tQy0OtPFsHn4jvB5yEGV3xsHq
+         9xLBGEyQOW5kfnUL4YswKIMKZDQytXxTU3RfH4cJceP654v9WNnxMmulwn5xO16DoGU7
+         GbnL2ewfQMQqyxPZ6RfVaDNrBMALLhtu8cnZIPVlAkTZJC/aGW9m48Mi8WDW17MVCqa4
+         QKHnUwnI37alHp4jDrPmxeJv01edV6h5RUtVIn6cnQvgmeSWKWqJ1pZkDl6ABkRpSCqW
+         8YZg==
+X-Forwarded-Encrypted: i=1; AL+hErEp/b/Nlb8Npc8q/k2o8Jv8nA7LSlVXjTKZhJMD6rY+a3RSuRAxwQRz0ILcPW+PUT9zx4jt3u60tSetZjhy0A==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+nP/ariqmk2SXoBbOJpqDvWOisJV6uFRMrfIpSYqWoixDPAe0v
+	GZ3NMQP0veg0/MzAGX35pl/U4BUvtpGZ9kbDlpYahNqE7pvcGpNOzmo=
+X-Gm-Gg: AZFdTZd1cnPcykSRez9OfdYUB1iveUAZ+CkxfZlHdetG53F8x6DiNvdmNB+FgPY17BT
+	iPcW5tjZ28bsDqGRmuaKGoEvVYSUZ+rll6JsdHGoL6SUbE1wcMFqNU/sm8kxMmyervmDDf8b/fl
+	cVuBmZk8RTvQGA5SACEBaAmA4Hxf6Z75jsBsmmecZO90Dd0+RT28A0vcx0TIsQP/dLDbgOY14K3
+	Wfpqn10D4Y4Gm74igcMUZr5RhHJep+U3sAcSxqO9VrDm6Tmv3ZdpT077P/JYIV8h9PKbSfIn/G8
+	mAfWHyu3UX8aY+M+XyA8QPBFodT0YEmzQJBG7I9+QnaGzgxAtVUxjWleADy8OIcao8/ppq5NIQr
+	WjrBaa2gTxreRLUkvNTJFR49Xn098aPpi7ZC/KMewcOi7CQGAR7oDopH8cmPNpqzJuZ48io2erY
+	kD/U+ttvRmq4teGr7pP+SYxPeEl6UwmHwLcKEQsda6etcEOmx6rsnPC+G++1JqpJ7vI00WIfglf
+	qZBdpl9EPVQAawQuC7WRztGGP2sAZxMD4NYE2Xa0fdtjUzBk2X78OuCEEPjiS8bWi9lcymkQiCJ
+	HN2U/x2nBuKgBD/iu94+rXrj0bSM/g+o8edv9bLcjG69PUnBK1PH0Q/+O5S/ORVM5IrRbMN48jh
+	Pr+rxdluyNtyxoM1N
+X-Received: by 2002:a05:600c:45c3:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc06baf8c8mr42518465e9.8.1796723631162;
+        Tue, 08 Dec 2026 01:53:51 -0800 (PST)
+Received: from localhost.localdomain ([151.43.59.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm57290255e9.9.2026.12.08.01.53.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 01:53:50 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Jonas Karlman <jonas@kwiboo.se>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/3] media: rkvdec: fix the clk leaks on unbind
+Date: Tue,  8 Dec 2026 10:53:37 +0100
+Message-ID: <20261208095342.67877-1-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_010703_070366_3392089C 
-X-CRM114-Status: GOOD (  22.93  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261208_015353_361944_68B56820 
+X-CRM114-Status: GOOD (  33.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,177 +104,158 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGVsbG8sDQoNClRoaXMgYnVpbGQgZXJyb3Igc3RlbXMgZnJvbSB0aGUgZmFjdCB0aGF0IHRoZSBj
-dXJyZW50IGtlcm5lbCB0cmVlIGlzDQptaXNzaW5nIHRoZSBBbGV4YW5kcmUgTWFycXVldCdzIHBy
-ZXJlcXVpc2l0ZSBpbiB0aGUgZm9ybSBvZiBbMV0uIEFzIEkNCnBvaW50ZWQgb3V0IGJlZm9yZSAo
-Zm9yIGluc3RhbmNlLCBpbiB0aGUgY292ZXIgbGV0dGVyKSwgbXkgNC1wYXJ0IHNlcmllcw0KcmVs
-aWVzIG9uIGl0IGFuZCBtdXN0IG9ubHkgYmUgYXBwbGllZCBBRlRFUiBbMV0gaXMgY29tbWl0dGVk
-LiBTcGVjaWZpY2FsbHksDQpwYXRjaGVzIDMgYW5kIDQgZXhwbGljaXRseSByZWx5IG9uIFsxXS4g
-T3RoZXJ3aXNlLCBvZiBjb3Vyc2UgdGhlIGJ1aWxkIHdpbGwNCmNvbnRpbnVlIHRvIGZhaWwuDQoN
-ClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjEyMDYtZHJtLW1pc2MtbmV4dC1t
-YW50YS1hdXhidXMtdjItMi0zOTBiNzM5Y2UwZGJAYS1tYXJxdWV0LmZyLw0KDQpSZWdhcmRzLA0K
-TmlraXRhDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbToga2VybmVsIHRl
-c3Qgcm9ib3QgPGxrcEBpbnRlbC5jb20+DQo+IFNlbnQ6IFR1ZXNkYXksIERlY2VtYmVyIDgsIDIw
-MjYgNzozOCBBTQ0KPiBUbzog0JbQsNC90LTQsNGA0L7QstC40Ycg0J3QuNC60LjRgtCwINCY0LPQ
-vtGA0LXQstC40YcgPG4uemhhbmRhcm92aWNoQGZpbnRlY2gucnU+OyBBbmRyemVqDQo+IEhhamRh
-IDxhbmRyemVqLmhhamRhQGludGVsLmNvbT47IE5laWwgQXJtc3Ryb25nDQo+IDxuZWlsLmFybXN0
-cm9uZ0BsaW5hcm8ub3JnPjsgUm9iZXJ0IEZvc3MgPHJmb3NzQGtlcm5lbC5vcmc+DQo+IENjOiBs
-bHZtQGxpc3RzLmxpbnV4LmRldjsgb2Uta2J1aWxkLWFsbEBsaXN0cy5saW51eC5kZXY7IExhdXJl
-bnQgUGluY2hhcnQNCj4gPExhdXJlbnQucGluY2hhcnRAaWRlYXNvbmJvYXJkLmNvbT47IEpvbmFz
-IEthcmxtYW4NCj4gPGpvbmFzQGt3aWJvby5zZT47IEplcm5laiBTa3JhYmVjIDxqZXJuZWouc2ty
-YWJlY0BnbWFpbC5jb20+OyBMdWNhDQo+IENlcmVzb2xpIDxsdWNhLmNlcmVzb2xpQGJvb3RsaW4u
-Y29tPjsgTWFhcnRlbiBMYW5raG9yc3QNCj4gPG1hYXJ0ZW4ubGFua2hvcnN0QGxpbnV4LmludGVs
-LmNvbT47IE1heGltZSBSaXBhcmQNCj4gPG1yaXBhcmRAa2VybmVsLm9yZz47IFRob21hcyBaaW1t
-ZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPjsNCj4gRGF2aWQgQWlybGllIDxhaXJsaWVkQGdt
-YWlsLmNvbT47IFNpbW9uYSBWZXR0ZXIgPHNpbW9uYUBmZndsbC5jaD47DQo+IERhbW9uIERpbmcg
-PGRhbW9uLmRpbmdAcm9jay1jaGlwcy5jb20+OyBEbWl0cnkgQmFyeXNoa292DQo+IDxsdW1hZ0Br
-ZXJuZWwub3JnPjsgU2FuZHkgSHVhbmcgPGhqY0Byb2NrLWNoaXBzLmNvbT47IEhlaWtvIFN0w7xi
-bmVyDQo+IDxoZWlrb0BzbnRlY2guZGU+OyBBbmR5IFlhbiA8YW5keXNocmtAMTYzLmNvbT47IEFs
-ZXhhbmRyZSBNYXJxdWV0DQo+IDx0YkBhLW1hcnF1ZXQuZnI+OyBNYXJlayBTenlwcm93c2tpIDxt
-LnN6eXByb3dza2lAc2Ftc3VuZy5jb20+Ow0KPiBsaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRl
-YWQub3JnOyBsaW51eC1hcm0ta2VybmVsQGxpc3RzLmluZnJhZGVhZC5vcmc7DQo+IGRyaS1kZXZl
-bEBsaXN0cy5mcmVlZGVza3RvcC5vcmc7IGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc7IGx2
-Yy0NCj4gcHJvamVjdEBsaW51eHRlc3Rpbmcub3JnOyDQltCw0L3QtNCw0YDQvtCy0LjRhyDQndC4
-0LrQuNGC0LAg0JjQs9C+0YDQtdCy0LjRhw0KPiA8bi56aGFuZGFyb3ZpY2hAZmludGVjaC5ydT4N
-Cj4gU3ViamVjdDogUmU6IFtQQVRDSCB2MyAzLzRdIGRybS9icmlkZ2U6IGFuYWxvZ2l4X2RwOiBN
-YWtlIHRoZSBwbGF0Zm9ybQ0KPiBwb3dlcl9vZmYgY2FsbGJhY2sgcmV0dXJuIHZvaWQNCj4gDQo+
-IEhpIE5pa2l0YSwNCj4gDQo+IGtlcm5lbCB0ZXN0IHJvYm90IG5vdGljZWQgdGhlIGZvbGxvd2lu
-ZyBidWlsZCBlcnJvcnM6DQo+IA0KPiBbYXV0byBidWlsZCB0ZXN0IEVSUk9SIG9uIGxpbnVzL21h
-c3Rlcl0NCj4gW2Fsc28gYnVpbGQgdGVzdCBFUlJPUiBvbiB2Ny40LXJjNl0NCj4gW2Nhbm5vdCBh
-cHBseSB0byBkcm0tbWlzYy9kcm0tbWlzYy1uZXh0IGRybS9kcm0tbmV4dCBuZXh0LTIwMjYxMjA0
-XQ0KPiBbSWYgeW91ciBwYXRjaCBpcyBhcHBsaWVkIHRvIHRoZSB3cm9uZyBnaXQgdHJlZSwga2lu
-ZGx5IGRyb3AgdXMgYSBub3RlLg0KPiBBbmQgd2hlbiBzdWJtaXR0aW5nIHBhdGNoLCB3ZSBzdWdn
-ZXN0IHRvIHVzZSAnLS1iYXNlJyBhcyBkb2N1bWVudGVkIGluDQo+IGh0dHBzOi8vZ2l0LXNjbS5j
-b20vZG9jcy9naXQtZm9ybWF0LXBhdGNoI19iYXNlX3RyZWVfaW5mb3JtYXRpb25dDQo+IA0KPiB1
-cmw6ICAgIGh0dHBzOi8vZ2l0aHViLmNvbS9pbnRlbC1sYWItbGtwL2xpbnV4L2NvbW1pdHMvTmlr
-aXRhLQ0KPiBaaGFuZGFyb3ZpY2gvZHJtLWJyaWRnZS1hbmFsb2dpeF9kcC1DaGVjay1ydW50aW1l
-LXJlc3VtZS1iZWZvcmUtDQo+IGFjY2Vzc2luZy1oYXJkd2FyZS8yMDI2MTIwNy0xODQyMjENCj4g
-YmFzZTogICBsaW51cy9tYXN0ZXINCj4gcGF0Y2ggbGluazogICAgaHR0cHM6Ly9sb3JlLmtlcm5l
-bC5vcmcvci8yMDI2MTIwNzE1NDIyNy41NzQ0MDktNC0NCj4gbi56aGFuZGFyb3ZpY2glNDBmaW50
-ZWNoLnJ1DQo+IHBhdGNoIHN1YmplY3Q6IFtQQVRDSCB2MyAzLzRdIGRybS9icmlkZ2U6IGFuYWxv
-Z2l4X2RwOiBNYWtlIHRoZSBwbGF0Zm9ybQ0KPiBwb3dlcl9vZmYgY2FsbGJhY2sgcmV0dXJuIHZv
-aWQNCj4gY29uZmlnOiBoZXhhZ29uLWFsbG1vZGNvbmZpZyAoaHR0cHM6Ly9kb3dubG9hZC4wMS5v
-cmcvMGRheS0NCj4gY2kvYXJjaGl2ZS8yMDI2MTIwOC8yMDI2MTIwODEyMzAyMi56bUxub2dEcy1s
-a3BAaW50ZWwuY29tL2NvbmZpZykNCj4gY29tcGlsZXI6IGNsYW5nIHZlcnNpb24gMjQuMC4wZ2l0
-IChodHRwczovL2dpdGh1Yi5jb20vbGx2bS9sbHZtLXByb2plY3QNCj4gZDk4NzZhNGY3MTM5YTQ2
-Y2Y5N2IzOGZiNTU1MGJiNzhjNWU4MjYzMykNCj4gcmVwcm9kdWNlICh0aGlzIGlzIGEgVz0xIGJ1
-aWxkKTogKGh0dHBzOi8vZG93bmxvYWQuMDEub3JnLzBkYXktDQo+IGNpL2FyY2hpdmUvMjAyNjEy
-MDgvMjAyNjEyMDgxMjMwMjIuem1Mbm9nRHMtbGtwQGludGVsLmNvbS9yZXByb2R1Y2UpDQo+IA0K
-PiBJZiB5b3UgZml4IHRoZSBpc3N1ZSBpbiBhIHNlcGFyYXRlIHBhdGNoL2NvbW1pdCAoaS5lLiBu
-b3QganVzdCBhIG5ldyB2ZXJzaW9uIG9mDQo+IHRoZSBzYW1lIHBhdGNoL2NvbW1pdCksIGtpbmRs
-eSBhZGQgZm9sbG93aW5nIHRhZ3MNCj4gfCBSZXBvcnRlZC1ieToga2VybmVsIHRlc3Qgcm9ib3Qg
-PGxrcEBpbnRlbC5jb20+DQo+IHwgQ2xvc2VzOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9vZS1r
-YnVpbGQtYWxsLzIwMjYxMjA4MTIzMDIyLnptTG5vZ0RzLQ0KPiBsa3BAaW50ZWwuY29tLw0KPiAN
-Cj4gQWxsIGVycm9ycyAobmV3IG9uZXMgcHJlZml4ZWQgYnkgPj4pOg0KPiANCj4gPj4gZHJpdmVy
-cy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHAuYzoxNzQ6MjY6IGVycm9yOiBpbmNvbXBhdGlibGUN
-Cj4gZnVuY3Rpb24gcG9pbnRlciB0eXBlcyBhc3NpZ25pbmcgdG8gJ3ZvaWQgKCopKHN0cnVjdCBh
-bmFsb2dpeF9kcF9wbGF0X2RhdGENCj4gKiknIGZyb20gJ2ludCAoc3RydWN0IGFuYWxvZ2l4X2Rw
-X3BsYXRfZGF0YSAqKScgWy1XaW5jb21wYXRpYmxlLWZ1bmN0aW9uLQ0KPiBwb2ludGVyLXR5cGVz
-XQ0KPiAgICAgIDE3NCB8ICAgICAgICAgZHAtPnBsYXRfZGF0YS5wb3dlcl9vZmYgPSBleHlub3Nf
-ZHBfcG93ZXJvZmY7DQo+ICAgICAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBeIH5+fn5+fn5+fn5+fn5+fn5+fg0KPiAgICAxIGVycm9yIGdlbmVyYXRlZC4NCj4gDQo+IA0K
-PiB2aW0gKzE3NCBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcC5jDQo+IA0KPiBmMzdj
-ZDVlODA5ODQ0MWEgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5jIElua2kg
-RGFlDQo+IDIwMTQtMDUtMDkgIDE0NQ0KPiBmMzdjZDVlODA5ODQ0MWEgZHJpdmVycy9ncHUvZHJt
-L2V4eW5vcy9leHlub3NfZHBfY29yZS5jIElua2kgRGFlDQo+IDIwMTQtMDUtMDkgIDE0NiAgc3Rh
-dGljIGludCBleHlub3NfZHBfcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4g
-ZjM3Y2Q1ZTgwOTg0NDFhIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwX2NvcmUuYyBJ
-bmtpIERhZQ0KPiAyMDE0LTA1LTA5ICAxNDcgIHsNCj4gNWYxZGNkOGI3ZWM4MTg5IGRyaXZlcnMv
-Z3B1L2RybS9leHlub3MvZXh5bm9zX2RwX2NvcmUuYyBBamF5IEt1bWFyDQo+IDIwMTQtMDctMzEg
-IDE0OCAgCXN0cnVjdCBkZXZpY2UgKmRldiA9ICZwZGV2LT5kZXY7DQo+IDVmMWRjZDhiN2VjODE4
-OSBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcF9jb3JlLmMgQWpheSBLdW1hcg0KPiAy
-MDE0LTA3LTMxICAxNDkgIAlzdHJ1Y3QgZXh5bm9zX2RwX2RldmljZSAqZHA7DQo+IGRmNTIyNWJj
-OWE4N2YxNSBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcF9jb3JlLmMgSW5raSBEYWUN
-Cj4gMjAxNC0wNS0yOSAgMTUwDQo+IDRkZDEwZmJiZWI5YzMzNyBkcml2ZXJzL2dwdS9kcm0vZXh5
-bm9zL2V4eW5vc19kcC5jICAgICAgS2VlcyBDb29rDQo+IDIwMjYtMTAtMjggIDE1MSAgCWRwID0g
-ZGV2bV9remFsbG9jX29iaigmcGRldi0+ZGV2LCBzdHJ1Y3QNCj4gZXh5bm9zX2RwX2RldmljZSk7
-DQo+IDVmMWRjZDhiN2VjODE4OSBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcF9jb3Jl
-LmMgQWpheSBLdW1hcg0KPiAyMDE0LTA3LTMxICAxNTIgIAlpZiAoIWRwKQ0KPiA1ZjFkY2Q4Yjdl
-YzgxODkgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5jIEFqYXkgS3VtYXIN
-Cj4gMjAxNC0wNy0zMSAgMTUzICAJCXJldHVybiAtRU5PTUVNOw0KPiA1ZjFkY2Q4YjdlYzgxODkg
-ZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5jIEFqYXkgS3VtYXINCj4gMjAx
-NC0wNy0zMSAgMTU0DQo+IDE1MmNjZTAwMDZhYmY3ZSBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4
-eW5vc19kcC5jICAgICAgTWFyZWsNCj4gU3p5cHJvd3NraSAgICAgICAgIDIwMjAtMDMtMTAgIDE1
-NSAgCWRwLT5kZXYgPSBkZXY7DQo+IDM0MjRlM2E0Zjg0NGMwYSBkcml2ZXJzL2dwdS9kcm0vZXh5
-bm9zL2V4eW5vc19kcF9jb3JlLmMgWWFraXIgWWFuZw0KPiAyMDE2LTAzLTI5ICAxNTYgIAkvKg0K
-PiAzNDI0ZTNhNGY4NDRjMGEgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5j
-IFlha2lyIFlhbmcNCj4gMjAxNi0wMy0yOSAgMTU3ICAJICogV2UganVzdCB1c2UgdGhlIGRydmRh
-dGEgdW50aWwgZHJpdmVyIHJ1biBpbnRvDQo+IGNvbXBvbmVudA0KPiAzNDI0ZTNhNGY4NDRjMGEg
-ZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5jIFlha2lyIFlhbmcNCj4gMjAx
-Ni0wMy0yOSAgMTU4ICAJICogYWRkIGZ1bmN0aW9uLCBhbmQgdGhlbiB3ZSB3b3VsZCBzZXQgZHJ2
-ZGF0YSB0bw0KPiBudWxsLCBzbw0KPiAzNDI0ZTNhNGY4NDRjMGEgZHJpdmVycy9ncHUvZHJtL2V4
-eW5vcy9leHlub3NfZHBfY29yZS5jIFlha2lyIFlhbmcNCj4gMjAxNi0wMy0yOSAgMTU5ICAJICog
-dGhhdCBhbmFsb2dpeCBkcCBkcml2ZXIgd291bGQgdGFrZSBjaGFyZ2Ugb2YgdGhlDQo+IGRydmRh
-dGEuDQo+IDM0MjRlM2E0Zjg0NGMwYSBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcF9j
-b3JlLmMgWWFraXIgWWFuZw0KPiAyMDE2LTAzLTI5ICAxNjAgIAkgKi8NCj4gMWRmNmU1ZmI3OWY2
-MTQxIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwX2NvcmUuYyBBbmRyemVqDQo+IEhh
-amRhICAgICAgICAgICAgMjAxNC0xMS0xNyAgMTYxICAJcGxhdGZvcm1fc2V0X2RydmRhdGEocGRl
-diwgZHApOw0KPiAxZGY2ZTVmYjc5ZjYxNDEgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3Nf
-ZHBfY29yZS5jIEFuZHJ6ZWoNCj4gSGFqZGEgICAgICAgICAgICAyMDE0LTExLTE3ICAxNjINCj4g
-MDJiOGE0ZjI0MGFiZGM0IGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAgICBE
-YW1vbiBEaW5nDQo+IDIwMjYtMDQtMTMgIDE2MyAgCWlmIChvZl9nZXRfZGlzcGxheV90aW1pbmdz
-KGRldi0+b2Zfbm9kZSkpIHsNCj4gMWI3Y2VlODFkODE0N2QzIGRyaXZlcnMvZ3B1L2RybS9leHlu
-b3MvZXh5bm9zX2RwLmMgICAgICBEYW1vbiBEaW5nDQo+IDIwMjYtMDQtMDkgIDE2NCAgCQlkcC0+
-cGxhdF9kYXRhLm5leHRfYnJpZGdlID0NCj4gZGV2bV9kcm1fb2ZfZGlzcGxheV9tb2RlX2JyaWRn
-ZShkcC0+ZGV2LA0KPiAxYjdjZWU4MWQ4MTQ3ZDMgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlu
-b3NfZHAuYyAgICAgIERhbW9uIERpbmcNCj4gMjAyNi0wNC0wOSAgMTY1DQo+IAkJZHAtPmRldi0+
-b2Zfbm9kZSwNCj4gMWI3Y2VlODFkODE0N2QzIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9z
-X2RwLmMgICAgICBEYW1vbiBEaW5nDQo+IDIwMjYtMDQtMDkgIDE2Ng0KPiAJCURSTV9NT0RFX0NP
-Tk5FQ1RPUl9lRFApOw0KPiAwMmI4YTRmMjQwYWJkYzQgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9l
-eHlub3NfZHAuYyAgICAgIERhbW9uIERpbmcNCj4gMjAyNi0wNC0xMyAgMTY3ICAJCWlmIChJU19F
-UlIoZHAtPnBsYXRfZGF0YS5uZXh0X2JyaWRnZSkpDQo+IDAyYjhhNGYyNDBhYmRjNCBkcml2ZXJz
-L2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcC5jICAgICAgRGFtb24gRGluZw0KPiAyMDI2LTA0LTEz
-ICAxNjggIAkJCXJldHVybiBQVFJfRVJSKGRwLQ0KPiA+cGxhdF9kYXRhLm5leHRfYnJpZGdlKTsN
-Cj4gMWI3Y2VlODFkODE0N2QzIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAg
-ICBEYW1vbiBEaW5nDQo+IDIwMjYtMDQtMDkgIDE2OSAgCX0NCj4gZWJjOTQ0NjEzNTY3MWI4IGRy
-aXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAgICBSb2IgSGVycmluZw0KPiAyMDE3
-LTAzLTI5ICAxNzANCj4gMzdlMTEwNjI1ZWVlYWJhIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5
-bm9zX2RwX2NvcmUuYyBKYXZpZXINCj4gTWFydGluZXogQ2FuaWxsYXMgMjAxNi0wMS0yOSAgMTcx
-ICAJLyogVGhlIHJlbW90ZSBwb3J0IGNhbiBiZSBlaXRoZXIgYQ0KPiBwYW5lbCBvciBhIGJyaWRn
-ZSAqLw0KPiAxNTJjY2UwMDA2YWJmN2UgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHAu
-YyAgICAgIE1hcmVrDQo+IFN6eXByb3dza2kgICAgICAgICAyMDIwLTAzLTEwICAxNzIgIAlkcC0+
-cGxhdF9kYXRhLmRldl90eXBlID0NCj4gRVhZTk9TX0RQOw0KPiA2ZDQ2MThhZDA0ZTFhMTQgZHJp
-dmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHAuYyAgICAgIEx1Y2FzIFN0YWNoDQo+IDIwMjQt
-MDYtMTkgIDE3MyAgCWRwLT5wbGF0X2RhdGEucG93ZXJfb24gPSBleHlub3NfZHBfcG93ZXJvbjsN
-Cj4gMTUyY2NlMDAwNmFiZjdlIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAg
-ICBNYXJlaw0KPiBTenlwcm93c2tpICAgICAgICAgMjAyMC0wMy0xMCBAMTc0ICAJZHAtPnBsYXRf
-ZGF0YS5wb3dlcl9vZmYgPQ0KPiBleHlub3NfZHBfcG93ZXJvZmY7DQo+IDAyYjhhNGYyNDBhYmRj
-NCBkcml2ZXJzL2dwdS9kcm0vZXh5bm9zL2V4eW5vc19kcC5jICAgICAgRGFtb24gRGluZw0KPiAy
-MDI2LTA0LTEzICAxNzUgIAlkcC0+cGxhdF9kYXRhLm9wcyA9ICZleHlub3NfZHBfb3BzOw0KPiAx
-NTJjY2UwMDA2YWJmN2UgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHAuYyAgICAgIE1h
-cmVrDQo+IFN6eXByb3dza2kgICAgICAgICAyMDIwLTAzLTEwICAxNzYNCj4gMTUyY2NlMDAwNmFi
-ZjdlIGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAgICBNYXJlaw0KPiBTenlw
-cm93c2tpICAgICAgICAgMjAyMC0wMy0xMCAgMTc3ICAJZHAtPmFkcCA9IGFuYWxvZ2l4X2RwX3By
-b2JlKGRldiwNCj4gJmRwLT5wbGF0X2RhdGEpOw0KPiA5MDc4MGYyYzNkMzAxODcgZHJpdmVycy9n
-cHUvZHJtL2V4eW5vcy9leHlub3NfZHAuYyAgICAgIEx1Y2EgQ2VyZXNvbGkNCj4gMjAyNi0wOS0x
-NiAgMTc4ICAJaWYgKElTX0VSUihkcC0+YWRwKSkNCj4gMTUyY2NlMDAwNmFiZjdlIGRyaXZlcnMv
-Z3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAgICBNYXJlaw0KPiBTenlwcm93c2tpICAgICAg
-ICAgMjAyMC0wMy0xMCAgMTc5ICAJCXJldHVybiBQVFJfRVJSKGRwLT5hZHApOw0KPiAxNTJjY2Uw
-MDA2YWJmN2UgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHAuYyAgICAgIE1hcmVrDQo+
-IFN6eXByb3dza2kgICAgICAgICAyMDIwLTAzLTEwICAxODANCj4gOTA3ODBmMmMzZDMwMTg3IGRy
-aXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMgICAgICBMdWNhIENlcmVzb2xpDQo+IDIw
-MjYtMDktMTYgIDE4MSAgCWlmIChkcC0+cGxhdF9kYXRhLm5leHRfYnJpZGdlKQ0KPiAzNDI0ZTNh
-NGY4NDRjMGEgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5jIFlha2lyIFlh
-bmcNCj4gMjAxNi0wMy0yOSAgMTgyICAJCXJldHVybiBjb21wb25lbnRfYWRkKCZwZGV2LT5kZXYs
-DQo+ICZleHlub3NfZHBfb3BzKTsNCj4gMDJiOGE0ZjI0MGFiZGM0IGRyaXZlcnMvZ3B1L2RybS9l
-eHlub3MvZXh5bm9zX2RwLmMgICAgICBEYW1vbiBEaW5nDQo+IDIwMjYtMDQtMTMgIDE4MyAgCWVs
-c2UNCj4gMDJiOGE0ZjI0MGFiZGM0IGRyaXZlcnMvZ3B1L2RybS9leHlub3MvZXh5bm9zX2RwLmMg
-ICAgICBEYW1vbiBEaW5nDQo+IDIwMjYtMDQtMTMgIDE4NCAgCQlyZXR1cm4gYW5hbG9naXhfZHBf
-ZmluaXNoX3Byb2JlKGRwLT5hZHApOw0KPiBmMzdjZDVlODA5ODQ0MWEgZHJpdmVycy9ncHUvZHJt
-L2V4eW5vcy9leHlub3NfZHBfY29yZS5jIElua2kgRGFlDQo+IDIwMTQtMDUtMDkgIDE4NSAgfQ0K
-PiBmMzdjZDVlODA5ODQ0MWEgZHJpdmVycy9ncHUvZHJtL2V4eW5vcy9leHlub3NfZHBfY29yZS5j
-IElua2kgRGFlDQo+IDIwMTQtMDUtMDkgIDE4Ng0KPiANCj4gLS0NCj4gMC1EQVkgQ0kgS2VybmVs
-IFRlc3QgU2VydmljZQ0KPiBodHRwczovL2dpdGh1Yi5jb20vaW50ZWwvbGtwLXRlc3RzL3dpa2kN
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJv
-Y2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0
-dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+Hi,
+
+This is v6 of the rkvdec unbind fixes. It answers the sashiko review
+of v5: remove() did not wait for a job already running, and patch 3
+then cut the clocks under that job.
+
+Patch 1 reorders the V4L2 teardown in remove() and now drains the m2m
+jobs before any PM or IOMMU step. Patch 2 is Jonas Karlman's fix for
+the clock reference leak on an ordinary unbind, with his authorship.
+It is his WIP commit "media: rkvdec: pm runtime dont use autosuspend
+before disable and cleanup", reduced to the reorder of the two PM
+calls. Patch 3 makes remove() suspend the device also when something
+holds a runtime PM usage count, as power/control set to "on" does.
+
+Changes since v5:
+
+ - Patch 1 calls v4l2_m2m_suspend() after unregistering the devices,
+   which waits for the running job, then cancels the watchdog and
+   disables the IRQ. It keeps the IRQ number in struct rkvdec_dev for
+   that. The watchdog is cancelled after the wait, not before: a job
+   running at that point was never finished, because the IRQ handler
+   finishes a job only if it cancels a pending watchdog. New subject.
+ - Patch 1 no longer says that unregistering stops new jobs. An open
+   request fd can still queue one, MEDIA_REQUEST_IOC_QUEUE does not
+   check that the media device is registered. The drain covers it.
+ - Patch 2: the note said I moved pm_runtime_disable() below
+   iommu_domain_free(). That order is Jonas's own; the note now says
+   what I actually changed. The message also says that the leak hits
+   an ordinary unbind of an idle device.
+ - Patch 3: v5 said the driver had not resumed the device in the
+   probe error path. That was wrong, adding the media devnode resumes
+   it. The message now describes the older bug there instead.
+ - All three patches carry Fixes: cd33c830448b. In v5 patch 1 had
+   none, but the remove() of that commit already freed the m2m device
+   with no wait while requests and the watchdog existed.
+
+v4l2_m2m_suspend() waits on the context of the running job without
+taking a reference to it, and v4l2_release() frees a context under
+req_queue_mutex when the driver supports requests. So remove() holds
+req_queue_mutex across the wait. No other driver in drivers/media
+takes that mutex in remove(), so please tell me if there is a better
+way. The wait is bounded by the watchdog: 2 s for the RK3399 codecs;
+on vdpu381 and vdpu383 twice the hardware timeout threshold at the
+AXI clock rate, or 2 s if that rate reads 0. An unbind can block that
+long. Jobs that are queued but not started are dropped.
+
+What this series does not fix:
+
+ - A file closed or still open after remove() drops req_queue_mutex
+   uses freed memory. struct rkvdec_dev is devm-allocated and embeds
+   the video, media and V4L2 devices, and the video device release is
+   video_device_release_empty(). Every kernel with this driver has
+   that.
+ - Finishing the last job queues m2m_dev->job_work. The work sees the
+   paused queue and returns, but it can still be pending or running
+   when v4l2_m2m_release() frees the m2m device, since that is a plain
+   kfree() with no cancel_work_sync(). A one-line cancel_work_sync()
+   in v4l2_m2m_release() would close it. Would you take that as a
+   separate v4l2-core patch, and should it come before this series or
+   after?
+ - When the run op fails, rkvdec_device_run() finishes the job itself,
+   and nothing waits for the rest of that call after the wake-up.
+ - The probe error path can run the suspend callback after the driver
+   data is cleared, if media_device_register() fails after adding the
+   devnode. Patch 3 describes it and leaves it alone; I cannot test it
+   without fault injection.
+ - The watchdog writes the RK3399 interrupt register on all variants,
+   so on vdpu381 and vdpu383 a timed-out job is finished in software
+   but the block may not be stopped before the suspend.
+
+Patch 3 uses pm_runtime_force_suspend() in remove(), as sun8i-di and
+sun8i-rotate do, but its kernel-doc says it is meant for system-wide
+PM transitions. The hantro fix 8f9ab25ffef6 ("media: verisilicon:
+suspend the device before unregistering it on remove") calls the
+suspend callback and pm_runtime_set_suspended() by hand instead, under
+IS_ENABLED(CONFIG_PM). Which form do you prefer? I can switch to the
+hantro one.
+
+Test: ROCK 5B+ (RK3588), one decoder instance, fdc38000.video-codec,
+five clocks. The kernel was media-committers next at 04b69b3a8acc,
+the base of v5, a local rebuild of Igor Velkov's "Do not keep the
+clocks enabled from probe" from the list posting, and these three
+patches. Starting from 0, after one unbind while idle and six unbinds
+with power/control set to "on", each rebound, the enable count of all
+five clocks is back to 0. With the same sequence, next plus Velkov's
+patch alone read 7 in v5. I then ran an H.264 1080p decode through
+the GStreamer V4L2 stateless decoder on /dev/video0, which worked
+after the rebinds, and repeated the sequence: again 0 on all five
+clocks. Nothing was logged in dmesg during the test.
+
+I also tried one unbind while a decode was running, with and without
+the series. In both cases the unbind returned in about 0.1 s, and the
+decoder, which still had its video and request fds open, then oopsed
+twice: its next ioctl in v4l2_ioctl() and its exit in
+media_request_release(). That is the first item of the list above.
+The counts differ: with the series all five clocks read 0 after the
+unbind, without it they read one more than before the decode. I do
+not know whether a job was in flight at the unbind.
+
+Velkov's patch is not in next yet. The series applies with or without
+it, but the numbers above need it: without it the idle count does not
+start at 0.
+
+What I did not test:
+
+ - An unbind with a job known to be in flight, so I cannot say that
+   the wait itself has run on hardware.
+ - lockdep and KASAN. The new lock order is device_lock, then
+   req_queue_mutex; I found no reverse path by reading.
+ - Other SoCs.
+ - The series on plain media next without Velkov's patch. I only
+   built it there.
+ - The error path of pm_runtime_force_suspend().
+
+The driver builds with W=1 and no warnings after each patch, with
+CONFIG_PM=y and with CONFIG_PM=n.
+
+v5: https://lore.kernel.org/all/20261204083123.30740-1-pavone.lawyer@gmail.com/
+
+I used Claude (Anthropic) to draft the commit messages, the code of
+patches 1 and 3, the measurement script and this letter. I reviewed
+every line, ran the tests on my board and checked the raw counts.
+
+Francesco Saverio Pavone (2):
+  media: rkvdec: stop V4L2 jobs before the PM and IOMMU teardown
+  media: rkvdec: suspend the device in remove when a usage count is held
+
+Jonas Karlman (1):
+  media: rkvdec: fix clk reference leak on unbind
+
+ .../media/platform/rockchip/rkvdec/rkvdec.c   | 26 ++++++++++++++++---
+ .../media/platform/rockchip/rkvdec/rkvdec.h   |  1 +
+ 2 files changed, 24 insertions(+), 3 deletions(-)
+
+
+base-commit: 04b69b3a8acc04460cebf03820e2ee1ec77b549b
+-- 
+2.54.0
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
