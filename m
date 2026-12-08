@@ -2,96 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442F7606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180C9606A32F
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 17:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2g7+kA1X;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQbZSNyZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nfv37YgF;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rzwVQ6GiVZvHCp8oEHjMOkmZeKemzRIdGYPPgF5S+RA=; b=2g7+kA1XKUVfseYzXcXTC+RsmE
-	BGup/WpA5+GlPXnIhyxdqlfr0M0NDKzUuOlvIMUZF9+JOVJyBp2s6pjeoBWc2MtgBo0S4j4ftisrw
-	2+mxury7dUyxuhFM02DuecvcCTGaSaiYhecAdpJjMSU+AhXN7QbcU7brWq6yq+2lrk7BetxagFa89
-	R6nwdFYVTZ7Msfc93XfOzfK4lkoHc4gLJaRDOgRtIi9PpDUE03htSZsTQHSV+j+i7ceNKJMpyteDX
-	dMcI26x2VIDH9kmtnfKK9buSmYP5FSbkFxD0GsdkW5Gcr0X1uJnNnKZNa0rON2B4tN6vzWo0YH0Wy
-	DY7aQMeQ==;
+	bh=WQBes+Rhm4CmEf2dIYJrRTeTEB+nCckXF9zSSKQEslk=; b=Nfv37YgF4sAfyNzgoHk3j8J4mT
+	S+qX+dt0VOw0uY3jCRJMQk8KZtCntXMCTwCBI5moy8oec6Ns5cpNLrHMr5Htn0qajtzdlqLgXAPrP
+	aHja4iCoQcuCWt1YMi1sPBP7LBell0EercDaC5KiyTELcuacJOQaEq6kEU13oF90o2uue1INieJTY
+	t4C7GhuXef294w4SaTu4y+T/nqTJH+STbnbsL6jAOgastwQM465M63gZQxfrnJiSJK///WAUdAt0z
+	T9gIKqIGnjfBFCA1x/DixpDtsASAOyuzQn33ANg3zTue4eoyLI7uZfiId9RvvN59XrOBCaQtVxomb
+	fmxkfHJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaynB-00000009nKC-2VKj;
-	Tue, 08 Dec 2026 17:15:53 +0000
-Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
+	id 1xaz8W-00000009qPr-1cmA;
+	Tue, 08 Dec 2026 17:37:56 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaymZ-00000009nFu-2WJJ
+	id 1xaz8O-00000009qNB-2v7b
 	for linux-rockchip@lists.infradead.org;
-	Tue, 08 Dec 2026 17:15:25 +0000
-Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-3874cf7625cso6099061eec.0
-        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 09:15:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750115; x=1797354915; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NfEycvGb3Oj/+3JYIoIBAQcwxzSHzewS+HiPXDQHQyY=;
-        b=FQbZSNyZ37YZjTPTsR/2cidDIkIYLLRHHvuQXhDZHImmXkoRIuj7kFZFhynRvd1dvA
-         /R0t0cmnqKMEtF1mcy9EKP7Qq0Rkts51ZmyCx6V2QxJt/f/4SWiJ40IVfDNpuhaN0FWJ
-         h7ZnaxIiH6TbVi2A5+wxxRwDTyimytS+YoGuSy8OakLSauvYhYPrUP+33FBU+Fc5uhqr
-         WjDORSq07AZFGM65k22zLxU86xkBMoPEOr6bCsIm1Rw86ItOkGafHzkF/DagPADl2nFW
-         ULuwMoLubJdh0puJDCjpRFt7nVgOCKRdz8sjOwc9qkLHpybWOmnVI56YoZ6Yc1oYUg5X
-         M5lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750115; x=1797354915;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NfEycvGb3Oj/+3JYIoIBAQcwxzSHzewS+HiPXDQHQyY=;
-        b=aStppQLiPPOuabCAVgX5MXZtXmJ8YuTboLZI9Fn7Ln049qPrfwu8cObnxvjr5NBZUt
-         XWbc8ALjBOZiVS5InOM5pzqgvV0dLEUROm7yerVOdsevfvC9+sigkqtCwjHl+TfbxK/v
-         vzy2I4lGJ1sa6jsRIizOJcWR2oUKcDM5PK2hHpcjPQClWs9xr6rXwRT5H5M68jLzwqDI
-         30v4rV6zzntjvWZaqraiZRIotIQ4E41Fjb/CgXfqgeI3ZCPXhD479PsGcmJWoIVEl8sF
-         mv0+PX9QVUG+wGgGLzjJsX93N1fEZrs+71E5Fzbb0+f+mJqDAlbdv/26+9UQxVJg8ajl
-         UfKw==
-X-Forwarded-Encrypted: i=1; AL+hErGZBRA7zuXD1+MVuxKB/BgoQQygqBatv9l9nK7HCZXS+7xd3YxFxT5vw2ac5sPPuNd4IYxicHZtJtxfJfJpYA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEArLhM0HueYbGDLRJ5il5kDfXn5gceR6a/Xsy1NlHL5QDb926D
-	MnXMEOXnIDTU8WQYrRTdZ6a2Q/BI/ekD8rK0LVaDLan682Dn8SLZsAtm
-X-Gm-Gg: AZFdTZfX/LxrgmN+B6rCL/UQz7tjKICqJ0A/X03sTAC8043IRm4n8QNXa6f2wd7CNPv
-	jt0p7VR0WbHekFUqUWGP9HvBcU7PokgIulrD5MsaXFrmq+eRhEo4mqZ1IdqdMW3zieY0QZQ923F
-	OpNGOuCP0kEzWRJj1et2WNcu20cNeu4XqukjXJ9WlCV2JKyeUOQoXbmvKc3Fr0pDKGVgfhR3t+p
-	cibUai5p4Nv8t2KCzCs9Jg+RwWfapMQEDf+ja5VZbnaJt5VeuSWEnVTSVtxuwE+4EewXZJS0coG
-	lhRCRYQLqHdmPEO2KGmrJzU9uHgfT7+eDDw0u4FhMmfmwS63K6NjATVy6YIyt3EISBexVl7MTgH
-	C20y9eUYyUnTzE7In9NbZ7H3/gw93x2G51lkH7Kc+EODwaxneWnWZjcI3hphvyeBGwwEDEM+06F
-	1e3CXK2VNI4VcuIoX5IfaI25lIkIjMqdbokyVNZ/6U/Bu88ctJEsnP/g0s0CDSz8FZC+cX2gs2h
-	XIszvljaC5xaULZku7OGPhNuhjxoEQYu8xOSxsLGE35JPOdOdu9SqkpfK+hF58xdoMJ5XJCPmk8
-	4r3yc6OwVbXTI0HmEB9iISL++6lMzetUA/CWt+KaFTIYSgLmP5yp65Ku/pRK5vs16w8YNkS6rTc
-	=
-X-Received: by 2002:a05:7301:905:b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-389bc59de69mr104199eec.23.1796750114281;
-        Tue, 08 Dec 2026 09:15:14 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm55130351eec.26.2026.12.08.09.15.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:15:13 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Fabio Estevam <festevam@nabladev.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH] ARM: dts: rockchip: rv1103b: Add the virtual and hypervisor timer interrupts
-Date: Tue,  8 Dec 2026 17:15:10 +0000
-Message-ID: <20261208171510.1282508-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	Tue, 08 Dec 2026 17:37:53 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208173743euoutp024ad293d3172f2f9578bf5a6750f9245b~vV__0Zu1I3230032300euoutp02Y
+	for <linux-rockchip@lists.infradead.org>; Tue,  8 Dec 2026 17:37:43 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208173743euoutp024ad293d3172f2f9578bf5a6750f9245b~vV__0Zu1I3230032300euoutp02Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796751463;
+	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=ADIvGl7Sh8vl73cKXNGEhemAptBkQRTpAiaEKsNwNlSRHlExh+5ddg+bYZDYOZiBf
+	 LLFqATCwWJFI2bINkYFLzXrgaxY/FVaGSBfqocvDHzJpTIlm4wta4pY3SPjufjscVI
+	 L37J5+PKwLj9WGO3UniX5z622FLuYiTr2fX8+w28=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208173742eucas1p22c451723cb77d198af195b12804b8a15~vV__Xyhy71326013260eucas1p2w;
+	Tue,  8 Dec 2026 17:37:42 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208173741eusmtip273a34a44af1b84b9bc16ad4ab4afa4c4~vV_9f8oDT2437224372eusmtip2R;
+	Tue,  8 Dec 2026 17:37:41 +0000 (GMT)
+Message-ID: <adb42737-8b59-498f-858a-604663dbb10a@samsung.com>
+Date: Tue, 8 Dec 2026 18:37:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 0/5] phy: Add the StarFive JH7110 Innosilicon HDMI
+ PHY
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
+	Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+	Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Emil Renner
+	Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, Marek
+	Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng
+	<zhengxingda@iscas.ac.cn>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua
+	Peisach <jpeisach@ubuntu.com>, Byron Stanoszek <gandalf@winds.org>, OOHehir
+	<oo.hehir@gmail.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+X-CMS-MailID: 20261208173742eucas1p22c451723cb77d198af195b12804b8a15
+X-Msg-Generator: CA
+X-RootMTR: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
+X-EPHeader: CA
+X-CMS-RootMailID: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
+References: <CGME20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71@eucas1p1.samsung.com>
+	<20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_091523_706854_E953EC27 
-X-CRM114-Status: GOOD (  12.14  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_093748_998117_37F3EF70 
+X-CRM114-Status: GOOD (  31.73  )
+X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,57 +94,130 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The arch timer node lists only the secure and non-secure physical timer
-interrupts. Without the virtual one, a 32-bit kernel that isn't in hyp
-mode falls back to the secure physical timer, so its clocksource reads
-CNTPCT while the vDSO reads CNTVCT. The boot firmware leaves CNTVOFF
-nonzero: on an RV1106B EVB2, user space's clock ran 110.46 s ahead of
-the kernel's, and came back 110 s off each time ntpd stepped the
-kernel's clock.
 
-List all four interrupts, as the binding orders them and the other
-Cortex-A7 Rockchip SoCs do. The kernel then takes the virtual timer
-("cp15 timer running at 24.00MHz (virt)"), kernel and vDSO read the
-same counter, and ntpd's offset on the same board is 2.8 ms.
 
-Fixes: b4dc241c68f5 ("ARM: dts: rockchip: Add support for RV1103B")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
-The same fix for the RV1106 is in the v4 of its dtsi series:
-https://lore.kernel.org/r/20261208165948.1280063-1-weihong.guan@gmail.com
+On 11/24/26 10:53, Michal Wilczynski wrote:
+> This series adds the HDMI PHY driver for the StarFive JH7110 and shares
+> the pre-PLL code it has in common with the Rockchip RK3328 Innosilicon
+> HDMI PHY.
+> 
+> Up to v5 it was part of the JH7110 display series [1]. It is split out
+> as Vinod suggested, so it can go through linux-phy on its own; the rest
+> continues as v6 of "drm: starfive: jh7110: Enable display subsystem".
+> Nothing here depends on the display series. The display series depends
+> on this one: its HDMI subsystem binding references the PHY binding from
+> patch 1, and it needs the PHY driver at runtime.
+> 
+> [1] https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
+> 
+> The JH7110 has the same Innosilicon PHY as the RK3328, offset by 0x100
+> because it sits behind the HDMI controller in a shared register block.
+> Patch 2 factors out the pre-PLL config format, table lookup,
+> determine_rate, recalc_rate and the pre-PLL programming; patch 3 moves
+> Rockchip onto it; patch 4 adds the JH7110 driver. Pixel clock tables,
+> post-PLL and analog config stay SoC specific.
+> 
+> Patch 3 should be a no-op for Rockchip - same writes, same order, same
+> values - and RK3228, whose pre-PLL is at different addresses, keeps its
+> own register code and shares only the lookup. I have no Rockchip
+> hardware, so it is build tested only (arm and riscv). A Tested-by would
+> help.
+> 
+> Patch 5 adds MAINTAINERS entries for the common Innosilicon HDMI PHY
+> library and for the JH7110 binding and driver.
+> 
+> Testing
+> =======
+> 
+> Tested on a VisionFive 2 v1.3B together with the display series, using
+> modetest: all 42 modes the sink advertises work, with pixel clocks from
+> 25.175 MHz up to 297 MHz. Display off/on at an unchanged pixel clock
+> and unbinding/rebinding the PHY driver work too.
+> 
+> Every commit builds for riscv and arm.
+> 
+> Changes in v8:
+> - Address the Sashiko review findings (Vinod):
+>   - Fix the fractional dividers of eight JH7110 pre-PLL table entries
+>     (25.175 MHz, 25.2 MHz and the six *.75 MHz rates) so that each
+>     entry produces the rate it describes; the 25.2 MHz entry
+>     (640x480@60) came out at 25 MHz and the others did not read back
+>     as a table rate
+>   - Avoid 32-bit overflows in inno_hdmi_phy_pre_pll_recalc_rate() and
+>     log the actual VCO rate
+>   - Make the JH7110 bias and RX enables follow the pixel clock prepare
+>     state, keep the cached rate across disable, and wait for the pre-PLL
+>     to lock when .set_rate runs on a prepared clock, so re-enabling at
+>     an unchanged rate works
+>   - Power the post-PLL down while its dividers are written
+>   - Drop the unused inno_read() and register macros, and use the
+>     macros instead of raw values
+>   - Get the reference clock and register the clock provider through
+>     devres so teardown runs in reverse probe order; drop .remove
+> - Add a MAINTAINERS entry for the common Innosilicon HDMI PHY library
+> - Link to v7: https://lore.kernel.org/r/20261106-jh7110-inno-hdmi-phy-v7-0-d49368303800@samsung.com
+> 
+> Changes in v7:
+> - Point the binding example comment at the hdmi-subsystem binding's new
+>   location in bindings/display/starfive/, where the display series moved
+>   it
+> - Rebased onto v7.4-rc1
+> - Link to v6: https://lore.kernel.org/r/20261028-jh7110-inno-hdmi-phy-v6-0-f3379684d97e@samsung.com
+> 
+> Changes in v6:
+> - Split out of the JH7110 display series (Vinod)
+> - inno_read() returns the regmap_read() error and recalc_rate checks it,
+>   instead of a failed read turning into a zero divisor (Vinod)
+> - Bound the pre-PLL and post-PLL table walks with the table size instead
+>   of relying on a sentinel (Vinod)
+> - Lowercase hex in the JH7110 pixel clock table (Vinod)
+> - New patch 5: a MAINTAINERS entry for the JH7110 HDMI PHY, moved out of
+>   the display series' entry
+> - Rebased onto v7.3, collected tags
+> - Link to v5: https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
+> 
+> ---
+> Michal Wilczynski (5):
+>       dt-bindings: phy: Add starfive,jh7110-inno-hdmi-phy
+>       phy: Add common Innosilicon HDMI PHY helpers
+>       phy: rockchip: inno-hdmi: Use the common Innosilicon PHY helpers
+>       phy: starfive: Add jh7110-inno-hdmi-phy driver
+>       MAINTAINERS: Add entries for the Innosilicon and JH7110 HDMI PHYs
+> 
+>  .../phy/starfive,jh7110-inno-hdmi-phy.yaml         |  49 ++
+>  MAINTAINERS                                        |  13 +
+>  drivers/phy/Kconfig                                |   8 +
+>  drivers/phy/Makefile                               |   1 +
+>  drivers/phy/phy-inno-hdmi.c                        | 359 +++++++++++++
+>  drivers/phy/rockchip/Kconfig                       |   1 +
+>  drivers/phy/rockchip/phy-rockchip-inno-hdmi.c      | 169 +------
+>  drivers/phy/starfive/Kconfig                       |  20 +
+>  drivers/phy/starfive/Makefile                      |   1 +
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c        | 561 +++++++++++++++++++++
+>  include/linux/phy/inno-hdmi-phy.h                  |  88 ++++
+>  11 files changed, 1126 insertions(+), 144 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3
+> 
+> Best regards,
 
- arch/arm/boot/dts/rockchip/rv1103b.dtsi | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Hi Vinod
 
-diff --git a/arch/arm/boot/dts/rockchip/rv1103b.dtsi b/arch/arm/boot/dts/rockchip/rv1103b.dtsi
-index 39f78e073..0408f9f65 100644
---- a/arch/arm/boot/dts/rockchip/rv1103b.dtsi
-+++ b/arch/arm/boot/dts/rockchip/rv1103b.dtsi
-@@ -40,7 +40,9 @@ timer {
- 		compatible = "arm,armv7-timer";
- 		clock-frequency = <24000000>;
- 		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
--			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
-+			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
-+			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>,
-+			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
- 	};
- 
- 	xin24m: oscillator-24m {
+Gentle ping on this series. v8 addresses all the Sashiko findings you
+pointed to in v7. Is there anything else needed from my side for it to
+be picked up?
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+Best regards,
 -- 
-2.56.1
-
+Michal Wilczynski <m.wilczynski@samsung.com>
 
 _______________________________________________
 Linux-rockchip mailing list
