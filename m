@@ -2,109 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F1D606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 20:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 007DB606A32D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 20:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H0DBFB+g;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jzUOFIYL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lg8SXtx/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=lmz7bEyd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lwzj5IWR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EV6w5xsaic4qYF6SNEkGUZlzIPBibyS0y8t6WX1xLAI=; b=H0DBFB+gW69KsC6/lI425b36Zl
-	VNyjqm6ynbJTM5Et5v+rLlezTPGo+v4a7Kdk2xNkTP0v4sQdDMJGvaVgIrdRPBpsYYIvicItQlKeY
-	iFnIiP5r7ZFMxLZZV3Yhw80qG2tYbCYYElojFHK9lgQaIzxsk7RxXnyAdyu0ygoaRecTH/uUerzxg
-	a6bQZznWWmAHxMU1tsUs/C1nAnf3Ee2l7QegRBLWGwkUOSQvG9pT+9hcopEH5g+4Q3Q4VgmfrIYGH
-	sUjs3Z2noxHrLOxLckpRKf7G+x/y9QcNXest2nOR3oBVCvbTa4vwvOgzl1u9jV52Gu7LJNkBE7Ecj
-	v2iu8KMg==;
+	bh=4akTOW27Qdz0vCRKUPmxFPQO94jdY3NW+ygQutW50d8=; b=lg8SXtx/kuSFYsZMilMrFNqWZs
+	NMlqnoYN3EgeSqAGrpuOVDDmVlB8ExX2rrn6MBaFO2tyCJM/CXKGxB2yy7sNksgQP4Ck4uaCtNIP4
+	09Eile7EjULC+zO7rcbtffq/eJEyO96HPk3uxxpTpUunrup7vmE+QCEhcdkeBwlmhlioIqYiMZWGW
+	tGdv+4eBlIXPwQTSHNyAlPLJFwZq78shJ63Dt8XvGHcvdfF/quwdUjDaeyXJe3gZJKlGi/55luyhO
+	35qOOCCDc6pqI/yLLjVjVilzY/FEjd20RzB93miOsQN5kZuMLXK/sjDmuZYQsZQYlfGnjvOFrNWfN
+	WJbOMC5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb24m-0000000AJ9O-2qQJ;
-	Tue, 08 Dec 2026 20:46:16 +0000
-Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
+	id 1xb2EL-0000000AJwe-02lI;
+	Tue, 08 Dec 2026 20:56:09 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb24h-0000000AJ8M-2eqf
-	for linux-rockchip@lists.infradead.org;
-	Tue, 08 Dec 2026 20:46:15 +0000
-Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso31649a12.3
-        for <linux-rockchip@lists.infradead.org>; Tue, 08 Dec 2026 12:46:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796762768; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ult5ophp7fX7GoRmeIVU2IPitN8ffV/PUfMANodeRykLYUeqmqRYCZK6a0Zi46Zbwb
-         t67DWlFsAPi6/jZErmJssg7UE6FwbKnkaZpvjEp1qVfL0uOW/rckbcHatl3OOmzI8Af9
-         fZZcthCJje/vpjnLGL/i2eCjpFFmIEduL/9wP0f7gGbOVW3cpbmpdeGGf7TkVlVO1nYT
-         BE0qF9l9HDeDmUQ5MZ051XnUXJNYkGYmOY3Snue9sxPJe4kkHIAOJ278rky8siP8NoHk
-         MUKbvkITrbZc9GDHARYgSbAbEMRZZzR1iQK+XeJ9kh4/sENPV+Gm+6bMod3mdfFYumJ4
-         55Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JsUD4kZIy8TnUtD0CENqdpKAZXW0N2c8+oJaUSTSmEY=;
-        fh=aK5IybkX57uFN2VCX4cSZ6G8//Fn3EaI6gKglp5J1zk=;
-        b=B8fKZC0ZW60nbnEKrduHyrhR7mtRj96M6F6vvr1IEbmx4NJOU9aHlBnoTu2D6Cn0ox
-         +5CVv25FwvzW64L3X3j024JJcbkxftxN5BvkWWd0FTrTbKtjYsUDfG2B5PmxB8fLwbdM
-         Z5NQXMCgyPMxQi3Zobl4KwIqIIQX/4R4a3wuE6g1NLyFNClKwWHqyWpOwhp+o0J6/19M
-         levQaBe8E2j1rPEupI3SKgLhDRHu4kIbqQQPdaAfjz7BouABzmaZWzKVjEgskA7l6soZ
-         Y24DVQShtsND9e5d/Wtms1K+OyNqMxnzLNVX0+I0hYCuGdS7HKAzQkbHHnmb3WOsHGQd
-         vQpg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796762768; x=1797367568; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JsUD4kZIy8TnUtD0CENqdpKAZXW0N2c8+oJaUSTSmEY=;
-        b=jzUOFIYLuiBDH2SHQbQ1Q+dRGgOSSmPiLgha2fHog7vxzY/B5gpmOdJbvCaV0uFwuU
-         2p7aeAKXkDsgxpu+ox9C7PyMXTlGTVuuPI0L1vQDrPu+yes4fOpZ6j9f7i3Xjas7Z9eQ
-         Ar7lBeupBh07eLfHTrRHi5yb3mkLScRJPTxsw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796762768; x=1797367568;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JsUD4kZIy8TnUtD0CENqdpKAZXW0N2c8+oJaUSTSmEY=;
-        b=Oo7llVN5E4pI3sZrijOSkzWz8OgtP3zaDoccEXoFfLy3vdqmeM1g8xGCEoCrQUu0Jv
-         kqMN5rKVpoLzFV703XnpNVmYgm8w+BOpaD3dxdc4F++ZkuH7V3G5RsFDOmN2qSKB96L8
-         ui3xrBm1nKKQ/YXgvOiBXDFlgHIwWtHuIhDs0oI/ygU+92TfNkTQOKuof5tnVfMVwoAE
-         U+2q/tWJwsD271DZkBNL10VB+hNa13GSQUFZ4hRFPdEv+cv6/IXXQDa9DmCiEaknBom0
-         VkZE8rN1M53OhhqSbyJ2YJIYQzg9G+EVqBtUTjeY/HnjFaeY5Vr1bkUp1AbFjNBP/E8o
-         IgTw==
-X-Forwarded-Encrypted: i=1; AL+hErG5ACApfvc9d0WKFyt38SCG2urw4dQq7uYiKugLQOkFTGVpMkIJdg5USUZLmWjtfl4IiXoKQxBU/bGrrOSRDQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH5gIa5NQlYaqxTaPtSqgVMT+36z22n9+f4SWVIb4t8xMNMQbdX
-	iOmMM2HpjYAr5Mvq4i8tATbHJvIgctOpriK1/SHUQPN20kKkpPac3oHfj8wrCylzddncItTqsPp
-	sL2J2ZBtOsTnGwC2J0a1Ps/4vOJHueFy4DhaoAnjI
-X-Gm-Gg: AZFdTZfHZ6P3cRaG4ah1NGuj3HtvFbLHyCNQwK4YSSSxlPvspIQrlFyUTW2Xc1TB24N
-	uAu+CFPVcR1Qv3Wqarvau5caBKaEuplZDi+0/c4hFJo5QGdD1noVH6MnKSVguHmILDlL6B912To
-	ihSm7uwf8iqMpPOuAps95brZpf/KCBRNsXZ9eQNM6GzAlszsJFIcBHUzJ/u5m6g0IX42ObHnXzn
-	O6p0AEagauB8cuOiOSxUK9NAEPJ1rvzrYRBESAn49CSdpEbsL6gactQUzEwbsg9+rJPhubN6p+P
-	6p48RqbhKn2WwOhQXPBzgHUAdNufYwaHeqr3fcHHfs0cC1tFzelcSuefLb9sxAnkSBDZfXRCOsb
-	oXmwvaiWfiXjLBZUo/Nl5DGAseUw5VTHFQeyzpgn4TRxwOBb+0HZpY7FGvkQzdWVQFMoIJDqlMA
-	c8
-X-Received: by 2002:a05:6402:5007:b0:6ba:90b8:6584 with SMTP id
- 4fb4d7f45d1cf-6be65f76890mr211016a12.27.1796762767935; Tue, 08 Dec 2026
- 12:46:07 -0800 (PST)
+	id 1xb2EI-0000000AJtp-18uI;
+	Tue, 08 Dec 2026 20:56:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=8Toa/rt54gwoElThm4Koop/JGVhU2V981H4wxsn007A=; b=lmz7bEyd2RaJU5OMcfj/s4G82B
+	0HX1k5k7BJbWSBjyfUYMi2STHDeG//q5//RdLEoMa1azf23XsjuAxs6qsSoRPzkqefIuRrNlv/eWI
+	q7N+n4J2lxz2wvbrV3sWqlsn2ON67WKH/IAQzB5HRRfPVkI+6XC8hZEzKv72pnOE398FoAm1O7J8k
+	AuzNr0QUJAYrAEHf1LVXN7QvpTg9yDn7nT1/veUpXL8F0XCDaCgmdo4sgVHP65rAwKu7+WZ2XleY5
+	4N936IU25HhTwWD2k4j5VofntUyrsmk4cEgXjzKPbLGt5/O0o3ZbiI9MZa4WvOwQGAieef2son/Wf
+	QagUl62w==;
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb2ED-00000000Aze-3N7M;
+	Tue, 08 Dec 2026 20:56:04 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796763355;
+	bh=ewnBBPDQ9y5KJL/GmCI2isNEMfg1FsWZP9kkUt3q6T8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=lwzj5IWR33fySO8DP2ksuXH43lXmZXD7K6dT5gUXjgNiT52YZaTGMX6bMslTAxkw7
+	 T3n0xtyhcS/P7QSf0GlbayWH8T6cikOCPD1Aw4qnbqIWJBgT5SdJVbRJgUO3Clvo4g
+	 V/1m4okY6o9LMW0ZgububHhrrrwCjg+XxsviYB5E1uq2muv/fuxIQA8PrUk+FUP747
+	 +HXWRHrOTWPJ4TyiZ0rl2yEoxbAMVLW294YVqpicuVxuvTE3WPPVuef6scxlkNZC7Q
+	 UHebWKRa5JWXMl7YtXkoxuApGBNEy/6tTnuEj24P2Pdk49KDFY8XsxGvVEwGpSH0bm
+	 j5TDBZz76gtmg==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id BB13A17E12B9;
+	Tue, 08 Dec 2026 21:55:53 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Date: Tue, 08 Dec 2026 15:55:33 -0500
+Subject: [PATCH v6 4/6] media: v4l2-core: Add v4l2-metrics interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260729133609.3465563-1-sjg@chromium.org> <20261203145959.700574-1-weihong.guan@gmail.com>
- <20261208133033.2212023-1-angelo.compagnucci@gmail.com> <20261208170348.1280760-1-weihong.guan@gmail.com>
-In-Reply-To: <20261208170348.1280760-1-weihong.guan@gmail.com>
-From: Simon Glass <sjg@chromium.org>
-Date: Wed, 9 Dec 2026 09:45:54 +1300
-X-Gm-Features: Aa3M54qqATlCYYxxNdFzXpL_MXTRy1LQ69cJBNiT_fQ3025dzFcMTh1pgHzN08I
-Message-ID: <CAFLszTjPsMfz4F9xH6vZT1v8xaaVA3aWmuYEyuWK3AQKgsw5fA@mail.gmail.com>
-Subject: Re: [PATCH v3 0/6] Add support for the Rockchip RV1106 and RV1103
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Message-Id: <20261208-v4l2-add-fdinfo-v6-4-f73e7cd756ba@collabora.com>
+References: <20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com>
+In-Reply-To: <20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, kernel@collabora.com, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_124611_680287_5434C22F 
-X-CRM114-Status: GOOD (  13.94  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261208_205602_105834_F4C94460 
+X-CRM114-Status: GOOD (  30.67  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,42 +95,374 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Weihong,
+Add helpers that let V4L2 drivers report per file handle hardware usage
+through fdinfo, using the keys documented in
+Documentation/userspace-api/media/drivers/v4l2-usage-metrics.rst.
 
-On Wed, 9 Dec 2026 at 06:03, Weihong Guan <weihong.guan@gmail.com> wrote:
->
-> Hi Angelo,
->
-> Thanks, that helps a lot. v4 is out:
->
-> https://lore.kernel.org/r/20261208165948.1280063-1-weihong.guan@gmail.com
->
-> I tested it on a Mini B from RAM with the root on the microSD card, so
-> booting from the SPI NAND and the Mini A setup are the two cases I
-> haven't covered; your Tested-by on those would be very welcome. Note
-> the NAND partitions in the Mini B dts are those of Simon's U-Boot
-> series, which matches your setup.
->
-> For the timer: with v4 the kernel should say "arch_timer: cp15 timer
-> running at 24.00MHz (virt)". With v3 it's "(phys)", and user space's
-> clock (date, clock_gettime()) can then drift away from the kernel's
-> when the firmware leaves CNTVOFF nonzero.
->
-> Looking forward to the Mini A patches.
->
+A struct v4l2_metrics is embedded in struct v4l2_fh and is initialized
+and released by v4l2_fh_init() so drivers don't manage its lifetime.
+It defaults to a single core and an unknown driver type.
 
-Thanks for picking this up. I still have a board in my lab but haven't
-made time to do another spin.
+A limit of 32 cores is fixed so that there is no allocations needed at
+initialization time.
+It also ensures that missing v4l2_fh_exit() calls don't leak memory.
 
-Regards,
-Simon
+Drivers describe their context with:
+ - v4l2_metrics_set_driver_type(): sets "v4l2-driver-type"
+ - v4l2_metrics_set_core_count(): number of hardware cores to report
+
+and account for each completed job with:
+ - v4l2_metrics_update_hw_time(): adds to "v4l2-core-usage-time-<id>"
+ - v4l2_metrics_update_hw_cycles(): adds to the optional
+   "v4l2-core-usage-cycles-<id>", which is only shown once the counter is
+   non-zero
+
+Counters are atomic so they can be updated from interrupt context.
+
+From their show_fdinfo callback, drivers then call:
+ - v4l2_metrics_show(): prints the driver type and per-core counters
+ - v4l2_metrics_show_cur_max_freq(): prints "v4l2-maxfreq-<id>" and
+   "v4l2-curfreq-<id>"
+
+The frequency helper takes plain values instead of storing a clock
+reference in struct v4l2_metrics because:
+ - clocks are a device property, not per file handle state
+ - it keeps clock handling out of v4l2-core
+ - drivers manage clocks differently (single clock, clk_bulk, devfreq,
+   ...), which a generic setter could not cover
+
+DRM lets each driver print the documented clock keys itself. A helper
+keeps the format consistent across V4L2 drivers instead.
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+ drivers/media/v4l2-core/Makefile       |   2 +-
+ drivers/media/v4l2-core/v4l2-fh.c      |   2 +
+ drivers/media/v4l2-core/v4l2-metrics.c | 111 +++++++++++++++++++++++++++++
+ include/media/v4l2-fh.h                |   3 +
+ include/media/v4l2-metrics.h           | 125 +++++++++++++++++++++++++++++++++
+ 5 files changed, 242 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/v4l2-core/Makefile b/drivers/media/v4l2-core/Makefile
+index 329f0eadce99..4bfd4e19dff8 100644
+--- a/drivers/media/v4l2-core/Makefile
++++ b/drivers/media/v4l2-core/Makefile
+@@ -9,7 +9,7 @@ ccflags-y += -I$(srctree)/drivers/media/tuners
+ tuner-objs	:=	tuner-core.o
+ 
+ videodev-objs	:=	v4l2-dev.o v4l2-ioctl.o v4l2-device.o v4l2-fh.o \
+-			v4l2-event.o v4l2-subdev.o v4l2-common.o \
++			v4l2-event.o v4l2-subdev.o v4l2-common.o v4l2-metrics.o \
+ 			v4l2-ctrls-core.o v4l2-ctrls-api.o \
+ 			v4l2-ctrls-request.o v4l2-ctrls-defs.o
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-fh.c b/drivers/media/v4l2-core/v4l2-fh.c
+index 803f45a6a150..6a43b074a08c 100644
+--- a/drivers/media/v4l2-core/v4l2-fh.c
++++ b/drivers/media/v4l2-core/v4l2-fh.c
+@@ -18,6 +18,7 @@
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-mc.h>
++#include <media/v4l2-metrics.h>
+ 
+ static atomic64_t v4l2_fh_client_id = ATOMIC64_INIT(0);
+ 
+@@ -42,6 +43,7 @@ void v4l2_fh_init(struct v4l2_fh *fh, struct video_device *vdev)
+ 	INIT_LIST_HEAD(&fh->subscribed);
+ 	fh->sequence = -1;
+ 	mutex_init(&fh->subscribe_lock);
++	v4l2_metrics_init(&fh->metrics);
+ }
+ EXPORT_SYMBOL_GPL(v4l2_fh_init);
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-metrics.c b/drivers/media/v4l2-core/v4l2-metrics.c
+new file mode 100644
+index 000000000000..629a21c0a9de
+--- /dev/null
++++ b/drivers/media/v4l2-core/v4l2-metrics.c
+@@ -0,0 +1,111 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * v4l2-metrics.c
++ *
++ * V4L2 metrics management.
++ *
++ * Maintain a per-file handle list of metrics about the hardware and handle
++ * exposing it in the fdinfo.
++ *
++ * Copyright (C) 2026 Collabora.
++ *
++ * Contact: Detlev Casanova <detlev.casanova@collabora.com>
++ */
++
++#include <linux/errno.h>
++#include <linux/export.h>
++#include <linux/string.h>
++#include <linux/types.h>
++#include <linux/seq_file.h>
++#include <media/v4l2-metrics.h>
++
++static const char * const driver_type_name[] = {
++	[V4L2_DRIVER_TYPE_UNKNOWN] = "unknown",
++	[V4L2_DRIVER_TYPE_STATELESS_ENCODER] = "stateless-encoder",
++	[V4L2_DRIVER_TYPE_STATELESS_DECODER] = "stateless-decoder",
++};
++
++void v4l2_metrics_init(struct v4l2_metrics *metrics)
++{
++	memset(metrics, 0, sizeof(*metrics));
++	metrics->driver_type = V4L2_DRIVER_TYPE_UNKNOWN;
++	metrics->num_cores = 1;
++}
++
++int v4l2_metrics_set_core_count(struct v4l2_metrics *metrics, unsigned int num_cores)
++{
++	if (num_cores > V4L2_METRICS_MAX_CORES)
++		return -EINVAL;
++
++	if (num_cores == metrics->num_cores)
++		return 0;
++
++	memset(metrics->cores, 0, sizeof(metrics->cores));
++	metrics->num_cores = num_cores;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_set_core_count);
++
++void v4l2_metrics_update_hw_time(struct v4l2_metrics *metrics, u64 time_ns, unsigned int core_id)
++{
++	struct v4l2_metrics_core *core;
++
++	if (core_id >= metrics->num_cores)
++		return;
++
++	core = &metrics->cores[core_id];
++
++	atomic64_add(time_ns, &core->hw_usage_time);
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_update_hw_time);
++
++void v4l2_metrics_update_hw_cycles(struct v4l2_metrics *metrics, u64 cycles, unsigned int core_id)
++{
++	struct v4l2_metrics_core *core;
++
++	if (core_id >= metrics->num_cores)
++		return;
++
++	core = &metrics->cores[core_id];
++
++	atomic64_add(cycles, &core->hw_usage_cycles);
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_update_hw_cycles);
++
++void v4l2_metrics_set_driver_type(struct v4l2_metrics *metrics, enum v4l2_driver_type type)
++{
++	if (type >= V4L2_DRIVER_TYPE_COUNT)
++		return;
++
++	metrics->driver_type = type;
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_set_driver_type);
++
++void v4l2_metrics_show(struct v4l2_metrics *metrics, struct seq_file *m)
++{
++	unsigned int core_id;
++
++	seq_printf(m, "v4l2-driver-type:\t%s\n", driver_type_name[metrics->driver_type]);
++
++	for (core_id = 0; core_id < metrics->num_cores; core_id++) {
++		struct v4l2_metrics_core *core = &metrics->cores[core_id];
++		u64 cycles = atomic64_read(&core->hw_usage_cycles);
++
++		seq_printf(m, "v4l2-core-usage-time-%u:\t%llu ns\n", core_id,
++			   (u64)atomic64_read(&core->hw_usage_time));
++
++		if (cycles)
++			seq_printf(m, "v4l2-core-usage-cycles-%u:\t%llu\n",
++				   core_id, cycles);
++	}
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_show);
++
++void v4l2_metrics_show_cur_max_freq(struct seq_file *m, unsigned long cur_freq,
++				    unsigned long max_freq, unsigned int core_id)
++{
++	seq_printf(m, "v4l2-maxfreq-%u:\t%lu Hz\n", core_id, max_freq);
++	seq_printf(m, "v4l2-curfreq-%u:\t%lu Hz\n", core_id, cur_freq);
++}
++EXPORT_SYMBOL_GPL(v4l2_metrics_show_cur_max_freq);
+diff --git a/include/media/v4l2-fh.h b/include/media/v4l2-fh.h
+index c4220582d620..43ac9614421f 100644
+--- a/include/media/v4l2-fh.h
++++ b/include/media/v4l2-fh.h
+@@ -17,6 +17,7 @@
+ #include <linux/kconfig.h>
+ #include <linux/list.h>
+ #include <linux/videodev2.h>
++#include <media/v4l2-metrics.h>
+ 
+ struct video_device;
+ struct v4l2_ctrl_handler;
+@@ -29,6 +30,7 @@ struct v4l2_ctrl_handler;
+  * @ctrl_handler: pointer to &struct v4l2_ctrl_handler
+  * @client_id: globally unique identifier of this file handle, used to
+  *	       distinguish duplicated and shared file descriptors
++ * @metrics: metrics information for this handle
+  * @prio: priority of the file handler, as defined by &enum v4l2_priority
+  *
+  * @wait: event' s wait queue
+@@ -46,6 +48,7 @@ struct v4l2_fh {
+ 	struct video_device	*vdev;
+ 	struct v4l2_ctrl_handler *ctrl_handler;
+ 	u64			client_id;
++	struct v4l2_metrics	metrics;
+ 	enum v4l2_priority	prio;
+ 
+ 	/* Events */
+diff --git a/include/media/v4l2-metrics.h b/include/media/v4l2-metrics.h
+new file mode 100644
+index 000000000000..b31bf18a924a
+--- /dev/null
++++ b/include/media/v4l2-metrics.h
+@@ -0,0 +1,125 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * v4l2-metrics.h
++ *
++ * V4L2 metrics management.
++ *
++ * Maintain a per-file handle list of statistics about the hardware and handle
++ * exposing it in the fdinfo.
++ *
++ * Copyright (C) 2026 Collabora.
++ *
++ * Contact: Detlev Casanova <detlev.casanova@collabora.com>
++ */
++#ifndef V4L2_METRICS_H
++#define V4L2_METRICS_H
++
++#include <linux/atomic.h>
++#include <linux/types.h>
++
++struct seq_file;
++
++enum v4l2_driver_type {
++	V4L2_DRIVER_TYPE_UNKNOWN = 0,
++	V4L2_DRIVER_TYPE_STATELESS_ENCODER,
++	V4L2_DRIVER_TYPE_STATELESS_DECODER,
++
++	V4L2_DRIVER_TYPE_COUNT,
++};
++
++#define V4L2_METRICS_MAX_CORES	32
++
++struct v4l2_metrics_core {
++	atomic64_t hw_usage_time;
++	atomic64_t hw_usage_cycles;
++};
++
++struct v4l2_metrics {
++	enum v4l2_driver_type driver_type;
++	struct v4l2_metrics_core cores[V4L2_METRICS_MAX_CORES];
++	unsigned int num_cores;
++};
++
++void v4l2_metrics_init(struct v4l2_metrics *metrics);
++
++/**
++ * v4l2_metrics_set_core_count - Set the number of hardware cores
++ *
++ * @metrics: pointer to &struct v4l2_metrics
++ * @num_cores: number of hardware cores to report metrics for
++ *
++ * Sets the number of cores for which per-core metrics are reported. The
++ * default is a single core. When the number of cores changes, all per-core
++ * counters are reset, so this should be called when opening the file handle,
++ * before any usage is recorded.
++ *
++ * Return: 0 on success, or -EINVAL if @num_cores is greater than
++ * %V4L2_METRICS_MAX_CORES.
++ */
++int v4l2_metrics_set_core_count(struct v4l2_metrics *metrics, unsigned int num_cores);
++
++/**
++ * v4l2_metrics_update_hw_time - Account hardware usage time to a core
++ *
++ * @metrics: pointer to &struct v4l2_metrics
++ * @time_ns: time in nanoseconds the core spent processing work
++ * @core_id: index of the core that processed the work
++ *
++ * Adds @time_ns to the usage time of core @core_id. The update is ignored if
++ * @core_id is not lower than the number of cores. Safe to call from any
++ * context, including interrupt context.
++ */
++void v4l2_metrics_update_hw_time(struct v4l2_metrics *metrics, u64 time_ns, unsigned int core_id);
++
++/**
++ * v4l2_metrics_update_hw_cycles - Account hardware clock cycles to a core
++ *
++ * @metrics: pointer to &struct v4l2_metrics
++ * @cycles: number of clock cycles the core spent processing work
++ * @core_id: index of the core that processed the work
++ *
++ * Adds @cycles to the usage cycles of core @core_id. The update is ignored if
++ * @core_id is not lower than the number of cores. Safe to call from any
++ * context, including interrupt context.
++ *
++ * The cycles key is only reported in fdinfo once the counter is non-zero.
++ */
++void v4l2_metrics_update_hw_cycles(struct v4l2_metrics *metrics, u64 cycles, unsigned int core_id);
++
++/**
++ * v4l2_metrics_set_driver_type - Set the type of the V4L2 device
++ *
++ * @metrics: pointer to &struct v4l2_metrics
++ * @type: type of the device, as &enum v4l2_driver_type
++ *
++ * Sets the value reported by the v4l2-driver-type key. The default is
++ * %V4L2_DRIVER_TYPE_UNKNOWN. Invalid values are ignored.
++ */
++void v4l2_metrics_set_driver_type(struct v4l2_metrics *metrics, enum v4l2_driver_type type);
++
++/**
++ * v4l2_metrics_show - Print the metrics in the fdinfo file
++ *
++ * @metrics: pointer to &struct v4l2_metrics
++ * @m: pointer to the fdinfo &struct seq_file
++ *
++ * Prints the v4l2-driver-type key and the per-core usage keys. Meant to be
++ * called from the &v4l2_file_operations.show_fdinfo callback of the driver.
++ */
++void v4l2_metrics_show(struct v4l2_metrics *metrics, struct seq_file *m);
++
++/**
++ * v4l2_metrics_show_cur_max_freq - Print the clock frequencies of a core
++ *
++ * @m: pointer to the fdinfo &struct seq_file
++ * @cur_freq: current frequency of the core main clock, in Hz
++ * @max_freq: maximum frequency of the core main clock, in Hz
++ * @core_id: index of the core
++ *
++ * Prints the v4l2-maxfreq-<core_id> and v4l2-curfreq-<core_id> keys. Meant to
++ * be called from the &v4l2_file_operations.show_fdinfo callback of the driver.
++ */
++void v4l2_metrics_show_cur_max_freq(struct seq_file *m, unsigned long cur_freq,
++				    unsigned long max_freq, unsigned int core_id);
++
++#endif /* V4L2_METRICS_H */
+
+-- 
+2.56.1
+
 
 _______________________________________________
 Linux-rockchip mailing list
