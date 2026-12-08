@@ -2,79 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76A0606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 21:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0EA606A336
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 21:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QPnOjgjN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYkMZyMk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qtdi1Hdc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=17z5WHKw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+xRdx8nXFfSCmH7DeC7K+iW81Jk/t1WTzklp6tkRqOE=; b=QPnOjgjNjoz3xJXHwm5J4pFcH9
-	P1zUUASoIzRTqmkf0LjUJvh4bfpAukHr0DZ/HCQUD3kwsRyW9aUD9jmUYJH81skeKQ/LemUfGZaVm
-	bzd0Fiyd/uUDMV6fDeX3dcLlGQm58SZ4BHP42rzbbWTrio3O+Xx4R8/GBjH1P7cIzB/T8zMHOBjWL
-	B7RxWKbJGGoIypmRDz14CRM6BvRPrXnrIgvxx5MmhzC+KzMASfouTobMYCwMCIJA1h2Wc7pKvKcdQ
-	CQvJA+F4L6MC0P76CtnlPTtW5PtMxKYnBsmZ8IjxzodlZogd2AAcWYNuRKZeF8nWIL3mfGtyCLi6S
-	IPiuVXzA==;
+	bh=Fqiud3CpnvWivKTIKr+djFUqNBXr/XsCuqlKqlcqz4o=; b=Qtdi1HdcKJ9rzRjUg8Xfx7RBlQ
+	TTIFtWinB9vAijiPIZFA9XwxvkkP0/Up79w8VYq2kyM+lJQffhyiTz2RoXmtAkYeszZuAleGFbjnZ
+	SQolLAIyxNQqkweJoeeLlB+xeri8hVQEU93O0Dbk5+l6Uz13IiO3uXK6tzqZPs91a/N9mdkzZU7rb
+	YoLisjqpR3zUEloDUHQ3LEhJe48RIsFgKzHtoVpzz4oze/jO1Hbdxi/D1h5Tl90z6qpQ9gfgRglxL
+	Jc0ZztedKcSEkpD/fHnL27Ji3q4QPxhMbUHUGLBezk6Bl+tJjiLbymyZL+RAtt89DVdchvvGpyt1p
+	KgqB+Fmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2eP-0000000AOyx-0HMM;
-	Tue, 08 Dec 2026 21:23:05 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xb2tA-0000000AR91-03Ds;
+	Tue, 08 Dec 2026 21:38:20 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2eG-0000000AOu7-2L7A;
-	Tue, 08 Dec 2026 21:23:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E3B141FB8;
-	Tue,  8 Dec 2026 21:22:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E101F00A04;
-	Tue,  8 Dec 2026 21:22:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764976;
-	bh=kexmdLajC7dNQzWyVPyWvmbX5uIYrvf7nBmsZe5Of30=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=WYkMZyMkTUL3r8zUw96FHbey/DzX62hjhGokz9GyVjBp79n7Uhssmrhf50eni1jg4
-	 GBO/xLEEmG4eV5rhBL0gfSdLDl6hn1PXnzF9h9k80ZoIr/TIVxz0iCgMfM72z/f0ru
-	 Ef4BQiJTJXwwChTfabO5cpnwAonSuHUPc5lWlTRvoNjJHxZyh2bDMsAjcJ3TN2Ru5O
-	 eHEK/acl7KHJsN38qmPRjtl3KeweYqDcW7SlZTVjBJ696EenirMWFXhd8CuvptDYn3
-	 ZtQ4xLOsdKdEhDyQaQ4h4AxLvh8X+IntgOZPixwDJxptZ3NEAdat6PxnqZDZ4YxASp
-	 Jj4eqaHhWE3fQ==
-Date: Tue, 8 Dec 2026 15:22:55 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Keith Busch <kbusch@kernel.org>,
-	mx2pg@pm.me, Lukas Wunner <lukas@wunner.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	id 1xb2t4-0000000AR4Q-2eAt;
+	Tue, 08 Dec 2026 21:38:18 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=iKecUkbd2mB1rO/nAl2ekFcQDPdaQEnqKToEHs6NcCM=; b=17z5WHKwo5BQYZ9Zy1LhkpzWPB
+	8UKQoV6zGvdc2iZQGWjGP3Xn3Zs67Jv6oU0VhP8pRKQKwli5cSMFOdaPdrLx2lkpA4KqatmQwb1WA
+	xjuI0TP0R4b+xxDDQ9sM1erx3oPQH6KGHVXDdHiu7t2f+lG7fFTUE25yWUboZ8UF0dGpjIAfU3sI4
+	A24aaKuFrqX6XHi0/Z14Q5yCiA6693C3jmj20i9232XyZO9xUZ7zU7W2+H1GWk9oY65CFTlnoNTl7
+	RQxZyEXQTgpxlFGdGOs2w0LO1j7XLx39aEec68xCmQCUDz4FhqLjHKSzhMtCMg+GxKnr8j/Y1DF9L
+	6KJd1Q4A==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
- hierarchy
-Message-ID: <20261208212255.GA1593242@bhelgaas>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: Keep the PCIe power of Kobol Helios64 on
+Date: Tue,  8 Dec 2026 22:37:58 +0100
+Message-ID: <179676587326.2470885.1614317076832690833.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261118-helios64-pcie-always-on-v1-1-b77dcf4f01b4@iav.lv>
+References: <20261118-helios64-pcie-always-on-v1-1-b77dcf4f01b4@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261020122854.1500883-7-cassel@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_133814_687653_34538F40 
+X-CRM114-Status: GOOD (  11.17  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,32 +71,34 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
-> With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
-> only matches each device's Maximum Payload Size (MPS) to its upstream
-> bridge.  Root Ports have no upstream bridge, so their MPS stays at
-> whatever firmware or the hardware default (128 bytes) left there, and the
-> hierarchy below them inherits that value even if the Root Port and all
-> devices below it support more.
-> 
-> Once the hierarchy below a Root Port has been scanned, and before drivers
-> are bound, set the Root Port and every device below it to the largest MPS
-> they all support, even if that is more than firmware programmed.  Do this
-> from pcie_bus_configure_settings(), which the host bridge, ACPI and
-> hotplug paths call after scanning, and from pci_rescan_bus() and
-> pci_rescan_bus_bridge_resize(), which don't.
 
-I can't parse that last sentence.  Which don't what?  Maybe this needs
-to be split into two sentences, one for
-pcie_bus_configure_default_mps() and another for
-pcie_rescan_configure_default_mps()?
+On Wed, 18 Nov 2026 23:01:05 +0000, Igor Velkov wrote:
+> The JMB585 SATA controller needs PERST# high for about 60 ms after its
+> supply comes up. If PERST# is low at power-on, the chip stays dead
+> until the next power cycle.
+> 
+> At boot pcie_power is already on and PERST# is pulled high, so the
+> driver only pulses PERST# on a running chip. On unbind the driver
+> switches pcie_power off; on bind it asserts PERST# before it switches
+> the supply back on, and the link never trains (LTSSM in Detect.Active).
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] arm64: dts: rockchip: Keep the PCIe power of Kobol Helios64 on
+      commit: d1102aa3fb6fe0769c156dba7967aef523fd9cd2
+
+Best regards,
+-- 
+Heiko Stuebner <heiko@sntech.de>
 
 _______________________________________________
 Linux-rockchip mailing list
