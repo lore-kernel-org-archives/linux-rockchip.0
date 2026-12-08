@@ -2,109 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1796C606A32D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 03:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEAB606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 04:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LvQ9tY8T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUiu5M1h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PdWyX4Rt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHmOCE7t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=H109UkcecnCNCmZtWpnUPO77EgQjNRfxM09wZEgolQ0=; b=LvQ9tY8TQ/7h4IOoahAi4idR+b
-	B7uPoPv0IEcjL07BEcyhqdvMDgk3Cx/VZ96HKM+pBDQxgY0j+ppNUdzEEH/OeMyE7dQwkCRVIJaD9
-	elTphTK7FNuAY0ZajrHsLgqsrQ6rQMYID1Hp0RgU82iINijcLtsO9BxJYZkOJaTLqpFrfxlsm/pTV
-	kv4TY4/jsa9t0osda9m98hKZao2a7lyPiDZ4ClEQrYYdxG+kJ7nn38ZnpgqBhgq7MSuzMwhnwKzo3
-	wwN1uoDFgHUFyvF3L9jzLpG/4qh5x6y1hBzL3aFPCoIvSa0Wxl3FBWVNiyXRMdlhGCwbT5V5UrJRC
-	iTHtc1vA==;
+	bh=Uc8gzHYc6ecOTRi46B3aaWW1+BHtAzxAg1Rnv6kFYZY=; b=PdWyX4Rt4JbOodbo1mID9mbPcs
+	yuni7PPs9/2CgTXdYiMuib14m7u/0xrJKeC92bP+yfoNxPlNxiOUfsnlQLNIxqpxeNH6wHW0+bz2t
+	ANXOlhICzNq36uQ5RFSgAUJgAIKZnNmdBJemAe72DDVrkem+zIoE9Zha+DIQuMhR7qx5jjk5supZh
+	clRZ0VCatd/7gnzEmlVT1B4YlGnu/c38AlTBuZbDdpwrTxAi4FpchEzxtfmL8KO+ZuuXn64NyluuE
+	SkXAFb6lbEHOvixpNYL8uf/SUTb542ridWOhtQgkM8xJGv+Q6cZ+q5L+x50DO16yEVGGEZHQ9uVaG
+	a00lxGgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamIl-000000087rR-15Cv;
-	Tue, 08 Dec 2026 03:55:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xamyh-00000008BDU-1mDD;
+	Tue, 08 Dec 2026 04:38:59 +0000
+Received: from mgamail.intel.com ([198.175.65.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamIj-000000087qG-1jza;
-	Tue, 08 Dec 2026 03:55:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0509E453E4;
-	Tue,  8 Dec 2026 03:55:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796702136;
-	b=cToTzIhB/7UU1vvdSILSzGwn8e00A+y67bq1B8hu6ZFtr91pfIEOfwMq1ISsa/jcvbRl
-	 JFL/SfTRFD8fMha5lovt8S9Rj/YjWxyJ7FWarVxlU56XV6G9wZCJtlhmhsbwCwN2LODKt
-	 j/TwJUfUKEztKeKeF80e+VpvViVOLuzitN3sEefxczNgFaX9eXJStI0UWG3MoPVzdiA/y
-	 alfuDbvAhkszJt/f5q3RzY1NtO//kr9WshkBHA9SDtspUatD3G+ELVuvXdCgBSxpCIa3L
-	 gVydxAO26bTGhow2Uwnf6Mg+blpsiQeCVhiHitl7CbUyJX98JwcPjeGwWZjPOTZ2YoA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796702136;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IOhs81jcSTQ2cMAzN0GrKdOkIdJvDY3YHqv12WTTOZA=;
-	b=JHkqiSdCoB+ZSxeMfL+CJMbElFHu4xV0+yW/abES5qSdc/MqU4xNgvnAwA1YteFiE5x2
-	 BNHdUWkyFsI0jn4Iapgk6PbBm9M5Rlt797ai49cLvd7ZksfgL9NY29A+MCWjsbNepWFUV
-	 k73rTxLokp4WTeY5wSvyNyHsAj56rOKhF6nVkJFMJa16jhwL+z+vippHCvC4qArrB7V3n
-	 ElVSq/n4Yh6ND6dg0ELvxFM/KJdELEOsJ/V1SDBgruiJ3GrJfvFGpfUwKeHnHnD5zqX2h
-	 y3THg8aH7otYKSqQaNaAAGBQE4VNGCfD9FKrlaNjbh7kGjR7FfMClnfVCnJbosKd8zg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 419B11F00A06;
-	Tue,  8 Dec 2026 03:55:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796702136;
-	bh=IOhs81jcSTQ2cMAzN0GrKdOkIdJvDY3YHqv12WTTOZA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GUiu5M1howR3ljCdXMbzA9oCwqiveLyW/H40M+yegHdYo/J08u0kb2xlRJDm0DXcj
-	 yIBUbE3A2UqEDkHgkXG5zpqYcnH2x7dqDtK9HKpLqfgHxp0e2XGbI6m5PdlZyojisA
-	 AJRIX95BwGwR3VAeen0psqz1slmLmiG2dwwkXz3DDSkAW/Ze/zinEizKh1GYwthgJv
-	 E+VcoQ9YQQDIRPUWR7mz/MQcB3Yoa9B5/+DxzPCTb1vqjTpu1NO5QMqb5CmVfftVwm
-	 eGT6+fYohX47jFBcQ/QNIbSp5W9AxBAqBmLR6N8UZhXVXcL/m6rag2a/uLJjYYs9NF
-	 fgBHa0Fop8UGQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C3BFB5111B;
-	Tue,  8 Dec 2026 03:55:35 +0000 (UTC)
-From: Chiyuki Akatsuki via B4 Relay <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Tue, 08 Dec 2026 11:55:34 +0800
-Subject: [PATCH v2 3/3] arm64: dts: rockchip: Add VOP and LCDC pinctrl to
- RK3308
+	id 1xamye-00000008BBx-0fWH;
+	Tue, 08 Dec 2026 04:38:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796704736; x=1828240736;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=;
+  b=NHmOCE7ty7Tnd1YWu4DV6GJmV0O295EfNCUJWZcjNby04l98hh3A96UZ
+   ueI9T1kFPbqhJt8p6CILni9wik6M3Aa6JcvXaVRS8hPswv69ZIjIR0owV
+   Ck8nm4X/RE1BeXA9yNmYlZxcXz2AJr2p8NlQG1B3JgBBhkLSfo5W9nPTy
+   7FzC6H7gtSxHp2vLYOPM+Osd8vPJx8urZHNn5cjN+rZYcocTkkuQJeQhn
+   fl/6mOpPg5gInmL7+VQVAEagF7uAbTTLee05ZVouZ6B652JWAe2qbZjFK
+   vchqFxwoJe6WqFEaFaoGjnm3KJ+cht+ge22WrPlBx53sZpKugRin893GD
+   w==;
+X-CSE-ConnectionGUID: 8xYfCOR8RR6c4fqOd2HE9w==
+X-CSE-MsgGUID: u3C4SKxkRXGAoJ1gal2l4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5559626"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5559626"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 20:38:55 -0800
+X-CSE-ConnectionGUID: XZB9vlxUS1ixt08OsrF2bw==
+X-CSE-MsgGUID: Cx5UoxXmSRuJ8N/2vNKzhw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14681782"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:38:50 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xamyT-00000001r89-2F3n;
+	Tue, 08 Dec 2026 04:38:45 +0000
+Date: Tue, 8 Dec 2026 12:38:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
+ power_off callback return void
+Message-ID: <20261208123022.zmLnogDs-lkp@intel.com>
+References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-b4-rk3308-vop-v2-3-7697e1ae05c0@sakurapi.org>
-References: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
-In-Reply-To: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Chiyuki Akatsuki <thesnowfield@sakurapi.org>, 
- Yuanpai Zhang <ssp97@sakurapi.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796702133; l=3750;
- i=thesnowfield@sakurapi.org; s=20261208; h=from:subject:message-id;
- bh=b5/UqrYFtgePr9wiGUXLWnOhmZHajkdk3uh5Z88jp2M=;
- b=7b0nUAXrWQk8oY8iPSIcjVskVPdDYnSyPwQSt0Dn7N+oFneqxWoDy7NTN9Nul+rTLyyezRYhJ
- YDXpEiS8t+bCsqS0Ry4DsGRcludlvXJcGXToc3QYrjWY+nNkzeaUH+T
-X-Developer-Key: i=thesnowfield@sakurapi.org; a=ed25519;
- pk=Dqfco+7n8ei1aHjpgdKFE7199peEjAWgpdn1VbeKKCI=
-X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/20261208
- with auth_id=1787
-X-Original-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Content-Disposition: inline
+In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_203856_275118_6528FCB3 
+X-CRM114-Status: GOOD (  13.39  )
+X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,161 +106,96 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: thesnowfield@sakurapi.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Hi Nikita,
 
-Add the display-subsystem, VOP controller, and LCDC RGB pinmux
-configurations to the RK3308 SoC device tree.
+kernel test robot noticed the following build errors:
 
-Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
----
- arch/arm64/boot/dts/rockchip/rk3308.dtsi | 102 +++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6]
+[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-index 31c25de2d..f4607f86b 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-@@ -142,6 +142,12 @@
- 		interrupt-affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
- 	};
- 
-+	display_subsystem: display-subsystem {
-+		compatible = "rockchip,display-subsystem";
-+		ports = <&vop_out>;
-+		status = "disabled";
-+	};
-+
- 	mac_clkin: external-mac-clock {
- 		compatible = "fixed-clock";
- 		clock-frequency = <50000000>;
-@@ -607,6 +613,20 @@
- 		#dma-cells = <1>;
- 	};
- 
-+	vop: vop@ff2e0000 {
-+		compatible = "rockchip,rk3308-vop";
-+		reg = <0x0 0xff2e0000 0x0 0x200>;
-+		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru ACLK_VOP>, <&cru DCLK_VOP>, <&cru HCLK_VOP>;
-+		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
-+		resets = <&cru SRST_VOP_A>, <&cru SRST_VOP_H>, <&cru SRST_VOP_D>;
-+		reset-names = "axi", "ahb", "dclk";
-+		status = "disabled";
-+
-+		vop_out: port {
-+		};
-+	};
-+
- 	/*
- 	 * - can be clock producer or consumer
- 	 * - up to 8 capture channels and 2 playback channels
-@@ -1448,6 +1468,88 @@
- 			};
- 		};
- 
-+		lcdc {
-+			lcdc_ctl: lcdc-ctl {
-+				rockchip,pins =
-+					/* dclk */
-+					<1 RK_PA0 1 &pcfg_pull_none_12ma>,
-+					/* hsync */
-+					<1 RK_PA1 1 &pcfg_pull_none>,
-+					/* vsync */
-+					<1 RK_PA2 1 &pcfg_pull_none>,
-+					/* den */
-+					<1 RK_PA3 1 &pcfg_pull_none>,
-+					/* d0 */
-+					<1 RK_PA4 1 &pcfg_pull_none>,
-+					/* d1 */
-+					<1 RK_PA5 1 &pcfg_pull_none>,
-+					/* d2 */
-+					<1 RK_PA6 1 &pcfg_pull_none>,
-+					/* d3 */
-+					<1 RK_PA7 1 &pcfg_pull_none>,
-+					/* d4 */
-+					<1 RK_PB0 1 &pcfg_pull_none>,
-+					/* d5 */
-+					<1 RK_PB1 1 &pcfg_pull_none>,
-+					/* d6 */
-+					<1 RK_PB2 1 &pcfg_pull_none>,
-+					/* d7 */
-+					<1 RK_PB3 1 &pcfg_pull_none>,
-+					/* d8 */
-+					<1 RK_PB4 1 &pcfg_pull_none>,
-+					/* d9 */
-+					<1 RK_PB5 1 &pcfg_pull_none>,
-+					/* d10 */
-+					<1 RK_PB6 1 &pcfg_pull_none>,
-+					/* d11 */
-+					<1 RK_PB7 1 &pcfg_pull_none>,
-+					/* d12 */
-+					<1 RK_PC0 1 &pcfg_pull_none>,
-+					/* d13 */
-+					<1 RK_PC1 1 &pcfg_pull_none>,
-+					/* d14 */
-+					<1 RK_PC2 1 &pcfg_pull_none>,
-+					/* d15 */
-+					<1 RK_PC3 1 &pcfg_pull_none>,
-+					/* d16 */
-+					<1 RK_PC4 1 &pcfg_pull_none>,
-+					/* d17 */
-+					<1 RK_PC5 1 &pcfg_pull_none>;
-+			};
-+
-+			lcdc_rgb888_m0: lcdc-rgb888-m0 {
-+				rockchip,pins =
-+					/* d18 */
-+					<1 RK_PC6 6 &pcfg_pull_none>,
-+					/* d19 */
-+					<1 RK_PC7 6 &pcfg_pull_none>,
-+					/* d20 */
-+					<2 RK_PB1 3 &pcfg_pull_none>,
-+					/* d21 */
-+					<2 RK_PB2 3 &pcfg_pull_none>,
-+					/* d22 */
-+					<2 RK_PB7 3 &pcfg_pull_none>,
-+					/* d23 */
-+					<2 RK_PC0 3 &pcfg_pull_none>;
-+			};
-+
-+			lcdc_rgb888_m1: lcdc-rgb888-m1 {
-+				rockchip,pins =
-+					/* d18 */
-+					<3 RK_PA6 3 &pcfg_pull_none>,
-+					/* d19 */
-+					<3 RK_PA7 3 &pcfg_pull_none>,
-+					/* d20 */
-+					<3 RK_PB0 3 &pcfg_pull_none>,
-+					/* d21 */
-+					<3 RK_PB1 3 &pcfg_pull_none>,
-+					/* d22 */
-+					<3 RK_PB2 4 &pcfg_pull_none>,
-+					/* d23 */
-+					<3 RK_PB3 4 &pcfg_pull_none>;
-+			};
-+		};
-+
- 		pdm_m0 {
- 			pdm_m0_clk: pdm-m0-clk {
- 				rockchip,pins =
+url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
+patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d9876a4f7139a46cf97b38fb5550bb78c5e82633)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208123022.zmLnogDs-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/gpu/drm/exynos/exynos_dp.c:174:26: error: incompatible function pointer types assigning to 'void (*)(struct analogix_dp_plat_data *)' from 'int (struct analogix_dp_plat_data *)' [-Wincompatible-function-pointer-types]
+     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
+         |                                 ^ ~~~~~~~~~~~~~~~~~~
+   1 error generated.
+
+
+vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
+df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
+4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
+ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
+37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
+6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
 
 -- 
-2.20.1
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
 _______________________________________________
 Linux-rockchip mailing list
