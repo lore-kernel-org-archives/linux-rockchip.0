@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461AD606A33F
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B73606A333
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 15:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3libMYeE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0aK4lC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FDLbMKyw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGZu6w6E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,90 +14,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=x880dPtMxUxAnqOY4DKJxIprzmjY3iiMClNYFQMo00I=; b=3libMYeEQqJYtSglpVf1B8srai
-	DQcSY7xkTu2IWBRdpUr+1G4pcVGmqL3MsBMaKfqa1MtUnsO/e7VZc3tpQ9vOD/T2n64bxz/uUmS7q
-	syDL56BRxubrTuU9tIYwL4ctWVA+N89L3+btct2z84MfZIBuNL+NxNJ2jTPVViw067u/+EHd/uJgN
-	zdhmHIMXxeYuD6poWwdIlzD+TAbcTbSKbE2711l0bElWcktiTqxiUvBGaKRw7DLB6Ym7fl/fvMX+R
-	AJDxWUIjnCQ8XmsZS20KESPrTDe3XYFsvaVtiZA3wdinI/+fxg47RJMaIACnK+jUoWkyc908Q5wM8
-	a7lwpVVg==;
+	bh=zXgZhs67PFkhKY+qu6fBkSShxAHGcj5tvO4iKCYGLCo=; b=FDLbMKywbnw3z5XVLn9T62/j39
+	630wTuJ8SlFuDJP0ATDKONsmxeVBzsr8z/s5dteVFxSec8Z4EVKYV/RXCZeJr61g4pxA5aw3waSNu
+	6EO+WG/d7JvBakAA8DVfZ7SACDBc2N78PUWs2N6JDwcNMUpal5o3igfiHbgZyJ/FzzBpxQmG3iXbF
+	dGXeB6au8YPyvdcnh4KP3ih3cGFFmIzLCn/a2b/lkMkMO/1N5XWphK06yftlcE3ne8Sij6pECje9y
+	uq54Y+mDz449CfySNr26WKv30Q1jIiEH4L6v7bO+vP9mB61o9kTSLo7db0ofuOWn3mSR/XGplyAU9
+	0z6Y/uhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxPB-00000009TkV-3Z0D;
-	Tue, 08 Dec 2026 15:47:01 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaxQ8-00000009UW7-2TiU;
+	Tue, 08 Dec 2026 15:48:00 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxOy-00000009TZo-408a;
-	Tue, 08 Dec 2026 15:46:49 +0000
+	id 1xaxQ4-00000009UQj-38J9;
+	Tue, 08 Dec 2026 15:47:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 61EB06191A;
-	Tue,  8 Dec 2026 15:46:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6AEFE4172C;
+	Tue,  8 Dec 2026 15:47:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744808;
-	b=V+wONql0+NUmJZYrrTWhj+iAA0mjFhJ/FaWHU4US6I1FK1r7f6jxekm1Z6U/oTi+w+ae
-	 Q3yO/PhGBtD3i1kfYoZBehG5Oz+NPHSyUPuC3aM9O1n3mGG+BJDm0Hp9OY15cS0xE/OMT
-	 k4k1ora2zTaZwoXqxHWikmw4gbkshRust2ytUxik0tFa0xUxEyOteM910x2TZinF4KIHM
-	 P6wLr70vg9yfejpOrNUsGvntlkuq1qM6GF1CArALCxIskcZ4bk+V6IUOwJaiZ8yP3we3f
-	 HDtTwO4x3mZv8Ql8Ilyh2Zm6glTLlaKC6oQQvUG6skWsMM6DjeCaFT44DlDMauBhRzA==
+	t=1796744876;
+	b=jchMCeb5Gh+7OIWqXdp0uP+k9csT9QUs8PN+WlY9i30FWRaZBnkkZaqh6GgGAnfXov0s
+	 IIXkjVQQxTp1VLepUUo9N74Botge3V65/3o2ekov4VkEhLXdXUNUPE6KxYCudR92CaFZf
+	 Hb9HSkIb+O4uozlelCvsIkMQHDDHiAGBoocF6LHVg2rHfgURocBHTUf5ZAB1Hy87P3ERU
+	 86Ht5QiQqfPlsC7u1gHGYarGTeeV0zJY2ui+T3qgCGPzBSzcTds7WqcXv+6j7fwJRA4KP
+	 fNY2CN9s4KTILuCOriifJOC4Ir9Ia1zaSBoLOoqV2dDpELa93KEZwnHYZu0+SaI8riw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744808;
+	c=relaxed/relaxed; t=1796744876;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Wuc2DHtCCiDC83Rq33R95MN8nV8RRNijm2wCpvl0dPA=;
-	b=YXqKWa8hQD/Gy27snLJrknqpwIUSbVbdWivuhMeHLbVx4eu87cVT3hvWelOYcM1OiJnZ
-	 0+iYxAziOenIbhu+a5f2GOrv/DdGwTTRcAsAlnm9nCkkO7CoIS3XZCIP+SIEyCnYX76nx
-	 Li37pJl5DSV1DbIwh8aEtMgs8wLWIv22VA/J+nC88s5FozstL7/aTVM5xCsCcwXDwR5Qn
-	 vJ2SROvTnsntZzbYzZ69FJ68NmGZNa+r8y+F3cNq0sVNrq8ORmulkjsJ6EE4h6WjKlhMm
-	 yDTHoHwRRjLp8Yue+osTvGC1/EIU2BYZxfnb98Fd4Yk5V75S386k778T5odJ5c1JPQg==
+	bh=jLvA/G9rIEAtC8cxRVug4VfhAwnUe9VRBH90m1M/2a0=;
+	b=bfPXeScn1y7dee4kLpc23l7xwlVLzmnpbLRFEANz3OAW6EJo4JEDzLrC8M73wtZb1I7n
+	 7M8USbE7AyNuDRDkhmJMftwXaYfq8+AQKwa8TOkdJfIf7S+CPWk19tNF6ZYHKI/fCkD80
+	 evVVPN6lS/Sjtkwqtf1IGMxKEkVH18WiT4TVPXYxQ6nIsthUDPhgpsYexbem3XGlt5oCV
+	 z9WILL+XEcNlti1awd/EPDNRF5X817JtPdSZsvI602Dy+fX86W5X84gPojMSiPpMtuDBa
+	 BAp61ZUg6VDxnK+AxVPeDsOe+zT7NsPUU29ZFHiT1AQBYZAUPuLiz8sGYpM2b+Y224g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4BEB51F00936;
-	Tue,  8 Dec 2026 15:46:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E4BC1F00A04;
+	Tue,  8 Dec 2026 15:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744808;
-	bh=Wuc2DHtCCiDC83Rq33R95MN8nV8RRNijm2wCpvl0dPA=;
+	s=k20260515; t=1796744876;
+	bh=jLvA/G9rIEAtC8cxRVug4VfhAwnUe9VRBH90m1M/2a0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fE0aK4lCbzJcvp3HurPbr26ptq6hIkr+MSd5VWWyL000cYUoZL0gWxpj2jSO/EAaI
-	 8CCEKt6vDI9Bz/Kwy+hEYI/EiN6VMu8CE+lnbEAcmltjSWdY6u+c1eN54LlxWhqB2a
-	 z3TFviugHaNSKIgAK7hsRIxPbrE8JrSAAIDthHZ5iSTwFJ/y1ClA5mpytJ0iMdoQlV
-	 Zi+ydX/NI1M3Z6Zb+LNdrgkX6v6319bqAyPssDlywsZfFcDVP8mBrAqbO0g5+JOVzN
-	 lL5hV6tfVrtKVkH0HTrxb7ak8yCedpTbAIaRuwMX5AmEC97TRFH317I4EfL9KdgziX
-	 X7Aac5QWPthLQ==
+	b=PGZu6w6EPvk+IKsOp7pXrMDAKUliiqR/B/cH5EHrJflb0BYaKoY1fDv/QVFVXsSIz
+	 YuBurwREDkl7D727/65YjhgYWaOfV5lERPSsqjOkgUwzsuRKa5xWtD9LXnmiH8MEy8
+	 HbvxTyWa34aBpqYkUgYMY+KZKa/kMMNLxTUHlahH9n23LYy+NfKtY4phFp/MQDR4dm
+	 3ZLAR1EkRH5qpH06cVK6aRKQOiVVsuJ+q68lxeLbM815OIsuws0YxlpNmcecoIDN8I
+	 ml2gA97PemttNyhhkO8bSxEIQMCEW5mbZranFeiYPx9IxKR6IHHtIfCqiS0Lc0aD+S
+	 S7qvV0qxj98Sg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D44DF513E1;
-	Tue,  8 Dec 2026 15:46:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 31037513E9;
+	Tue,  8 Dec 2026 15:47:55 +0000 (UTC)
 From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Tue, 08 Dec 2026 16:46:16 +0100
-Subject: [PATCH v4 1/3] dt-bindings: vendor-prefixes: Add Mekotronics
+Date: Tue, 08 Dec 2026 16:47:51 +0100
+Subject: [PATCH v2 2/4] dt-bindings: arm: rockchip: Add Mixtile Blade 3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-rk3588-mekotronics-r58x-pro-v4-1-47ef3654f8be@pardini.net>
-References: <20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>
-In-Reply-To: <20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>
+Message-Id: <20261208-rk3588-mixtile-blade3-v2-2-be24817106e1@pardini.net>
+References: <20261208-rk3588-mixtile-blade3-v2-0-be24817106e1@pardini.net>
+In-Reply-To: <20261208-rk3588-mixtile-blade3-v2-0-be24817106e1@pardini.net>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=963; i=ricardo@pardini.net;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=893; i=ricardo@pardini.net;
  h=from:subject:message-id;
- bh=BU/2I7a37Kfne+jc/o8TrLFkXgedxj9FJnYFYAeR890=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrGCZkX7X5jEIZho+UEjNx4s2o3AHXKhFCzJ/9X
- bsW/73a8jGJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxgmZAAKCRA7Xj/jnsft
- 6eatB/9EpZJ4ByGTYcIFnIxyhKT+BN8t5IZ5sZ5FhO/qhLmIB8BYde/fLhQwmI/6ZDTH3UueGAS
- E+TIeWwdqxI7mvyyBVrZ2CyvIWa4uRvwJoGBhGlaSCUj0oJo/8OXV8jmmyXjqT+1LcEV4ijT/vY
- 5oNjAeerLEYdFwL1an6MoCSOwhjN+aLtlF39vlB7fNOEJmNUeDmhRRZWPt7K12ku5Yl6GGG1DIn
- 0T+LNhpo+FmqNvbPp/yxhB7x1651goqOHrY4rj27GpxaDqHNC3DeaYoIaF3v/jL8AKm2Kd6XLe7
- J/ARx1AR6HYUha2mMxNo1whjBLbuAOERvADElCpVYaIrUhM8
+ bh=Hvv9lSABZCIFfgXoC0ToKY/5u3EBmLqCY2xIrvvhDgM=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrGCao9OW4SX+nyq9XMd/1L18Hd7YENl+YB73da
+ kbz7gTx68CJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxgmqAAKCRA7Xj/jnsft
+ 6Xb9B/0VoqBfPYtBKgzjjwnmXunZ6IdQKX5q41L7glZufGiuQCmd3wL6G1DzDE7T6sTqWXAgfVA
+ WrMwtksclZ9h5b/y5JDYXY4fltUZONs2MXby9A0PyQmgdu9zPEXT4dQfkhcnpXOROPRjQ1z/675
+ G0zQPSPJpRF42nMkPlVUiqJdDs+FyKX3wLRkZqN55CwK7XSFeyw7xlEtNnTH4liV5jeiC1uDzJ0
+ ieboipXcU5PzH7QT4lL6fTb1qho7yNr0nFi4mPCB7Ze7efdxl2gGoNmssmr/acM+SgaGJcHOru8
+ HiwOm8192lLi7Jjgz9TIjqdmg9soEvnksGVdxerLBv5T8eNc
 X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
  fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
 X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
@@ -125,29 +123,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ricardo Pardini <ricardo@pardini.net>
 
-Mekotronics is a Chinese manufacturer of industrial mini PCs and
-single board computers based on Rockchip SoCs.
+Add the compatible for the Mixtile Blade 3, a single board computer
+based on the Rockchip RK3588 SoC.
 
-Link: https://www.mekotronics.com
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..ddf06858856d 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1067,6 +1067,8 @@ patternProperties:
-     description: Medion AG
-   "^megachips,.*":
-     description: MegaChips
-+  "^mekotronics,.*":
-+    description: Mekotronics Co., Ltd.
-   "^mele,.*":
-     description: Shenzhen MeLE Digital Technology Ltd.
-   "^melexis,.*":
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index 887b0ca640af..33e0ce08f1b9 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -893,6 +893,11 @@ properties:
+           - const: widora,mangopi-m28k
+           - const: rockchip,rk3528
+ 
++      - description: Mixtile Blade 3
++        items:
++          - const: mixtile,blade3
++          - const: rockchip,rk3588
++
+       - description: mqmaker MiQi
+         items:
+           - const: mqmaker,miqi
 
 -- 
 2.47.3
