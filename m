@@ -2,101 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEAB606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 04:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF40606A686
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 06:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PdWyX4Rt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHmOCE7t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sg4J8d4w;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gJ3LA8YU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:References:To:Subject:From:MIME-Version:
+	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Uc8gzHYc6ecOTRi46B3aaWW1+BHtAzxAg1Rnv6kFYZY=; b=PdWyX4Rt4JbOodbo1mID9mbPcs
-	yuni7PPs9/2CgTXdYiMuib14m7u/0xrJKeC92bP+yfoNxPlNxiOUfsnlQLNIxqpxeNH6wHW0+bz2t
-	ANXOlhICzNq36uQ5RFSgAUJgAIKZnNmdBJemAe72DDVrkem+zIoE9Zha+DIQuMhR7qx5jjk5supZh
-	clRZ0VCatd/7gnzEmlVT1B4YlGnu/c38AlTBuZbDdpwrTxAi4FpchEzxtfmL8KO+ZuuXn64NyluuE
-	SkXAFb6lbEHOvixpNYL8uf/SUTb542ridWOhtQgkM8xJGv+Q6cZ+q5L+x50DO16yEVGGEZHQ9uVaG
-	a00lxGgQ==;
+	bh=gv0ZNCcRMCyLUh0vsxQNrRMe+iNrxleYIM0F9atleyI=; b=Sg4J8d4wEm8ed8VBq0bLemMlSH
+	7J2PcYO0qb2hmfNSLrZI9moKfu7ex4hFrma+ts/j2x9F6RGmS44nmbBG/wniJKicscQXx9y4zoRoa
+	B7Hb+g3N7PIdh+rSFGKC4AQ61dLvenjrf9A181a/bVtHaddIhL3UM2R4xC9qzcYwfRlUD0uBCFoIc
+	UXMcxzN8eL152OwVibBUw/qLR2QjezNLQQAQjUfWCNYcLei3vSKsmGrmuMVhtncdBy5JQjT3/ITIE
+	1KBtBdebPZEHpYbwsFgm8UfNgBEQ0ohfJwe27sbQKzdSKKRUtnRuullmuzCAfEygXJFkuifJttvZT
+	HjitGPDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamyh-00000008BDU-1mDD;
-	Tue, 08 Dec 2026 04:38:59 +0000
-Received: from mgamail.intel.com ([198.175.65.12])
+	id 1xapAz-00000008M9e-0RGJ;
+	Tue, 08 Dec 2026 06:59:49 +0000
+Received: from mail-m1973174.qiye.163.com ([220.197.31.74])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamye-00000008BBx-0fWH;
-	Tue, 08 Dec 2026 04:38:58 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796704736; x=1828240736;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=;
-  b=NHmOCE7ty7Tnd1YWu4DV6GJmV0O295EfNCUJWZcjNby04l98hh3A96UZ
-   ueI9T1kFPbqhJt8p6CILni9wik6M3Aa6JcvXaVRS8hPswv69ZIjIR0owV
-   Ck8nm4X/RE1BeXA9yNmYlZxcXz2AJr2p8NlQG1B3JgBBhkLSfo5W9nPTy
-   7FzC6H7gtSxHp2vLYOPM+Osd8vPJx8urZHNn5cjN+rZYcocTkkuQJeQhn
-   fl/6mOpPg5gInmL7+VQVAEagF7uAbTTLee05ZVouZ6B652JWAe2qbZjFK
-   vchqFxwoJe6WqFEaFaoGjnm3KJ+cht+ge22WrPlBx53sZpKugRin893GD
-   w==;
-X-CSE-ConnectionGUID: 8xYfCOR8RR6c4fqOd2HE9w==
-X-CSE-MsgGUID: u3C4SKxkRXGAoJ1gal2l4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5559626"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5559626"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 20:38:55 -0800
-X-CSE-ConnectionGUID: XZB9vlxUS1ixt08OsrF2bw==
-X-CSE-MsgGUID: Cx5UoxXmSRuJ8N/2vNKzhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14681782"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:38:50 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xamyT-00000001r89-2F3n;
-	Tue, 08 Dec 2026 04:38:45 +0000
-Date: Tue, 8 Dec 2026 12:38:05 +0800
-From: kernel test robot <lkp@intel.com>
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
- power_off callback return void
-Message-ID: <20261208123022.zmLnogDs-lkp@intel.com>
-References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+	id 1xapAs-00000008M8s-224y;
+	Tue, 08 Dec 2026 06:59:46 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 701e07b93;
+	Tue, 8 Dec 2026 14:54:36 +0800 (GMT+08:00)
+Message-ID: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+Date: Tue, 8 Dec 2026 14:54:37 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+User-Agent: Mozilla Thunderbird
+From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+To: Conor Dooley <conor@kernel.org>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+Content-Language: en-US
+In-Reply-To: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+X-HM-Tid: 0aa2546ec9f203a8kunm2aacf3342ca708
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHktDVk8ZQx9NGU0YHx5KTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=gJ3LA8YU4uZh4rDG3GU29Hc4EhBhTVL0MyQ/YNAxFGqz9i5Kwi/XkvVY9TQLra4kuvBWDfOGqbakJZX4u0LgXvssO7JWS5rsAoTEBI3CukKJXeSMY3MVPViSIqmaa03GJfP2CbsQYN1aD4Eeeux/rvBudFpvsTL4p1JxNEaDu9o=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=zi9ijM33aBJ6n4m0fZrjGIpw1k3krRJgs9wuFPIdYD0=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_203856_275118_6528FCB3 
-X-CRM114-Status: GOOD (  13.39  )
-X-Spam-Score: -4.6 (----)
+X-CRM114-CacheID: sfid-20261207_225942_769235_3F7007F8 
+X-CRM114-Status: GOOD (  34.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,96 +68,293 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
+Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nikita,
+Hi Conor,
 
-kernel test robot noticed the following build errors:
+On 12/8/2026 3:48 AM, Conor Dooley wrote:
+> On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+>> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>>
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> Instead of expanding the ever-growing rockchip-pwm binding that already
+>> has an if-condition, add an entirely new binding to handle this.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node and
+>> describe the individual functions as child nodes, whose drivers live in
+>> their respective subsystems. Only one function may be enabled per
+>> channel at a time, so the function is selected statically by enabling
+>> the matching child node.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
+>>   MAINTAINERS                                   |  13 ++
+>>   2 files changed, 153 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+>> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> new file mode 100644
+>> index 000000000000..b9ab894c9485
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> @@ -0,0 +1,140 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Rockchip PWMv4 controller
+>> +
+>> +maintainers:
+>> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> +  - Damon Ding <damon.ding@rock-chips.com>
+>> +
+>> +description: |
+>> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
+>> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
+>> +  signals, capturing PWM signals and several other functions that share the
+>> +  same register range, clocks and interrupt.
+> 
+>> +  The node describes the shared resources of a single channel. The individual
+>> +  functions are described by child nodes, whose drivers live in their
+>> +  respective subsystems. Only one function may be enabled per channel at a
+> 
+> Driver subsystems have nothing to do with a binding.
+> 
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc6]
-[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Got it. The binding should describe the hardware instead.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
-patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d9876a4f7139a46cf97b38fb5550bb78c5e82633)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/reproduce)
+Will drop the driver-related comments in v7.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208123022.zmLnogDs-lkp@intel.com/
+>> +  time, as they share the mode bits in the control register; the function is
+>> +  selected statically by enabling the matching child node.
+>> +
+>> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
+>> +  And the interrupt is used to signal events of the individual functions, such
+>> +  as the end of a capture.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: rockchip,rk3576-pwm
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: Working clock of the controller, from a configurable PLL.
+>> +      - description: APB bus clock used for register accesses.
+>> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
+>> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: pwm
+>> +      - const: pclk
+>> +      - const: osc
+>> +      - const: rc
+>> +
+>> +  rockchip,clk-src:
+>> +    description: |
+>> +      Select the clock source of the PWM controller. The "pwm" clock comes
+>> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
+>> +      RC oscillator.
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [pwm, osc, rc]
+>> +    default: pwm
+> 
+> Why is this a fixed property of the hardware?
+> 
+> Should this not be a runtime decision, selecting that which best matches
+> the current request?
+> 
 
-All errors (new ones prefixed by >>):
+The clock source is fixed at board design time rather than chosen at
+runtime. The CRU clock provides the highest precision, while OSC and RC
+keep the PWM running in deeper suspend states. The required sleep level
+of the PWM consumer is therefore decided when the board is designed. For
+example, a breathing LED may use RC to stay active in deep suspend,
+while a regulator may use OSC to work in shallow suspend.
 
->> drivers/gpu/drm/exynos/exynos_dp.c:174:26: error: incompatible function pointer types assigning to 'void (*)(struct analogix_dp_plat_data *)' from 'int (struct analogix_dp_plat_data *)' [-Wincompatible-function-pointer-types]
-     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
-         |                                 ^ ~~~~~~~~~~~~~~~~~~
-   1 error generated.
+I also considered keeping the CRU clock at runtime and switching to
+OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
+switching the clock source would break the continuous PWM output. That
+makes a runtime switch undesirable.
 
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +    description: Used by the individual functions to signal events.
+>> +
+>> +  "#address-cells":
+>> +    const: 0
+>> +
+>> +  "#size-cells":
+>> +    const: 0
+>> +
+>> +  pwm:
+>> +    type: object
+>> +    allOf:
+>> +      - $ref: /schemas/pwm/pwm.yaml#
+>> +    additionalProperties: false
+>> +    description: PWM generation function.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: rockchip,rk3576-pwm-output
+>> +
+>> +      "#pwm-cells":
+>> +        const: 3
+>> +
+>> +    required:
+>> +      - compatible
+>> +      - "#pwm-cells"
+> 
+> Why is this not just part of the parent node?
+> There's no conflict of resources, it looks like a convince to probe a
+> driver rather than some actual property of the hardware.
+> 
+>> +  capture:
+>> +    type: object
+>> +    additionalProperties: false
+>> +    description: PWM capture function, exposed through the counter framework.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: rockchip,rk3576-pwm-capture
+>> +
+>> +    required:
+>> +      - compatible
+> 
+> Same here, no properties at all so this looks like it exists just to
+> probe a driver conveniently.
+> 
+> Why can't you drop the child nodes entirely and do your pwm v
+> tach/counter decision based on whether or not there is a #pwm-cells
+> property in the node?
 
-vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+Agreed. Will follow your suggestion in v7.
 
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
-df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
-4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
-5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
-1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
-1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
-ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
-37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
-6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
-152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
-90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
-3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
-02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
-f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
+I think the boards can use /delete-property/ to make that choice, since
+there are only two functions now.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+For the future: when we add more functions (say an A/B phase counter or
+IR transmit), would a "rockchip,pwm-mode" property selecting the
+function be acceptable, similar to "atmel,usart-mode" in
+drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+function driver based on the mode?
+
+Best regards,
+Damon
+
+> 
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - interrupts
+>> +  - "#address-cells"
+>> +  - "#size-cells"
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    soc {
+>> +        #address-cells = <2>;
+>> +        #size-cells = <2>;
+>> +
+>> +        pwm@2add0000 {
+>> +            compatible = "rockchip,rk3576-pwm";
+>> +            reg = <0x0 0x2add0000 0x0 0x1000>;
+>> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
+>> +                     <&cru CLK_RC_PWM1>;
+>> +            clock-names = "pwm", "pclk", "osc", "rc";
+>> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+>> +            #address-cells = <0>;
+>> +            #size-cells = <0>;
+>> +
+>> +            pwm {
+>> +                compatible = "rockchip,rk3576-pwm-output";
+>> +                #pwm-cells = <3>;
+>> +            };
+>> +
+>> +            capture {
+>> +                compatible = "rockchip,rk3576-pwm-capture";
+>> +                status = "disabled";
+>> +            };
+>> +        };
+>> +    };
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 84cb98ef4c49..e98092b8eafe 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
+>>   F:	drivers/media/platform/rockchip/rkisp1
+>>   F:	include/uapi/linux/rkisp1-config.h
+>>   
+>> +ROCKCHIP PWM
+>> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> +M:	Damon Ding <damon.ding@rock-chips.com>
+>> +L:	linux-rockchip@lists.infradead.org
+>> +L:	linux-pwm@vger.kernel.org
+>> +L:	linux-iio@vger.kernel.org
+>> +S:	Maintained
+>> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> +F:	drivers/counter/rockchip-pwm-capture.c
+>> +F:	drivers/mfd/rockchip-pwm-v4.c
+>> +F:	drivers/pwm/pwm-rockchip.c
+>> +F:	include/linux/mfd/rockchip-pwm-v4.h
+>> +
+>>   ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+>>   M:	Daniel Golle <daniel@makrotopia.org>
+>>   M:	Aurelien Jarno <aurelien@aurel32.net>
+>> -- 
+>> 2.34.1
+>>
+>>
+
 
 _______________________________________________
 Linux-rockchip mailing list
