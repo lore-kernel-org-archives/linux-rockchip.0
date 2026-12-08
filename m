@@ -2,70 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F845606A330
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 16:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B53B606A338
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 16:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TRaBQTNE;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HGphNT9O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ut6/fLlc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=oN2dWBnv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
-	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D395Znz0Xbjv6R8wELtJhaVFSs/AjUtKH5f6xaGpppc=; b=TRaBQTNEv/zd623LT+PNg6U941
-	s8fl3cCC2UkJSdWINug19JCtegz9j5a8HPvX+Y99xH5sb6OBtHrmWXIsXZQeQngga8T9dVNBXoBqF
-	z7zsy2r0oTYT4b8fB9ziVlYrT+GowKEjvYuwBvZNP9L+Lo9d4zofYiN96WUAY70f2GDmWq8xcU8qJ
-	MqQm417YOFPNlxKK1I2CfECnLcI1dUx+1vuPaUSUPrfcGFg+k/ZF9pTWJuxX4HLZw/mmM2uM7F53J
-	t44wGpZem7B9q+LtjqG6rlfidwmPy1GEP4gtQHbqw5/K8v6SuObeUZweO9vRFiOENKDS1jkr+TELJ
-	YQAVIRUg==;
+	bh=geX/gSxmkyVucGOT86MnaWoB1re5bsUNZp80fLFn9Es=; b=ut6/fLlc93ILKmkX2IY8gq7qwr
+	1sepFoSPmLblxKIK4frbIBxzv+hifoFDHbsctYbXw+e1JO32+nvXJ0vP+i+61F4XDPCPMF9lYAyly
+	taMD5BG/pKhW+XWWubw60zsS9raNDErirG7sGVQ7NDIgykG1TDG7uS5QRI+5v+c2i9s26gaVrF1j3
+	a/v/wPFBnrBd3seXCNNKhkljveJCo3pF6ehDLivVCH1KNnpCHmSOnAJXif3hULbeSaDCFp8NxOQTa
+	DQ6QYbgI+zEmFPk5XECWR0f4TZoEzTEiBRuZK3qge07Zc+8MCzH/0RXYu0MWwOfy3Itu0jUG2F8/D
+	HVeumjhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayC1-00000009eYb-3WRF;
-	Tue, 08 Dec 2026 16:37:29 +0000
-Received: from out-150.mta1.migadu.com ([2001:41d0:203:375::96] helo=mta1.migadu.com)
+	id 1xayWK-00000009jPS-3UND;
+	Tue, 08 Dec 2026 16:58:28 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayBx-00000009eUY-1yvG
-	for linux-rockchip@lists.infradead.org;
-	Tue, 08 Dec 2026 16:37:28 +0000
-X-Envelope-To: linux-rockchip@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=oyIqPptLVaJmpR+msUbXzt5kb5Fj3AFcJodBPg9Wv4A=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796747839; v=1; x=1797352639;
- b=HGphNT9O8OEhRW2R0GcNL7FOuO0Ui8gQwt5TH1hX96XnAFisiAcbirz14JWscSqDg6tgMW/t
- NaV5VnwFRvTk14EXfK4uJCa5OYHCQ+7wRmF4g5XFDJw3tyrMsafwB2GjWqKEYM4U+3z2UU/etuw
- ADYwcwNURJyx++7Tyc4w/sZYAIQ+2fEd/3fgIX9P8o2dpEeXpc+0RmR9ocjA4IyLvflq2Ma2FS4
- AlsiK9fgSmNIWa6Yc5aMwZNb6utbCGVvX+aDes9Rms+H4qx9D1eB7GlI6G/qZ28vrd64sgguzRy
- BS5epozvl5lu2MxNzHryHgkUWkFL4eVzcrr/I2nNmgyVQ==
-X-Envelope-To: linux-rockchip@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 1f7fa42b43066cf6;
-	Tue, 08 Dec 2026 16:37:19 +0000
-X-Mizu-Trace-ID: 1f7fa42b43066cf6
-X-Migadu-Flow: FLOW_OUT
+	id 1xayWG-00000009jM8-2zxK;
+	Tue, 08 Dec 2026 16:58:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796749100;
+	bh=Y4jIyZ5fWrhNDj0PhwardFIz+wPRRXk2KGbqlQwkSok=;
+	h=From:To:Cc:Subject:Date:From;
+	b=oN2dWBnv8KI9qKQIMFAT1qiJFMvjn7BPhaffRbFLHaPEKT7PzVXw8t8AGAnlNoULp
+	 S3dLLFKNHWLwLyS+5uPKWaMbV912n+NN+WJELIDLxTPDkDUsap9wS6DOD53zAxCAKH
+	 3ibHoaBWm6pwBYh9R10wXH8GU+Nnl4y1H1yoNdQtIMU3BV77XTVU/0JCmrbDTbDAZZ
+	 Wqz1G0S3179GPpkYz5QAQZb6Lu1VBTquj1We35mTAt7we0N+v6bs2yCaS8bgBEDPU5
+	 ePafJunGyhZfLnUYqKiwlC9m2Zkg1Sj/TuwVmWaesIFhwKktGsM0BSYf/YmetmA4Yr
+	 tsltKhX9kV3PA==
+Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7015117E0BDC;
+	Tue, 08 Dec 2026 17:58:20 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com
+Cc: linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@collaboar.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v1 0/4] verisilicon: G1 rework coding style
+Date: Tue,  8 Dec 2026 17:58:06 +0100
+Message-ID: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 08 Dec 2026 17:37:17 +0100
-Message-Id: <DNFHY9NB0WFJ.3R57R3HS33KI3@cknow-tech.com>
-Cc: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <shawn.lin@rock-chips.com>,
- <diederik@cknow-tech.com>, <michael.riesch@collabora.com>,
- <heiko@sntech.de>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
- <robh@kernel.org>, <daniel.lezcano@kernel.org>, <tglx@kernel.org>,
- <detlev.casanova@collabora.com>, <maz@kernel.org>, <david@ixit.cz>, "Chris
- Morgan" <macromorgan@hotmail.com>
-Subject: Re: [PATCH V2 2/2] arm64: dts: rockchip: Add timer node for rk356x
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Chris Morgan" <macroalpha82@gmail.com>,
- <linux-rockchip@lists.infradead.org>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261117172842.65346-1-macroalpha82@gmail.com>
- <20261117172842.65346-3-macroalpha82@gmail.com>
-In-Reply-To: <20261117172842.65346-3-macroalpha82@gmail.com>
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_083726_174857_1D928449 
-X-CRM114-Status: GOOD (  12.93  )
+X-CRM114-CacheID: sfid-20261208_085824_917792_7025D1CD 
+X-CRM114-Status: UNSURE (   9.20  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,64 +83,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue Nov 17, 2026 at 6:28 PM CET, Chris Morgan wrote:
-> From: Chris Morgan <macromorgan@hotmail.com>
->
-> Add the timer node for the rk356x. The timer is present at the SoC
-> level and is register compatible with the rk3288 timer.
->
-> Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> index 7e23f6983448..3c7178b013a5 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> @@ -1389,6 +1389,14 @@ i2c5: i2c@fe5e0000 {
->  		status = "disabled";
->  	};
->  
-> +	timer0: timer@fe5f0000 {
-> +		compatible = "rockchip,rk3568-timer", "rockchip,rk3288-timer";
-> +		reg = <0x0 0xfe5f0000 0x0 0x1000>;
-> +		interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
-> +		clocks = <&cru PCLK_TIMER>, <&cru CLK_TIMER0>;
-> +		clock-names = "pclk", "timer";
-> +	};
-> +
+The codecs implemented for G1 hardware do not use the `hantro_reg`
+structure to describe registers bitflieds, unlike the codecs
+developed later for G2.
+The series changes how hardware bitfields are described to unify
+the coding style across the Verisilicon driver.
+It also introduces a new way of programming the hardware: all values
+are first written to memory and then copied to the hardware in a
+single operation.
+This new approach will be used in the next generation of hardware
+to improve performance.
 
-On both Quartz64-B (RK3566) and NanoPi-R5S (RK3568) I get sth like this:
+This series depends on:
+- Simplify mv and rfc buffer allocation
+  https://patchwork.linuxtv.org/project/linux-media/list/?series=35887
 
-```
-root@nanopi-r5s:~# cat /proc/interrupts | grep -i timer
-  11:          0          0          0          0  GICv3                       30 Level     kvm guest ptimer
-  12:          0          0          0          0  GICv3                       27 Level     kvm guest vtimer
-  14:       6468       5630       4939       5619  GICv3                       28 Level     arch_timer
-  15:       1684       1379       1502       1342  GICv3                      141 Level     rk_timer
-IPI4:        375        585        679        586  Timer broadcast interrupts
-```
+Regards,
+Benjamin
 
-without this patch, there is no ``rk_timer``, only the others (109 + 32 = 141).
-So feel free to include
+Benjamin Gaignard (4):
+  media: verisilicon: g1: rework VP8 codec
+  media: verisilicon: g1: rework h264 codec
+  media: verisilicon: g1: rework mpeg2 codec
+  media: verisilicon: g1: rework post-processor
 
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # Quartz64-B, NanoPi-R5S
+ drivers/media/platform/verisilicon/hantro.h   |  38 +
+ .../media/platform/verisilicon/hantro_drv.c   |   6 +
+ .../media/platform/verisilicon/hantro_g1.c    |  76 ++
+ .../platform/verisilicon/hantro_g1_h264_dec.c | 294 ++++---
+ .../verisilicon/hantro_g1_mpeg2_dec.c         | 204 ++---
+ .../platform/verisilicon/hantro_g1_regs.h     | 777 ++++++++++--------
+ .../platform/verisilicon/hantro_g1_vp8_dec.c  | 406 ++++-----
+ .../platform/verisilicon/hantro_postproc.c    |  96 ---
+ .../media/platform/verisilicon/imx8m_vpu_hw.c |   1 +
+ 9 files changed, 962 insertions(+), 936 deletions(-)
 
-Cheers,
-  Diederik
-
->  	wdt: watchdog@fe600000 {
->  		compatible = "rockchip,rk3568-wdt", "snps,dw-wdt";
->  		reg = <0x0 0xfe600000 0x0 0x100>;
-
+-- 
+2.53.0
 
 
 _______________________________________________
