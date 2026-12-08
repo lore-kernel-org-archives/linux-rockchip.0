@@ -2,63 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280F7606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 14:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B20606A33B
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 14:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=koRGoq+L;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=zIElpwkz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jwbRbxiL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eDmzTCiWxmYzZrdKA+6FZ1jXwYOULMaRuu/ZZF9rbWU=; b=koRGoq+L6vioJaKoDAE9nIUEtX
-	z/+neulNnk5FwPmslf8wXfU1MWCOwATcH87m0V7O0y/y2warJwcZnC2kjhUlyHbWFSqJNWIfuF52Q
-	oZWHSnYWTHTSZwjxS1YccYhU68MFHNUqhIot88lHJASDWHLXwtlppZV2MgNiJaM3OBuAJJ6hWzYQQ
-	48wH3exjyXQa37gK7FiVCFU3LYM+tC6tdSVoj9HgyVq40ZWppCv+KszG+1gwquyL+PqoHMx/BFoEo
-	GPTLiZPs0BCL2eFeLrxiwMZ1AaDXJzoJcIRCIJGQLGkdt74wsoFxxrTnQgI324NKs25UUemOmyw+V
-	yPvHMYZA==;
+	bh=XgU9K2rEBrDm0Re9N1BblXSeZxWGIZQzt84APfoUJcs=; b=jwbRbxiLZiCelf9CGAZBd7Qu95
+	DUgbPGDE2ahKI3UCSeNYEZsN3AQwEGhIY47X/oR79bpBbkFAhUSbbY0WM9b5q4I9GljmUvkZHAvAR
+	vza8qcnV8PosK/1uA6fcnw6ASrpAppj40GpV4t7e2Gqor8v9JpMKwfQ4Xg4cS9K9RmbRPjUfFX5bk
+	gUDAii3VCW6C56wLz9QkoRICkipbQxtc67VuaWnZQSvfnuaPfIT6JLOF+r3UmnbmpIJoJFfgxKeKd
+	qAyYlIeHK1UnLB3bzf82omD8IQcxLPypQZi0fFNqPigSYXWVqXeNrzZ41kUfTQK4NGiVLTtP02YV6
+	80o6XkIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawAO-00000009E6p-49lj;
-	Tue, 08 Dec 2026 14:27:40 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xawK4-00000009Fbx-3Tr4;
+	Tue, 08 Dec 2026 14:37:40 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawAH-00000009E4x-3pT2;
-	Tue, 08 Dec 2026 14:27:35 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=ziuoMgc/ey1ywwvVpWNiw5KiP0jnbcZyfomPc/+SfgU=; b=zIElpwkzdu2O9Ndu68HDbZkk+f
-	99SYuMY8W/YM7VR5MaqiMtrXF9hJMHz6uRVOAy1BNMdf3Znv48QQOY4F9e75GDziXXatBgdcxWL0v
-	umL48V7j4cc/3U4y/pBTLVQ8cDlsuIFysiCRhFdFO4rYdi2DspowPVXqQ+X2IsiEsawryfEK6lAnZ
-	RoKech2aLrYlbOGLC5482SEGNmFYG2mYW0tzbNO0SXU7lNQx8JP+3W/94Dhv9kCpJ0P+aiwW0P4me
-	qlkJjfzYDjX0dL/9e/B/EvzW4YKke/t62QDaHlULiCwaLnNbMSaMZxyq3pEy47RzYOJS+uXHP1Zf9
-	O5jFGB8g==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Diederik de Haas <diederik@cknow-tech.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	devicetree@vger.kernel.org,
+	id 1xawK1-00000009FbN-1lH6;
+	Tue, 08 Dec 2026 14:37:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D5B3443480;
+	Tue,  8 Dec 2026 14:37:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A141F0092B;
+	Tue,  8 Dec 2026 14:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740656;
+	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
+	h=From:To:Cc:Subject:Date;
+	b=kDF9hqGbsPoYW63+Mdj7pAFspC7TC3kimyeJpAkE75JIQsf0AdbarBYxmf4+ZCrcH
+	 ObXTtHPsflbw5j7CO/XVAc9DhCm/yBLT7Gcpz8LgdDBvybEMTtXKMzEtREVJi5oGdG
+	 sPt7H+TktQSPe53XuaFrZYYtuieH2gxLyYskFxCoLXpwqM+05WLS3TqPP+lj2n31Kb
+	 59uZaVUbhZpSKNnXKl+9Hwx6Ms3mHeg0j+N29yIw8NY7tZ1WlOkmDuQPc1AfTgHc3M
+	 fH/8HLCl7pvC8v58dCVBVnCE5ZvC8CA1WmJVvtxf+70FhNvV4gL1hXKQVMgHIozA8V
+	 cy5B+n6+AbrlQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND 0/3] Add support for FriendlyElec NanoPC-T6 Plus
-Date: Tue,  8 Dec 2026 15:27:17 +0100
-Message-ID: <179674003495.2345310.9202137807295153802.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261104110640.1132917-1-diederik@cknow-tech.com>
-References: <20261104110640.1132917-1-diederik@cknow-tech.com>
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"Software, Inc" <source@mvista.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Jan Kotas <jank@cadence.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	Keerthy <j-keerthy@ti.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Mary Strodl <mstrodl@csh.rit.edu>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Peter Korsgaard <jacmet@sunsite.dk>,
+	Rosen Penev <rosenp@gmail.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Song Hui <hui.song_1@nxp.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	William Breathitt Gray <wbg@kernel.org>
+Subject: [PATCH v2 0/9] gpio: Fix 9 critical and high bugs across GPIO drivers and gpiolib
+Date: Tue,  8 Dec 2026 14:36:20 +0000
+Message-ID: <20261208143729.732005-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_062733_956766_DF1590CE 
-X-CRM114-Status: GOOD (  11.39  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,39 +95,85 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+These issues were reported by Sashiko.
 
-On Wed, 04 Nov 2026 12:05:03 +0100, Diederik de Haas wrote:
-> This serie adds support for the newest member in the NanoPC-T6 series,
-> the NanoPC-T6 Plus:
-> https://wiki.friendlyelec.com/wiki/index.php/NanoPC-T6_Plus
-> 
-> The main differences between the NanoPC-T6 Plus and the NanoPC-T6 LTS are:
-> - use of LPDDR5 RAM
-> - addition of an M.2 B-key connector for a 4G LTE module and a companion
->   NanoSIM card slot.
-> - different audio codec (Everest ES8389)
-> 
-> [...]
+v1 => v2:
+ - Rebase onto next-20261207
+ - Drop gpio-regmap patch (duplicate of Michael Walle's earlier submission)
+ - Rewrite gpiolib: acpi fix using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
+ - Rework gpio: mvebu chained IRQ teardown and drop Stable tag per Andrew Lunn
+ - Rework gpio: mpc8xxx to mask GPIO_IMR and guard mpc8xxx_irq_unmask() before free_irq()
+ - Collect Acked-by tag from William Breathitt Gray
 
-Applied, thanks!
+Cc: "Software, Inc" <source@mvista.com>
+Cc: Alex Marginean <alexandru.marginean@nxp.com>
+Cc: Andrew Lunn <andrew@lunn.ch>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Breathitt Gray <vilhelm.gray@gmail.com>
+Cc: Grygorii Strashko <grygorii.strashko@ti.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Jan Kotas <jank@cadence.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Jason Cooper <jason@lakedaemon.net>
+Cc: Jianqun Xu <jay.xu@rock-chips.com>
+Cc: Keerthy <j-keerthy@ti.com>
+Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-gpio@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Mary Strodl <mstrodl@csh.rit.edu>
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: Michael Walle <michael@walle.cc>
+Cc: Mika Westerberg <westeri@kernel.org>
+Cc: Peter Korsgaard <jacmet@sunsite.dk>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+Cc: Song Hui <hui.song_1@nxp.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Cc: William Breathitt Gray <wbg@kernel.org>
 
-[1/3] dt-bindings: arm: rockchip: Add FriendlyElec NanoPC-T6 Plus
-      commit: 63fff27f6d0b37b09ccb8e081f1800e6ade95b15
-[2/3] arm64: dts: rockchip: Move sound cards to board files for NanoPC-T6
-      commit: c95d6b7b0ce910073433dc6b80f672593ef55364
-[3/3] arm64: dts: rockchip: Add support for FriendlyElec NanoPC-T6 Plus
-      commit: bd0f93580d52299aea79df31ecafd4e5b2f8e79b
+Lee Jones (9):
+  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
+    davinci_gpio_probe()
+  gpiolib: acpi: Hold gpio_device reference in
+    acpi_dev_gpio_irq_wake_get_by()
+  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
+  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+  gpiolib: Avoid undersized array bitmap in set fastpath
+  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
+    dereference
+  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
+    free_irq()
+  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
 
-Best regards,
+ drivers/gpio/gpio-davinci.c      |   6 +-
+ drivers/gpio/gpio-mlxbf2.c       |  14 ++--
+ drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
+ drivers/gpio/gpio-mpsse.c        |  12 ++--
+ drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
+ drivers/gpio/gpio-pcie-idio-24.c |   2 +-
+ drivers/gpio/gpio-rockchip.c     |  12 ++--
+ drivers/gpio/gpiolib-acpi-core.c |  15 +++--
+ drivers/gpio/gpiolib.c           |   5 +-
+ drivers/gpio/gpiolib.h           |   2 +
+ 10 files changed, 147 insertions(+), 83 deletions(-)
+
 -- 
-Heiko Stuebner <heiko@sntech.de>
+2.56.1.987.g2ec0ab4260-goog
+
 
 _______________________________________________
 Linux-rockchip mailing list
