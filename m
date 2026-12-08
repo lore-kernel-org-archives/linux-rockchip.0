@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D826D606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 22:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790FB606A32F
+	for <linux-rockchip@archiver.kernel.org>; Tue,  8 Dec 2026 22:58:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Vi8D0mr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=43fXNtUC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPoW0+2H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CvJYBaVtjoTdTaMRDwA/hIHbUiyCG/sIIwDU4iV/rdM=; b=3Vi8D0mrqW0gAEfTIVJeDLyFE8
-	lrE1yjhasrBf1qNJ05t1RXJYPcKPIaPYIy/RiIZrd6Fudi7crXzNv022lRssV49qtf7UXgoLtGQVc
-	ot3JC4LRyuBCq4QrDYk4vawccekTJRm8oTiGDemFfjo1hvsfiTyKb4pilf4EoMX6wMCZ+Sdp057D+
-	FbvFTTeD5iUcL5bVxNsal89peUz9EAAJhvZzgg4aUuxK6rqtTW/aUpoNBiOTq2Xu+GRiRd7VxpQYJ
-	UH4b0p/gghq4c1pKnUKz+UCQxzBWNWl3y3iuHRPi3u24kXMoht2wmcKtwESajAzxBEqqwvLuX+m3B
-	7SywCRTw==;
+	bh=+M1S2EK3Rpsfm1JQp1kmAgzg0cSaS+v8uCf6tJjFHYw=; b=43fXNtUCuMoX4aIEDLtxd8g3II
+	hTKHHNP00ul3sWH1Mw6DDODM6s9zqHbo+QwFMI4ehRkCvcg8JdzmhhgKW45hN+Z/IzRw5f5WuLnO7
+	5qQbSVTwKWKTjyPMghka5SRsBY+RSCqtyTfv73+PDUTFVgTUpRlAWwVf70JPKs5JuiS930QfqolU0
+	VBtuFHF/rE6SZ6wyEbznhYNrqvII69IWGp+fOzavWgbp8BC7mr9eyKguDTMzw31UM30QIFElG9JO1
+	AQSp65V0uEduWEyKiavUrT1kPM1ycjYTaP/floKxVN9WEHPDXc7XfGC+tV/2hnv1157ZfyuxxDB+h
+	NGoxaBBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb3Yw-0000000AUR0-1fYt;
-	Tue, 08 Dec 2026 22:21:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xb48y-0000000AWvO-003h;
+	Tue, 08 Dec 2026 22:58:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb3Yu-0000000AUQe-0I1R;
-	Tue, 08 Dec 2026 22:21:28 +0000
+	id 1xb48x-0000000AWuW-0DdT;
+	Tue, 08 Dec 2026 22:58:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F156260051;
-	Tue,  8 Dec 2026 22:21:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F0092B;
-	Tue,  8 Dec 2026 22:21:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6E298444D1;
+	Tue,  8 Dec 2026 22:58:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2386E1F0092B;
+	Tue,  8 Dec 2026 22:58:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768486;
-	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NcMuwDCjdprsKmrTReuN8zI16CRN0gTkfoSFodhXgA1ZjHJoZXgmxHIW7trwKAZze
-	 dXTW7JTcd9xDrctB7C0bVQxVhVuu9mukh+e5cnjSuQjSpdNZ+63iM0C80D7m/Fb72k
-	 f9AiaZ50/NeU1RxhZZAsl2DhV6VVwsb4WGAywHJGzz6xRqMKcwFGOWgOUZ4cT1xkGB
-	 OEzyRKm20X3OiHWZp9IZM4G70J5bcBkXpQqkn03Fcx6jkjNgsIVslGKB/gMSMTc9L+
-	 lGxqDcnNJSVlSJG/ru9ZB39ewmLAwkpmjyLE9rmePY6wQDGfGjjek1w5Em11Qo0Y7L
-	 oVCvkW5VGwgUQ==
-Date: Tue, 8 Dec 2026 23:21:18 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
+	s=k20260515; t=1796770722;
+	bh=yJVaCiPtePMJuIW/I/CM48Xk6CYoWKnS/6tA/Mv5i/c=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=hPoW0+2HFOl7EMdV8UdGT7cz54nsqAeMSgOCn1K2uAiShsPcYHgOTZ/6gupEKz/q2
+	 7SLmOyg0w4ueuuz4QQ0jHJ5DeqQQsazVGEoRPzRPK03hVW/5WOloazkIksTkGuMRB9
+	 2SIUbep5cLf7lHxZQNEHxwbybxXjm9SbvkuiSlcVv9+16Ss6PvsU5W3ee2N7gYc1Rl
+	 WZo9Z95cTDHYMZvsNZC/LmQ+hH2QArN8XrRsbk+dtXDMFfIaFBdLJI/35v9PIGIExw
+	 Z350+n/+wY6OBhyAr63vLti4qKDcWUJqXEXr6bmbxJmSLiMiPPfnFWtRyZjjCD3405
+	 zUYFdwN4eHCTQ==
+Date: Tue, 8 Dec 2026 16:58:41 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Niklas Cassel <cassel@kernel.org>
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -70,13 +70,11 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	linux-rockchip@lists.infradead.org
 Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
  hierarchy
-Message-ID: <axiC3mGLlW1q0Toh@ryzen>
-References: <20261020122854.1500883-7-cassel@kernel.org>
- <20261208212255.GA1593242@bhelgaas>
+Message-ID: <20261208225841.GA1607227@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261208212255.GA1593242@bhelgaas>
+In-Reply-To: <axiC3mGLlW1q0Toh@ryzen>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,50 +94,47 @@ X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 03:22:55PM -0600, Bjorn Helgaas wrote:
-> On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
-> > With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
-> > only matches each device's Maximum Payload Size (MPS) to its upstream
-> > bridge.  Root Ports have no upstream bridge, so their MPS stays at
-> > whatever firmware or the hardware default (128 bytes) left there, and the
-> > hierarchy below them inherits that value even if the Root Port and all
-> > devices below it support more.
+On Tue, Dec 08, 2026 at 11:21:18PM +0100, Niklas Cassel wrote:
+> On Tue, Dec 08, 2026 at 03:22:55PM -0600, Bjorn Helgaas wrote:
+> > On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
+> > > With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
+> > > only matches each device's Maximum Payload Size (MPS) to its upstream
+> > > bridge.  Root Ports have no upstream bridge, so their MPS stays at
+> > > whatever firmware or the hardware default (128 bytes) left there, and the
+> > > hierarchy below them inherits that value even if the Root Port and all
+> > > devices below it support more.
+> > > 
+> > > Once the hierarchy below a Root Port has been scanned, and before drivers
+> > > are bound, set the Root Port and every device below it to the largest MPS
+> > > they all support, even if that is more than firmware programmed.  Do this
+> > > from pcie_bus_configure_settings(), which the host bridge, ACPI and
+> > > hotplug paths call after scanning, and from pci_rescan_bus() and
+> > > pci_rescan_bus_bridge_resize(), which don't.
 > > 
-> > Once the hierarchy below a Root Port has been scanned, and before drivers
-> > are bound, set the Root Port and every device below it to the largest MPS
-> > they all support, even if that is more than firmware programmed.  Do this
-> > from pcie_bus_configure_settings(), which the host bridge, ACPI and
-> > hotplug paths call after scanning, and from pci_rescan_bus() and
-> > pci_rescan_bus_bridge_resize(), which don't.
+> > I can't parse that last sentence.  Which don't what?  Maybe this needs
+> > to be split into two sentences, one for
+> > pcie_bus_configure_default_mps() and another for
+> > pcie_rescan_configure_default_mps()?
 > 
-> I can't parse that last sentence.  Which don't what?  Maybe this needs
-> to be split into two sentences, one for
-> pcie_bus_configure_default_mps() and another for
-> pcie_rescan_configure_default_mps()?
+> pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
+> pcie_bus_configure_settings().
+> 
+> 
+> If splitting the sentence:
+> 
+> Once the hierarchy below a Root Port has been scanned, and before drivers
+> are bound, set the Root Port and every device below it to the largest MPS
+> they all support, even if that is more than firmware programmed.
+> 
+> The host bridge, ACPI and hotplug paths call pcie_bus_configure_settings()
+> after scanning, so do this there, in pcie_bus_configure_default_mps().
+> 
+> pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
+> pcie_bus_configure_settings(), so make them call
+> pcie_rescan_configure_default_mps(), which does the same for every Root
+> Port hierarchy a rescan may have added devices to.
 
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings().
-
-
-If splitting the sentence:
-
-Once the hierarchy below a Root Port has been scanned, and before drivers
-are bound, set the Root Port and every device below it to the largest MPS
-they all support, even if that is more than firmware programmed.
-
-The host bridge, ACPI and hotplug paths call pcie_bus_configure_settings()
-after scanning, so do this there, in pcie_bus_configure_default_mps().
-
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings(), so make them call
-pcie_rescan_configure_default_mps(), which does the same for every Root
-Port hierarchy a rescan may have added devices to.
-
-Tell me if you want me to respin.
-
-
-Kind regards,
-Niklas
+Thanks, I think that reads better.  I amended the commit log for this.
 
 _______________________________________________
 Linux-rockchip mailing list
