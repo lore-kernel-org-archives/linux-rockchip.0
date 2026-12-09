@@ -2,71 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61655606A32D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 10:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B606C606A32D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 10:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZjEY9as+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hqHNPBaH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sWDNFSyG+HGmCqEiJPGjVDnesl9V9l6vUVyX4POyZ+4=; b=ZjEY9as+TWwaRcRFxqMeCrt+sW
-	CDUfxu/XKlj0UqjhHED4WvJ71rOdOpN0TRG2GHNl5J2vSfZkL+BpDcJUlTAAnJgh1j9BsW1idDw7a
-	+xHvSQTpAzUPqqjxbL7+rkaHTtEFZ+j859a1PNHVqNSeN3BRnAeZktCCNLviUHU/RrEqjelqxefLC
-	vVADeM9k9SF5mVqLeKRkT29TZ+jY6DT4R48bRCz5GIYeKA16XEgRpO+ASXlVRpCo3W32s0zPEcmQa
-	sfxlxls+1E1w0UdJofD8AlidTJnKUtBvBVsElu9DwNbtn+h5E15+sfmBOFtCsOX+Zz+SSCJExgMMf
-	cAmE0DCQ==;
+	bh=yv3PLO38ueE2Oi5hIVOlTcuAJDcQIjfGY47Od1XdwB8=; b=hqHNPBaHi5kfj/Nqeke7iJa4gB
+	RLM0OkCKahJ6TNQcPYXueqduqYNobd8YVq4cHoMHtu7CUWSPzn18voWagIB0rSmsEDJHTSBcrVdXq
+	XwJeQ62uelD9HsBwCX9zmwI844dXdXDuO2ww8WfEeQSNJVX1Swz8Tg6I3Tbbw2XVMclCAAi72/qNP
+	WgrkhmZ0vElqNslgWrG0HyI4FRqIrou7O5v4a/GaBisT2jWgfDrTcMA0LZ+EW77DlFuTCtT8JEvVG
+	tVENh8PjVTWJRRA+B7C04B4BHmW/6N82zl3Stm2CeP5dkwNY5trB7Azx1wPyO8WI0PQ3Famc9LhJI
+	IJI3DOsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEzD-0000000Ba5v-2R6g;
-	Wed, 09 Dec 2026 10:33:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbExW-0000000BZXO-228U;
+	Wed, 09 Dec 2026 10:31:38 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEzA-0000000Ba5E-3UD5
-	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 10:33:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 95BE1423CA;
-	Wed,  9 Dec 2026 10:33:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E97F1F0092B;
-	Wed,  9 Dec 2026 10:33:14 +0000 (UTC)
+	id 1xbExS-0000000BZQG-0xUL;
+	Wed, 09 Dec 2026 10:31:36 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9DDCD2001F6;
+	Wed, 09 Dec 2026 11:31:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796812288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
+	b=cPSBwCet7PCfwePOGa6LQ+do9E4cPa+nmUBQ1k+PPtzzRa1U2jWy/7OJ/6BZnmS/tF6LMI
+	lcqfcBGZXDr0kdPjF4UjkKdYsTOylpmJlRX2OIs17GGvg2KBUfZVbI9mZH/p5jN59ssc18
+	sXfDenWHZmn6Ii4z2e36PK4rBvlY3SfW7tG3jZMG0tIC3slm+z1cWOcmZIe7wqEV0VVHyE
+	bqGXxxDzqDfusvgYwVnCEkGUvQGluOAD643WEHmyVnketbFj4ifDqXGJB6CB1nJK4AWK37
+	0sVxjJPw+N7xD6dWlMXQaDd4bByue7VXxtVe1qHJ+JOI2BJHF8g+OqRp99hwvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796812288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
+	b=d+d9ToxiY7FPfCdO5eNTtzqE0LTVT0l4oyGzwHBcqDz+bbEKJ0yQkzQcltgn6NvVqNT5vN
+	moTbkzuY6A5o1x/Z67OaUQL/1DzSXeug9mKKXbEsyfFUF2H0d/LEfqy92iIg60YKzcD0PX
+	rEeh0+VDS8iAeKke/KYSB7sd/GUOB5M4xdEKwNJIKh600LcAS5Yb0TsTj9U5UoucoixMSi
+	BuPxJ7zRSvjs44AfzGQM9+J1a/dQSfd6AAlLLT/7VcgiXo7OFEdSiassqqNtCNwSYpv4lg
+	WfMlwz5Pzr5w4XMVSeBRRYydqaBcr1147sl94NkVVG9M1jdgufQ5J8BI8qvyyw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812288; a=rsa-sha256;
+	cv=none;
+	b=CueugkIaCjg3pL1IzFwTVN1DEedxxkDuj6F2XkubhBH6LNa6tRZzjk0swmTP8nvgA5zv15
+	4rseqXGL8M6ZBPH00cIBMK8A4Censm+xHsbj3IPEKPGcAZ/pJzS/gdi59E/01HMCTFg4zD
+	yC67JVNmO2I82oICW/BHuMwSRkcNBj5EMr9/FEp158bnTgqnYlYWF2mcdl0/DbP4Qcj/tx
+	vmlwV/UXDD90XZu3JGE4fdsTrjBjwKf1NMtpTFzm0dX7w3ObTNCn0SIyY+wHQg5K7kOEMT
+	o3buy/Au91FafCSpTIT9v6UPf1BV2/gOeF5kzYI+cbe3FjL1Oi/jC6U2gAAhHA==
+Message-ID: <a96fd94e13b6e0ae832fb0b0bbd8d3023321b969.camel@pengutronix.de>
+Subject: Re: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines
+ only while using them
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>,  Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, Nicolas Frattaroli	 <frattaroli.nicolas@gmail.com>,
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>,  Ezequiel Garcia
+ <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil@kernel.org>, Boris
+ Brezillon	 <boris.brezillon@collabora.com>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
+ Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>, Ulf Hansson
+ <ulfh@kernel.org>
+Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>,
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, Sascha Hauer
+ <s.hauer@pengutronix.de>
+Date: Wed, 09 Dec 2026 11:31:28 +0100
+In-Reply-To: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
+References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+	 <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH 2/5] schemas: pci-bus-common: Add 'refclk-mode'
- property
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org, 
- devicetree@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Damien Le Moal <dlemoal@kernel.org>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Koichiro Den <den@valinux.co.jp>, Shawn Lin <shawn.lin@rock-chips.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org
-In-Reply-To: <20261206222606.2922399-9-cassel@kernel.org>
-References: <20261206222606.2922399-7-cassel@kernel.org>
- <20261206222606.2922399-9-cassel@kernel.org>
-Date: Wed, 09 Dec 2026 16:03:11 +0530
-Message-Id: <179681239120.82809.15432175055695837546.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3734;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=d58Ha89ddumLmFYBaVl85l7sE1hQ0E+WCTVdPMdqVJE=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGS5qvgYux/oud16+sE8MP70CCgaM7K6FrWqLM
- 9dpGAfGhDiJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxkuagAKCRBVnxHm/pHO
- 9c5tCACPTI0vizi0v4m1zO9nbdchSQOQjXTSbr7rpna/f7lX1aWNGUob6eXXSA62Ie54YPhctzF
- Th/EIdyjc1UDmOq4N9OxHw6HWOxkozd5UZlXnW6ISCJ872EFntGtZq8g2zirkAZnJwoF7b9zRkZ
- /SrtRIa2XxI/pxLKkF7LJnYeVSDeG0/T4vrPl4OMUpx5+q3TlDkt41a7P9rf9v5E848FW5dM2Ea
- MXFUXqc3W8irbGyUeR5ig8UigOoSrrs3GP4/OSDyuQEct/4+iqN2ZPRgftiORaJvEvqllaZUVts
- pKsF+LN5AHaMO3SLJMpLH8EyX4J8Yz5gCU4cIgCUBKsPQLMd
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_023134_624687_10547F57 
+X-CRM114-Status: GOOD (  16.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,89 +111,62 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-06 23:26 +0100, Niklas Cassel wrote:
-> The PCIe Base Specification defines a Common Refclk architecture, where
-> both ends of a Link use the same reference clock (REFCLK), and separate
-> REFCLK architectures with No SSC (SRNS) or with Independent SSC (SRIS).
-> The architecture has to be known before Link training, e.g. both ends of
-> the Link have to schedule SKP Ordered Sets much more frequently in SRIS
-> mode, and some PHYs need a different receiver configuration for separate
-> REFCLKs.
+On So, 2026-12-06 at 05:57 +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
 > 
-
-You should quote the spec reference here:
-
-"PCIe base spec r7.0, sec 7.5.3.7 Link Control Register"
-
-> The architecture depends on how the REFCLK of each end of the Link is
-> provided, which is not discoverable, and which cannot be derived
-> reliably from the clocks described in DT:
-> - Deriving it would require an absent clock to have a meaning, e.g. "the
->   Root Port does not supply a REFCLK" or "the endpoint uses the REFCLK
->   supplied by the host". In almost all existing DTs, an absent REFCLK
->   only means that it is not described, so such a rule would change how
->   existing DTs are interpreted.
-> - A Root Port which supplies a REFCLK to a slot has the same clocks,
->   regardless of whether the device in the slot uses that REFCLK, or a
->   REFCLK of its own, e.g. an FPGA card set to use its local oscillator.
->   Describing the latter would require describing the REFCLK of a plug-in
->   card, or of another board, in the DT of the host.
-> - Both ends have to operate in SRIS mode if either REFCLK uses SSC, but
->   the SSC configuration of the REFCLK of the other end is not known.
->   Always using SRIS for separate REFCLKs is not an option either, since
->   SRIS is not free, e.g. DWC based controllers do not support L0s in
->   SRIS mode.
+> The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
+> AV1 resets with the decoder. Get them as released exclusive controls and
+> acquire them only around their use, so that the IOMMU driver can
+> deassert them too.
 > 
-> Add a 'refclk-mode' property, which describes the REFCLK architecture of
-> the Link. Who supplies the REFCLK, and its SSC configuration, are still
-> described using the clock binding, so the property only describes what
-> the clock binding cannot.
-> 
-> Today, this is either hardcoded in drivers, or configured using vendor
-> specific properties, e.g. "nvidia,enable-ext-refclk", "nvidia,enable-srns"
-> and "rockchip,rx-common-refclk-mode".
-> 
-> The same property is added to the PCI endpoint controller binding in
-> Linux, so that both ends of a Link are described the same way.
-> 
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 > ---
->  dtschema/schemas/pci/pci-bus-common.yaml | 30 ++++++++++++++++++++++++
->  1 file changed, 30 insertions(+)
+>  drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
+>  drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
+>  drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
+>  drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
+>  4 files changed, 26 insertions(+), 4 deletions(-)
 > 
-> diff --git a/dtschema/schemas/pci/pci-bus-common.yaml b/dtschema/schemas/pci/pci-bus-common.yaml
-> index bfac42a..5480c1d 100644
-> --- a/dtschema/schemas/pci/pci-bus-common.yaml
-> +++ b/dtschema/schemas/pci/pci-bus-common.yaml
-> @@ -160,6 +160,36 @@ properties:
->        not to advertise ASPM L1 Sub-States support if there is no CLKREQ signal.
->      type: boolean
+> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+> index e268858269ff..26b273cd339d 100644
+> --- a/drivers/media/platform/verisilicon/hantro_drv.c
+> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
+> @@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pdev)
+>  			return PTR_ERR(vpu->clocks[0].clk);
+>  	}
 >  
-> +  refclk-mode:
-> +    description: |
-> +      The reference clock (REFCLK) architecture of the Link, as defined by
-> +      the PCIe Base Specification. It depends on how the REFCLK of each end
-> +      of the Link is provided, which is not discoverable, but has to be known
-> +      before Link training, e.g. to configure SRIS mode, or the receiver of
-> +      the PHY.
-> +
+> -	vpu->resets = devm_reset_control_array_get_optional_exclusive(&pdev->dev);
+> +	/* Released: the IOMMU of a core can share its reset lines. */
+> +	vpu->resets = devm_reset_control_array_get(&pdev->dev,
+> +						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
+>  	if (IS_ERR(vpu->resets))
+>  		return PTR_ERR(vpu->resets);
+>  
+> @@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pdev)
+>  	pm_runtime_use_autosuspend(vpu->dev);
+>  	pm_runtime_enable(vpu->dev);
+>  
+> -	ret = reset_control_deassert(vpu->resets);
+> +	ret = reset_control_acquire(vpu->resets);
+> +	if (!ret) {
+> +		ret = reset_control_deassert(vpu->resets);
+> +		reset_control_release(vpu->resets);
+> +	}
 
-Since this is a slot specific property, I'd prefer to constrain it to bridge
-nodes alone and not extend it to Host bridge nodes. Any platform that wants to
-use it must describe Root Ports in DT. This means, Rockchip platform should
-switch to Root Port nodes as well and this property definition should be moved
-to pci-pci-bridge.yaml together with the 'clocks' property.
+This doesn't seem right. The reset should stay acquired while the VPU
+is running, otherwise another driver could assert the reset at any
+point.
 
-- Mani
-
-
+regards
+Philipp
 
 _______________________________________________
 Linux-rockchip mailing list
