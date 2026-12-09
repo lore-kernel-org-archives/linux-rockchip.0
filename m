@@ -2,89 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4189606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 07:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF956606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 07:30:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HnNNGmT5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uqHg+r74;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsEdaIjJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=P/8zjJdzaJf2OgXtgavEdrhbEtS29hCRWY5wMJcoox8=; b=HnNNGmT5HSEAwU7Fbko6liMRwk
-	XF23WlqgctZqWVlbJNMDNhtaoIDr7vhm1p2P55ZOS+tfQoUAECvNWJ/thja7uGzu2WZliQ3HEMtJ2
-	3XH1pW+1D6wzNDW5X+zb/vl7VQsLufMPmrWwV9eaPIBePO5Af85e9scxZEr5fh4p68f6pfC+ABtOz
-	UWw2XRsvB+D7F/WXdiaojkqsRWMdlwszWVJcIxtyM20jx+bzhQWuiLu3RvC2PL4JBIedaqFRalFDv
-	3I0tTxaIIvcyZdCBXnDmnR4F5XEeojxBc9whCy7kCiPEGBOxo3ueBpj08MMFZnFc3aSMKS9ixdyG5
-	jF+ZtMhg==;
+	bh=nD5RBI5QEJQ2C+ZUXg3VIb5Rkfj2of1VKR77w9V+fvs=; b=uqHg+r74Kcd719NzmuVNGmG0M+
+	1n3C1VKbWQcULuN8FCWKkru9T6IhvcfluBp7eO5P9Yhr/YUDLFv+a9gY3F3CK3pL6x68xqn1av4cZ
+	O7dv6nvkdnJ4Fw5vAdcINCIDH4pH21dYL5g77KQuVUN10SuO5WcVtvWOD6ze+CTI9rfP6g1c+M/E4
+	Wro1U9//94LWyJBQIsGaV6pQbKfmlLsHyKt8X4aDa6h3CJZRUqihRmzQok4XgG0WWd4yfpKpesi8s
+	mRPHbFmG47wn9hZtfhCy0Cu3sUvr/aHzdDgBgB1Ak/y76l7BZPxyJRNU8Ibq0CjiGmOpLYNhI/JbX
+	BfowIf0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBrx-0000000B2qk-3Bz9;
-	Wed, 09 Dec 2026 07:13:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbC7z-0000000B4wt-2DPK;
+	Wed, 09 Dec 2026 07:30:15 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBrj-0000000B2of-0zYG;
-	Wed, 09 Dec 2026 07:13:38 +0000
+	id 1xbBav-0000000B0zG-3HXt;
+	Wed, 09 Dec 2026 06:57:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B59A6061F;
-	Wed,  9 Dec 2026 07:13:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09021F00936;
-	Wed,  9 Dec 2026 07:13:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E5A0D61DF0;
+	Wed,  9 Dec 2026 06:56:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14631F0092B;
+	Wed,  9 Dec 2026 06:56:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800405;
-	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nr3wbQwWzLkEOBUwoYHeDCrYgFR/HS/ba5uHhQmNZc1zumNfrTQhlf9qkgDoyCbSh
-	 UvgVu8Rw7evRxq+WXLjitWLRv0vl4CtjwNpZ6Y/1j9SUDKJXf3sdGMtdjxCIhhrNSZ
-	 64/4B4JCb2fuG+bCGm5yNJHZ76hZ+LLHSDY856IsQyuOMl3NJq1vrXfeEHeQe3OMAh
-	 lGfOsOJ+IHn2tHljvhJX7yFpCOLd2/Mt8LBBZLjbFq8ziMPjfTJtqPj287nH6CRTQo
-	 mX4z9Nsii/HdyZCk3Pyz1cAg0qyykaaArhSxMI6XU/LT2RGaBqHxILrli3Jm+ffIc3
-	 rCwTg6EKjfUzA==
-Date: Wed, 9 Dec 2026 08:13:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
-	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
-	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
-	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
-	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
-	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
-	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Alain Volmat <alain.volmat@foss.st.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Message-ID: <20261209-great-bald-dugong-2e9cdb@quoll>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	s=k20260515; t=1796799364;
+	bh=9BbY7DSmTBix55qVUDvJi/Mhtm53Ek+ZUQ5Nux4PTYQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FsEdaIjJIFyl+G4vbc2c/TqY5JMgdSKXllYaGKGju/wbXryb16QuqdSOSRrT1fRth
+	 aSNLexptX3uvG4G4HeHCY38i+4mi/QxjFjmia+ApP8gbykCE5F0qmG2YvDf+ttyuk8
+	 MtS0ZXz+QRXI+l3u15+U+TE7/9hZn3T2UuG4H9pJkCZIe7o4R/qXoyKOF/4PWrfAH4
+	 1LjdsCLYsXmIoVRiJscagnBZgYdWnBAaPF9uKHUcNYWFVntPDLQV9x4twyY1vhJZsS
+	 BTiXirg76bX256um6ftgSp8sGc3LY8wady35erApNswY5UDlapr0vv4sNNVXoqS2n4
+	 Sj4L3c2zL1D6w==
+Message-ID: <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
+Date: Wed, 9 Dec 2026 07:55:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106
+ compatibles
+To: Weihong Guan <weihong.guan@gmail.com>, Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Simon Glass <sjg@chromium.org>,
+ Jonas Karlman <jonas@kwiboo.se>, Vladislav Leonov <vlad@zlab.su>,
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com>
+ <20261208165948.1280063-2-weihong.guan@gmail.com>
+ <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,27 +119,36 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
+On 09/12/2026 07:54, Krzysztof Kozlowski wrote:
+> On 08/12/2026 17:59, Weihong Guan wrote:
+>> From: Simon Glass <sjg@chromium.org>
+>>
+>> Add the compatibles for the general register files of the Rockchip
+>> RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
+>> controller.
+>>
+>> Signed-off-by: Simon Glass <sjg@chromium.org>
+>> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> Tested-by: Vladislav Leonov <vlad@zlab.su>
 > 
-> While at it, replace the kernel.h with units.h.
+> Please drop the tag, this did not happen. In the future, please add only
+> applicable tags. Otherwise share how this code was executed and tested
+> on the actual hardware (make process, like building code, is obviously
+> not testing).
 > 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> # s3c2410
+And to clarify - this was completely fake stuff:
+https://lore.kernel.org/all/20260804083856.11447-1-vlad@zlab.su/
 
 Best regards,
 Krzysztof
-
 
 _______________________________________________
 Linux-rockchip mailing list
