@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA3B606A6AD
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 14:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C71606A682
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 14:20:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xD1+sYra;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vqlVRp6o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ASw8CNmg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyeUeIFW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9xJ00s7h1M0kW8j2A1hs7JnZACXNJUIyGiVkfDjbhOg=; b=xD1+sYraVOK+qb7e8MCfi7Sn7g
-	iVmmZhoHZC3up8CS4cEDbNmd5nMocmHGhNGdckrSaBPcyiZrhK9YRC9Gj7yJ1Qd6AHwWpTES6XzeG
-	YHp77s+jRPNjLMCHjX3l/rCkSgkrEUnNbRHvXhKHmRdpGEI5Fi2l1bvEcsatEhWMSEk36tRDaAVPt
-	ZIHhzpvHOFxlsKA//nKPWZ+1ncBHpl10i6HFpULppAeDz+pC5XUwZTvoIc7g7P53QZ1OAaQP683TN
-	/vvIUjMun3iPp0oDc96TM1EzFk5m2zCyd1Ehr5FYSt+nY2HJisdS0Qv9oi3DXFvHY4Sbup8ImL2Sf
-	VgOrSUUg==;
+	bh=Ot3q6xADU1dIOnh9AjrcYYDtToQLJ2/zEbCrC9oAuig=; b=ASw8CNmgKyKMSsS4pTCVpIv/2w
+	fWPycD+IQWu/ZD5K7G9cWUgDUZ7fho62ZgoRWxSKOMCNhS9NHEXVr1bSj1sxAth4cGxHtNFlgvnZI
+	dUgu/hrvEzYQwoHO29UDkgcrTHPaU0rX5Xk6wDnRxLbLCbVz7cfS6LfTPUPH5aFsShjSE5yO8U60p
+	sYwWHgnI1RPpRb/yqADnhBs0JkRo5RkCZsDWcBdxdsp8zYL3te6VirEjOUTWIubZwNCtOFG/znLQ+
+	x4QDbbbbmjWaWO6ZKM9c9fpp9hFxqRvTSDeU16336CgF5kFkGziCv9oA50GgsEQE1Y7EuElmMo66z
+	n5m4w/oA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIX2-0000000CEtC-20yW;
-	Wed, 09 Dec 2026 14:20:32 +0000
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+	id 1xbIX6-0000000CEx5-2QPh;
+	Wed, 09 Dec 2026 14:20:36 +0000
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIWz-0000000CEr4-2jcW
+	id 1xbIX3-0000000CEu2-2jw8
 	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 14:20:31 +0000
-Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso1507567a91.1
-        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 06:20:29 -0800 (PST)
+	Wed, 09 Dec 2026 14:20:34 +0000
+Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8b2382bf051so555672b3a.3
+        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 06:20:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826029; x=1797430829; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796826033; x=1797430833; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J0y4tYNs6qSmb54hIVwq3Vyo/fDFqx5WoKlNzxrSGg4=;
-        b=vqlVRp6osNTzd8+8ckfje1vrYwKeg4PO48YcFRjA9j8Tb0REHesaEUiLf572UKT5k2
-         iLVN1UhQKIfx3ohcDHUEYOvh/HWTEeqVq23qM0pFpiDAamuiGuNLGc6hPPIdD3n0q6I2
-         Vbf0y8E6+z58NAgr1UHBPnfu95IwFO90108cBwoocEd+Twm/Ri84QEHa+oV5/eHxmp6L
-         gEuXqbsNoABIrmhptNWWI+zMWvQEeN54O9PeCB7EHIc6CiXsNAUp7UrqVpY7aNFozxqZ
-         h/DJTCwdVI+NR5UPuKQ1gMQm31zm8K+BkOy0z30HOPOC+rEWzWrpI07ZD1reo14wP0uI
-         /cSw==
+        bh=ZrbVp6Yp50pAGdDpU+FPC8lJzzyXtXPC8LniRJT/SEY=;
+        b=WyeUeIFWpT43G1WoOX5suLYYPjluJGA2h1zdqXQJ7QoaxdICx8+5Uregy9KC7RVtzF
+         rk7sJAtrJjqriHnmryg7rnto4mYrJwhGLettIEOgwWC9JMYfZgnfLiWuazkVfcGh0bgP
+         Vs64Pn54XA6cvQm4Jywk2PtIXIJDHT99l0XQnzk10rNYeoKGurXPrgbKbhTw62pmxfjp
+         oc0tUvqrnvbzJdGHAck+AXMz1QaCPoP73ZS+VkM3DoYtPnWAta6wFu0/aN1ivMhZw0XI
+         9YsWBzS1E5GgmH1H8eoW+oEiUtzRmy94sXomvHdkOZOCB0t1dhuD7gGuAjFMthCfnyZJ
+         jHDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826029; x=1797430829;
+        d=1e100.net; s=20260707; t=1796826033; x=1797430833;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J0y4tYNs6qSmb54hIVwq3Vyo/fDFqx5WoKlNzxrSGg4=;
-        b=rpCVhDc/HwyJnogYXvFlwxHfgOD717qbZWwvoquah2cycriksppl2iKygalfMFd7Ey
-         uYHVp9rBoxxNLE85U5nnZMiM9RbBFlb6K0XkZNpAn0ZkoNqYrh7+1ehB9YVmgJyqmmfL
-         jp13LHy6faPX+he7PX9KF1Oqg2ES9gRnC39xMl1kPtpWC/fc+UO5r4lyB1voa6ROOzuC
-         3N9xlYdECuGLsps30MbcfRIojBX366rSve/yX1RcnQVtdh/rsGeJECE5WDTP/UobwkP8
-         5CNTrK+YS150m7YCxowVhQzX901LqEQ56HylxizXfgs+s2ygipBNMPCBOrQ6HTVrMnNx
-         QUmg==
-X-Forwarded-Encrypted: i=1; AL+hErFsFAv0zi162A5Tv2Dv+8vXyyChsG1kw2xgf2oJVTSQQO02trBGuZc7YPPBj51MYulyDZqFqEvZjR/NkHEUtA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGiO9jyjMiXDf+TNtTkqovE76HwHRsOFrY1pj2ww2YRtw0NDiAk
-	XwOZ4+C4X4U03PfKv6r2KuirkDK8vXSNgPr3DzdUn5m98n0zhuUwKs2P
-X-Gm-Gg: AZFdTZfKzO+YetNfaEHOONPikqyN9Mh4MTj48ikZjI6EF8vsQgHVxk/5liVm5+KTsVX
-	Ol21FuBeY4WaHYIwY8XdD5utrJhWUbZlHy4zuTe3RcS9iEa2YGKvENE+WbzkBkji6UYIWjapvv5
-	OeJxg+UqXMpdj8GFWNVR48skcovh3sJrxEtfY4lSdI0rh5ZBcZGgI8wo+8IOuGOdxZXR2wHxTzi
-	DKDNLiYaiko9RHHq6HGO0iiBnYRvQeX7JInDb23T/+yyD9YaUDlphsENcTlCE7q8kOU3v7aN7qU
-	9AUJfORHtwjwViH+cndSALMatlqu0K3iUXefUPmuurNZ240y2uRgAXWO+Yabnn86fAgaUorhUCK
-	iS/PCrTPIC8P7p0JCoMWG8IGk0BP9aBxgQoNPmN1fGCYEFdozLFy5977sOPMGtTE8AQRQ8NCuM2
-	CjimatnanL/AXcX2zvfETvMoZ9k/xhWpJO7gmNuZ3dY9ktjN3G15tpf73Edit/sX/LY9l22ZhAn
-	rfdfI8LdBuJeD0SbdGE7fRBbwfS7GcUXBsxRq9rG1UedAoGCsp3/TPyXCilcqTt19g3/OIZuaiN
-	GNkIbYBOTKNEYHprHqIukwbzIHGigbWDnW9+W/9C6EA0xN7kODXQZPD0xpJ4S5PKKh/iN0kBG1E
-	=
-X-Received: by 2002:a17:90b:3848:b0:3b5:35eb:5ea8 with SMTP id 98e67ed59e1d1-3b86f3494cbmr2231475a91.24.1796826027959;
-        Wed, 09 Dec 2026 06:20:27 -0800 (PST)
+        bh=ZrbVp6Yp50pAGdDpU+FPC8lJzzyXtXPC8LniRJT/SEY=;
+        b=qw8eCO0TYSU0/bmK60rmZKdmy4HPtsdz93GgYG0QUEdKEYNzwOGz1/5YunlpH/m06B
+         GqJGxG2V866B6b7LveYQTttNVFlScbrZbNUqAgz2PmkJDac+VOQwde40Z+8obUnWaCjw
+         Mw4p1PfAUqcJhojeyhoUrotHsVW90kYZ58+gkLC1dQPYr9xEkxGyGLcntCYeyfwmESFa
+         ohkuczMzfTBpZZoFjqsWgCrZv+kX8RNmCCOx7o77hA05gqwpYdbFHOd6ANiPXnIpkXQe
+         OzYv5it4ULFiR897MW9emqXueMy0orfetU0fqEDnGYY6NFUFgl2WpJZKBRBjMPqw6gVN
+         O88A==
+X-Forwarded-Encrypted: i=1; AL+hErFktQCqhyFfIuCG44KRoJasf9rjAPwtKBzHk4JhgaUh+ZtBlLzrM2rgaKmaWiXM201PsQBByE38NI9AgDII3A==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHVYyDE5dCK0mELW7QlF+5rBkR3yu85eQe46GSaseGF0UEUs6NC
+	WC/SNAJIut36NvYxCh+V1tlprpWQgECeL2Nih/KNmAjBud0rt+Tm8x/3
+X-Gm-Gg: AZFdTZfk0Wi4derA7jbkTH2RINpb0P4JMq8flw7ISv2Is4VmvYLobGC8OiruS6loFSY
+	FSKNC83/NAwi9sC6bqA3uCD7gM6nD8MbzwYkiyoG0GNBzhEm5uPch5LnDnadcmUoJdrnL4AWnoR
+	PHyXQ1X1/AtHVSUopWhgJqxHPeiF7BKFK4CQkHYxxOXc+73sjrSH1HjghRcdUJK0mIQiMJ7bzTH
+	40y3qWQHYLlza3KJ8HKZv+op8atrlEBuQ4iJ76/EPJ9eF8wuPvaef7nnmaGGxpdQUGA78+hJWSE
+	OJt0Vc8RB4qSoGlD1h+mhI+qTfl3WuBsLkJYvuFJrVUXGkd+6Rb2ttmkEcDxP2pFBkr2nt6eXrR
+	1A/ZfCVnwdPmCXbgUuu67t1R1ATIac1C0Ft28PyDBlkJ62CsKUqfChUNh6Lew5UMeJei3GZ1e80
+	B4PoVl+tDh5Wdc+cQWie9pMwec9N9FOmfIDkjyVZGCC690qtKR1OeWpuNX+kU3Djn4TDN4F/xSa
+	X0l60l6XDiYFiaFT9rZk2pibfTFtrpA2CaEetTcUI+MlM/3ovZun7sZzrKXfmAkJfirrK/Kl+F/
+	JMnHd+oxic9ZBLaXufYDSLEg9PczLPT+afM5uHdjGy7TeB/nL/D2mEih+PgvpFoZ+4SoGz4BnKz
+	Lhv7P9RYiQ8bhkg==
+X-Received: by 2002:a17:90b:270c:b0:3b4:fa3:36de with SMTP id 98e67ed59e1d1-3b86f73e73cmr3142131a91.51.1796826032465;
+        Wed, 09 Dec 2026 06:20:32 -0800 (PST)
 Received: from arch.localdomain (ec2-95-41-72-88.ap-east-1.compute.amazonaws.com. [95.41.72.88])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbb83dsm2353790a91.13.2026.12.09.06.20.23
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbb83dsm2353790a91.13.2026.12.09.06.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:20:27 -0800 (PST)
+        Wed, 09 Dec 2026 06:20:31 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -84,18 +84,18 @@ Cc: devicetree@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v4 1/3] dt-bindings: vendor-prefixes: Add Meibeike
-Date: Wed,  9 Dec 2026 22:20:13 +0800
-Message-ID: <20261209142015.722249-2-jerrysteve1101@gmail.com>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v4 2/3] dt-bindings: arm: rockchip: Add Meibeike BeikeYun P1
+Date: Wed,  9 Dec 2026 22:20:14 +0800
+Message-ID: <20261209142015.722249-3-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209142015.722249-1-jerrysteve1101@gmail.com>
 References: <20261209142015.722249-1-jerrysteve1101@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_062029_705016_5DB11492 
-X-CRM114-Status: UNSURE (   7.36  )
+X-CRM114-CacheID: sfid-20261209_062033_693036_C11813FB 
+X-CRM114-Status: UNSURE (   7.70  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -118,29 +118,30 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the "meibeike" vendor prefix for Shenzhen Meibeike Technology
-Co., Ltd., a company that develops and trades electronic, smart home
-and cloud computing hardware and software.
+Document the BeikeYun P1, an RK3328 based set-top box from Meibeike.
 
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 20a3b24319c4..c27ebf581947 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1069,6 +1069,8 @@ patternProperties:
-     description: Medion AG
-   "^megachips,.*":
-     description: MegaChips
-+  "^meibeike,.*":
-+    description: Shenzhen Meibeike Technology Co., Ltd.
-   "^mele,.*":
-     description: Shenzhen MeLE Digital Technology Ltd.
-   "^melexis,.*":
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index 887b0ca640af..b06265c02565 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -893,6 +893,11 @@ properties:
+           - const: widora,mangopi-m28k
+           - const: rockchip,rk3528
+ 
++      - description: Meibeike BeikeYun P1
++        items:
++          - const: meibeike,beikeyun-p1
++          - const: rockchip,rk3328
++
+       - description: mqmaker MiQi
+         items:
+           - const: mqmaker,miqi
 
 _______________________________________________
 Linux-rockchip mailing list
