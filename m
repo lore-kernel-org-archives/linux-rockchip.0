@@ -2,103 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B606C606A32D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 10:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6C3606A338
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 11:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hqHNPBaH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h4opvGbA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:To:From
+	:Date:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yv3PLO38ueE2Oi5hIVOlTcuAJDcQIjfGY47Od1XdwB8=; b=hqHNPBaHi5kfj/Nqeke7iJa4gB
-	RLM0OkCKahJ6TNQcPYXueqduqYNobd8YVq4cHoMHtu7CUWSPzn18voWagIB0rSmsEDJHTSBcrVdXq
-	XwJeQ62uelD9HsBwCX9zmwI844dXdXDuO2ww8WfEeQSNJVX1Swz8Tg6I3Tbbw2XVMclCAAi72/qNP
-	WgrkhmZ0vElqNslgWrG0HyI4FRqIrou7O5v4a/GaBisT2jWgfDrTcMA0LZ+EW77DlFuTCtT8JEvVG
-	tVENh8PjVTWJRRA+B7C04B4BHmW/6N82zl3Stm2CeP5dkwNY5trB7Azx1wPyO8WI0PQ3Famc9LhJI
-	IJI3DOsA==;
+	bh=tX326nSkCsK1vMoOrI/0MA/2v9LEh5KnTTqJxiyjwuo=; b=h4opvGbAXYFb7gfGMhyRHFnnBs
+	8IrO2EKghFP6XUWYJSK8dsOcmrOwWLVynMN3LE0eKay8x55IaFWBVY02EYJ9nhx0W6URpesPE3hQw
+	NDzHp19xrM5jk8p/kVnW08uOafKgnl9jPAL7hcASq2P3oUyjBaODnyg8xqYEi6kVrX5Gl9o9yhyuh
+	hAovhqpDn4ymUNmW95Pp7CRZMGfF7ZLvebosf+flzsPsNqO6cUje6fUYBdHxm3GlX/2NpyRPUvw/V
+	eXqYkF+N+zAUzDGjTTE+lAgyeGc39CABCNR1oftHfnA4he1ydIjFBRKSZtyvQg6HXScq75SccGoRz
+	iQ8fuN5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbExW-0000000BZXO-228U;
-	Wed, 09 Dec 2026 10:31:38 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbFSw-0000000BjAp-30OJ;
+	Wed, 09 Dec 2026 11:04:06 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbExS-0000000BZQG-0xUL;
-	Wed, 09 Dec 2026 10:31:36 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9DDCD2001F6;
-	Wed, 09 Dec 2026 11:31:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=cPSBwCet7PCfwePOGa6LQ+do9E4cPa+nmUBQ1k+PPtzzRa1U2jWy/7OJ/6BZnmS/tF6LMI
-	lcqfcBGZXDr0kdPjF4UjkKdYsTOylpmJlRX2OIs17GGvg2KBUfZVbI9mZH/p5jN59ssc18
-	sXfDenWHZmn6Ii4z2e36PK4rBvlY3SfW7tG3jZMG0tIC3slm+z1cWOcmZIe7wqEV0VVHyE
-	bqGXxxDzqDfusvgYwVnCEkGUvQGluOAD643WEHmyVnketbFj4ifDqXGJB6CB1nJK4AWK37
-	0sVxjJPw+N7xD6dWlMXQaDd4bByue7VXxtVe1qHJ+JOI2BJHF8g+OqRp99hwvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=d+d9ToxiY7FPfCdO5eNTtzqE0LTVT0l4oyGzwHBcqDz+bbEKJ0yQkzQcltgn6NvVqNT5vN
-	moTbkzuY6A5o1x/Z67OaUQL/1DzSXeug9mKKXbEsyfFUF2H0d/LEfqy92iIg60YKzcD0PX
-	rEeh0+VDS8iAeKke/KYSB7sd/GUOB5M4xdEKwNJIKh600LcAS5Yb0TsTj9U5UoucoixMSi
-	BuPxJ7zRSvjs44AfzGQM9+J1a/dQSfd6AAlLLT/7VcgiXo7OFEdSiassqqNtCNwSYpv4lg
-	WfMlwz5Pzr5w4XMVSeBRRYydqaBcr1147sl94NkVVG9M1jdgufQ5J8BI8qvyyw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812288; a=rsa-sha256;
-	cv=none;
-	b=CueugkIaCjg3pL1IzFwTVN1DEedxxkDuj6F2XkubhBH6LNa6tRZzjk0swmTP8nvgA5zv15
-	4rseqXGL8M6ZBPH00cIBMK8A4Censm+xHsbj3IPEKPGcAZ/pJzS/gdi59E/01HMCTFg4zD
-	yC67JVNmO2I82oICW/BHuMwSRkcNBj5EMr9/FEp158bnTgqnYlYWF2mcdl0/DbP4Qcj/tx
-	vmlwV/UXDD90XZu3JGE4fdsTrjBjwKf1NMtpTFzm0dX7w3ObTNCn0SIyY+wHQg5K7kOEMT
-	o3buy/Au91FafCSpTIT9v6UPf1BV2/gOeF5kzYI+cbe3FjL1Oi/jC6U2gAAhHA==
-Message-ID: <a96fd94e13b6e0ae832fb0b0bbd8d3023321b969.camel@pengutronix.de>
-Subject: Re: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines
- only while using them
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>,  Benjamin Gaignard
- <benjamin.gaignard@collabora.com>, Mauro Carvalho Chehab
- <mchehab@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Nicolas Frattaroli	 <frattaroli.nicolas@gmail.com>,
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>,  Ezequiel Garcia
- <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil@kernel.org>, Boris
- Brezillon	 <boris.brezillon@collabora.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
- Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>, Ulf Hansson
- <ulfh@kernel.org>
-Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>,
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, Sascha Hauer
- <s.hauer@pengutronix.de>
-Date: Wed, 09 Dec 2026 11:31:28 +0100
-In-Reply-To: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-	 <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xbFSt-0000000Bj9p-2tYK
+	for linux-rockchip@lists.infradead.org;
+	Wed, 09 Dec 2026 11:04:05 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xbDrc-000000000MG-22ok;
+	Wed, 09 Dec 2026 11:03:44 +0000
+Date: Wed, 9 Dec 2026 11:03:41 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Sugar Zhang <sugar.zhang@rock-chips.com>,
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when off
+Message-ID: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_023134_624687_10547F57 
-X-CRM114-Status: GOOD (  16.99  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_030404_044917_B3D13890 
+X-CRM114-Status: GOOD (  12.11  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,55 +83,57 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On So, 2026-12-06 at 05:57 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
-> AV1 resets with the decoder. Get them as released exclusive controls and
-> acquire them only around their use, so that the IOMMU driver can
-> deassert them too.
-> 
-> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
->  drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
->  drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
->  4 files changed, 26 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-> index e268858269ff..26b273cd339d 100644
-> --- a/drivers/media/platform/verisilicon/hantro_drv.c
-> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
-> @@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pdev)
->  			return PTR_ERR(vpu->clocks[0].clk);
->  	}
->  
-> -	vpu->resets = devm_reset_control_array_get_optional_exclusive(&pdev->dev);
-> +	/* Released: the IOMMU of a core can share its reset lines. */
-> +	vpu->resets = devm_reset_control_array_get(&pdev->dev,
-> +						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
->  	if (IS_ERR(vpu->resets))
->  		return PTR_ERR(vpu->resets);
->  
-> @@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pdev)
->  	pm_runtime_use_autosuspend(vpu->dev);
->  	pm_runtime_enable(vpu->dev);
->  
-> -	ret = reset_control_deassert(vpu->resets);
-> +	ret = reset_control_acquire(vpu->resets);
-> +	if (!ret) {
-> +		ret = reset_control_deassert(vpu->resets);
-> +		reset_control_release(vpu->resets);
-> +	}
+Closing the HDMI PCM after the bridge has been disabled, which PipeWire
+does once the sink idles after DPMS off, reaches
+dw_hdmi_qp_bridge_clear_audio_infoframe() through
+drm_atomic_helper_connector_hdmi_clear_audio_infoframe(). With the PHY
+powered off by atomic_disable, its access to PKTSCHED_PKT_EN takes a
+synchronous external abort on RK3588 and the closing task dies with
+interrupts disabled.
 
-This doesn't seem right. The reset should stay acquired while the VPU
-is running, otherwise another driver could assert the reset at any
-point.
+Return early from the clear callback while tmds_char_rate is zero, the
+condition the other audio callbacks already test. The helper still
+drops the stored audio infoframe, so the next atomic_enable starts
+without it.
 
-regards
-Philipp
+Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+The abort was captured over netconsole on a Radxa ROCK 5B running
+OpenWrt's 6.18 kernel, where dw_hdmi_qp_audio_disable() and the clear
+callback are the same as in drm-misc-fixes.
+
+Tested on the same board with the equivalent change on OpenWrt's
+6.18.64: with the display in DPMS off, PipeWire held the HDMI PCM open
+while every prepare failed with -ENODEV, and closing it by stopping
+PipeWire went through dw_hdmi_qp_audio_disable() without an abort on
+the console or netconsole. The display came back on wake.
+
+The analysis of the netconsole capture and this patch were drafted
+with an LLM coding assistant. I personally review every line of code
+before submission, and test manually on the hardware, then add my SoB.
+---
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index b268c93760877..d6d08c09df03d 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -693,6 +693,9 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+ 
++	if (!hdmi->tmds_char_rate)
++		return 0;
++
+ 	dw_hdmi_qp_mod(hdmi, 0,
+ 		       PKTSCHED_ACR_TX_EN |
+ 		       PKTSCHED_AUDS_TX_EN |
+
+base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
+-- 
+2.56.1
 
 _______________________________________________
 Linux-rockchip mailing list
