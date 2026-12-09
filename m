@@ -2,115 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2111606A32F
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 17:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54731606A33F
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 17:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L5Vv9sS9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fzy8IvOv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J32nb+KV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKwTJHhI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HanBwNGJeGvr1Qt3asmL6XbXMgRl9GLDTfCnGKhtU1g=; b=L5Vv9sS9w3IClsX5xZc5RME9p2
-	vyObpDTixIAJXMFBomfDLPqSEKPHzl4E5NxdKct2XIqBrOR+xsPiivRVfTIC/kiUDS/Z37TRwro+M
-	52qP9Z6qqwxqpwjT6olQ6PQlTY8t2RGMU4ZOj7fcNbvVLzS2Is64zNXNiFrc55uzdXm6Hx/5Jv7gr
-	0prUIw82ICJwVtskqtveJEpAH/CeaCIgYScjqv+u0xiaD4cT+pz+4CJ1/fc9rJEe7sHSyePxMxdZt
-	ACKoVL6UzDtcrYQRBJFmrCKMLSBvVaD5RYhCceeMx2bzaLoWvqXsJOJzAoI7LZx5FUda3nE5dzKVB
-	J4INsV+Q==;
+	bh=V0t1HMYhiayqoiMhu7J0rEUH+QwFf2nPQ/TpZr6VQMk=; b=J32nb+KVAqK9Sed+zbkVu5x0Cb
+	6z5tk36+DPlWoaKncstLqM/TJKRnKFMEaM/ssxeLWq3lVU7PsJAGPoxAgQq7F9ObVde0B86+ZGT1Q
+	ZKAHgl629IZgJ6Nm98/qRrxFEoXQO3zpDjHvyEGbKdP6amZHJWAvSpfTAys2I+fHP65XLqa89VT5O
+	pUWhiA/LQhF4iQUMhwcdYmVEfeShhmgQxVKQD+V2Y0kCQRC2xmuu13FKHafiDPScVxPY123FlVXj0
+	07BaH3376Zpszf3Wt0GCZKYRgVt/ZYiHt8MM8mlYk12NKtVao/yiMuZywfwCmpzncis0jyP1FN0I5
+	kkixjD6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLI4-0000000Cohc-2Uij;
-	Wed, 09 Dec 2026 17:17:16 +0000
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+	id 1xbLN3-0000000CpWI-4BAR;
+	Wed, 09 Dec 2026 17:22:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLHy-0000000CogM-3bVS
-	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 17:17:12 +0000
-Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso457954a12.3
-        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 09:17:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796836629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gseM/vvHqN18PrWfzmWeT0TOThR5zW0uVKr997wYDMW/OjHiOAmrzOXCwaqkYBmnFi
-         YF7b+qgLq2LbMH1zINnaynrfhu0AXBuTJOQ+NkHsn+c7KED4y5+abcLUdu0/b3ynnknC
-         PbAC3ERzzIeM6kmb2dGsM6yHZCynJ45jl2sziRU4i2exc+ZTSK3r69cspLkcEWtcD/hS
-         nNfhfw+EqtJaRbGI5jhQyR9E8ru6Scjoiwr13BjFOcAdIQsSnKW+at77O8PnWWjBEiNq
-         CNq8qhwTFgwPU9I2KovrU7phlDhjnEYwsSJehgDdozJNlNMKV+qWgVf9R9ysiPkr5I9B
-         eZKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        fh=fWXSkH77wSynk0SLlVAARoCjo4+vHcjn7bEqsnoL6u0=;
-        b=TIVQj8P8FAef8TrnEbpdqYJTLqGc3V40Moi+Sc5/P1V9JFf5gH+zlVJKFLWO6qeQkK
-         WMtpJ02FsTEoDZJQ0MS/ffSTjxgftVHGR4iG2XcFBt7C6mnGjE8pDH2Uyqw4t61xip3z
-         1rClNQelcwiRpyjzsa0dahyMl/+dzJJMdmHtH7z61s9T8AczdHuQigpKTlFVLQGQ3IQn
-         5vassU+qkSbeKdo/tKUiYE9lA4DtWHeSDSGqhBrU2sPoBvkfKH0pz+4am8gq3MRaDph/
-         +V+kisgDNZ1LCA3TY7XP3lR72R3t4q8+EmVTy75gWjSbKFli7+SFaOAM0UPExM5NVI8f
-         qyWQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796836629; x=1797441429; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        b=Fzy8IvOvxUGF9coCJU53t4Ep9puY8MQyFvenyJV0rNiVMh5Jet4IKRmSpg7DKMRoy8
-         tA3vZWflXfh2DeqAWDabW7BvmFuG2MGFOpPaQTaZJiz9ooFYOWRJTBIyiKGm1mqjMZhP
-         +xEYJQaqkp/ysG7pGHU0gulDmxzCh2higy7XAYjBZp8F02DObVd7rdUba+fNU0yXXJUt
-         ipaQKUxIrzP7hkbtfH/hLARqKyO3G0yRBVD6O5u06NHPPXl34t+q/U1Q+uRiNxo7ctt0
-         pGJpl/ZWn/O/GDNSy9SzxibAuUG6geRi3oHNfcudx1Wt41asptEjVKHAqjZ0MgITTLjv
-         V8kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796836629; x=1797441429;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WQjNrbCHcIAZdIYKtBvjit0oJv8N4xUsFzxAwIuDoY0=;
-        b=BVESDPoNCaxpDlmuL9kygzO0vgxf6brC36tiHmHP2idldzWHpIvoo7HNqDPxZONF8u
-         +kTYD2azcT2qb6/7SQVAJOAfXE8+Ugc8fgfCOafav3SpHuDUjjHhdhz3uUfJB1K60azQ
-         L+OCRUJiIc95bC2zlx7zFIbKseyWljLRiN28JwRmD1c3qcWDWMxplqTaKAAvfRacHQv+
-         CJ0e9gfYe/5caM8TTLA4DClJS1c1vBRVFL3UdLur4YXhUSv+FTK1Xs4mDleZ/ypUQk8K
-         4TWgRWCQj87W+u9y/kqXGPoKzfDGj7VUjDM5Aj7PHBq/tXvoKc6ngZ1JsXhclKYhdLJX
-         NEVw==
-X-Forwarded-Encrypted: i=1; AL+hErEJqjBDSOC221E1X/ATgZwYBdfZkNDqhhiqibwjkKfG98vWk2rnR7DWQw69Kz/3+CbhdixfWA0WrmyqPRCDfw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uH3WDQpQXOu/m0fG8uEog6H7+SNNvnLi0+/PYoN9BBofME5+MWr
-	EcQPqadLcy6WCT91NcRMfx6wHPcNvgWsbcrnVUqytlrQi2HmnyWzre3Uze1zy5Xc1L6oeoScI3+
-	r2tTZcYSrLScUc6HHvogJHuSl9OWrhe4=
-X-Gm-Gg: AZFdTZfRJ2Py1JQYn6no84elZUSoAzumFNUUCmhTKbdis2j6/WP8O1h36jBlcTDCpeP
-	Otk0lmqfDYZcJjih1mWVDTyIvWXSGqqdr9bnFLRprAWj5lg6PyzkpUkPARZQ962Qsl7HLGfKJZB
-	WFImS1vwrRzUQZWt1FQdvRVVlTF4J+GWQeRVj29OGlCfa3Kegw8wKBnB+OQkCsyHcA0nPYgwqDn
-	VQsggXhCKsEt2Y1TdWXoRg9/uNf8AcjMXV0Egt3/L71vBUjWP3IdTCoscTzv703WyzUZnDdIuaw
-	zqzdXN4XHoW+JwmTOYosZXfLj73ptEkmyclZW54Yz1sTqVZMDyg6T4A9GIySHFrdqVhbap2p4+B
-	JFNcopkVF8qDJfND8+x5mYEd0AOpSGnbvwcKbfcRRAVIjGrpkk2yXMP4LtjOvj83zOegVapvHLH
-	M1wHLlA82IhKKIcJygsYeZ+YddRkE5MNisDEOc0EXp1tpTqw3ADiSqpRcK+WE2iWFgR98+sAUpa
-	iqWw9xFKfOzBXUN+uGwiOi0tjkKluaCUJPWud0E
-X-Received: by 2002:a17:90b:1dc4:b0:3b0:e2a9:3466 with SMTP id
- 98e67ed59e1d1-3b86f59701cmr3460199a91.16.1796836629170; Wed, 09 Dec 2026
- 09:17:09 -0800 (PST)
+	id 1xbLN2-0000000CpVo-1UZP;
+	Wed, 09 Dec 2026 17:22:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7899B60CBE;
+	Wed,  9 Dec 2026 17:22:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29291F00936;
+	Wed,  9 Dec 2026 17:22:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796836943;
+	bh=LoK+Tn7WjX9AfbYNNHoceACFnqhDIH2CrwAWmsS/EYg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=fKwTJHhIQM0AiAkAAo75iJcfe7BZRMHD5zQycWY7JmO20njJ19u4huREUqZ7VKD9F
+	 fCfbd8Z139MzcMgXWmNekmPz0LuZ8/polx8cR/r5gM7oV8iFv7IpqnPeThQw5a94nh
+	 kuhHLayHwJshtYmt6CrgV8OQ3rvGSBndIPaOOtiV2NyE1tpdrbd7oVargDKOV5VL2j
+	 Am9YfdpiI17WwE9s+7lmwfZ0AIHHlu2LZfYU/xWcuFUSXSVdTkWOgZwGJTs/RWFdwF
+	 oWTUVueEeLPTBNRYep7dgcptx86zGjiUibIJAm1NfJBMFGIUjes6d7tnnzUJJgctwT
+	 RcGsV1Hur88pw==
+Date: Wed, 9 Dec 2026 11:22:21 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <20261209172221.GA1661827@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
- <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com> <pog4hyl6QQitKUftOCKfUw@sntech.de>
-In-Reply-To: <pog4hyl6QQitKUftOCKfUw@sntech.de>
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-Date: Wed, 9 Dec 2026 18:16:57 +0100
-X-Gm-Features: Aa3M54rNc6bsmGs70tCnVOnKRHJR53ImbJNb3cHM5SJgLAww5SKJtOHydnD5Deg
-Message-ID: <CAPSPb=uX8A0Q2WwXYSqxU=oEnBEDc04FWz5KzqdjnGJpO6bPqQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
-	Viktor Oreshkin <imselfish@stek29.rocks>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_091710_934209_EE0EB352 
-X-CRM114-Status: GOOD (  21.17  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,61 +74,124 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgSGVpa28sCgpPbiBXZWQsIDkgRGVjIDIwMjYgYXQgMTU6MzYsIEhlaWtvIFN0w7xibmVyIDxo
-ZWlrb0BzbnRlY2guZGU+IHdyb3RlOgo+Cj4gQW0gTW9udGFnLCA3LiBEZXplbWJlciAyMDI2LCAy
-Mjo1NzoxNSBNaXR0ZWxldXJvcMOkaXNjaGUgTm9ybWFsemVpdCBzY2hyaWViIEpvYWNoaW0gRWFz
-dHdvb2QgdmlhIEI0IFJlbGF5Ogo+ID4gRnJvbTogSm9hY2hpbSBFYXN0d29vZCA8am9hY2hpbS5l
-YXN0d29vZEBnbWFpbC5jb20+Cj4gPgo+ID4gRml4IEhETUkgRURJRCByZWFkaW5nIGJ5IGVuYWJs
-aW5nIHB1bGwtdXBzIG9uIEREQyBTQ0wgYW5kIFNEQSBwaW5zLiBXaXRoCj4gPiBwdWxsLXVwcyBl
-bmFibGVkIHJlYWRpbmcgRURJRCB3b3JrcyBmaW5lIG9uIHR3byB0ZXN0ZWQgVFZzLiBFeGFjdGx5
-IHdoeQo+ID4gdGhpcyBpcyBuZWNlc3NhcnkgZm9yIHRoaXMgYm9hcmQgaXMgbm90IGtub3duLiBC
-dXQgdGhlcmUgbXVzdCBiZSBzb21lCj4gPiBraW5kYSBkZXNpZ24gZmxhdy4KPiA+Cj4gPiBGaXhl
-czogYjUzODY0ODExYjM1ICgiYXJtNjQ6IGR0czogcm9ja2NoaXA6IEFkZCBIOTYgTWF4IFY1OCBU
-ViBCb3ggYmFzZWQgb24gUkszNTg4IFNvQyIpCj4gPiBTdWdnZXN0ZWQtYnk6IFZpa3RvciBPcmVz
-aGtpbiA8aW1zZWxmaXNoQHN0ZWsyOS5yb2Nrcz4KPiA+IFNpZ25lZC1vZmYtYnk6IEpvYWNoaW0g
-RWFzdHdvb2QgPGpvYWNoaW0uZWFzdHdvb2RAZ21haWwuY29tPgo+ID4gLS0tCj4gPiAgYXJjaC9h
-cm02NC9ib290L2R0cy9yb2NrY2hpcC9yazM1ODgtaDk2LW1heC12NTguZHRzIHwgOCArKysrKysr
-Kwo+ID4gIDEgZmlsZSBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKykKPiA+Cj4gPiBkaWZmIC0tZ2l0
-IGEvYXJjaC9hcm02NC9ib290L2R0cy9yb2NrY2hpcC9yazM1ODgtaDk2LW1heC12NTguZHRzIGIv
-YXJjaC9hcm02NC9ib290L2R0cy9yb2NrY2hpcC9yazM1ODgtaDk2LW1heC12NTguZHRzCj4gPiBp
-bmRleCBlODY5ZjdlY2Y5M2NlLi44ODMzZDA0NDgwZGE1IDEwMDY0NAo+ID4gLS0tIGEvYXJjaC9h
-cm02NC9ib290L2R0cy9yb2NrY2hpcC9yazM1ODgtaDk2LW1heC12NTguZHRzCj4gPiArKysgYi9h
-cmNoL2FybTY0L2Jvb3QvZHRzL3JvY2tjaGlwL3JrMzU4OC1oOTYtbWF4LXY1OC5kdHMKPiA+IEBA
-IC0zNDgsNiArMzQ4LDE0IEBAIGhkbWkgewo+ID4gICAgICAgICAgICAgICBoZG1pMF90eF9vbl9o
-OiBoZG1pMC10eC1vbi1oIHsKPiA+ICAgICAgICAgICAgICAgICAgICAgICByb2NrY2hpcCxwaW5z
-ID0gPDQgUktfUEIxIFJLX0ZVTkNfR1BJTyAmcGNmZ19wdWxsX25vbmU+Owo+ID4gICAgICAgICAg
-ICAgICB9Owo+ID4gKwo+ID4gKyAgICAgICAgICAgICBoZG1pbTBfdHgwX3NjbDogaGRtaW0wLXR4
-MC1zY2wgewo+ID4gKyAgICAgICAgICAgICAgICAgICAgIHJvY2tjaGlwLHBpbnMgPSA8NCBSS19Q
-QjcgNSAmcGNmZ19wdWxsX3VwX2Rydl9sZXZlbF81PjsKPiA+ICsgICAgICAgICAgICAgfTsKPiA+
-ICsKPiA+ICsgICAgICAgICAgICAgaGRtaW0wX3R4MF9zZGE6IGhkbWltMC10eDAtc2RhIHsKPiA+
-ICsgICAgICAgICAgICAgICAgICAgICByb2NrY2hpcCxwaW5zID0gPDQgUktfUEMwIDUgJnBjZmdf
-cHVsbF91cF9kcnZfbGV2ZWxfMT47Cj4gPiArICAgICAgICAgICAgIH07Cj4KPiBobW0sIG5vdCBz
-dXJlIGlmIHRoYXQgd29uJ3QgY2F1c2UgcHJvYmxlbXMgZG93biB0aGUgcm9hZC4gV2l0aCB0aGlz
-IGNoYW5nZSwKPiB0aGUgYm9hcmQgaGFzIHR3byBkZWZpbml0aW9ucyBoZXJlIGFuZCBpbiByazM1
-ODgtYmFzZS1waW5jdHJsLmR0c2kgLgo+Cj4gQW5kIGlmIGZvciB3aGF0ZXZlciByZWFzb24gdGhl
-IG5vZGUtbmFtZSBpbiB0aGUgcGluY3RybC5kdHNpIGNoYW5nZXMsIGFsbAo+IGhlbGwgYnJlYWtz
-IGxvb2tzIDstKSAuCj4KPiBTbyBJJ2QgdGhpbmsgdGhlIHBpbmN0cmwgb3ZlcnJpZGUgc2hvdWxk
-IGRvIGl0IHZpYQo+Cj4gJmhkbWltMF90eDBfc2NsIHsKPiAgICAgICAgIHJvY2tjaGlwLHBpbnMg
-PSA8NCBSS19QQjcgNSAmcGNmZ19wdWxsX3VwX2Rydl9sZXZlbF81PjsKPiB9Owo+Cj4gJmhkbWlt
-MF90eDBfc2RhIHsKPiAgICAgICAgIHJvY2tjaGlwLHBpbnMgPSA8NCBSS19QQzAgNSAmcGNmZ19w
-dWxsX3VwX2Rydl9sZXZlbF8xPjsKPiB9Owo+Cj4gdG8gcHJldmVudCBhbnkgc3VjaCBjb25mbGlj
-dHMuCgpJIGFncmVlLiBTYXNoaWtvIGNvbXBsYWluZWQgYWJvdXQgdGhpcyBpcyB3ZWxsLgpXaWxs
-IGNoYW5nZSBpdCBhcyBhYm92ZSBhbmQgYWRkIGEgc21hbGwgY29tbWVudCBvbiB0aGVzZSBvdmVy
-cmlkZXMuCgpTYXNoaWtvIGFsc28gY29tcGxhaW5lZCBhYm91dCBpbnB1dC1zY2htaXR0LWVuYWJs
-ZSBiZWluZyByZW1vdmVkLgpDdXJyZW50bHkgdGhlcmUgaXMgbm90ICJwY2ZnX3B1bGxfdXBfZHJ2
-X2xldmVsX3hfc210IiBkZWZpbmUsIHNvIEkKZ3Vlc3MgdGhhdCBuZWVkcyB0byBiZSBhZGRlZCBh
-cyB3ZWxsLgoKCmJlc3QgcmVnYXJkcywKSm9hY2hpbSBFYXN0d29vZAoKX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBs
-aXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJh
-ZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
+On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
+> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
+> the RK3568 TRM "is asserted after power-on reset until first link up".
+> The bit is thus already pending when the driver unmasks the interrupt
+> after resetting the controller, both in probe and in .reset_root_port(),
+> so the interrupt fires as soon as it is unmasked, even though the link
+> is up. Since each recovery resets the controller again, this results in
+> an endless loop, as seen on a Quartz64 Model B (RK3566):
+> 
+>   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+>   pcieport 0000:00:00.0: Root Port has been reset
+>   pcieport 0000:00:00.0: AER: device recovery successful
+>   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> 
+> Clear the bit before unmasking the interrupt, and in .reset_root_port()
+> only unmask it once the link is back up, like in probe. Also keep the
+> interrupt masked while .reset_root_port() resets the controller, so the
+> link down caused by the reset itself is not reported.
+> 
+> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
+> Reported-by: James Le Cuirot <chewi@gentoo.org>
+> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+
+Applied to pci/for-linus for v7.4, thank you!
+
+b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
+much testing of this platform.
+
+> ---
+>  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 24 +++++++++++++------
+>  1 file changed, 17 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> index ab2e26699409..2ef7ae97eb10 100644
+> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> @@ -686,6 +686,18 @@ static irqreturn_t rockchip_pcie_ep_sys_irq_thread(int irq, void *arg)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static void rockchip_pcie_rc_unmask_link_down(struct rockchip_pcie *rockchip)
+> +{
+> +	u32 val;
+> +
+> +	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
+> +				 PCIE_CLIENT_INTR_STATUS_MISC);
+> +
+> +	/* unmask hot reset/link-down reset */
+> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
+> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+> +}
+> +
+>  static int rockchip_pcie_configure_rc(struct platform_device *pdev,
+>  				      struct rockchip_pcie *rockchip)
+>  {
+> @@ -739,9 +751,7 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
+>  		return ret;
+>  	}
+>  
+> -	/* unmask hot reset/link-down reset */
+> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
+> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+> +	rockchip_pcie_rc_unmask_link_down(rockchip);
+>  
+>  	return ret;
+>  }
+> @@ -898,6 +908,9 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
+>  	u32 val;
+>  	int ret;
+>  
+> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 1);
+> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+> +
+>  	dw_pcie_stop_link(pci);
+>  	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
+>  	rockchip_pcie_phy_deinit(rockchip);
+> @@ -938,16 +951,13 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
+>  		goto deinit_clk;
+>  	}
+>  
+> -	/* unmask hot reset/link-down reset */
+> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
+> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+> -
+>  	ret = dw_pcie_start_link(pci);
+>  	if (ret)
+>  		goto deinit_clk;
+>  
+>  	/* Ignore errors, the link may come up later */
+>  	dw_pcie_wait_for_link(pci);
+> +	rockchip_pcie_rc_unmask_link_down(rockchip);
+>  	dev_dbg(dev, "Root Port reset completed\n");
+>  	return ret;
+>  
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.56.1
+> 
+> 
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
