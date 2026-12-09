@@ -2,69 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89913606A32D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 13:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBB9606A334
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lJNlHi51;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sleepless-in-helsinki.fi header.i=@sleepless-in-helsinki.fi header.a=rsa-sha256 header.s=MBO0001 header.b=uM0Cp89Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pEOk080v;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG2oxNan
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9SettxSskwoAU9Lx+bKIxehxztKtJtJtgdBbrCNhlfM=; b=lJNlHi51KMvz4M/leXEUydL1mT
-	dReZWtGbE+MrFWSWFvwX69UywkCzKkN/uCEv9UcGAZzUFu2S7TpvZH6EN1PEbiLdZ0yuCsYD3kTn7
-	KKjDZogXOzx/yXI0Hc4JnuRicF6oR2x0xAeQvyro+29v7SRoUJVXfNSlpKrdBWjNg1WTRqo4tyzgz
-	nrNXgXECLoVK+6QCUBTitp8bnZfa+lnlKUHzksBNulia5IM58zoCZt3D2vSllX4kMLlahrjYKzH0Y
-	WV0+AJNeMEuKsjMsa4MzKIDiVF7h7Hi2b6vHztV/lJMmFOl/n9i9dbp4PDC04sIAw8V5IeUm6WqEz
-	Rbo9fV2Q==;
+	bh=stGZqChYeEGTR6L6rmKwo8SqdgcY1Mj1a4+cY2gKInw=; b=pEOk080vryaBh3MhF9w+c5Wzvt
+	vsMDsM3zYMeUV3L7wVee/zkLNov8/YZNPVAhhfNMD7MvxmpDBD4eQ5XCPbXDriF9CjwYUZ8DgUZPX
+	CXA+5uMbn519QfxJDRZZnOBpcnYupaHS9vMAoXodkPSzsWZJKK6nSBJjnWGdDBsbfJJEozUmwtvDB
+	oTw+ozMT0hZzZZpbCkkMHl5laHzIhdGWiKXA6q40u8+Q7qS8b8IXFsPRq+ajJBqrNtx9aQMTloJqm
+	8ER0XdgcRosPz/da0idqXwJtBNWriVNXJRErjZpn+ZYuNh4nZuHkqplchLvL10zZiaDzC5yOWRrth
+	reF9gj1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHcA-0000000C6Xf-3DrO;
-	Wed, 09 Dec 2026 13:21:46 +0000
-Received: from mout-p-102.mailbox.org ([2001:67c:2050:0:465::102])
+	id 1xbHwr-0000000CA3x-0Y2p;
+	Wed, 09 Dec 2026 13:43:09 +0000
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHc5-0000000C6WI-3Yzj
+	id 1xbHwn-0000000CA28-0iJz
 	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 13:21:44 +0000
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jkxLl0tmYzKqL2;
-	Wed, 09 Dec 2026 14:21:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sleepless-in-helsinki.fi;
-	s=MBO0001; t=1796822495;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=2m+CwGYhJjBrE6sKfcueq4RIz1DnZY/93u0ResLWs/Q=;
-	b=uM0Cp89Y0JYpXRNqMnkjFgXD29foiCHeAPgpkVUiVNl0Hj22JMCsmmkdRGvYGowc0UD6kI
-	s+tYcdUW9VzZ+sc6ZKp+tU1SIUnABMFzgEZ2Us9jLwY1FNiatOJwuE8ZbOjUaPVH3eYpnJ
-	71XiemYknGATt67CAxCxMcI2BhWQNht5kACCshtTDhcCvkxLqWGRaWlBSRYzOh6wSW7C1D
-	K5/vclTkdbaXzD02vTsna+7ajaYdPydPYiy7A8UQoqm428b5wmTzQaLOnundapsAGf4yqT
-	7nwZFG+jiEDstQdRh5mmwKvP9Zwodj9ksCASRZDt2gokWANawXYNhaSA8Vh3aw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of huba@sleepless-in-helsinki.fi designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=huba@sleepless-in-helsinki.fi
-From: Huba Nagy <huba@sleepless-in-helsinki.fi>
-To: linux-rockchip@lists.infradead.org
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Huba Nagy <huba@sleepless-in-helsinki.fi>
-Subject: [PATCH] arm64: dts: rockchip: odroid-m2: fix Ethernet TX corruption at 1 Gbps
-Date: Wed,  9 Dec 2026 15:21:23 +0200
-Message-ID: <20261209132123.426006-1-huba@sleepless-in-helsinki.fi>
-X-Mailer: git-send-email 2.56.1
+	Wed, 09 Dec 2026 13:43:07 +0000
+Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3b402824d07so615649a91.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 05:43:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796823784; x=1797428584; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nE7SACxCbGeCtHkbmfVUTeOXYABJaNf6r64GNQ7sflA=;
+        b=zG2oxNanli1W/KlAyAaUmsaBAUad27Lghk8S2pAE5XTHzRGk047fyTW9Pn8FH4lcAO
+         VbssseGG2mz3FDRjAwbHDsegZw60JWY7T0PKpyQJuIIu2uLnoPY+7U0RXwSFp9tMeXq6
+         KIiNSxb4RQqnDyJ1+uawTJlD2B1cvOmzsg8kgElYQTn5QDoFN+JlukRYbfdE/9xsj8/5
+         twTtXgcJlDLdMBNYMO6OyjBiXOAKRIlX+vlOazoH0uCesEkCyFSMJjl9snT+LEwnaElp
+         yoNnxjuapdNkxfW0atMuu+AMGQMIbkdtjm4QFUJbzHlTavvIUJnJahcagtiQ4Q1M5Gjs
+         f9+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796823784; x=1797428584;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nE7SACxCbGeCtHkbmfVUTeOXYABJaNf6r64GNQ7sflA=;
+        b=JfdZzCro8v8IlgHXyf3w6zVuCtkl/PyOhZHaTq0rYeoWlMsDa2PyPS1W4RTLoVwkYx
+         /nn/06vY1b+PzEM3hG91tzxva8FHqwyFEHEHgBd85iUv/U77Ej5YxjndN1XLcHyjx/6d
+         xMKtvWAupLaSE2Plw5hzANQ6LwjDJCb0s+67feXiFwbEhz4yVmw7M4SSanQEQoVzDdo6
+         9qNpZRbPe6nuXH5z5qTBYg1hPOvtGnIz3vW8p6LlWDJJCXKwN9XNnFypGYFErvlDEmKJ
+         nPx/So5VcpOYJOAkfB36K0xql+9YsHYGm4y/jcw7jXPwNkfMk4Z/kErysASqKzAZqtmo
+         rrAw==
+X-Forwarded-Encrypted: i=1; AL+hErHx2sJvVfag9JANR0mrzAIZWesui3ig1LNnSPUeXIj0mbkrIsaHU53Zv+VZWfPnmXbUMQ+kPnDNGAKmbcURuA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHLiOBzWsyDwvUZYKK2/e3xBTYuvDa1LPNpUGMKmrAgjEnbIEAc
+	EWbXGI8mGpljTuJO0x8uM1C/Rq6KO2fJu8pj679lnpr6GdyoM+8HFgft
+X-Gm-Gg: AZFdTZfQXvcI4H5hs0yLT17whRgmeftpniM1lJwb1ktLEg13SVFs3Wn883PkDoMkvTT
+	N85R/sOgkND1IYvyKG5Kdh65Eee1J3iChHWHB1Cs0eGK5qRCbhuB9xu3ToKmfTH8qU5xVTF9uG3
+	rWWY9ccv9clb/pzV+U10HNGrXEC6xRow7BGUd981+6ZorpuMnZklQ/BB+mSrnF5WSoh2mNTfWIr
+	Z/btHu9T+5JyHLgKjX7yE7zpW5s3kXdO3t9Qj+1pPLzmDxr+zHwpJ9+j1/sgZ2YLpQ1f9aZbOgp
+	JZZyd2mIUVdpIgsb6hl2GzoMWFHiMWZOmDwXcngn+o5Pk+QQxk+VUKKqj7H2QJKYkMYk2T1QNzH
+	0nvlpKd3YJzczixzvJCTalcIMr+rZDomBuxrtlOcHQjNnF+Fw1SJMDSBDdTgTOtdGNKF8J7FwlW
+	wbFTT96bzFxSxurV/XlIh1kdnzPZ3QSZJyuFGYd0XjTaOkRC10gy+raWnnA4bSsxXTJQEnMOseb
+	62hmlK+xiMHms67OQTlFZeJBpCc4evPqQShMNf8RnnItCnl9qlUrQ6wsT5SsIRSkCfn4PW4zaY1
+	YeNwPYAD+sioFg9jOtMDXYkQE/3K/dWdHc1drpvkKkI/Ayv41bU9OARchXZ+o1zk/wiTvPYQ1uV
+	KqSvvQL0LWMW73C9OSye94NNOpGQ+GYLXunt7Bp+7iBkg547DM4WaEJNZVtJDWJU0
+X-Received: by 2002:a17:90a:d2c7:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b86f55428dmr3129648a91.57.1796823783715;
+        Wed, 09 Dec 2026 05:43:03 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-7932-5069-162a-9c7d-6588.dynamic-ip6.hinet.net. [2001:b011:2005:7932:5069:162a:9c7d:6588])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513efsm2252415a91.11.2026.12.09.05.43.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:43:03 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	linux-spi@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH 0/3] spi: Fix and simplify runtime PM resume error handling
+Date: Wed,  9 Dec 2026 21:42:46 +0800
+Message-Id: <20261209134249.28957-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jkxLl0tmYzKqL2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_052142_164799_B28D9A28 
-X-CRM114-Status: GOOD (  13.84  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_054305_203366_6C71B348 
+X-CRM114-Status: UNSURE (   9.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,76 +104,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GMAC1 node relies on phy-mode = "rgmii-id" so that the RTL8211F PHY
-inserts the RGMII TX and RX delays, and it does not provide tx_delay /
-rx_delay properties.
+This fixes and simplifies how drivers/spi handles a failed runtime PM
+resume, by replacing pm_runtime_get_sync() with
+pm_runtime_resume_and_get(), one patch per pattern:
 
-dwmac-rk applies fallback MAC-side delay values (0x30 / 0x10) when those
-properties are absent, so the delay ends up applied twice: once inside the
-PHY and once on the MAC delay line. At 1 Gbps the resulting skew is large
-enough to corrupt every transmitted frame while RX stays clean, giving a
-link that reports up but carries no usable traffic:
+  1. an error path that returns without dropping the usage counter,
+     leaking it
+  2. error paths that call pm_runtime_put_noidle() before returning
+  3. setup callbacks that ignore a failed resume and access the
+     controller registers anyway
 
-  rk_gmac-dwmac fe1c0000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
-  rk_gmac-dwmac fe1c0000.ethernet: cannot read property tx_delay and rx_delay, set them respectively to 0x30 and 0x10
+Patch 2 does not change behaviour: the usage counter ends up balanced
+as before, the code just no longer has to undo a failed get by hand.
+Patch 3 makes setup return the error instead of touching a controller
+that may be unclocked or unpowered.
 
-On an ODROID-M2 with RTL8211F this manifests as DHCP never completing and
-a continuously rising RxCrcErr counter on the link partner (roughly one
-corrupted frame per second while rx_packets stays flat), while the same
-board running a kernel that leaves the delay line disabled when the
-properties are absent negotiates and passes traffic normally. The failure
-therefore appears as a regression at a specific kernel version rather than
-as a boot-time error.
+The patches and this cover letter were prepared with the help of an AI
+coding assistant (Claude).
 
-Use the MAC delay line instead of the PHY-internal delays, with the values
-used by the vendor and community trees for this board.
+Yiwei Lin (3):
+  spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+  spi: Use pm_runtime_resume_and_get() to simplify error handling
+  spi: Handle runtime PM resume failures in setup
 
-Tested on Hardkernel ODROID-M2 (RK3588S2): DHCP, SSH and sustained
-traffic at 1 Gbps over IPv4 and IPv6 with no CRC errors reported by the
-peer.
+ drivers/spi/spi-fsl-espi.c     |  5 ++++-
+ drivers/spi/spi-nxp-fspi.c     |  2 +-
+ drivers/spi/spi-rockchip-sfc.c | 12 ++++--------
+ drivers/spi/spi-rockchip.c     |  5 ++++-
+ drivers/spi/spi-rspi.c         |  5 ++++-
+ drivers/spi/spi-s3c64xx.c      |  5 ++++-
+ drivers/spi/spi.c              |  3 +--
+ 7 files changed, 22 insertions(+), 15 deletions(-)
 
-Link: https://github.com/armbian/build/blob/main/patch/kernel/archive/rockchip64-6.18/board-odroidm2-fix-for-ethernet.patch
-Link: https://lists.infradead.org/pipermail/linux-arm-kernel/2025-August/1053632.html
-Signed-off-by: Huba Nagy <huba@sleepless-in-helsinki.fi>
----
- arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts b/arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts
-index ea4d86a..d4fc820 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts
-@@ -229,9 +229,9 @@
- };
- 
- &gmac1 {
--	clock_in_out = "output";
-+	clock_in_out = "input";
- 	phy-handle = <&rgmii_phy1>;
--	phy-mode = "rgmii-id";
-+	phy-mode = "rgmii";
- 	phy-supply = <&vcc_3v3_s0>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&gmac1_miim
-@@ -241,6 +241,8 @@
- 		     &gmac1_rgmii_bus
- 		     &gmac1_clkinout>;
- 	status = "okay";
-+	tx_delay = <0x3a>;
-+	rx_delay = <0x3e>;
- };
- 
- &gpu {
 -- 
-2.56.1
+2.34.1
 
 
 _______________________________________________
