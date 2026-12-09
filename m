@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E967606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 11:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9351A606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 11:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U8ZWPNJ6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goOUiMHl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NsLp24LO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEWKkTX8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gvavst/FQW0+qwW7Oo02gFNoYI+mB29ujlYq/F67aA0=; b=U8ZWPNJ6GJkdvTnrIIC5c3Jpnf
-	z3vIyi6vREm8hc1Qdx+yw6NHZ9C5Kaj6UrXKMV8puOHIZhn4HD2XrzJPdlUxwSzLtalVtMyjW7kr4
-	alSnRXu4boqc8xMk1eeWIK+pVONcO06BiorOynm3yzpJaNl0QljPAsEYJpN9ouACjFphGHm4Ho8QZ
-	cAKug6B5zvxhklj0Sgpzju99BkxuiUNnswJEq/GsVUc3OqNxaFYFS8Hl3EJQY7nWnc4vjTUMwqMDZ
-	C9LepK5G1TraA7PIm0z/aVlg6GIwDL5kMWvOHL6na9AWtrKG1VUJ2WTMGPSv1ci0PTLUqwMLRGoSr
-	qst6Z84Q==;
+	bh=xle4zgv9Qj3MxFo5YkRjjy3azW0r6lO42OIkCw5Tvto=; b=NsLp24LOyAr3VJQ9P4Vkqiwp+H
+	21Tb5Ri5mJQHrkJXrpnGg4QvxG+kj5J8U4aUQZjvV98Xa/Q00TUO/6WdM9HiEgw68V0RoAOYFMZDF
+	TJVnvuR9MxDOPvS6q0Rof2VWv/u2rgP3EO22BEJ8HWCJ2y2TXuV4+gOXTNmSgYbwmqwWpnwwcoMlX
+	UGGxkADpUYAOkUpVk6uHIzgtb5c6fM7Kzd99LnjKBV6zLpX5ZxWrjZ3o2DNvx9WPyGQynP+b8Tdlp
+	ZfzRpWtf+CcYoJp5IKeYgdrl4mst3o0BNTRKe8jHO+OlmyOAmosNmRHCsVx1BAozr+UVR9usQASoz
+	wC+QepOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFYe-0000000BjkE-0ui9;
-	Wed, 09 Dec 2026 11:10:00 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbFf3-0000000BkRn-2RW5;
+	Wed, 09 Dec 2026 11:16:37 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFYb-0000000Bjjp-11dN;
-	Wed, 09 Dec 2026 11:09:57 +0000
+	id 1xbFer-0000000BkQQ-09tt;
+	Wed, 09 Dec 2026 11:16:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 7603E60F73;
-	Wed,  9 Dec 2026 11:09:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9EC441F0092B;
-	Wed,  9 Dec 2026 11:09:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 24FB661543;
+	Wed,  9 Dec 2026 11:16:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BE571F0092B;
+	Wed,  9 Dec 2026 11:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796814596;
-	bh=dDKKJGQUXCRPcv5+5NX+1CN+VSBliNekM/4FXnl29tM=;
+	s=k20260515; t=1796814983;
+	bh=eelDknSRj/+8OTqOcYvJivY2dz8ZnuOjTUEdMn2vpcM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=goOUiMHlvbtRhSDBxnKA3j4s4E3jaj3sHWwt0xFRwDMgUgJtTH5DFrJ2/FkHxXLm3
-	 1d4L0GO08TkgIq5GaoJFHj3Lz2llz/VYxY/N0eKsaA9kZxuYcdsJRAexTwpRI22tPN
-	 IIt+sg0dXTCVFLfNGTtj9Lca7yFtpcSSUOsB1UswO92rlnpiw8fW/gcQ5pN+/lHAwk
-	 5jDO8+jAcYe0s3vAF5b0CDOE0eb53HnLSAqs2sPeQY1tlRLB+/Xbm1ESpKO+ygz1rB
-	 eOIldzGdJcoaHyCLbWFyDd/NS/nsFtrAx8CQgFX+a3BRRWoy450yzH4JxL512neR/z
-	 EUYdgiKLNT5nw==
-Date: Wed, 9 Dec 2026 12:09:53 +0100
+	b=AEWKkTX8PPOgSgxaC/YimYHf2S5+82ISkYLWTZKhVDFo+3KvRx95Fdpx5o19gmMH6
+	 UymUlMrySfQGSZgs6+tGUgD+C2jWaCZkVMwgVsueW7AdcZ9IaeH2prm/0I/qlNR7tl
+	 GrukDRDbeXE08AlMQ2FMmgFnztCWxRSpavuOv85qjU085FpOq4brwN7VYlB3AO6Vst
+	 uOf4TSEAF1USqhzsxGOtZ5RdrkpuOuPsXAb9e0gDwf1xmgnhtwA7Rh/L7idDovNWET
+	 5BL6IbOWZ26cOeVLZbG/ApMHuL4xBD0hTAKMs8zKfEvFh8+mbcQEV5P+CDHzq2WtEb
+	 5MEmnnpwhsajw==
+Date: Wed, 9 Dec 2026 12:16:21 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 To: shao.mingyin@zte.com.cn
 Cc: linux-pwm@vger.kernel.org, laurent.pinchart@ideasonboard.com, 
@@ -51,14 +51,14 @@ Cc: linux-pwm@vger.kernel.org, laurent.pinchart@ideasonboard.com,
 	nuno.sa@analog.com, xiaoning.wang@nxp.com, linux-kernel@vger.kernel.org, 
 	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 1/5] pwm: dwc: Fix 32 bit overflow when computing
- duty/period in get_state
-Message-ID: <axkv2KNlonRYKMKc@monoceros>
+Subject: Re: [PATCH 2/5] pwm: airoha: Fix 32 bit overflow when converting
+ duty ticks to ns
+Message-ID: <axk3z1eOcATkoNHq@monoceros>
 References: <20261107000724697MsR-XmE4V-ADPPMr3wGom@zte.com.cn>
- <20261107000730284ca-NSVCXNk7DyJtBYi6sH@zte.com.cn>
+ <20261107000731690Wr3rd4QI5xuQo32vYb4OV@zte.com.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261107000730284ca-NSVCXNk7DyJtBYi6sH@zte.com.cn>
+In-Reply-To: <20261107000731690Wr3rd4QI5xuQo32vYb4OV@zte.com.cn>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,91 +68,96 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2391459398820472539=="
+Content-Type: multipart/mixed; boundary="===============3190077667343712141=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---===============2391459398820472539==
+--===============3190077667343712141==
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="eyjmo7ido2dkyk24"
+	protocol="application/pgp-signature"; boundary="saw34fnuyikmwag3"
 Content-Disposition: inline
 
 
---eyjmo7ido2dkyk24
+--saw34fnuyikmwag3
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/5] pwm: dwc: Fix 32 bit overflow when computing
- duty/period in get_state
+Subject: Re: [PATCH 2/5] pwm: airoha: Fix 32 bit overflow when converting
+ duty ticks to ns
 MIME-Version: 1.0
 
-Hello,
-
-On Sat, Nov 07, 2026 at 12:07:30AM +0800, shao.mingyin@zte.com.cn wrote:
+On Sat, Nov 07, 2026 at 12:07:31AM +0800, shao.mingyin@zte.com.cn wrote:
 > From: Shao Mingyin <shao.mingyin@zte.com.cn>
 >=20
-> dwc_pwm_get_state() computes duty and period with
-> "duty =3D (ld + 1) * dwc->clk_ns".  ld and ld2 are u32 and dwc->clk_ns is
-> an unsigned int, so the multiplication is carried out in 32 bit and wraps
-> modulo 2^32 before the (already truncated) result is assigned to the u64
-> duty/period variables.  For load counts above ~2^32 / clk_ns the reported
-> duty cycle and period are wrong.
+> airoha_pwm_get_duty_ns_from_ticks() computes "duty_tick * period_ns"
+> where both operands are u32.  The result is passed to DIV_U64_ROUND_UP()
+> as a u64, but the multiplication itself is performed in 32 bit and wraps
+> modulo 2^32.  period_ns can be as large as AIROHA_PWM_PERIOD_MAX_NS (1 s)
+> and duty_tick up to AIROHA_PWM_DUTY_FULL (255), so the product exceeds
+> u32 and the reported duty cycle is wrong.
 >=20
-> Cast the load counts to u64 before multiplying.
+> Cast duty_tick to u64 before multiplying.
 >=20
-> Fixes: 4aff152d14c14 ("pwm: dwc: add PWM bit unset in get_state call")
+> Fixes: b55bbc2872eb ("pwm: airoha: Add support for EN7581 SoC")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 > ---
 >=20
-> diff --git a/drivers/pwm/pwm-dwc-core.c b/drivers/pwm/pwm-dwc-core.c
-> index 6dabec93a3c6..104393c499f0 100644
-> --- a/drivers/pwm/pwm-dwc-core.c
-> +++ b/drivers/pwm/pwm-dwc-core.c
-> @@ -137,11 +137,11 @@ static int dwc_pwm_get_state(struct pwm_chip *chip,=
- struct pwm_device *pwm,
->  	 * based on the timer load-count only.
+> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
+> index 0cf6b011520a..702c9cfc0e37 100644
+> --- a/drivers/pwm/pwm-airoha.c
+> +++ b/drivers/pwm/pwm-airoha.c
+> @@ -152,9 +152,9 @@ static u32 airoha_pwm_get_duty_ns_from_ticks(u32 peri=
+od_tick, u32 duty_tick)
+
+The line above this hunk is:
+
+	u32 period_ns =3D period_tick * AIROHA_PWM_PERIOD_TICK_NS;
+
+that has an overflow issue, too, doesn't it? Also a similar issue in
+airoha_pwm_get_period_ns_from_ticks(). Can you please address them all?
+
+>  	/*
+> -	 * Overflow can't occur in multiplication as duty_tick is just 8 bit
+> -	 * and period_ns is clamped to AIROHA_PWM_PERIOD_MAX_NS and fit in a
+> -	 * u64.
+> +	 * period_ns is at most AIROHA_PWM_PERIOD_MAX_NS (1 s), which fits in
+> +	 * a u32, but duty_tick * period_ns can exceed 32 bits, so promote
+> +	 * duty_tick to u64 before multiplying.
 >  	 */
->  	if (ctrl & DWC_TIM_CTRL_PWM) {
-> -		duty =3D (ld + 1) * dwc->clk_ns;
-> -		period =3D (ld2 + 1)  * dwc->clk_ns;
-> +		duty =3D ((u64)ld + 1) * dwc->clk_ns;
-> +		period =3D ((u64)ld2 + 1)  * dwc->clk_ns;
+> -	return DIV_U64_ROUND_UP(duty_tick * period_ns, AIROHA_PWM_DUTY_FULL);
+> +	return DIV_U64_ROUND_UP((u64)duty_tick * period_ns, AIROHA_PWM_DUTY_FUL=
+L);
+>  }
 
-I dropped the double space here and applied it to
-
-https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
-next
-
-Thanks
+Best regards
 Uwe
 
---eyjmo7ido2dkyk24
+--saw34fnuyikmwag3
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZNv8ACgkQj4D7WH0S
-/k574AgAnrpNZ0szjBu0h8FG/m3u+i21kb8cDJkMwow7jVBTjLj2YU1qxV5C0RCy
-CsAju1QjpO1yVFA7Ic0SrppOVcm6leIZIw1ea6CzADz381oSZPKSgAiVhgvc5/kj
-l7b7gFmpCLp0MgWWYR/AlTaSAISEyQ7oHPrSwvA3ZC9UZHu5SN8YHxVCTV1Ln5P5
-7u5WBMRHm59/g76X/mJdD6/IVU21V2eEdI0wCj4R7T3KMq/UzwKTXcHORwScaS1b
-2fxzO7Ik8nyrveYA+BPgfXtaAAcFm5SjUIjGirUpE6LIygfdehQ6g2zyPZuGUiqx
-vZjELjy8DKPzvhOtMlO7+e77SQkwnA==
-=hQ2N
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZOIIACgkQj4D7WH0S
+/k6/5wf+LFFycRYgZGvOXA+vtL5GjokLfo2LRYHWsXXgMxE4ZcyhLl5Cv1usqi2W
+FOzHet8IyXMoLk17OKQvw7OW8q0NwDLT/hJc7WJ0oVEojdOTogdHj3AcqmVSf08x
+F2Ee0Bj4XShLGKVZqpvIhiy74xiD7mSHoW7G2cTnyVEz6lfPJ+K5P93lPFsAmh+0
+WbPXXH2oxquRrlRbmqN/P5kNJ5YxXt+laRZd96T2FzWzv3Z+8X1h5iAVW16VUrn9
+fjadM+5aO+V7QZmarHJr5E9fEDZjlIkeLzukcJS6xKM1HmM99tAe53aBV/yaJnCS
+kQWGiyCHDIz6U8Hv8XVUCf69/tmKWQ==
+=qpJE
 -----END PGP SIGNATURE-----
 
---eyjmo7ido2dkyk24--
+--saw34fnuyikmwag3--
 
 
---===============2391459398820472539==
+--===============3190077667343712141==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -163,5 +168,5 @@ Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
---===============2391459398820472539==--
+--===============3190077667343712141==--
 
