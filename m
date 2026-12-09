@@ -2,67 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F02606A6A8
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 15:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C047606A335
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 15:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3fQ0f0y1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uqFCGLYT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1U00U1X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1jP8CYzskufgGOG+c5n4SOoX4b+JaSGMFkh0hrUACHQ=; b=3fQ0f0y1N+MUcIfmK/sjEKZRQm
-	g7R+q4VmHnJxFR4WoO6L5KLgaM3BFwEpvawOXtUlerzDojdA4GOXzL7HCGk1+t3oz9XwIWkzV1qY3
-	zX8ATovvpihnPigVHyJ6wu0ej83EWd/+0N72pg82+OaMk+hodAGvhWVmfw9BdqTZPz58ITvJ/Ln4v
-	n0Iwcd9QROr0/kC2tqIoE4HdTOTd8f3L5SzZqa9Wa8wv47nhI76lj0ZwFKqxd16g6od6kr+1VH1DL
-	jjjQjI25nWlziiF4jWdzas33y6I6UXc+o0HqyXtfWQML4/0VVe3PhFphrZSue8qzgk8yPSos15MVQ
-	4RaMK55Q==;
+	bh=xdos58rh/yx7jfXA9B2gxpllMIoNBeruC0OlOefImNc=; b=uqFCGLYTlZ6FvnFgU5u13sXiNm
+	wWLeAxodvxcx+xP1ko9vUNjkp7gNx4XxwB8moElSDCPFJ2C7QQYg+7LvHx3aGigBBAKcidwPX3RjV
+	nIDuKHt/trNH2hRXCNM/ecgXMXLma0//t4ZIynMyZx6uRA6oJrkAB70zRewi2s3WuQLNjNLJhioM5
+	S3HyVCbsTmzBJEa7oXxRWofOZPsWSP2isrBW+QbqhZRWLRI03mum7E68XVAOZOiHYv+tcDHbNDDgb
+	ZKDQ7C1pNOfnAwhw71oLL5zQGJ3dusyqsELuHvWdOoifiP+JZnJoUiCxSqGxfaCzyTCvI5L83jc//
+	y4UYwE5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJXf-0000000CQoV-2xIJ;
-	Wed, 09 Dec 2026 15:25:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbJeD-0000000CSD0-2DOr;
+	Wed, 09 Dec 2026 15:32:01 +0000
+Received: from mgamail.intel.com ([192.198.163.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJXW-0000000CQkX-0kVZ;
-	Wed, 09 Dec 2026 15:25:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F204B40613;
-	Wed,  9 Dec 2026 15:25:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED821F0092B;
-	Wed,  9 Dec 2026 15:25:00 +0000 (UTC)
+	id 1xbJeB-0000000CSBK-1UEw;
+	Wed, 09 Dec 2026 15:32:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796830319; x=1828366319;
+  h=from:to:cc:subject:in-reply-to:references:date:
+   message-id:mime-version;
+  bh=Gee3Tf/uIfwZDlIPqh0DjutEXIap/7Pi78TOqPIwsdo=;
+  b=A1U00U1XEPFUVNG9tR1bWmgeZXA/zTujij7k5OAt8WXPMybtiziH4ttm
+   fxAcWFAaUAvsP+jLqcIEzG3b5XjaCjRJLuWT+YHTmTc0ifaEIiNMapYxZ
+   gA7b1XuKhgUuxEcLXhTtjj18zy7Xb9P/exdfNWoEpW7U2djqMydGHnCop
+   Xci3ZgXSWUU77ln6gbaVFqqciKxVuJs1IdXzTGCYyqyD1TYZAXg76KMtd
+   QNddfeHr0UftqLQolZMFfyQegS3cROuQAygaYXKk2BPDuekH8sdZSjj+q
+   UHZIkXYIAgeMTmt7cAPRYxmFgxJouMbEEtVW5dOSKCLKOtjnJh5bOSU1O
+   Q==;
+X-CSE-ConnectionGUID: ulOMvBs3Qdqac8BIp6hf2w==
+X-CSE-MsgGUID: /dcvFLhVRhiuGQL5PWTdHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5694452"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5694452"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:28:12 -0800
+X-CSE-ConnectionGUID: Id2+uryUS4GxIIJzZ6RKCg==
+X-CSE-MsgGUID: Dj6qlhMAQMOcSTgr9rZplQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17240954"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.42])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:28:08 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Pengpeng Hou <hppiscas@163.com>, Sandy Huang <hjc@rock-chips.com>, Heiko
+ =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding
+ <damon.ding@rock-chips.com>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ Pengpeng Hou <hppiscas@163.com>
+Subject: Re: [PATCH] drm/rockchip: vop: use
+ IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+In-Reply-To: <179635110183.74470.16936220701661292951@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <179635110183.74470.16936220701661292951@163.com>
+Date: Wed, 09 Dec 2026 17:28:05 +0200
+Message-ID: <6bf7ea3e4aaeb3690d13cf3184eaf25484717b18@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints
- in D0
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Igor Velkov <iav@iav.lv>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Rob Herring <robh@kernel.org>
-In-Reply-To: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
-References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
-Date: Wed, 09 Dec 2026 20:54:56 +0530
-Message-Id: <179682989692.82809.2778435780763816617.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2408;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=HZJR0zXJ0YP5OxUcNGLlt2qS7057rDFB2Cueq1FJrfg=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGXLL3sInnTMaI8jOW9sE9eIYJqWXL6epmyk2j
- yfBaJs1SpSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlyywAKCRBVnxHm/pHO
- 9U/DB/9ZG2dgicZzEiCEKkdhFjdyKM64mGfI7d0jjc0HUQnYOAskCKBklnFEQJeDamez9TAfuEp
- 5dD301RiXoUtd+SCv72IaodfsYZ8Ctif2/79dJ09vEN1zlOGSPupO4l0RT5CX7Vt7r9nsLCC3cw
- mw2P3wHhjs2hMogpDugOcpsR45tL5lkW3GhK3bUUbMLCtOCfJv8YGNRpJfa614AfmUqPM0GGZSa
- lQz6XN3b6kVo6xH88Dj86vaMMupYXjDgj9ZufR54crO1aJkgPANLnF0+tOB3/gZQ8NU4OieBvSF
- jbIymMMq2QqFb7eltyS0DEfnAcr6xXq2qqWV+BdiUwnQgAiz
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_073159_443098_6B184EAF 
+X-CRM114-Status: GOOD (  16.52  )
+X-Spam-Score: -5.1 (-----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,75 +92,74 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-19 01:12 +0000, Igor Velkov wrote:
+On Fri, 04 Dec 2026, Pengpeng Hou <hppiscas@163.com> wrote:
+> Rockchip VOP's eDP CRC callbacks return the unavailable result if
+> Analogix DP is modular, even when VOP is itself in a module. The
+> provider exports the start and stop interfaces.
+>
+> Use the same reachability test for both callbacks. Retain the existing
+> output and chip checks.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
 
-Shouldn't the subject say 'Fix hibernation'?
+Arguably, using IS_REACHABLE() is almost always an error.
 
-> The driver runs its suspend callback on every system sleep transition,
-> including hibernation freeze and the quiesce step of the kernel that
-> loads the image. The PCI core leaves the endpoints in D0 there, the
-> link does not enter L2 after PME_Turn_Off, and hibernation aborts:
-> 
->   rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
->   rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
-> 
+The actual problem seems to be using plain #ifdef on a tristate
+DRM_ANALOGIX_DP config symbol.
 
-The driver should use pci_host_common_d3cold_possible() to check if D3Cold is
-allowed for the hierarchy and then only broadcast PME_Turn_Off in
-suspend_noirq(). This will avoid the freeze failure.
 
-> Keep the link up across freeze and thaw. On restore, power the port
-> down and bring it up as on resume, because the kernel that loaded the
-> image may have left it in any state. The port may already be down if
-> poweroff_noirq ran, so track that state.
-> 
-> Signed-off-by: Igor Velkov <iav@iav.lv>
+BR,
+Jani.
 
-Fixes tag?
-
+>
+> Fixes: 6cca3869c598 ("drm/rockchip: Fix link error when CONFIG_DRM_ANALOGIX_DP undefined")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
-> Tested on v7.4-rc3 with this patch, ROCK Pi 4A with a WD SN770 NVMe:
-> 5 of 5 hibernation cycles restored, the NVMe readable after each.
-> ---
->  drivers/pci/controller/pcie-rockchip-host.c | 33 +++++++++++++++++++++++++++--
->  drivers/pci/controller/pcie-rockchip.h      |  1 +
->  2 files changed, 32 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
-> index 1e1556e436b8..df4b9b3ec031 100644
-> --- a/drivers/pci/controller/pcie-rockchip-host.c
-> +++ b/drivers/pci/controller/pcie-rockchip-host.c
+> The original patch was prepared with Gemini. Codex assisted with this
+> review and revision (Assisted-by: gpt 5).
+> Built rockchip_drm_vop.o for arm64 with Clang 18 and W=1, with
+> DRM_ROCKCHIP=m and DRM_ANALOGIX_DP=m. The patched object references both
+> Analogix CRC entry points; the original did not reference both. No
+> display CRC was measured.
+>
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> index 69e72727da24f33ced4724b673babb594ab96d07..0860b189918a64a6a5eb1b00545caffbd14b53c6 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> @@ -32,7 +32,7 @@
+>  #include <drm/drm_self_refresh_helper.h>
+>  #include <drm/drm_vblank.h>
+>  
+> -#ifdef CONFIG_DRM_ANALOGIX_DP
+> +#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+>  #include <drm/bridge/analogix_dp.h>
+>  #endif
+>  
+> @@ -1669,7 +1669,7 @@ static struct drm_crtc_state *vop_crtc_create_state(struct drm_crtc *crtc)
+>  	return &crtc_state->base;
+>  }
+>  
+> -#ifdef CONFIG_DRM_ANALOGIX_DP
+> +#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+>  static struct drm_connector *vop_get_edp_connector(struct vop *vop)
+>  {
+>  	struct drm_connector *connector;
+>
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+>
 
-[...]
-
-> +/*
-> + * Freeze leaves the endpoints in D0 and the link does not reach L2 then,
-> + * so keep the link up across freeze and thaw; restore re-inits the port.
-> + */
-
-This can be dropped.
-
->  static const struct dev_pm_ops rockchip_pcie_pm_ops = {
-> -	NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
-> -				  rockchip_pcie_resume_noirq)
-> +	.suspend_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
-> +	.resume_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
-> +	.poweroff_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
-> +	.restore_noirq = pm_sleep_ptr(rockchip_pcie_restore_noirq),
-
-With the above mentioned check, you can keep NOIRQ_SYSTEM_SLEEP_PM_OPS() and
-just override .restore_noirq().
-
-- Mani
-
-
+-- 
+Jani Nikula, Intel
 
 _______________________________________________
 Linux-rockchip mailing list
