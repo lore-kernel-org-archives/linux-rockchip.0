@@ -2,65 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB651606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 11:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37846606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 11:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lGXnlvBs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dLU2uuFr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyIb1Kg7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JmgNvNRuRPqRev8bT8s3gwjJpHL0DwSq5ZfxSvDkSUg=; b=lGXnlvBsp65jEAM8ilE1kusgBW
-	ouN/ClQdPOLuEtnzNMq33q22gnMy3xH5c0StJCQ8ggVve9YZvO69B+uXothfJ6EhS254buXU/BFhU
-	b9DRS4vGfzCibCUPW4KpEE60tlsMwI2GqM6S0fB762ZHf29vkqJPTJHAuVxR+WlQpsFk62uhayf+n
-	5Z48RSzh/cjEExK+hz4fuFx3J2C/LT5Ezk52KNSgCEvYDwj61ARGsDYNzYEs15GrgTY5G2znBfbSH
-	oKluzjTX3W6pbzsoCeNIJuURyz7qT4/oFZTBPyFSMuCLWUU0nLh66LVOKrZtY6IWdy2WyhZrUYAhS
-	Eq1WobfQ==;
+	bh=qr/ZxDUUltG1jHCHm80Fnv6e4Su7frQ8tuubRrn+O2Y=; b=dLU2uuFrAA6PG+qtfc/mH5vyCu
+	0ghZzgGMi1qSP0YU05v5sYfdDUV66gOpfpeJJHnH4rMGFCncqUGyxF/MT7ALNSYPnxE5pUTcRlA4j
+	mh2cewcoDApzGMCtCKe3qsZJP91QEIwxWb3soPIHtj4VAhOSUhTlqdRlCXqWPszGxdQSO2wTaZBZO
+	6ggLsPnPN8I000ta3xOE6qr8v7IeJ4+UYNrIdr0FTjyPr8urv7N9v6Vzxn5sOJKZQnmdS5JD4IoQS
+	4UPT7beCSyx9vNY2S8v6a718qxYKqHQpAHOzv0CbyzGfiEuONgRky6ewSdIJCWDl7dfzitsmGdg1f
+	ukPfphGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFn6-0000000BnBO-0QIz;
-	Wed, 09 Dec 2026 11:24:56 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbG0f-0000000Bsza-3KTn;
+	Wed, 09 Dec 2026 11:38:58 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFn4-0000000BnAK-3p6v
+	id 1xbFzy-0000000Bspo-1QcR
 	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 11:24:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 34085609F5;
-	Wed,  9 Dec 2026 11:24:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E479D1F0092B;
-	Wed,  9 Dec 2026 11:24:50 +0000 (UTC)
+	Wed, 09 Dec 2026 11:38:22 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4b467581b98so4390945e9.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 03:38:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+        b=tyIb1Kg7GVCNGTLf/0Q41Vujbe8SiCBOhI/OhRYr4/sNnPripEl7D0L8gImwDfnxN5
+         XA6JShfyO+EQy99pwvnQ7dx+AULwF5PLRrOULvZi/RtkSg/J43X1eS+TfS35Va+bkyXz
+         47Okg3v31ds//h8JrfG5hTt0nDe1K8+IR+hMk4WHDXKTaAYq8//uXI1kA37LNFh5Qk1l
+         SS4dujyGEzX38u/5n8pgD7CNSDX1q4Cl7lWbdAGHZSv8Fs94S4JLd3+MXsGSi4qIeoYQ
+         WcWilxWmNPK9Vc/PFZpFNRR5VcBsdUNY2+ef4IlEQKxiNqctfs4Rp+DG2dl0aa8xiyjY
+         7hSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816290; x=1797421090;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+        b=UCgVu7QfQiOKLA2GjqGVQOS1R5x2TImy8g2NCDghnNVUdDHHfQDNRGwKfx9v09dP35
+         pLBt9+zua7vzeiLG9Xldr1LSZlWfqrvhaR66FybXIzHS8AkropimncTM7obqwATMUmZl
+         zNREPkXWPGDahPOvW4kLQSpCNUSFYJj0QWeRvgvnvh3Br+TdM94aLSZlAGJoaHGe2E2t
+         TQwAbriwuZJmIhO9R5Ctprggu5WSYpM+Bsv21nXzIDNIq2gPNqnjPZADe3WfPBHENU6l
+         rVaXG6k1iJW0DQRgeUt4Mp3gaZfmoa6gHgj2rwOEfFJPQX5N913/pDAJ69CGCbIBE03y
+         IogA==
+X-Forwarded-Encrypted: i=1; AL+hErEsWydTW9U4HGeVGW53ATWMhNk0S9Pp4+h9phK5aN/CKZDdydSfDWvVpd0RIUPVu5ypV+uulxzWywSTKtoj+A==@lists.infradead.org
+X-Gm-Message-State: APuU4Z9O/Nj94pswVOPE8EFT/n+6HnnHkr1STcd7UlHPqlXA7txaPbaM
+	wMaDuWOini+OKb2J8fqIkQqATlX4hT92GxmED7kVnu/OKKX8pdQX87fl
+X-Gm-Gg: AZFdTZealYY5oSGgR8PcZeJE2nZt1TMa3sFB2COEQNS7iNDMCb0AFaykVlidcHujkjE
+	F05tyZ7qUDVoD/mbHyQLD82YPEZoqQ95xDMTj1ceePMXBZoUaybMVfjjyuH7WU5U2wNeQgrwOlE
+	Y1/fhxdUBNM81+dWbJv5jmH0cWPOXf2Ilk/yA/dhVgaTFc5n4akg51eMstHEH0pt5Wd5myNBQnH
+	8DjwiyqL8Mj3a1qElDJQ/5BqDiPDk4DHxd7aGmk8kKa1WsN502U3PVJVTkzO106MhjzXP7YUGCV
+	SEStSp0kVuJpKXUmhFDCAlwg7jOTd31QZCLgYAbPHrlXr+0GhI5Uuob4Z1w1efPIMGoAk8+DEo9
+	UAww+iajr3rLIrhgCjlwpzHUeQ+AhpP1gIlwWYBYYHhB4L3C2V6MOylcBFHN2EjJCs2XCBw6gXU
+	mh9JPm2w2Djja6NA2ZQVNJCdGNCnc9DXYKTsstRjNhdppAcJH6fXje8dLmA4Sam/3Gny+WO6pQ7
+	tVhxHyRbHzSf7642AnJgFtY78RCuORnu7zxebrRVIy4+hG9PSNxp1hDOYTgT+bTN92qvDscRwvo
+	1BK2u4a2PDBMZTyB0JvywETkWo8=
+X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087;
+        Wed, 09 Dec 2026 03:38:10 -0800 (PST)
+Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:38:09 -0800 (PST)
+From: Yuri <urad3010@gmail.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>
+Cc: Arun R Murthy <arun.r.murthy@intel.com>,
+	amd-gfx@lists.freedesktop.org,
+	andrealmeid@igalia.com,
+	aot.lerwin@gmail.com,
+	bbrezillon@kernel.org,
+	chenhuacai@kernel.org,
+	chris@kode54.net,
+	contact@emersion.fr,
+	dave.stevenson@raspberrypi.com,
+	dharma.b@microchip.com,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	gustavo.padovan@collabora.com,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	jeffbai@aosc.io,
+	kernel-list@raspberrypi.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-tegra@vger.kernel.org,
+	liviu.dudau@arm.com,
+	lumag@kernel.org,
+	lvjianmin@loongson.cn,
+	manikandan.m@microchip.com,
+	mcanal@igalia.com,
+	mripard@kernel.org,
+	nouveau@lists.freedesktop.org,
+	wayland-devel@lists.freedesktop.org,
+	wuqianhai@loongson.cn,
+	xaver.hugl@kde.org,
+	xry111@xry111.site,
+	zhengxingda@iscas.ac.cn
+Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable, and clear up the "async update" helper confusion
+Date: Wed,  9 Dec 2026 16:36:51 +0500
+Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Frank Li <Frank.li@oss.nxp.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, 
- imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <fc0d091f-2791-4078-a986-7626b239aa02@rock-chips.com>
-References: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
- <avUrzss_VTn5m3I3@SMW015318>
- <fc0d091f-2791-4078-a986-7626b239aa02@rock-chips.com>
-Date: Wed, 09 Dec 2026 16:54:46 +0530
-Message-Id: <179681548681.82809.7733954791754295436.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1629;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=Z/mNhu+L++h4+e+52G3GZD9wsfv+XgaWS8+iBFCVwTk=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGTqBspeQtotumVypcGgzvKJMqhiLd7dNIbEpe
- qZ0ffxPjAaJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxk6gQAKCRBVnxHm/pHO
- 9bwIB/4oPafmAXlB4i5PPvjsnENRlBC1+Qro5imjo0BfAYZ+znb2NCXg8eqPx+R1IaHnSf6onlp
- bjifgOYODA6IPbfUEPVbe5esxE/wUehejCwt7ZWaUv4slfS9dGv+bXt8+fv/jay7xi7WzBW6393
- /jr2Gwutp/4kOZIWT1QUE42zBLovAIm6OauTh/H46yL4HBqtPdT1Vl6WIkuXF/5+/1roNArU0gl
- NKbijNGo/qt50BNG2nxUUOzLjo8d0eSssQXEkgzb0vtNhGjDUOwf0OYy38R0n9sGrjeNk+uEYkM
- TqyZfm7r4iHrzX0LaDUqvf+xJB+XJMi12Z28PdZJxR2gqfcb
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_033817_948185_50EE85F6 
+X-CRM114-Status: UNSURE (   8.35  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,44 +130,52 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMjAyNi0xMS0xMiAxNTowOSArMDgwMCwgU2hhd24gTGluIHdyb3RlOgo+IEhpIEZyYW5rLAo+
-IAo+IOWcqCAyMDI2LzExLzEyIOaYn+acn+WbmyAxMTowMCwgRnJhbmsgTGkg5YaZ6YGTOgo+ID4g
-T24gV2VkLCBOb3YgMTEsIDIwMjYgYXQgMTI6MTg6MjFQTSArMDgwMCwgU2hhd24gTGluIHdyb3Rl
-Ogo+ID4+IGR3X3BjaWVfc3VzcGVuZF9ub2lycSgpIGludm9rZXMgdGhlIG9wdGlvbmFsIGhvc3Qg
-LT5wbWVfdHVybl9vZmYoKQo+ID4+IGNhbGxiYWNrIGJ1dCBpZ25vcmVzIGl0cyByZXN1bHQsIHNv
-IGEgcGxhdGZvcm0gdGhhdCBmYWlscyB0byBzZW5kCj4gPj4gUE1FX1R1cm5fT2ZmIHN0aWxsIGhh
-cyB0aGUgbGluayBicm91Z2h0IGRvd24gYXMgaWYgdGhlIGhhbmRzaGFrZSBoYWQKPiA+PiBjb21w
-bGV0ZWQuCj4gPj4KPiA+PiBUdXJuIHRoZSBjYWxsYmFjayBpbnRvIGFuIGludCByZXR1cm5pbmcg
-ZnVuY3Rpb24gYW5kIHByb3BhZ2F0ZSBpdHMKPiA+PiBlcnJvciBmcm9tIGR3X3BjaWVfc3VzcGVu
-ZF9ub2lycSgpLCBtYXRjaGluZyBob3cgdGhlIGdlbmVyaWMKPiA+PiBkd19wY2llX3BtZV90dXJu
-X29mZigpIHBhdGggaXMgYWxyZWFkeSBoYW5kbGVkLgo+ID4+Cj4gPj4gQWxsIGV4aXN0aW5nIGlt
-cGxlbWVudGF0aW9ucyByZXR1cm4gMCBleGNlcHQ6Cj4gPj4gICAgLSB0aGUgTGF5ZXJzY2FwZSBQ
-RiBMVVQgdmFyaWFudCwgd2hpY2ggbm93IHJldHVybnMgLUVUSU1FRE9VVCB3aGVuCj4gPj4gICAg
-ICB0aGUgUE1FX1R1cm5fT2ZmIGhhbmRzaGFrZSBkb2VzIG5vdCBjb21wbGV0ZSBpbnN0ZWFkIG9m
-IG9ubHkKPiA+PiAgICAgIGxvZ2dpbmcgaXQ7Cj4gPj4gICAgLSB0aGUgUm9ja2NoaXAgaG9zdCwg
-d2hpY2ggbm93IHJldHVybnMgYW4gZXJyb3Igb25seSB3aGVuCj4gPj4gICAgICBQTUVfVHVybl9P
-ZmYgY291bGQgbm90IGJlIHNlbnQgYXQgYWxsLgo+ID4gCj4gPiBJIHJlbWVtYmVyIGZpcnN0IHZl
-cnNpb24gaXQgaXMgcmV0dXJuIGludC4KPiA+IAo+ID4gSG93IGRvIHlvdSBrbm93IFBNRV9UdXJu
-X29mZiBoYXZlIG5vdCBzZW50IG91dCBhdCBhbGw/ICBJIHJlbWVtYmVyIHNwZWMKPiA+IHJlcXVp
-cmUgY29udGludWUgYWZ0ZXIgdGltZW91dC4KPiA+IAo+IAo+IEkgZG9uJ3Qga25vdyB3aGV0aGVy
-IG90aGVyIGR3YyBpbnN0YW5jZXMgY291bGQgY2hlY2sgaXQsIGJ1dCB0aGVyZSBpcyBhCj4gZGVk
-aWNhdGVkIHJlZ2lzdGVyIGZvciBSb2NrY2hpcCBvbmUgdG8ga25vdyBpZiB0aGUgUE1FX1R1cm5f
-b2ZmIGlzIHNlbnQKPiBzdWNjZXNzZnVsbHkgb3Igbm90Lgo+IAoKU3BlYyBkb2Vzbid0IG1lbnRp
-b24gYW55dGhpbmcgYWJvdXQgaG93IHRvIGhhbmRsZSB0aGUgZmFpbHVyZSB0byBicm9hZGNhc3QK
-UE1FX1R1cm5fb2ZmIG1lc3NhZ2UuIEJ1dCBzaW5jZSBkd19wY2llX3BtZV90dXJuX29mZigpIGlz
-IGFscmVhZHkgYWJvcnRpbmcKc3VzcGVuZCBpZiBpdCBmYWlscyB0byBicm9hZGNhc3QgUE1FX1R1
-cm5fb2ZmLCB3ZSBjYW4gZG8gdGhlIHNhbWUgZm9yCmNvbnRyb2xsZXJzIGxpa2UgUm9ja2NoaXAu
-CgpTbyB0aGlzIHBhdGNoIGlzIGxvZ2ljYWxseSBjb3JyZWN0IElNTy4KCi0gTWFuaQoKCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hp
-cCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8v
-bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
+> The weird uapi semantics of the atomic async flip support make it
+> really hard for drivers to implement. Try to fix that by filtering
+> out the no-op junk from the commit that userspace likes to put there.
+
+Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
+BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
+add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
+with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
+the KWin case from
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
+already disabled overlay/cursor planes into the async commit, i915 rejected
+it, KWin fell back to vsync). Arun pointed me to this series there.
+
+Result: tearing works. Async flips from KWin are accepted (1809 async flips
+in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
+every frame fell back to vsync). No problems in normal desktop use.
+
+Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
+- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
+  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
+  and has no KUnit test. Did the same rename by hand (no AMD hw here).
+- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
+  drm_atomic.c failed on context only, inserted it unchanged after
+  drm_atomic_get_plane_state().
+The rest applied cleanly, full build without warnings.
+
+Not caused by this series, but noticed while testing: with VRR enabled
+(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
+flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
+at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
+
+Tested-by: Yuri <urad3010@gmail.com>
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
