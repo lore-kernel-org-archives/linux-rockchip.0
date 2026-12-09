@@ -2,69 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54731606A33F
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 17:22:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64446606A69A
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 17:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J32nb+KV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKwTJHhI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GBXCur4R;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpYFDQsP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=V0t1HMYhiayqoiMhu7J0rEUH+QwFf2nPQ/TpZr6VQMk=; b=J32nb+KVAqK9Sed+zbkVu5x0Cb
-	6z5tk36+DPlWoaKncstLqM/TJKRnKFMEaM/ssxeLWq3lVU7PsJAGPoxAgQq7F9ObVde0B86+ZGT1Q
-	ZKAHgl629IZgJ6Nm98/qRrxFEoXQO3zpDjHvyEGbKdP6amZHJWAvSpfTAys2I+fHP65XLqa89VT5O
-	pUWhiA/LQhF4iQUMhwcdYmVEfeShhmgQxVKQD+V2Y0kCQRC2xmuu13FKHafiDPScVxPY123FlVXj0
-	07BaH3376Zpszf3Wt0GCZKYRgVt/ZYiHt8MM8mlYk12NKtVao/yiMuZywfwCmpzncis0jyP1FN0I5
-	kkixjD6A==;
+	bh=32awqOe6jHX9lxAYTOxFLbs6dP95uqYoKTF7eHJoUfg=; b=GBXCur4RTOkynVyubc8fzzyQf0
+	HCBy6FeE+N3BKR8ZSAW9vDXh5ZAfKock86vYLkvoq7yLJpOLPIK67RtOniq+Kl4qEliKAZEDmK1YB
+	vlA6oqc91AjBnY8Vxd1Zq6Y/U7mArTFN+6g91tQn7m7JHF2BkS9g7Wo3kMrx5o3CblZgUav9glC+T
+	HKMC0ln2eN7PRNjda3EVqQvewMvoDMBClPhSbUZm2P0iwZkQxt9Mbqxm8H8o/KDMw+VPxU/BWydeR
+	Qc2eARNrIMwom5Wjv6yY3f6Y0Xd+hBMz2V8z3W1Ij0m2vUixgSvhVrwzmeFkrS4O/aJIY+Pv+QfZ3
+	NtIgbksQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLN3-0000000CpWI-4BAR;
-	Wed, 09 Dec 2026 17:22:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbLWy-0000000Cqv3-1QPl;
+	Wed, 09 Dec 2026 17:32:40 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLN2-0000000CpVo-1UZP;
-	Wed, 09 Dec 2026 17:22:24 +0000
+	id 1xbLWx-0000000Cquj-2rcD;
+	Wed, 09 Dec 2026 17:32:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7899B60CBE;
-	Wed,  9 Dec 2026 17:22:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29291F00936;
-	Wed,  9 Dec 2026 17:22:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C0B6D6119D;
+	Wed,  9 Dec 2026 17:32:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD551F00936;
+	Wed,  9 Dec 2026 17:32:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836943;
-	bh=LoK+Tn7WjX9AfbYNNHoceACFnqhDIH2CrwAWmsS/EYg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=fKwTJHhIQM0AiAkAAo75iJcfe7BZRMHD5zQycWY7JmO20njJ19u4huREUqZ7VKD9F
-	 fCfbd8Z139MzcMgXWmNekmPz0LuZ8/polx8cR/r5gM7oV8iFv7IpqnPeThQw5a94nh
-	 kuhHLayHwJshtYmt6CrgV8OQ3rvGSBndIPaOOtiV2NyE1tpdrbd7oVargDKOV5VL2j
-	 Am9YfdpiI17WwE9s+7lmwfZ0AIHHlu2LZfYU/xWcuFUSXSVdTkWOgZwGJTs/RWFdwF
-	 oWTUVueEeLPTBNRYep7dgcptx86zGjiUibIJAm1NfJBMFGIUjes6d7tnnzUJJgctwT
-	 RcGsV1Hur88pw==
-Date: Wed, 9 Dec 2026 11:22:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
- unmasking it
-Message-ID: <20261209172221.GA1661827@bhelgaas>
+	s=k20260515; t=1796837558;
+	bh=u77XbIiUQjyyNtEhTINnOcoB+N2AxbUHEnFCtnbEF7o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DpYFDQsPe+aFtTljBfIjcFxHAGfzgO+7hjCzW45rxaoFkVwniYbLeEsBVyVbGqXOM
+	 ZGS6whtp9z4/uVufmOP139H32CCvkERnyfHOyMA3cY+DWtx4b4HePG7eyY4sKrZZBv
+	 +o/Rv2l3cRO/EAWVJbcbfVo7ylEo9OhhU7zAIw+eNb0umyMTqOTJNA7GZxUn+elrOn
+	 9anHVaXx1lQpeiAvEtC+O5a+MzOfH0GlnAdGQPZs/GYNSfbKIAFjZ8pm7BHcTAHa8P
+	 5WwgDAxiNYZkUknaH/0eIfhX+xbdIzdgs6gx+ho5llaaobqEgUalEvHETMJ3F1XehS
+	 OF1dSu8YvaOSQ==
+Date: Wed, 9 Dec 2026 17:32:33 +0000
+From: Lee Jones <lee@kernel.org>
+To: aiyengar1990@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	driver-core@lists.linux.dev, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep
+ class
+Message-ID: <20261209173233.GW12361@kernel.org>
+References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+ <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
+In-Reply-To: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,112 +82,70 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
-> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> the RK3568 TRM "is asserted after power-on reset until first link up".
-> The bit is thus already pending when the driver unmasks the interrupt
-> after resetting the controller, both in probe and in .reset_root_port(),
-> so the interrupt fires as soon as it is unmasked, even though the link
-> is up. Since each recovery resets the controller again, this results in
-> an endless loop, as seen on a Quartz64 Model B (RK3566):
-> 
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
->   pcieport 0000:00:00.0: Root Port has been reset
->   pcieport 0000:00:00.0: AER: device recovery successful
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> 
-> Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> only unmask it once the link is back up, like in probe. Also keep the
-> interrupt masked while .reset_root_port() resets the controller, so the
-> link down caused by the reset itself is not reported.
-> 
-> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> Reported-by: James Le Cuirot <chewi@gentoo.org>
-> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Arnd,
 
-Applied to pci/for-linus for v7.4, thank you!
+Any thoughts?
 
-b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
-much testing of this platform.
-
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> All syscon regmaps share the lockdep class of the regmap_init_mmio() call
+> site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
+> the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
+> reports a circular dependency and turns itself off.
+> 
+> Give each syscon its own class.
+> 
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 > ---
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 24 +++++++++++++------
->  1 file changed, 17 insertions(+), 7 deletions(-)
+>  drivers/mfd/syscon.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index ab2e26699409..2ef7ae97eb10 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -686,6 +686,18 @@ static irqreturn_t rockchip_pcie_ep_sys_irq_thread(int irq, void *arg)
->  	return IRQ_HANDLED;
+> diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
+> index 21a7fcdd2737..e0d5558b3382 100644
+> --- a/drivers/mfd/syscon.c
+> +++ b/drivers/mfd/syscon.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/err.h>
+>  #include <linux/hwspinlock.h>
+>  #include <linux/list.h>
+> +#include <linux/lockdep.h>
+>  #include <linux/mutex.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+> @@ -29,6 +30,7 @@ struct syscon {
+>  	struct regmap *regmap;
+>  	struct reset_control *reset;
+>  	struct list_head list;
+> +	struct lock_class_key lock_key;
+>  };
+>  
+>  static const struct regmap_config syscon_regmap_config = {
+> @@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+>  	if (!base)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	lockdep_register_key(&syscon->lock_key);
+> +	syscon_config.lock_key = &syscon->lock_key;
+> +
+>  	/* Parse the device's DT node for an endianness specification */
+>  	if (of_property_read_bool(np, "big-endian"))
+>  		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
+> @@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+>  	regmap_exit(regmap);
+>  err_regmap:
+>  	iounmap(base);
+> +	lockdep_unregister_key(&syscon->lock_key);
+>  	return ERR_PTR(ret);
 >  }
 >  
-> +static void rockchip_pcie_rc_unmask_link_down(struct rockchip_pcie *rockchip)
-> +{
-> +	u32 val;
-> +
-> +	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-> +				 PCIE_CLIENT_INTR_STATUS_MISC);
-> +
-> +	/* unmask hot reset/link-down reset */
-> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +}
-> +
->  static int rockchip_pcie_configure_rc(struct platform_device *pdev,
->  				      struct rockchip_pcie *rockchip)
->  {
-> @@ -739,9 +751,7 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
->  		return ret;
->  	}
->  
-> -	/* unmask hot reset/link-down reset */
-> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +	rockchip_pcie_rc_unmask_link_down(rockchip);
->  
->  	return ret;
->  }
-> @@ -898,6 +908,9 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
->  	u32 val;
->  	int ret;
->  
-> +	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 1);
-> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> +
->  	dw_pcie_stop_link(pci);
->  	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
->  	rockchip_pcie_phy_deinit(rockchip);
-> @@ -938,16 +951,13 @@ static int rockchip_pcie_rc_reset_root_port(struct pci_host_bridge *bridge,
->  		goto deinit_clk;
->  	}
->  
-> -	/* unmask hot reset/link-down reset */
-> -	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> -	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
-> -
->  	ret = dw_pcie_start_link(pci);
->  	if (ret)
->  		goto deinit_clk;
->  
->  	/* Ignore errors, the link may come up later */
->  	dw_pcie_wait_for_link(pci);
-> +	rockchip_pcie_rc_unmask_link_down(rockchip);
->  	dev_dbg(dev, "Root Port reset completed\n");
->  	return ret;
->  
 > 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 > -- 
-> 2.56.1
+> 2.55.0
 > 
 > 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+-- 
+Lee Jones
 
 _______________________________________________
 Linux-rockchip mailing list
