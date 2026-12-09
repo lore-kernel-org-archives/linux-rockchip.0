@@ -2,64 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08349606A32F
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 02:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC62606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 03:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=04k7sIJK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=U2/VOqGI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AN9A9hpt;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H1FL4JOT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:MIME-Version:
-	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KX3r8nzaWL0ibpOXjfJH7idt8Fj8RNZzWPLSRRZHyzs=; b=04k7sIJKL59xwUka8wEaije0do
-	x9U4uEOFQTZPkhy6uQpkWBgAyBnnsou6blqETvOsNmY1hMRIVlxqGQncwy2RyZKQ1sFHPL24+LYdw
-	j0vmTd672YBSlWvPCjk0ogWCDoxE+PrSCQjHJKJ7TtGjudfkugd3I9CDAs01BD4jMQELRUD/p8CMv
-	8SfHOfiwmnj/+BmpNoObDUcHV7R4j/xSOYdKaaGdGynJi+uRGFIoZMfzRZcfZoJX1VOfe/8Gl/x4q
-	zdjR7ZZgwpfN1pjQH0kAz1O0tpRyRjHcxeNwl9uD82HE7f0g8VFt+lr/WrK2yIVNXB1rBJZAcg8E+
-	sGoSKfBw==;
+	bh=SqpKb48XPzv29C3aZy0aBmxr97WvFcUyWajH0twY6Ik=; b=AN9A9hptffqGkzfCqin0FNvCYG
+	j5R2OHWRFZSfnm/Ulud5+yuGzjflKFp4sOcioRD/4T8hoy4B3uNolgnTftWn4+aAAAV9baReWgNkx
+	sIVpEF7zT7pa3cVdxvT74AC1Nij8C1aMUFi+0p06U60PjaFeuYBkLmezoKgTqlgGCbkRysemdhQn2
+	tuORUR/fCuEZG6DXnzFOJKk4vGB21QHS+ncDp0kxDdW576jn4W3g6P+KH8XqEW0rTYd8Vxvp/pXgI
+	WPWCFQv65XTuanQQV/qHO8G0V5VicFFpK7v0KUjuWvEogiaS0q4lO6NF5TZi8FMSybM2TGy2yKfMZ
+	S5frClAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb7Ww-0000000Ajjd-2UDC;
-	Wed, 09 Dec 2026 02:35:42 +0000
-Received: from mail-m8154.xmail.ntesmail.com ([156.224.81.54])
+	id 1xb8H9-0000000Amiw-1Ulm;
+	Wed, 09 Dec 2026 03:23:27 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb7Wm-0000000Ajj1-2a4j;
-	Wed, 09 Dec 2026 02:35:36 +0000
-Received: from [172.16.12.74] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 703b39cb5;
-	Wed, 9 Dec 2026 10:35:19 +0800 (GMT+08:00)
-Message-ID: <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
-Date: Wed, 9 Dec 2026 10:35:20 +0800
+	id 1xb8H3-0000000AmfU-1qZg
+	for linux-rockchip@lists.infradead.org;
+	Wed, 09 Dec 2026 03:23:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iE
+	32vv/xwd+TlVZKb1MgS8ysIJvNiZOaF2NXL0TrCUQ=; b=H1FL4JOTx45ca4j3ya
+	K5S0Wdk3RZfaGAkv1C5JkdmmzEZaOHxgJB0RtQ5mh+KmEp42XoA0MEsfw2LXORi9
+	4T/P2F3NvVuZf6N6jsdJDZ+DFtrZm7xvXxgsOxEGqMXrnFtPl0QaF9HzWbB49ueQ
+	jwiC6B0P9IDO1BgibVuSeU9YE=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZjiOyRhrPdp6Ng--.62185S2;
+	Wed, 09 Dec 2026 11:22:55 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>
+Cc: linux-rockchip@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v2] drm/rockchip: vop: avoid divide-by-zero and shift UB in scaler helpers
+Date: Wed,  9 Dec 2026 11:22:52 +0800
+Message-ID: <20261209032252.36-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Conor Dooley <conor@kernel.org>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
- <20261208-sharpener-shorter-987c41b2b587@spud>
- <EaL-0bImRs6JRp2icNWyxg@sntech.de>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <EaL-0bImRs6JRp2icNWyxg@sntech.de>
-X-HM-Tid: 0aa258a7c5ba03a8kunm91dc7985553ca
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQh9PQlYaT01ISUpMHk
-	xIT0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=U2/VOqGI1FZkq4UHoPACMP4N/TNChCkPeLz/hzJ8iWnlNrC6a2+XbCF4PWNhqPv7JSnROTGdjd4rNVg9fZTWK4g+zZJojVlMQTsH78l01e+3lHN1YAV2c67MIbE81eCqXw0ij1lax3S2vVfxnco3a1+/Jvn7Wchw2CP00vslUZ0=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=tl8VdDylyF21e0qhCdbVumKghV+2eNTLsMiqEfYreH0=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID: _____wB3ZjiOyRhrPdp6Ng--.62185S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykZrykArykCw1xJF1kZrb_yoW5Kr4kp3
+	ykCrZ0yryqkF4jvws7C3W3Ar45uwnIyw42krn7tws7Zrsagan0kr12g3yFgrs0vr129F43
+	trWDtF1DCFWjya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pitCzDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RF3tWsYyZGaNgAA35
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_183533_360283_EEBB235E 
-X-CRM114-Status: GOOD (  34.33  )
+X-CRM114-CacheID: sfid-20261208_192321_853393_AAC9F5AA 
+X-CRM114-Status: GOOD (  13.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,174 +71,123 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTIvOS8yMDI2IDY6MDQgQU0sIEhlaWtvIFN0w7xibmVyIHdyb3RlOgo+IEFtIERpZW5zdGFn
-LCA4LiBEZXplbWJlciAyMDI2LCAyMDo1NDoyNSBNaXR0ZWxldXJvcMOkaXNjaGUgTm9ybWFsemVp
-dCBzY2hyaWViIENvbm9yIERvb2xleToKPj4gT24gVHVlLCBEZWMgMDgsIDIwMjYgYXQgMDE6Mjg6
-MjhQTSArMDEwMCwgSGVpa28gU3TDvGJuZXIgd3JvdGU6Cj4+PiBBbSBEaWVuc3RhZywgOC4gRGV6
-ZW1iZXIgMjAyNiwgMDc6NTQ6MzcgTWl0dGVsZXVyb3DDpGlzY2hlIE5vcm1hbHplaXQgc2Nocmll
-YiBEYW1vbiBEaW5nOgo+Pj4+IEhpIENvbm9yLAo+Pj4+Cj4+Pj4gT24gMTIvOC8yMDI2IDM6NDgg
-QU0sIENvbm9yIERvb2xleSB3cm90ZToKPj4+Pj4gT24gTW9uLCBEZWMgMDcsIDIwMjYgYXQgMDg6
-MzA6MjJQTSArMDgwMCwgRGFtb24gRGluZyB3cm90ZToKPj4+Pj4+IEZyb206IE5pY29sYXMgRnJh
-dHRhcm9saSA8bmljb2xhcy5mcmF0dGFyb2xpQGNvbGxhYm9yYS5jb20+Cj4+Pj4+Pgo+Pj4+Pj4g
-VGhlIFJvY2tjaGlwIFJLMzU3NiBTb0MgaGFzIGEgbmV3ZXIgUFdNIGNvbnRyb2xsZXIgSVAgcmV2
-aXNpb24gdGhhbgo+Pj4+Pj4gcHJldmlvdXMgUm9ja2NoaXAgU29Dcy4gVGhpcyBJUCwgY2FsbGVk
-ICJQV012NCIgYnkgUm9ja2NoaXAsIGludHJvZHVjZXMKPj4+Pj4+IHNldmVyYWwgbmV3IGZlYXR1
-cmVzLCBhbmQgY29uc2VxdWVudGx5IGRpZmZlcnMgaW4gaXRzIGJpbmRpbmdzLgo+Pj4+Pj4KPj4+
-Pj4+IEluc3RlYWQgb2YgZXhwYW5kaW5nIHRoZSBldmVyLWdyb3dpbmcgcm9ja2NoaXAtcHdtIGJp
-bmRpbmcgdGhhdCBhbHJlYWR5Cj4+Pj4+PiBoYXMgYW4gaWYtY29uZGl0aW9uLCBhZGQgYW4gZW50
-aXJlbHkgbmV3IGJpbmRpbmcgdG8gaGFuZGxlIHRoaXMuCj4+Pj4+Pgo+Pj4+Pj4gVGhlIFBXTXY0
-IGhhcmR3YXJlIGlzIGEgbXVsdGktZnVuY3Rpb24gYmxvY2s6IFBXTSBnZW5lcmF0aW9uLCBjYXB0
-dXJlCj4+Pj4+PiBhbmQgb3RoZXIgZnVuY3Rpb25zIHNoYXJlIHRoZSBzYW1lIHJlZ2lzdGVyIHJh
-bmdlLCBjbG9ja3MgYW5kCj4+Pj4+PiBpbnRlcnJ1cHQuIE1vZGVsIHRoZSBzaGFyZWQgcmVzb3Vy
-Y2VzIGluIHRoZSBjb250cm9sbGVyIG5vZGUgYW5kCj4+Pj4+PiBkZXNjcmliZSB0aGUgaW5kaXZp
-ZHVhbCBmdW5jdGlvbnMgYXMgY2hpbGQgbm9kZXMsIHdob3NlIGRyaXZlcnMgbGl2ZSBpbgo+Pj4+
-Pj4gdGhlaXIgcmVzcGVjdGl2ZSBzdWJzeXN0ZW1zLiBPbmx5IG9uZSBmdW5jdGlvbiBtYXkgYmUg
-ZW5hYmxlZCBwZXIKPj4+Pj4+IGNoYW5uZWwgYXQgYSB0aW1lLCBzbyB0aGUgZnVuY3Rpb24gaXMg
-c2VsZWN0ZWQgc3RhdGljYWxseSBieSBlbmFibGluZwo+Pj4+Pj4gdGhlIG1hdGNoaW5nIGNoaWxk
-IG5vZGUuCj4+Pj4+Pgo+Pj4+Pj4gVGhlIGNvbnRyb2xsZXIgY2FuIHVzZSB0aGUgInB3bSIsICJv
-c2MiIG9yICJyYyIgY2xvY2sgYXMgaXRzIHdvcmtpbmcKPj4+Pj4+IGNsb2NrLiBBbmQgdGhlIGlu
-dGVycnVwdCBpcyB1c2VkIHRvIHNpZ25hbCBldmVudHMgb2YgdGhlIGluZGl2aWR1YWwKPj4+Pj4+
-IGZ1bmN0aW9ucywgc3VjaCBhcyB0aGUgZW5kIG9mIGEgY2FwdHVyZS4KPj4+Pj4+Cj4+Pj4+PiBT
-aWduZWQtb2ZmLWJ5OiBOaWNvbGFzIEZyYXR0YXJvbGkgPG5pY29sYXMuZnJhdHRhcm9saUBjb2xs
-YWJvcmEuY29tPgo+Pj4+Pj4gU2lnbmVkLW9mZi1ieTogRGFtb24gRGluZyA8ZGFtb24uZGluZ0By
-b2NrLWNoaXBzLmNvbT4KPj4+Pj4+Cj4+Pj4+PiAtLS0KPj4+Pj4+Cj4+Pj4+PiBDaGFuZ2VzIGlu
-IHY2Ogo+Pj4+Pj4gLSBNb2RlbCB0aGUgUFdNdjQgYmxvY2sgYXMgYSBtdWx0aS1mdW5jdGlvbiBj
-b250cm9sbGVyIG5vZGUgd2l0aAo+Pj4+Pj4gICAgIGZ1bmN0aW9uIGNoaWxkIG5vZGVzIGluc3Rl
-YWQgb2YgYSBzaW5nbGUgUFdNIGNvbnRyb2xsZXIgbm9kZS4KPj4+Pj4+IC0gQWRkIGNoaWxkIGJp
-bmRpbmdzIGZvciB0aGUgUFdNIGdlbmVyYXRpb24gYW5kIGNhcHR1cmUgZnVuY3Rpb25zLgo+Pj4+
-Pj4gLSBSZW5hbWUgdGhlIE1BSU5UQUlORVJTIHNlY3Rpb24gZnJvbSAiUk9DS0NISVAgTUZQV00i
-IHRvCj4+Pj4+PiAgICAgIlJPQ0tDSElQIFBXTSIuCj4+Pj4+PiAtIERlc2NyaWJlIHRoZSBjbG9j
-a3MgYXMgY29udHJvbGxlciB3b3JraW5nIGNsb2NrcywgYW5kIHNlbGVjdCB0aGUKPj4+Pj4+ICAg
-ICBzb3VyY2Ugc3RhdGljYWxseSB2aWEgInJvY2tjaGlwLGNsay1zcmMiLgo+Pj4+Pj4gLSBEcm9w
-IHRoZSBSZXZpZXdlZC1ieSB0YWdzLCBhcyB0aGUgYmluZGluZyB3YXMgc3Vic3RhbnRpYWxseSBy
-ZXdvcmtlZC4KPj4+Pj4+IC0tLQo+Pj4+Pj4gICAgLi4uL2JpbmRpbmdzL3B3bS9yb2NrY2hpcCxy
-azM1NzYtcHdtLnlhbWwgICAgIHwgMTQwICsrKysrKysrKysrKysrKysrKwo+Pj4+Pj4gICAgTUFJ
-TlRBSU5FUlMgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHwgIDEzICsrCj4+Pj4+
-PiAgICAyIGZpbGVzIGNoYW5nZWQsIDE1MyBpbnNlcnRpb25zKCspCj4+Pj4+PiAgICBjcmVhdGUg
-bW9kZSAxMDA2NDQgRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3B3bS9yb2NrY2hp
-cCxyazM1NzYtcHdtLnlhbWwKPj4+Pj4+Cj4+Pj4+PiBkaWZmIC0tZ2l0IGEvRG9jdW1lbnRhdGlv
-bi9kZXZpY2V0cmVlL2JpbmRpbmdzL3B3bS9yb2NrY2hpcCxyazM1NzYtcHdtLnlhbWwgYi9Eb2N1
-bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvcHdtL3JvY2tjaGlwLHJrMzU3Ni1wd20ueWFt
-bAo+Pj4+Pj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQKPj4+Pj4+IGluZGV4IDAwMDAwMDAwMDAwMC4u
-YjlhYjg5NGM5NDg1Cj4+Pj4+PiAtLS0gL2Rldi9udWxsCj4+Pj4+PiArKysgYi9Eb2N1bWVudGF0
-aW9uL2RldmljZXRyZWUvYmluZGluZ3MvcHdtL3JvY2tjaGlwLHJrMzU3Ni1wd20ueWFtbAo+Pj4+
-Pj4gQEAgLTAsMCArMSwxNDAgQEAKPj4+Pj4+ICsjIFNQRFgtTGljZW5zZS1JZGVudGlmaWVyOiAo
-R1BMLTIuMC1vbmx5IE9SIEJTRC0yLUNsYXVzZSkKPj4+Pj4+ICslWUFNTCAxLjIKPj4+Pj4+ICst
-LS0KPj4+Pj4+ICskaWQ6IGh0dHA6Ly9kZXZpY2V0cmVlLm9yZy9zY2hlbWFzL3B3bS9yb2NrY2hp
-cCxyazM1NzYtcHdtLnlhbWwjCj4+Pj4+PiArJHNjaGVtYTogaHR0cDovL2RldmljZXRyZWUub3Jn
-L21ldGEtc2NoZW1hcy9jb3JlLnlhbWwjCj4+Pj4+PiArCj4+Pj4+PiArdGl0bGU6IFJvY2tjaGlw
-IFBXTXY0IGNvbnRyb2xsZXIKPj4+Pj4+ICsKPj4+Pj4+ICttYWludGFpbmVyczoKPj4+Pj4+ICsg
-IC0gTmljb2xhcyBGcmF0dGFyb2xpIDxuaWNvbGFzLmZyYXR0YXJvbGlAY29sbGFib3JhLmNvbT4K
-Pj4+Pj4+ICsgIC0gRGFtb24gRGluZyA8ZGFtb24uZGluZ0Byb2NrLWNoaXBzLmNvbT4KPj4+Pj4+
-ICsKPj4+Pj4+ICtkZXNjcmlwdGlvbjogfAo+Pj4+Pj4gKyAgVGhlIFJvY2tjaGlwIFBXTXY0IGNv
-bnRyb2xsZXIgaXMgYSBtdWx0aS1mdW5jdGlvbiBoYXJkd2FyZSBibG9jayBmb3VuZCBvbgo+Pj4+
-Pj4gKyAgc2V2ZXJhbCBSb2NrY2hpcCBTb0NzLCBzdWNoIGFzIHRoZSBSSzM1NzYuIEl0IHN1cHBv
-cnRzIGdlbmVyYXRpbmcgUFdNCj4+Pj4+PiArICBzaWduYWxzLCBjYXB0dXJpbmcgUFdNIHNpZ25h
-bHMgYW5kIHNldmVyYWwgb3RoZXIgZnVuY3Rpb25zIHRoYXQgc2hhcmUgdGhlCj4+Pj4+PiArICBz
-YW1lIHJlZ2lzdGVyIHJhbmdlLCBjbG9ja3MgYW5kIGludGVycnVwdC4KPj4+Pj4KPj4+Pj4+ICsg
-IFRoZSBub2RlIGRlc2NyaWJlcyB0aGUgc2hhcmVkIHJlc291cmNlcyBvZiBhIHNpbmdsZSBjaGFu
-bmVsLiBUaGUgaW5kaXZpZHVhbAo+Pj4+Pj4gKyAgZnVuY3Rpb25zIGFyZSBkZXNjcmliZWQgYnkg
-Y2hpbGQgbm9kZXMsIHdob3NlIGRyaXZlcnMgbGl2ZSBpbiB0aGVpcgo+Pj4+Pj4gKyAgcmVzcGVj
-dGl2ZSBzdWJzeXN0ZW1zLiBPbmx5IG9uZSBmdW5jdGlvbiBtYXkgYmUgZW5hYmxlZCBwZXIgY2hh
-bm5lbCBhdCBhCj4+Pj4+Cj4+Pj4+IERyaXZlciBzdWJzeXN0ZW1zIGhhdmUgbm90aGluZyB0byBk
-byB3aXRoIGEgYmluZGluZy4KPj4+Pj4KPj4+Pgo+Pj4+IEdvdCBpdC4gVGhlIGJpbmRpbmcgc2hv
-dWxkIGRlc2NyaWJlIHRoZSBoYXJkd2FyZSBpbnN0ZWFkLgo+Pj4+Cj4+Pj4gV2lsbCBkcm9wIHRo
-ZSBkcml2ZXItcmVsYXRlZCBjb21tZW50cyBpbiB2Ny4KPj4+Pgo+Pj4+Pj4gKyAgdGltZSwgYXMg
-dGhleSBzaGFyZSB0aGUgbW9kZSBiaXRzIGluIHRoZSBjb250cm9sIHJlZ2lzdGVyOyB0aGUgZnVu
-Y3Rpb24gaXMKPj4+Pj4+ICsgIHNlbGVjdGVkIHN0YXRpY2FsbHkgYnkgZW5hYmxpbmcgdGhlIG1h
-dGNoaW5nIGNoaWxkIG5vZGUuCj4+Pj4+PiArCj4+Pj4+PiArICBUaGUgY29udHJvbGxlciBjYW4g
-dXNlIHRoZSAicHdtIiwgIm9zYyIgb3IgInJjIiBjbG9jayBhcyBpdHMgd29ya2luZyBjbG9jay4K
-Pj4+Pj4+ICsgIEFuZCB0aGUgaW50ZXJydXB0IGlzIHVzZWQgdG8gc2lnbmFsIGV2ZW50cyBvZiB0
-aGUgaW5kaXZpZHVhbCBmdW5jdGlvbnMsIHN1Y2gKPj4+Pj4+ICsgIGFzIHRoZSBlbmQgb2YgYSBj
-YXB0dXJlLgo+Pj4+Pj4gKwo+Pj4+Pj4gK3Byb3BlcnRpZXM6Cj4+Pj4+PiArICBjb21wYXRpYmxl
-Ogo+Pj4+Pj4gKyAgICBjb25zdDogcm9ja2NoaXAscmszNTc2LXB3bQo+Pj4+Pj4gKwo+Pj4+Pj4g
-KyAgcmVnOgo+Pj4+Pj4gKyAgICBtYXhJdGVtczogMQo+Pj4+Pj4gKwo+Pj4+Pj4gKyAgY2xvY2tz
-Ogo+Pj4+Pj4gKyAgICBpdGVtczoKPj4+Pj4+ICsgICAgICAtIGRlc2NyaXB0aW9uOiBXb3JraW5n
-IGNsb2NrIG9mIHRoZSBjb250cm9sbGVyLCBmcm9tIGEgY29uZmlndXJhYmxlIFBMTC4KPj4+Pj4+
-ICsgICAgICAtIGRlc2NyaXB0aW9uOiBBUEIgYnVzIGNsb2NrIHVzZWQgZm9yIHJlZ2lzdGVyIGFj
-Y2Vzc2VzLgo+Pj4+Pj4gKyAgICAgIC0gZGVzY3JpcHRpb246IDI0IE1IeiBjcnlzdGFsIG9zY2ls
-bGF0b3IgY2xvY2ssIGZpeGVkIGFsdGVybmF0aXZlIHNvdXJjZS4KPj4+Pj4+ICsgICAgICAtIGRl
-c2NyaXB0aW9uOiA0MDAga0h6IFJDIG9zY2lsbGF0b3IgY2xvY2ssIGZpeGVkIGFsdGVybmF0aXZl
-IHNvdXJjZS4KPj4+Pj4+ICsKPj4+Pj4+ICsgIGNsb2NrLW5hbWVzOgo+Pj4+Pj4gKyAgICBpdGVt
-czoKPj4+Pj4+ICsgICAgICAtIGNvbnN0OiBwd20KPj4+Pj4+ICsgICAgICAtIGNvbnN0OiBwY2xr
-Cj4+Pj4+PiArICAgICAgLSBjb25zdDogb3NjCj4+Pj4+PiArICAgICAgLSBjb25zdDogcmMKPj4+
-Pj4+ICsKPj4+Pj4+ICsgIHJvY2tjaGlwLGNsay1zcmM6Cj4+Pj4+PiArICAgIGRlc2NyaXB0aW9u
-OiB8Cj4+Pj4+PiArICAgICAgU2VsZWN0IHRoZSBjbG9jayBzb3VyY2Ugb2YgdGhlIFBXTSBjb250
-cm9sbGVyLiBUaGUgInB3bSIgY2xvY2sgY29tZXMKPj4+Pj4+ICsgICAgICBmcm9tIHRoZSBDUlUs
-ICJvc2MiIGlzIHRoZSAyNCBNSHogb3NjaWxsYXRvciwgYW5kICJyYyIgaXMgdGhlIGludGVybmFs
-Cj4+Pj4+PiArICAgICAgUkMgb3NjaWxsYXRvci4KPj4+Pj4+ICsgICAgJHJlZjogL3NjaGVtYXMv
-dHlwZXMueWFtbCMvZGVmaW5pdGlvbnMvc3RyaW5nCj4+Pj4+PiArICAgIGVudW06IFtwd20sIG9z
-YywgcmNdCj4+Pj4+PiArICAgIGRlZmF1bHQ6IHB3bQo+Pj4+Pgo+Pj4+PiBXaHkgaXMgdGhpcyBh
-IGZpeGVkIHByb3BlcnR5IG9mIHRoZSBoYXJkd2FyZT8KPj4+Pj4KPj4+Pj4gU2hvdWxkIHRoaXMg
-bm90IGJlIGEgcnVudGltZSBkZWNpc2lvbiwgc2VsZWN0aW5nIHRoYXQgd2hpY2ggYmVzdCBtYXRj
-aGVzCj4+Pj4+IHRoZSBjdXJyZW50IHJlcXVlc3Q/Cj4+Pj4+Cj4+Pj4KPj4+PiBUaGUgY2xvY2sg
-c291cmNlIGlzIGZpeGVkIGF0IGJvYXJkIGRlc2lnbiB0aW1lIHJhdGhlciB0aGFuIGNob3NlbiBh
-dAo+Pj4+IHJ1bnRpbWUuIFRoZSBDUlUgY2xvY2sgcHJvdmlkZXMgdGhlIGhpZ2hlc3QgcHJlY2lz
-aW9uLCB3aGlsZSBPU0MgYW5kIFJDCj4+Pj4ga2VlcCB0aGUgUFdNIHJ1bm5pbmcgaW4gZGVlcGVy
-IHN1c3BlbmQgc3RhdGVzLiBUaGUgcmVxdWlyZWQgc2xlZXAgbGV2ZWwKPj4+PiBvZiB0aGUgUFdN
-IGNvbnN1bWVyIGlzIHRoZXJlZm9yZSBkZWNpZGVkIHdoZW4gdGhlIGJvYXJkIGlzIGRlc2lnbmVk
-LiBGb3IKPj4+PiBleGFtcGxlLCBhIGJyZWF0aGluZyBMRUQgbWF5IHVzZSBSQyB0byBzdGF5IGFj
-dGl2ZSBpbiBkZWVwIHN1c3BlbmQsCj4+Pj4gd2hpbGUgYSByZWd1bGF0b3IgbWF5IHVzZSBPU0Mg
-dG8gd29yayBpbiBzaGFsbG93IHN1c3BlbmQuCj4+Pj4KPj4+PiBJIGFsc28gY29uc2lkZXJlZCBr
-ZWVwaW5nIHRoZSBDUlUgY2xvY2sgYXQgcnVudGltZSBhbmQgc3dpdGNoaW5nIHRvCj4+Pj4gT1ND
-L1JDIG9uIHN1c3BlbmQsIGJ1dCBQV00gaXMgY29tbW9ubHkgdXNlZCBmb3IgcmVndWxhdG9ycyBh
-bmQgTEVEcywgYW5kCj4+Pj4gc3dpdGNoaW5nIHRoZSBjbG9jayBzb3VyY2Ugd291bGQgYnJlYWsg
-dGhlIGNvbnRpbnVvdXMgUFdNIG91dHB1dC4gVGhhdAo+Pj4+IG1ha2VzIGEgcnVudGltZSBzd2l0
-Y2ggdW5kZXNpcmFibGUuCj4+Pgo+Pj4gSG1tLCB0aGUgZmlyZWZseS1yazM1NzYtcGMgaXMgdGhl
-IG9ubHkgc2NoZW1hdGljcyBJIGhhdmUgZm9yIGEgcmszNTc2LAo+Pj4gc28gdGhpcyBtaWdodCBi
-ZSBpbmFjY3VyYXRlLiBCdXQgSSdtIHdvbmRlcmluZyB3aGVyZSB0aGUgYm9hcmQtbGV2ZWwKPj4+
-IGRlc2lnbiBjaG9pY2UgZm9yIHRoZSBjbG9jayBzb3VyY2Ugc2hvdWxkIGJlIHZpc2libGUuCj4+
-PgoKWWVzLiBJbiBnZW5lcmFsIHdlIHdhbnQgdGhlIHJlZ3VsYXRvcnMgaW4gdGhlIFBNVSBkb21h
-aW4gdG8ga2VlcCB3b3JraW5nCmluIHNoYWxsb3cgc3VzcGVuZCwgd2hlcmUgdGhlIENSVSBpcyBw
-b3dlcmVkIGRvd24gYnV0IHRoZSBPU0MgaXMgbm90LiBPbgp0aGUgUkszNTc2IHNjaGVtYXRpYyB0
-aGVzZSBzaG91bGQgYmUgdGhlIHJlZ3VsYXRvcnMgc3VwcGxpZWQgZnJvbQpQTVVJTzAvUE1VSU8x
-LgoKQnkgdGhlIHdheSwgdGhlIG9uLWJvYXJkIElSIFJYIHBpbiBvbiBzb21lIFJLMzU3NiBib2Fy
-ZHMgYWxzbyBuZWVkcyB0aGUKUFdNIHRvIHdvcmsgZnJvbSB0aGUgT1NDIGNsb2NrIHNvdXJjZSwg
-c28gdGhhdCByZW1vdGUtY29udHJvbCB3YWtldXAKd29ya3MgaW4gc2hhbGxvdyBzdXNwZW5kLgoK
-Pj4+IEkgZG8gdW5kZXJzdGFuZCB0aGF0IGEgcHdtIGRyaXZpbmcgYSByZWd1bGF0b3Igc2hvdWxk
-IG5vdCBjaGFuZ2UgaXQncwo+Pj4gY2xvY2stcmF0ZS8tcGFyZW50IHdoaWxlIHJ1bm5pbmcsIGJ1
-dCB3aGVyZSBkb2VzIHRoYXQgYWZmZWN0IHlvdSB3aGlsZQo+Pj4gdGhlIHB3bSBfaXNfIHJ1bm5p
-bmc/Cj4+Pgo+Pj4gQXMgZmFyIGFzIEkga25vdyBib3RoIHRoZSByZWd1bGF0b3IgYW5kIHB3bSBm
-cmFtZXdvcmtzIGdvIHRvIGdyZWF0Cj4+PiBsZW5ndGhzIHRvIG5vdCB0b3VjaCBydW5uaW5nIHNl
-dHRpbmdzIHdoZW4gY3JlYXRpbmcgcmVndWxhdG9yIGluc3RhbmNlcz8KPj4+Cj4+PiBTbyB0aGUg
-b25seSB0aGluZyB0b3VjaGluZyB0aGUgY2xvY2stcmF0ZSBpcyByb2NrY2hpcF9wd21fdjRfd3Jp
-dGVfd2YoKQo+Pj4gdGhlIHB3bSB3cml0ZSB3YXZlZm9ybSBjYWxsYmFjaywgYW5kIHRoaXMgc2hv
-dWxkIGJlIGNhbGxlZCBqdXN0IHdoZW4gbmV3Cj4+PiBwd20gc2V0dGluZ3MgYXJlIHdyaXR0ZW4g
-YW55d2F5Pwo+Pj4KPj4+IEFtIEkgbWlzc2luZyBzb21ldGhpbmc/CgpTb21lIGRldGFpbHMgYWJv
-dXQgdGhlIFBXTSBvbiBSb2NrY2hpcCBwbGF0Zm9ybXM6IHRoZSBwZXJpb2QgYW5kIGR1dHkKcmVn
-aXN0ZXJzIGhvbGQgdGhlIG51bWJlciBvZiBjeWNsZXMgb2YgdGhlIHdvcmtpbmcgY2xvY2ssIG5v
-dCBhbgphYnNvbHV0ZSB0aW1lLiBGb3IgZXhhbXBsZSwgd2l0aCBhIDEwMCBNSHogY2xvY2sgKHRo
-ZSBDUlUgc291cmNlKSwgYQp2YWx1ZSBvZiAxMDAwIGdpdmVzIDEwMCBrSHo7IGlmIHRoZSBzb3Vy
-Y2Ugd2VyZSBzd2l0Y2hlZCB0byB0aGUgMjQgTUh6Ck9TQywgdGhlIHNhbWUgMTAwMCB3b3VsZCBn
-aXZlIDI0IGtIei4gU28gc3dpdGNoaW5nIHRoZSBjbG9jayBzb3VyY2UKd2hpbGUgdGhlIFBXTSBp
-cyBydW5uaW5nIGNoYW5nZXMgdGhlIG91dHB1dCBmcmVxdWVuY3kgdW5leHBlY3RlZGx5LApldmVu
-IGlmIG5vIHJlZ2lzdGVyIGlzIHdyaXR0ZW4uCgpUaGF0IGlzIHdoeSB0aGUgc291cmNlIGhhcyB0
-byBiZSBzZWxlY3RlZCBvbmNlIGF0IGJvYXJkIGRlc2lnbiB0aW1lCmFuZCBpcyBub3QgYSBydW50
-aW1lIGRlY2lzaW9uOiB0aGUgZnJlcXVlbmN5IGEgY29uc3VtZXIgYXNrcyBmb3IgaXMKb25seSBz
-dGFibGUgYXMgbG9uZyBhcyB0aGUgd29ya2luZyBjbG9jayBzdGF5cyB0aGUgc2FtZS4KCj4+Cj4+
-IEkgYXNzdW1lIHRoZSBjYXNlIHdoZXJlIGxpbnV4IGlzIHRoZSBvbmUgdHVybmluZyBvbiB0aGUg
-cmVndWxhdG9yIG9uIGFuZAo+PiB0aGVuIHdhbnRzIGl0IHRvIHN0YXkgb24gZHVyaW5nIHN1c3Bl
-bmQsIHNvIG5lZWRzIHRvIHBpY2sgIXB3bSBvcgo+PiBzaW1pbGFyPwo+IAo+IHJpZ2h0IC4uLiBk
-aWRuJ3QgdGhpbmsgZW5vdWdoIGFib3V0IHN1c3BlbmQgLSB0aGF0IHBhcnRzIG9mIHRoZSBjbG9j
-ay10cmVlCj4gbWlnaHQgZ2V0IHR1cm5lZCBvZmYgLSBhbmQgb25seSB0aGUgaW5kaXZpZHVhbCBj
-bGsgaW5wdXRzIG1pZ2h0IGJlCj4gYXZhaWxhYmxlIHRoZW4uCj4gCj4gU28gSSBndWVzcyB0aGUg
-cHJvcGVydHkgaW4gdGhlIGJpbmRpbmcgaXMgZmluZSB0aGVuPwo+IAoKRXhhY3RseSBhcyBDb25v
-ciBhc3N1bWVkOiB0aGUgUFdNIGl0c2VsZiBjYW5ub3Qga25vdyB3aGV0aGVyIGl0IGhhcyB0bwpr
-ZWVwIHdvcmtpbmcgaW4gc2hhbGxvdyAoT1NDL1JDIHNvdXJjZSBhbGl2ZSkgb3IgZGVlcCAoUkMg
-c291cmNlIGFsaXZlKSAKc3VzcGVuZC4gVGhpcyByZWFsbHkgaGFzIHRvIGJlIGRlY2lkZWQgYXQg
-Ym9hcmQgaGFyZHdhcmUgZGVzaWduIHRpbWUuCgpCZXN0IHJlZ2FyZHMsCkRhbW9uCgoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAg
-bWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
+scl_cal_scale() and scl_cal_scale2() divide by (dst - 1) without
+validating dst, and shift a value that can be negative left without
+validating src.  Both helpers are fed userspace-controlled plane sizes.
+
+Divide by zero:
+
+ - scl_cal_scale2() is called unconditionally on the non-ext VOP path,
+   even when the plane is not scaled.  A plane with dst_w or dst_h == 1
+   therefore divides by zero, and a 1x1 plane (src == dst == 1) computes
+   0 / 0.
+
+ - On the ext path, scl_cal_scale() divides by zero when a plane is
+   scaled down to dst == 1.
+
+Negative left shift:
+
+ - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
+   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
+
+ - scl_cal_scale2() with src == 0 evaluates (0 - 1) << 12.  This can
+   happen on the chroma planes, where cbcr_src_w = src_w / hsub
+   becomes 0 if a YUV plane with a one-pixel-wide source and hsub == 2
+   reaches this code.
+
+Both shifts are undefined behaviour and the truncated result is a
+meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: it
+evaluates to 0.)
+
+Handle both sizes in the helpers:
+
+ - In scl_cal_scale2(), return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT when
+   src == dst.  This is the fixed-point 1.0 factor for this register, and
+   the original formula already produces exactly this value
+   ((n - 1) << 12) / (n - 1) for every src == dst >= 2.  The test must
+   come before the dst < 2 test so that a 1x1 plane stays 1:1.
+
+ - Saturate dst < 2 to 0xffff, the largest 16-bit factor, as
+   vop2_scale_factor() does.  This is a saturation value rather than a
+   real scale ratio: with a one-pixel destination the factor only
+   affects the position of a single sample.
+
+ - Return 0 for src < 2, as vop2_scale_factor() does, i.e. replicate the
+   single source sample.
+
+ - Do the shift on u32 and clamp the result to 16 bits.  The clamp is
+   defensive: with the current atomic-check scaling limits the result
+   stays below 0xffff.
+
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v2:
+ - add Fixes: tag for scl_cal_scale2() (Sashiko)
+ - also handle src < 2 (negative left shift) in both helpers
+ - do the shift in u32 and clamp the result to 16 bits
+ - comment on why the src == dst test must come first in scl_cal_scale2()
+ - v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
+
+Compile-tested only (allmodconfig, W=1, rockchip_drm_vop.o and
+rockchip_vop_reg.o rebuilt without new warnings).
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..679777f 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,12 +355,31 @@ enum vop_pol {
+ 
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
+-	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
++	u32 fac;
++
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ static inline uint16_t scl_cal_scale2(int src, int dst)
+ {
+-	return ((src - 1) << 12) / (dst - 1);
++	u32 fac;
++
++	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src - 1) << 12) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
+-- 
+2.53.0
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
