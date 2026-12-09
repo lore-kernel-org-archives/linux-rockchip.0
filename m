@@ -2,64 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE1B606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 03:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58D1606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 04:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fzJlrOVZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w0SB5rZ/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=msC5OLAw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:MIME-Version:
-	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dXcm7BxM4PCzaHDtPHYPU5eUz3rEEpxLYdtm8zSMpGA=; b=fzJlrOVZiZxNS9ctQIzeN23e/V
-	F5C9cLyZLYDaO0++OBntfLYAuBJwqTNYOAv6umec2o89rQ0Gd9iyV162czuZQf8iX+rOMyx5IygwU
-	tRn9wWLNY2SMHrxfQtSBxnoPftuE4WsRVxg9FhW46veoVFDtPQu650hjH7NuqjcNTfgtzgyQhJZsY
-	xR6x6x0Kj3JC2uz74g82bEjd4+Cj0nffZxXSy42PEDlpmh3WzIT/4mVfD/EuK1YMgDmmduiX6IIWD
-	D9dZ0xUpaRTFb+k6/8aOYwWWX4ILLJVv5MtSE1wo9APYcLghNv5Ni2n29Jez2mEPfs0Bv+DBPw35E
-	wByBJ5vA==;
+	bh=8YOFgM2MsPEikA6gZKwhYBYAy9kQ39kvXtIQzo0D+1Q=; b=w0SB5rZ/mxqgT6XIqFyENmzNcK
+	Vv/I53kmXNZwP85ZubmcNxvGzhuHneHJQBmfQpFFSPwXCe4x/YeavHVkk3IXifl34ORbwT8vrE/jr
+	0spSRpg1dyi6o62Jgot58wbRQEPZ8ibCCCjDIDhiPZregcUFPa0VO+4+wuz9lnaXYcmbhBAm6ybJh
+	r0yw+28nln9ELQojITgGwD7rOtXdevnxYzd622NEqFDLnHgv6hu3rQ87vbcttAOotLnOFsEf7qZzE
+	6mAei1iecpi8tF4StYhETsGk7rLc85vBKvmcT6araf88gy0lJjDgsWvuyCqshQ0kLm03W6cnbgMUw
+	WYvTGHXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8Uc-0000000AnTU-2uQR;
-	Wed, 09 Dec 2026 03:37:22 +0000
-Received: from mail-m128136.netease.com ([103.209.128.136])
+	id 1xb8xX-0000000Aovd-2nGx;
+	Wed, 09 Dec 2026 04:07:15 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8UW-0000000AnSv-2iDB;
-	Wed, 09 Dec 2026 03:37:18 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 703dc16e6;
-	Wed, 9 Dec 2026 11:37:11 +0800 (GMT+08:00)
-Message-ID: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
-Date: Wed, 9 Dec 2026 11:37:12 +0800
+	id 1xb8xQ-0000000AovH-3BWv
+	for linux-rockchip@lists.infradead.org;
+	Wed, 09 Dec 2026 04:07:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yI
+	8aahQ6ZAEBjX5k5Gx/jATjXzn94nCKEeKbzNcimhs=; b=msC5OLAwlxDaOdjBgt
+	yUNC4VZfLUfj8ve0qs52Y6nW2i1rqE7MKKt4Bw0dh6400byMmKHfUn5AucOcdUzo
+	1YscG+apZvUeEHTKnAl0sMjlKFHBgTVBzkQ35JqB6HzbnvOzQQFyDdeKr4zzFp0f
+	DtPtOqY2zuGaThw0MZkVWB9vo=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H5PT0xhrV_qdNg--.58374S2;
+	Wed, 09 Dec 2026 12:06:44 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>
+Cc: linux-rockchip@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v3] drm/rockchip: vop: avoid divide-by-zero and shift UB in scaler helpers
+Date: Wed,  9 Dec 2026 12:06:41 +0800
+Message-ID: <20261209040642.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261208-friction-crabbing-cd2dc56b2358@spud>
-X-HM-Tid: 0aa258e0687903a8kunm31a4f2fc5f3ab
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh4ZVkJLSkMdHh9KTklOTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=JFPo3hRtv9ZM1gb3EwsZufUijCPGLuq2KIOgoEYA8zF+ART2zEDRVS3qPH/KO2xqYA7aNyMTCxwxnlGNzJAJiUiJUI2DiDrD0BklZHbEEqVPv1y4e1B5DozAXY4F+3fkhXIEwDTrtcoGFbOqzACqvX63mIxUUdITeyABZsVw9gQ=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID: _____wD3H5PT0xhrV_qdNg--.58374S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GFyfXw4kCr4rAr13CrWUCFg_yoW7CryUp3
+	95CryYvrWDKF4Ivws7G3W3ZrW5Cwnakay7Krn3twnIvF4Fgr4vyr12g3yYvwsFvr129r43
+	trZ8t34UCF4jy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piwF4PUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RcLSWsY09cL9AAA3w
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_193717_286366_B245A139 
-X-CRM114-Status: GOOD (  22.03  )
+X-CRM114-CacheID: sfid-20261208_200709_326806_703EAF4C 
+X-CRM114-Status: GOOD (  15.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,121 +72,153 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
+scl_cal_scale() and scl_cal_scale2() compute fixed-point scale factors
+from userspace-controlled plane sizes without validating them.  Several
+degenerate sizes lead to undefined behaviour.
 
-On 12/9/2026 3:42 AM, Conor Dooley wrote:
-> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
-> 
->>>> +
->>>> +  interrupts:
->>>> +    maxItems: 1
->>>> +    description: Used by the individual functions to signal events.
->>>> +
->>>> +  "#address-cells":
->>>> +    const: 0
->>>> +
->>>> +  "#size-cells":
->>>> +    const: 0
->>>> +
->>>> +  pwm:
->>>> +    type: object
->>>> +    allOf:
->>>> +      - $ref: /schemas/pwm/pwm.yaml#
->>>> +    additionalProperties: false
->>>> +    description: PWM generation function.
->>>> +
->>>> +    properties:
->>>> +      compatible:
->>>> +        const: rockchip,rk3576-pwm-output
->>>> +
->>>> +      "#pwm-cells":
->>>> +        const: 3
->>>> +
->>>> +    required:
->>>> +      - compatible
->>>> +      - "#pwm-cells"
->>>
->>> Why is this not just part of the parent node?
->>> There's no conflict of resources, it looks like a convince to probe a
->>> driver rather than some actual property of the hardware.
->>>
->>>> +  capture:
->>>> +    type: object
->>>> +    additionalProperties: false
->>>> +    description: PWM capture function, exposed through the counter framework.
->>>> +
->>>> +    properties:
->>>> +      compatible:
->>>> +        const: rockchip,rk3576-pwm-capture
->>>> +
->>>> +    required:
->>>> +      - compatible
->>>
->>> Same here, no properties at all so this looks like it exists just to
->>> probe a driver conveniently.
->>>
->>> Why can't you drop the child nodes entirely and do your pwm v
->>> tach/counter decision based on whether or not there is a #pwm-cells
->>> property in the node?
->>
->> Agreed. Will follow your suggestion in v7.
->>
->> I think the boards can use /delete-property/ to make that choice, since
->> there are only two functions now.
->>
->> For the future: when we add more functions (say an A/B phase counter or
->> IR transmit), would a "rockchip,pwm-mode" property selecting the
->> function be acceptable, similar to "atmel,usart-mode" in
->> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
->> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
->> function driver based on the mode?
-> 
-> It's going to be hard to add this after the fact though, because what is
-> the default that no property represents? The current binding brings in
-> two modes - counter and PWM.
-> 
-> This kind of thing is why we like having bindings complete from their
-> addition, even if the drivers don't make use of the features.
-> 
-> A/B phase counter sounds more like a counter mode than a PWM mode. IR
-> transmit on the other hand does seem like a PWM-ish thing, but how does
-> it actually work? Seems like something that would require more
-> properties than just a mode in order to use properly, like a carrier
-> frequency or similar?
+Divide by zero:
 
-Let me list all PWMv4 IP functions, all mutually exclusive. This series
-only implements the first two:
+ - scl_cal_scale2() runs unconditionally on the non-ext VOP path, even
+   for an unscaled plane.  A plane clipped against the CRTC edge can
+   leave a one-pixel destination, so dst_w or dst_h is 1 and the helper
+   divides by (dst - 1).  A 1x1 plane (src == dst == 1) computes 0 / 0.
 
-1. PWM TX: standard PWM output
-2. Capture: measure pulse durations on input
-3. Frequency meter/Counter: measure input signal frequency or count
-input edges
-4. A/B phase counter: quadrature encoder, motor control
-5. IR TX: infrared transmit
-6. IR RX: infrared receive
+ - On the ext scaler path, scl_cal_scale() divides by zero for a plane
+   scaled down to dst == 1.  Both cases need DRM master, but clipping to
+   the screen edge is a normal operation for a compositor.
 
-#pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
-subsystem and are mutually exclusive with capture; a generic counter
-mode would still need extra properties to differentiate them. IR RX
-works with the standard `linux,rc-map-name`, while IR TX has no matching
-standard binding.
+Negative left shift:
 
-So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
-select the mode up front would be a better fit.
+ - scl_cal_scale() with src == 1 (a one-pixel source being scaled up)
+   evaluates (2 * 1 - 3) << (shift - 1), i.e. -1 << 15.
 
-Best regards,
-Damon
+ - src == 0 shifts a negative value left in both helpers.  A sub-pixel
+   source width gives src == 0 after the 16.16 conversion, and the chroma
+   width src_w / hsub is 0 when a YUV plane has src_w == 1 and hsub == 2.
+
+Both shifts are undefined behaviour and the truncated result is a
+meaningless scale factor.  (scl_cal_scale2() with src == 1 is fine: the
+original formula already evaluates to 0 there.)
+
+Handle the degenerate sizes explicitly:
+
+ - In scl_cal_scale2(), src == dst returns
+   1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT, the fixed-point 1.0 factor for
+   this register.  The original formula produces exactly this value for
+   every src == dst >= 2, so only the 1x1 case changes.  The test must
+   come before the dst < 2 test, or a 1x1 plane would be treated as an
+   overflow instead of a 1:1 scale.
+
+ - dst < 2 returns 0xffff, the largest 16-bit factor, matching
+   vop2_scale_factor().  This is a saturation value, not a real ratio:
+   with a one-pixel destination the factor only affects the position of
+   a single sample.  For dst == 0 the old formula wrapped (0xf000 for
+   src == 2); it now returns 0xffff.  Neither value is meaningful.
+
+ - src < 2 returns 0, which for src == 1 is what the original formula
+   already produced, i.e. every output pixel samples the single source
+   pixel.
+
+The arithmetic now uses u32 and the result is clamped to 0xffff.  For
+valid inputs the clamp changes nothing; it replaces the previous silent
+truncation and is defensive.
+
+The new 0xffff result also reaches vop2_post_config(), which shifts it:
+
+	val = scl_cal_scale2(vdisplay, vsize) << 16;
+
+uint16_t is promoted to int before the shift, so a factor with bit 15
+set shifts into the sign bit, which is undefined behaviour.  This was
+not reachable before: vsize is rounddown(vdisplay * 200 / 200, 2), so
+the quotient used to stay below 0x8000.  With the saturation above,
+vdisplay == 1 gives vsize == 0 and the helper returns 0xffff.  Cast the
+result to u32 before the shift.  The horizontal factor is OR-ed in
+without a shift and needs no cast.
+
+Fixes: 4c156c21c794 ("drm/rockchip: vop: support plane scale")
+Fixes: 1194fffbb102 ("drm/rockchip: vop: spilt scale regsters")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-257975@kernel.org/
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Cast the scl_cal_scale2() result to u32 before the << 16 in
+   vop2_post_config().  The new dst < 2 saturation can return 0xffff,
+   which a promoted signed int shifts into the sign bit (Sashiko).
+ - Clamp the factor to 16 bits and mention that it replaces silent
+   truncation.
+v2: https://lore.kernel.org/all/20261209032252.36-1-shxzhaosr@163.com/
+v1: https://lore.kernel.org/all/20261205022053.19-1-shxzhaosr@163.com/
+
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.h  | 23 +++++++++++++++++++++--
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c |  2 +-
+ 2 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+index f04c973..679777f 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+@@ -355,12 +355,31 @@ enum vop_pol {
+ 
+ static inline uint16_t scl_cal_scale(int src, int dst, int shift)
+ {
+-	return ((src * 2 - 3) << (shift - 1)) / (dst - 1);
++	u32 fac;
++
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src * 2 - 3) << (shift - 1)) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ static inline uint16_t scl_cal_scale2(int src, int dst)
+ {
+-	return ((src - 1) << 12) / (dst - 1);
++	u32 fac;
++
++	/* must precede the dst < 2 test: a 1x1 plane is a 1:1 scale */
++	if (src == dst)
++		return 1 << SCL_FT_DEFAULT_FIXPOINT_SHIFT;
++	if (dst < 2)
++		return 0xffff;
++	if (src < 2)
++		return 0;
++
++	fac = ((u32)(src - 1) << 12) / (dst - 1);
++	return fac > 0xffff ? 0xffff : fac;
+ }
+ 
+ #define GET_SCL_FT_BILI_DN(src, dst)	scl_cal_scale(src, dst, 12)
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index bfb3841..bf5e842 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -1718,7 +1718,7 @@ static void vop2_post_config(struct drm_crtc *crtc, bool force,
+ 	val = vact_st << 16;
+ 	val |= vact_end;
+ 	vop2_vp_write(vp, RK3568_VP_POST_DSP_VACT_INFO, val);
+-	val = scl_cal_scale2(vdisplay, vsize) << 16;
++	val = (u32)scl_cal_scale2(vdisplay, vsize) << 16;
+ 	val |= scl_cal_scale2(hdisplay, hsize);
+ 	vop2_vp_write(vp, RK3568_VP_POST_SCL_FACTOR_YRGB, val);
+ 
+-- 
+2.53.0
 
 
 _______________________________________________
