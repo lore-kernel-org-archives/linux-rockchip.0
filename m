@@ -2,70 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C55606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 07:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9945D606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 07:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Okp1g9hV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nUf3xBAC;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0sN4zR6yH/s7yWYuJaNp/XakWK0NYA83/kgOw8g++uY=; b=Okp1g9hVd225W+0JO5wLamjOhj
-	3UTOJFpp8cdwOvsAM2SRLy2PKG5kvO0Tvt8xSQ6P7IJTTQhj172DacBRVtmqzwIaJe18Vu8PR+jGu
-	JuZXmTr5OvYFsGG6CbLyQRsrkV8zQqP2fxPsHAilqsVDgZaA0OCv+f+r9pMakDFs2lPziVJIgv5Mz
-	8yU7BNlwvmynJJ/JIYGYvOw6MEC+11NCOziDkF5Krb/lZfnPIco8wfgHlOKs6pmAACZAeFhBVT0A8
-	/jW40AgR6DH0YCSWSp9DQWDDEAsjZnDAmnH/W7+995idVf54h7ekU6OTVqEwNjFdOdXhPObHTMkW7
-	GzJ8O2GA==;
+	bh=T0XrWZ4Ap3r+VlfFABSnpPouTfeUoaJIPwi3Rjonj08=; b=nUf3xBAC8yTppMbYxfYkR36ket
+	y0d2cW/hsuIqkG0DE6ibd1UvGsDtrTBymeVYUcceSICAfRrD5RebaA1yosxfoMJcQNtKWXf/lYTm+
+	NcQcoaYiljUnJDbJ6jnGq/D4Ev/IWCs3ZYtBhQhH0E6IcAkrOb0aeAGq5KVczPbWjpw8OLH/DitcY
+	n6B3Czy2LsVciQO/zufjuAknYOgN41EeY877D5a/OivC7O2KNIh0hWQS7d4BiC3gVNcdRpZKjG9HE
+	JPU5x3rCtuoWqQexqL0+l4IaXSx425ig+qCHpNpOG9jOKLYAX8QUHKCIe3/hjlCIo2wRVcds1OQiG
+	PGvU1HBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCHF-0000000B7Hm-3X3N;
-	Wed, 09 Dec 2026 07:39:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbCTY-0000000B9HM-1zRx;
+	Wed, 09 Dec 2026 07:52:32 +0000
+Received: from carlos8.mail.rambler.ru ([81.19.78.119])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCGQ-0000000B752-11fC;
-	Wed, 09 Dec 2026 07:38:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 72D28601E1;
-	Wed,  9 Dec 2026 07:38:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238A81F00936;
-	Wed,  9 Dec 2026 07:38:47 +0000 (UTC)
+	id 1xbCTT-0000000B9F9-3LCj
+	for linux-rockchip@lists.infradead.org;
+	Wed, 09 Dec 2026 07:52:31 +0000
+Received: from localhost (localhost [127.0.0.1])
+	(Authenticated sender: minimumlaw@rambler.ru)
+	by carlos8.mail.rambler.ru (Postfix) with ESMTPA id A90C331C9966;
+	Wed,  9 Dec 2026 10:52:20 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
+	t=1796802740; bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
+	h=From:To:Cc:Subject:Date;
+	b=FkJ19YC5wpVEky3WqRPz1nS/8hpOAgbYhp4yZzjErZlA41ePEJ5ltWyU5ExODvBHs
+	 KTDNcJB3Bp7CUT7FYVRoLdYrZswMQneMeKLc5ie7MsIty951pZUKR8YtYJtqS3KCxz
+	 OHj3k3L/1gLJ2NTMpaFAElM47eI1VQv0RQzQVM3Q=
+From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Subject: [PATCH 0/2] media: rockchip: rkcif: fix MIPI stream stop deadlock and RAW8 16-bit width
+Date: Wed,  9 Dec 2026 10:52:08 +0300
+Message-ID: <20261209075211.77450-1-minimumlaw@rambler.ru>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt
- before unmasking it
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Niklas Cassel <cassel@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Heiko Stuebner <heiko@sntech.de>, 
- Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, James Le Cuirot <chewi@gentoo.org>, 
- stable@vger.kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
-References: <20261123121217.1107902-2-cassel@kernel.org>
-Date: Wed, 09 Dec 2026 13:08:39 +0530
-Message-Id: <179680191957.82809.8414332996685211269.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1516;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=XkNoeW1ZEkx0xSmLZh+y5zfUVrVkstquVO7Ac4LlNDE=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGQWCPpBG4ju3RRCnp+PTKS+XMGXD/AOEAFaEo
- QpF4r8iFl6JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxkFggAKCRBVnxHm/pHO
- 9U/vB/9U95sggmUrkAX60hr6aRKltumgVDKMvFb6M6eSmNA0KdJQdTjE0kY3bhj4grjX7ZplSiW
- e0LAeDxPwcaa9KOPopYb6Vo1IGT+1gz/ZAymI+nHGD9v5CefsI/9a62ncDct+/eP/GKKxxCupbW
- bo2WH1jK1O/Bj5YcpKvYLW96OgwbIpy/rutrH6Qtqb5XT9U/3yd7JDRi8tOPIg2JHglVY7g6aH7
- kG6BtBfPLTZ7GhvuuSd4NczjaDAJe5MVpCmEAeffygqKpDOuCn//zkjsMMsY07BENogFSiEM6+8
- WaAArcwbxDwv89U73P7b4DQlFzxhP8aaCIreqHU8NqJ8dmTE
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Spam: yes
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_235229_440934_FF294A16 
+X-CRM114-Status: UNSURE (   6.68  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,43 +72,40 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
-> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> the RK3568 TRM "is asserted after power-on reset until first link up".
-> The bit is thus already pending when the driver unmasks the interrupt
-> after resetting the controller, both in probe and in .reset_root_port(),
-> so the interrupt fires as soon as it is unmasked, even though the link
-> is up. Since each recovery resets the controller again, this results in
-> an endless loop, as seen on a Quartz64 Model B (RK3566):
-> 
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
->   pcieport 0000:00:00.0: Root Port has been reset
->   pcieport 0000:00:00.0: AER: device recovery successful
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> 
-> Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> only unmask it once the link is back up, like in probe. Also keep the
-> interrupt masked while .reset_root_port() resets the controller, so the
-> link down caused by the reset itself is not reported.
-> 
-> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> Reported-by: James Le Cuirot <chewi@gentoo.org>
-> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+This short series fixes two issues found when capturing packed YUV422
+(UYVY) video over MIPI CSI-2 on RK3568 (using dw-mipi-csi2rx and an
+ADV7280-M decoder):
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+1. Remove an unused v4l2_subdev_lock_and_get_active_state() call in
+   rkcif_mipi_stop_streaming(). Since rkcif_mipi_stop_streaming() is
+   invoked directly from the hard IRQ handler rkcif_mipi_isr(), taking
+   a mutex there causes a deadlock on stream stop.
 
-- Mani
+2. Scale the capture crop width in RKCIF_MIPI_CTRL1 by (depth / 8) for
+   RKCIF_MIPI_TYPE_RAW8 formats. Packed YUV422 formats use RAW8 mode
+   where VICAP counts line width in bytes rather than pixels, which
+   previously truncated the right half of every captured line.
 
+Tested on an RK3568 board at 720x576p50 (UYVY).
 
+Alex A. Mihaylov (2):
+  media: rockchip: rkcif: remove unused subdev state lock in
+    rkcif_mipi_stop_streaming()
+  media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
+
+ .../media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+--
+2.56.1
 
 _______________________________________________
 Linux-rockchip mailing list
