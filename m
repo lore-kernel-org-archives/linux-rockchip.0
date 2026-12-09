@@ -2,67 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9051E606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 09:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA55606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 10:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pc7dvI1S;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=lapLT1H6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3iPCEYvi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OZfCNXQB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mFhepcxl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4BnQ+Wuqmf11Gl4MfLTwsboBtFHalWiMtrQdLuYlN3k=; b=pc7dvI1Scg/dsg/0YaINvizqPg
-	kZ2JPhI/MbggyZALQm5537SJ3VSZ4F0zk7AUHc3ctwUXNpe0W4avsOontb+sfIJTqao6M3+qyCO6Y
-	aYGup7quqPcs0317ZDk0ixVsETHP3GMMtcgczOHzfPPdqIRvZCX96tesar94fTfGbc9XhcNRoiaGD
-	pzwj2nKUyPLZc9h+2vnI/4bbps9DcPYCsiubNbt1fUyrWeGCVhhPr8dJPr2Y4AGxfmLecLYbpaQOA
-	BCen6aD522+Zhg9AyxtAuZ35b7GdAQL8dS3LLilJEN8zIFlVmcWWp70HuQ8QgTWY0T2FC9rdUKfTY
-	1ReGWGVA==;
+	bh=dWmZicca4cFpUjizF/kKVH5eICx8wcTMtiJWfvAJu9w=; b=3iPCEYvi3bKaFS8g9YzDOEc09U
+	jKngjnGWwj6ZyYkk71Rd9xLP15jNs8XOhsJDw7OGOeJrIFH3cWaKsCcp/wFIyKESE/V4w08IfUYqF
+	m8/0eCxGNEYaDiUVY2IM1YavMxT3sIEPjkWziDZ3HMcEvf8LVKs2bfUyz9oJq+PL0/0bPjCmJhqKg
+	QM5QKW6Luxq+vC5OJ8UV/+y+95odMhzHo10uUddvu41dJiOXsGGwBCCro0fx2s14IdPaPOkJJe9ok
+	AIzloDBmTE85/dJV7ChpLHcSvsYKDfIFunhICavGjFpZ4nErGUpbbDEexxzh6i81xt7AS31Z19J3o
+	bc1UyPOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEDN-0000000BRNd-3dIa;
-	Wed, 09 Dec 2026 09:43:57 +0000
-Received: from carlos101.mail.rambler.ru ([81.19.78.4])
+	id 1xbEbV-0000000BVZg-1XbF;
+	Wed, 09 Dec 2026 10:08:53 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbECz-0000000BRK7-2JSb
+	id 1xbEan-0000000BVPd-3vLc
+	for linux-rockchip@bombadil.infradead.org;
+	Wed, 09 Dec 2026 10:08:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=btIE9EzhlZjiD2+0tDsgCBr22o/yUGq5fnCS8ucvfxk=; b=OZfCNXQBhPaC53q5CH3JzUe4hp
+	p6bb9oPu5g2eCMJ9fi9ChsWLARmGbBdvBkxRU690nJ969Om9I0GmeKqQ0uLw/hlAUw0RAckFN5MUc
+	1YMI/p57S1YaSw2VcQF/FCsd0vk2HestwIY4lFbwn3KmJfV8VKN1N+kAXYQ95zhuODOvVDekK++ZZ
+	5xPzKVS9AuK5tyfV0EVnR2wTFHBjb/o073UxJ4taDz9e3S05kPw5hywUZg6+x2bOJKFnf6d80GG4S
+	UhUvPhtQJxTzioYQBAX78Be/aRF45mUIQWi3tBQuoPxwnoTLSt2Zn8VLMAkimH0d2yG6I1l+wICfU
+	GvHleLkA==;
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbEai-00000000aN1-30cN
 	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 09:43:56 +0000
-Received: from localhost (localhost [127.0.0.1])
-	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos101.mail.rambler.ru (Postfix) with ESMTPA id 0C424120794F;
-	Wed,  9 Dec 2026 12:43:29 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1796809409; bh=Hc/7oOJMH8erhctQ9YBNqUxm8Mqz21nk5UHTixhZ+e0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lapLT1H6GqX4dVAU8Q4UHfzrFlfTRF6iQlWSX70enc9UiBpxk/JiC9T2kvTQSmG8N
-	 tiasN9eVJN3rLgg26lW+2Uid5ZjcY8pUvYaYIUhiLiiKHIOypQjbzRF0/5qg5fvg7q
-	 3yPc6JHte2rZHFNPxoWLuzcZ+DHIQYqLU+lJxMJU=
-Message-ID: <72ed4979-2f8a-41f6-846d-496a6f577ed2@rambler.ru>
-Date: Wed, 9 Dec 2026 12:43:27 +0300
+	Wed, 09 Dec 2026 10:08:06 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1077321f8f.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 02:08:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796810882; x=1797415682; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=btIE9EzhlZjiD2+0tDsgCBr22o/yUGq5fnCS8ucvfxk=;
+        b=mFhepcxlQUiGy7zPtXT7i20n+MD6gP1CBA0NfsvAnTbWeSNxtmvbdyfSyd8L+Jerit
+         LKWQwNq0HMIEBePk1pNya0ym7gCQ2LbV2lS6yfBw5XazaXirzJNHoHJlUYe3MZHZWv2W
+         pPemC4s7CEJJepvEcaOOuoLrK/i4OBlju/7ncNvGercuLXdHB5Bolio9eixbmDEvXrnd
+         PI74dHq10DLO3kJoDOW8GEVajfyt6nKEEq3A8C5rCl7T1c/Zl9hD6c4dR2AmPhctNdRz
+         biZQ/HGVkaJ+HcLool/9g1fVDdtmxtAfK695FCToU3t4L92xvqZhZKdSH2oQ+UjSTizm
+         w/zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810882; x=1797415682;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=btIE9EzhlZjiD2+0tDsgCBr22o/yUGq5fnCS8ucvfxk=;
+        b=r3VHy15fs5BR/raEBctiXFiwyeYjBBGceHtUiwYLn9L1jB7Yxmjq7gBirMjI7tgujs
+         LC6KiakipWp330ASOZOYAayQEHyaPvwtna44cJ3dunhwBv+TpjU8uAJcTbLLfzTPM3ud
+         JnjSRrftQGsFCGc/651Eud/bS1PFocprD3VtA2koJUnABtUFIhtwwdd0Rxzf7sGqlfrs
+         OyiWl23SxJuvh6mvInGJJ5Hpd2pcG/uB+hhQ5huOETQwx+4cIDfth9GgMOMhEFr7KJs4
+         W7uzFaoYJxR3HCxpiaOIy97dEJfqJ/7fxu7xmS9rNiovjvcbBD5Px1FEH7USM9/RlBe7
+         zWGA==
+X-Forwarded-Encrypted: i=1; AL+hErGlGFu3ujJU9MHEzDWHxem5RX+tnziHJtNXVFmjJRjbz17vsP8cMiL18XrM8INlDyeUw+HhaYkf/KnOpUW18Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uH3RKPiMbdfXTNanu94ok+2s2wc5DRLP93EYPFjDn6i6LpLX9ga
+	lMM6Den3Fo6WqO1US4T/hSW91S3ROZqWYFzvSDSGMwGpsttvavUFBnCPZ4Y4o1kI2l0=
+X-Gm-Gg: AZFdTZfhQ1Y58c/R89924qgon8KGQLxi6iCmtaXNhrJm1h6TzkWUi5lwex55NQdAXJA
+	3PcAXQxPXrh3NPO7aGsamJVtsR2ZKPXHYWbnQA/4hyjB4LJCnzDNpVMlCWtJoYsMUwFgAZ6KR/k
+	kHjFXJZCbvo7EfjepZzqUj7prNLdc3ZWop47o1Z+3xoeRg4+E0f4mtgh87Gq7ep8ymozZrb2SGm
+	urAU9LG0X1b/VOEJIU3i0HQJJ111JiJUvFmXasSmmaOTZyuanOvKK5Jx1MtDLAa3Z9okd2Dudqt
+	DvwsNvBlFW0/0j4EOLq60PZKzS1zTFRxvLTeSYCoU269LD8dX08462UEr4RWQy9PC3SN2XBix2R
+	LeJJp2OhO/tULkeXO+I2VDUbXnNFti4djiAaP10GS3F673hySbz1iKReYzq9EnnQ+4CCgHMBhH/
+	UltLAD29Od8ZUfEMV7rL8hzGFAvS+Dc0n+lB0rEBe5T3bhMWCCRg0Dsr1eK5rFwR0DfBtHxUxud
+	JbAZB6863/+jXeooQmRuxgR/i/FrGatvTDTvVRh0HGE0NLN3ceVREufWANXlqihmKgkkK2dGXaz
+	shKfjL0GP7FANNZTPm2+4hG9pYP6+WxwAFMX2zjTQ9FZtapkkv9gzl5bxfA6nPmOOxokGOYIDLf
+	iI91XIXanN0vXDt5MshdfsSyByTv0qw1CJK3L
+X-Received: by 2002:a05:6000:4310:b0:4d0:3569:698e with SMTP id ffacd0b85a97d-4e04622ee80mr3892853f8f.7.1796810882456;
+        Wed, 09 Dec 2026 02:08:02 -0800 (PST)
+Received: from localhost (p200300f65f125a08a4473fdbf8a76269.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:a447:3fdb:f8a7:6269])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e027be5a54sm5423872f8f.11.2026.12.09.02.08.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:08:01 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:07:59 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Ajay Neeli <ajay.neeli@amd.com>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
+	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
+	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
+	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
+	Jochen Friedrich <jochen@scram.de>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>, 
+	Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, Stefan Roese <sr@denx.de>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
+	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+Message-ID: <axkmC28zw2eCITcj@monoceros>
+References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+ <179673403185.1250497.15124791351020476700.b4-review@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] media: rockchip: rkcif: remove unused subdev state
- lock in rkcif_mipi_stop_streaming()
-To: Michael Riesch <michael.riesch@collabora.com>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261209075211.77450-1-minimumlaw@rambler.ru>
- <20261209075211.77450-2-minimumlaw@rambler.ru>
- <840b5ec3-e4f3-48fe-9bd6-12e9d3a00bc7@collabora.com>
-Content-Language: en-US
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-In-Reply-To: <840b5ec3-e4f3-48fe-9bd6-12e9d3a00bc7@collabora.com>
-X-Spam: yes
+In-Reply-To: <179673403185.1250497.15124791351020476700.b4-review@b4>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_014354_555378_4A1BA22D 
-X-CRM114-Status: UNSURE (   5.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_100805_223568_5ED258F6 
+X-CRM114-Status: GOOD (  16.54  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,40 +146,89 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============7725687539611188326=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
 
-Thank you for pointing me to Daniel's series and for looking into the
-YUV422 issue as well!
-
-I hit both issues while testing MIPI CSI-2 capture on an RK3568 board
-running stable 7.3.8 (where Daniel's spinlock fix has not landed yet).
-Guarding the shared interrupt registers with a per-interface spinlock in
-Daniel's patch [0] is indeed the proper solution, and it resolves the
-deadlock on my hardware as well (so please drop my patch 1/2).
-
-Regarding patch 2/2, I will gladly test your YUV422 fix on my RK3568
-board and report back as soon as you post it.
-
-Best regards,
-Alex
-
-[0] 
-https://lore.kernel.org/linux-media/744eeec346f96d580a9215c657951f5a737e734e.1793702189.git.daniel@makrotopia.org/
+--===============7725687539611188326==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sf6oh6uusqbf3gh7"
+Content-Disposition: inline
 
 
+--sf6oh6uusqbf3gh7
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
+ the drivers
+MIME-Version: 1.0
+
+Hello Thomas,
+
+On Tue, Dec 08, 2026 at 01:47:11PM +0100, Thomas Richard (congatec GmbH) wr=
+ote:
+> > [stripped 6 lines of commit log]
+> >
+> > [stripped 99 lines of patch content that is irrelevant to this mail]
+> > diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgb=
+c.c
+> > index 164be9b99eb3..5f599637275d 100644
+> > --- a/drivers/i2c/busses/i2c-cgbc.c
+> > +++ b/drivers/i2c/busses/i2c-cgbc.c
+> > [stripped 52 lines of changes to i2c-cgbc.c]
+> > [stripped another 749 lines of irrelevant patch content
+>=20
+> Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com> =
+# i2c-cgbc.c
+
+It's not helpful to keep the complete patch (touching 24 files) just to
+add a R-b line for a single file not even near the reviewed file. Please
+strip your replies in the future, that saves precious internet bits and
+(more importantly) allows all the readers of your reply to quick get
+your intention without scrolling through over 800 lines to find your new
+content.
+
+If you want keep the diff for i2c-cgbc.c that's fine for me, but the parts
+that you don't refer to should definitively get dropped on reply.
+
+Thanks
+Uwe
+
+--sf6oh6uusqbf3gh7
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZKHwACgkQj4D7WH0S
+/k6wSwf/aTVdlNSpxIE4PvB7QCqYtabuM9CWen3AgJg/L6hlyRYzmx3k/sMvDMDW
+OQkQu7kXOOuWlZ2JabZ6El0lS8kv39xoBEMWU8MedhHtxOjen2iNWvGwMwdRffOh
+2BGyJXvAimDHxgya6RaKn0aY39ktpwJ3is5JnbnpD43BxKtaFkxu+Z5bpv/Z9XvH
+bqbK2CnmtNOTXvTep8Poszrw61A4Zzp1kfGKaqimr9VYqd1qlRDqgb40yX6hhNwt
+FR5TADfO3QbF3VFPPd/EveYQMyiYrTV4dPmrf1vyT29McKC4XocrGuQxOi+Ocj9t
+v6G4tPE+RfHDhn5Peldm+Uys15SyNQ==
+=uOCk
+-----END PGP SIGNATURE-----
+
+--sf6oh6uusqbf3gh7--
+
+
+--===============7725687539611188326==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============7725687539611188326==--
+
