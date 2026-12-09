@@ -2,73 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FDF60A382C
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 16:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DD0606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 16:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4soVhDPn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BsZLHCy9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2PFf9yO0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysh/g7lR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mj8ofQPF+VmkfqNEriJSfAub8RnkFPG/eN/asFe4vPM=; b=4soVhDPnPDEYCvkdUwkVLjLF3s
-	A2EH2hMwC3/iZnEmlhfpBylPAh+BiTd0qDPAyczYfYRJbyNK4wS/ETwvTsWFBiG9EAlnY/YC0IpKZ
-	+hfW0cY6HJ1SfLEUAIP0gtfhFQPnNM4qIDw9fGgDtlPK7mo0DUZreJTh5t2rKBtZwwlkksPOulRWW
-	XucWhqT+pOMtr1e9nrFTgjYtdT/fdNjEIbsssW4o1ml16CwmEkGktxkGcJqxhUriA/2x1HjQ3xHnI
-	oSRzE2XdGOxBB0x03x88mE0W8PisLZaUKnkh2TVcqQwkaKiBQY0D59hdxjnvjSp45scPB8nnJBeOF
-	k2+V2tGA==;
+	bh=+rId2VNBKvLlCiLpVTR0P+UHqUkuW+1MM116/rSMHhg=; b=2PFf9yO0kr/kbsH4pwIXuC7nie
+	oOk4nujWRDVu/UuckGt4EP9DH9sIJpqM8g5iVparRNVosMWalQsvW/1E0S/2HJWKCtyxtT0iyJbq4
+	eTV386mME5+HPKXa19P0+HUDyYikiliDwajRIQk6U+0csOByjs1ptPMJBNUjmh05m401e52O0jkf1
+	ox0Iw2qcSeeNIKBLuBseChnk+13ss8OXAAfFlilPbKa4zjMiTNPWLmDDSDMUNlUX3wB8jeR3XsJEE
+	Ki/J2X2rSmXCxjesKK7FT9Lgf3JfnppbUrgFPXluCmpN+Yt8CxgDmcOyE2QR2y/g7rtD6wx7tqHw3
+	TLHkXt2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKsF-0000000CizW-1q1f;
-	Wed, 09 Dec 2026 16:50:35 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xbKwc-0000000ClHT-1DFx;
+	Wed, 09 Dec 2026 16:55:06 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKs6-0000000Cipp-43zr;
-	Wed, 09 Dec 2026 16:50:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796835025;
-	bh=S+oDMfIek1j3lrPf/ABNyFfP3xeQFihmprw6LQNGxR8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=BsZLHCy9KPQD6doXsl1Ms2t76WzD0o/gi/oijht6NnzarduEelHocfwmPt75ZpYuy
-	 xekWW/DloEw6NSmk2jvI8wK0w5kip5uqi6dakCIdfahukOgHAscP7bmPXLN7bBfXBN
-	 GdVhKhufpnPhW68sSEaZyMYgzEX87vUt6gvnckEUVIT0ON1WNGtsZs/KYI5I4QvLEm
-	 o9eJl/pqjypg4ETTE3OXsC0JHFL0Nhlwz9w3i4LUbVl3KGFXe+q3ZJUSS3NeYmmeLQ
-	 HHxJVRm2YaUdYrfkBar4EIzrFRhDqJYRLRs0vdtRyuIOwLYzPCkKbqTeZ9OiSBW4tB
-	 yQJna1XOtDlLg==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8C9D317E021E;
-	Wed, 09 Dec 2026 17:50:23 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Wed, 09 Dec 2026 11:50:16 -0500
-Subject: [PATCH v7 5/6] media: hantro: Add per-context fdinfo usage metrics
+	id 1xbKwb-0000000ClFk-0jKU;
+	Wed, 09 Dec 2026 16:55:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E8A6140914;
+	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054361F00936;
+	Wed,  9 Dec 2026 16:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835304;
+	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ysh/g7lROfWMNnIq9PSDjbtXAhwbaDst+TO5Pa9BFoTULbnK185IoQOLVjzVmtYSU
+	 XAcz0YO1w8VcrEY1FTn3YYP/EWbDrfVkO5Z3q3u61VbOCYIQHTJK8UWsPoiZYADRhy
+	 syq/oeUiQ71Us3R0fmO3ivbwV6h+V7Wm5M4ZiMFLBTwJUT96/G3dsvuwUCr+3e9vyp
+	 nEiKsdvZMM2C5ryi5Grn5tTy5rnaLKYSb4iVkh8/MpsOIAMGWQL1biYnpJXE0a7R+R
+	 0rCld8RztAFTAef3I8rHjYHvbemSbDDwanXPYAf2kvl1tmm6LR3sIPL17YrDo8yRD0
+	 y6GFJomCkLcwQ==
+Date: Wed, 9 Dec 2026 17:54:59 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axmH4_PRhFT0Pdr1@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <179680191957.82809.8414332996685211269.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261209-v4l2-add-fdinfo-v7-5-ae4a290985b7@collabora.com>
-References: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
-In-Reply-To: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, kernel@collabora.com, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, 
- Christopher Healy <healych@amazon.com>
-X-Mailer: b4 0.15.2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_085027_276233_DDA28895 
-X-CRM114-Status: GOOD (  21.81  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <179680191957.82809.8414332996685211269.b4-reply@b4>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,259 +78,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Healy <healych@amazon.com>
+On Wed, Dec 09, 2026 at 01:08:39PM +0530, Manivannan Sadhasivam wrote:
+> On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
+> > PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
+> > the RK3568 TRM "is asserted after power-on reset until first link up".
+> > The bit is thus already pending when the driver unmasks the interrupt
+> > after resetting the controller, both in probe and in .reset_root_port(),
+> > so the interrupt fires as soon as it is unmasked, even though the link
+> > is up. Since each recovery resets the controller again, this results in
+> > an endless loop, as seen on a Quartz64 Model B (RK3566):
+> > 
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> >   pcieport 0000:00:00.0: Root Port has been reset
+> >   pcieport 0000:00:00.0: AER: device recovery successful
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> > 
+> > Clear the bit before unmasking the interrupt, and in .reset_root_port()
+> > only unmask it once the link is back up, like in probe. Also keep the
+> > interrupt masked while .reset_root_port() resets the controller, so the
+> > link down caused by the reset itself is not reported.
+> > 
+> > Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
+> > Reported-by: James Le Cuirot <chewi@gentoo.org>
+> > Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> 
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Add hardware utilization metrics to the Hantro VPU stateless codec
-driver, exposed via v4l2_metrics.
+Since this is a recent bug, it would be nice if this patch could be picked
+up during this release (7.4).
 
-Enable metrics with v4l2_fh_metrics_init() when opening a context,
-reporting a single core of the stateless decoder or encoder type.
 
-Each time a job completes, update the v4l2_metrics instance with the
-time it took in ns, for all Hantro decoders and encoders. Cycle count
-metrics are only implemented for the VPU981, which reports the number
-of cycles the hardware spent on each job.
-
-This enables userspace monitoring tools to compute per-process decoder
-and encoder utilization. The current and max frequency keys report the
-same value today since the driver lacks devfreq support, but will
-diverge once DVFS is added, allowing userspace to approximate true
-capacity utilization without any fdinfo code changes.
-
-Signed-off-by: Christopher Healy <healych@amazon.com>
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
----
- drivers/media/platform/verisilicon/hantro.h        |  7 ++++
- drivers/media/platform/verisilicon/hantro_drv.c    | 45 +++++++++++++++++++++-
- drivers/media/platform/verisilicon/hantro_hw.h     |  2 +
- .../platform/verisilicon/rockchip_vpu981_regs.h    |  1 +
- .../media/platform/verisilicon/rockchip_vpu_hw.c   |  8 +++-
- 5 files changed, 59 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 0353de154a1e..faffcd780d89 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -16,6 +16,7 @@
- #include <linux/videodev2.h>
- #include <linux/wait.h>
- #include <linux/clk.h>
-+#include <linux/ktime.h>
- #include <linux/reset.h>
- 
- #include <media/v4l2-ctrls.h>
-@@ -72,6 +73,7 @@ struct hantro_irq {
-  * @num_irqs:			number of irqs in the array
-  * @clk_names:			array of clock names
-  * @num_clocks:			number of clocks in the array
-+ * @enc_clk_idx:		index in @clk_names of the encoder core clock
-  * @reg_names:			array of register range names
-  * @num_regs:			number of register range names in the array
-  * @double_buffer:		core needs double buffering
-@@ -97,6 +99,7 @@ struct hantro_variant {
- 	int num_irqs;
- 	const char * const *clk_names;
- 	int num_clocks;
-+	unsigned int enc_clk_idx;
- 	const char * const *reg_names;
- 	int num_regs;
- 	unsigned int double_buffer : 1;
-@@ -236,6 +239,8 @@ struct hantro_dev {
-  * @bit_depth:		Bit depth of current frame
-  * @need_postproc:	Set to true if the bitstream features require to
-  *			use the post-processor.
-+ * @start_time:		The time at which the hardware started processing the
-+ *			running job.
-  *
-  * @codec_ops:		Set of operations related to codec mode.
-  * @postproc:		Post-processing context.
-@@ -268,6 +273,8 @@ struct hantro_ctx {
- 	struct hantro_postproc_ctx postproc;
- 	bool need_postproc;
- 
-+	ktime_t start_time;
-+
- 	/* Specific for particular codec modes. */
- 	union {
- 		struct hantro_h264_dec_hw_ctx h264_dec;
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index 3734ea701145..652a7c1dddba 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -21,6 +21,7 @@
- #include <linux/videodev2.h>
- #include <linux/workqueue.h>
- #include <media/v4l2-event.h>
-+#include <media/v4l2-metrics.h>
- #include <media/v4l2-mem2mem.h>
- #include <media/videobuf2-core.h>
- #include <media/videobuf2-vmalloc.h>
-@@ -94,8 +95,15 @@ static void hantro_job_finish(struct hantro_ctx *ctx,
- 	hantro_job_finish_no_pm(ctx, result);
- }
- 
--void hantro_irq_done(struct hantro_dev *vpu,
--		     enum vb2_buffer_state result)
-+static void hantro_update_hw_time(struct hantro_ctx *ctx)
-+{
-+	v4l2_metrics_update_hw_time(&ctx->fh.metrics,
-+				    ktime_to_ns(ktime_sub(ktime_get(), ctx->start_time)),
-+				    0);
-+}
-+
-+void hantro_irq_done_cycles(struct hantro_dev *vpu,
-+			    enum vb2_buffer_state result, u32 cycles)
- {
- 	struct hantro_ctx *ctx =
- 		v4l2_m2m_get_curr_priv(vpu->m2m_dev);
-@@ -106,12 +114,22 @@ void hantro_irq_done(struct hantro_dev *vpu,
- 	 * and will take care of finishing the job.
- 	 */
- 	if (cancel_delayed_work(&vpu->watchdog_work)) {
-+		hantro_update_hw_time(ctx);
-+		if (cycles)
-+			v4l2_metrics_update_hw_cycles(&ctx->fh.metrics,
-+						      cycles, 0);
- 		if (result == VB2_BUF_STATE_DONE && ctx->codec_ops->done)
- 			ctx->codec_ops->done(ctx);
- 		hantro_job_finish(ctx, result);
- 	}
- }
- 
-+void hantro_irq_done(struct hantro_dev *vpu,
-+		     enum vb2_buffer_state result)
-+{
-+	hantro_irq_done_cycles(vpu, result, 0);
-+}
-+
- void hantro_watchdog(struct work_struct *work)
- {
- 	struct hantro_dev *vpu;
-@@ -121,6 +139,7 @@ void hantro_watchdog(struct work_struct *work)
- 			   struct hantro_dev, watchdog_work);
- 	ctx = v4l2_m2m_get_curr_priv(vpu->m2m_dev);
- 	if (ctx) {
-+		hantro_update_hw_time(ctx);
- 		vpu_err("frame processing timed out!\n");
- 		if (ctx->codec_ops->reset)
- 			ctx->codec_ops->reset(ctx);
-@@ -162,6 +181,9 @@ void hantro_end_prepare_run(struct hantro_ctx *ctx)
- 	/* Kick the watchdog. */
- 	schedule_delayed_work(&ctx->dev->watchdog_work,
- 			      msecs_to_jiffies(2000));
-+
-+	/* The caller starts the hardware right after this. */
-+	ctx->start_time = ktime_get();
- }
- 
- static void device_run(void *priv)
-@@ -657,6 +679,13 @@ static int hantro_open(struct file *filp)
- 	v4l2_fh_init(&ctx->fh, vdev);
- 	v4l2_fh_add(&ctx->fh, filp);
- 
-+	ret = v4l2_fh_metrics_init(&ctx->fh,
-+				   ctx->is_encoder ? V4L2_DRIVER_TYPE_STATELESS_ENCODER
-+						   : V4L2_DRIVER_TYPE_STATELESS_DECODER,
-+				   1);
-+	if (ret)
-+		goto err_fh_free;
-+
- 	hantro_reset_fmts(ctx);
- 
- 	ret = hantro_ctrls_setup(vpu, ctx, allowed_codecs);
-@@ -693,10 +722,22 @@ static int hantro_release(struct file *filp)
- 	return 0;
- }
- 
-+static void hantro_show_fdinfo(struct seq_file *m, struct file *f)
-+{
-+	struct hantro_ctx *ctx = file_to_ctx(f);
-+	struct hantro_dev *vpu = ctx->dev;
-+	unsigned int clk_idx = ctx->is_encoder ? vpu->variant->enc_clk_idx : 0;
-+	unsigned long rate = clk_get_rate(vpu->clocks[clk_idx].clk);
-+
-+	// Clocks are not dynamic, so we can show the current and max frequency as the same value.
-+	v4l2_metrics_show_cur_max_freq(m, rate, rate, 0);
-+}
-+
- static const struct v4l2_file_operations hantro_fops = {
- 	.owner = THIS_MODULE,
- 	.open = hantro_open,
- 	.release = hantro_release,
-+	.show_fdinfo = hantro_show_fdinfo,
- 	.poll = v4l2_m2m_fop_poll,
- 	.unlocked_ioctl = video_ioctl2,
- 	.mmap = v4l2_m2m_fop_mmap,
-diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-index 13e573f1f19d..921823d49168 100644
---- a/drivers/media/platform/verisilicon/hantro_hw.h
-+++ b/drivers/media/platform/verisilicon/hantro_hw.h
-@@ -429,6 +429,8 @@ extern const u32 hantro_vp8_dec_mc_filter[8][6];
- void hantro_watchdog(struct work_struct *work);
- void hantro_irq_done(struct hantro_dev *vpu,
- 		     enum vb2_buffer_state result);
-+void hantro_irq_done_cycles(struct hantro_dev *vpu,
-+			    enum vb2_buffer_state result, u32 cycles);
- void hantro_start_prepare_run(struct hantro_ctx *ctx);
- void hantro_end_prepare_run(struct hantro_ctx *ctx);
- 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-index e4008da64f19..5a1d1e1e941e 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
-@@ -451,6 +451,7 @@
- #define av1_pp0_dup_ver			AV1_DEC_REG(394, 16, 0xff)
- #define av1_pp0_dup_hor			AV1_DEC_REG(394, 24, 0xff)
- 
-+#define AV1_CYCLE_COUNT                 (AV1_SWREG(63))
- #define AV1_TILE_OUT_LU			(AV1_SWREG(65))
- #define AV1_REFERENCE_Y(i)		(AV1_SWREG(67) + ((i) * 0x8))
- #define AV1_SEGMENTATION		(AV1_SWREG(81))
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 02673be9878e..eec03740c046 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -425,15 +425,18 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
- 	struct hantro_dev *vpu = dev_id;
- 	enum vb2_buffer_state state;
- 	u32 status;
-+	u32 cycles;
- 
- 	status = vdpu_read(vpu, AV1_REG_INTERRUPT);
- 	state = (status & AV1_REG_INTERRUPT_DEC_RDY_INT) ?
- 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
- 
-+	cycles = vdpu_read(vpu, AV1_CYCLE_COUNT);
-+
- 	vdpu_write(vpu, 0, AV1_REG_INTERRUPT);
- 	vdpu_write(vpu, AV1_REG_CONFIG_DEC_CLK_GATE_E, AV1_REG_CONFIG);
- 
--	hantro_irq_done(vpu, state);
-+	hantro_irq_done_cycles(vpu, state, cycles);
- 
- 	return IRQ_HANDLED;
- }
-@@ -697,7 +700,8 @@ const struct hantro_variant rk3066_vpu_variant = {
- 	.num_irqs = ARRAY_SIZE(rockchip_vpu1_irqs),
- 	.init = rk3066_vpu_hw_init,
- 	.clk_names = rk3066_vpu_clk_names,
--	.num_clocks = ARRAY_SIZE(rk3066_vpu_clk_names)
-+	.num_clocks = ARRAY_SIZE(rk3066_vpu_clk_names),
-+	.enc_clk_idx = 2,
- };
- 
- const struct hantro_variant rk3288_vpu_variant = {
-
--- 
-2.56.1
-
+Kind regards,
+Niklas
 
 _______________________________________________
 Linux-rockchip mailing list
