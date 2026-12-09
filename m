@@ -2,117 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813A9606A33B
-	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 16:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FAF606A6A7
+	for <linux-rockchip@archiver.kernel.org>; Wed,  9 Dec 2026 16:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R5OPH7gl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6dQtNXe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDQ7bCQA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d2UBJdGW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=up6ojJa84331/b2rv6DTU3+0FRd6Mp1aQR1oaD2GgsU=; b=R5OPH7gl+h656ASzeSjmLHlajt
-	mIxBsOgVJLqPyjuExyxsi42tCxu1V5ErtvGKLhyKZxzjKQsY7M4l1+y9rSZyhXlWeMnQIBg9Mahdh
-	oeeWzt6MW58lJ4QbKWBiKnQ8tdjq53VWL0wMePmFLfcINqRu8HD8xEGIdBdntDlqdHvXs9t2OzZf4
-	uNWNrN1hc4ojHRtjmu3XCwVM4RwaZH4MKApAvCel+UrfKN/8pRBSUWmT3m5Fpt8zrqAqArryH4UtT
-	Si/sRqW8CWKQdLK3boPfJztlI/HvNscddNsa5WacBk29pJ1ILDml3/UVqgUH9pSHYysvHFf1zyDeb
-	GknZFbXA==;
+	bh=8LDGE2Bz/czkTaUIegObOAeAoHaAptZ3MVhviuUAIac=; b=IDQ7bCQA6C+22mMbceVxpyuUj2
+	yp7kggSHqBYAxantya9R8XbpRBOhd+O+f4GCztEVlnurVqXWU85qNWj/bZ5RICSSRJ1qGT1bCgX6Y
+	LNLy1JIcjRailkcDkF7AuaIz7lqT3o5gIrcgM1xeduT7mwE8M54it4dRtRhI9iJKlXOcyB6rvj0pu
+	Lj0O2bhmveYcxshAhsFYtfnXyR4MxoYSNgW+PYvDMzQz6bDQVNVyH3ZbLUrDg83y3mhRyUOKYbfBr
+	PVOMR6jRtJ5DEhj78A0z+6T+REhyMVwsYlYxabkw9au3gqUpQmID/ufWl6QtUCzRaw7FQ4+69/Bau
+	QcsdQiBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKSW-0000000CcFs-2F8S;
-	Wed, 09 Dec 2026 16:24:00 +0000
-Received: from mail-yw1-x112d.google.com ([2607:f8b0:4864:20::112d])
+	id 1xbKs1-0000000Cimi-0VVR;
+	Wed, 09 Dec 2026 16:50:21 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKSS-0000000CcEG-3oAd
-	for linux-rockchip@lists.infradead.org;
-	Wed, 09 Dec 2026 16:23:58 +0000
-Received: by mail-yw1-x112d.google.com with SMTP id 00721157ae682-8b6fc6923f7so15198617b3.3
-        for <linux-rockchip@lists.infradead.org>; Wed, 09 Dec 2026 08:23:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796833435; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qx46ZRBOK4Sm8BHzeS/hPVM+u7G+BCF/kLk2NL380KHvVV+R4lAAfF/p4jsSJGs1ZF
-         OfBO2ho+sgNyrMbcFNwLc4TbwT5S0dJR3b5OpftD5s+oO1QUfv+05TW7Q81Yy8hlpbCT
-         +FNqhSC5yVOUGR79w/3sGPLQ4dln5lzpb1G7AAD8hTpvU0KOcNhnCPrSOCKqKNFhagds
-         W8ADXnpOtqRh/2W4L9sTaJc5dfGxEGkx514uWev8ikqCVgVSCh6uIAcanElFm4mefugC
-         SgxQ6T7YB0+4rcOp+oSlmnGdbbm9G+7EUh983w0jIV5FN++jWsd9FjfYYs+P10zszpVd
-         Pe2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
-        fh=njnR4oyTpOlJCR4AE+llTqkx6O0FiCKtBe00OyKwWFo=;
-        b=BavLHKCbjfVSiQZaxjjAiIJ5w+rxaEhfogtuANmpisBdYeLjSu15ehv7wFICiK/0hc
-         kecqg51FTckhVS0t7ZAQOM/yDDM4lnMRZV/m0fibtew9UVUFJv6vbNZ6UrekPMucF5wY
-         neNOUZjoL5+cBLdUfZt9saQPR62CmUyjcjFUrxE3McuHcQvRmJErgMxCTqpsZ0fKEC28
-         6+J8EmtBYirhwzTZwhLceQKT/O1FiQPTMEf+WX4lfM21tQFYGT2PKhp5rXM6QdKXJlxY
-         atRT3maIplX8R//G6Hj2+oNdBrRLThcGLOAVv2h6L8strHon3/ZPM9fXnbeuo4I2ls0S
-         TfqA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796833435; x=1797438235; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
-        b=G6dQtNXerF4AcZ2xoHzxlPN7A45ZgY/yzXcVxWu8zsUiiuaGkjbwVQ8y4mME+x9n3k
-         GRR9FaNkKTOTNGt/BOE9/gdrCFC7MTjFM4tPGIi9WZgwFH+Q3+vW2Ngz0p6Wg3SeA4Ac
-         uApLo5czSEcTSxzENzIoGfyDOPmHOUnTfAX9AjRfSMIYeQ/n1gNPxeaCz3x1WdE0TLDr
-         kHY75fY+pLsv1wIbgqc3ZNNXCs96PQ2coDsAz2TO0pX3sUhOIIdyQ9hKS1S1v++y+B52
-         AhbINY1cpskkS5tL5noVECZQVHGrjllGn+DWU4jkaZ3cpE6juBWY1MpRN61hnqZfS2zo
-         ZFfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796833435; x=1797438235;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uz/Jfm5Mx5rj6Z5AHuMGjTs+H76mdjHOcYxlxAWu13A=;
-        b=y48qWSuNZOnjRy7kHflCmL/TkigNzDlRlinzkI//EDpht4EsWQx4pqDjTizldGKwHo
-         MboCY9Sfwm9S3O6gACtOrklS4CU0WQkZ7rOmKqnVNxZoaeMcHgFnVfC0GZ4z0ujeSOgD
-         FUmE2Ih8KIrgso5HHsj8lH8gnSByvTTuo6tAGg/1yfK7VamrPExaO+xO8qaCyXX28Xcg
-         K2emQJB4+UguEXOjtW+B3QpKPFqjuA5TnO4ai4uXdclLStT38fAvXQZ6korNEqxQm3PZ
-         fAo6XFmsD1QOZR6ceQeHDBaYoDWYJH5MVV316RNhrV6qfcxWN1IA+1MgbWu4gNb1wRrE
-         OgwA==
-X-Forwarded-Encrypted: i=1; AL+hErHoceG8cfmU/1i2FJ7zIiC1c82BFUs6Uq7hyXG/6Yx13PikDgMpJb8M4VGWSNqiqxSYayVhFd64/c6Ov5x+Ig==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8IxnNPlRc3E8NfUIR1FnI7gupuvReXCuK0p7UJwuGkU0ttNliQ
-	X4a6eoQD2nz8xLcZgQuUJ4VYXjhO1SWMn97YBXoogqodXQa9YU5Mgsyde8XJL3AHWdGYEY4JaHt
-	p/UhUvdfS+saOaZFiLtx7jPb8Is6gXgc=
-X-Gm-Gg: AZFdTZcpDylu4M2CRGqFGZ8G+Cbjv6tt8mTRs3NNsqkqqnwSjnhmJXlVg6A7QNODJHL
-	lhj3N5DERvACdoxmLFQ0Dr5R0yFAzl2gsO3seiGsQ5eMhWfc7uIqJi9f57XUMQowzfu+fsCmk0H
-	J4QIb0RZMp6RHBX0Obo74SjWOoD6XH13dz3y0qqJ6+oZP66WHK5aeXIyLinLrozAl2pcKQxvg6C
-	Xxrvysj85CgQ9azuLORdEu+4ZwHm2QC12Wl1cuJBzp/aZKAmJS/9E/mJ4zr6PxBH+BQJldg14tT
-	9tLkK1TnEkmy5eykcqkd/dcJoAQnKDc28ceVGc+m2WVa3wLbwK8xsoZHV/6R15PWpKLcgCVkzGu
-	W+PVSiincdYKon2BitkQNjaNpr8qFcnpk1R3ehe4=
-X-Received: by 2002:a05:690e:a49:b0:67d:ad09:ba96 with SMTP id
- 956f58d0204a3-6802dad8701mr1220341d50.19.1796833434940; Wed, 09 Dec 2026
- 08:23:54 -0800 (PST)
+	id 1xbKry-0000000Cill-22eN;
+	Wed, 09 Dec 2026 16:50:20 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796835015;
+	bh=hOSwkHCuskOQwtmu2OcCe6sFhKHlaTUML45yGrfeVy0=;
+	h=From:Subject:Date:To:Cc:From;
+	b=d2UBJdGW2yQmrFeKa9HfTcqwOBF8GBcUi9yj8QsHO+Yj1HtCcV3Q6fxYJHxi5V+3m
+	 0zyiF9apKEOO27PTDIwjr++9LsGh/WlXfFIQK84R64DpZ1Sj0gxJwwhRlkhUTNrKGC
+	 S4y+L/D5NDReJ2J9O8JZhj6Un8g8mn10TsIwtIP6889oElz2ZW3nXv9WPNr/u9hlYg
+	 jK4gKyunlnAChgQ9DvcgIoXOHF8G2wpN/CaGC11OQL1VwiHJX4CuMkIbVcYB25fk0z
+	 evlCF/zDY+p0jTNOXuzs/DzLDkk+Rui5UdjdOPRrE7fZBSi7QJo6QdqddNMommQdDh
+	 dy79/cAuAjg9A==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 52DC317E0035;
+	Wed, 09 Dec 2026 17:50:14 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v7 0/6] media: Add fdinfo support for v4l2 drivers
+Date: Wed, 09 Dec 2026 11:50:11 -0500
+Message-Id: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202100555.3122236-1-gye976@gmail.com> <29badb49-7a4c-44af-be4d-f464e949452b@ursulin.net>
- <fe7eedbe-02ff-412e-91c8-f81e937b12d9@ursulin.net> <CAKbEznsUgT=n=eya3gk3d-RTft7FsDh+J2ANh0UNpgN-wgiwSg@mail.gmail.com>
- <b1106df0b2336466d8fd47241951b4d878d4f3db.camel@mailbox.org>
- <CAKbEznuUBefS+dB5ZjaDMZYTm+YGz405TX36vDGY5wBtvo1CtA@mail.gmail.com> <102a2bbe-f55c-4a6a-9ab8-24b9756cc925@ursulin.net>
-In-Reply-To: <102a2bbe-f55c-4a6a-9ab8-24b9756cc925@ursulin.net>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Thu, 10 Dec 2026 01:23:43 +0900
-X-Gm-Features: Aa3M54pUBstzlk8CFn7ujm2Cu1l_WM2SgBGqnDxdF0rRpo5ofKZiyKP5cBJavOc
-Message-ID: <CAKbEzntitHCETT9cnN_if7wmmbO1Xq6TiiBQ+6BHJycBAS==sg@mail.gmail.com>
-Subject: Re: [PATCH] accel/rocket: Parallelize independent jobs across cores
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: phasta@kernel.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
-	Oded Gabbay <ogabbay@kernel.org>, Heiko Stuebner <heiko@sntech.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Qy07DMBAF0F+pvMbIHsevrvgPxMKPMTUKMXJKB
+ Kry7zhF0ErO8koz52rmQmasGWdyPFxIxSXPuUwt6IcDCSc3vSLNsWUCDBRTnNFlGIG6GGmKeUq
+ FOm1ZCui8AEva1kfFlL+u4vPLb54//RuG88ZsE6c8n0v9vlYufJv706HTF04Z1SCAc+eDUfwpl
+ HF0vlT3GMo72RoWuDd0b0AzIliD1gRkyu0Z4mZopnpDbIaUSioTkjC4Zwz/Bucge2NoBsSgRXL
+ RWgF7hrwZwHZukc1QQsb278hQ+j1D3RumN1QzkhaoQ9RS+e4f67r+AEnt6rUYAgAA
+X-Change-ID: 20260610-v4l2-add-fdinfo-a790fceab329
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, kernel@collabora.com, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org, 
+ Christopher Healy <healych@amazon.com>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_082356_964263_EECC8525 
-X-CRM114-Status: GOOD (  49.31  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261209_085018_717122_5A15BB56 
+X-CRM114-Status: GOOD (  24.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,170 +85,191 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tvrtko,
+fdinfo is useful to poll information from the driver.
+Unlike the ftrace interface, it lets userspace tools get a snapshot of
+the state of the driver at their own pace, instead of getting events for
+each driver status change.
 
-Thank you very much for the detailed explanation and the pointers,
-I really appreciate it.
+This works better to get information like HW usage time or clock
+frequencies, as well as memory usage.
+This patch set focuses on mem2mem drivers that are per-frame based and
+an implementation is proposed for the Verisilicon Hantro and Rockchip
+rkvdec drivers, limited to main clock frequency and HW usage time, as
+well as HW cycles counting in Hantro.
 
-On Mon, Dec 7, 2026 at 11:26 PM Tvrtko Ursulin <tursulin@ursulin.net> wrote:
->
->
-> On 06/12/2026 08:34, Gyeyoung Baek wrote:
-> > Hi Philipp, Tvrtko,
-> >
-> >
-> > Before answering inline, here is how I see the problem. Please correct
-> > me where I'm wrong.
-> >
-> > In short: the entity-to-scheduler step has drm_sched_pick_best(),
-> > and I think the job-to-entity step needs the same kind of selection.
-> >
-> > 1. Why this need is new
-> >
-> > - GPUs so far: the hardware spreads the workload of one job over its
-> >    cores, or firmware assigns the jobs. So the software abstraction
-> >    could be as simple as one FIFO per client (the entity) feeding one
-> >    scheduler.
->
-> > - NPUs like rocket: there are N cores and nothing in front of them
-> >    that distributes jobs. One job runs on one core. So software has to
-> >    spread the jobs of one client over the N cores, and one FIFO can't
-> >    do that.
->
-> Some GPU have engines which behave the same. For example video decode
-> engines.
->
-> Different GPUs solve it in different ways but all cases I know the
-> essential part is that there are multiple entities.
+Even though it is not used yet, per core fields are appended with
+`-<core_id>` to support multi-core drivers.
 
-Right. "New" was wrong, I take that back.
+The V4L2 core reports the mandatory keys ("v4l2-driver",
+"v4l2-driver-type" and "v4l2-client-id") for every V4L2 driver.
 
-As far as I understand, the only difference seems to be who decides
-which entity a job goes to:
-- amdgpu, v3d (the ones I looked at): contexts or queues are exposed in
-  the uAPI, so userspace seems to decide.
-- rocket: no queue in the uAPI, so the driver decides for each job.
+To ease support in drivers, a v4l2_metrics struct is added to v4l2_fh.
+Drivers enable it with v4l2_fh_metrics_init() and it provides helper
+functions to write per-core metrics in the fdinfo file in a standard
+way.
 
-Adding a queue to the uAPI would also be an option, but uAPI can't be
-removed once added. So starting in the driver, where it can still be
-undone, seemed better to me.
+A client-id is introduced in v4l2-core, attached to each new v4l2_fh.
+This allows userspace to identify streams and avoid accounting metrics
+multiple times after the streaming program forks or uses dup().
+It makes pid+fd not right to identify a stream, so this field will also
+be used in the ftrace and memory tracking patch sets.
 
+An example of usage of this from userspace is implemented in v4l2top:
 
-> >
-> > Tvrtko, you suggested giving all schedulers to all entities and letting
-> > drm_sched_pick_best() spread them.
-> > The above is why I kept them fixed instead.
->
-> Right, but I don't think we have any disagreement? I did not mean
-> drm_sched_pick_best will solve all your problems, just that you could
-> use it just as well. Or you think it would interfere with something?
+https://github.com/cazou/v4l2top (Check the upstream branch)
 
-No disagreement. Nothing interferes, and it should work. Why I still kept
-it 1:1 is below.
+checkpatch.pl warning: The 2 arguments in the show_fdinfo callback
+definition are kept unnamed to match with the rest of the struct
+definition.
 
-> Lets see.. and keep in mind I don't know rocket and have no time to dig
-> into it so maybe you could quickly explain what wouldn't work, or work
-> as well, if you gave all cores to all entities?
->
-> Presumably buffer object dma-resv are already tracking the job fences
-> correctly?
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+Changes in v7:
+- v4l2-metrics: Shrink struct v4l2_metrics in struct v4l2_fh by
+  allocating the per-core counters only for drivers that enable metrics
+- v4l2-metrics: Replace v4l2_metrics_set_driver_type() and
+  v4l2_metrics_set_core_count() with v4l2_fh_metrics_init(), which
+  returns an error, and drop V4L2_METRICS_MAX_CORES
+- v4l2-metrics: Free the per-core counters in v4l2_fh_exit()
+- v4l2-core: Print "v4l2-driver-type" and the per-core usage keys for
+  every file handle, defaulting to "unknown" with no cores, and stop
+  exporting v4l2_metrics_show()
+- hantro, rkvdec: Enable metrics with v4l2_fh_metrics_init() and drop
+  the v4l2_metrics_show() calls
+- rkvdec: Call v4l2_fh_exit() on open() error paths
+- docs: Document "v4l2-driver-type" as always provided by the core,
+  with an "unknown" value
+- docs: Move the cumulative and monotonic guarantee to the usage-time
+  and usage-cycles keys (Nas Chung)
+- docs: Treat a missing usage-cycles key as 0 when it appears in a
+  later sample
+- docs: Make frequency key optionality consistent, require maxfreq when
+  usage-cycles is reported, and state which driver types the per-core
+  keys apply to
+- docs: Define the <uint> and <valstr> value types
+- docs: Reference drm-usage-stats.rst by path to avoid an undefined
+  label warning in media-only doc builds
+- docs: Use tabs in the example output, matching the fdinfo format
+- Link to v6: https://patch.msgid.link/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com
 
-Yes, they are.
+Changes in v6:
+- Fix show_fdinfo kernel-doc: it is a procfs callback, not a syscall, and
+  document its locking constraints
+- Print "v4l2-driver" from the v4l2 core using the parent device driver
+  name, falling back to v4l2_dev->name
+- Hold videodev_lock while calling the driver show_fdinfo callback to
+  avoid racing with device removal
+- docs: Fix rendering of "\t" and "\n" in the ABI file
+- docs: Document the "<key>:\t<value>\n" line format, drop "strictly"
+  monotonic, mark usage-time and maxfreq keys optional in the ABI
+- v4l2-metrics: Use a fixed array of up to 32 cores instead of an
+  allocation, drop v4l2_metrics_exit()
+- v4l2-metrics: v4l2_metrics_set_core_count() returns -EINVAL above
+  V4L2_METRICS_MAX_CORES
+- v4l2-metrics: Drop has_hw_usage_cycles, show cycles once the counter is
+  non-zero (fixes a data race)
+- v4l2-metrics: Rename v4l2_metrics_show_max_cur_freq() to
+  v4l2_metrics_show_cur_max_freq()
+- v4l2-metrics: Add kernel-doc for exported functions, drop unused
+  includes
+- hantro: Only account time while the hardware is running
+- hantro: Report the encoder clock for encoder contexts on rk3066
+- Link to v5: https://patch.msgid.link/20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com
 
-> For illustration purposes let say you do a stupidest implementation and
-> round-robin the entities.
->
-> In your patch you had jobs P, [B1 | B2 | B3]. I assume B* have a read
-> dependency on P and that is.
->
-> * Job P goes to entity 0. BOs marked as "write". Core 0 picked.
-> * Job B1 goes to entity 1. Read dependency to BOs from P. Core 1 picked.
-> * B2 goes to entity 2, same deps as B1. Core 2 picked.
-> * B3 goes to entity 0, same deps as B1 and B2. Core 0 picked since all
-> three have the same score by now.
-> * Now P is executing, Bs are blocked.
-> * P completes and releases all Bs.
-> * And now all Bs are executable simultaneously on separate entities and
-> separate cores.
->
-> At least with N parallel jobs = N cores it seems to work. Perhaps a
-> problem is that if a client submits more work before the previous one
-> had completed the entity to core assignments are stuck due the DRM
-> scheduler implementation. Keeping in mind you round-robin entities on
-> the rocket side maybe that would cause bubbles. In which case it could
-> indeed be better if you handled entities and core assignments 1:1.
+Changes in v5:
+- Rebase on v7.4-rc5
+- Added a client-id to unikely identify streams
+- Store 64 bit metrics in atomic64_t to avoid tearing in 32 bits kernels
+- Introduce a v4l2_core_metrics struct to store per-core information
+- Check video device registration before accessing fields in shw_fdinfo
+- Replace v4l2_metrics_show_clock() by v4l2_metrics_show_max_cur_freq()
+- Let drivers set core count
+- Update metrics per core
+- Don't use ctx after free in drivers
+- rkvdec: manage possibly missing clock
+- Fix a few style issues
+- Link to v4: https://patch.msgid.link/20261125-v4l2-add-fdinfo-v4-0-2dc73fad9932@collabora.com
 
-Right. rocket queues several jobs in one submit, and the entities
-can't change cores during that time. So picking the entity without
-looking at the load, like round-robin, causes the bubbles you describe.
+Changes in v4:
+- Rebase on master branch
+- Add missing documenation fields
+- Fix missing indentation spaces
+- Link to v3: https://patch.msgid.link/20260706-v4l2-add-fdinfo-v3-0-d556568cf38e@collabora.com
 
-To avoid them, the entity of a job has to be picked by load. But then:
-- the core selection of the entity-to-core step moves up to the
-  job-to-entity step,
-- picking again at the entity-to-core step duplicates that selection.
+Changes in v3:
+- Rename the fdinfo key prefix from "media-" to "v4l2-", and "stats" to
+  "metrics"
+- Restructure the documentation to have mandatory and optional keys
+- Add core ID to fields
+- Add HW cycles count support
+- Add ABI documentation
+- Link to v2: https://patch.msgid.link/20260617-v4l2-add-fdinfo-v2-0-d298e98ce06a@collabora.com
 
-So I fixed the entities to the cores 1:1. This is what I meant by "the
-job-to-entity step needs the same kind of selection" in my previous
-mail.
+Changes in v2:
+- Simplify key/value pairs by removing repeated <eng> suffix
+- Add media type support
+- Add v4l2_stats helpers
+- Add support in rkvdec too
+- Link to v1: https://patch.msgid.link/20260612-v4l2-add-fdinfo-v1-0-723211abc861@collabora.com
 
-> For the DRM scheduler addition, I am not sure how that would work. But I
-> would be interested to read your RFC if it is not too much time to
-> sketch one. Probably from the code it would be easiest to figure out
-> what is the idea.
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Detlev Casanova <detlev.casanova@collabora.com>
+To: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: kernel@collabora.com
+Cc: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
 
-Agreed. I'll show it with a small RFC.
+---
+Christopher Healy (2):
+      docs: media: add documentation for V4L2 driver usage metrics
+      media: hantro: Add per-context fdinfo usage metrics
 
-> And as I said above, this submission model is not new. Many years ago I
-> was looking at same and similar submission patterns which were common in
-> media transcoding. I even wrote a workload simulator to evaluate which
-> balancing strategies work best.
->
-> For example synthetic workload descriptors such as:
-> https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/blob/master/benchmarks/wsim/media_mfe4_480p.wsim?ref_type=heads
->
-> Or:
-> https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/blob/master/benchmarks/wsim/frame-split-60fps.wsim?ref_type=heads
->
-> I don't expect you to "grok" the syntax but it is essentially exactly
-> the same problem space of a multi-step computation stream which has to
-> fan out and in between narrower and wider set of GPU engines, from start
-> to completion.
->
-> And then we would load N parallel instances of each such client and see
-> which balancing strategy achieves the highest occupation rate, or
-> highest overall throughput.
+Detlev Casanova (4):
+      media: v4l2: Add callback for show_fdinfo
+      media: v4l2-core: Add a unique client ID to v4l2_fh
+      media: v4l2-core: Add v4l2-metrics interface
+      media: rkvdec: Add per-context fdinfo usage metrics
 
-I didn't know about this, thank you for telling me. I'll look into wsim.
+ Documentation/ABI/testing/procfs-fdinfo-v4l2       | 205 ++++++++++++++++++++
+ .../userspace-api/media/drivers/index.rst          |   1 +
+ .../media/drivers/v4l2-usage-metrics.rst           | 214 +++++++++++++++++++++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    |  31 ++-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |   1 +
+ drivers/media/platform/verisilicon/hantro.h        |   7 +
+ drivers/media/platform/verisilicon/hantro_drv.c    |  45 ++++-
+ drivers/media/platform/verisilicon/hantro_hw.h     |   2 +
+ .../platform/verisilicon/rockchip_vpu981_regs.h    |   1 +
+ .../media/platform/verisilicon/rockchip_vpu_hw.c   |   8 +-
+ drivers/media/v4l2-core/Makefile                   |   2 +-
+ drivers/media/v4l2-core/v4l2-dev.c                 |  32 +++
+ drivers/media/v4l2-core/v4l2-fh.c                  |   7 +
+ drivers/media/v4l2-core/v4l2-metrics.c             | 115 +++++++++++
+ include/media/v4l2-dev.h                           |   6 +
+ include/media/v4l2-fh.h                            |   6 +
+ include/media/v4l2-metrics.h                       | 128 ++++++++++++
+ 17 files changed, 804 insertions(+), 7 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260610-v4l2-add-fdinfo-a790fceab329
 
->  From memory, what tended to work the best is to look at the engine
-> busyness. And since we are considering to export
-> drm_sched_entity_get_runtime_ns() for driver usage (including rocket
-> fdinfo!) perhaps that is one thing you could try. So have your 1:1
-> entity to core setup and on each job submission pick the entity with
-> smallest usage. Either total or based on some sliding window period.
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
-Thank you for the suggestion, I'll measure it along with the other
-strategies.
-
-One thing I'd expect: the runtime is updated when a job finishes, while
-rocket queues several jobs in one submit. Those jobs would all see the
-same value, so with the runtime alone they might all end up on one
-entity. It probably needs to be combined with another metric, such as
-the queued load.
-
-I also agree on the measurement tooling from your follow-up. The RFC
-will include the per-core occupancy along with the inference time.
-
---
-Thanks,
-Gyeyoung
 
 _______________________________________________
 Linux-rockchip mailing list
