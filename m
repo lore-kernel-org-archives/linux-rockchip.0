@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3618F606A32D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 09:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6BF606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 09:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jks4Qg5n;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6Fg7jef
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OWCjfxi3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ok3tg0pS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7LvCPxAvXzHWzSBl3l3weVxSGFX2MDKgG032/AweEoU=; b=jks4Qg5n8ztqClFqrOSv6TnZ2v
-	gBa5K2UH5vhnDq0sczL7T47NZM03TvqgMmCg0zqfa5MZwj+i2Tlbdzjs+hHhlVPo4qG5wDuSy6+cE
-	kvaNA4HLuiXoQyjS1XFnqB/b+pPM3gZkjRofB/dXpM9jmE3G6Bj9cuXZLDzPaDJGxsRLfZX8rPLpS
-	QyKLbb22rkJqyWjY2mTm11l05MGFGk31kSxKvpgOn4eFxqBN4S2NKRGWQhgq+QuKrZZ/GRzDwT2FV
-	cZrwjWouPGPshVHY6oYYn/AlOqbJzEmH2m9kymPB2CFRT+vl0mmUKt7T1otPxfJ4IoOz625ynaUwa
-	HALLaxxA==;
+	bh=XO4POYF03j6MQweuZ6axGos7t5KUFccNoHR+v8b/9eA=; b=OWCjfxi3Oc+tnp5+0aF6GkguOn
+	odd6bFXoNxaJ/B/p9GLRGuYANEeJil2S5G7KviToUbGLjcVGf4P1yuv302cYRPkveZ7iM+kaLELaX
+	1ZbukTw+F3FTj9aqSBX+L+6Iz2epT/6xdp9ORdPC9Nx8oXpfR/sgMilI4Ovn26Xy8tIYqljpYA0UU
+	aIfojNKpWeXOm5CSUgx3vEk4nrMhDqt0ZSxHXvhf8zGmkXtVBwqiPyEZye6Ga6Mv2+1g8ye7mh6hv
+	Jn9Tc46vDcvQiTtblhulKLlfntvqsZKf3qP5iwBfhVSSJlQRi5mRXicfHm288HHmM4kIjZ1gcIB3R
+	6zWmSxUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaWY-0000000ENhk-18Ig;
-	Thu, 10 Dec 2026 09:33:14 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbaYj-0000000EO7o-2lgk;
+	Thu, 10 Dec 2026 09:35:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaWW-0000000ENh5-3fik;
-	Thu, 10 Dec 2026 09:33:13 +0000
+	id 1xbaYi-0000000EO7M-06wt;
+	Thu, 10 Dec 2026 09:35:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 337EC62465;
-	Thu, 10 Dec 2026 09:33:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18691F00A04;
-	Thu, 10 Dec 2026 09:33:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B0D5140303;
+	Thu, 10 Dec 2026 09:35:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529021F0092B;
+	Thu, 10 Dec 2026 09:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895191;
-	bh=snpk4p99OyNz+i/d8Skmb4V7R2IVpYHNeeBiReW2L5s=;
+	s=k20260515; t=1796895327;
+	bh=ZtU4FlXeZPl565UHvFfMJLpOR5+/2y2HlZy+pvSIHUA=;
 	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=X6Fg7jefLspfGzea5HjYlbgfbVReGFMgYE6Dr7jr1n90VXnaaxLJGYzkx5XQPW8Dy
-	 ndAXsaIITb6M/56kR1ltU74bzCYBOthAageFXrelWqmC8kR8+ZYXZdR+KGTH4zQtsv
-	 LwXM/IK+bBEw/IcoZYb4RgIYk7DbVq9ld+bBi4IaVH9u+K1iBlya5uXFfkjhIQsVY6
-	 EB1ZTBLN24FC2GGJnuJBxPYZw0oYO1PbKUMkRWenvVVo/DJ6Z1U6wcbcHZOajVr+4u
-	 /ro1/HLRKynaguAPau8ss7hcD2GpK8ek6X63hH2AvM/UGba27WNd+9pGXalFovL+3F
-	 r/+5Atep2ox2A==
-Message-ID: <eb7978a4-d460-467c-bcb4-9931501b4f89@kernel.org>
-Date: Thu, 10 Dec 2026 10:33:06 +0100
+	b=ok3tg0pSt3IwuVrxTcmMXTwF2KvfqteCwoYzXxNIo+1yDGbfWOmlxCC4p/3hBIos3
+	 mLMdIKOmiGwR+R9RhXPb2CBBcbzMniM8MV3F6LnzXXUN97HJMmtywD80laHoyBdeEe
+	 IyYbdzCmn3HMEd2aH105ijP6Mm9c5bQVaHb+YKuc6rlMzXvirfiPEyZHy4Ei9hQ2r0
+	 mip7fwT3BAAPJ8rKcsZkU4nNnMwV8H7PyTS6tWGMztCxfFliq06aY4aFFY7QKWqA4w
+	 Co13WQz/INn8klAPwlviu3wAEeyffJUdmT6O84s4iinz2FQ7sQMZF9s4zBNSH05koo
+	 V74zo15EvsOqQ==
+Message-ID: <8a3d27eb-2c0d-40b2-85c9-17d31a726034@kernel.org>
+Date: Thu, 10 Dec 2026 10:35:22 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
+Subject: Re: [PATCH 1/2] dt-bindings: nvmem: rockchip,otp: Add RV1106
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Weihong Guan <weihong.guan@gmail.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -57,8 +57,8 @@ Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
  Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
 References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-3-weihong.guan@gmail.com>
- <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
+ <20261203122416.682071-2-weihong.guan@gmail.com>
+ <20261210-melodic-versed-centipede-fbdceb@quoll>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -103,7 +103,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
+In-Reply-To: <20261210-melodic-versed-centipede-fbdceb@quoll>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,28 +116,33 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 10/12/2026 10:31, Krzysztof Kozlowski wrote:
->> +
->>  static const struct of_device_id rockchip_otp_match[] = {
->>  	{
->>  		.compatible = "rockchip,px30-otp",
->> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
->>  		.compatible = "rockchip,rk3588-otp",
->>  		.data = &rk3588_data,
->>  	},
->> +	{
->> +		.compatible = "rockchip,rv1106-otp",
+>>  required:
+>>    - compatible
+>> @@ -174,6 +175,35 @@ allOf:
+>>              - const: apb
+>>              - const: arb
+>>  
+>> +  - if:
+>> +      properties:
+>> +        compatible:
+>> +          contains:
+>> +            enum:
+>> +              - rockchip,rv1106-otp
 > 
-> Undocumented compatible.
+> No such compatible...
 
-No, my bad, it's documented,
+No, my bad, I missed the first hunk part.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
