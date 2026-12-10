@@ -2,103 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1248606A329
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 13:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92E7606A329
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 14:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YfjP1Vju;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAFFFRl9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tehz/gNi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Subject:Message-Id:References:
+	In-Reply-To:To:From:MIME-Version:Date:Reply-To:Content-ID:Content-Description
+	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XVCZq/ZtIkfO2n4aFlUkTJ202yTtftRnnqpC4yuEDws=; b=YfjP1Vju8hM+63x7mtvZBCrG+5
-	CIMTZ27HmV2tSJ9Vi7JUgCorpQnoKmek29pmn+4eUSLwuJn+Kbri1e8ESCbmtysu0hVfjAJt91kvb
-	FaI4LN+4/JhQ4yaGA6k1W/r3tPVaAWhgSNIDLlgYa5lU6chg4JffM1U8qYiiJYPPCvxID4BO+gMeR
-	/CXIVkZ7GoUuRhKGYCmgJWq9o5GnsHd0VQGZhpSyzFXODXUn3zSMrMjW+3cyrmEvOY6INKb2IDnBs
-	oDzB/AWlbygZlyDukrBzhlar91kQbAsKVoqU89q4Qg7ghrM9ct+6pitYvbDKxdbtwJpEqqaamhTUL
-	dZ13a9nQ==;
+	bh=Wke0DumLgCxcxuOUAG/aUQT77VzOR+6MHrTU1mE5slo=; b=Tehz/gNiYRgrAFczWF3Y9Glmb2
+	TGnw9vxxEyjNXKvK5F7ZHHw+d6RBFRomF1whyGCHAFik9REULI48ZqIFchIsnIUNg6G/0j1AB+WX1
+	0zG+388k2LbBF4mtMt7DG4oaipRfK2zd42YmAvyVFdqYSS3qhd2+7jeiRys9BkWaAQahC8HV4QSkQ
+	aflje9FxLklUhBIiz0yDcrBylWKbZQ1M/UH2tQpyfMvku5gUChZK8rhqFH+vmNjq43ju5Jybt25Wh
+	PEczWAzgcRt3lgYsA79oKCxGUZ0aq/lHcI0LwJsab5A9xQc8ChOZ3HX8xQvGO/83fwxBU/jDzqRh3
+	uU/ASgJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsy-0000000FB0C-3YMM;
-	Thu, 10 Dec 2026 13:08:36 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xbf0T-0000000FSLz-45RV;
+	Thu, 10 Dec 2026 14:20:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsq-0000000FArr-2Goq
-	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 13:08:33 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso15889325e9.2
-        for <linux-rockchip@lists.infradead.org>; Thu, 10 Dec 2026 05:08:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908106; x=1797512906; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fnkZ3lyA62cvtlmHF+J+UVAW7GwxGvgVLshC2tCJgfk=;
-        b=sAFFFRl98kZkH2cPxwZDvknVwFHsEeZPNHPe7SkAMV6TUyXCTU/BUgVGZ3aid6y+J+
-         mUrGRxfGGXOksaMkKM6jOR7sMXpbkOdSbu+qBm7m2zLRW52CvTbIszxTBhfXhUZrd6e8
-         9kURQpGOUndlka6whcln0qIC4J41rHwU71Wjc8RrYU3md9Eo2woaSIHOC2HJZ7UlC5Yk
-         B+XLtZYcPHa3DUaPp81W8KC25Kw9LIeCuBZKh6qET9siu7ExpUSDKGdyHpXeDIx6jMJh
-         dlVoEprABzHWLPPBaY/TakqcpIRkblCNZTKHBfquaujkTQEIQ52d3ao0Ly0ufJWoWKni
-         bbYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908106; x=1797512906;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fnkZ3lyA62cvtlmHF+J+UVAW7GwxGvgVLshC2tCJgfk=;
-        b=oF/1SlswKVCzROI11yjSb1fpGyhW0LI+As6IaeVdeqtT5PcG711+JUIxutzo6OPzGP
-         YiTX1S/KJrnNn0R6Cll3WMiorYusBLUXsK3X4M0q5aLITlOBpmPSoJbqmpWuRghJBufX
-         SM0TYuPnY+aCasKePukq+ZKEX5+olZQH/uAwENRj0BSvpE59WvQAdPEtvALKnjvdTNBq
-         WMpdF4JBpGUsidKBuvatpXvJgL0/vBFyWmodaU81Tl42qOSE+n5Tz31WDgKtbXR2zkWS
-         VN9Xq0/t/da6M4cYW4GZKBazG3BE70ZlNP0sdx5Q5/mI+/si5DkKTK2A9q3Zr1i+sphM
-         P/OQ==
-X-Forwarded-Encrypted: i=1; AL+hErGC6wNOmy+3+dn+uZmc7nW19oWf1S5gEX7MBhLpeZJHYMPbPNEEqO6RDSa+2YtU9QWNac4EgFspBNHydRYv2g==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/8N9dE0P2zsipnakJIWJOGLBIdglaFzgH4NkCu77cE3yIWhjH2
-	mcupjdWh13Hhf9Egrkd7X5Th4XKYCnTvagbg/WwQO3LAB85G/ihqMvV1
-X-Gm-Gg: AZFdTZcB5ZTCm/e37U4FDDacrQRAOx9BEjQSlrtaMSUfCcxCC3YVeF8vb+x9bshaaLB
-	ilhoXmo+aTYyXO7b8dbvyiuccq/q5lZvoZGPDWfPsJxbiWFAcAPlcEiCydxBTWA1//s+84Umyev
-	SvkRyCGgoh0ivJyWrEB4yVeLpOCZRNpFIM1mzFdLbyIruPWQc7n7MgCVDLCSjzSW1BRJxPQjSIq
-	3FVITVGFjKIjyfUri9LQ+LNu6RO8NLrL+ewvLQjBbPIKl/Rq67BX1QdDEMjucNvenzq1ehsj00p
-	6n3YRAyZ85bPvJ6+3XQACqvBDC4cyaMvZEbFOMHNt/8F+Gm78JBgnqOaBeNZnFYxtjPFUgesunq
-	5TVZkVe9QgnFwsHEGf+OH1uTJOX7P+I9pZKB6ZntjrupIPi/GUEp/dXEoTvjIO0Q8cdpUsaDUDs
-	T4hc/cFAw5ScLps8WZd54CAkBF4his+DQWXTMecqkRWJIwbGdOVEVO7KkEbJJQBsZMhFCs5CsLD
-	u2Be38qHvX70WKe1rKSbDAjT7VCSjslVJnUAElEVicfTcXpK4HgHtXnym+8/FIbfMTlxmzj6lyW
-	D7gTrpoNsHbN2EYd5DMz/H+OFHUjMZ5XMWr4G3RQ1+MBmV4f9F4=
-X-Received: by 2002:a05:600c:6d56:b0:4bb:c483:ecaf with SMTP id 5b1f17b1804b1-4bc0ecc7b1emr76082355e9.4.1796908105760;
-        Thu, 10 Dec 2026 05:08:25 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm80900785e9.15.2026.12.10.05.08.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:08:25 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Weihong Guan <weihong.guan@gmail.com>,
-	Simon Glass <sjg@chromium.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 1/2] dt-bindings: arm: rockchip: Add Luckfox Pico Mini A
-Date: Thu, 10 Dec 2026 14:08:20 +0100
-Message-ID: <20261210130821.2029783-2-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
-References: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
+	id 1xbf0S-0000000FSLg-3CPh;
+	Thu, 10 Dec 2026 14:20:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 83429408E9;
+	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283ED1F00A1D;
+	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912424;
+	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=k6xBap2rUjnHQVKKLB2NZJ/zgfrMSZwdkgq6JcwT0byZaUEqv2Iknlq8734u/JcnK
+	 l25Yhj8KNKtQiIut+gLXrdPJY7JS84eFkt+omeqq0sQdK86f19U1xTdbRXb2Xlvcco
+	 eBRnMEx8xxL4cC/V+H82fxhMdO2gZU5wCA50valU7SI49Td26+cr7qBeIG9nmiSl1B
+	 pXJSeNAhKmuoEE658L+nzdSjdGid1kziqTWr2iadzGoy9jwKOFUSgFo59dh7oLvY1m
+	 RDo1EkC1tjAPJiBemNFyi9m2AYSllCqRQCxsPmHsO3ka6tM3N5FuCbkqVtB1SmE5ge
+	 U2r7Uu8YeqpIQ==
+Date: Thu, 10 Dec 2026 08:20:23 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_050828_623532_8B8E45C6 
-X-CRM114-Status: UNSURE (   8.77  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+Message-Id: <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,45 +63,101 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Amin Gattout <amin.gattout@gmail.com>, mfd@lists.linux.dev, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the compatible for the Luckfox Pico Mini A, the Pico Mini B
-without the SPI NAND.
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
+> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+> several new features, and consequently differs in its bindings.
+> 
+> The PWMv4 hardware is a multi-function block: PWM generation, capture
+> and other functions share the same register range, clocks and
+> interrupt. Model the shared resources in the controller node; only one
+> function may be active per channel at a time, selected by the
+> "rockchip,pwm-mode" property.
+> 
+> The controller can use the "pwm", "osc" or "rc" clock as its working
+> clock. And the interrupt is used to signal events of the individual
+> functions, such as the end of a capture.
+> 
+> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+> takes over maintainership of the existing pwm-rockchip driver and its
+> binding.
+> 
+> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> 
+> ---
+> 
+> Changes in v6:
+> - Model the PWMv4 block as a multi-function controller node with
+>   function child nodes instead of a single PWM controller node.
+> - Add child bindings for the PWM generation and capture functions.
+> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>   "ROCKCHIP PWM".
+> - Describe the clocks as controller working clocks, and select the
+>   source statically via "rockchip,clk-src".
+> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+> 
+> Changes in v7:
+> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>   the channel function out of the six hardware functions (default PWM
+>   generation). "#pwm-cells" is tied to the PWM mode in the schema.
+> - Drop the now unnecessary #address-cells and #size-cells properties.
+>   (Sashiko)
+> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>   the channel node carries the pinctrl of the active function.
+>   (Sashiko)
+> - Move rockchip,clk-src after the standard properties. (Sashiko)
+> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>   remaining files to it together with the patches introducing them.
+>   (Sashiko)
+> - Drop Nicolas from the maintainers of the new binding and the
+>   MAINTAINERS entry; he is welcome to be added back if he wants to
+>   continue maintaining Rockchip PWM.
+> ---
+>  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>  MAINTAINERS                                   |  10 ++
+>  2 files changed, 157 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> 
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index 2f72170516bc4..ab3781dab363b 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -852,9 +852,11 @@ properties:
-           - const: luckfox,core3576
-           - const: rockchip,rk3576
- 
--      - description: Luckfox Pico Mini B
-+      - description: Luckfox Pico Mini A/B
-         items:
--          - const: luckfox,pico-mini-b
-+          - enum:
-+              - luckfox,pico-mini-a
-+              - luckfox,pico-mini-b
-           - const: rockchip,rv1103
- 
-       - description: Lunzn FastRhino R66S / R68S
--- 
-2.53.0
+My bot found errors running 'make dt_binding_check' on your patch:
+
+yamllint warnings/errors:
+./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
+	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
+
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
 
 _______________________________________________
