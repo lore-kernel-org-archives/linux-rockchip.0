@@ -2,54 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BA4606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 19:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F8B606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 19:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dd0A6bLq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LU8d+nj9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx5Edcgu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1hNrs3b+r1jwfvz28BFE5vnvetkkHdoJqz0VvUreGfQ=; b=dd0A6bLq/goeYwUDgUG/nHpzoL
-	+pAU3kS3vQ/Qicnjem8uxjr2RYKjsYRioNXf3OZaRsBiuPmY6rDZmHKSP48eTxjU3STRU2GzpEBrc
-	AuUl+Rn3Ch3Ul+aNggEi/47WwEl8o4cGiNOSTemxo061gsJxiTbH5gjVaF2R9cry839riqhZ4hCsV
-	waY1jISqJWDtsjNvVWA6r2TyVRbFRIa+8N6srJNrMY5xmEtl97Ni4xkr3CYpsSqkQJKiEVEZkWo0+
-	654ZdiPWkDe/7gp5kQ2HB3sagjpglAWcDSquTAc5rzev3T3bzPDZDa8pBgQMNJvJAYFjgsQ6zBxzK
-	1GvaKL7w==;
+	bh=oZ08mRNkb0PCieb5JdmrjhLGXig1S2qMPitaFf4gql4=; b=LU8d+nj9PyPogCLS0oMX6wCOIy
+	vvw/mTgLTelbIw8J+/AUiQLAk5vUzjcbRAgVIExKQWnLmOUNWARR3g1SWVg2jeV3qx3v+FunmWkaG
+	8Lp6k/PIGTZ4Bx/BNNKjUrFmjSAF48YCBuAHh5bd/kDKszOlgXepVG7qhziAsmJZ5dOKdfLQg63/F
+	5Vln6g9K+kKKJt4ngnzS2mAAj/7ajQiUhCdlzz5o1v80q+A5bnN/pMerKns7mychTPApGKPl4TSjK
+	9Qj5Cvo3UX2bcKfKw9LdY0FBhj/AVMEnFLYqlz54NGdzR+iqnk7YCNLCtMwY50OF06cBXlk31AoAX
+	G8ms5Wdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjVB-0000000GMpW-15r8;
-	Thu, 10 Dec 2026 19:08:25 +0000
-Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
+	id 1xbjq4-0000000GPG4-3JJn;
+	Thu, 10 Dec 2026 19:30:00 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjV8-0000000GMoE-3cql
+	id 1xbjq3-0000000GPFg-0j2c
 	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 19:08:24 +0000
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xbhtm-000000006Ac-2lSF;
-	Thu, 10 Dec 2026 19:07:58 +0000
-Date: Thu, 10 Dec 2026 19:07:55 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when
- off
-Message-ID: <179692929240.1375443.1580997866861419125@makrotopia.org>
-References: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
- <sashiko-outbox-258570@kernel.org>
+	Thu, 10 Dec 2026 19:29:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E690A419C0;
+	Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E031F00936;
+	Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796930998;
+	bh=+kETmVLAaSQZqKaHhlu+WyHBf96SLEnt/Nyf6UtY3vs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cx5EdcguBm+4Jw/rR0XdrGavj7wLxSgK9mvXOlD+6RbZXAVsaE1Exn16gNki8y1y6
+	 elkxLNF2wiUp4r4jkKDmHmTRxgndpa7jiFun+Bl3VkopbBJvxQWQhiwUj2h4ajwi0i
+	 5SPp5ds7Kuly6XIslY0MfiOG6Mj39pwFS5GX8nwIGU9+20wSZpypPyorI/CaamQ7Y1
+	 +1JcTL1yEIn8RBLp/xIiSbA6Zws9KZY6Kwb5hpqpDLhCFnlYBXV3iQfz4I34bq/pcv
+	 fDRkv3HwNzfB9cjAQRTgQw0nhhrpKbxOLBaiGQz/vef7K8KGUS9ojqJrS6Vu74foM9
+	 JO51KKhIzBH5w==
+Date: Thu, 10 Dec 2026 14:29:56 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [GIT PULL] Rockchip clock changes for 7.5
+Message-ID: <axr9tHakGK-f7ZKt@x1g10>
+References: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-258570@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_110822_899811_B057C748 
-X-CRM114-Status: GOOD (  16.58  )
-X-Spam-Score: -1.9 (-)
+In-Reply-To: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -59,79 +67,116 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Detlev Casanova <detlev.casanova@collabora.com>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sugar Zhang <sugar.zhang@rock-chips.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, Frank Zhang <rmxpzlb@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Damon Ding <damon.ding@rock-chips.com>, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 11:16:37AM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can this unlocked check on hdmi->tmds_char_rate race with PHY power-off
-> in dw_hdmi_qp_bridge_atomic_disable() or PHY power-on in
-> dw_hdmi_qp_bridge_atomic_enable()?
-
-Yes. The test only narrows the window. atomic_disable() clears
-tmds_char_rate and calls phy.ops->disable() without taking any lock the
-ALSA path holds, so a PCM close running at the same time can pass the
-test and still reach PKTSCHED_PKT_EN after the PHY is off. The existing
-tests in dw_hdmi_qp_audio_enable(), dw_hdmi_qp_audio_prepare() and
-dw_hdmi_qp_audio_disable() have the same gap, and atomic_enable()
-publishes tmds_char_rate before phy.ops->init().
-
-> Publishing hdmi->tmds_char_rate only after a successful
-> hdmi->phy.ops->init() and serializing it with PHY power transitions under
-> a lock ordered consistently with connector->hdmi.infoframes.lock would
-> close both windows.
-
-Frank Zhang's v8 [1] does that. It writes tmds_char_rate under
-hdmi->mutex after phy.ops->init() and clears it under the same mutex
-before phy.ops->disable(), and every audio and audio infoframe callback
-tests it with hdmi->mutex held around its register accesses. The
-infoframe paths take connector->hdmi.infoframes.lock first and
-hdmi->mutex inside it, and atomic_enable() releases hdmi->mutex before
-drm_atomic_helper_connector_hdmi_update_infoframes(), so the order is
-the same everywhere.
-
-Its dw_hdmi_qp_bridge_clear_audio_infoframe() contains the early return
-this patch adds, under the lock. v8 was posted two days before this
-patch and I missed it. Please consider this patch withdrawn in favour of
-Frank's.
-
-> [Severity: Medium]
-> Does returning early here leave stale audio packet enable bits in
-> PKTSCHED_PKT_EN active after the next DPMS wake?
-
-As far as the code goes, yes, provided PKTSCHED_PKT_EN keeps its value
-while the HDPTX PHY is off. I have not checked that on hardware. After a
-PCM close during DPMS off, the clear callback returns early and
-dw_hdmi_qp_audio_disable_regs() is skipped as well, so on wake the ACR,
-AUDS and AUDI enables are still set while no stream is open. v8 returns
-early in the same place and behaves the same way.
-
-The next prepare goes through dw_hdmi_qp_bridge_write_audio_infoframe(),
-which clears and rewrites the infoframe and the enables, so the stale
-state lasts until audio is opened again. Which state is intended after a
-close is not clear from the driver either: the comment in
-dw_hdmi_qp_audio_disable_regs() says ACR, AUDI and AUDS stay on after a
-close for sink compatibility, while the clear callback switches them off
-on every close with the display on.
-
-Frank, Cristian: which of the two do you consider correct? If it is
-"off", clearing the three bits in atomic_disable() before
-phy.ops->disable() would make the DPMS case match, and it could go on
-top of v8.
-
-[1] https://lore.kernel.org/all/20261207102634.179537-1-rmxpzlb@gmail.com/
-
-Daniel
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMDc6MTc6NTVQTSArMDEwMCwgSGVpa28gU3R1ZWJuZXIg
+d3JvdGU6Cj4gSGkgb2xkIGFuZCBuZXcgY2xvY2sgbWFpbnRhaW5lcnMsCj4gCj4gcGxlYXNlIGZp
+bmQgYmVsb3cgYSBwdWxsLXJlcXVlc3Qgd2l0aCBSb2NrY2hpcCBjbG9jayBjaGFuZ2VzIGZvciA3
+LjUKPiBzbyBmb3IgdGhlIG5leHQgbWVyZ2Ugd2luZG93Lgo+IAo+IFBsZWFzZSBwdWxsLgo+IAo+
+IFRoYW5rcwo+IEhlaWtvCj4gCj4gCj4gVGhlIGZvbGxvd2luZyBjaGFuZ2VzIHNpbmNlIGNvbW1p
+dCA2NjI4ZTdkNGM2YjI1YzhkMThmMTM0NWUzYTIwZDIxODI5YWFlN2U0Ogo+IAo+ICAgTGludXgg
+Ny40LXJjMSAoMjAyNi0xMS0wMSAxMzoyNjozMSAtMDgwMCkKPiAKPiBhcmUgYXZhaWxhYmxlIGlu
+IHRoZSBHaXQgcmVwb3NpdG9yeSBhdDoKPiAKPiAgIGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvcHVi
+L3NjbS9saW51eC9rZXJuZWwvZ2l0L21taW5kL2xpbnV4LXJvY2tjaGlwLmdpdCB0YWdzL3Y3LjUt
+cm9ja2NoaXAtY2xrMQo+IAo+IGZvciB5b3UgdG8gZmV0Y2ggY2hhbmdlcyB1cCB0byBkOGYzNGMy
+ZDVhMmRmN2Y1MjM3Zjc2MDYwZGQ5M2RmMWQwMzk1YmUyOgo+IAo+ICAgY2xrOiByb2NrY2hpcDog
+RG8gbm90IGdhdGUgcmszMDY2IFBMTHMgd2hlbiB0aGUgR1JGIHJlZ21hcCBpcyBtaXNzaW5nICgy
+MDI2LTEyLTA4IDIzOjU5OjI0ICswMTAwKQo+IAo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiBOZXcgY2xvY2sgY29udHJv
+bGxlciBmb3IgUkszNTcyIGFuZCBhIGZyYWN0aW9uYWwgZGl2aWRlciB0eXBlIHNwcmVhZAo+IG92
+ZXIgbXVsdGlwbGUgcmVnaXN0ZXJzLgo+IAo+IENsb2NrcyBmb3IgdGhlIEREUiBtb25pdG9yIG9u
+IFJLMzU3NiwgUkszNTg4Lgo+IAo+IEEgYnVuY2ggb2YgZml4ZXMgZm9yIHdyb25nIGJpdHMvY2xv
+Y2sgcmVsYXRpb25zL2RyaXZlciBzZXR1cCBmb3IKPiByazMwNjYgUExMcywgcmszMTg4LCBydjEx
+MDNiLCByazM1NjIsIHJrMzU3NiwgcmszNTg4IGFuZCByZW1vdmFsIG9mIHNvbWUKPiBsZWZ0IG92
+ZXIgZGVhZCBjb2RlLgo+IAo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiBEdXN0aW4gTHVuZHF1aXN0ICgxKToKPiAgICAg
+ICBjbGs6IHJvY2tjaGlwOiBwYXNzIHRoZSBtdXggbWFzaywgbm90IGl0cyB3aWR0aCwgZm9yIHRh
+YmxlIG11eGVzCj4gCj4gRWxhaW5lIFpoYW5nICg0KToKPiAgICAgICBkdC1iaW5kaW5nczogY2xv
+Y2s6IHJvY2tjaGlwOiBBZGQgUkszNTcyIENSVQo+ICAgICAgIGNsazogcm9ja2NoaXA6IEFkZCAy
+NC1iaXQgZnJhY3Rpb25hbCBkaXZpZGVyIHN1cHBvcnQKPiAgICAgICBjbGs6IHJvY2tjaGlwOiBB
+ZGQgY29tcG9zaXRlIGNsb2NrIG1hY3JvIHdpdGggbXV4IHRhYmxlCj4gICAgICAgY2xrOiByb2Nr
+Y2hpcDogQWRkIFJLMzU3MiBjbG9jayBhbmQgcmVzZXQgc3VwcG9ydAo+IAo+IEhlaWtvIFN0dWVi
+bmVyICgxKToKPiAgICAgICBNZXJnZSBicmFuY2ggJ3Y3LjUtc2hhcmVkL2Nsa2lkcycgaW50byB2
+Ny41LWNsay9uZXh0Cj4gCj4gTmljb2xhcyBGcmF0dGFyb2xpICg2KToKPiAgICAgICBjbGs6IHJv
+Y2tjaGlwOiBSZW1vdmUgZGVhZCBjb2RlIGZyb20gc29mdHJzdCBkcml2ZXIKPiAgICAgICBjbGs6
+IHJvY2tjaGlwOiBzb2Z0cnN0OiBSZW1vdmUgdW51c2VkIG51bV9yZWdzIG1lbWJlcgo+ICAgICAg
+IGR0LWJpbmRpbmdzOiBjbG9jazogcmszNTg4OiBhZGQgUENMS19ERFJfTU9OX0NIIGNsb2Nrcwo+
+ICAgICAgIGR0LWJpbmRpbmdzOiBjbG9jazogcmszNTc2OiBhZGQgbW9yZSBERkkgY2xvY2tzCj4g
+ICAgICAgY2xrOiByb2NrY2hpcDogcmszNTg4OiBhZGQgUENMS19ERFJfTU9OX0NIIGdhdGUgYnJh
+bmNoZXMKPiAgICAgICBjbGs6IHJvY2tjaGlwOiByazM1NzY6IGFkZCBtaXNzaW5nIERGSSBjbG9j
+ayBicmFuY2gKPiAKPiBQcmFuZWV0aCBCYWxhc3VicmFtYW5pYW4gKDEpOgo+ICAgICAgIGNsazog
+cm9ja2NoaXA6IERvIG5vdCBnYXRlIHJrMzA2NiBQTExzIHdoZW4gdGhlIEdSRiByZWdtYXAgaXMg
+bWlzc2luZwo+IAo+IFNlYmFzdGlhbiBSZWljaGVsICgxKToKPiAgICAgICBjbGs6IHJvY2tjaGlw
+OiByazM1NzY6IGNyZWF0ZSBwcm9wZXIgcGxhdGZvcm0gZGV2aWNlCj4gCj4gU2hhd24gTGluICgy
+KToKPiAgICAgICBjbGs6IHJvY2tjaGlwOiByazM1NjI6IGZpeCB3cm9uZyBnYXRlIHJlZ2lzdGVy
+IGZvciBjbGtfZ3BsbF9tdXhfdG9fZGRyCj4gICAgICAgY2xrOiByb2NrY2hpcDogcnYxMTAzYjog
+Zml4IHdyb25nIFBNVSBDTEtTRUwgcmVnaXN0ZXIgb24KPiAKPiBUaW0gU3VyYmVyICgxKToKPiAg
+ICAgICBjbGs6IHJvY2tjaGlwOiByazM1ODg6IEFsbG93IEkyUzUgVFggYW5kIEkyUzYgUlggZnJh
+YyB0byBzZXQgcGFyZW50IHJhdGUKPiAKPiBZYWzDp8SxbiBDYW4gKDEpOgo+ICAgICAgIGNsazog
+cm9ja2NoaXA6IHJrMzE4ODogdWFydDAvMSBwY2xrIG9uIHJrMzA2NiBjb21lcyBmcm9tIGhjbGtf
+YWhiMmFwYgo+IAo+IFlpYm8gVGFuICgxKToKPiAgICAgICBjbGs6IHJvY2tjaGlwOiBVbnJlZ2lz
+dGVyIG5vdGlmaWVyIG9uIG11bHRpLVBMTCByZWdpc3RyYXRpb24gZmFpbHVyZQo+IAo+ICAuLi4v
+YmluZGluZ3MvY2xvY2svcm9ja2NoaXAscmszNTcyLWNydS55YW1sICAgICAgICB8ICAgNTcgKwo+
+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9LY29uZmlnICAgICAgICAgICAgICAgICAgICAgICB8ICAg
+IDcgKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9NYWtlZmlsZSAgICAgICAgICAgICAgICAgICAg
+ICB8ICAgIDIgKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstY3B1LmMgICAgICAgICAgICAg
+ICAgICAgICB8ICAgIDQgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLWZyYWN0aW9uYWwt
+ZGl2aWRlci12Mi5jICAgfCAgMzU0ICsrKysKPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXBs
+bC5jICAgICAgICAgICAgICAgICAgICAgfCAgIDEzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlw
+L2Nsay1weDMwLmMgICAgICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9y
+b2NrY2hpcC9jbGstcmszMDM2LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVy
+cy9jbGsvcm9ja2NoaXAvY2xrLXJrMzEyOC5jICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4g
+IGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazMxODguYyAgICAgICAgICAgICAgICAgIHwgICAg
+OCArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstcmszMjI4LmMgICAgICAgICAgICAgICAg
+ICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJrMzI4OC5jICAgICAgICAg
+ICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazMzMDguYyAg
+ICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstcmsz
+MzI4LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAv
+Y2xrLXJrMzM2OC5jICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3Jv
+Y2tjaGlwL2Nsay1yazMzOTkuYyAgICAgICAgICAgICAgICAgIHwgICAgNiArLQo+ICBkcml2ZXJz
+L2Nsay9yb2NrY2hpcC9jbGstcmszNTYyLmMgICAgICAgICAgICAgICAgICB8ICAgIDIgKy0KPiAg
+ZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJrMzU2OC5jICAgICAgICAgICAgICAgICAgfCAgICA2
+ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazM1NzIuYyAgICAgICAgICAgICAgICAg
+IHwgMjAyMiArKysrKysrKysrKysrKysrKysrKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGst
+cmszNTc2LmMgICAgICAgICAgICAgICAgICB8ICAgNDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2No
+aXAvY2xrLXJrMzU4OC5jICAgICAgICAgICAgICAgICAgfCAgIDE0ICstCj4gIGRyaXZlcnMvY2xr
+L3JvY2tjaGlwL2Nsay1ydjExMDNiLmMgICAgICAgICAgICAgICAgIHwgICAgNCArLQo+ICBkcml2
+ZXJzL2Nsay9yb2NrY2hpcC9jbGstcnYxMTA4LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0K
+PiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJ2MTEyNi5jICAgICAgICAgICAgICAgICAgfCAg
+ICA2ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay5jICAgICAgICAgICAgICAgICAgICAg
+ICAgIHwgICAxMiArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGsuaCAgICAgICAgICAgICAg
+ICAgICAgICAgICB8ICAgOTMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzUwNi5j
+ICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL3JzdC1y
+azM1MjguYyAgICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hp
+cC9yc3QtcmszNTYyLmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsv
+cm9ja2NoaXAvcnN0LXJrMzU3Mi5jICAgICAgICAgICAgICAgICAgfCAgNzM4ICsrKysrKysKPiAg
+ZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzU3Ni5jICAgICAgICAgICAgICAgICAgfCAgICAz
+ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL3JzdC1yazM1ODguYyAgICAgICAgICAgICAgICAg
+IHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9yc3QtcnYxMTI2Yi5jICAgICAgICAg
+ICAgICAgICB8ICAgIDQgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvc29mdHJzdC5jICAgICAg
+ICAgICAgICAgICAgICAgfCAgIDU0ICstCj4gIGluY2x1ZGUvZHQtYmluZGluZ3MvY2xvY2svcm9j
+a2NoaXAscmszNTcyLWNydS5oICAgIHwgIDU2MSArKysrKysKPiAgaW5jbHVkZS9kdC1iaW5kaW5n
+cy9jbG9jay9yb2NrY2hpcCxyazM1NzYtY3J1LmggICAgfCAgICA2ICsKPiAgaW5jbHVkZS9kdC1i
+aW5kaW5ncy9jbG9jay9yb2NrY2hpcCxyazM1ODgtY3J1LmggICAgfCAgICA0ICsKPiAgaW5jbHVk
+ZS9kdC1iaW5kaW5ncy9yZXNldC9yb2NrY2hpcCxyazM1NzItY3J1LmggICAgfCAgNzEzICsrKysr
+KysKPiAgMzggZmlsZXMgY2hhbmdlZCwgNDY0NyBpbnNlcnRpb25zKCspLCAxMjggZGVsZXRpb25z
+KC0pCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGlu
+Z3MvY2xvY2svcm9ja2NoaXAscmszNTcyLWNydS55YW1sCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBk
+cml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstZnJhY3Rpb25hbC1kaXZpZGVyLXYyLmMKPiAgY3JlYXRl
+IG1vZGUgMTAwNjQ0IGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazM1NzIuYwo+ICBjcmVhdGUg
+bW9kZSAxMDA2NDQgZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzU3Mi5jCj4gIGNyZWF0ZSBt
+b2RlIDEwMDY0NCBpbmNsdWRlL2R0LWJpbmRpbmdzL2Nsb2NrL3JvY2tjaGlwLHJrMzU3Mi1jcnUu
+aAo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgaW5jbHVkZS9kdC1iaW5kaW5ncy9yZXNldC9yb2NrY2hp
+cCxyazM1NzItY3J1LmgKClB1bGxlZCBpbnRvIGNsay1uZXh0CgpCcmlhbgoKX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGlu
+ZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmlu
+ZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
