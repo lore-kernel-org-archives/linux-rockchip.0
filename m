@@ -2,97 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD2A606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 15:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FEF606A338
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 15:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1fIGHiNp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P0OAWgqX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2pZYzo8Z;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgZmFwBP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ueD62W0TLyvkGezuiLs14x6ixrnc3nsYv6NsnvK9EGA=; b=1fIGHiNp0OS4hw/qkgWLBdqyvi
-	dsHVmTTuvZNHhEzAfJgQVwHZJxhIxxPIW9dH2F/SqYZT65BHYmtz6bIUcwyXvGPQ5nMZKtcJE1awi
-	ytZEtAG8bn3LV0sOzB4cWqDmlpPeUU09u9ZQ846LqDaofS2Hpn2lnPXgZ715Qd0OzmfaX35/qP+0J
-	RIAkGuj9PfEwmn5AYvww5okEI+vd86nItEc2EZxMNY+ozg+KN+d4n8YI7l3gU+xWgYRNPt04RJHBY
-	gtUgcapokffrrysgLXctLrMChttqQ27NSi4nwgpSuescjX+Vn5eY6Gt1Sx2jLqCqbwTAKrmnHi48D
-	Atfeo1TA==;
+	bh=LYA+Sh9VZt68c50+onkyeGkT04mRU6vc+qAet3/OAL4=; b=2pZYzo8ZtNTLABRzs0IIxhbE8+
+	YNMNC1aX0x9VmcmTPdDsDmhyytGJTFfMBRYOata9n6atEzNEiovPg0wYtEGaA2Mx+4w9wyD/EiHG6
+	UZsECdg58/b0DYVSJfIDNuDh+uL0hS5hbOHswmA9aRjAOSHG66XyBuMiJiSLVUQk2dof9muOWbv4Z
+	mavFjVb1AKsuNbsFvR14KB+A2LdAHG/rDB9XyACtl9hJitMZ3Y3ER66tpy/Lw2McOGaitw1MLebnU
+	Ip+QjAnWuIGV6eFepHarYJVJliwDEqWDkIKgvHZK+48i8vDEKChSKiffgxZp0UvjlYV+x0CBYeIk9
+	bNUxDg4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfnw-0000000FgrA-1gHC;
-	Thu, 10 Dec 2026 15:11:32 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xbg4U-0000000FjWM-0M22;
+	Thu, 10 Dec 2026 15:28:38 +0000
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfns-0000000FgqI-2Z2N
+	id 1xbg4K-0000000FjOc-0WgM
 	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 15:11:31 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-38190551625so3498742eec.1
-        for <linux-rockchip@lists.infradead.org>; Thu, 10 Dec 2026 07:11:28 -0800 (PST)
+	Thu, 10 Dec 2026 15:28:36 +0000
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-3869f03af6aso1207420eec.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 10 Dec 2026 07:28:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796915488; x=1797520288; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GrXtvqvfUsvNOIRbLUSgL243AFHB4mRZqckOz7D7xM8=;
-        b=P0OAWgqXWZcI9J7ZoZost94Tw9wzLksyPN2vxht/bkEpFVXeDPXHBDDD7g/UcYK4ef
-         arQRTqlKlm7YDJiYmttNYy7dPKxmMT6wL/CW2chfpAVnHjGePRAucUpLUXTEBWv9f38u
-         uSo6+I2xyIWH33FXBX+9gqYR3KnNTnYCOU9td3pbgzDJ8c8UmC1rf2u3dDAZSDnL1IbZ
-         TZux8LxTb8+Sqtxjf27JKB2auACG3Jg0FTwAauAK35rqaGM9IsaIlUZfPcYAR7qmdro7
-         WnDF2OCE4lH3tWxOCPB1Ih1wTXyDvtuCzKU724vMfhOOtTdIFrRCZdYXAMyC/SBRloqO
-         7ojw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796915488; x=1797520288;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796916507; x=1797521307; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GrXtvqvfUsvNOIRbLUSgL243AFHB4mRZqckOz7D7xM8=;
-        b=1P04Ak1dUNbiQ2Otq2jkvVnochK59sgpS//yvDBzgCuntiidCK/C4rjZ2dSqcymF4f
-         7CNqQwsCe6nDoz6m1WTXVTFWK1l+Todv0yOtZUXsYGljqpeW4I4FjxCBdzJBSdI91tE3
-         MWlSna50TwbT2nZRxs2WkrOznFYfIwkunFSKr69r6r/qly0JdXJosNrxv73QXRi//G0s
-         ISV20kACiw9AdXyXkyOaLOWtTSAgxQ+cyJKudGkOISWIVI6alhvMld15jTMA2svHaMYg
-         DCrT0zIrTppDaVej/+ZcVXo5ZcTp7u+SHsnyMfuX7u1234ctbkOCdwQl8lbJ4IEq+PYm
-         1Ljg==
-X-Forwarded-Encrypted: i=1; AL+hErGxB8Jd8cTuroEKAM0o/j0mZRJB3tQwbBq/ewMu1roOyv39RpGQ0piCMMBUKjG6zOVv53BTwrRW+jKVSYjYnw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGX6zlACxDHx7Yv+yomCnOpY4FCJ8AHDEkPwBbntI7QVaCt5DdU
-	fJpkfGAfnJ4E7giPpNJstxEOKjE3+AU7ESTwFgzsPqq1S+wHHyenUmCK
-X-Gm-Gg: AZFdTZf49qt7c8M03Ryaisc+bdMqcnUK07KeUF/Zv0S20tZUZ2LL1R7+KChay3HDkTd
-	490KH6KcHBSJTC85jGyqU2erIOwnTccSpDtQJ8Iz2Lpy3v6Jm87qKmYpbpKEmfiZ7JQFI2APvQm
-	HBZ5+oyzvcJwk+7XCK+YwDX5xjvXnXKv53g6XFnb0ts0X4hYB6JRI1hKXFwg59rUi7A6IFgo/oy
-	57dDn1cH6qgWSm20Czvbd1RIqmmn+inaAHywI4kJBiYLrTlGXXdpFhKu8+sBvULTFJ/g/MjnL5P
-	oRKY7UZ0G6QucwcvKIYOR3hkCko3ihtTnXxI2xXa5YZbGUbPmpwNlBPWo4M0WX5GcYgJ8VdbIc0
-	PHDIhFtYKEdGJ8kY99mciTsCM0n5pQnsG1RrskCQpkm85I2gPSeXSUVV7heEl89UDaGANXgujfo
-	gTORQfDeWw2EaJwBaVJQXTHwOi/wAD+EreJApmGHgPcZf9Tr6YKn8knH/OD4eN2IzIvdS0njgvA
-	w08exW2CTTSLvj4ShMWB5CTJPwRy0kCIKTRPObQGWAxwmHIUi7AaHYo0ihbEOSlRpB2LVa6hlFB
-	ppqQK3MsfRyHLykflfS7S3TieOCuX0bF3r/ltdrIAyUZdRqzaA7uTV0QPPQkcSfuLfRK+EA2zls
-	=
-X-Received: by 2002:a05:7301:7a06:b0:383:71a:2b14 with SMTP id 5a478bee46e88-389bc5628e5mr5568260eec.10.1796915487493;
-        Thu, 10 Dec 2026 07:11:27 -0800 (PST)
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=HgZmFwBPSar+b3Gs/0vVxqxLnhrafOlMEMsV4M/3ek0R5w5iQAltDrQ5/fs7ktYe3E
+         NQXu2EDakFNMfCtWRrRuNhRmnjYYPeKlUhgDNnwU8uLJjuH+8ehtsyeXWbRrMia7wnsY
+         BnKYP83H0WqptHFnXbRsLtPux4KgAFDOFljv4Z3SsxnLhc0iXI+LLPP4G19OuP36PQHU
+         00rPu+BJgnG/YM8RaHWebzM2cgbTF63yvhzXPGX/RByu8cow2OcFnf3sakGyNpksqRoM
+         QCewwBteu6fogH5ZuQUyVpap8U/+Dg1bGB1ZYiUs8ZPBAWBzZ9Eny9lVrcudx3my5N3b
+         EIng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916507; x=1797521307;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=M/GAu0sD7n0C4POKhQ1y9aFEl3kMxNt/IoHvwS1aZQ73jQYRtu+Ni4Y0yLM79E3mO1
+         3DuXp4raE3gQS71Onx0aNXSusEx5eh8lgKmwWzIBJRgsqqZ+RvBT7EXWIRNfabaU95Ol
+         MD4Quzr+wVkBrKIo7/K036j7GcKFvbPZfp8vJKSpCw8Y3Qkjkbh3isfqS6nMmE6UN0py
+         co3BF9k1tGOUMweltQNh7B39GCT/OlosZkFFljaSxxGApMDFfsAq/6TASt7b3OyYLBsG
+         qR0nW6iwNQftW+KKFHSRLyCeVXPfcnfl291T+BKXxx/jKYqR5hAnd1c4O/S1c6YBxtEj
+         o+0A==
+X-Forwarded-Encrypted: i=1; AL+hErHEGwqTNsHDqknlH92yfoOugFnKleKQiqIAjLP2GwiAZOZi2HU+xTD9PmC1uwDeVYYECZgq6jHJ+XvwOCThDQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/IfN+XYDPNrK3RxEnQIgCkQJ92g7jD1A/yQuGHV6Pyl27+lDtG
+	3UOzMFkunhETUfyi3V2Ps/5pxchA4FjXt90K+5IZKt9TnoiSNIKPMLgT
+X-Gm-Gg: AZFdTZcnAsBMlR+D77h9etVmmItBFa0brR0TVYMGULTh+czrRbQwAgCqeC98e/ZhofY
+	w3wMxocTQsL7oKN+MqUlWXIwwX/pCZhSJG45/ACbkhK/x6mMuFYf96pPzylYQNUjlrCe/SbGbkV
+	nae4O8w0DcklJp6MAdgvH/n1WUyxWwle8vw6/V7vFEfJbZVo3tCh81s6WKVukHwsjV8rxkoy5hH
+	/25Wuq0tRazemzjHTIlJiQ9PiGoNsirxUyPY0Quz/tVITEurpGO++Wwxq78LMs0SIaS5EMmSevk
+	WtSG53jAuqtaTQY7k7ohxDhLdKCB6XxTwZng7hLFzb8S24Qh3K0LMyApq/hsCagGAVm4bewUkF/
+	HsahC52TGQtDcCfbYccgb6F3sjhU5dDgPPsmbEG0LZmPLBhHQhwpJtIomiL9UXC0Z77dsVXM/BF
+	k+qMY9v5fnRDD78fdoBcz1VQArNf3Bq98woSUJTYqDeEAh46IC90NisyOrPr5i9Nq7uBwYBONc2
+	DSM6zSTeJLzviPjsl9KM9lXWcoco8HD8BgYzUQ/BxDECX0JkN+yOHbQ6WwfaKF+UDSq3iLXXN1+
+	QVtz/1vQHc8I2Ec9eJ6AO2hUTQcJsCOcLULbnNoHpV5+X5KjX0oW5nbnfEREnaPGv/4oyHW/u/p
+	4
+X-Received: by 2002:a05:7300:7c13:b0:36a:79cd:12df with SMTP id 5a478bee46e88-389ccb01989mr4428556eec.9.1796916506776;
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm20433686eec.6.2026.12.10.07.11.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20780654eec.21.2026.12.10.07.28.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:11:26 -0800 (PST)
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Ondrej Jirman <megi@xff.cz>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Vladislav Leonov <vlad@zlab.su>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH v2] dt-bindings: nvmem: rockchip,otp: Add RV1106
-Date: Thu, 10 Dec 2026 15:11:20 +0000
-Message-ID: <20261210151123.1486581-1-weihong.guan@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Thu, 10 Dec 2026 15:28:09 +0000
+Message-ID: <20261210152811.1489983-1-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-5-weihong.guan@gmail.com> <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_071128_648784_A8B72FBA 
-X-CRM114-Status: GOOD (  12.43  )
+X-CRM114-CacheID: sfid-20261210_072828_166042_EAC640B1 
+X-CRM114-Status: GOOD (  15.67  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,89 +112,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RV1106 OTP controller works like the RK3528's: 0x80 bytes, read as
-16-bit words. Its CRU has the same OTP clocks: user, SBPI and APB clocks
-for the non-secure and the secure controller, an arbiter, a mask and a
-PMC clock. Like the RK3528, it needs only the non-secure controller's
-user, APB and SBPI clocks, each with its soft reset in the CRU.
-Rockchip's own RV1106 device tree also lists the arbiter, mask and PMC
-clocks; the OTP reads correctly with them gated. The RV1103 has the same
-block.
+Hi Angelo,
 
-Add the compatible with rockchip,rk3528-otp as its fallback, which
-brings the RK3528's clocks and resets.
+On Thursday, 10 December 2026, Angelo Compagnucci wrote:
+> This partition runs to the end of the flash, and that breaks the
+> second flashing with the Rockchip USB loader (rkdeveloptool in maskrom
+> mode). The loader reports a flash of 261120 sectors (rkdeveloptool
+> rfi), that is 0x7f80000 bytes, so it erases and writes the NAND only up
+> to there and never touches the last four blocks.
 
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
+Thanks for testing 2/4 and this one, and for tracking this down. I see
+the same limit on a Luckfox Pico Plus (RV1103, also a 128 MiB SPI NAND):
+the rv1106 usbplug loader from rkbin reports 261120 sectors there too.
+Reads past it come back as 0xff without an error, even at sector
+1000000, far beyond a 128 MiB chip, so reads through the loader don't
+reach that region. I haven't tried writes.
 
-Notes:
-    Changes in v2:
-    - rockchip,rk3528-otp as the fallback, with its three clocks and resets,
-      in place of a six-clock entry of its own; the driver patch is dropped,
-      the RK3528's data drives it. Prompted by Sashiko's review of v1 [1],
-      which asked whether the clock named "phy" really was an OTP PHY clock.
-    - Krzysztof's Reviewed-by on v1 not carried over: the binding changed.
-    - Tested on a Luckfox Pico Plus (RV1103, the RV1106's smaller sibling),
-      7.3.7 with an out-of-tree RV1103 device tree carrying this node
-      ("rockchip,rv1106-otp", "rockchip,rk3528-otp"), after a reboot and
-      after a cold power-on: the driver binds by the fallback, the 0x80 bytes
-      read the same as with v1's six clocks while the arbiter, mask and PMC
-      clocks are gated, and the Ethernet glue takes its PHY trim from the OTP
-      as before. Not run on an RV1106 board.
-    - The node can come with the RV1106/RV1103 dtsi under review (Simon
-      Glass's series). Applies to nvmem's for-next as well.
-    - v1: https://lore.kernel.org/r/20261203122416.682071-1-weihong.guan@gmail.com
-    
-    [1] https://sashiko.dev/#/patchset/20261203122416.682071-1-weihong.guan@gmail.com
+> I end it 1 MiB before the end of the flash, which also keeps the two
+> blocks that are marked bad on my board out of it:
+>
+> 	reg = <0x00a40000 0x074c0000>;
 
- .../bindings/nvmem/rockchip,otp.yaml          | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+I'll take that into v5, with your Tested-by on this patch. The reason
+in the changelog will be the loader's limit: the partition then ends at
+0x7f00000, 512 KiB below what the loader can reach.
 
-diff --git a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-index 7e4d5e1c4c..100aaffd8f 100644
---- a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-+++ b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-@@ -11,14 +11,18 @@ maintainers:
- 
- properties:
-   compatible:
--    enum:
--      - rockchip,px30-otp
--      - rockchip,rk3308-otp
--      - rockchip,rk3528-otp
--      - rockchip,rk3562-otp
--      - rockchip,rk3568-otp
--      - rockchip,rk3576-otp
--      - rockchip,rk3588-otp
-+    oneOf:
-+      - enum:
-+          - rockchip,px30-otp
-+          - rockchip,rk3308-otp
-+          - rockchip,rk3528-otp
-+          - rockchip,rk3562-otp
-+          - rockchip,rk3568-otp
-+          - rockchip,rk3576-otp
-+          - rockchip,rk3588-otp
-+      - items:
-+          - const: rockchip,rv1106-otp
-+          - const: rockchip,rk3528-otp
- 
-   reg:
-     maxItems: 1
+2/4 changes in v5 only in the SARADC's reg size (0x100 to 0x200, from a
+review); I'll keep your Tested-by there unless you object.
 
-base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
--- 
-2.47.3
+Simon, your U-Boot series for the Mini B has the same ubi partition
+(reg = <0x00a40000 0x075c0000>), so it would need the same end.
 
+Thanks,
+Weihong
 
 _______________________________________________
 Linux-rockchip mailing list
