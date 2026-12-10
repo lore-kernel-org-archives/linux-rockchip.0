@@ -2,87 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141C0606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 02:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217BE606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 02:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vlRyCbu1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=kVHvGf5k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cCYe9O82;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dZX0HWcz;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IiFj6N1K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:References:
-	In-Reply-To:Message-Id:Date:Subject:To:From:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=MU2agKz18PstU+9M01QXHeALwKmlNl225S5HpRZ80z0=; b=vlRyCbu1HvIx8U2ShuobBpfu58
-	zpCzXqJxjNkAkcG7aEgKpkQLNd3pWagsEEXayvjBXfLd4zwP18HB/Xo8u8FyRmgF4V3YGQ7Au9qsA
-	GqnOYfFKW4KowVGarF5uM0JyMoVVBvgyfLbt4z+W1+X8hjvt54HIKohsl9oxX1O1/3hBV7iU+CM6M
-	wBpm0SyRzz7/64HrTxGg+tRy+AnV44M2xlhDSJDPA8WeJv96MdjRQUGdtJX1nCauaDvTf8iFWnVN2
-	GplevJSb3wJvgSXz57y/Tbq5ci4z8tRAYjOJXP93DSCLPly89mIhpu6NKkMDVZ4s9JKpax4P5v4Kw
-	H7X1xP6g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bbnz9W3yReBxgKgZupTKG36aDrUbhkMe4XaJ3twEkew=; b=cCYe9O82Z1/HKvfcU8kmXiIfXY
+	6Hzlvg0tAJh9FoSZznRqmRaL1AxfX8PpwfOekrfitoGOd/GcSEnanha/yES4ZozyxHyFLTcIAkPjf
+	rdbYkUv/hA44ZZkwntj7B3QN8gjDHDllO+1izhLTcJR//GTdEBXfas0UlkgsjJ4gXu4/J3GQUJVH+
+	VJfFv7ZBASlG38R2JYZWeJB86yNBoDgm15NAVbU7o84odSkHmlsUOs8R1G1DmqlnfKvvrE4GkYXMQ
+	g0ATj04NIXtzMc4wGW87aAJvQKXEydsVjus8Jy9JY2ys2rHSoPNddf9QfraqFIQ3I36qtKdsR2o7p
+	+M74lM7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTae-0000000Dfwu-2gou;
-	Thu, 10 Dec 2026 02:09:00 +0000
-Received: from bg1.exmail.qq.com ([114.132.65.219])
+	id 1xbTan-0000000Dg0E-47Ty;
+	Thu, 10 Dec 2026 02:09:09 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTaW-0000000DfsW-03KD
-	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 02:08:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
-	s=altu2504; t=1796868436;
-	bh=tjbF2C59jVZQ8n4nT16x0yM6tuahBbBrdlJ35QiJdME=;
-	h=From:To:Subject:Date:Message-Id;
-	b=kVHvGf5kHbPOVhIqFn1ilu52ceWgLdqmhkcntEJN6uNOL+NO71d3CLdbpFw0Trd/s
-	 hsTqB3Y1JFZfk9XR0KzSm5qhLbPlRy2UhsY9WrarqqpilH2+nEqo+8XNnmpyM3dCXQ
-	 2UPfh1KXkevFJ1sZm2bGM753IDNgKTnTwrt3K/fQ=
-X-QQ-mid: zesmtpgz7t1796868434t8f7aefc0
-X-QQ-Originating-IP: oi1qyuzY7FERIeNGXfyArncuZY6GWJmw9pPFWk96pPg=
-Received: from DESKTOP-8BT1A2O.localdomain ( [61.154.14.86])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 10:07:04 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7823255666568310734
-From: Chaoyi Chen <kernel@airkyi.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [RFC PATCH 2/3] drm/rockchip: vop: Drop rockchip_drm_dma_attach/detach_device()
-Date: Thu, 10 Dec 2026 10:06:50 +0800
-Message-Id: <20261210020651.167-3-kernel@airkyi.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261210020651.167-1-kernel@airkyi.com>
-References: <20261210020651.167-1-kernel@airkyi.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: M3uTjkO5QXGxXwZZ1b9XRsdLTXTSzKXIhMp9Gs2rDvEUesyuMwiokpDF
-	q3Fqwh6Osot9Lv6NrnzIfEWrRxI02dqieISz6koFmpHxgJJnKwpCN8ghjrlZRznD5v/tbk5
-	C4Adjj+7wWnhjasBagNDCIZ73hQbrA2s7f2hARZ6UghvrONGDy+Qdb/jmKwMCWXx6u3OAQ7
-	am+/exYDUwTYWzz/eCOStmu8CF7QewtMBgUoXLNUCAL6BSIUgpR2y8rWF944FKQ5NY63F2l
-	tHybhD10T6aQH2nN4k/sO+4u+fZ/KdiPB7Yur1RAAg65Qv8dKP8SnyyoUOdmR3oSTbJrSrP
-	+yS9F+aPiVRVTQpZaWaQiYI63xL+3zC24GhuxlWw5qTtLesicSZsQ6bEg58YUUhBRtzqbZF
-	KrUTeV/s5ogfQn65LQs1XgGNz7ZYs6TGQV08QgiDRd1NVcosJ86dA5CrCylxdD8TNHn54f7
-	HHdQ7x0x8csOtas+cFXP4j1WpplAsLZtV32hxy18oVntRWqYj/KX3zIX/3Vz44jE3K3n9CZ
-	WTajm3wlYKSzT4cTBeWm4bm1yaKkKLm0sLHSW2hIIeOIxcUkHBHPaA48jbGV1Vhz29a3DKc
-	JpLvKNlPY6TL4Ei5dDlNNHacN3nYlFsZBVVS8liOGyEMPHZHU00ET28n2G0i6RvbpUhrLZR
-	jvwdWLWv+Ub1V92uXOLXBUbNuNn+walzzar/2sTLnCSLo7vPxwDNcQmZ3wTmMZ6wA2j5nO8
-	Shsb1D2nXI+BKTgwrDt1VeB3ej4gRhA9z+rm1loPcnSEGO9Y9doT2qExfTo83hVQLaWFNEs
-	DqDbvTlcoRLkyylViyW7aNDqGtEf7YL/IQljPXivnl79VtRuYP1bR5qGzAm2y6xTJXAlomi
-	SryOCho5kjO45Y25zyY3bMlFcT17hvzASkAUMLbJgxzBQ9gamDKI8cDQ/fGj5suESUsOfJd
-	mTN7QldYRqVdxcuNXiwHcmn5tAw1Utk5ADPBnNalvssVYr1Pr53xh/3wIOP1JHpIMnJ29kh
-	4/KLiK1swWlsT5dhx/sjqj3zBs9Rn3Uomq2pqtHA==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+	id 1xbTam-0000000DfzC-0hwF;
+	Thu, 10 Dec 2026 02:09:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=90ce1U0HkTc8FxtHfp6pNvrnJgCy1cGm/ohJlPNRdwY=; b=dZX0HWcz0uddkY6TvErTO57EIo
+	I0+LaT2EIkt3EOl5me2ee8E7xtFks/JPJZYsyJ3Do8gZ2rbMaTY2o2H3sYsFKHVGKw4Zk2mn/aYg9
+	ll3lB6TlsfpW0Zt0B9Ywr9Nu3b+J6wLxxbE0/7+DWLXZOBHuW0w9MQ27H5CD6mWw+yIOoPJ1CfjU3
+	5Le28UsUx09rH+V5Oc9TFtD9wjqkALVLD883vVEaoHuQLephBaZeoTZQbPFB9uCJ60OteiEofaO38
+	QYOMWAQub+bhE/SQ82TrT+pNyO/zTADVUfr7hTnwxBZ/HZDCK2dwM2iXIlYs5QIb7bXxrPTCMHsT+
+	XM5+gGaw==;
+Received: from m16.mail.163.com ([117.135.210.2])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbTac-00000001FIJ-49bb;
+	Thu, 10 Dec 2026 02:09:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=90ce1U0HkTc8FxtHfp6pNvrnJgCy1cGm/ohJlPNRdwY=;
+	b=IiFj6N1Kk2pA3x64S0miXTmn3RAd7+DMCm7UDHEjOptHhpckrR7IuQGetjHz/8
+	8NqPlu4BNUNh7lLYckN5K+yGI2QiR/hGwbDiLs3fY5hCusiyVOLTSvUwcopOzBLQ
+	1ryLLJu7dePBI9xvwsD/m8sBxn2rwDPbItiX808tLXbK4=
+Message-ID: <ce6e50cc-0ea2-4c85-b1c0-501d6acd9e62@163.com>
+Date: Thu, 10 Dec 2026 10:07:39 +0800
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] PCI: meson: Remove redundant MPS configuration
+To: Bjorn Helgaas <helgaas@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Yue Wang <yue.wang@amlogic.com>, Rob Herring <robh@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Keith Busch <kbusch@kernel.org>, mx2pg@pm.me, Lukas Wunner
+ <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+ Mahesh Vaidya <mahesh.vaidya@altera.com>,
+ Ricardo Pardini <ricardo@pardini.net>, Shawn Lin <shawn.lin@rock-chips.com>,
+ =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, Myron Stowe <myron.stowe@redhat.com>,
+ Jon Mason <jdmason@kudzu.us>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-rockchip@lists.infradead.org
+References: <20261209225815.GA1680263@bhelgaas>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <20261209225815.GA1680263@bhelgaas>
+X-CM-TRANSID: PigvCgD3v1N1CRprnjo+LA--.25948S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JryfKryruFy7Gr1xZFW3trb_yoWxuFy3pF
+	y5XFnYkFW5Xr4ruwnF9an8uaySywn5Ar17Xr9xW34SvF9IyFyUJa42kF4rua4xXrs3G3W0
+	yrn8W3y3X3WYvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UemhrUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BjBZWsaCXgQ2wAA3b
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_180852_406008_5568A523 
-X-CRM114-Status: GOOD (  11.40  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_020900_206289_6A31ADF3 
+X-CRM114-Status: GOOD (  32.41  )
+X-Spam-Score: 0.4 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,84 +96,200 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Simon Xue <xxm@rock-chips.com>, linux-kernel@vger.kernel.org, Tim Surber <me@timsurber.de>, Sebastian Reichel <sebastian.reichel@collabora.com>, dri-devel@lists.freedesktop.org, Francesco Saverio Pavone <pavone.lawyer@gmail.com>, linux-rockchip@lists.infradead.org, Chen-Yu Tsai <wenst@chromium.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-arm-kernel@lists.infradead.org
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Attaching the IOMMU at CRTC enable time, after the VOP driver has
-enabled the clock shared with the MMU, dates back to when the VOP MMU
-DT node had no clocks and power domain of its own.
 
-The rockchip-iommu driver now handles the MMU clocks and power domain
-itself through runtime PM and re-enables iommu on resume, so we no
-longer need to explicitly manage whether the IOMMU is enabled via
-rockchip_drm_dma_attach/detach_device().
+On 12/10/26 06:58, Bjorn Helgaas wrote:
+> [cc->to: Hans]
+> 
+> On Tue, Dec 08, 2026 at 03:21:31PM -0600, Bjorn Helgaas wrote:
+>> On Tue, Oct 20, 2026 at 02:28:57PM +0200, Niklas Cassel wrote:
+>>> From: Hans Zhang <18255117159@163.com>
+>>>
+>>> The Meson PCIe controller driver manually configures maximum payload
+>>> size (MPS) through meson_set_max_payload, duplicating functionality now
+>>> centralized in the PCI core.  Deprecating redundant code simplifies the
+>>> driver and aligns it with the consolidated MPS management strategy,
+>>> improving long-term maintainability.
+>>
+>> *Sort of* duplicated.  It looks like meson_set_max_payload() has
+>> always been broken because it always set the Root Port MPS to 256,
+>> regardless of what downstream devices supported.
+>>
+>> This series makes the core smarter and less broken than that, so we
+>> should definitely remove meson_set_max_payload(), and removing it
+>> should actually *fix* things, e.g., downstream devices that only
+>> support 128B MPS.
+>>
+>> We might even consider a Fixes tag, although this area is sensitive
+>> enough that I would hesitate to backport to stable, at least for a
+>> while:
+>>
+>> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+> 
+> Can you chime in, Hans?  I think meson was previously broken and we
+> should say something like this:
+> 
+>    PCI: meson: Remove dangerous MPS configuration
+> 
+>    meson_pcie_host_init() previously set the Root Port Max_Payload_Size
+>    to 256, which was an optimization as long as downstream devices had
+>    Max_Payload_Size Supported of at least 256.
+> 
+>    But if a downstream device with MPSS=128 issued a MemRd larger than
+>    128, it could receive a completion larger than it could handle,
+>    resulting in a Malformed TLP error.
+> 
+>    The PCI core now increases the Root Port MPS as long as it remains
+>    less than or equal to the MPSS of all downstream devices, so the
+>    dangerous meson optimization is no longer necessary.
+> 
+>    Remove meson_size_to_payload() and related code.
 
-Drop these things.
+Hello Bjorn,
 
-Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 20 --------------------
- 1 file changed, 20 deletions(-)
+Agreed on all points.
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-index b418545adcf2..033ca366f436 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-@@ -636,19 +636,6 @@ static int vop_enable(struct drm_crtc *crtc, struct drm_crtc_state *old_state)
- 	if (WARN_ON(ret < 0))
- 		goto err_disable_core;
- 
--	/*
--	 * Slave iommu shares power, irq and clock with vop.  It was associated
--	 * automatically with this master device via common driver code.
--	 * Now that we have enabled the clock we attach it to the shared drm
--	 * mapping.
--	 */
--	ret = rockchip_drm_dma_attach_device(vop->drm_dev, vop->dev);
--	if (ret) {
--		DRM_DEV_ERROR(vop->dev,
--			      "failed to attach dma mapping, %d\n", ret);
--		goto err_disable_dclk;
--	}
--
- 	spin_lock(&vop->reg_lock);
- 	for (i = 0; i < vop->len; i += 4)
- 		writel_relaxed(vop->regsbak[i / 4], vop->regs + i);
-@@ -699,8 +686,6 @@ static int vop_enable(struct drm_crtc *crtc, struct drm_crtc_state *old_state)
- 
- 	return 0;
- 
--err_disable_dclk:
--	clk_disable(vop->dclk);
- err_disable_core:
- 	vop_core_clks_disable(vop);
- err_put_pm_runtime:
-@@ -767,11 +752,6 @@ static void vop_crtc_atomic_disable(struct drm_crtc *crtc,
- 
- 	vop->is_enabled = false;
- 
--	/*
--	 * vop standby complete, so iommu detach is safe.
--	 */
--	rockchip_drm_dma_detach_device(vop->drm_dev, vop->dev);
--
- 	clk_disable(vop->dclk);
- 	vop_core_clks_disable(vop);
- 	pm_runtime_put(vop->dev);
--- 
-2.53.0
+meson_set_max_payload() always programmed the Root Port MPS to 256
+without checking the MPSS of any downstream device, so a device that
+only supported 128-byte payloads could receive a completion it
+couldn't handle.  "Dangerous" is the right framing, and the Fixes tag
+is appropriate:
+
+   Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe 
+controller driver")
+
+The MRRS part is indeed only a rename plus comment and warning text
+updates, with no functional change.  I've split it into a separate
+patch and am resending the two patches below (the second is purely
+cosmetic).
+
+
+Best regards,
+Hans
+
+
+
+> 
+> Looking at the patch again, I think it's kind of messy to mix up the
+> MRRS changes with the MPS one.
+> 
+> AFAICS there's actually no functional change in the MRRS part; the
+> only difference is the rename, comment change, and warning text
+> change.  Those all make sense (at least to the extent that they're
+> meson-specific, which I doubt), but IMO doing them in the same patch
+> adds confusion.  I think it would be better to do them separately and
+> decide why meson needs it at all.
+> 
+>>> With meson_set_max_payload() gone, meson_size_to_payload() is only used
+>>> for MRRS.  Rename it to meson_size_to_mrrs(), update its comment and
+>>> warning message, and drop the now-unused PCIE_CAP_MAX_PAYLOAD_SIZE and
+>>> MAX_PAYLOAD_SIZE macros.
+>>>
+>>> Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+>>> Signed-off-by: Hans Zhang <18255117159@163.com>
+>>> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+>>> ---
+>>>   drivers/pci/controller/dwc/pci-meson.c | 27 ++++----------------------
+>>>   1 file changed, 4 insertions(+), 23 deletions(-)
+>>>
+>>> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+>>> index 8559d132dcde..48e88e425474 100644
+>>> --- a/drivers/pci/controller/dwc/pci-meson.c
+>>> +++ b/drivers/pci/controller/dwc/pci-meson.c
+>>> @@ -21,7 +21,6 @@
+>>>   
+>>>   #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
+>>>   
+>>> -#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
+>>>   #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
+>>>   
+>>>   /* PCIe specific config registers */
+>>> @@ -37,7 +36,6 @@
+>>>   #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
+>>>   
+>>>   #define PORT_CLK_RATE			100000000UL
+>>> -#define MAX_PAYLOAD_SIZE		256
+>>>   #define MAX_READ_REQ_SIZE		256
+>>>   #define PCIE_RESET_DELAY		500
+>>>   #define PCIE_SHARED_RESET		1
+>>> @@ -256,45 +254,29 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
+>>>   	meson_cfg_writel(mp, val, PCIE_CFG0);
+>>>   }
+>>>   
+>>> -static int meson_size_to_payload(struct meson_pcie *mp, int size)
+>>> +static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
+>>>   {
+>>>   	struct device *dev = mp->pci.dev;
+>>>   
+>>>   	/*
+>>> -	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
+>>> +	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
+>>>   	 * So if input size is not 2^order alignment or less than 2^7 or bigger
+>>>   	 * than 2^12, just set to default size 2^(1+7).
+>>>   	 */
+>>>   	if (!is_power_of_2(size) || size < 128 || size > 4096) {
+>>> -		dev_warn(dev, "payload size %d, set to default 256\n", size);
+>>> +		dev_warn(dev, "MRRS %d, set to default 256\n", size);
+>>>   		return 1;
+>>>   	}
+>>>   
+>>>   	return fls(size) - 8;
+>>>   }
+>>>   
+>>> -static void meson_set_max_payload(struct meson_pcie *mp, int size)
+>>> -{
+>>> -	struct dw_pcie *pci = &mp->pci;
+>>> -	u32 val;
+>>> -	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+>>> -	int max_payload_size = meson_size_to_payload(mp, size);
+>>> -
+>>> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>> -	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
+>>> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>>> -
+>>> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>> -	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
+>>> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>>> -}
+>>> -
+>>>   static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+>>>   {
+>>>   	struct dw_pcie *pci = &mp->pci;
+>>>   	u32 val;
+>>>   	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+>>> -	int max_rd_req_size = meson_size_to_payload(mp, size);
+>>> +	int max_rd_req_size = meson_size_to_mrrs(mp, size);
+>>>   
+>>>   	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>>   	val &= ~PCI_EXP_DEVCTL_READRQ;
+>>> @@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>>>   
+>>>   	pp->bridge->ops = &meson_pci_ops;
+>>>   
+>>> -	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
+>>>   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+>>>   
+>>>   	return 0;
+>>> -- 
+>>> 2.56.0
+>>>
+>>>
+>>> _______________________________________________
+>>> linux-amlogic mailing list
+>>> linux-amlogic@lists.infradead.org
+>>> http://lists.infradead.org/mailman/listinfo/linux-amlogic
 
 
 _______________________________________________
