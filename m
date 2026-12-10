@@ -2,103 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F32606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E941F606A331
 	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 03:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zu4ysMDa;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=eHU68Kgd;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oeLEKxS3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nEaqoDEJ;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=my07H9FM;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZgL1qAfX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8+tc4eeaZV68GW3qM8tkjtnimSAdOaYOeymimHhBdXY=; b=Zu4ysMDaHTxYndDpuacprD2Rxu
-	MqySJrN7MJxZiMQjBQ5xkuBAO+01qG/G8+K7ZwS7f9ypa1+zst2dZ0HujqoustuWSnazXAr3oUXj8
-	N8lrI+PWdA29IxvFzn9mNZ+Lvbund0rQS2JFUmR9SeyGVFptp6g5210QBrAYJv2M5CSiwAi+Tyeh0
-	vf+Uxg+mi0CuN5K98Eu3tSQoWa65G080yFPaSP+SAdRiVKJ4fQp46cVlojKxt2NR5qAyPSSXm8b//
-	2EU12AB/XZHaWteUV5CHblJH2fVgJ5dNfZ7G0Tq++GHCFX5Rk6+gUkFzqT1W1w2l9T8/GdgLUVSwo
-	krSzmSEg==;
+	bh=yUwTtO01JlA9sIbErJ8VQPM/ZzO3amVC/0g1E5hnBoE=; b=nEaqoDEJNtRl85Kf6IcucPKyCe
+	SkvGzWx8zVnMxjaJSOTf3r5GW3Pb8UmayOJWM/4cR/Nf47rs/S6ISt8JhiUJfYbDtFd+SdMLjyJvu
+	lsI2aMWks+yhAqfrjT0wTXSIktRmEIaq+BM7Jwb9X/ldiEcdlag47m0xobdPHwsbi7Lgo7fAz1rA2
+	nceeSAmR9xygRfTtVMJyuWhs2oiV4qxXhzJa45zJzYdO/PuBaytEy0XSqGTd4QPpFnXxBhNUZcYRF
+	6SOlwht0zxNRD63bwnwWb+adM/iNQ3ELFwccQulXfpYOeb+6fwnbLhpHztGEM0DzG13kcUQ0BfFIx
+	hTpD/NgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbV7R-0000000Dp7L-2syT;
-	Thu, 10 Dec 2026 03:46:57 +0000
+	id 1xbV7V-0000000Dp8f-0OM7;
+	Thu, 10 Dec 2026 03:47:01 +0000
 Received: from fhigh-a5-smtp.messagingengine.com ([103.168.172.156])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbV7P-0000000Dp6B-2pdd
+	id 1xbV7P-0000000Dp6C-43Ih
 	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 03:46:56 +0000
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id DF6D71400204
-	for <linux-rockchip@lists.infradead.org>; Wed,  9 Dec 2026 22:46:54 -0500 (EST)
+	Thu, 10 Dec 2026 03:46:57 +0000
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 277CD140020C
+	for <linux-rockchip@lists.infradead.org>; Wed,  9 Dec 2026 22:46:50 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Wed, 09 Dec 2026 22:46:54 -0500
+  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 22:46:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796874414; x=
-	1796960814; bh=N3rgV1l2pMBBMjoW0dQyQItVtlPMsGoxbRXQcGE4Pmk=; b=e
-	HU68KgdtEQSi8Mu6L2X+PhAsfrUBuGZHCowpx1Hp3VV/1sXYht/90mg4vHfpjos5
-	ZDjnsA6dm461o798zb05xKuKADdOcPD8aR/fCOtCBixMmCUvvp6aIQaLhpJtlKgh
-	AvDmGQJ96l4PFX86leInCOzY0hzwKt+66Gcd0atiB/EwI5ocxESGUIzW/JJvC4Ri
-	sCa3QGApYpeKJp0F+EtZglOa1MQF15ljOg/+XNUTraUhCGc5mf8B+cEBzTfm8WQj
-	duqQRtnM9D8Dzl+OLRfzGF++6urIW40nfhPaL+ZHy6ikt/nLM3yjLp3TW+oYwT4q
-	Hv02cI2K/HznDMMFMjT0Q==
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm2; t=1796874409; x=1796960809; bh=iEfen4xGSk
+	TEQBlmpsEZjjN/x7QJr/H+BQY7QNUYSA8=; b=my07H9FMhFyLfjPEx5e/946ZSI
+	EPGX59IbWIJjUjw8iuLMTY6P4yWyhZmChuYR3OiFT30eb+K5lQ4F1HXbpoq/HKXF
+	GunoigwpM7So95bkF1QIvXmNbQNSTSdN4+WrsAuld8aITgSa+Q4tsKm1BJpHzkv9
+	yobItnk8raZ73cq6Xek73b0HYWJxq56CZEu1J061a+hV6NS9yM7f7ArjOfOKYtRU
+	JLllksWMpJwdFrI/6Xkz/KGsX1Yxbbpwf8ljlmZ2kipf45E0TZWH79F2zqEh3OkN
+	6lh/hFNAAMCECZUEC8ptZqI02t7NTTKpKEDgS7rYyiPzMkWg7VEbzUF+IqXw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796874414; x=1796960814; bh=N
-	3rgV1l2pMBBMjoW0dQyQItVtlPMsGoxbRXQcGE4Pmk=; b=oeLEKxS3XaGqdLAVg
-	I4nyGtZpkZeg/drirb9r5+jU85/7b5uxBpZMVJM2TijJswluETcOLtLYNO3Tr9rM
-	y4IGoY07sJHfNzcc9COZSQfyZZtGB6vqP8q05Bo/cz8Lxo2UdeFOQi/PDiP444fE
-	PG68TdX7rhYPwIw2tnJngJCFAz5azDJHIbELNxP440d5qgR26a237p2wO8NrB/MQ
-	q1OY2k4GMZn7vgHvE4hfk2xFF2ztaDxCQeZUJgE+E0+cz/TJ1f0QhZEQ1PQHGeYk
-	QnlkyMD+ieu25YM3tBVG0M5Tas1erKcEsRtTKMj9WM86mi0z4i1lOGggPVEju3CS
-	oHdfQ==
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796874409; x=1796960809; bh=iEfen4xGSkTEQBlmpsEZjjN/x7QJr/H+BQY
+	7QNUYSA8=; b=ZgL1qAfXBHKSlyvBU4kA0ZDewqM7Rm1Tsf/fL3DSREF6gnDO3SO
+	EwD+GGM8x6jiIsaLE0isI+WwjJ6nKWXmygdJnoIXrAcPNA62VmhriygAUrCPoL3j
+	Ns1fch+9xOY/BLSAk73HBGsY7oGeddCFcD8IHs4KV6y6UV2Jq1/RPZhPNjrz4U8l
+	7Cx1eCQBEmntMbCzSa4Hd9tALyGKhLai3jpMG8x6pem7cl54pJCIymBLK3W0MTKh
+	yJPOfH8spXPbWsbFxLWq9t7ONQoyV5NrWkPLXerNJWTPcxI+t9a9xwYiavL5tQ9z
+	5BF0aQfncLVjqBDjxxuXj2+bpCDiYa+/zww==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796874414; d=gahingwoo.com;
+DKIM2-Signature: i=1; m=1; t=1796874409; d=gahingwoo.com;
 	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
 	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm2:rsa-sha256:YC4bEW4Rak+rKP+9R9KDR5ZcC2NdzxaZMhxveFEH/jRWgXf
-	hLuRkpX3wPeYQvFdsy/1qbXTrWOBXJeDKSJtUUgkK01HPP11P7AihDr/g2oEaRFA
-	UBwjtXXg88d3IimHtquggMq9Dfhi4OKC6S2QlKHws0cWWcn262zyEtoikXuTkgzx
-	prWRC2p/mkaChkJrGQ+YnLpLw9R8pHNokoOmZaogXZc/CAl8ed2jM3B0dl+wNz9S
-	o5nFzPDKKgmbX1P8IdzLMSfFIqYHncG+5WlF17qibzKZLnSI04lo0Ny2WhL2hr6x
-	oHw+QyDfUbZXCLi5QktUn90IG4u8NxD4x+sFpNQ==;
+	s=fm2:rsa-sha256:ZY03+9ydBh6dpCzU4D3je9/M4LxZybS/T/Dpk8IYi6IJH5E
+	l8YiV5YVTw9yu68ZWZMvEQ6tq2s8Wg3qto5frSajtP1ELHs+RiKgY8Vg5+eQCwzy
+	6zKzo+IQB1ZPES0fSNddMkvD/MhwEEbEhyJPPUVhu7ezQRpNAwL5HJgNqs0Ux7w5
+	YaG+T/kDJjhhAVjhWXnY4JvoK+AjDvWzHqocNWCFIQE3CDNYhwUB0h6eEuwC/zn9
+	m2ZYnodOGR9sJHIdKNmVw+L0erD5EUtWqfObPQ0mNQ0LQymZYW4xrRN0nX9ROex2
+	Oq/27OnLRvHKH8JVH6d3F7UZmmqVrRe6jbEck5Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
+	action=mi-m=1; hc=9;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:25jZ7m2/GIm+dYOhPbPgfbNQ2E86lpG3HT1Jo+sdI+c=:+PHZ7C0/nYZlDdSdy5+YlX8XxBMfpg6u5G6adgHWg6Q=;
-X-ME-Sender: <xms:riAaayTKurmRpnYqon3NtVkZi1jY84-e9tNw6ofjSXXku1u4irH_Iw>
-    <xme:riAaa0VQIO_VP-8_0cpnbCtEuzTlxRXrHFRpaIIcHDOhAj2dRyaPSS4QivrA4uI6d
-    PxB_mEE5MT_yxrJkRSsb3zLw3iqUf8mX9mJFFQPhs6awuqeOKnLAD0>
-X-ME-Received: <xmr:riAaa0RkIiKETsn80ppu0XhDimgC1Ge7lXKSg3h-LM7HL4SJsMZAoox1HPGhWhDiKgYnVzn1TJiY2zDQi3foYGtDU-MT2Rm_BpD6H9l1YA>
-X-ME-Proxy-Cause: dmFkZTE0x+WB+YkwZqJ00NAPSQR+fLe+woDlPrH9kgiVJEQrfyB4TFIrS1wCQQidePVf2K
-    KCiWiu+0x6h2jRRBs2500oU3fJuf8OVKCPCeb3HMVx5kpi//gfKZeiir03a7H8p/2ULrS0
-    Udz2sSANAFToTT9YNGfPVtBxR6EKDriCRRI+m+CItiukdO4PlyJQNnCWg+WrDf0gZneTnz
-    noRH0loT+a/C1H7Pi/Z3QEmsalgx3jv7MdmrfqNtn0AX61eQu1dsImTvKtjEM5HmQ/k2So
-    A5wrnwU7ttIsqmMmLBbCxbC3nz0g9pqWSOlUEvPTiym/Oon/UAQSAtfQWznF/4x+PcOhLY
-    nhEL77do9EUr8H8OuXytXNbAFPgMAp4dXxBeI8FcvAbpJyjbwrNCqetpCPgnZfvaAMn6Tx
-    5FBeU3/64QtPJyQq58L0UOIDkD+tHetjaYdUzFKdc4k4FevWbXRpNGZwVJt1zV508/ZGry
-    rlRCFAUFBrS9WD+2ITe1S9he0yqItePzuppJR2sBR5Y7aZSEevg84qAZ/KBgKgfKQJ+LhV
-    y44PU8LMUk/9SkF648T6pbzSqJIOS4e4wUMPBil1rDm8yn3I9K5KEz7IZvg4gBTW4OinIM
-    A6T/TerrusT+l3sAbudl0VLy92WfpAtlkdVZeOF+bW/pHP8I2YrZ40rILfiA
-X-ME-Proxy: <xmx:riAaa03K3gWXHy1wU_lRBqkCKMvJknUM5-84lnKHE50ax8ZqGnn_lA>
-    <xmx:riAaa8cot0r7WBdQ7Cy59F0K7L3qjV6HyL-Igg8Lp8HuB_7ce8YOHA>
-    <xmx:riAaa0OeFWFUNFVp4YjGXGK5u50ziFaWtW5wLSAIjf_f8oEKiR7vag>
-    <xmx:riAaa4X96FXl3eYaKXPB5-qdeYfwCK9heH6IYt9b0J6weUft1_QZPQ>
-    <xmx:riAaa1kr7J-TCIVgxsLzH4OJWy9luXkAzEN2uayTBnf_sHaM207zgeTg>
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:vv1NeqzdOHAys+GBBR23zBfp1rxy41e4mgJGRHtAaK8=:gRwYcurL4XbXDhuQxJ4hgs3LpEZhhtMxVpeLNZSyGIE=;
+X-ME-Sender: <xms:qSAaa8RRfOE8UsAbhTQ3ZtNjmA4D8dn9_MjjyWAeJpQhnOBH8iNN0g>
+    <xme:qSAaa2XP4IM0iSf6BEt2L1jGTb5HShYjrUx1f0zgfRz2PYzAYAXLCcXwDxgCgQ8h6
+    CF0IelxDsfQSUTzOZnnVXI67tgiSTQlUEopbp9-CplhVbBNI7mhJCot>
+X-ME-Received: <xmr:qSAaa-REz1uvcoxhMw3NYonybz5k9q1GkG7-k09jU5RRNRp3hsDR8c_yB_MPxbGAw7oKqGGFUNQv_W3A5PIXTwWPyqWm1xehwkjIWc64Sw>
+X-ME-Proxy-Cause: dmFkZTEdAqeBLcp91zA6BvuLNQKlwS0NCZLk/VUGKje8rCbG5TTgWIz67Jdqq3GsgABzsd
+    4uX6mvk0Z4QYZnCgFmXaEOBKTlAqcbGzBpcyxm6FAXnjt6eGtrWHy6paZQ5eRARrcTtR5N
+    irkkpTHFxpdGCp9S8smfAIR+Y0yJN2bxpD17NMuEQrgEBfp9TI7P4Avq0l4KZunLQFWecP
+    w4bC23RjtaCIHmx50NvS9+YVlxwrtYMpkofLmog7clFGOWuniVSJkOURth9jtaSinu0vtU
+    yaKSpn4hZfn9cbxMZZjj/AnwnihLLSUMAZpWhiS95wenU+1f+2czT2LMftxhY2wzVINQoC
+    vNvG8xkT15sTLzu1fIPHypLVu8Xf9qmTCZ7JyUvK2H1C3LGOY+8l0G0kOrNsGRPkGf4zkt
+    a81ntFSR0d6ErvCIrwj9MksOzRExt3+Nf/sHO9OFDLuZCXPyV3fx2J3UbRDwt+IWwYroM6
+    YLmbW79dVi9lFRMyJC0Q4w4GTJUmJ4vxdElU89L4AP1CJ4j4QnUiIaiQAEuwpNgRonZOoW
+    mmX8oHUOJiMrPcGVfOkygs8Tn7qI87qm5T9TKVAugu7h6cb/1utx3tez67/VMXdoxi76HL
+    DzxTMHzOig8DCbv0JtDT69rLgJRMzyZ8igxh95ssCyJsNwLozv6RM3YJ4r+g
+X-ME-Proxy: <xmx:qSAaa20uyrm83mwBNfzI9qTQpMZYsIzRWwG5Xz7IsrAG27PIaG_sCQ>
+    <xmx:qSAaa2eKZW_T6rQ_lKshdi3-NoZCqhDO0ryAMXH3uxwfRIDr5HteFA>
+    <xmx:qSAaa2Pvimpq_idX9QFI-919iBf1N1q3TNO6yt4464OkI0rwh625vw>
+    <xmx:qSAaayVIP027ZaA6aKxEijNFiJSCSf1wCOF21LhvJjttcxWu-8UE8g>
+    <xmx:qSAaa1O-tbHq5cxRGwCFFd6GFp_Bo3URQIf05xrW_3VwlURIIDnvGJp->
 Feedback-ID: i7a5e4b5f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 22:46:52 -0500 (EST)
+ 9 Dec 2026 22:46:46 -0500 (EST)
 From: Jiaxing Hu <gahing@gahingwoo.com>
 To: Heiko Stuebner <heiko@sntech.de>
 Cc: Rob Herring <robh@kernel.org>,
@@ -109,17 +107,15 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Jiaxing Hu <gahing@gahingwoo.com>
-Subject: [PATCH 1/2] dt-bindings: arm: rockchip: Add LCKFB TaishanPi 4M
-Date: Thu, 10 Dec 2026 16:46:23 +1300
-Message-ID: <20261210034624.430113-2-gahing@gahingwoo.com>
+Subject: [PATCH 0/2] Add LCKFB TaishanPi 4M
+Date: Thu, 10 Dec 2026 16:46:22 +1300
+Message-ID: <20261210034624.430113-1-gahing@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210034624.430113-1-gahing@gahingwoo.com>
-References: <20261210034624.430113-1-gahing@gahingwoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_194655_779840_ED2662C0 
-X-CRM114-Status: UNSURE (   7.59  )
+X-CRM114-CacheID: sfid-20261209_194656_076922_034972F3 
+X-CRM114-Status: UNSURE (   6.61  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -134,38 +130,32 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The LCKFB TaishanPi 4M is a single board computer based on the Rockchip
-RK3588 SoC. Add a compatible for it, following the TaishanPi and
-TaishanPi 3M entries.
+The LCKFB TaishanPi 4M is an RK3588 single board computer. This series
+adds its binding and device tree.
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+Tested on the board with an Armbian 7.3.8 kernel: eMMC boot, both
+Gigabit Ethernet ports, HDMI0, USB 3.0, USB-C data, NVMe (M.2 M-key),
+RTL8852BE Wi-Fi (M.2 E-key), the fan and the UART2 console.
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a9f196c26f34..c76cf4fd0fca 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -866,6 +866,11 @@ properties:
-           - const: lckfb,tspi-3m-rk3576
-           - const: rockchip,rk3576
- 
-+      - description: LCKFB Taishan Pi 4M RK3588
-+        items:
-+          - const: lckfb,tspi-4m-rk3588
-+          - const: rockchip,rk3588
-+
-       - description: LincPlus LincStation E1
-         items:
-           - const: techvision,tvd8322r
+Jiaxing Hu (2):
+  dt-bindings: arm: rockchip: Add LCKFB TaishanPi 4M
+  arm64: dts: rockchip: Add LCKFB TaishanPi 4M
+
+ .../devicetree/bindings/arm/rockchip.yaml     |    5 +
+ arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+ .../dts/rockchip/rk3588-lckfb-tspi-4m.dts     | 1197 +++++++++++++++++
+ 3 files changed, 1203 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-lckfb-tspi-4m.dts
+
+
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
 -- 
 2.43.0
 
