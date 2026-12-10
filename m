@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128AA606A31D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 15:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6CC606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 15:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZsfEYFhu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MsnEc3l0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wSvNyi/4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PdsIeKlNNtyHuiWdAVz12HivHPLm011rRN38oviRVdg=; b=ZsfEYFhuPcCXbiUro+i538Que6
-	umnjG8WbHHmWmtgekWWaobxPDRQ+mdaVOLk1OR4XTW5HCq16gkUjdpjFGqFeU7HzMUC2drjKFx+Tt
-	SNYINNFKDFYg7S9QD+m6rLG8iscWVxNsFUSdGWibSDQBCCk27gDYGqSD6/tAsejcEjZzoHpwQUQUf
-	1v8+Do5F/zZ1vBMiFoaUyPjcseojH1cJ/sM0dYOSWR9y4392yphtaU7vXnSQt9Hka+OZWQhpPMLJJ
-	3OLH5WIRp4bu3SGfxFKm70O+GxtCJXXi8JlCjTAs1npH+I3JvUSRaOWbK+scY1S7W7hdJ5MpRlSUA
-	MOxh1Fyw==;
+	bh=4h9W+Wkv67xgw+pLkuQGfC4TgJkvPTX3oLBRMGpqsLs=; b=MsnEc3l0RKfPeq92qARekSCsdV
+	VFThWqloVj3ZzP2u2JTxSa0ymA+8eZk9iKJWweWuXiHheWLQUTft2tJ1dev2UHrt6keOOXS118RHN
+	R9Fl9JWDu51UACE9NlGtrVRLJlkRW6JX6dyFcsv8S//bE7bv92bUEoG3I08cg0tMlCtxI9gvYjcT5
+	tJpNoF7WWMwp2FIB/dwPZSiMaC62vmNee4SeAYXOT4yU4ClJl0gnkhYAfrov6ri7OmUjOUuO87pb2
+	N5GXeNcUY64hRcEcPMXAd080Xr5TbhGpYtRt2MIcj66UzpYULR/ouI/59C2i1Q5dW425wUb3jUJ9x
+	RKDMIYaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgM7-0000000Fojr-1Ljl;
-	Thu, 10 Dec 2026 15:46:51 +0000
+	id 1xbgOE-0000000FpEW-3ulK;
+	Thu, 10 Dec 2026 15:49:02 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgM3-0000000Foj9-2mKn;
-	Thu, 10 Dec 2026 15:46:49 +0000
+	id 1xbgOC-0000000FpDf-1sBs;
+	Thu, 10 Dec 2026 15:49:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
-	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=; b=srw1CtvEU30Q1qTY5yY9StaCZs
-	dX9JOPbC1AMCFtdFj2dq/zh1OggXGpHz7TaKQ4Xkv3a1OqFXElJ/GA5oR9ER8E+wymaqnSB1gy2hv
-	Bj0oLCNzoX9tPp3tZ3pu6lllv0zpCOo3UbVbi+x45iWjjzPVF4dybefAP5N9VMS5jdRfB8T6vI5cH
-	nA54UYnb60OTL9CsZutzEXXDcEjCL833RhE9kCDUz7RfdcfMpbaSHcR59bDOiGFnuXL0hhBOHCtek
-	3QSZSw+MuXUzF59+SmXojSLvSFZOvlVvheBstBuPwDJ4MNurvzKhf3dZIO8ceU3KO4MBgefO+xaVf
-	pQYFYH/g==;
+	bh=tgyNEtU/3gGygivIY0NpOXK60uOisqccmMLDBIcusX8=; b=wSvNyi/4pby/esfwX3WAZQNOcD
+	WDkcpTnZW0QRRj4vxiOzNC2/eDK+JPQ4d/4wvNqiDcatihyYDroSFMKG7E4svRYBT7kg5ti+vJbTT
+	8Yuzx+f/KfXDsrIbpCr6OfkJF9lGLGwNe/rmvE7yM8llpqVmo27iQrEVzPhEYEjaqnZLAsKZlVI3O
+	G6ULM0g9tdf86og+IP1yqEIwZSVzt6cBeHrqVRe/ijVDiUBwzn3fPW9ay4ZvN3SXgtV0iIp2NttV8
+	KIwKgX6LuAnvwWVmyxF4mxEhqaNrCZjBTQjUdVQEAebJh0KcaB1eV2sd7HTrNjs1fJASRIEm1SaNX
+	FLcniVQQ==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: arm@kernel.org
 Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] Rockchip dts32 changes for 7.5
-Date: Thu, 10 Dec 2026 16:46:44 +0100
-Message-ID: <Oux4kJLHSvagSi-q1mRfHA@sntech.de>
+Subject: [GIT PULL] Rockchip 32bit arch changes for 7.5
+Date: Thu, 10 Dec 2026 16:48:57 +0100
+Message-ID: <Ax_m1MJmSoi2YC0mVH7iUA@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_074647_859033_21451EC4 
-X-CRM114-Status: GOOD (  13.06  )
+X-CRM114-CacheID: sfid-20261210_074900_487377_5AE452D5 
+X-CRM114-Status: GOOD (  13.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,18 +72,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi soc maintainers,
 
-please find below a collection of 32bit devicetree changes for 7.5, so
-for the next merge window.
-
-I guess the most interesting addition here is the new RK3506 SoC with
-three Cortex-A7 cores and some boards using it.
-
+please find below a collection one change for the Rockchip 32bit
+architecture code, that makes the SMP bringup nicer, while also solving
+an issue newer u-boots caused.
 
 Please pull.
 
 Thanks
 Heiko
-
 
 The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
@@ -91,72 +87,40 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git tags/v7.5-rockchip-dts32-1
+  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git tags/v7.5-rockchip-soc32-1
 
-for you to fetch changes up to 743ba54aef42bc937f304ec421e0dc8dd3368385:
+for you to fetch changes up to 4e0ee307117af04d6ef7e36cf0b36ff7252e016a:
 
-  ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b (2026-12-09 15:43:32 +0100)
-
-----------------------------------------------------------------
-New SoC: RK3506 triple-core Cortex-A7
-New boards: ArmSoM Forge1, Luckfox Lyra variants
-
-Virtual+hypervisor irqs on rv1103b and a bunch of per-board changes
-and cleanups.
+  ARM: rockchip: enable secondary rk3066a/rk3188 CPUs via the bootrom (2026-11-04 12:58:07 +0100)
 
 ----------------------------------------------------------------
-Detlev Casanova (3):
-      ARM: dts: rockchip: Rename rk3066a HDMI audio card
-      ARM: dts: rockchip: Rename rk3288-miqi HDMI audio card
-      ARM: dts: rockchip: Rename rk3288-tinker HDMI audio card
+The really old Rockchip SoCs used an SRAM trampoline for SMP bringup
+with the core-entrypoint mapped to that sram, while the newer ones used
+a function of the bootrom itself for this.
 
-Jonas Karlman (8):
-      dt-bindings: soc: rockchip: grf: Add RK3506 compatibles
-      ARM: dts: rockchip: Add support for RK3506
-      dt-bindings: arm: rockchip: Add Luckfox Lyra boards
-      ARM: dts: rockchip: Add Luckfox Lyra and Lyra Plus boards
-      ARM: dts: rockchip: Add Luckfox Lyra Ultra board
-      ARM: dts: rockchip: Add Luckfox Lyra Zero W board
-      dt-bindings: arm: rockchip: Add ArmSoM Forge1
-      ARM: dts: rockchip: Add ArmSoM Forge1 board
+The bootrom of the old SoCs actually can also support that core bringup
+so there is actually no need for having our own trampoline code.
 
-Krzysztof Kozlowski (1):
-      ARM: dts: rockchip: Replace spaces indentation with tabs on rk3229-xms6
+As the issue came to light due to a u-boot change, the remap-setting
+being set from the kernel creates the same playing field for all
+bootloader versions.
 
-Shawn Lin (1):
-      ARM: dts: rockchip: Remove cap-mmc-highspeed from Omega4 sdmmc0
+U-Boots from 2017 as well as 2026 can still bring up all cores on
+RK3066 and RK3188 just fine, and we got rid of a bit of code too
+while the smp bringup stays fully backwards compatible.
 
-Weihong Guan (1):
-      ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b
+----------------------------------------------------------------
+Johan Jonker (1):
+      ARM: rockchip: enable secondary rk3066a/rk3188 CPUs via the bootrom
 
- .../devicetree/bindings/arm/rockchip.yaml          |  14 +
- .../devicetree/bindings/soc/rockchip/grf.yaml      |   6 +
- arch/arm/boot/dts/rockchip/Makefile                |   7 +-
- arch/arm/boot/dts/rockchip/rk3066a.dtsi            |   2 +-
- arch/arm/boot/dts/rockchip/rk3229-xms6.dts         |   4 +-
- arch/arm/boot/dts/rockchip/rk3288-miqi.dts         |   2 +-
- arch/arm/boot/dts/rockchip/rk3288-tinker.dtsi      |   2 +-
- .../boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts |  31 ++
- arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts |   9 +
- .../arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi | 123 +++++
- arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi     | 594 ++++++++++++++++++++
- arch/arm/boot/dts/rockchip/rk3506.dtsi             | 614 +++++++++++++++++++++
- .../dts/rockchip/rk3506b-luckfox-lyra-ultra.dts    |  31 ++
- .../dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts   |  23 +
- .../boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi    |  99 ++++
- .../boot/dts/rockchip/rk3506j-armsom-forge1.dts    | 223 ++++++++
- arch/arm/boot/dts/rockchip/rv1103b-omega4.dtsi     |   1 -
- arch/arm/boot/dts/rockchip/rv1103b.dtsi            |   4 +-
- 18 files changed, 1781 insertions(+), 8 deletions(-)
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-ultra.dts
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi
- create mode 100644 arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts
+ arch/arm/mach-rockchip/Makefile   |   2 +-
+ arch/arm/mach-rockchip/core.h     |  10 ----
+ arch/arm/mach-rockchip/headsmp.S  |  16 ------
+ arch/arm/mach-rockchip/platsmp.c  | 105 +++++++++++++++-----------------------
+ arch/arm/mach-rockchip/rockchip.c |   1 -
+ 5 files changed, 42 insertions(+), 92 deletions(-)
+ delete mode 100644 arch/arm/mach-rockchip/core.h
+ delete mode 100644 arch/arm/mach-rockchip/headsmp.S
 
 
 
