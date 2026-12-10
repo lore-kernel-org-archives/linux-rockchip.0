@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB42606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 13:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50AD606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 13:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KHQV+uDX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x5zS4pId
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RJXSqgfk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV410Czf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wXtfWgZXj1gxoGYybnK7OVHKaTV+29eGU2JloJMpJWk=; b=KHQV+uDXa6Oarnvbf84SfMwTu2
-	IkjmaSO+j96v7fCopfr0J5OemFnVpPdq0lkrPfx7cgYlxmcjSVoOBeAdBbdmKpqxpiP0WuXQrkQlG
-	XlmQg1taXbd0xc0nHMTnbiLsRD8AjPyVH2rem1Db0H6S/tsCYOykGbFj902NyTkVcl85icHustvqm
-	Eap5iXHzu1VMF9079HbQf7enORaRizoMStPd7onaW394otlHjH3m/IxChFP5xASxvp1mETw+4yUUB
-	JEp63fhJkjRtIp26w9ylWzu3c80niD5paWiFJx2YL9AoJHsYcQSmn9T2cuXCkMbxE4XAtH40YJULH
-	TXK1VQWA==;
+	bh=vZK/5/C5d/OzJQcomw6K+usnikwU1K2k9Y7e9d3g6Is=; b=RJXSqgfk+qs4RvSjCwVSQnGdA+
+	kEt57Vre7tcZxfZmrLoJXcEtuvIUUwfo+ihXggpia7y7FZ2sxpltSdvGaSUL4pZ984ij9p/prHhXU
+	N+jstf5KZk5yAxufG5B+NmlFftozfex+f8euQKjz3ihtHlQLapXhjTpvssOkAkoO//ZVRdDzf6o0c
+	d07jSPA42FL3awKTcdvrNJ7mdj0PJpsorp99qWCKT4JNq6fMTQI7C6kBogtR3sU4yoiKyZYI1b6NF
+	JYh82R7dMgLu+X0xxB4Z5zVnpacKP7sRW5ghKDjoBJnW8d4hpi689WvXQymxi/habbQ74AEOHxIjk
+	eIkRUwXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsE-0000000FAYy-29wZ;
-	Thu, 10 Dec 2026 13:07:50 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xbdsF-0000000FAZm-2jWF;
+	Thu, 10 Dec 2026 13:07:51 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsB-0000000FAWd-3UcD
+	id 1xbdsB-0000000FAWt-3xIk
 	for linux-rockchip@lists.infradead.org;
 	Thu, 10 Dec 2026 13:07:49 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4a9be758734so1727676f8f.1
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1748455f8f.0
         for <linux-rockchip@lists.infradead.org>; Thu, 10 Dec 2026 05:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908065; x=1797512865; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796908066; x=1797512866; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QU195JEaTcRLXJEtiEKjn6k46ABlXVlXDKg6/5slyWY=;
-        b=x5zS4pId7PxFlRNWidbVHmaQunuugoE/RKfUo8c8NRbfSmLdC+UKlV+eqaZ66w5/Ky
-         E22SmbywnPGw1dD0opqFv7eiY0HEaIUSJS68jtnvEnYc8RLlRfjHXUPyql9oP9pNmF+m
-         rscG8+wZfauyHta5Exxf0zMkEyB4co+gnP25lsMJk6FiqXea1jRysACX+lMkcjgnwckD
-         pdU+RB8QGcUUKey9mTfwynnbHa9b3eM2Mf1LJtmVf16c2bgXMLPPudlkuAFR/s+f2T7b
-         VpYaHvWYBZhC8+Lj08/T6+rEmf8KyHGY6gp0Obe9daaPeYgD1oDQlP5dnSG8p+AwR0xR
-         O2WA==
+        bh=WQ+b4fON4V/HQkLJMpxPaON5+9kYqEQqlSCIqeeNP0k=;
+        b=vV410CzfjiOhPxkGdT/aSTZuvhO+BilGdMJwUH36otKKc6nWECxbODc1yr8g7d6GaG
+         vloD9srBxw2B436xrihumb/gP0/YzOjL3PCZCC9YEA+3aN8TnNSkFBZFOBsfokXfJnVz
+         bAOoN+IxPdffr7BYw5abi9wXTpH9Q9LloY+8vtV4aMiywwb+6wYonOExNDG9j4hC4JbT
+         E1dBQnZce2b0JEMOxM4aqSKIpFJk1+vMRDJcD2SVHCYlLtCQfmBakRfxTpnEDe8WNcLq
+         gomozt+3i8QFNBkXrcYPGBXpNI8OAM78DWgT85TN0D6FnoLA0iRJLCFGm7C0MjnjuF4l
+         SkAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908065; x=1797512865;
+        d=1e100.net; s=20260707; t=1796908066; x=1797512866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QU195JEaTcRLXJEtiEKjn6k46ABlXVlXDKg6/5slyWY=;
-        b=Lv/85dtiz16zT4t+sXoikYE8AibsumMAOMZ1B/mB0LlIizNu1VyOvUVO2K7vmIdEvh
-         rIMZs28N3IkLNoJUgq1lXhPp0ao+LzHk1pIuDeOgtSsUy833oJP7hvxbZDSD283EnnKg
-         99PYqGrcQ2zSxazSo/WnCw9I720Ez3oEC0n6SNeguIEottOuduMaeYYkSsmFeJmMDsTR
-         +X6RwQjoI7kJ237EmO/FNn6kL2ntylEosMbXelFXgyWvcdyIdiOpKMWFsQph9PrrBp4z
-         ztk5ByVz4hyTPaapfuQ2Wd8PftZvWCrL1DSUK1S17Po3zT6n4b7Mb2SLlzzqJj6m1C4z
-         jaBw==
-X-Forwarded-Encrypted: i=1; AL+hErE6vHYLrdIec42sq02zUEAYiMH/Q72/dkPH0bKHq1r2x1v4sVuFOtVCdNWx8r2W2RIov6pvnrUqMp+1aTXgFQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGIVHwdU2r42+fV7/hHx6Qt4bCTwFklAP8DHdHzZXbXgPbg5SFp
-	rF1I1AT5nWwz3tpf89Ty8+M5YBwqwR4ryrO5Y0LGC9sDcY7EhvV3Jp4N
-X-Gm-Gg: AZFdTZedsGgeXK02B0DCiM9gTqy6W/5M5MGlFuy+0yg3yp0fhtR2UZaRS0cKRd5RWuz
-	IGFjlYkPRS+LRT1RR1zd/WBtzkET3c1z0907Ji5gxBr7y198sApxbqZ7Hxdc4B453YJ6Dk1VQF0
-	NNItqIbqRL8gVY/ygllnmrdShnwdOYoZFfKe6M4BKrcQjJIaNjwPc68CU00Ji32zHaIVF/9oRTg
-	BlOJ4EnESaXrbWgcuy44Te9jyzcWoQ937TW4izVd4WbpHfjKZbEpJB25RlWyv5q7rElNw90FNfq
-	86d9XDuV5qC25f+DfuqCKR2hcB1USXtq4ReIz2NaOki7VswzPNc5CWpUbo+70cy+RDuoQrdd2QX
-	lAJJwflHzkioHc6F96E+CI+uqXLVWU+JXkyyETv481RVZCO9FSbkSVAwP/oJXbT7Szg36jxzUE/
-	RtZmGxu86xzRVlDk8Xf+ZR01Jz5Z3nxX4flZ3KOkKygEDAgxZ8YgqZOvg+0vSg/zAw18IXdkeGd
-	Vd/8N/MQSNf2vIXFprFk6zhGuZhtlpKWCmTirFU5DJlWt0wczOYbPetaGlWEBDapO5vlqoCMf9l
-	JP2sjFfsk55IibSmAT+T8w8rh2wU2QPmUStiBeC4eRnliijM18M=
-X-Received: by 2002:a05:6000:26d0:b0:4a7:557:f96 with SMTP id ffacd0b85a97d-4e045d60485mr10848408f8f.21.1796908064599;
-        Thu, 10 Dec 2026 05:07:44 -0800 (PST)
+        bh=WQ+b4fON4V/HQkLJMpxPaON5+9kYqEQqlSCIqeeNP0k=;
+        b=oFgrcHJdibRKpzxlo6AS6f+xhaJy41uDPiJDk+TvLLZo6vHOihEFzTUp34t2ltvFLD
+         c/gnqN43m8o5cZtkhaYRXxCZyf9cIvMcihfDSc3aiJAzx/AlgyX6kicvRtOO/Q/KQCow
+         Y4b/FkK3Vn4u5xmPxRLgSWwiH04M0E16uF+xirqxIn8AsgiIkBhHuj0gksIHeMCTW9QM
+         4PtKxgP3RSBMwrLJIN2O02Flmqhyecqwawmr3hwQurnzoh95InE+Afa6GCd4eAbwMZJR
+         Pp0jKV9qgbBdZ1jzJ4PIaVEcF+mhVCImoRxyff4FQ9HOSWaFeeSEKx7/lp1UoysTXdHN
+         DSTw==
+X-Forwarded-Encrypted: i=1; AL+hErExeMHnA1/g/VoOeQHlhtdmiQEKKeYWNL1AePSlc1qZwMOGkTiGrtRPKsPXSWlGh7tUBC0fghJDSADDk5iRTA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGJz474nBuNZYa71zbM8DvsBRYPzizZDuol3KRVnMJcKJB3sC1l
+	vnig+ooTL39Ojuxoj/pJ5iKNeX+vem3xjrytdBVhkziWNKteeo//KHDw
+X-Gm-Gg: AZFdTZdtxgw+H+mJ0BpEX/Y98ama+W7XvRE6upBEb1O6J3XCw2W8uDd+XobxZcg0ClZ
+	mVrWy1FuFpqWAYVDEtoNBDK/INWUooCp6JGA+R3wmgxmfW1j1zAijjAJuAgn6dybrxVPOYKmq7P
+	/b9XgdiEnltnR3S8uhAYr/zS+k+1c0Gdoa144eB/seUZHXaCxr09V5y7gVyZSslTvzEss7ipcbd
+	crVnE6rkOTTZlJS6fZiS/z4jQJn7ZcG6+/GWG5INiv7RgAZDSV2o6tQ+a645dz61NgSxoM032pF
+	ZB2Ew06sJLlmyBJCK8uuKICtckEjbq7W2jvmEuBdYkbYs+EfVyhZa1x/xUKj2EssGxSSSCAiC84
+	zKAr5lgm3SFQlS6IFcm4xRn96aL4/6N44VgrSH56qW4Xgjj3JTrb8MQ19VONFNWMw8vLmo6fzrQ
+	yoymlqskgfy3+OM0DYmEU1/1Xi7SEK/n+8UR9J6CKD7BBNs4JHsBMuPngsQKiaYvYjgpsZsEvi/
+	o88wuXCMwLKN4zly5Lj7iJAPo+bR85NT+cYeoNvUN+DgMKQ7CokOl1BcJZd/5hq/r/Z4blniydb
+	iKZa1ia+QgV8gPZC57RSCYUUnpt/NO0wSCg/DB4HaXb8S2oSSd8=
+X-Received: by 2002:a05:6000:2586:b0:4dd:f59c:d5af with SMTP id ffacd0b85a97d-4e04cd878a3mr10126759f8f.48.1796908066001;
+        Thu, 10 Dec 2026 05:07:46 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13035840f8f.43.2026.12.10.05.07.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13035840f8f.43.2026.12.10.05.07.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:07:44 -0800 (PST)
+        Thu, 10 Dec 2026 05:07:45 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Weihong Guan <weihong.guan@gmail.com>
 Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
@@ -86,17 +86,17 @@ Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/4] ARM: dts: rockchip: Add support for RV1106 and RV1103
-Date: Thu, 10 Dec 2026 14:07:41 +0100
-Message-ID: <20261210130742.2028484-1-angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Thu, 10 Dec 2026 14:07:42 +0100
+Message-ID: <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208165948.1280063-3-weihong.guan@gmail.com>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-3-weihong.guan@gmail.com>
+In-Reply-To: <20261208165948.1280063-5-weihong.guan@gmail.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-5-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_050747_877872_E42C398E 
-X-CRM114-Status: GOOD (  10.72  )
+X-CRM114-CacheID: sfid-20261210_050747_996882_84C5CC2B 
+X-CRM114-Status: GOOD (  12.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,24 +119,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Tue, Dec 8, 2026 at 16:59, Weihong Guan wrote:
-> From: Simon Glass <sjg@chromium.org>
->
-> Add support for the Rockchip RV1106 and RV1103
+> +			partition@a40000 {
+> +				label = "ubi";
+> +				reg = <0x00a40000 0x075c0000>;
+> +			};
 
-Tested on v7.4-rc6, on a Luckfox Pico Mini B and on the same board
-used as a Pico Mini A, both booted by U-Boot from the RFC I sent
-today [1].
+This partition runs to the end of the flash, and that breaks the
+second flashing with the Rockchip USB loader (rkdeveloptool in maskrom
+mode). The loader reports a flash of 261120 sectors (rkdeveloptool
+rfi), that is 0x7f80000 bytes, so it erases and writes the NAND only up
+to there and never touches the last four blocks. Linux UBI uses them,
+so after the first boot they hold the EC headers of that image. When a
+new image is flashed with the loader, the old headers stay there and
+UBI refuses to attach:
 
-The Mini B boots from the SPI NAND with the root on UBIFS, the Mini A
-from the microSD card with the root on ext4. On both the root is read
-and write and a file survives a reboot, reboot restarts the board, and
-the arch timer runs from the virtual counter:
+  ubi0 error: scan_peb: bad image sequence number 2147434259 in PEB 940, expected 1819784919
+  ubi0 error: ubi_attach_mtd_dev: failed to attach mtd4, error -22
 
-  arch_timer: cp15 timer running at 24.00MHz (virt).
+rkdeveloptool can't read or write those blocks, because the loader
+stops at 261120 sectors. Only its block erase reaches them, and every
+flashing tool goes through the same loader, so the partition has to
+stop before them.
+
+I end it 1 MiB before the end of the flash, which also keeps the two
+blocks that are marked bad on my board out of it:
+
+	reg = <0x00a40000 0x074c0000>;
+
+With that layout (on the kernel command line) the board boots from the
+SPI NAND with the root on UBIFS, read and write, over several
+reflashes. With that change:
 
 Tested-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-
-[1] https://patchwork.ozlabs.org/project/uboot/cover/cover.1796900951.git.angelo.compagnucci@gmail.com/
 
 _______________________________________________
 Linux-rockchip mailing list
