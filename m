@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCDE606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEE8606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dWoEPGa3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BwZdBOEv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u1n3Rofb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UI0XPym1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,23 +14,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mdGREDxhHzNtJv8pxNHntWToGPZ7N2HQTmY/LbYdnac=; b=dWoEPGa39GwNAHQ0FfPXEGClaP
-	xzsOencAKAiXluwwzzbSK3CDcmz2PTWJNPMGBpHIwsjYq7lvLVXM6ZkIx2pgTMt7L90UqvfFhdLYc
-	4fYDF58qeCey8Gx7udZ8kQj3D9nxJOIf9qvxEyutYuyr3ChCiIu2fy87Z2JbUGkM7ioBJjT05uaK+
-	gSwjI7ZeZvOVZBp3f2L62l1Dw/SED4qmR8KL+q2Voux1EcE+xvNopHrNGXHmw6NfS3C4OZcx+gJgk
-	fic6u9lxZN5x7CP8L57gf3gI/E/TvsskBPkxRPncRvj+4W4CGkx9Z9E1rSgtEcB71f8bnHiOJiZty
-	R8myBu9A==;
+	bh=gN6jt5FGA0XuJYyzfg7na5fByP71h84ABqSdPMC1xM8=; b=u1n3Rofbw06LM32loF7/aEBgZP
+	0OnidCYSlWih+FnH7xw1D0uEiraDePcSGNRXqtW7GfpPsXdWfB0GzNOfBztdkfuRgFCAChZbZNKRD
+	scda4e88MLiK5J5XAjxlzXegVgHfLHCzorHlrlAAkgQpFI/MwK1h0JaN0yJWJ4wNBNM3UzrRMVU2C
+	EHN3UT87xkFuurx37ItPRMxjQ04EOvMzQa6+ZUL7xKHge5t4jSDsl2CvMlAo5p+Oqc3uYLe4dFhDz
+	27d2mjmYU6gm5wF1/AJz+jkMhcppXaoNhpbBe7z5g6F8SAVicL+rLT5sMme1oMpSB9odE6Ly6gkga
+	kpFRFIXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3i-0000000E5Px-3h46;
-	Thu, 10 Dec 2026 07:59:22 +0000
-Received: from mail-m12793.qiye.163.com ([115.236.127.93])
+	id 1xbZ3n-0000000E5Rg-1IUb;
+	Thu, 10 Dec 2026 07:59:27 +0000
+Received: from mail-m19731101.qiye.163.com ([220.197.31.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3f-0000000E5OE-1Hu5;
-	Thu, 10 Dec 2026 07:59:20 +0000
+	id 1xbZ3j-0000000E5Pt-2wwd;
+	Thu, 10 Dec 2026 07:59:25 +0000
 Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d14f8e;
-	Thu, 10 Dec 2026 15:59:14 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d19acb;
+	Thu, 10 Dec 2026 15:59:20 +0800 (GMT+08:00)
 From: Shawn Lin <shawn.lin@rock-chips.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -44,27 +44,28 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	linux-rockchip@lists.infradead.org,
 	linux-phy@lists.infradead.org,
 	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [PATCH 2/3] phy: rockchip: snps-pcie3: support per-port internal refclk
-Date: Thu, 10 Dec 2026 15:58:20 +0800
-Message-Id: <20261210075821.3039234-3-shawn.lin@rock-chips.com>
+Subject: [PATCH 3/3 DON'T MERGE] arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
+Date: Thu, 10 Dec 2026 15:58:21 +0800
+Message-Id: <20261210075821.3039234-4-shawn.lin@rock-chips.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
 References: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa25ef6af4b03a4kunm0cf6f6ae15342d
+X-HM-Tid: 0aa25ef6c76203a4kunm0cf6f6ae15348c
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHx1OVh9NGR1PTklCGB9DGlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR8YVhgdQkgeH0JCGh1LTFYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
 	JDQ0xVSktLVUtZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=BwZdBOEvTg22E85vSu3rlndJVC5hZcShAnSXv5OriHKASjEeDqLVaQKRuIUZH9FM4hPh4vjTL/J+pQOC78a+nHi9iKF0p8jxvjHdrYe56ufPi+VgImc99Q7jFXiwepC/LL0QkCVTUUs1CbjN0HQA4Zb46GPh8cH2iAAJsZo8gPk=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=ZRpn4sWC61RP655+e0xXBtkE0LaSc6mBVYe6+yWMShM=;
+	b=UI0XPym15brPE0AdPWhSlGmWG3Gsldo4C/hNe6KqnY5pPvo+Yib8HHQ5DNaGX+s60ED2Uz6dnQfaHm5128vUAEJh7sYx7V4V16VNFviDKUfOunJ4V43s9vdAtaTsjtKeMji69T7B5gDzXY5TskWQifx5H4iBbNFIbslcF2YaOKo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=hdONmknkw1gYzSNxjNAyTnZwUbrYWgDZOUpSlVnkCPc=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_235919_578840_8CE3289B 
-X-CRM114-Status: GOOD (  12.66  )
+X-CRM114-CacheID: sfid-20261209_235923_904911_84791378 
+X-CRM114-Status: UNSURE (   9.29  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,91 +86,50 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On RK3588 the reference clock of a PCIe3 PHY port can come from the
-external ref_pad_clk or from ref_alt_clk (the SoC PLL).  Add
-rockchip,port{0,1}-use-internal-refclk to select the internal ref_alt_clk
-per port and clear ref_use_pad (bit2) in PCIE30PHY_GRF_PHY{0,1}_CON6
-when requested.
-
-The request is only honoured for a port whose lanes are not in RX
-common-refclk mode, since an internal reference clock implies a
-separate-reference-clock (SRNS) architecture.
+Describe the PHY0/PHY1 ref_alt_clk gates on the RK3588 PCIe3 PHY so the
+driver can enable them when a port uses the internal reference clock.
+The gates are sourced from PPLL, so set PPLL to 100 MHz which is the
+reference clock fed to the PHY.
 
 Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+
 ---
 
- .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi  | 2 +-
+ arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi | 7 +++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-index 5d51dcbe1193..3c5c890b49ff 100644
---- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-+++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-@@ -59,6 +59,9 @@
- #define RK3588_RX_CMN_REFCLK_MODE_DIS		(BIT(7) << 16)
- #define RK3588_PCIE1LN_SEL_EN			(GENMASK(1, 0) << 16)
- #define RK3588_PCIE30_PHY_MODE_EN		(GENMASK(2, 0) << 16)
-+#define RK3588_PCIE3PHY_GRF_PHY0_CON6		0x118
-+#define RK3588_PCIE3PHY_GRF_PHY1_CON6		0x218
-+#define RK3588_PHY_CON6_REF_USE_PAD_DIS		(BIT(2) << 16)
- 
- struct rockchip_p3phy_ops;
- 
-@@ -79,6 +82,8 @@ struct rockchip_p3phy_priv {
- 	int num_lanes;
- 	u32 lanes[4];
- 	u32 rx_cmn_refclk_mode[4];
-+	bool port0_use_internal_refclk;
-+	bool port1_use_internal_refclk;
- 	const struct firmware *fw;
- };
- 
-@@ -207,6 +212,14 @@ static int rockchip_p3phy_rk3588_init(struct rockchip_p3phy_priv *priv)
- 	u8 mode = RK3588_LANE_AGGREGATION; /* default */
- 	int ret;
- 
-+	if (priv->port0_use_internal_refclk)
-+		regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY0_CON6,
-+			     RK3588_PHY_CON6_REF_USE_PAD_DIS);
-+
-+	if (priv->port1_use_internal_refclk)
-+		regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY1_CON6,
-+			     RK3588_PHY_CON6_REF_USE_PAD_DIS);
-+
- 	regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY0_LN0_CON1,
- 		     priv->rx_cmn_refclk_mode[0] ? RK3588_RX_CMN_REFCLK_MODE_EN :
- 		     RK3588_RX_CMN_REFCLK_MODE_DIS);
-@@ -401,6 +414,30 @@ static int rockchip_p3phy_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	/*
-+	 * A port has a single reference-clock source selection, so the two
-+	 * lanes of a port must agree on the RX common-refclk mode.  Reject a
-+	 * mixed configuration instead of guessing which lane wins.
-+	 */
-+	if (priv->rx_cmn_refclk_mode[0] != priv->rx_cmn_refclk_mode[1] ||
-+	    priv->rx_cmn_refclk_mode[2] != priv->rx_cmn_refclk_mode[3]) {
-+		dev_err(dev, "rockchip,rx-common-refclk-mode must match for the two lanes of a port\n");
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * An internal reference clock only makes sense together with a
-+	 * separate-reference-clock (SRNS) architecture, i.e. when both lanes
-+	 * of the port are out of RX common-refclk mode.
-+	 */
-+	if (!priv->rx_cmn_refclk_mode[0] && !priv->rx_cmn_refclk_mode[1] &&
-+	    of_property_read_bool(np, "rockchip,port0-use-internal-refclk"))
-+		priv->port0_use_internal_refclk = true;
-+
-+	if (!priv->rx_cmn_refclk_mode[2] && !priv->rx_cmn_refclk_mode[3] &&
-+	    of_property_read_bool(np, "rockchip,port1-use-internal-refclk"))
-+		priv->port1_use_internal_refclk = true;
-+
- 	priv->phy = devm_phy_create(dev, NULL, &rockchip_p3phy_ops);
- 	if (IS_ERR(priv->phy)) {
- 		dev_err(dev, "failed to create combphy\n");
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index dd1c2a79fb0a..90b929427460 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -753,7 +753,7 @@ cru: clock-controller@fd7c0000 {
+ 			<&cru ACLK_BUS_ROOT>, <&cru CLK_150M_SRC>,
+ 			<&cru CLK_GPU>;
+ 		assigned-clock-rates =
+-			<1100000000>, <786432000>,
++			<100000000>, <786432000>,
+ 			<850000000>, <1188000000>,
+ 			<702000000>,
+ 			<400000000>, <500000000>,
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
+index 2bcf30d8a338..341708b5b8c2 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
+@@ -663,8 +663,11 @@ pcie30phy: phy@fee80000 {
+ 		compatible = "rockchip,rk3588-pcie3-phy";
+ 		reg = <0x0 0xfee80000 0x0 0x20000>;
+ 		#phy-cells = <0>;
+-		clocks = <&cru PCLK_PCIE_COMBO_PIPE_PHY>;
+-		clock-names = "pclk";
++		clocks = <&cru PCLK_PCIE_COMBO_PIPE_PHY>,
++			 <&cru CLK_PHY0_REF_ALT_P>, <&cru CLK_PHY0_REF_ALT_M>,
++			 <&cru CLK_PHY1_REF_ALT_P>, <&cru CLK_PHY1_REF_ALT_M>;
++		clock-names = "pclk", "phy0_ref_alt_p", "phy0_ref_alt_m",
++			      "phy1_ref_alt_p", "phy1_ref_alt_m";
+ 		resets = <&cru SRST_PCIE30_PHY>;
+ 		reset-names = "phy";
+ 		rockchip,pipe-grf = <&php_grf>;
 -- 
 2.25.1
 
