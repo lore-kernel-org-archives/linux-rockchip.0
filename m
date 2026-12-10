@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A1B606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 14:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B11D0606A32D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 14:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3tS97nbE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7cBcED2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WtssUg+N;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,68 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DrA7QL62H1ejn2eRnxv0+IgXTa6sV60LSYcFUMEvcPw=; b=3tS97nbEFCFNdXM5EehtCEvvbk
-	Uy7q+4wqLlHyx81DkNGNJv3kENoPDx0BuVfHJtNTL+aUuO1426UawQftJUsadQu5LdBORVD7bQ8UN
-	thwwVcYpnE/mSKcH14ktmptnv9z+3eE0gclFuskppAKUFFvYjvi4eL97IyZxB8qzWplzrMOfTNYFp
-	nz4VjQfJsLNqSsBTxTEXjfQuIcBB2mIgAOcggriNM0rtlmAmu32IcSAJgC3ri/VYFjcMDafaBcffL
-	5gT3YhnC4FFMo/sWuCM9Mq9uALTZ6gAun+8fUSGjTRgJ/ppRAn8agZ9oFA+zCwq6cDMHR2k/v/d8M
-	tHBKCvag==;
+	bh=SDN1x9auoBdJfSCS22nd4O+uQ2ZEOuYGJRLz/3I0+Vk=; b=WtssUg+Nt5Irq4XfWtu97NPcyS
+	FGxyCkGffqa0Vji69EDWXQxEX0lHOMAhwc+Avw0UKEKU7NYSxQunfNSyaJ0/LdyYT3gY4D3COFhFi
+	MfgWQQYmHCyVivesxKbiPkBl9tVTdKiKQ4EADq5HOlfTwka1cWhnLo+TtWPlHS2XIrUdI5mdwDMgm
+	wLFKelVcwe/OlHiHMokqmwUF7jeQoIGiS+k+ugDyaPWGcTMXNysVPxm7g9wuJDvxfOW5niJ7UJqde
+	VEoBAQex5QLObgZFF/mloW8UobgP9cIYZMxWrAVnGueXqpi2rKUJaoRB3x1WgPiJAEgkgsz47wxi4
+	T9GItU6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfKh-0000000FYfa-4BC9;
-	Thu, 10 Dec 2026 14:41:19 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbfbF-0000000FcrX-46qn;
+	Thu, 10 Dec 2026 14:58:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfKg-0000000FYef-1eLD;
-	Thu, 10 Dec 2026 14:41:18 +0000
+	id 1xbfbA-0000000Fcll-238G;
+	Thu, 10 Dec 2026 14:58:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E358A45C6E;
-	Thu, 10 Dec 2026 14:41:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989E1F00A11;
-	Thu, 10 Dec 2026 14:41:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 279DD435F4;
+	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7A31F00A20;
+	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913677;
-	bh=a843o/Db9IuEPboBp/q43YHWgnWIUoMzgp37NaFTmAM=;
+	s=k20260515; t=1796914700;
+	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X7cBcED2tdlGQV9D+J4WQd1R7assVYEZ0E7YfFE1trhQbCi2yPYzzRaOGKZFVl7Lc
-	 k9zg3PSs47f5Fkb7+aq7U0Bvr92nj4CZTHcqy4PP14/hSg6jb4cNyvna4vSQp6JTIV
-	 H59nqM1Iel/Btt2PmH0SrHpOssDaYGXDrf1dmo0B9/2QZ2HNTidCEmsSs0oUA3CqmZ
-	 alUmLStKZOJzu9E5czp1kpF8l8WJpCQFxscaemCOcCB2uEN4T/ns40XMiGSAuCdRa+
-	 cl1/hOkE4nm5yF3ZnCMJ6lCarKE/PTeBXgJtYaCZogvWhTCmnhDFaWmFZVJaNDjGxZ
-	 t75UU2rNrbptQ==
-Date: Thu, 10 Dec 2026 15:41:09 +0100
+	b=OwE+BdYPFHFGuysXQqAk+4j29BZwZMM6Q2soIVxG//1Bl8EI9Y9Cij8aaWLqPpUyr
+	 IyNTpB8HxZz8NxwLXFnf8tPXUb05ECioIxut8e0Lzkbbjzjeq77il3VlBF7E6u7z9p
+	 frVQ8HuynW40zUO2EfN/hOK40XImPhELmVVEIQNfwj3hMx8D9ym29qDL2JAecSkfsy
+	 uXS+jwKff9tY8MBEhPqyYKtt3cG85S2tJ4in5u3X8U3Mr9iyzeLfyVnmIw6F+9aU2x
+	 1YYdWy0qW06G2InuDJVd08TpsuhUGl1emeCowg6iSHjp3EEp3dXsTW2OPV9c9x62rC
+	 xEtIBnqiK+o9A==
+Date: Thu, 10 Dec 2026 15:58:14 +0100
 From: Niklas Cassel <cassel@kernel.org>
 To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>,
-	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
-	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
-Message-ID: <axq6BWk814mtTPnc@ryzen>
-References: <20261020122854.1500883-5-cassel@kernel.org>
- <20261208225931.GA1607305@bhelgaas>
- <axnH22GOkRUYQY2C@ryzen>
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axq-Bmjwd61Qsbfw@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <20261209172221.GA1661827@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <axnH22GOkRUYQY2C@ryzen>
+In-Reply-To: <20261209172221.GA1661827@bhelgaas>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,46 +79,34 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:27:55PM +0100, Niklas Cassel wrote:
-> On Tue, Dec 08, 2026 at 04:59:31PM -0600, Bjorn Helgaas wrote:
-> > On Tue, Oct 20, 2026 at 02:28:54PM +0200, Niklas Cassel wrote:
-> 
-> (snip)
-> 
-> > > Hans Zhang (2):
-> > >   PCI: Match the hierarchy's MPS to a device's MPSS as necessary
-> > >   PCI: meson: Remove redundant MPS configuration
-> > > 
-> > > Niklas Cassel (1):
-> > >   PCI: Configure Root Port MPS after scanning its hierarchy
-> > > 
-> > >  drivers/pci/controller/dwc/pci-meson.c |  27 +---
-> > >  drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
-> > >  drivers/pci/quirks.c                   |   3 +-
-> > >  3 files changed, 195 insertions(+), 29 deletions(-)
-> > 
-> > I put these on pci/mps for now for v7.5, pending possible tweaks to
-> > the meson commit log, thank you!
-> 
-> Thank you Bjorn.
-> 
-> Please also consider these patches for the pci/mps branch:
-> https://lore.kernel.org/linux-pci/20261013195307.181647-2-cassel@kernel.org/
+Hello Bjorn,
 
-Thanks for applying this!
+On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
+> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
 
+(snip)
 
-> https://lore.kernel.org/linux-pci/20261209212528.3968087-2-cassel@kernel.org/
+> Applied to pci/for-linus for v7.4, thank you!
+> 
+> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
+> much testing of this platform.
 
-Sashiko had comments on this, so I sent a V2 here:
-https://lore.kernel.org/linux-pci/20261209221400.3997277-2-cassel@kernel.org/
+The problem was reported:
+https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+
+on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
+
+This is different from e.g. the popular ROCK 5B board which uses the
+RK3588 SoC with a PCIe 3.0 x4 PHY.
+
+For some reason, the problem was only seen on the Quartz64 Model B.
 
 
 Kind regards,
