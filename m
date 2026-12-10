@@ -2,62 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F8B606A31D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 19:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C855606A33C
+	for <linux-rockchip@archiver.kernel.org>; Thu, 10 Dec 2026 20:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LU8d+nj9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx5Edcgu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u7JCMPLU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2xJrDLm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oZ08mRNkb0PCieb5JdmrjhLGXig1S2qMPitaFf4gql4=; b=LU8d+nj9PyPogCLS0oMX6wCOIy
-	vvw/mTgLTelbIw8J+/AUiQLAk5vUzjcbRAgVIExKQWnLmOUNWARR3g1SWVg2jeV3qx3v+FunmWkaG
-	8Lp6k/PIGTZ4Bx/BNNKjUrFmjSAF48YCBuAHh5bd/kDKszOlgXepVG7qhziAsmJZ5dOKdfLQg63/F
-	5Vln6g9K+kKKJt4ngnzS2mAAj/7ajQiUhCdlzz5o1v80q+A5bnN/pMerKns7mychTPApGKPl4TSjK
-	9Qj5Cvo3UX2bcKfKw9LdY0FBhj/AVMEnFLYqlz54NGdzR+iqnk7YCNLCtMwY50OF06cBXlk31AoAX
-	G8ms5Wdg==;
+	bh=Z+t7/bnFAYOA7SOWReGntFm+hgmYuou/Ax0fu9SjpN0=; b=u7JCMPLUD9122SODE7FBrdXxjT
+	yZfjfGkAn/7HnKG+QRAJc59S7v1ID2Nl2+7Zgy6j0SoSG/JzoRUYieMTZECt+/SJXklQEbGBvC3E+
+	WOZBpmAP+KeqkiB1ma1s3R4YeqtrFNIV1aM8u/IdhV2P8D+ORa3hppaLBAV/xxxUp1a2ZrTg79T5q
+	8YZkbWmr9NJ2c1k7dpvwN2dD/x33nBqu0bsorO14muNXJimMfICNqjY0RfzBY8rpxezrmjyd7GTpU
+	dKuSHEkh974U0MMcCwFInNgfFSOnConkNFgNcfXTHsci4S10b9BSBZTRXShQazVbEevMAk29PxMH7
+	GeK89chg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjq4-0000000GPG4-3JJn;
-	Thu, 10 Dec 2026 19:30:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbkXF-0000000GVa4-1T31;
+	Thu, 10 Dec 2026 20:14:37 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjq3-0000000GPFg-0j2c
-	for linux-rockchip@lists.infradead.org;
-	Thu, 10 Dec 2026 19:29:59 +0000
+	id 1xbkXD-0000000GVYz-1UWj;
+	Thu, 10 Dec 2026 20:14:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E690A419C0;
-	Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E031F00936;
-	Thu, 10 Dec 2026 19:29:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DCE2042D63;
+	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796933674;
+	b=c44vGYKaAtE2Lk8brVqX10bnTWsZhVdEF955FjAgWz+PRs7Zuh23Ct478GbV+XUSBu6f
+	 i6Xyv6b1PLgZ7J3k8ptbkGMJ9eLI83jJRy7+YW0Pj1ZHF1EYbVSMfjATEXiVD0vbOmOgT
+	 LuYXUF8Gla3cp1dpKgo0dfbUY3xGIU51eUVjBHjFYzC2U+hqHrGVuj6YHUQAJzqxke/EN
+	 ARCZHNN+t5OW4SJNWNWnN1bOoo2YyyjoF4dBYyYYfZUap8qEhdf6iSNeM3vq+tloKrdr9
+	 OnSNIK6XZ9DIKLmutLkI5KT4Ndo+PeSagSx07q33Gnuc0zK7Ao6oBsAYVT3lkdresJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796933674;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=W32PO8+f+dsv0RsTIQW7G/Mmvg15nWEqVMyVAdwt01U=;
+	b=Hh81LGs0dXVW4QtHKDnL7xTRCtQl+6vNSr3u77wWSIJTbkF5Y+h4jDhNaYpYKTyU3ADy
+	 nr9Y8+/H3dxKCUQkWklJpDqrTeJ/dN57ySyetYVd7d2/+CR1VoRYnVE3CsdLChHsfRDvC
+	 Bl1tYRzSEHBVh/+JdER9Hhf5IQZ0WjA8fac9tf7v+d6fXIdLaQvYJ/PQFQqwOLNsZfFlC
+	 ZtFsHwEruLZGab+YmexrL+mr2TGV10MMSSG2LGgXGrKKujtf2+I6VJZGOTmpnBe/8iLf1
+	 ozbTpd0GwEep0oyuC0hfkdjBOMB9gfL/czAi2J9P67a6BNCowWNYt9Uccq/JvypTxtQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A15B1F0092B;
+	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930998;
-	bh=+kETmVLAaSQZqKaHhlu+WyHBf96SLEnt/Nyf6UtY3vs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cx5EdcguBm+4Jw/rR0XdrGavj7wLxSgK9mvXOlD+6RbZXAVsaE1Exn16gNki8y1y6
-	 elkxLNF2wiUp4r4jkKDmHmTRxgndpa7jiFun+Bl3VkopbBJvxQWQhiwUj2h4ajwi0i
-	 5SPp5ds7Kuly6XIslY0MfiOG6Mj39pwFS5GX8nwIGU9+20wSZpypPyorI/CaamQ7Y1
-	 +1JcTL1yEIn8RBLp/xIiSbA6Zws9KZY6Kwb5hpqpDLhCFnlYBXV3iQfz4I34bq/pcv
-	 fDRkv3HwNzfB9cjAQRTgQw0nhhrpKbxOLBaiGQz/vef7K8KGUS9ojqJrS6Vu74foM9
-	 JO51KKhIzBH5w==
-Date: Thu, 10 Dec 2026 14:29:56 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [GIT PULL] Rockchip clock changes for 7.5
-Message-ID: <axr9tHakGK-f7ZKt@x1g10>
-References: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
+	s=k20260515; t=1796933674;
+	bh=W32PO8+f+dsv0RsTIQW7G/Mmvg15nWEqVMyVAdwt01U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I2xJrDLmq8651c8GVOc2YQqAnzGzSZ1cwANLJS2H8zwr/bH0vgcln4dOZ0YmiH8QX
+	 dfD/HrF/yRjwLHROR+tmNB5GIs9r0c5iyq4CuWXnqh49Nserc78Djd1vhH3FNfwTsA
+	 Bb2f958Q5YsmKCmDJTKUlfGm21heT00+qQ0STUvvqrCsp7uiO/5znZiuMvdP5Cb3P8
+	 verk/NgDrGLjbp9J6NziEldFo9h32T2VN/14vQgc4NJQIVxQTiQD1V2IHgiAVbO6E2
+	 UDv8fQ9CmIgZKMevcTvVcYJA9GsBivW5R3BcIB5qGHJRLoq5InzGEq87Shq3JNsU1c
+	 05ilqKbCfZfjQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B9978522B4;
+	Thu, 10 Dec 2026 20:14:33 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 20:14:33 +0000
+Subject: [PATCH v5 1/3] dt-bindings: iommu: arm,smmu-v3: Allow a clock and
+ a reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <FfVl1wLOQkGTZ9SHW9E6Zw@sntech.de>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Message-Id: <20261210-smmu-v3-pcie-pd-v5-1-05caafd9401b@gmail.com>
+References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
+In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Niklas Cassel <cassel@kernel.org>
+Cc: Pranjal Shrivastava <praan@google.com>, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>, 
+ Finley Xiao <finley.xiao@rock-chips.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933672; l=1125;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=uJ49UWLtyVJT6x+9R37WdRb0RXtzmryX5Zkcd/drbKo=;
+ b=X7DAEwLrqnYg9eWHCdRRAnklrMiDtY6LILx7i3k+xsf6xdwA/JMTA19KOjrigGkmX+akFOX5S
+ MFz+vWtg6ydCfTVoMRO6iWhiVaoGvl71objVem82WqLkBoqWU9DS23S
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,116 +114,59 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: aiyengar1990@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMDc6MTc6NTVQTSArMDEwMCwgSGVpa28gU3R1ZWJuZXIg
-d3JvdGU6Cj4gSGkgb2xkIGFuZCBuZXcgY2xvY2sgbWFpbnRhaW5lcnMsCj4gCj4gcGxlYXNlIGZp
-bmQgYmVsb3cgYSBwdWxsLXJlcXVlc3Qgd2l0aCBSb2NrY2hpcCBjbG9jayBjaGFuZ2VzIGZvciA3
-LjUKPiBzbyBmb3IgdGhlIG5leHQgbWVyZ2Ugd2luZG93Lgo+IAo+IFBsZWFzZSBwdWxsLgo+IAo+
-IFRoYW5rcwo+IEhlaWtvCj4gCj4gCj4gVGhlIGZvbGxvd2luZyBjaGFuZ2VzIHNpbmNlIGNvbW1p
-dCA2NjI4ZTdkNGM2YjI1YzhkMThmMTM0NWUzYTIwZDIxODI5YWFlN2U0Ogo+IAo+ICAgTGludXgg
-Ny40LXJjMSAoMjAyNi0xMS0wMSAxMzoyNjozMSAtMDgwMCkKPiAKPiBhcmUgYXZhaWxhYmxlIGlu
-IHRoZSBHaXQgcmVwb3NpdG9yeSBhdDoKPiAKPiAgIGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcvcHVi
-L3NjbS9saW51eC9rZXJuZWwvZ2l0L21taW5kL2xpbnV4LXJvY2tjaGlwLmdpdCB0YWdzL3Y3LjUt
-cm9ja2NoaXAtY2xrMQo+IAo+IGZvciB5b3UgdG8gZmV0Y2ggY2hhbmdlcyB1cCB0byBkOGYzNGMy
-ZDVhMmRmN2Y1MjM3Zjc2MDYwZGQ5M2RmMWQwMzk1YmUyOgo+IAo+ICAgY2xrOiByb2NrY2hpcDog
-RG8gbm90IGdhdGUgcmszMDY2IFBMTHMgd2hlbiB0aGUgR1JGIHJlZ21hcCBpcyBtaXNzaW5nICgy
-MDI2LTEyLTA4IDIzOjU5OjI0ICswMTAwKQo+IAo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiBOZXcgY2xvY2sgY29udHJv
-bGxlciBmb3IgUkszNTcyIGFuZCBhIGZyYWN0aW9uYWwgZGl2aWRlciB0eXBlIHNwcmVhZAo+IG92
-ZXIgbXVsdGlwbGUgcmVnaXN0ZXJzLgo+IAo+IENsb2NrcyBmb3IgdGhlIEREUiBtb25pdG9yIG9u
-IFJLMzU3NiwgUkszNTg4Lgo+IAo+IEEgYnVuY2ggb2YgZml4ZXMgZm9yIHdyb25nIGJpdHMvY2xv
-Y2sgcmVsYXRpb25zL2RyaXZlciBzZXR1cCBmb3IKPiByazMwNjYgUExMcywgcmszMTg4LCBydjEx
-MDNiLCByazM1NjIsIHJrMzU3NiwgcmszNTg4IGFuZCByZW1vdmFsIG9mIHNvbWUKPiBsZWZ0IG92
-ZXIgZGVhZCBjb2RlLgo+IAo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiBEdXN0aW4gTHVuZHF1aXN0ICgxKToKPiAgICAg
-ICBjbGs6IHJvY2tjaGlwOiBwYXNzIHRoZSBtdXggbWFzaywgbm90IGl0cyB3aWR0aCwgZm9yIHRh
-YmxlIG11eGVzCj4gCj4gRWxhaW5lIFpoYW5nICg0KToKPiAgICAgICBkdC1iaW5kaW5nczogY2xv
-Y2s6IHJvY2tjaGlwOiBBZGQgUkszNTcyIENSVQo+ICAgICAgIGNsazogcm9ja2NoaXA6IEFkZCAy
-NC1iaXQgZnJhY3Rpb25hbCBkaXZpZGVyIHN1cHBvcnQKPiAgICAgICBjbGs6IHJvY2tjaGlwOiBB
-ZGQgY29tcG9zaXRlIGNsb2NrIG1hY3JvIHdpdGggbXV4IHRhYmxlCj4gICAgICAgY2xrOiByb2Nr
-Y2hpcDogQWRkIFJLMzU3MiBjbG9jayBhbmQgcmVzZXQgc3VwcG9ydAo+IAo+IEhlaWtvIFN0dWVi
-bmVyICgxKToKPiAgICAgICBNZXJnZSBicmFuY2ggJ3Y3LjUtc2hhcmVkL2Nsa2lkcycgaW50byB2
-Ny41LWNsay9uZXh0Cj4gCj4gTmljb2xhcyBGcmF0dGFyb2xpICg2KToKPiAgICAgICBjbGs6IHJv
-Y2tjaGlwOiBSZW1vdmUgZGVhZCBjb2RlIGZyb20gc29mdHJzdCBkcml2ZXIKPiAgICAgICBjbGs6
-IHJvY2tjaGlwOiBzb2Z0cnN0OiBSZW1vdmUgdW51c2VkIG51bV9yZWdzIG1lbWJlcgo+ICAgICAg
-IGR0LWJpbmRpbmdzOiBjbG9jazogcmszNTg4OiBhZGQgUENMS19ERFJfTU9OX0NIIGNsb2Nrcwo+
-ICAgICAgIGR0LWJpbmRpbmdzOiBjbG9jazogcmszNTc2OiBhZGQgbW9yZSBERkkgY2xvY2tzCj4g
-ICAgICAgY2xrOiByb2NrY2hpcDogcmszNTg4OiBhZGQgUENMS19ERFJfTU9OX0NIIGdhdGUgYnJh
-bmNoZXMKPiAgICAgICBjbGs6IHJvY2tjaGlwOiByazM1NzY6IGFkZCBtaXNzaW5nIERGSSBjbG9j
-ayBicmFuY2gKPiAKPiBQcmFuZWV0aCBCYWxhc3VicmFtYW5pYW4gKDEpOgo+ICAgICAgIGNsazog
-cm9ja2NoaXA6IERvIG5vdCBnYXRlIHJrMzA2NiBQTExzIHdoZW4gdGhlIEdSRiByZWdtYXAgaXMg
-bWlzc2luZwo+IAo+IFNlYmFzdGlhbiBSZWljaGVsICgxKToKPiAgICAgICBjbGs6IHJvY2tjaGlw
-OiByazM1NzY6IGNyZWF0ZSBwcm9wZXIgcGxhdGZvcm0gZGV2aWNlCj4gCj4gU2hhd24gTGluICgy
-KToKPiAgICAgICBjbGs6IHJvY2tjaGlwOiByazM1NjI6IGZpeCB3cm9uZyBnYXRlIHJlZ2lzdGVy
-IGZvciBjbGtfZ3BsbF9tdXhfdG9fZGRyCj4gICAgICAgY2xrOiByb2NrY2hpcDogcnYxMTAzYjog
-Zml4IHdyb25nIFBNVSBDTEtTRUwgcmVnaXN0ZXIgb24KPiAKPiBUaW0gU3VyYmVyICgxKToKPiAg
-ICAgICBjbGs6IHJvY2tjaGlwOiByazM1ODg6IEFsbG93IEkyUzUgVFggYW5kIEkyUzYgUlggZnJh
-YyB0byBzZXQgcGFyZW50IHJhdGUKPiAKPiBZYWzDp8SxbiBDYW4gKDEpOgo+ICAgICAgIGNsazog
-cm9ja2NoaXA6IHJrMzE4ODogdWFydDAvMSBwY2xrIG9uIHJrMzA2NiBjb21lcyBmcm9tIGhjbGtf
-YWhiMmFwYgo+IAo+IFlpYm8gVGFuICgxKToKPiAgICAgICBjbGs6IHJvY2tjaGlwOiBVbnJlZ2lz
-dGVyIG5vdGlmaWVyIG9uIG11bHRpLVBMTCByZWdpc3RyYXRpb24gZmFpbHVyZQo+IAo+ICAuLi4v
-YmluZGluZ3MvY2xvY2svcm9ja2NoaXAscmszNTcyLWNydS55YW1sICAgICAgICB8ICAgNTcgKwo+
-ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9LY29uZmlnICAgICAgICAgICAgICAgICAgICAgICB8ICAg
-IDcgKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9NYWtlZmlsZSAgICAgICAgICAgICAgICAgICAg
-ICB8ICAgIDIgKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstY3B1LmMgICAgICAgICAgICAg
-ICAgICAgICB8ICAgIDQgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLWZyYWN0aW9uYWwt
-ZGl2aWRlci12Mi5jICAgfCAgMzU0ICsrKysKPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXBs
-bC5jICAgICAgICAgICAgICAgICAgICAgfCAgIDEzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlw
-L2Nsay1weDMwLmMgICAgICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9y
-b2NrY2hpcC9jbGstcmszMDM2LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVy
-cy9jbGsvcm9ja2NoaXAvY2xrLXJrMzEyOC5jICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4g
-IGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazMxODguYyAgICAgICAgICAgICAgICAgIHwgICAg
-OCArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstcmszMjI4LmMgICAgICAgICAgICAgICAg
-ICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJrMzI4OC5jICAgICAgICAg
-ICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazMzMDguYyAg
-ICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstcmsz
-MzI4LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAv
-Y2xrLXJrMzM2OC5jICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3Jv
-Y2tjaGlwL2Nsay1yazMzOTkuYyAgICAgICAgICAgICAgICAgIHwgICAgNiArLQo+ICBkcml2ZXJz
-L2Nsay9yb2NrY2hpcC9jbGstcmszNTYyLmMgICAgICAgICAgICAgICAgICB8ICAgIDIgKy0KPiAg
-ZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJrMzU2OC5jICAgICAgICAgICAgICAgICAgfCAgICA2
-ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazM1NzIuYyAgICAgICAgICAgICAgICAg
-IHwgMjAyMiArKysrKysrKysrKysrKysrKysrKwo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGst
-cmszNTc2LmMgICAgICAgICAgICAgICAgICB8ICAgNDMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2No
-aXAvY2xrLXJrMzU4OC5jICAgICAgICAgICAgICAgICAgfCAgIDE0ICstCj4gIGRyaXZlcnMvY2xr
-L3JvY2tjaGlwL2Nsay1ydjExMDNiLmMgICAgICAgICAgICAgICAgIHwgICAgNCArLQo+ICBkcml2
-ZXJzL2Nsay9yb2NrY2hpcC9jbGstcnYxMTA4LmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0K
-PiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvY2xrLXJ2MTEyNi5jICAgICAgICAgICAgICAgICAgfCAg
-ICA2ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay5jICAgICAgICAgICAgICAgICAgICAg
-ICAgIHwgICAxMiArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9jbGsuaCAgICAgICAgICAgICAg
-ICAgICAgICAgICB8ICAgOTMgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzUwNi5j
-ICAgICAgICAgICAgICAgICAgfCAgICAzICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL3JzdC1y
-azM1MjguYyAgICAgICAgICAgICAgICAgIHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hp
-cC9yc3QtcmszNTYyLmMgICAgICAgICAgICAgICAgICB8ICAgIDMgKy0KPiAgZHJpdmVycy9jbGsv
-cm9ja2NoaXAvcnN0LXJrMzU3Mi5jICAgICAgICAgICAgICAgICAgfCAgNzM4ICsrKysrKysKPiAg
-ZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzU3Ni5jICAgICAgICAgICAgICAgICAgfCAgICAz
-ICstCj4gIGRyaXZlcnMvY2xrL3JvY2tjaGlwL3JzdC1yazM1ODguYyAgICAgICAgICAgICAgICAg
-IHwgICAgMyArLQo+ICBkcml2ZXJzL2Nsay9yb2NrY2hpcC9yc3QtcnYxMTI2Yi5jICAgICAgICAg
-ICAgICAgICB8ICAgIDQgKy0KPiAgZHJpdmVycy9jbGsvcm9ja2NoaXAvc29mdHJzdC5jICAgICAg
-ICAgICAgICAgICAgICAgfCAgIDU0ICstCj4gIGluY2x1ZGUvZHQtYmluZGluZ3MvY2xvY2svcm9j
-a2NoaXAscmszNTcyLWNydS5oICAgIHwgIDU2MSArKysrKysKPiAgaW5jbHVkZS9kdC1iaW5kaW5n
-cy9jbG9jay9yb2NrY2hpcCxyazM1NzYtY3J1LmggICAgfCAgICA2ICsKPiAgaW5jbHVkZS9kdC1i
-aW5kaW5ncy9jbG9jay9yb2NrY2hpcCxyazM1ODgtY3J1LmggICAgfCAgICA0ICsKPiAgaW5jbHVk
-ZS9kdC1iaW5kaW5ncy9yZXNldC9yb2NrY2hpcCxyazM1NzItY3J1LmggICAgfCAgNzEzICsrKysr
-KysKPiAgMzggZmlsZXMgY2hhbmdlZCwgNDY0NyBpbnNlcnRpb25zKCspLCAxMjggZGVsZXRpb25z
-KC0pCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGlu
-Z3MvY2xvY2svcm9ja2NoaXAscmszNTcyLWNydS55YW1sCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBk
-cml2ZXJzL2Nsay9yb2NrY2hpcC9jbGstZnJhY3Rpb25hbC1kaXZpZGVyLXYyLmMKPiAgY3JlYXRl
-IG1vZGUgMTAwNjQ0IGRyaXZlcnMvY2xrL3JvY2tjaGlwL2Nsay1yazM1NzIuYwo+ICBjcmVhdGUg
-bW9kZSAxMDA2NDQgZHJpdmVycy9jbGsvcm9ja2NoaXAvcnN0LXJrMzU3Mi5jCj4gIGNyZWF0ZSBt
-b2RlIDEwMDY0NCBpbmNsdWRlL2R0LWJpbmRpbmdzL2Nsb2NrL3JvY2tjaGlwLHJrMzU3Mi1jcnUu
-aAo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgaW5jbHVkZS9kdC1iaW5kaW5ncy9yZXNldC9yb2NrY2hp
-cCxyazM1NzItY3J1LmgKClB1bGxlZCBpbnRvIGNsay1uZXh0CgpCcmlhbgoKX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGlu
-ZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmlu
-ZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
+From: Arun Iyengar <aiyengar1990@gmail.com>
+
+The RK3588 PCIe MMU-600 has a clock (ACLK_MMU_PCIE) and a reset
+(SRST_A_MMU_PCIE) in the CRU. When no PCIe controller holds the clock,
+it is gated as unused and the SMMU stops responding. Allow one clock and
+one reset.
+
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml
+index 3c044e4f03d4..bc0deaeb060a 100644
+--- a/Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml
++++ b/Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml
+@@ -30,6 +30,14 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  clocks:
++    maxItems: 1
++    description:
++      Clock of the SMMU's register and memory interfaces.
++
++  resets:
++    maxItems: 1
++
+   interrupts:
+     minItems: 1
+     maxItems: 4
+
+-- 
+2.55.0
+
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
