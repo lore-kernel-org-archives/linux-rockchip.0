@@ -2,114 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A05606A330
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 19:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A022606A31A
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 19:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DKdl2PBg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AgOMR/qU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fTt6odow;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=OgFfr/Dv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cNhSmM8AWX/OSQ8Z93EkkFdlUpQmB+x1bLQsrrusrXA=; b=DKdl2PBgXzSfI50I245HFXfsTs
-	BOx/ED2n7TKZMP+axWH7ZAqSoqXIg7rICB5wSCGmxhvd4pcjpsJ8eIGWtgel3VzNNsZXYmIQF41Hk
-	bXfcrQacxkMfCjSg3vOf5ar/3lHIG71LwbA8uT4NeYwDf/+qbCqXqn0cVC9ymiNCrS9VEDYF1adKa
-	JdYfRfR2tdi0/GQ/jl+xozmGTEvELegy2D6+7mIjHg4DzoT23TKACoQSK1MQbndbCFqDsPZZLSbFO
-	xeAGYop2QQRhJxYQDNlrlDBjfBYrVoZnpYNhMrvG/OBKVfIw5V+9npT2IBDF+mngLnZjSTVgDYe+K
-	10WuuKew==;
+	bh=ssveheVXvMJBf9HTvyOxFjtFKga8WrHTRvwfmdlMWmQ=; b=fTt6odowRGmXsW2hhPOVDkCcg4
+	7k4asp7fSojvUOCbVm5H2DbOBBZrElopc8wc6LR9upUhJyxv2D8d7UjmE4gjVMYgVBCcuRolCNpvG
+	534F4LqksVbEvSk7KG/vv1Z6/1OjOXOEG8UqRuJevF08+k6ic7FX/9wSBuggN0yYRkEnaD18MNkty
+	Yw+r8cZfHcqYNsCp4lOrk7fcCdoJ00SW6fEVIvN4RFqwyrGOFoxGnlVTisKcP9325FCKITkcviIG2
+	3kS7dgST4XKoQKEIj2pjIjtLg/GQ8UHZ44kpC7a3m4/uh0vEZIEh8eLbkSceF0F3L0ioE8Yxe1yPs
+	SdYQT3pQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc62p-00000001lM4-043V;
-	Fri, 11 Dec 2026 19:12:39 +0000
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+	id 1xc6d2-00000001rEc-0k81;
+	Fri, 11 Dec 2026 19:50:04 +0000
+Received: from sender6-op-o12.zoho.com ([165.173.180.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc62j-00000001lKT-2pLn
-	for linux-rockchip@lists.infradead.org;
-	Fri, 11 Dec 2026 19:12:38 +0000
-Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-ce12248de51so561577a12.0
-        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 11:12:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797016353; x=1797621153; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cvPNiTsaMyoK7ZT5kmUDit3xb7+1NkPuKgi68Ey3MdQ=;
-        b=AgOMR/qUPRjTQFDFPwv9wz+fWtgoi3pmqyfQvs08+108hS0+MAqxJpT1gIt4N03Nq1
-         0hCVSaNzvUcOlur6kwdh0bSVA0thwH1NO2xb+xV2HDPi5s7w0x+zLta9kuMgwB88XaGI
-         thBT0DuHkPl6icQ4RHMMZQVTgpmkWVFi3w+25zXwFJ+w0IhcXRuQ+N0rdioXq4scoIzg
-         TAN5AkdPuVKSsN4bLlKhj8SipDWj0Bad3QLjstTu/Px4F9S+PpAZwRCi7/g7lDVKsAE1
-         DHzzkAb5u1ELlJB8JFCIaSFx3QH9o13cw1TgDwX85P0BX/uL0478mf1vt5ndJYLYyyDr
-         67fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016353; x=1797621153;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cvPNiTsaMyoK7ZT5kmUDit3xb7+1NkPuKgi68Ey3MdQ=;
-        b=rg1HBtiErrShpVSSqdOL6qR327A5U+h0qHlqbDx/uJ0gCreKWj+WvST4t6V6FeU5E3
-         KF5xALigHQI57Yfi+oEej6ZNgFm/yUi4TmsgTbwBSqIr+fxAhj4SH+85ekZpsW7ahPXZ
-         vrSYZumfqjvDyJVwSe3sBJOcFn6J2o0+x+vg6fXg/buFuu7+yD9PKMbeIHKqVrqMDRk0
-         l7DbhI12uy1r+IltExoITpUCYV6+eNatSnEJb4lytqjaFK1dz6t1iQvXxIfSBBlhJZHj
-         TSto/HsSI5+02a9zimtOmZz0qSYUswP3LP+Wi27nkyiw2c21jP/5OQXuvnypsxgc7ALz
-         TaAg==
-X-Forwarded-Encrypted: i=1; AL+hErEsipyOEZcGOualZ88VC/rEB2RGJVk5UMTOFPEEZkufG4baieT5YBH8PT1+s3pZUbLvWZoRRuNXbmbA11aLGA==@lists.infradead.org
-X-Gm-Message-State: APuU4Z/d4lUi2b+XBKL3zw2LiNmp0TDyZW+3VrnNlXQnzwo/SQlKtnnD
-	T7MLCWnAPXR78FKyk1FGFcipl6x2bQsjdu+UErycW3HyGcUencIm8QEoFAYaxuMkpSBfkneqq7R
-	7gVav
-X-Gm-Gg: AZFdTZfO8nJEHgNJ1sqm5y9tDSGGt8cH9HiGg2JzY5NaEvisbfMSdbkH/GC+EdkRIZ6
-	y/NWyfve1RMrljtoKPgPoKZp6tGuZs4cdcIbXTTZPsg1xWKb2kmGxju2du0adSIXQi57mEO7HUX
-	2cTLBzjxHE0YcKbnF3YVXiw9rLqEuTtmm8CVrLQBqQAyPrmPLcTuX/YGgC+zfa8ejm5gVFdohmm
-	cvYBNdJhRLvmhJ33YdBxfdo8MKJzswYPRIy+DcCzqfWTCvxEeYVX9awzC72nvGJmU1kg3Ag0BIj
-	YbcNlziSA7tbeOmNv3NFreKYXsU/owAAqy/fdJMSCanv3pdPb2rcOZ94DckaNMYOIxaDnVhHSba
-	ekZpYmGGNlF/qOXUZyZnxMjEVjtur9f+0jEx5DXzjSMNkFXkRhNLTB1r7Teqh+pM6mFHXXUacNi
-	Zyl28kdbNqOFwLYCPG7bEEXKDAofCI/t6sqcTZzvEVwdjHAucbK0ji4v58QQhL6FvIdJ0aIBVj1
-	KRDHupoO7w5XoDvru9vPW5l3t6a2YC/W9AwsvR2vYokHQAmbnd4+96dtOw2AQzK21+66v9RBo/X
-	EXiCpnzUKiXgM2gfR2ZsNOMXxzjlQIlDZSV7qOxsr9trEy0=
-X-Received: by 2002:a05:6a21:3b8d:b0:3e2:13e9:fbdf with SMTP id adf61e73a8af0-41f31f871b1mr3867733637.35.1797016352534;
-        Fri, 11 Dec 2026 11:12:32 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce195c5bf22sm2175373a12.9.2026.12.11.11.12.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:12:32 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-Date: Fri, 11 Dec 2026 11:12:23 -0800
-Subject: [PATCH] arm64: dts: rockchip: fix vdd_cpu_b suspend voltage
- selector on rk3399-firefly
+	id 1xc6cz-00000001rDW-1svo;
+	Fri, 11 Dec 2026 19:50:03 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797018588; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=anWscsSawJtruuYCChuHw2mG7Z/jESzakPl2m8foF+ZyY05qZG2C98jIaE0a9/B5LMa+gs3esZfZuix4/QsPrvYJqP4aQYaF3SdUp5wWB90xamco4Zi1h6P/CXbArQB1p1NDjVrp1yLv5UKi8bX1j4cvJNrax8aQ+qGVHwoasbc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797018588; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=XaMhsJAUTN4om7OZsNr9hOH2mL5VytcPkKBpn5X4Mkk=; 
+	b=Z+bxzbICke1ec5gxGYupRKezWXYAIt9U8/Kh4QY/IHihtS21hKc8QowH0Fb9oi+wVt4sJOC8JX3/1ydFQacCQwmBAuajwVCB0CxfaeIGCx+SblkazCiANzll502BPmxFwWa5QSFqfjIw2XyngOzsvdI61QXrt7AoSvbzzHhuxac=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=OgFfr/DvVoJW52nziGRH1BhNCfMuLOFnJ1oGq9u6734jk62GUK83nchrh2pdm7W0vrhhCDNaFkk0SC7yeNRllHdlR5o+OVcX3Nmy46/rl88ojx34LnrMi7QOtstTwKeQhRUnCodKajROBhzC05WWN07vfstMJcuBrfJEavOOO7k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XaMhsJAUTN4om7OZsNr9hOH2mL5VytcPkKBpn5X4Mkk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797018585569206.49772011545213;
+	Fri, 11 Dec 2026 11:49:45 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Bui Duc Phuc <phucduc.bui@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Heiko Stuebner <heiko@sntech.de>, Pei Xiao <xiaopei01@kylinos.cn>,
+ Sugar Zhang <sugar.zhang@rock-chips.com>, arina.kharlamova@mbzuai.ac.ae,
+ linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM handling in
+ probe
+Date: Fri, 11 Dec 2026 20:49:40 +0100
+Message-ID: <y6UYhxmQSrO71uD87sbBfg@collabora.com>
+In-Reply-To: <CAABR9nFzOmWEd=S5Gks_NgRFMETNsC1bBSckUYnbCBwSohyq2w@mail.gmail.com>
+References: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
+ <CAABR9nE+YSjdWG4nLiGmZz-wtHhpE-cO4_4VrR3CL17v+hTKgg@mail.gmail.com>
+ <CAABR9nFzOmWEd=S5Gks_NgRFMETNsC1bBSckUYnbCBwSohyq2w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIABdLHGsC/yXMQQqDMBCF4avIrDuQSVrBXkW6aDJjHRWVpIoi3
- r1pu/zgvf+AJFElwb04IMqqSacxgy4FhPY5vgSVs8EaW5Ilwtg7V1XYaJRm2HFlxjAv6JGNZXP
- z5K5UQr7PeaDbL10//k6L7yS8vz04zw8nUFnnfAAAAA==
-X-Change-ID: 20261211-rk3399-firefly-vdd-cpu-b-d02d05b13416
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Kever Yang <kever.yang@rock-chips.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1945; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=90RAaU3ulYoaPBWoRGj5lLatqnqKvBLIsl5z3nnYgxc=;
- b=kA0DAAgBWTcYmtP7xmUByyZiAGscSx/IX2oLo0IM6KBnqognyCKywwFygvGJCDtu/7Af4XWrI
- IkCMwQAAQgAHRYhBHuHRg4Wkn+p9b/xDFk3GJrT+8ZlBQJrHEsfAAoJEFk3GJrT+8ZlLmgP/3dI
- f21o0p9YA78Qsjz1FaeEy/0EnxxMN/7pdRPcdIefa/U6wDCpvISWl0APyzD3SqCqTwA6WkXyeaX
- wXiKsAPnnmy+REIYaQ2dHrz6EuNvN4alvcba1zf7tcmADlvA4UDssjogxV17eCzK+iLSv0VI5+0
- Yd+C43cKc9311mLomrSQyc3ad7SgQXWy8ITWBBJrDsOXlbJUqpjcI0TtP7u3H+Nucb7HZvI9x1d
- zAG5zds5QP4NtKC+2rGm9M1X/ZSFHKBOCBJVOqqlA+Fe6NMAvC6OmSqmKJE+nbvTgRHiHohjnIg
- 8Hjk8dGByUZl0oBMY/F+UaZBjywElOVsRRW5cHAv2panKDW1wFfwuJ2Qs3Ma0lqrO5fycHe8JcO
- U4WRRCwBRGSKubAheuHvafpn/0teyDx2DF4zORCi/NPt2c+OXdAAjxto3Skps8ihS6WAQBe3egg
- SgXaXR2GfUdzmNPo9F950hlgJYnzvI8KXwltONNDZzPoDD0tVK/59o0IQVFKeej9Pw52RpERLrD
- IDp0QmnaYY6Zwutt+5ZMerQ/o8U5IcOkZgW7S0aFL9vJ/WknymyiDYD7/seHnKP2r0hMxn0kM2a
- VGmui/RAvQjUxG+IPGlxELKCdBsnH0o/xWULTxUzkM03kD3ur1IMzEWWw3e07dHhJIr7RMyq87l
- Jp5i0
-X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
- fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_111234_144610_7A97AE88 
-X-CRM114-Status: GOOD (  12.36  )
+X-CRM114-CacheID: sfid-20261211_115001_570024_766B6BFE 
+X-CRM114-Status: GOOD (  14.13  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,60 +76,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SYR827 that supplies the big cluster (vdd_cpu_b) has two voltage
-registers, VSEL0 and VSEL1, and its VSEL pin selects which one sets the
-output.  On the Firefly-RK3399, that pin (GPIO1_C2, vsel1_pin) is low
-while the board runs, so the output comes from VSEL0.
+On Friday, 11 December 2026 13:46:56 Central European Standard Time Bui Duc Phuc wrote:
+> Hi all,
+> 
+> >
+> > As this is untested and changes more behaviour than Arina's patch,
+> > I'd suggest taking hers as the fix for stable. Once the board arrives,
+> > I'll test her patch first and then send this as a proper patch on top.
+> >
+> 
+> I received the ArmSoM Sige5 board two days ago. After setting up the
+> testing environment,
+> I tested the patch on the board running Linux 7.4-rc6.
+> 
+> [... snip ...]
 
-fcs,suspend-voltage-selector = <0> makes the fan53555 driver use VSEL0
-for suspend and write the run-time voltage to VSEL1, which has no
-effect.  vdd_cpu_b stays at its boot voltage while cpufreq raises the
-A72 clock, and the board hangs right after the regulator probes:
+Thanks for the extensive testing!
 
-  fan53555-regulator 0-0040: FAN53555 Option[8] Rev[1] Detected!
+> One limitation is that I could not build the kernel with CONFIG_PM=n,
+> so I was unable to test this configuration.
 
-Use <1>, as vdd_gpu does on this board and vdd_cpu_b does on every
-other RK3399 board with this regulator.  With it, vdd_cpu_b follows
-cpufreq: 825 mV idle, and 1.2 V with the A72s at 1.8 GHz under load.
+What's blocking the CONFIG_PM=n build? If it's something common to all
+of Rockchip, then I can at least stop worrying about CONFIG_PM=n even
+needing to be considered in drivers. :) I've wondered before whether
+anyone actually uses CONFIG_PM=n on real hardware.
 
-Tested on a Firefly-RK3399 with mainline U-Boot v2026.10 and Linux
-v7.3.8.
+Kind regards,
+Nicolas Frattaroli
 
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kevin Hilman <khilman@baylibre.com>
----
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Tested-by: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Best regards,
+> Phuc
+> 
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64b234..54967d881cf7 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -519,7 +519,7 @@ regulator-state-mem {
- 	vdd_cpu_b: regulator@40 {
- 		compatible = "silergy,syr827";
- 		reg = <0x40>;
--		fcs,suspend-voltage-selector = <0>;
-+		fcs,suspend-voltage-selector = <1>;
- 		regulator-name = "vdd_cpu_b";
- 		regulator-min-microvolt = <712500>;
- 		regulator-max-microvolt = <1500000>;
 
----
-base-commit: 03b7d7c0643bfc79f56f3b94ba170b808d483b79
-change-id: 20261211-rk3399-firefly-vdd-cpu-b-d02d05b13416
 
-Best regards,
---  
-Kevin Hilman <khilman@baylibre.com>
 
 
 _______________________________________________
