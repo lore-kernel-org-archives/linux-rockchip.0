@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56CF606A688
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C216606A338
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CVozvYZ7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=bJmP0/xy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pqRU38H9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=UNfFOGBO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uPoFDmS7ddumorkkEKVYFVpmWSeU6QQh2IpmS1L04pM=; b=CVozvYZ7laU72T4dNbu3IGvGfw
-	e8Q81pxmNxAXKa/l3k+CEXXAP1nX9oRGsdCyVDePuGVh2uqew6FoKZak6EP2qVTqQgFsAwF9zubUy
-	LcIUDBc4jolAW3mEFLSne0SH7rsyrksV45WVFyTIVRarNQVBDsGQsgA53swvy0wMmz51wTJJMtRPs
-	11KmvM45trYQJxa2V3mai0wxv0ZnDW2gsT/sYagg3WgxaZ1kNGLTsBKlZgFSuqH1j+zZnJwW4337n
-	D2lBCNfbh2VbOx8a3Zcc9GCKDDzrmbGXF1RUKdsJxLq1c5eq0hQaqiB+BNe8UnpbqPvMwyd4nR56i
-	3L8KxQNQ==;
+	bh=2hG4EXPJvX2tc0MSjEa5qBJvS4jpOIP3t2DCt1sevoY=; b=pqRU38H9FoBxk8ttet2NaHfv00
+	OHeSNIhip8RgQMCOfcW0q0umsv1PLGH07tKZmDLy5zjawo7Z1wOc40K0v4+rG3UM7wV3rYV1uh9Kl
+	1k73dXmhWp9m/I9tZvhEj+9qL6Iyd2tV4hlbHAlMbzH1GuEVjiWeHgfggvOleRm/IlI6tOqakYOZm
+	pdm85WQJDvpPAQWbhqdmSQ+S+ggQuMyavDeSRyUcpmC6AEfAbfR1dAMoY42ViuyHQUD6I979mI3Tm
+	NsR1Vycqn8v9nJP7Y2XDk0QSTD8ygoNnNIEOwpiXPvH22usr0iUIBNdYmwBQFrBywauplTK2pHMz/
+	clkk7CUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13Q-00000000rhW-29fQ;
-	Fri, 11 Dec 2026 13:52:56 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xc13P-00000000rdt-24SP;
+	Fri, 11 Dec 2026 13:52:55 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13H-00000000rS8-12Z7;
+	id 1xc13E-00000000rS3-38Fx;
 	Fri, 11 Dec 2026 13:52:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796997165;
-	bh=INB8+3dWYGjwh1gKQSsCMPvBfZbYM+WCXYY8wopgC6c=;
+	s=mail; t=1796997162;
+	bh=B6ItjEcoB7jxeLYtj+wErfDdvCJAZPK/vQtRX/dMP2g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bJmP0/xyxPl3qWPmPdxi73+6jZDDK2NPshz0/nDo1P9qk7ShubTYJl7vupIMkoYT/
-	 zx27cMqV6QSJRAg9JdY5s4DLahJ6YKUzKE1NslZldnZc5LWhoVjbY4ofgu/FZCr+zr
-	 GxSeM0DNi76FYbVoQfZtan2pSZjklXNbhK0TplJ7AfZxdI5iR53gAdRX/mMl/cQ+Tm
-	 HLXxNqtgVINDV/dtjXsCdVNPNVs/G9i/5CWn+WjH3XRfQ31GEBp/VEVNYTPg+CXHGp
-	 6MUVIXS/yYn+sxwMk5sglOYTCRjBD5KSipPohO8AXVUrLrBLke3p0q9EKOhDPblbYY
-	 yVVfLbzcyMq6A==
+	b=UNfFOGBO5JPfH9nOOMRwDQkx8MtX6UBQKIOsMIA4QKSZ5n0bplyYSP56sLvRcgHM/
+	 uW04riueIp9aH/im6ULqNWhMXNsXwPeRAzsEPSTDV2rEeCO/FpUPSSQmQ5AbJHHV8q
+	 SEM4LXLUEKVHXBrsh0KzDzFXZmMckCLf0mMTOsVQTjXI+t1fj3/MeSyjuelrVJI0y8
+	 UClzml5EA2rVq6cbup43T3sBP1pzANvzCKy8U7XESLd5ThpteoSnsG6bJkh3tnyOul
+	 hV35AD0Aayq7v2zsm71meeGUh+sKnNArXQ2f+ovK5czUuhbrHZveRL2fwjNjDa0WKc
+	 NyUn5xAVAJLjA==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0EDB217E054F;
-	Fri, 11 Dec 2026 14:52:42 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7647C17E035A;
+	Fri, 11 Dec 2026 14:52:40 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 08:52:26 -0500
-Subject: [PATCH v6 6/8] media: Trace stream on/off when vb2 queues start
- and stop streaming
+Date: Fri, 11 Dec 2026 08:52:25 -0500
+Subject: [PATCH v6 5/8] media: v4l2-ctrls: Trace stateless controls when
+ they are set
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-v4l2-add-ftrace-v6-6-6204ba8e0db8@collabora.com>
+Message-Id: <20261211-v4l2-add-ftrace-v6-5-6204ba8e0db8@collabora.com>
 References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 In-Reply-To: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -70,8 +70,8 @@ Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com,
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_055247_550658_52FAB31D 
-X-CRM114-Status: GOOD (  18.78  )
+X-CRM114-CacheID: sfid-20261211_055245_907955_70C16E95 
+X-CRM114-Status: GOOD (  22.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,189 +92,487 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Automatically trace stream on/off events for all v4l2 drivers using vb2.
+Add a trace operation to struct v4l2_ctrl_type_ops. The standard
+implementation, v4l2_ctrl_type_op_trace(), fires the v4l2_controls trace
+events matching the stateless codec control type.
 
-The events are emitted when a queue actually starts or stops streaming,
-so that streams started by the read()/write() emulation, or stopped
-when the file handle is closed, are traced as well, and redundant
-VIDIOC_STREAMON/VIDIOC_STREAMOFF calls don't emit duplicate or unpaired
-events.
+Call it from try_set_ext_ctrls_common() once the controls have been
+successfully set or stored in a request, before copying the values back
+to userspace, so that a failure there doesn't hide values that were
+already applied. Each control set by userspace is traced from its p_new
+value, along with the client_id of the file handle that set it. Drivers
+that provide their own type_ops need to implement the trace operation to
+get the events.
 
-As vb2 core is not V4L2 specific, add trace_streamon/trace_streamoff
-operations to struct vb2_buf_ops, implemented by videobuf2-v4l2, which
-takes the client_id from the struct v4l2_fh owning the queue. Queues
-without an owner are not traced.
+Dynamic array controls (HEVC slice parameters, HEVC ext SPS short and
+long term RPS, AV1 tile group entries) emit one event per element.
+Only the active entries of the arrays embedded in the controls are
+traced: the H.264 reference lists up to their active count, for the
+slice types that use them, the valid H.264 DPB entries and the active
+HEVC DPB entries.
 
-The queue type is also logged so that userspace can identify the possible
-multiple stream on/off events per stream.
+Also remove the traces from visl, as the generic v4l2_controls traces
+now cover it, along with the control lookups that were only used by
+them.
+
+This allows all stateless drivers to inherit traceability, with just a
+small overhead when the events are disabled.
 
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/media/common/videobuf2/videobuf2-core.c |  4 +++
- drivers/media/common/videobuf2/videobuf2-v4l2.c | 24 ++++++++++++++++
- drivers/media/v4l2-core/v4l2-trace.c            |  3 ++
- include/media/videobuf2-core.h                  |  7 +++++
- include/trace/events/v4l2.h                     | 38 +++++++++++++++++++++++++
- 5 files changed, 76 insertions(+)
+ drivers/media/test-drivers/visl/visl-dec.c |  93 ------------------
+ drivers/media/test-drivers/visl/visl-dec.h |  17 ----
+ drivers/media/v4l2-core/v4l2-ctrls-api.c   |  15 +++
+ drivers/media/v4l2-core/v4l2-ctrls-core.c  | 151 +++++++++++++++++++++++++++++
+ include/media/v4l2-ctrls.h                 |  15 +++
+ 5 files changed, 181 insertions(+), 110 deletions(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 66d5cf1e1aea..7adb62cf5583 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -2314,6 +2314,9 @@ static void __vb2_queue_cancel(struct vb2_queue *q)
- 		WARN_ON(atomic_read(&q->owned_by_drv_count));
+diff --git a/drivers/media/test-drivers/visl/visl-dec.c b/drivers/media/test-drivers/visl/visl-dec.c
+index 8c3fb397fef6..d1384c359c0d 100644
+--- a/drivers/media/test-drivers/visl/visl-dec.c
++++ b/drivers/media/test-drivers/visl/visl-dec.c
+@@ -12,7 +12,6 @@
+ #include <linux/workqueue.h>
+ #include <media/v4l2-mem2mem.h>
+ #include <media/tpg/v4l2-tpg.h>
+-#include <trace/events/v4l2_controls.h>
+ 
+ #define LAST_BUF_IDX (V4L2_AV1_REF_LAST_FRAME - V4L2_AV1_REF_LAST_FRAME)
+ #define LAST2_BUF_IDX (V4L2_AV1_REF_LAST2_FRAME - V4L2_AV1_REF_LAST_FRAME)
+@@ -486,77 +485,6 @@ static void visl_tpg_fill(struct visl_ctx *ctx, struct visl_run *run)
  	}
- 
-+	if (q->streaming)
-+		call_void_bufop(q, trace_streamoff, q);
-+
- 	q->streaming = 0;
- 	q->start_streaming_called = 0;
- 	q->queued_count = 0;
-@@ -2391,6 +2394,7 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type)
- 	}
- 
- 	q->streaming = 1;
-+	call_void_bufop(q, trace_streamon, q);
- 
- 	dprintk(q, 3, "successful\n");
- 	return 0;
-diff --git a/drivers/media/common/videobuf2/videobuf2-v4l2.c b/drivers/media/common/videobuf2/videobuf2-v4l2.c
-index 5a1ee5eb9c0f..fd6a0c7c1a71 100644
---- a/drivers/media/common/videobuf2/videobuf2-v4l2.c
-+++ b/drivers/media/common/videobuf2/videobuf2-v4l2.c
-@@ -33,6 +33,8 @@
- 
- #include <media/videobuf2-v4l2.h>
- 
-+#include <trace/events/v4l2.h>
-+
- static int debug;
- module_param(debug, int, 0644);
- 
-@@ -604,12 +606,34 @@ static int __fill_vb2_buffer(struct vb2_buffer *vb, struct vb2_plane *planes)
- 	return 0;
  }
  
-+/*
-+ * q->owner is the struct v4l2_fh that allocated the buffers or started the
-+ * file I/O emulator. Queues without an owner are not traced.
-+ */
-+static void __trace_streamon(struct vb2_queue *q)
-+{
-+	struct v4l2_fh *fh = q->owner;
-+
-+	if (fh)
-+		trace_v4l2_streamon(fh->client_id, q->type);
-+}
-+
-+static void __trace_streamoff(struct vb2_queue *q)
-+{
-+	struct v4l2_fh *fh = q->owner;
-+
-+	if (fh)
-+		trace_v4l2_streamoff(fh->client_id, q->type);
-+}
-+
- static const struct vb2_buf_ops v4l2_buf_ops = {
- 	.verify_planes_array	= __verify_planes_array_core,
- 	.init_buffer		= __init_vb2_v4l2_buffer,
- 	.fill_user_buffer	= __fill_v4l2_buffer,
- 	.fill_vb2_buffer	= __fill_vb2_buffer,
- 	.copy_timestamp		= __copy_timestamp,
-+	.trace_streamon		= __trace_streamon,
-+	.trace_streamoff	= __trace_streamoff,
+-static void visl_trace_ctrls(struct visl_ctx *ctx, struct visl_run *run)
+-{
+-	int i;
+-	struct v4l2_fh *fh = &ctx->fh;
+-
+-	switch (ctx->current_codec) {
+-	default:
+-	case VISL_CODEC_NONE:
+-		break;
+-	case VISL_CODEC_FWHT:
+-		trace_v4l2_ctrl_fwht_params(fh->client_id, run->fwht.params);
+-		break;
+-	case VISL_CODEC_MPEG2:
+-		trace_v4l2_ctrl_mpeg2_sequence(fh->client_id, run->mpeg2.seq);
+-		trace_v4l2_ctrl_mpeg2_picture(fh->client_id, run->mpeg2.pic);
+-		trace_v4l2_ctrl_mpeg2_quantisation(fh->client_id, run->mpeg2.quant);
+-		break;
+-	case VISL_CODEC_VP8:
+-		trace_v4l2_ctrl_vp8_frame(fh->client_id, run->vp8.frame);
+-		trace_v4l2_ctrl_vp8_entropy(fh->client_id, run->vp8.frame);
+-		break;
+-	case VISL_CODEC_VP9:
+-		trace_v4l2_ctrl_vp9_frame(fh->client_id, run->vp9.frame);
+-		trace_v4l2_ctrl_vp9_compressed_hdr(fh->client_id, run->vp9.probs);
+-		trace_v4l2_ctrl_vp9_compressed_coeff(fh->client_id, run->vp9.probs);
+-		trace_v4l2_vp9_mv_probs(fh->client_id, &run->vp9.probs->mv);
+-		break;
+-	case VISL_CODEC_H264:
+-		trace_v4l2_ctrl_h264_sps(fh->client_id, run->h264.sps);
+-		trace_v4l2_ctrl_h264_pps(fh->client_id, run->h264.pps);
+-		trace_v4l2_ctrl_h264_scaling_matrix(fh->client_id, run->h264.sm);
+-		trace_v4l2_ctrl_h264_slice_params(fh->client_id, run->h264.spram);
+-
+-		for (i = 0; i < ARRAY_SIZE(run->h264.spram->ref_pic_list0); i++)
+-			trace_v4l2_h264_ref_pic_list0(fh->client_id,
+-						      &run->h264.spram->ref_pic_list0[i], i);
+-		for (i = 0; i < ARRAY_SIZE(run->h264.spram->ref_pic_list0); i++)
+-			trace_v4l2_h264_ref_pic_list1(fh->client_id,
+-						      &run->h264.spram->ref_pic_list1[i], i);
+-
+-		trace_v4l2_ctrl_h264_decode_params(fh->client_id, run->h264.dpram);
+-
+-		for (i = 0; i < ARRAY_SIZE(run->h264.dpram->dpb); i++)
+-			trace_v4l2_h264_dpb_entry(fh->client_id, &run->h264.dpram->dpb[i], i);
+-
+-		trace_v4l2_ctrl_h264_pred_weights(fh->client_id, run->h264.pwht);
+-		break;
+-	case VISL_CODEC_HEVC:
+-		trace_v4l2_ctrl_hevc_sps(fh->client_id, run->hevc.sps);
+-		trace_v4l2_ctrl_hevc_pps(fh->client_id, run->hevc.pps);
+-		trace_v4l2_ctrl_hevc_slice_params(fh->client_id, run->hevc.spram);
+-		trace_v4l2_ctrl_hevc_scaling_matrix(fh->client_id, run->hevc.sm);
+-		trace_v4l2_ctrl_hevc_decode_params(fh->client_id, run->hevc.dpram);
+-
+-		for (i = 0; i < ARRAY_SIZE(run->hevc.dpram->dpb); i++)
+-			trace_v4l2_hevc_dpb_entry(fh->client_id, &run->hevc.dpram->dpb[i], i);
+-
+-		trace_v4l2_hevc_pred_weight_table(fh->client_id,
+-						  &run->hevc.spram->pred_weight_table);
+-		trace_v4l2_ctrl_hevc_ext_sps_lt_rps(fh->client_id, run->hevc.rps_lt);
+-		trace_v4l2_ctrl_hevc_ext_sps_st_rps(fh->client_id, run->hevc.rps_st);
+-		break;
+-	case VISL_CODEC_AV1:
+-		trace_v4l2_ctrl_av1_sequence(fh->client_id, run->av1.seq);
+-		trace_v4l2_ctrl_av1_frame(fh->client_id, run->av1.frame);
+-		trace_v4l2_ctrl_av1_film_grain(fh->client_id, run->av1.grain);
+-		trace_v4l2_ctrl_av1_tile_group_entry(fh->client_id, run->av1.tge);
+-		break;
+-	}
+-}
+-
+ void visl_device_run(void *priv)
+ {
+ 	struct visl_ctx *ctx = priv;
+@@ -585,42 +513,22 @@ void visl_device_run(void *priv)
+ 		run.fwht.params = visl_find_control_data(ctx, V4L2_CID_STATELESS_FWHT_PARAMS);
+ 		break;
+ 	case VISL_CODEC_MPEG2:
+-		run.mpeg2.seq = visl_find_control_data(ctx, V4L2_CID_STATELESS_MPEG2_SEQUENCE);
+ 		run.mpeg2.pic = visl_find_control_data(ctx, V4L2_CID_STATELESS_MPEG2_PICTURE);
+-		run.mpeg2.quant = visl_find_control_data(ctx,
+-							 V4L2_CID_STATELESS_MPEG2_QUANTISATION);
+ 		break;
+ 	case VISL_CODEC_VP8:
+ 		run.vp8.frame = visl_find_control_data(ctx, V4L2_CID_STATELESS_VP8_FRAME);
+ 		break;
+ 	case VISL_CODEC_VP9:
+ 		run.vp9.frame = visl_find_control_data(ctx, V4L2_CID_STATELESS_VP9_FRAME);
+-		run.vp9.probs = visl_find_control_data(ctx, V4L2_CID_STATELESS_VP9_COMPRESSED_HDR);
+ 		break;
+ 	case VISL_CODEC_H264:
+-		run.h264.sps = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_SPS);
+-		run.h264.pps = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_PPS);
+-		run.h264.sm = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_SCALING_MATRIX);
+-		run.h264.spram = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_SLICE_PARAMS);
+ 		run.h264.dpram = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_DECODE_PARAMS);
+-		run.h264.pwht = visl_find_control_data(ctx, V4L2_CID_STATELESS_H264_PRED_WEIGHTS);
+ 		break;
+ 	case VISL_CODEC_HEVC:
+-		run.hevc.sps = visl_find_control_data(ctx, V4L2_CID_STATELESS_HEVC_SPS);
+-		run.hevc.pps = visl_find_control_data(ctx, V4L2_CID_STATELESS_HEVC_PPS);
+-		run.hevc.spram = visl_find_control_data(ctx, V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
+-		run.hevc.sm = visl_find_control_data(ctx, V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
+ 		run.hevc.dpram = visl_find_control_data(ctx, V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
+-		run.hevc.rps_lt = visl_find_control_data(ctx,
+-							 V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS);
+-		run.hevc.rps_st = visl_find_control_data(ctx,
+-							 V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS);
+ 		break;
+ 	case VISL_CODEC_AV1:
+-		run.av1.seq = visl_find_control_data(ctx, V4L2_CID_STATELESS_AV1_SEQUENCE);
+ 		run.av1.frame = visl_find_control_data(ctx, V4L2_CID_STATELESS_AV1_FRAME);
+-		run.av1.tge = visl_find_control_data(ctx, V4L2_CID_STATELESS_AV1_TILE_GROUP_ENTRY);
+-		run.av1.grain = visl_find_control_data(ctx, V4L2_CID_STATELESS_AV1_FILM_GRAIN);
+ 		break;
+ 	}
+ 
+@@ -633,7 +541,6 @@ void visl_device_run(void *priv)
+ 		      run.dst->sequence, run.dst->vb2_buf.timestamp);
+ 
+ 	visl_tpg_fill(ctx, &run);
+-	visl_trace_ctrls(ctx, &run);
+ 
+ 	if (bitstream_trace_frame_start > -1 &&
+ 	    run.dst->sequence >= bitstream_trace_frame_start &&
+diff --git a/drivers/media/test-drivers/visl/visl-dec.h b/drivers/media/test-drivers/visl/visl-dec.h
+index 6e7562e555bb..2e512f8dc1d1 100644
+--- a/drivers/media/test-drivers/visl/visl-dec.h
++++ b/drivers/media/test-drivers/visl/visl-dec.h
+@@ -15,9 +15,7 @@ struct visl_fwht_run {
  };
  
- struct vb2_buffer *vb2_find_buffer(struct vb2_queue *q, u64 timestamp)
-diff --git a/drivers/media/v4l2-core/v4l2-trace.c b/drivers/media/v4l2-core/v4l2-trace.c
-index af9464403f95..6862a36031a8 100644
---- a/drivers/media/v4l2-core/v4l2-trace.c
-+++ b/drivers/media/v4l2-core/v4l2-trace.c
-@@ -7,6 +7,9 @@
- #include <trace/events/v4l2.h>
- #include <trace/events/v4l2_controls.h>
+ struct visl_mpeg2_run {
+-	const struct v4l2_ctrl_mpeg2_sequence *seq;
+ 	const struct v4l2_ctrl_mpeg2_picture *pic;
+-	const struct v4l2_ctrl_mpeg2_quantisation *quant;
+ };
  
-+EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_streamon);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_streamoff);
+ struct visl_vp8_run {
+@@ -26,33 +24,18 @@ struct visl_vp8_run {
+ 
+ struct visl_vp9_run {
+ 	const struct v4l2_ctrl_vp9_frame *frame;
+-	const struct v4l2_ctrl_vp9_compressed_hdr *probs;
+ };
+ 
+ struct visl_h264_run {
+-	const struct v4l2_ctrl_h264_sps *sps;
+-	const struct v4l2_ctrl_h264_pps *pps;
+-	const struct v4l2_ctrl_h264_scaling_matrix *sm;
+-	const struct v4l2_ctrl_h264_slice_params *spram;
+ 	const struct v4l2_ctrl_h264_decode_params *dpram;
+-	const struct v4l2_ctrl_h264_pred_weights *pwht;
+ };
+ 
+ struct visl_hevc_run {
+-	const struct v4l2_ctrl_hevc_sps *sps;
+-	const struct v4l2_ctrl_hevc_pps *pps;
+-	const struct v4l2_ctrl_hevc_slice_params *spram;
+-	const struct v4l2_ctrl_hevc_scaling_matrix *sm;
+ 	const struct v4l2_ctrl_hevc_decode_params *dpram;
+-	const struct v4l2_ctrl_hevc_ext_sps_lt_rps *rps_lt;
+-	const struct v4l2_ctrl_hevc_ext_sps_st_rps *rps_st;
+ };
+ 
+ struct visl_av1_run {
+-	const struct v4l2_ctrl_av1_sequence *seq;
+ 	const struct v4l2_ctrl_av1_frame *frame;
+-	const struct v4l2_ctrl_av1_tile_group_entry *tge;
+-	const struct v4l2_ctrl_av1_film_grain *grain;
+ };
+ 
+ struct visl_run {
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-api.c b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+index 93d8d4012d0f..4f07b42a5dcb 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-api.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-api.c
+@@ -523,6 +523,12 @@ int v4l2_g_ext_ctrls(struct v4l2_ctrl_handler *hdl, struct video_device *vdev,
+ }
+ EXPORT_SYMBOL(v4l2_g_ext_ctrls);
+ 
++static void trace_ext_ctrl(struct v4l2_fh *fh, const struct v4l2_ctrl *ctrl)
++{
++	if (fh && ctrl->type_ops->trace)
++		ctrl->type_ops->trace(fh, ctrl, ctrl->p_new);
++}
 +
- EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_done);
- EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_queue);
- EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_dqbuf);
-diff --git a/include/media/videobuf2-core.h b/include/media/videobuf2-core.h
-index 3ed9a0df21b8..27480e0db3f8 100644
---- a/include/media/videobuf2-core.h
-+++ b/include/media/videobuf2-core.h
-@@ -461,6 +461,11 @@ struct vb2_ops {
-  *			will return an error.
-  * @copy_timestamp:	copy the timestamp from a userspace structure to
-  *			the &struct vb2_buffer.
-+ * @trace_streamon:	called when the queue starts streaming, to emit the
-+ *			framework specific trace event.
-+ * @trace_streamoff:	called when a streaming queue stops streaming, either
-+ *			on streamoff or when the queue is released, to emit
-+ *			the framework specific trace event.
+ /* Validate a new control */
+ static int validate_new(const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr p_new)
+ {
+@@ -702,6 +708,14 @@ int try_set_ext_ctrls_common(struct v4l2_fh *fh,
+ 			}
+ 		}
+ 
++		if (!ret && set) {
++			idx = i;
++			do {
++				trace_ext_ctrl(fh, helpers[idx].ref->ctrl);
++				idx = helpers[idx].next;
++			} while (idx);
++		}
++
+ 		/* Copy the new values back to userspace. */
+ 		if (!ret) {
+ 			idx = i;
+@@ -711,6 +725,7 @@ int try_set_ext_ctrls_common(struct v4l2_fh *fh,
+ 				idx = helpers[idx].next;
+ 			} while (!ret && idx);
+ 		}
++
+ 		v4l2_ctrl_unlock(master);
+ 	}
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+index 6e751a043a21..8e88e2d23da5 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+@@ -10,8 +10,11 @@
+ #include <linux/slab.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-event.h>
++#include <media/v4l2-fh.h>
+ #include <media/v4l2-fwnode.h>
+ 
++#include <trace/events/v4l2_controls.h>
++
+ #include "v4l2-ctrls-priv.h"
+ 
+ static const union v4l2_ctrl_ptr ptr_null;
+@@ -1546,12 +1549,160 @@ int v4l2_ctrl_type_op_validate(const struct v4l2_ctrl *ctrl,
+ }
+ EXPORT_SYMBOL(v4l2_ctrl_type_op_validate);
+ 
++void v4l2_ctrl_type_op_trace(const struct v4l2_fh *fh,
++			     const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr)
++{
++	int i;
++
++	switch ((u32)ctrl->type) {
++	case V4L2_CTRL_TYPE_FWHT_PARAMS:
++		trace_v4l2_ctrl_fwht_params(fh->client_id, ptr.p_fwht_params);
++		break;
++	case V4L2_CTRL_TYPE_MPEG2_SEQUENCE:
++		trace_v4l2_ctrl_mpeg2_sequence(fh->client_id, ptr.p_mpeg2_sequence);
++		break;
++	case V4L2_CTRL_TYPE_MPEG2_PICTURE:
++		trace_v4l2_ctrl_mpeg2_picture(fh->client_id, ptr.p_mpeg2_picture);
++		break;
++	case V4L2_CTRL_TYPE_MPEG2_QUANTISATION:
++		trace_v4l2_ctrl_mpeg2_quantisation(fh->client_id, ptr.p_mpeg2_quantisation);
++		break;
++	case V4L2_CTRL_TYPE_VP8_FRAME:
++		trace_v4l2_ctrl_vp8_frame(fh->client_id, ptr.p_vp8_frame);
++		trace_v4l2_ctrl_vp8_entropy(fh->client_id, ptr.p_vp8_frame);
++		break;
++	case V4L2_CTRL_TYPE_VP9_FRAME:
++		trace_v4l2_ctrl_vp9_frame(fh->client_id, ptr.p_vp9_frame);
++		break;
++	case V4L2_CTRL_TYPE_VP9_COMPRESSED_HDR:
++		trace_v4l2_ctrl_vp9_compressed_hdr(fh->client_id, ptr.p_vp9_compressed_hdr_probs);
++		trace_v4l2_ctrl_vp9_compressed_coeff(fh->client_id,
++						     ptr.p_vp9_compressed_hdr_probs);
++		trace_v4l2_vp9_mv_probs(fh->client_id, &ptr.p_vp9_compressed_hdr_probs->mv);
++		break;
++	case V4L2_CTRL_TYPE_H264_SPS:
++		trace_v4l2_ctrl_h264_sps(fh->client_id, ptr.p_h264_sps);
++		break;
++	case V4L2_CTRL_TYPE_H264_PPS:
++		trace_v4l2_ctrl_h264_pps(fh->client_id, ptr.p_h264_pps);
++		break;
++	case V4L2_CTRL_TYPE_H264_SCALING_MATRIX:
++		trace_v4l2_ctrl_h264_scaling_matrix(fh->client_id, ptr.p_h264_scaling_matrix);
++		break;
++	case V4L2_CTRL_TYPE_H264_SLICE_PARAMS:
++	{
++		struct v4l2_ctrl_h264_slice_params *sp = ptr.p_h264_slice_params;
++		int num_l0 = 0, num_l1 = 0;
++
++		trace_v4l2_ctrl_h264_slice_params(fh->client_id, sp);
++
++		/*
++		 * Active counts are bounded by std_validate_compound(). List 0 is
++		 * only used by P, SP and B slices, list 1 only by B slices.
++		 */
++		if (sp->slice_type != V4L2_H264_SLICE_TYPE_I &&
++		    sp->slice_type != V4L2_H264_SLICE_TYPE_SI)
++			num_l0 = sp->num_ref_idx_l0_active_minus1 + 1;
++		if (sp->slice_type == V4L2_H264_SLICE_TYPE_B)
++			num_l1 = sp->num_ref_idx_l1_active_minus1 + 1;
++
++		for (i = 0; i < num_l0; i++)
++			trace_v4l2_h264_ref_pic_list0(fh->client_id, &sp->ref_pic_list0[i], i);
++		for (i = 0; i < num_l1; i++)
++			trace_v4l2_h264_ref_pic_list1(fh->client_id, &sp->ref_pic_list1[i], i);
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_H264_DECODE_PARAMS:
++	{
++		struct v4l2_ctrl_h264_decode_params *dp = ptr.p_h264_decode_params;
++
++		trace_v4l2_ctrl_h264_decode_params(fh->client_id, dp);
++
++		for (i = 0; i < ARRAY_SIZE(dp->dpb); i++) {
++			if (dp->dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_VALID)
++				trace_v4l2_h264_dpb_entry(fh->client_id, &dp->dpb[i], i);
++		}
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_H264_PRED_WEIGHTS:
++		trace_v4l2_ctrl_h264_pred_weights(fh->client_id, ptr.p_h264_pred_weights);
++		break;
++	case V4L2_CTRL_TYPE_HEVC_SPS:
++		trace_v4l2_ctrl_hevc_sps(fh->client_id, ptr.p_hevc_sps);
++		break;
++	case V4L2_CTRL_TYPE_HEVC_PPS:
++		trace_v4l2_ctrl_hevc_pps(fh->client_id, ptr.p_hevc_pps);
++		break;
++	case V4L2_CTRL_TYPE_HEVC_SLICE_PARAMS:
++	{
++		const struct v4l2_ctrl_hevc_slice_params *sp = ptr.p_hevc_slice_params;
++
++		for (i = 0; i < ctrl->new_elems; i++) {
++			trace_v4l2_ctrl_hevc_slice_params(fh->client_id, &sp[i]);
++			trace_v4l2_hevc_pred_weight_table(fh->client_id, &sp[i].pred_weight_table);
++		}
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_HEVC_SCALING_MATRIX:
++		trace_v4l2_ctrl_hevc_scaling_matrix(fh->client_id, ptr.p_hevc_scaling_matrix);
++		break;
++	case V4L2_CTRL_TYPE_HEVC_DECODE_PARAMS:
++	{
++		struct v4l2_ctrl_hevc_decode_params *dp = ptr.p_hevc_decode_params;
++
++		trace_v4l2_ctrl_hevc_decode_params(fh->client_id, dp);
++
++		for (i = 0; i < dp->num_active_dpb_entries; i++)
++			trace_v4l2_hevc_dpb_entry(fh->client_id, &dp->dpb[i], i);
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_HEVC_EXT_SPS_ST_RPS:
++	{
++		const struct v4l2_ctrl_hevc_ext_sps_st_rps *st = ptr.p_hevc_ext_sps_st_rps;
++
++		for (i = 0; i < ctrl->new_elems; i++)
++			trace_v4l2_ctrl_hevc_ext_sps_st_rps(fh->client_id, &st[i]);
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_HEVC_EXT_SPS_LT_RPS:
++	{
++		const struct v4l2_ctrl_hevc_ext_sps_lt_rps *lt = ptr.p_hevc_ext_sps_lt_rps;
++
++		for (i = 0; i < ctrl->new_elems; i++)
++			trace_v4l2_ctrl_hevc_ext_sps_lt_rps(fh->client_id, &lt[i]);
++
++		break;
++	}
++	case V4L2_CTRL_TYPE_AV1_SEQUENCE:
++		trace_v4l2_ctrl_av1_sequence(fh->client_id, ptr.p_av1_sequence);
++		break;
++	case V4L2_CTRL_TYPE_AV1_FRAME:
++		trace_v4l2_ctrl_av1_frame(fh->client_id, ptr.p_av1_frame);
++		break;
++	case V4L2_CTRL_TYPE_AV1_FILM_GRAIN:
++		trace_v4l2_ctrl_av1_film_grain(fh->client_id, ptr.p_av1_film_grain);
++		break;
++	case V4L2_CTRL_TYPE_AV1_TILE_GROUP_ENTRY:
++		for (i = 0; i < ctrl->new_elems; i++)
++			trace_v4l2_ctrl_av1_tile_group_entry(fh->client_id,
++							     &ptr.p_av1_tile_group_entry[i]);
++		break;
++	}
++}
++EXPORT_SYMBOL(v4l2_ctrl_type_op_trace);
++
+ static const struct v4l2_ctrl_type_ops std_type_ops = {
+ 	.equal = v4l2_ctrl_type_op_equal,
+ 	.init = v4l2_ctrl_type_op_init,
+ 	.minimum = v4l2_ctrl_type_op_minimum,
+ 	.maximum = v4l2_ctrl_type_op_maximum,
+ 	.log = v4l2_ctrl_type_op_log,
++	.trace = v4l2_ctrl_type_op_trace,
+ 	.validate = v4l2_ctrl_type_op_validate,
+ };
+ 
+diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+index 54c60ecac753..c322879008eb 100644
+--- a/include/media/v4l2-ctrls.h
++++ b/include/media/v4l2-ctrls.h
+@@ -144,6 +144,7 @@ struct v4l2_ctrl_ops {
+  * @minimum: set the value to the minimum value of the control.
+  * @maximum: set the value to the maximum value of the control.
+  * @log: log the value.
++ * @trace: trace the value of the control with Ftrace.
+  * @validate: validate the value for ctrl->new_elems array elements.
+  *	Return 0 on success and a negative value otherwise.
   */
- struct vb2_buf_ops {
- 	int (*verify_planes_array)(struct vb2_buffer *vb, const void *pb);
-@@ -468,6 +473,8 @@ struct vb2_buf_ops {
- 	void (*fill_user_buffer)(struct vb2_buffer *vb, void *pb);
- 	int (*fill_vb2_buffer)(struct vb2_buffer *vb, struct vb2_plane *planes);
- 	void (*copy_timestamp)(struct vb2_buffer *vb, const void *pb);
-+	void (*trace_streamon)(struct vb2_queue *q);
-+	void (*trace_streamoff)(struct vb2_queue *q);
+@@ -157,6 +158,8 @@ struct v4l2_ctrl_type_ops {
+ 	void (*maximum)(const struct v4l2_ctrl *ctrl, u32 idx,
+ 			union v4l2_ctrl_ptr ptr);
+ 	void (*log)(const struct v4l2_ctrl *ctrl);
++	void (*trace)(const struct v4l2_fh *fh,
++		      const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr);
+ 	int (*validate)(const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr);
  };
  
- /**
-diff --git a/include/trace/events/v4l2.h b/include/trace/events/v4l2.h
-index 248bc09bfc99..a4001344ece0 100644
---- a/include/trace/events/v4l2.h
-+++ b/include/trace/events/v4l2.h
-@@ -262,6 +262,44 @@ DEFINE_EVENT(vb2_v4l2_event_class, vb2_v4l2_qbuf,
- 	TP_ARGS(q, vb)
- );
+@@ -1637,6 +1640,18 @@ void v4l2_ctrl_type_op_init(const struct v4l2_ctrl *ctrl, u32 from_idx,
+  */
+ void v4l2_ctrl_type_op_log(const struct v4l2_ctrl *ctrl);
  
-+/* Events for stream on/off.
++/**
++ * v4l2_ctrl_type_op_trace - Default v4l2_ctrl_type_ops trace callback.
 + *
-+ * These events will be fired every time a vb2 queue starts or stops streaming:
-+ * on VIDIOC_STREAMON/VIDIOC_STREAMOFF, with the read()/write() emulation, or
-+ * when the queue is released while streaming (e.g. on file close).
-+ * client_id is the unique identifier of the struct v4l2_fh owning the queue.
-+ * Queues without an owner (see &vb2_queue.owner) are not traced.
-+ * type is the &enum v4l2_buf_type of the queue being started or stopped.
++ * @fh: The v4l2_fh of the current context.
++ * @ctrl: The v4l2_ctrl pointer.
++ * @ptr: The v4l2 control value.
 + *
-+ * Note that this event can be fired multiple times for a given client_id.
-+ * E.g.: mem2mem drivers expect stream on/off on both output and capture queues.
++ * Return: void
 + */
-+DECLARE_EVENT_CLASS(v4l2_stream_class,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type),
++void v4l2_ctrl_type_op_trace(const struct v4l2_fh *fh,
++			     const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr);
 +
-+	TP_STRUCT__entry(__field(u64, client_id)
-+			 __field(u32, type)
-+	),
-+
-+	TP_fast_assign(__entry->client_id = client_id;
-+		       __entry->type = type;
-+	),
-+
-+	TP_printk("client_id = %llu, type = %s",
-+		  __entry->client_id, show_type(__entry->type))
-+);
-+
-+DEFINE_EVENT(v4l2_stream_class, v4l2_streamon,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type)
-+);
-+
-+DEFINE_EVENT(v4l2_stream_class, v4l2_streamoff,
-+	TP_PROTO(u64 client_id, u32 type),
-+	TP_ARGS(client_id, type)
-+);
-+
- #endif /* if !defined(_TRACE_V4L2_H) || defined(TRACE_HEADER_MULTI_READ) */
- 
- /* This part must be outside protection */
+ /**
+  * v4l2_ctrl_type_op_validate - Default v4l2_ctrl_type_ops validate callback.
+  *
 
 -- 
 2.56.1
