@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32721606A330
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F26606A327
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oAO4XPNu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QxL8g2RH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jGnT3ii+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ck8QHb6G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,43 +14,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UyCsmuQuo3osczwhQCxiKA0nAEPwW3s14qx+iCc2yTs=; b=oAO4XPNudzcNKJXuWRNhAuM+fs
-	6EJ8MTWHuovvHcZ33Ec7ixw8vq7qp2HrY+Q1Q8dIvFbzAVQdBwXNS37HmvhX5gTOoTL4Ho+HqntmK
-	HlPw6QcIrtJcz0H5Aa+6KNdTrBJ2HhgmXksOu7BtQYWom74ogu0SFIoeWObLI71kexRPTBrf1aMr/
-	0YuunQVbH/gKgkpNKDV0I1IsGLoPCaawc9NRbjatHTdnz1nrUf2cSJ6hLoaWwh+DgSR4PZ6hZInKH
-	aMm4sZTDDonvqv6CUGoPfbmD6fSETvPt32kl6INw76sYpHZi7KQNTxNbEtTMYjhR9JUIxSKdXfpBM
-	6ny2sBvg==;
+	bh=mKMFOco2LtBmLIgk91gLzMyoHiPxGOLOIfM9I/9Ab7w=; b=jGnT3ii+/PBzzbGubnKMf/Wped
+	/oqvg8aktR3wc9UpzkSfjl2E3GXcpwWTvP1tImgh1nYVsap9s8zT/TTQBObSxd67GmkoIgS8qM9xx
+	ki7Sevvh86oZ9K0aqqJL0rsIDaLOFYr7mfOcxQvy7JIVHeCtnSoaoDnuXwQiSjozHTC+g/iAcVGJG
+	tRQxo+Z1lo6LAj2Yhz4p9qqJXlM3/7sQxJRLS5HTvPEjZThpFr6PBD80BilWVaBwF2AnFnG5s1CFs
+	K0z95grAjxNrK8/3LJKmzeLM9KFZJlYKLvaFC+z+BJmDtWZu+TBDtLglCkxssvwX/3gHqw8r7X4w7
+	QKV6fClg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13S-00000000rlI-2L5t;
-	Fri, 11 Dec 2026 13:52:58 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xc13c-00000000s7P-2ZGA;
+	Fri, 11 Dec 2026 13:53:08 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13J-00000000rVD-2Bio;
-	Fri, 11 Dec 2026 13:52:51 +0000
+	id 1xc13M-00000000rXb-0wAv;
+	Fri, 11 Dec 2026 13:52:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796997167;
-	bh=f4+hT4es9231WtwNnd1pQGV7ugnLsD8bddc91WuFjGI=;
+	s=mail; t=1796997170;
+	bh=Uq517K2gz0Xg5Q39T4SXRLybcYUrUqZhLcXyAaCOqj0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=QxL8g2RHysIPOP1keGAIG49X9mRDT2sgyTnrZnMU0szlJBHVAr+8QewAFQ4BLhYsK
-	 linyK4tT9iMD0WHR7//I/rgZ/zQaWKYHRfTuXi/CBiMtCdvb7nEqYWY5hXunleznx1
-	 zpde7M+I0iTAKKQgpaQ4B6bSIRcq1Uq2VVKxBAJwRj00+BOzrNMIvWrC2i45neYfUY
-	 7LqeSSHvctM/k6Jpo1w/7JQo270+RyG8DtX8elC2t+OGuHXzb2llPcajb/YtKAfy//
-	 InAsOR4FpF4lqWpKWK/Jvo4IVuibQ+qf0guIVD92ZSjsMeVfZHDeDlJ6fdzelketG1
-	 u7aEkvlmw0SXQ==
+	b=ck8QHb6G6yZi47m5MveR+OLQmY9aqwuEyStHxBXrLEltspqTH42TUr2ld826Pmpje
+	 xRe7ly+pyt8E8gtjgZ2AooFvIHPWBz817T+KRUrWN8emLcNvh9pF1n4VDDLnLPoMdC
+	 8HlfDuo1axffxjSRfIF2oeGFqFzaellxoB4mjNBRZfn3KfVCCkZ7C58BstNQ4J4f8P
+	 Xe1Nms3CdE3uM5H1EPtzo/FdS0eB6kn119frPDa0YKgxq77wdOs4EIqpd8bfffhE6B
+	 5IjtVznouTk8SMp5hlLqlAVppUMsutuQGDoxw1TZkyHEL3S3O9P6jxLy+AYx9olEEe
+	 EJ5w8SRu1Ggbw==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7D3F817E0564;
-	Fri, 11 Dec 2026 14:52:45 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E97C517E061F;
+	Fri, 11 Dec 2026 14:52:47 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 08:52:27 -0500
-Subject: [PATCH v6 7/8] media: Add HW run/done trace events
+Date: Fri, 11 Dec 2026 08:52:28 -0500
+Subject: [PATCH v6 8/8] media: hantro: Add v4l2_hw run/done traces
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-v4l2-add-ftrace-v6-7-6204ba8e0db8@collabora.com>
+Message-Id: <20261211-v4l2-add-ftrace-v6-8-6204ba8e0db8@collabora.com>
 References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 In-Reply-To: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -69,8 +69,8 @@ Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com,
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_055249_731779_33EC9D44 
-X-CRM114-Status: GOOD (  12.46  )
+X-CRM114-CacheID: sfid-20261211_055252_502970_F3C8AC3C 
+X-CRM114-Status: GOOD (  12.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,92 +91,82 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The events can be fired by drivers when the hardware is run and when it
-is done.
-That can be used by userspace tracers to see HW performance and usage.
+Add the trace calls using the retrieved cycle count in the IRQ.
 
-The hw_done event allows setting the number of clock cycles the HW needed
-to do the work, to help tools evaluate performances.
+In case of watchdog timeout, skip the cycle count.
+
+If the VP9 decoder fails to prepare a run, hw_run has already been
+traced by hantro_end_prepare_run(), so also trace hw_done, without a
+cycle count, to keep the events paired.
 
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/media/v4l2-core/v4l2-trace.c |  3 +++
- include/trace/events/v4l2.h          | 48 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 51 insertions(+)
+ drivers/media/platform/verisilicon/hantro_drv.c        | 8 ++++++++
+ drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c | 4 ++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-trace.c b/drivers/media/v4l2-core/v4l2-trace.c
-index 6862a36031a8..4d51ba7ff91a 100644
---- a/drivers/media/v4l2-core/v4l2-trace.c
-+++ b/drivers/media/v4l2-core/v4l2-trace.c
-@@ -15,6 +15,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_queue);
- EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_dqbuf);
- EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_qbuf);
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 652a7c1dddba..18990a761ec1 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -26,6 +26,8 @@
+ #include <media/videobuf2-core.h>
+ #include <media/videobuf2-vmalloc.h>
  
-+EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_hw_run);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_hw_done);
++#include <trace/events/v4l2.h>
 +
- /* Export AV1 controls */
- EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_sequence);
- EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_ctrl_av1_frame);
-diff --git a/include/trace/events/v4l2.h b/include/trace/events/v4l2.h
-index a4001344ece0..1912a86cf434 100644
---- a/include/trace/events/v4l2.h
-+++ b/include/trace/events/v4l2.h
-@@ -300,6 +300,54 @@ DEFINE_EVENT(v4l2_stream_class, v4l2_streamoff,
- 	TP_ARGS(client_id, type)
- );
+ #include "hantro_v4l2.h"
+ #include "hantro.h"
+ #include "hantro_hw.h"
+@@ -118,6 +120,7 @@ void hantro_irq_done_cycles(struct hantro_dev *vpu,
+ 		if (cycles)
+ 			v4l2_metrics_update_hw_cycles(&ctx->fh.metrics,
+ 						      cycles, 0);
++		trace_v4l2_hw_done(ctx->fh.client_id, cycles);
+ 		if (result == VB2_BUF_STATE_DONE && ctx->codec_ops->done)
+ 			ctx->codec_ops->done(ctx);
+ 		hantro_job_finish(ctx, result);
+@@ -141,6 +144,9 @@ void hantro_watchdog(struct work_struct *work)
+ 	if (ctx) {
+ 		hantro_update_hw_time(ctx);
+ 		vpu_err("frame processing timed out!\n");
++
++		trace_v4l2_hw_done(ctx->fh.client_id, 0);
++
+ 		if (ctx->codec_ops->reset)
+ 			ctx->codec_ops->reset(ctx);
+ 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
+@@ -178,6 +184,8 @@ void hantro_end_prepare_run(struct hantro_ctx *ctx)
+ 	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req,
+ 				   &ctx->ctrl_handler);
  
-+/* Events for hardware run/done.
-+ *
-+ * These events will be fired respectively when the hardware is run (v4l2_hw_run) and done
-+ * (v4l2_hw_done).
-+ * As for other events, client_id is used to identify the struct v4l2_fh of the video device.
-+ *
-+ * The v4l2_hw_done event also includes the number of hardware cycles taken by the hardware to
-+ * process the command, or 0 if the driver cannot provide it.
-+ */
-+DECLARE_EVENT_CLASS(v4l2_client_class,
-+	TP_PROTO(u64 client_id),
-+	TP_ARGS(client_id),
++	trace_v4l2_hw_run(ctx->fh.client_id);
 +
-+	TP_STRUCT__entry(__field(u64, client_id)
-+	),
-+
-+	TP_fast_assign(__entry->client_id = client_id;
-+	),
-+
-+	TP_printk("client_id = %llu", __entry->client_id)
-+);
-+
-+DEFINE_EVENT(v4l2_client_class, v4l2_hw_run,
-+	TP_PROTO(u64 client_id),
-+	TP_ARGS(client_id)
-+);
-+
-+DECLARE_EVENT_CLASS(v4l2_hw_done_class,
-+	TP_PROTO(u64 client_id, u32 hw_cycles),
-+	TP_ARGS(client_id, hw_cycles),
-+
-+	TP_STRUCT__entry(__field(u64, client_id)
-+			 __field(u32, hw_cycles)
-+	),
-+
-+	TP_fast_assign(__entry->client_id = client_id;
-+		       __entry->hw_cycles = hw_cycles;
-+	),
-+
-+	TP_printk("client_id = %llu, hw_cycles = %u",
-+		  __entry->client_id, __entry->hw_cycles)
-+);
-+
-+DEFINE_EVENT(v4l2_hw_done_class, v4l2_hw_done,
-+	TP_PROTO(u64 client_id, u32 hw_cycles),
-+	TP_ARGS(client_id, hw_cycles)
-+);
-+
- #endif /* if !defined(_TRACE_V4L2_H) || defined(TRACE_HEADER_MULTI_READ) */
+ 	/* Kick the watchdog. */
+ 	schedule_delayed_work(&ctx->dev->watchdog_work,
+ 			      msecs_to_jiffies(2000));
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+index 56c79e339030..c2cf7670f506 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+@@ -12,6 +12,8 @@
+ #include <media/v4l2-mem2mem.h>
+ #include <media/v4l2-vp9.h>
  
- /* This part must be outside protection */
++#include <trace/events/v4l2.h>
++
+ #include "hantro.h"
+ #include "hantro_vp9.h"
+ #include "hantro_g2_regs.h"
+@@ -896,6 +898,8 @@ int hantro_g2_vp9_dec_run(struct hantro_ctx *ctx)
+ 	ret = start_prepare_run(ctx, &decode_params);
+ 	if (ret) {
+ 		hantro_end_prepare_run(ctx);
++		/* Nothing was run, but keep the hw_run/hw_done events paired. */
++		trace_v4l2_hw_done(ctx->fh.client_id, 0);
+ 		return ret;
+ 	}
+ 
 
 -- 
 2.56.1
