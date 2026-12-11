@@ -2,110 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A652606A33B
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 08:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1597606A31A
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 09:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WFE25rfa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAiV0WTX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KudA4wg;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=jS3bWHzs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+YDT1kRlptHj9w+4pPsjXb7iifcyA5xYPTroBS3rLPk=; b=WFE25rfa5Yp5cZpsxqC3Jp6WmQ
-	G5rOYlTDGT41VeCULf57SGL4dWCLORlLjrxo07GVpysIZ4iFrmRSA68H+ROTbuc/SCh5IF4CmASgo
-	f6GxXjbY+MJxP9B6EQeXIVBmCZ9fSVvL5kiskkGBV2kxr8EyNmTpO0eyeOFSTNfh9hbxGGn3ulF+Y
-	C95Cyp/sE2VCdgckk9V10n116Prbyke0u3LOSlCVSjUlmEPa1YyGAB+ARgpL4TtLvKCbaVCAEZj19
-	O9SVXwO3jIvLbHHUEweCiGL8K+uMX2R0BQlFF9T1WI1629yf95WuDohHDFq8cnnWZYELZu2+cAjhp
-	chlgvEFA==;
+	bh=iEhDIHschrUe/YYe6QMcOWLvNM+FugNqufpqPIlEGGM=; b=0KudA4wgYdwvO/u8dTKUvungPJ
+	mwzNFopPz20y2xCczguZnbQc8H+qwFde48EOQ4/b5bcl1bgVtdb/BDk4eS9zypledvSSpwBJwyRi0
+	ELhW3vvE8o1WPpvja09emkb5gDvACE6UqqLgaAz2dmXyGAJWo9xNdAnXI0J45ZN/xm3tZgO41S9Hr
+	nLASKNjgRsquCBYvNPu8kNYN+HJdFzUCfWnbPnAVcHX5/8t3ptj2N1nb9ARUGa/4fYCIZ/p5Bri8X
+	S9RLYrjynUvXiRJwhKOEBJvFEpM7hPXha5Zi11Oi5As1v1IyA1HKAbFM635aF3NA+vw0cz7RkcHmh
+	4fDy6gQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwSE-000000007yj-2LN8;
-	Fri, 11 Dec 2026 08:58:14 +0000
-Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
+	id 1xbwe3-000000009Sb-42PG;
+	Fri, 11 Dec 2026 09:10:27 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwSB-000000007xq-0nBj
+	id 1xbwe0-000000009QH-2th6
 	for linux-rockchip@lists.infradead.org;
-	Fri, 11 Dec 2026 08:58:12 +0000
-Received: by mail-dl1-x1231.google.com with SMTP id a92af1059eb24-1397a4855beso108632c88.2
-        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 00:58:10 -0800 (PST)
+	Fri, 11 Dec 2026 09:10:27 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c55d67e5a29so65867766b.3
+        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 01:10:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796980222; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K/EQKB+eAZBKGIBc1R77c48CGgQeedGiWO1y20k/aIMvmOMZyCm8sITno5OCOZvO1I
+         th1+oYOT/z6EUPYpCVzuZG6tZtHkM0+mN2M0K7xrYda+33EhTCKgqPFU6aIrpflcx/pk
+         LEM7UXINJBg5HogXPtifo+VWL+DlySpO24rMmZCSOWl7mLNbuQjirvGp6O4V6FaFFOoR
+         Jkakso6kvq/gX2Z4jSXIJG0i7qO2m+V1m6KHiZyM2IZ0JwYTI9K+9srY+b9im2pEhSk6
+         Qx/JyY9/L7GwSCnZApG0Zu8VtGUaJ21MeK9CNoqY2jN+1SplZamG1Hhji8Xu2mRs3+vY
+         9K5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
+        fh=hH6X4GJIBrB5acowfodbsJJUj+s2cqwM7dgsxIbODgE=;
+        b=XMTTVmz0Yz+fczG/DWC2TYbiL5bIkJBOODfUS7V1G58sGJ35AqaCGhqd+gdEGfPWCo
+         gqTQ0DujpqKpu/VpY7uetmmYRN1awsBafqgtFkw8fD9G4vBzL9t6Wl7fTYwP+XurIoFG
+         NvodlkL3PnPa2AUgiqH8kj0CtnWtsZXPOxbhcS8JO61McdlF8DJWYatPB2GYgeeUE5Tf
+         b+4xtgRTecGLSoOGN0gq8SWtcibzQBsUn6Y+eetu57BCuu03+IQGEa8MxN8r4W+r/LJJ
+         7tDKLSRjjssTKMbUcPtLR1A4vLRl7IAHqxTNSx+E1dLCBTwMiehXO2iZaSQOVVYoKzbo
+         zMFQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979490; x=1797584290; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
-        b=yAiV0WTXfdc/8a7nSX2srRMWJSEa1sAiFv8dlaCe26RgSXqMrvTW82g9WJrmCJ2Dkt
-         fuY3AVhADdaLBqZywz6R6ZidCoaHIbURzffWLhq1MhYnToksewTWocaZV/QNNODbbeuQ
-         SjyvGoUHJnig/3txezM313i5xjEEJodSNciNfp07GjOHtVvcBhZn2C/3tpAOsiutti0x
-         h1DeDJDUT7fGsyO8DNwjtukKqDaVANSv5NRzi2SOwPB03HQ+yRySoJ/4ayUS3AKhSRWA
-         rTnBX434Uu4/zscTPyEDS2rF1d/4PtlbQykdDPFJLRKr/wHgNeV+EFCFH/QxGgEDoFVO
-         WeRQ==
+        d=flipper.net; s=google; t=1796980222; x=1797585022; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
+        b=jS3bWHzs/q2/zV8+9AKGRqqu3Fp2G/LUNyasBFElu1XXQG21kyGcFZ1YbjfP+VI8kn
+         AReW2caLfSNAVuRTDzn2SGJcHr3BM/xG8ORojIgnI2Ww3K4bvlxR1/y+e36YmeN1sWrn
+         rkfNgm9zC9tnXjy/mfJOioB8ST+XP4QJHP/JJZATozKfC6jLqMXTQ553ftdTjLPvZCkK
+         V3qV7IumPX5OL3ivsRFC+UoOIcb1UpsYQwR9O41Kf3qAAOhjpe5a3UjrPdKTuwIQQsJg
+         Pyy7wwyN0vkyvV7QVZSd+F1roQ19nL7J2mMaGM5wppDKX7IPHaBk6DDkDJsmXpOibpgL
+         13uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979490; x=1797584290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
-        b=NJs3DbxnqfiifhY1tVIv62+Y2M9SFVIHYkjUrapFrSrwjqbRrk5j6IppAPCPoUn+wW
-         ufGv90IyfQYl41xzr0AXFUVWBQGFb3qwLTKg3rIwJWmDr9LOE38IyBxoeJ9rURGQX8tE
-         lHr/cGvzSdyLM3N2je+zIBb5VVRHZVM1acY/R75KInyCouONsRzJXQEkDJ+tamWczwdY
-         +fve66xl9GnzlxCa/G5/k38hydsIATkrB0AlOdD+L+hfLjR9bQufXOrX3wR1P4sS/ndf
-         MnPRl8rwAXmkrYMm04EgJZV2O3uCyr62QM2xd1j991cPbz7jjYbEFqg9Xr4YalEW1qlU
-         YAXg==
-X-Forwarded-Encrypted: i=1; AL+hErHcL/AisCd6dI1wQzhiwTg9D7GmZLq2RjxkzTjKlqKu9L8Rr6atpn3RqXmLlMySiycKysu3qrIYFapY9NoLtQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFzsskjOnhDnoQsG3Vh3fzWuxqgE+tZf1y9I7ZWeztqRjAr56xT
-	PTpjZbTv1c7X2tvtVmt/hI+DOo9gD4fKrddquSehhzl7GVZXdPg3pkVA
-X-Gm-Gg: AZFdTZd0eTheELsPaK/LrRdoRj4OzraZliT14IX5KLAEylhN9safgkNOJmp8m8887MN
-	B2rV6LDB/YnWxoGzZKyGbLZgCMJ0rWHJsQnHVZCRMPBK9S3DmHJeYlR9NU3C/ga/Mqlkqic6LYd
-	3omk23ik4dI0ENkZqEblUSbg2v8NEDgoHI2FBaWDHKXJ4MOUyMCw1UKULL3A8dVL45xrOxRyoQ4
-	B3vYfr0ZNZ2fqLgPWMd/95NNtCtqXZxfYq7inWoN08aCvZTuiUbFIEr+4deWnQfDcevmB68PymU
-	MkZmkBb9RKb3en52qTdqMgASa2R+q+JyCnUkLv0Hgnu0r+SIHXmxkd9mEbe3rHSFXr8NOVaHBaB
-	LbQD89bPhids+m9RI3mt83ZACKaQVpw5+TQyfy9+hMNK2sjZTrQaISv9dsHYDXTu8Kbh3Lpqwmw
-	0k8l2miyvmfS67hRo4U0Kp4ML5Gp62KraweSciiXoY0DNl2QNEiV5nyb63PrVCg0Ov2otVZgqQF
-	sNZ+dyVv8Wh3smR8c6cQk8TEFx03uDomrJoaCn0agcvQo9U1Akn3UgpDT0lZISjx5t9cLsblYyS
-	6hG+I2ZHvVSpqqLqvbTs+jF0lGXVU23OqnJST9lvbIh154DPk8apkDArxo/F
-X-Received: by 2002:a05:693c:8359:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389e35afeeamr2393326eec.2.1796979489938;
-        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
-Received: from orangepi-5-plus.lan (45.62.127.193.16clouds.com. [45.62.127.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm3576664eec.29.2026.12.11.00.57.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
-From: Frank Zhang <rmxpzlb@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Tim Surber <me@timsurber.de>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable
-Date: Fri, 11 Dec 2026 16:57:51 +0800
-Message-ID: <20261211085751.123514-1-rmxpzlb@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796980222; x=1797585022;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
+        b=PTj8VoVjUJzv15ANwfos2g2Zl+1gujulaPsax6RUbquy4BBwcpwh3GKc5+bTJBS3Ti
+         WIVnsj13dfhs9hbeb97UBpvfAc4bJfNW3qICZkOcLOWIcb/5p5q0t6UkZpzVFkLa32fD
+         XkbcpBrn5slRZL80OAL9RdX4WA0Jy9aMFphCTChxweMQw2zp80LbXEjQxoBvB/8p1Spq
+         gqrxQyiGt1irP6QKR5ZFOkstCpzjMBMgctF4Jg5OqGyeoF073qMQfxygRy4HNjzp9Wo9
+         DevVHS9QwrvuJeljneL2A0XXPory05oXveiqXeKfv0thSXV084quk+Sh/3WU0WRT3GvL
+         p3Gg==
+X-Forwarded-Encrypted: i=1; AL+hErFmYT+YMJtaT/HDrmORG2PnpmweqFJ6Sf0tjyydROZUcqOlZhfBkUyTqfUSTWEdp+0QfMVW9x5zVDR8t4chTQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHw82fRxndEN6CbbBz4QimsTKFsW2pEx/G6uYEkL/FaPbjzIhVE
+	IuKEvRINQZsx9Pk7DONJzHDgYephw8ERv598rnsoMTOxjVk8tlM1TIrjXJ5i42lCRkFD8QdOfX2
+	gkLqZ2IrdxP79OGr+HfWu0fNjcRyHFa+6cVJZqLINVg==
+X-Gm-Gg: AZFdTZdzJ4inlS74prfQleBcmJ5rLC8ci1mkdalFEdBC3HZg++lh0dTF6PmJ/wOZPh0
+	U67rn3nf0c1H18e7J+ESuP4HfhSeU4kYXsVEC9SSGUxdyipJwNhtukngF6rHXj2PZwzONk4ql/V
+	xkaB1hZQKQojJbu3ldbXdCd7vR9aAolaUFjAfY7YfHLObuYx+fCNr076oM5FvWKFuCrjGkd58Pg
+	HXaMsmporC0+tGMfVLn5HLieMQlO3QCDxefFoa7MN1XaSTFSf/FvYyZ5yBUM/zZSk/R2lbXAUx0
+	1LqJ/Xe2gZmdx33jjIWsD83Rmq49dwXWBJW6Rs3JFEwurU0ZJsTuh53wXzzZ3nI7xJDEGBYTxX2
+	AD+Ky/JiIRwcbr45WOGOL+uXg2IEVg/9vEeJD1Xo3ZVM3oaDTzHIKccfoR/2f5Giw+GmNC3vjha
+	Yl+osckkYIuKvdQGw=
+X-Received: by 2002:a17:907:1ca6:b0:c55:48e6:d65e with SMTP id
+ a640c23a62f3a-c55d11832d2mr117359066b.34.1796980222192; Fri, 11 Dec 2026
+ 01:10:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net> <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+In-Reply-To: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Fri, 11 Dec 2026 13:10:14 +0400
+X-Gm-Features: Aa3M54rvlOczYqxT9M0pokKvRL9DK_2gin0uIv-Gh1W5u17n_U9v6LQKilQPzkE
+Message-ID: <CAKTNdwEZMaXtS+qdG7Z=XqERJvVWcaKaCX+inXMZ2gb2TfCNwQ@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform devices
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Romain Gantois <romain.gantois@bootlin.com>, Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
+	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
+	Jia Wang <wangjia@ultrarisc.com>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Giuseppe Cavallaro <peppe.cavallaro@st.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
+	linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_005811_249918_60F73D30 
-X-CRM114-Status: GOOD (  19.71  )
-X-Spam-Score: -0.6 (/)
+X-CRM114-CacheID: sfid-20261211_011024_759971_186F70A0 
+X-CRM114-Status: GOOD (  24.43  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,264 +146,58 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following panic was observed during system reboot. It can also be
-triggered by the following sequence:
-
-Enable the HDMI drm display and start audio stream on the HDMI PCM
-device, then switch the HDMI drm display to disable, stop and close
-audio stream.
-
-Kernel panic - not syncing: Asynchronous SError Interrupt
-CPU: 6 UID: 1000 PID: 2348 Comm: pipewire ... 7.0.5+ #4 PREEMPT(full)
-Call trace:
- ...
- regmap_update_bits_base+0x70/0xa8
- dw_hdmi_qp_bridge_clear_audio_infoframe+0x3c/0x58 [dw_hdmi_qp]
- drm_bridge_connector_clear_audio_infoframe+0x2c/0x48 [drm_display_helper]
- ...
- dw_hdmi_qp_audio_disable+0x28/0xa8 [dw_hdmi_qp]
- drm_bridge_connector_audio_shutdown+0x38/0x68 [drm_display_helper]
- drm_connector_hdmi_audio_shutdown+0x28/0x40 [drm_display_helper]
- hdmi_codec_shutdown+0x60/0x90 [snd_soc_hdmi_codec]
- ...
- snd_pcm_release_substream+0xcc/0x120 [snd_pcm]
- snd_pcm_release+0x4c/0xc0 [snd_pcm]
- ...
-
-The crash occurs when HDMI audio callbacks access registers after DRM
-atomic framework disabled the PHY.
-
-The root cause is a race condition exists between ALSA and DRM atomic
-framework. During a modeset disable sequence, the DRM path disables the
-PHY, while ALSA may still execute HDMI audio callbacks such as
-audio_shutdown(), leading to accessing registers while the PHY is down
-and eventually a kernel panic.
-
-Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
-serialize PHY state transitions with HDMI audio callbacks, ensuring
-registers are only accessed while the PHY is enabled.
-
-Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
-Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
-Signed-off-by: Frank Zhang <rmxpzlb@gmail.com>
-Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
-
----
-Changes in v2:
-- Move drm_atomic_helper_connector_hdmi_clear_audio_infoframe() inside
-  the if (hdmi->tmds_char_rate) of dw_hdmi_qp_audio_disable().
-- Link to v1: https://lore.kernel.org/all/20260416093150.13853-1-rmxpzlb@gmail.com/
-
-Changes in v3:
-- Add a tmds_char_rate guard in clear_audio_infoframe path.
-- Decouple write_audio_infoframe from clear_audio_infoframe.
-- Balance the PKTSCHED_AMD_TX_EN bit enable/disable.
-- Link to v2: https://lore.kernel.org/all/20260418101936.7731-1-rmxpzlb@gmail.com/
-
-Changes in v4:
-- Update panic stack on 7.0.5.
-- Link to v3: https://lore.kernel.org/all/20260423081514.15444-1-rmxpzlb@gmail.com/
-
-Changes in v5:
-- Reuse the origin dw_hdmi_qp_bridge_clear_audio_infoframe and add
-  tmds_char_rate guard in new callback function.
-- Link to v4: https://lore.kernel.org/all/20260512103153.8861-1-rmxpzlb@gmail.com/
-
-Changes in v6:
-- Add mutex and state to serialize HDMI audio callbacks with the PHY enable/disable.
-- Link to v5: https://lore.kernel.org/all/20260908070220.41574-1-rmxpzlb@gmail.com/
-
-Changes in v7:
-- Update commit message, add more triggering sequences.
-- Rebase patch to mainline v7.4-rc2, clean up the connector reference in
-  phy init fail path.
-- Link to v6: https://lore.kernel.org/lkml/20260915103433.13163-1-rmxpzlb@gmail.com/
-
-Changes in v8:
-- Reuse tmds_char_rate & mutex in dw_hdmi_qp as phy indicator and lock.
-- Reduce lock scope in atomic enable/disable.
-- Rebase patch to branch: drm-misc-next.
-- Link to v7: https://lore.kernel.org/all/20261112101155.47777-1-rmxpzlb@gmail.com/
-
-Changes in v9:
-- Drop the first trigger case.
-- Modify mutex comment in struct dw_hdmi_qp.
-- Simplify tmds_char_rate assignment in dw_hdmi_qp_bridge_atomic_enable().
-- Add backport dependency commit to Cc: stable@vger.kernel.org.
-- Drop Tested-by tags from Igor Paunovic & Tim Surber due to lock changes.
-  A new round of testing would be appreciated.
-- Add Reviewed-by and Tested-by tags from Cristian Ciocaltea.
-- Link to v8: https://lore.kernel.org/all/20261207102634.179537-1-rmxpzlb@gmail.com/
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index 984220928836..50fcbff7c416 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -82,7 +82,10 @@ struct dw_hdmi_qp {
- 	struct regmap *regm;
- 	int main_irq;
- 
--	/* Guards curr_conn between atomic hooks and HPD notify readers */
-+	/*
-+	 * Guards curr_conn and tmds_char_rate, which are updated by the atomic
-+	 * hooks and read from the HPD notify and HDMI audio paths.
-+	 */
- 	struct mutex mutex;
- 	struct drm_connector *curr_conn;
- 	unsigned long tmds_char_rate;
-@@ -262,6 +265,7 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
- {
- 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
- 
-+	guard(mutex)(&hdmi->mutex);
- 	if (!hdmi->tmds_char_rate)
- 		return -EOPNOTSUPP;
- 
-@@ -278,23 +282,24 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
- 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
- 	bool ref2stream = false;
- 
--	if (!hdmi->tmds_char_rate)
--		return -EOPNOTSUPP;
-+	scoped_guard(mutex, &hdmi->mutex) {
-+		if (!hdmi->tmds_char_rate)
-+			return -EOPNOTSUPP;
- 
--	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
--		dev_err(hdmi->dev, "unsupported clock settings\n");
--		return -EINVAL;
--	}
-+		if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
-+			dev_err(hdmi->dev, "unsupported clock settings\n");
-+			return -EINVAL;
-+		}
- 
--	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
--		ref2stream = true;
-+		if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
-+			ref2stream = true;
- 
--	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
--	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
--	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
--	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-+		dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
-+		dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
-+		dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
-+	}
- 
--	return 0;
-+	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
- }
- 
- static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
-@@ -323,6 +328,7 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
- 
- 	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
- 
-+	guard(mutex)(&hdmi->mutex);
- 	if (hdmi->tmds_char_rate)
- 		dw_hdmi_qp_audio_disable_regs(hdmi);
- }
-@@ -560,7 +566,6 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		mode = &crtc_state->mode;
- 
- 		op_mode = 0;
--		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
- 
- 		ret = drm_connector_hdmi_enable_scrambling(connector, conn_state);
- 		if (ret)
-@@ -578,11 +583,14 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
- 	}
- 
-+	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-+
- 	drm_connector_get(connector);
--	scoped_guard(mutex, &hdmi->mutex)
-+	scoped_guard(mutex, &hdmi->mutex) {
- 		hdmi->curr_conn = connector;
--
--	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-+		if (!op_mode)
-+			hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+	}
- 
- 	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
- 	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
-@@ -601,10 +609,9 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
- 			drm_connector_put(hdmi->curr_conn);
- 			hdmi->curr_conn = NULL;
- 		}
-+		hdmi->tmds_char_rate = 0;
- 	}
- 
--	hdmi->tmds_char_rate = 0;
--
- 	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
- 	drm_connector_hdmi_disable_scrambling(connector);
- 
-@@ -699,10 +706,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
- 	return 0;
- }
- 
--static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-+static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
- {
--	struct dw_hdmi_qp *hdmi = bridge->driver_private;
--
- 	dw_hdmi_qp_mod(hdmi, 0,
- 		       PKTSCHED_ACR_TX_EN |
- 		       PKTSCHED_AUDS_TX_EN |
-@@ -712,6 +717,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
- 	return 0;
- }
- 
-+static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-+{
-+	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-+
-+	guard(mutex)(&hdmi->mutex);
-+	if (!hdmi->tmds_char_rate)
-+		return 0;
-+
-+	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
-+}
-+
- static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
- 				 size_t start, size_t len, unsigned int reg)
- {
-@@ -806,7 +822,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
- {
- 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
- 
--	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
-+	guard(mutex)(&hdmi->mutex);
-+	if (!hdmi->tmds_char_rate)
-+		return -EOPNOTSUPP;
-+
-+	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
- 
- 	/*
- 	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
--- 
-2.56.1
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+SGkgTWF4aW1lLAoKT24gRnJpLCBEZWMgMTEsIDIwMjYgYXQgMTI6NDnigK9QTSBNYXhpbWUgQ2hl
+dmFsbGllcgo8bWF4aW1lLmNoZXZhbGxpZXJAYm9vdGxpbi5jb20+IHdyb3RlOgo+Cj4gSGkgQWxl
+eGV5LAo+Cj4gT24gMTIvMTAvMjYgMDk6NDIsIEFsZXhleSBDaGFya292IHdyb3RlOgo+ID4gQ2xv
+c2UgYSBydW5uaW5nIGludGVyZmFjZSBvbiBzaHV0ZG93biwgc28gdGhhdCB0aGUgRE1BIHN0b3Bz
+IGJlZm9yZQo+ID4ga2V4ZWMgaGFuZHMgaXRzIG1lbW9yeSB0byB0aGUgbmV4dCBrZXJuZWwuIERv
+IGl0IGluIGEgaGVscGVyIHNoYXJlZCBieQo+ID4gdGhlIHBsYXRmb3JtIGdsdWUgZHJpdmVycywg
+YXMgbm9uZSBvZiB0aGVtIGJ1dCBkd21hYy1zdW44aSBoYXMgYQo+ID4gLnNodXRkb3duIGNhbGxi
+YWNrIGFuZCBub3RoaW5nIGVsc2Ugb24gdGhlIHBsYXRmb3JtIGJ1cyBzdG9wcyB0aGUKPiA+IGNv
+bnRyb2xsZXI6IHJlY2VpdmVkIGZyYW1lcyBvdGhlcndpc2Uga2VlcCBsYW5kaW5nIGluIGJ1ZmZl
+cnMgdGhlIG9sZAo+ID4ga2VybmVsIGhhZCBwb3N0ZWQsIHVudGlsIHRoZSBuZXh0IGtlcm5lbCBw
+cm9iZXMgdGhlIGRldmljZSBhbmQgcmVzZXRzCj4gPiBpdC4gTGVhdmUgdGhlIFBDSSBnbHVlIGRy
+aXZlcnMgYWxvbmUsIGFzIHRoZSBQQ0kgY29yZSBjbGVhcnMgYnVzCj4gPiBtYXN0ZXJpbmcgYWhl
+YWQgb2Yga2V4ZWMuCj4gPgo+ID4gRG9uJ3QgcmVseSBvbiB1c2Vyc3BhY2UgdGFraW5nIHRoZSBp
+bnRlcmZhY2UgZG93biBmaXJzdCwgYXMga2V4ZWMtdG9vbHMKPiA+IGRvZXMgYnkgZGVmYXVsdCBi
+dXQgbm90IHdpdGggLS1uby1pZmRvd24sIG5vciBhbiBpbml0cmFtZnMgbG9hZGVyIHRoYXQKPiA+
+IGlzc3VlcyB0aGUga2V4ZWMgc3lzY2FsbHMgaXRzZWxmOiBvbiBhbiBSSzM1NzYgYm9hcmQgd2l0
+aCB0aGUgbGluayB1cAo+ID4gYW5kIExBTiB0cmFmZmljIGZsb3dpbmcsIHRoZSBuZXh0IGtlcm5l
+bCB0aGVuIGZhaWxzIHRvIHVucGFjayBpdHMKPiA+IGluaXRyYW1mcyAoIlpTVEQtY29tcHJlc3Nl
+ZCBkYXRhIGlzIGNvcnJ1cHQiKSBvciBvb3BzZXMgbGF0ZXIsIHdpdGgKPiA+IGZyYW1lcyBzZW50
+IGFmdGVyIHRoZSBoYW5kb3ZlciBmb3VuZCBpbiBpdHMgbWVtb3J5Lgo+ID4KPiA+IExlYXZlIGFu
+IGludGVyZmFjZSBhcm1lZCBmb3IgV2FrZS1vbi1MQU4gYWxvbmUgb24gcG93ZXItb2ZmLCBhcyBj
+bG9zaW5nCj4gPiBpdCBkZXRhY2hlcyB0aGUgUEhZIGFuZCBhc3NlcnRzIGl0cyByZXNldCwgd2hp
+bGUgYSBydW5uaW5nIERNQSBpcwo+ID4gaGFybWxlc3Mgb25jZSB0aGUgcG93ZXIgaXMgY3V0Lgo+
+ID4KPiA+IEhvb2sgdGhlIGhlbHBlciB1cCBpbiBldmVyeSBwbGF0Zm9ybSBnbHVlIGRyaXZlciwg
+YW5kIGNhbGwgaXQgZnJvbSB0aGUKPiA+IGR3bWFjLXN1bjhpIHNodXRkb3duIGNhbGxiYWNrIGFo
+ZWFkIG9mIHRoZSBQSFkgcG93ZXItZG93biB0aGVyZSwgd2hpY2gKPiA+IGxlYXZlcyB0aGUgRE1B
+IHJ1bm5pbmcuCj4gPgo+ID4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKPiA+IEZpeGVzOiA0
+N2RkN2E1NDBiOGEgKCJuZXQ6IGFkZCBzdXBwb3J0IGZvciBTVE1pY3JvZWxlY3Ryb25pY3MgRXRo
+ZXJuZXQgY29udHJvbGxlcnMuIikKPiA+IFN1Z2dlc3RlZC1ieTogTWF4aW1lIENoZXZhbGxpZXIg
+PG1heGltZS5jaGV2YWxsaWVyQGJvb3RsaW4uY29tPgo+ID4gU2lnbmVkLW9mZi1ieTogQWxleGV5
+IENoYXJrb3YgPGFsY2hhcmtAZmxpcHBlci5uZXQ+Cj4KPiBUaGF0J3MgYmV0dGVyLCB0aGFua3Mu
+Cj4KPiBIb3dldmVyIEkgdGhpbmsgd2Ugc2hvdWxkIHNwbGl0IHRoYXQgOgo+Cj4gIC0gU2VuZCB0
+byAtbmV0IHRoZSBuZXcgaGVscGVyICsgcm9ja2NoaXAgdXNpbmcgaXQsIGFzIGl0J3MgdGhlIG9u
+ZQo+ICAgIHlvdSd2ZSB0ZXN0ZWQgb24uCj4KPiAgLSBBbGwgdGhlIG90aGVyIGdsdWUgY29udmVy
+c2lvbnMgc2hvdWxkIGdvIHRvIG5ldC1uZXh0IGluIGEgc2VwYXJhdGUKPiAgICBwYXRjaCAob25j
+ZSB0aGlzIG9uZSBpcyBtZXJnZWQgaW4gbmV0LCB0aGVuIG5ldCBtZXJnZWQgaW50byBuZXQtbmV4
+dCkuCj4KPiAgICBXZSBjYW4ndCB0ZXN0IG9uIGFsbCB0aGVzZSBhbmQgaGF2aW5nIGFsbCBvZiB0
+aGF0IGluIG9uZQo+ICAgIHBhdGNoIHdpbGwgbWFrZSBhIHBvdGVudGlhbCByZXZlcnQgYnJlYWsg
+UksgYWdhaW4uCgpTb3VuZHMgZ29vZCwgd2lsbCBkby4gVGhlcmUgYXJlIGFsc28gc29tZSB2YWxp
+ZCBzdWdnZXN0aW9ucyBmcm9tClNhc2hpa28sIHNvIEknbGwgcmVzZW5kIHYzIGZvciAtbmV0IHdp
+dGggdGhvc2UgZm9sZGVkIGluLCBhbmQgdGhlbgpmb2xsb3cgdXAgd2l0aCBub24tUksgcGxhdGZv
+cm1zIHNlcGFyYXRlbHkuCgpCZXN0IHJlZ2FyZHMsCkFsZXhleQoKX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0
+CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVh
+ZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
