@@ -2,68 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7361606A31D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 08:03:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162C0606A688
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 08:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0wDF9VGD;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VmFx53p4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ueXyTnIB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z1zjMde17XJxZz2lB9JmrOfg8FfZ1PMS7k1NDbDw4oo=; b=0wDF9VGDxdXlutRQFqIBk293zm
-	JSgReKLROdTmvrGE1uXC34IwVhxe5jTQi88HtjMt5LlEstK0L70kDHh+caxAVyqq+QMl9+KsOgPpS
-	mBrMJva1QkbNvB7I450yWNxKUsfLy6Rs0NRldHXjCj0b7bzdcuDQD/wuMUBoh92SGvE33mnXN8P84
-	jT6fOJD0idxzwNYwRVfa1ggIQXdqrSUsQ/5my0z3V4WGq/j5kRbOI1eWtNOpWuvYP/E2P0Ry7BMjU
-	orVLncKqWxty7gven65KxJyDSeKs6t236YJUSg6v0qBLTjrwC/sOHybfb8vj/rzVd/Kh4Wiv1GFd0
-	uPw7HnFA==;
+	bh=T+3gyqXJ9vNA3b3AsE8ZEQ4V6ZECT46JMneh0+Zqjhg=; b=ueXyTnIBHDMvwCvMNM4ueSf3y/
+	+8dVkBD42frcd/figmtAUptGBscCtRKsJVEkXmUPQXeqvOvbXZow1ofGDAeB9jtJcTfsmZjTrsYnk
+	+lAR/ScBcLGxDEyZGWuGmMC1srJB2tkOmdDLC+jtVHylwxQyqkQO1GIgeU5NNFOlm4BVWGUlUIVrR
+	s+04k6Pkvrnizw7AxUldQZoYh70/dssc+yNktYdpJLrpKMlsqvfguMqDsXZxCap4MzQ061x0lYMd8
+	WRCyqNWo6AcmzaHYMei16K7GKrev63RcCG3a0Zw+R5loD+xoEuSYHGQdnDBGDw5xnLVMrjGepkEDA
+	NSA2Qyhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvbA-0000000017U-45Ho;
-	Fri, 11 Dec 2026 08:03:24 +0000
-Received: from mail-m128124.netease.com ([103.209.128.124])
+	id 1xbwJS-000000006Sp-22R0;
+	Fri, 11 Dec 2026 08:49:10 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvb7-0000000016u-2hyp;
-	Fri, 11 Dec 2026 08:03:23 +0000
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7092d4bf6;
-	Fri, 11 Dec 2026 16:03:16 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Niklas Cassel <cassel@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [PATCH v2 0/3] Support using internal reference clk in SRNS mode
-Date: Fri, 11 Dec 2026 16:03:08 +0800
-Message-Id: <20261211080311.4020096-1-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xbwJO-000000006RO-361G
+	for linux-rockchip@lists.infradead.org;
+	Fri, 11 Dec 2026 08:49:08 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 6DC511A1A4C;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3982D60223;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C83E11ED126D;
+	Fri, 11 Dec 2026 09:48:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796978937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=bGeZJrf1r1xOlrpQxsfmcOX6nTX8f+ieih6pY+g2A5fqyUt8xJoN6uCEoy8CVLQe4kj8sQ
+	uj4zGVtBrPRgsl4MckDOWturVFdfelcNZaZ2nzu3DI3a3+8TF+UYvGjy5YVj3GXkn8KV9+
+	TrINXgSnMV3CK3Bo8g6vuEmMx7zklRgh2St/m7ysUdrAw8bZ4Uqv4sVZW1mdWLkbo8uOq8
+	vUSvG5ebEQpXTvmzmzhI2aR7gef9xwMKeIJmZFOkFKFGWFGKWGnqNmqYkBF2u7oTJWuWv0
+	GKdWsbysCiqbauFenK1rxBe4z64R7Coegw3o0Q0txhii9b6ybRXi9eNpK4OtIw==
+Message-ID: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+Date: Fri, 11 Dec 2026 09:48:23 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa26420b94a03a4kunm1bf4ae87219cc6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVk5NGkoaTElMSh5NS1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=VmFx53p4yagS9lO/jYatjAjZ9EbpZ+Vh12irl9hIFYXbNQr8o+29UHpI8WNOZOsdTEOHwErKURF5ANIRFUD6pRGROs/ZTaV28H+Cy/bTv66Fu1ufClOmTwoGwefOxSW1y6siydYu2+e+eZyzzoLBHS4Z4f9fEb/JDmZxBWyJvfA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=6PFDCA7+MNb1EGZaZt1wzEvguJ6DMr5xfhYUbCHQA5U=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>,
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>,
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>,
+ Jia Wang <wangjia@ultrarisc.com>,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ imx@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, sophgo@lists.linux.dev,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_000322_242933_8C1C6E38 
-X-CRM114-Status: UNSURE (   8.63  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_004907_066874_682250EF 
+X-CRM114-Status: GOOD (  17.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,45 +114,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Alexey,
 
-On RK3588 a PCIe3 PHY port takes its reference clock either from the
-external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
-In separate-reference-clock (SRNS) mode, allow a port to select the
-internal ref_alt_clk instead of the external pad clock.
+On 12/10/26 09:42, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. Do it in a helper shared by
+> the platform glue drivers, as none of them but dwmac-sun8i has a
+> .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Leave the PCI glue drivers alone, as the PCI core clears bus
+> mastering ahead of kexec.
+> 
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
+> 
+> Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+> it detaches the PHY and asserts its reset, while a running DMA is
+> harmless once the power is cut.
+> 
+> Hook the helper up in every platform glue driver, and call it from the
+> dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+> leaves the DMA running.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
-PHY0/PHY1 ref_alt_clk gate clocks.  Patch 2 programs ref_use_pad per port
-and rejects an internal-refclk request when the port's two lanes are not
-both in SRNS mode.  Patch 3 describes the ref_alt_clk gates in the rk3588
-DTS and drops PPLL to 100 MHz, the clock they feed.
+That's better, thanks.
 
+However I think we should split that :
 
-Changes in v2:
-- disallow the internal-refclk properties on rk3568
-- require the five ref_alt clocks when an internal refclk is requested
-- program ref_use_pad for both ports unconditionally
-- reject internal refclk only when the port lanes are not both SRNS, on RK3588
+ - Send to -net the new helper + rockchip using it, as it's the one
+   you've tested on.
 
-Shawn Lin (3):
-  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
-  phy: rockchip: snps-pcie3: support per-port internal refclk
-  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
+ - All the other glue conversions should go to net-next in a separate
+   patch (once this one is merged in net, then net merged into net-next).
 
- .../bindings/phy/rockchip,pcie3-phy.yaml      | 44 +++++++++++++++--
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
- .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 ++-
- .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 48 +++++++++++++++++++
- 4 files changed, 94 insertions(+), 7 deletions(-)
+   We can't test on all these and having all of that in one
+   patch will make a potential revert break RK again.
 
--- 
-2.25.1
+Maxime
 
 
 _______________________________________________
