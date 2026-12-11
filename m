@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D54606A68F
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1956E606A682
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hvEPZk3a;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=CR/4yb1m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z50TMPQD;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=usV7lf3J
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wb4NQdDHKhPL0cyrvDZWekmuuKosZkQriwZksRCxlXc=; b=hvEPZk3a1YLjet4O2CH1zsnkiw
-	LJdYPpm1BT/dI2Fpt6gLb2PA5qT234jxKuWwCPRaaZWM0Boroe90t9N3xkth0YZAlH5hKMkIRopZE
-	3pPhzB0HJS2mG0oPSGhbqj5Ghh7q1vxRW2gHYRbsgk4WyRpkUCaPRflgloIpq9lstuH90P6ptcLEC
-	WeoP5/upFRJX+ebhK6/wLu98Y420+0o729MGuDBqmNV2jXRFE2taTRxs2p6RL3PBPra0Ytk0Y7vms
-	dQclUn5CypV1tFOxyc25xbS1qEC5XBJoFaOa2Km8D2mJyjU7VcjQRU9TBveinpbq0zMIBL3C/u71X
-	lUiYF96A==;
+	bh=4vaSbgGM8b4vK+1J/4jRgStky7tleamxY6Yq2UL7WQI=; b=z50TMPQD2Wdin3xNQD2miz+mD/
+	/ejetESCSpdYVyZ3pCvMGhRKZZ2fddM0FbKFmEOfZ3wztde3Rf02zaOGKjONJYCw9Ts9CZedt2yuP
+	zHiuH7TuqJvncL49sWl0GSg0wBC7TKXuKSUP1eCEgvP5DldVkyP57kntYGOHkVahFgAq7AgYLWTxD
+	zZf58DKdot189XyDtKDYrKTmmeaLuWyp88YLoleXQOGff9yRSKpj+sYalDcjSCfBCblvz3++3msbP
+	76GHpqVjr2TbTG1WnT5PFOgF2g6o3HeknK2R6E8+4xL/dqPtFXYatAUgkgEDzjZJTcwOId9ZBomii
+	0I7YyWNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4k3-00000001Xl9-3otC;
-	Fri, 11 Dec 2026 17:49:11 +0000
+	id 1xc4kF-00000001XtI-23w1;
+	Fri, 11 Dec 2026 17:49:23 +0000
 Received: from 011.lax.mailroute.net ([199.89.1.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4jx-00000001Xie-02EV;
-	Fri, 11 Dec 2026 17:49:07 +0000
+	id 1xc4kC-00000001Xr4-0bfF;
+	Fri, 11 Dec 2026 17:49:21 +0000
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmHBR6YkRz1XM0nl;
-	Fri, 11 Dec 2026 17:49:03 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmHBl6ST0z1XM0nt;
+	Fri, 11 Dec 2026 17:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797011335; x=1799603336; bh=p5KgFK+dqXGmW0ePaflKcr6k
-	uoEGpPmFdNDA/Ffubso=; b=CR/4yb1mbh+KcbvlNHRQRXxUOlxeBPKMsxnmyfVm
-	XbFWU8HIWODbtDIG1rBMMCDY1p1c46ZPt/T5vrjCVhyyBedRv77ltqdXFgCZ4Ve4
-	z1s3S2bZAV5BWgkM7L1v6A9PVpVvJad6MnsDBnLufw2sJwt25jc2K66ku3vTtleP
-	VM5O1gSk0qep+6+kSVAx05Z/n9cDXbmmVBIj6ry+t5FP4bpqO4u/P8Bd0d40KiKh
-	XfY+4Tf6A7ccYKaKBSdf3rJm+CufyecRjq5tOArR2q1pdnDEUkoQhT68/Vt+4BVC
-	a0XPAOtyy1fZFNRlMdNYDkrGiFpejVm85cmX/ltPbMdhBg==
+	 s=mr01; t=1797011353; x=1799603354; bh=4eWiL7hvsQJJrtnp2k4F5zeP
+	LSLC3iBZtD9eTCnflCo=; b=usV7lf3JWj8s36DvC/J4n/Sobv42kNGusMoosJ/f
+	31EEtJ9HZoNISHpduu8Z31DpZi8v+NV4nw4EaYgJ8+remWg4IWQoSZ9loL2YVhur
+	8IQ1LgXfpqKRf33EXlufIa8UR/FeoKx+Oh69YqVVDJFcNOFWM5PtHKijkj5rgOsl
+	cpaVXd18yNvfjXn2JS7O0Kcfq0lf09O9Q5fbOZjxyCEZj4Ob26ExECpU5010NZJC
+	NYv9g/jrp7xQggAbqRBVLmwHuIvSwScSKzqFi51sHaBMR2EDfmUlSNnny228fNks
+	8X9T1bZOglTRTe+HlDUAJAWQ1/poNzbFv0qWH37yg7mnnQ==
 X-Virus-Scanned: by MailRoute
 Received: from 011.lax.mailroute.net ([127.0.0.1])
  by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id t7l2b_rflKTg; Fri, 11 Dec 2026 17:48:55 +0000 (UTC)
+ id v1Zce5nYHyHq; Fri, 11 Dec 2026 17:49:13 +0000 (UTC)
 Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHBF74Xjz1XM30h;
-	Fri, 11 Dec 2026 17:48:53 +0000 (UTC)
-Message-ID: <e7001140-604f-42e0-91e0-2fd6ee2b06ef@acm.org>
-Date: Fri, 11 Dec 2026 09:48:53 -0800
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHBb30kcz1XM30h;
+	Fri, 11 Dec 2026 17:49:11 +0000 (UTC)
+Message-ID: <9cfcd68c-8717-4b50-bd54-5c519167e9d8@acm.org>
+Date: Fri, 11 Dec 2026 09:49:10 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 05/15] ufs: core: Add common Hibern8 TX FSM polling
- helper
+Subject: Re: [PATCH v13 07/15] ufs: dwc: Export common clock divider and link
+ status helpers
 To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
  Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
  Stanley Jhu <stanleyjhu@google.com>,
@@ -86,15 +86,17 @@ Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com
+ imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
+ Frank Li <Frank.Li@nxp.com>
 References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
- <20261211-b4-ufs-s32n7-v13-5-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-5-9c196a0a00a8@oss.nxp.com>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_094905_061539_F6334A83 
-X-CRM114-Status: GOOD (  13.74  )
+X-CRM114-CacheID: sfid-20261211_094920_376454_CA57CAC2 
+X-CRM114-Status: UNSURE (   6.64  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,25 +118,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/11/26 1:41 AM, Larisa Grigore wrote:
-> Factor out the common logic used to poll TX_FSM_STATE until the TX lanes
-> enter Hibern8 into ufshcd_dme_check_tx_hibern8().
-> 
-> The HiSilicon and Qualcomm drivers currently implement similar checks
-> using the M-PHY TX_FSM_STATE attribute after PHY bring-up. Move this logic
-> to a common helper in ufshcd so it can be shared across host controller
-> drivers.
-> 
-> Switch the HiSilicon and Qualcomm drivers to use the new helper and drop
-> their local implementations. While at it, normalize the "TX lane failed to
-> reach Hibern8" error path to return -ETIMEDOUT instead of the raw
-> TX_FSM_STATE value (qcom) or -1 (hisi), so all callers get a proper errno.
-> A failed TX_FSM_STATE read that completes with a positive UIC result code
-> is reported as -EIO. This is an intentional, harmless change of the
-> returned error value; the pass/fail behaviour at the call sites is
-> unchanged.
-> 
-> This also prepares for reusing the same M-PHY specific Hibern8 check in
-> a subsequent commit.
+> Make ufshcd_dwc_program_clk_div() and ufshcd_dwc_link_is_up() available to
+> DWC-based platform glue drivers. These helpers are needed by platform
+> drivers that must program the controller HCLK divider and verify link state
+> during their vendor-specific initialization flows.
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 
 _______________________________________________
