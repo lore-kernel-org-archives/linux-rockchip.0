@@ -2,105 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD68606A31A
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0EF606A334
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=el8C4v0V;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypYQMb1m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ELdBKy7O;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Bt84a4K/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YEpMojxCMzMAjf/UR/SFLahG0yKzKrHy9jVAXHvJeMY=; b=el8C4v0VQJN5nZv+X+J6IgGnWu
-	2vE20BQ2cfb47RF5nvGJigGtsy6tXaFwa9NmldPSIi3HIFvF6KHMM1b/ajLUnBNKTQSlhlMdm0kqK
-	prj51W5BD2UClHOvvU3+dj0vAbYMDh/K8G6vWVxjDt7kTE83P/axfYsj561c3PZKVNyTiV8kJSlVS
-	9JfHdKmuHOS0xASkUsh01xsiPXNWxIS1cHaMZjPj8Nl2qOAdoMYrnWtiL20n4o5VoWfNxt5RVnOnJ
-	umEWj3meR3BDMFq49BKU+S0jwSxiIKe9zONavVO66Go71lW6D2foTMqoVGYirlWoqiHVc0RoVCBo9
-	xwuTgSUg==;
+	bh=wyPBHnUL84+ATg6FqvGIvvnFqg5usY7BWfccqSN3Alw=; b=ELdBKy7ODKR0nStzmn0Kwijj7m
+	POG5qof2h2iJhT7/PHyq3MD5inX2DVo845RiRJ2mI9WjFv58PxyEDMWjQZKW7XCMzU4KRWUP1PgdP
+	vNkRVE7FMLn0WPA7z/aUZk6qGRJJzjRzIi1T61De18g3PHEvLKNic9WJ8lqW454Bij9O37A05AjXW
+	PIhKtgG3/W9weY0KaW+86LvzMjQsXHplGlM2ayNYpbJieDJB4kFq8dByz5eW7spkJm4o+rabmBtTi
+	XOh9pJ7X4OICWUGyLnZo7vopcovQPx9cOlqemwifX3XCG6WibBuPq5xEw7oNby8IYQzvn//Qif5SP
+	PQjPul+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4Qj-00000001TGw-2Q6Q;
-	Fri, 11 Dec 2026 17:29:13 +0000
-Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
+	id 1xc4f9-00000001Vb7-2Xpi;
+	Fri, 11 Dec 2026 17:44:07 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4Qg-00000001TFu-1iWw
-	for linux-rockchip@lists.infradead.org;
-	Fri, 11 Dec 2026 17:29:12 +0000
-Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-1b546061d58so2597539c88.1
-        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 09:29:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797010149; x=1797614949; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xNOEraC+3xkSL8XQtP7316J/FHQomDxSN4JBCdLuGMM=;
-        b=ypYQMb1mFWCtJKAZ8b55R8clTdXhGgDY4vavOsnnRZsJRmXnrFhnCdTKdh6ptz7zKa
-         Ty144SqMGPs4toVdCZd7XSSWpl8ewkuQRPmH+JsND+B/QbLBaphzq4Yb2C1sRukgwhHV
-         O9VwHMwIK0NpMQLXvmveRo7yFi7OmpNJPucbdJ+gu9BY/5AjqeO+9nfl8qpWQ6dMPxtt
-         oRqUicPE3nNWblA5YAkIvylJu6sdicyHmCyv6Q6wtv0C996rRnOKVfb/UY8B8yDrGR37
-         W+VUx589Zi9J64Gb5lKxpvRcN+2MtyqHgXN2nIvqLlbSKmKQbrLwjJwUluKH97sM/ns+
-         k3Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010149; x=1797614949;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xNOEraC+3xkSL8XQtP7316J/FHQomDxSN4JBCdLuGMM=;
-        b=he0dxBnISMZgvik7sJ161wJ4qhgK3ZxpwRiDHxxkGvdwMcQljeERVkx1hmcwBGxgq1
-         i2NJ73gpxv9Dt7QkJi1JfdHWt+0oQE7nZDSTJTrmycnG7wEWVW4wfUYljqQzfrpvcVIz
-         uIXeYMeIh7XZ7gYeCh6fXjODuxU7Myxvzt1Kb26ghHWsR3xOudlByCHhhNuEg0q4uf22
-         OibdELsSc4lkzeaFCe+hRu6LaSSbzwZwlDDF7z/+IO6PdItpDBNCrKJcyq83RddXyGrD
-         xc0X9oiRx9mhh5mVsX3pKhlK6dm0AvayL7/868sJ7vmaBOBQibfBd8aPWXNriy/8jW79
-         N75Q==
-X-Forwarded-Encrypted: i=1; AL+hErHtU1wH22rkdvlVrR2femjB2o165ndoBfaUywFoptICUlfLkNBiyRFCIwG88VDM/1/IJRIMgfKqBk18oTTV1Q==@lists.infradead.org
-X-Gm-Message-State: APuU4Z+PgQJ3ybw4ejEHQ8OrYCef38sPcAdQl5eMTivEH9qxO3E5Gxn1
-	B7Zm9FS9qkVaR/e8SE211EkGqT8bJgSyfsv9FWx0lhW99vEDL1d92dfY
-X-Gm-Gg: AZFdTZe71feMVCPjeipXpFso/7R1BE/Ec/z8T3abHFSpXImNs0poOy4NXJdBpMudDIe
-	kY2b9I+NuYwHSHrxW5rJ1lv+TVvfsbQIqmPffQPrmixEppCecMHcL++UWPXCZGeQvBp3l4eeB8J
-	VUndAl0Cs9F1+TXbVpyTJNnesl3sLTGGPrF3OplnBHEvc2rBkAULFLXMxg2jCH00tfDQyq5eL67
-	SHDAZbzM4J7Gb7/0RsK6KK3wqe1HOv6t9wvCiTgA1xfM4rzBTdGAhiBCZ4NZhMug0uUHm8X0kO6
-	JhShvwSEBaBHc7Qv5ADHujKMPF62zwiNX1MRaVDBrjHHW2W74AyxH1lNp9SCMdCdNO6ycZCBfvM
-	auWJPGqL+VlD1dmaipejp5SodWxMFtGTr2Hxgdb2WRTZUOKSIoYYm50Uql25iqR7LAQUrpzeumh
-	is4syDVWkzsPLDW9B70C4px27hz+k3r7C9ZuDqRbRV8JJ/QOlyk4lWjy29wK9wy0U8kHOso/ELg
-	RV4eOPWifHGaB9r/GLL/Jr8yvd/NE22U3edglXn5+7w7K9kwvXKp8TLZXp6itx95/x9nlaVS6Sb
-	Irv3urUyWm9mpucf+Ub+Q+4Q4d1SinT0td4IifBeH051Sc1DNV3kV61U+kdBCW+g+bWhdaoBqzO
-	s
-X-Received: by 2002:a05:7022:6ba8:b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1b614f1b96amr4428770c88.31.1797010148900;
-        Fri, 11 Dec 2026 09:29:08 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef63dsm7970631c88.3.2026.12.11.09.29.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:29:08 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Alex Bee <knaerzche@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Sebastian Fricke <sebastian.fricke@collabora.com>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/7] media: rkvdec: vdpu381: refuse HEVC jobs without RPS sets
-Date: Fri, 11 Dec 2026 17:28:37 +0000
-Message-ID: <20261211172839.1695733-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <114caf6a80ded7185458027c729bbb4b4a4ba17b.1795217229.git.daniel@makrotopia.org>
-References: <cover.1795217229.git.daniel@makrotopia.org> <114caf6a80ded7185458027c729bbb4b4a4ba17b.1795217229.git.daniel@makrotopia.org>
+	id 1xc4f6-00000001VaF-190k;
+	Fri, 11 Dec 2026 17:44:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797011041;
+	bh=z2V0tmg0o58CQxmxyd9sjDJW5xwoToc/J7jFIxLPuhY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Bt84a4K/E3It8XiPWEUtzdyDCq0oQTrbICq/p2JMSqpQgjiUyQuk+5Wm21619ZIQW
+	 4V7T4Kc1jyLJXnYq/OOiKTIrP4Ib0rujXLcxBVpM60AAmyuazyHSSGOvm8zpLItkfv
+	 0HWOLhgIylzzMNzgWdxNCgUlVJ5kWQ/EvQd1DdNkwqR/UtnbuMCuJq7ACmbsPAUk9M
+	 Kfb+128ZOMfEyFFFj5xu28VWRN+KYk5FlVsfz/xTgEV0AN2I/ar4sdy58KO4p5RQYI
+	 nH+3sj6U6I3OANhaHqo1ZwEI7ecmoYB5gXP6Jd0HONzX714MI0+tKkUHPY692FXgvZ
+	 aFLcjoTVfJUBQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C3217E061F;
+	Fri, 11 Dec 2026 18:44:00 +0100 (CET)
+Message-ID: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
+Date: Fri, 11 Dec 2026 19:43:59 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 68/74] drm/connector: Remove
+ drmm_connector_hdmi_ini2()
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
+ <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
+ Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
+ Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
+Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
+ linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
+References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
+ <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+ <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_092910_447802_FBD9E0A3 
-X-CRM114-Status: GOOD (  13.84  )
+X-CRM114-CacheID: sfid-20261211_094404_472575_CF7B78CB 
+X-CRM114-Status: GOOD (  16.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,72 +96,69 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+Hi Luca,
 
-I ran the series on an RK3588 laptop (YourLand CodeBook, VDPU381) with
-FFmpeg's v4l2request hwaccel: Jonas's PR #20847 plus a patch of mine
-that sets the EXT_SPS RPS controls [1]. Kernel 7.4-rc6, with the rkvdec
-directory from media-committers next (fe39b5f05004) built as a module.
-Fluster, one stream at a time:
+On 12/11/26 4:30 PM, Luca Ceresoli wrote:
+> Hello Cristian,
+> 
+> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
+>> All callers have been converted to the new drmm_connector_hdmi_init()
+>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
+>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
+>>
+>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> 
+> Any news about removing the old drmm_connector_hdmi_ini2()?
+> 
+> As of current drm-misc-next it is used only by tests, so I guess the test
+> need to be converted to the new _init() API first. After all, testing a
+> function that is unused outside of testing is pretty useless, isn't it? :)
+> 
+> So I was wondering whether you have a specific series to do that.
 
-                        JCT-VC-HEVC_V1   JVT-AVC_V1
-  next                  142/147          130/135
-  next + this series    134/147          130/135
+Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
+happy with:
 
-DELTAQP_A_BRCM_4 now passes (the 6/7 case, as you saw on the RK3568),
-but nine streams that passed before now fail: ipcm_A_NEC_3 to
-ipcm_E_NEC_2, IPRED_A_docomo_2, IPRED_B_Nokia_3, IPRED_C_Mitsubishi_3
-and MAXBINS_A_TI_5.
+  [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
 
-They all have one short term set with no pictures in it
-(num_short_term_ref_pic_sets = 1, num_negative_pics = num_positive_pics
-= 0). FFmpeg sets EXT_SPS_ST_RPS to that one set, but that equals the
-control's initial value (one zeroed element), so cluster_changed() sees
-no change, rkvdec_s_ctrl() isn't called, has_sps_st_rps stays false,
-run.ext_sps_st_rps stays NULL, and the job is refused. With
-ipcm_A_NEC_3, FFmpeg sends the control and the kernel logs "Long and
-short term RPS not set" for the frame. Before the series these streams
-decoded correctly, presumably because an empty set needs nothing
-programmed.
+The remaining 5 patches are just tests that need R-b/A-b, and some of them have
+a runtime dependency on a couple of commits from drm-misc-fixes that haven't
+been merged back to drm-misc-next yet.
 
-So the driver can't tell a control set to its default from one never
-set: has_changed only sees a difference from the current value. The
-VDPU383 back end already refuses on the same flag, so by reading the
-code this should already happen on RK3576 (not tested, I have none).
+Now I'm wondering why b4 didn't pick you among the target email recipients. The
+only bridge-related changes in that series are for
+drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
 
-That would explain your 146/147 on the ROCK 5B: with GStreamer 1.28.9
-(v4l2slh265dec) all nine pass here too, with and without the series,
-and so does DELTAQP_A_BRCM_4 even without it. So GStreamer's empty set
-differs somewhere from the all-zero one FFmpeg sends; I haven't looked
-at which field.
+  $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
+  Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
+  Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
+  Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
+  David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
+  Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
+  Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
+  [...]
 
-Series-wide, the rest works here:
+So you are not listed as maintainer, and b4 seems to trigger separate
+invocations, and both exclude non-maintainers:
 
-- Without the RPS controls (the FFmpeg PR alone), the HEVC suite is at
-  3/147: the other jobs are refused, and there is no "Frame processing
-  timed out!". On plain 7.4-rc6, that run stopped at DBLK_E_VIXS_2 with
-  that timeout, both times I did it.
+  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
+  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
 
-- RPS_A_docomo_5, one process per run, frames differing from the
-  software decoder, with / without / with / with the controls:
-  0, 40, 32, 0 of 44 on next; 0, 44 (refused), 0, 0 with the series.
-  So a decode without the controls no longer breaks the next one.
+I added you manually to the recipients list in the cover letter so you won't
+miss the next revision(s).
 
-I'll send a Tested-by once those nine streams pass again, and I'm happy
-to test a v3.
+Regards,
+Cristian
 
-[1] https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20847#issuecomment-106727
-
-Thanks,
-Weihong
+[1] https://lore.kernel.org/all/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com/
 
 _______________________________________________
 Linux-rockchip mailing list
