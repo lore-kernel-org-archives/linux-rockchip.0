@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D804C606A687
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D54606A68F
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f6w/e2fU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ijC3ruVU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hvEPZk3a;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=CR/4yb1m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F0fVY15q0pPNt91oSmkhhm7profon7J8l0e/Y4OF3Vc=; b=f6w/e2fUJeAY5R0qSGrS2AnUpF
-	tFwMqwmflb1CDnVlbWQwoq7iP4C1nnYyIuBi2LWpgTEbJ+onrz5vRPwYUKrHaX0m5/vFLFc4ZDW8O
-	8leskDHp2PJhfQyfFRCGOiqey+XR99/iAEQxFrLdBfTYucCYrQhtqmWMF3kWqllM335DMLx7ytDTZ
-	xiaHsnfcRkCxYa7o74f3I5p8uZsye0OwwS7OnJWneBWLUK9RmNOL+i0Cj4fUuSOwbegiSdfFi1TO9
-	NZXR+qJyzriLEsIE+E+9olzXwVRvbq4x9eMD8Fppulr1fuycF2hktcC1GjIbOd1AY0c/M3fAfyHQg
-	55Jax2wg==;
+	bh=wb4NQdDHKhPL0cyrvDZWekmuuKosZkQriwZksRCxlXc=; b=hvEPZk3a1YLjet4O2CH1zsnkiw
+	LJdYPpm1BT/dI2Fpt6gLb2PA5qT234jxKuWwCPRaaZWM0Boroe90t9N3xkth0YZAlH5hKMkIRopZE
+	3pPhzB0HJS2mG0oPSGhbqj5Ghh7q1vxRW2gHYRbsgk4WyRpkUCaPRflgloIpq9lstuH90P6ptcLEC
+	WeoP5/upFRJX+ebhK6/wLu98Y420+0o729MGuDBqmNV2jXRFE2taTRxs2p6RL3PBPra0Ytk0Y7vms
+	dQclUn5CypV1tFOxyc25xbS1qEC5XBJoFaOa2Km8D2mJyjU7VcjQRU9TBveinpbq0zMIBL3C/u71X
+	lUiYF96A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4ji-00000001Xb6-005s;
-	Fri, 11 Dec 2026 17:48:50 +0000
-Received: from 013.lax.mailroute.net ([199.89.1.16])
+	id 1xc4k3-00000001Xl9-3otC;
+	Fri, 11 Dec 2026 17:49:11 +0000
+Received: from 011.lax.mailroute.net ([199.89.1.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4jd-00000001XYx-3FY7;
-	Fri, 11 Dec 2026 17:48:48 +0000
+	id 1xc4jx-00000001Xie-02EV;
+	Fri, 11 Dec 2026 17:49:07 +0000
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHB45vGyzlqdrB;
-	Fri, 11 Dec 2026 17:48:44 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmHBR6YkRz1XM0nl;
+	Fri, 11 Dec 2026 17:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797011318; x=1799603319; bh=vT0M6zJi8tUlrRq8j7aVochF
-	eK5vb4kGtp0wM+KkTqU=; b=ijC3ruVUscTvig1Sqte3tf1ioOFQ1uUuUYhvtKYN
-	tv+7B2bqA9yacWYRARz1p+8c3AbxEzGJHFKoZYBj379y7r37pl0bXtMM98xjT0Ci
-	Q7dxYFQVLntlOo1Dnrf12/pPuObO/7h5UzLwxCszCdfIH/kggloAHvgMV8ivGZKv
-	kgE0gJIQYFMWirBAoBMGWEZEHVg7Kn8/ZEmYsVUa5jXkcDWUeMIqawxTSDJR9gqD
-	Hq+WPUiMCYL3PZoJbtMmbTUUPK7hypu2dajXMD1VpQmK3SHz075s1Q/2HEGE067S
-	D3hCmU+CO7wQOScGlJyVxbTFA9X4PexNl879EHH0+MApZQ==
+	 s=mr01; t=1797011335; x=1799603336; bh=p5KgFK+dqXGmW0ePaflKcr6k
+	uoEGpPmFdNDA/Ffubso=; b=CR/4yb1mbh+KcbvlNHRQRXxUOlxeBPKMsxnmyfVm
+	XbFWU8HIWODbtDIG1rBMMCDY1p1c46ZPt/T5vrjCVhyyBedRv77ltqdXFgCZ4Ve4
+	z1s3S2bZAV5BWgkM7L1v6A9PVpVvJad6MnsDBnLufw2sJwt25jc2K66ku3vTtleP
+	VM5O1gSk0qep+6+kSVAx05Z/n9cDXbmmVBIj6ry+t5FP4bpqO4u/P8Bd0d40KiKh
+	XfY+4Tf6A7ccYKaKBSdf3rJm+CufyecRjq5tOArR2q1pdnDEUkoQhT68/Vt+4BVC
+	a0XPAOtyy1fZFNRlMdNYDkrGiFpejVm85cmX/ltPbMdhBg==
 X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id I9Yvov7AzACk; Fri, 11 Dec 2026 17:48:38 +0000 (UTC)
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id t7l2b_rflKTg; Fri, 11 Dec 2026 17:48:55 +0000 (UTC)
 Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmH9w2lC8zlgy0Z;
-	Fri, 11 Dec 2026 17:48:36 +0000 (UTC)
-Message-ID: <c53d72a5-9dff-4c65-b83f-a9936ac63883@acm.org>
-Date: Fri, 11 Dec 2026 09:48:35 -0800
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHBF74Xjz1XM30h;
+	Fri, 11 Dec 2026 17:48:53 +0000 (UTC)
+Message-ID: <e7001140-604f-42e0-91e0-2fd6ee2b06ef@acm.org>
+Date: Fri, 11 Dec 2026 09:48:53 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 02/15] ufs: dwc: Return a negative error if the link
- is down
+Subject: Re: [PATCH v13 05/15] ufs: core: Add common Hibern8 TX FSM polling
+ helper
 To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
  Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
  Stanley Jhu <stanleyjhu@google.com>,
@@ -86,16 +86,15 @@ Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
- Frank Li <Frank.Li@nxp.com>
+ imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com
 References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
- <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-5-9c196a0a00a8@oss.nxp.com>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-5-9c196a0a00a8@oss.nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_094845_836764_B6F6552B 
-X-CRM114-Status: GOOD (  11.79  )
+X-CRM114-CacheID: sfid-20261211_094905_061539_F6334A83 
+X-CRM114-Status: GOOD (  13.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,15 +116,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/11/26 1:41 AM, Larisa Grigore wrote:
-> ufshcd_dwc_link_is_up() returns 1 when the UniPro link is not up, and it
-> ignores the return value of ufshcd_dme_get(), so a failed read of
-> VS_POWERSTATE is also reported as "link down" with the value 1.
+> Factor out the common logic used to poll TX_FSM_STATE until the TX lanes
+> enter Hibern8 into ufshcd_dme_check_tx_hibern8().
 > 
-> A subsequent patch exports this helper for use by other DWC glue
-> drivers. Before doing so, make it follow the usual kernel convention:
-> return -ENOLINK when the link is down, and report a failed
-> ufshcd_dme_get() as a negative errno instead of its positive UIC result.
-> Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
+> The HiSilicon and Qualcomm drivers currently implement similar checks
+> using the M-PHY TX_FSM_STATE attribute after PHY bring-up. Move this logic
+> to a common helper in ufshcd so it can be shared across host controller
+> drivers.
+> 
+> Switch the HiSilicon and Qualcomm drivers to use the new helper and drop
+> their local implementations. While at it, normalize the "TX lane failed to
+> reach Hibern8" error path to return -ETIMEDOUT instead of the raw
+> TX_FSM_STATE value (qcom) or -1 (hisi), so all callers get a proper errno.
+> A failed TX_FSM_STATE read that completes with a positive UIC result code
+> is reported as -EIO. This is an intentional, harmless change of the
+> returned error value; the pass/fail behaviour at the call sites is
+> unchanged.
+> 
+> This also prepares for reusing the same M-PHY specific Hibern8 check in
+> a subsequent commit.
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 
 _______________________________________________
