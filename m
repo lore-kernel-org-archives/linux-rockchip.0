@@ -2,61 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D914606A68D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 14:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8088B606A6A1
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 14:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BCJwidaO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ODF91BY/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fvmijcFK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HaeustTf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ip6pYxuPj3ocH+WAjwXNy5fhtDv3+Y/FnZq4EkBFUMo=; b=BCJwidaOBiiqR3Zrt7B9k7ifzd
-	NbeXBRg5DQbhS4bllQWQ5kCHuXPaW3H+1vv6Q2eJ8n9At4FrgQgesFogiU4dRLvJhxuEsme9u7WZ7
-	4p4OAfPQkt9cXsIUb73CmKI99xbTRbM69uCT/iyKdwroJDsCfpK5JR1/Urj4oaetBapCzwRD+esIK
-	g0ubvgpauxjmRb2a0FZf2kKHf1atyXKjxwznrfZw2zC9iPshDslnmSL9h0NkV6u3w4fw6aXXxEmBV
-	Jyx2N5HQJR9QU96vF6uyoUjdbcXkPW1Qy2X1PBtMKhvRDbT8dL8OfRlpAPByAau7OCGBe4d39qC2w
-	c7TeOj5Q==;
+	bh=RZvPFj/CRUTc/kYFRCw1/OacROsu8qhfVy5Kwfn9z94=; b=fvmijcFK5pI9BAp31s1mY8CGld
+	ADwNlC2yZCxYdrhOH1KC6Ridxm7RIK7LrAPg7EcLGRlNCsFp1U/94vgmoLxH6625J1nRUZpgp2Uqq
+	oF2HRwcGnpLOIrZb7WmgRIpSRXayw0idlOYhGlJnN+QmhTZ/R8JW8TQy2MM9zNWe4s8XwsEuVlqD/
+	khcxOdNpTEvxJ/QtjFM1FB54GJ/Ven1KTD7R77T2PFKrsSe3BxKPbxupVu1LD36PkklZUJnH6HPSD
+	0ECLffHE3T88f2NJ9E/vYmGtdw80EXlfS2B3T2GQ81CAIIyMZixpgzRTUie9FoFWaJgaGAjd9n0Ym
+	nw6a8M7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1Zr-00000000wui-3dkT;
-	Fri, 11 Dec 2026 14:26:27 +0000
+	id 1xc1Zx-00000000wyD-0FHG;
+	Fri, 11 Dec 2026 14:26:33 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1Zo-00000000wtP-2Vkq;
-	Fri, 11 Dec 2026 14:26:26 +0000
+	id 1xc1Zq-00000000wti-1G7h;
+	Fri, 11 Dec 2026 14:26:27 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796999182;
-	bh=TLG9UoTpIwB4pdVcwnNGVB6kkrzLvYK+tyhsiVg/VzA=;
-	h=From:Subject:Date:To:Cc:From;
-	b=ODF91BY/frGwRr67u1bGd1Oa4AX/Fc349cdHYKk5Z3raG4r4eUP3l9aB00mzRwQtk
-	 vjDvnuWg4G85Xo2dTq/69jrlIziASvXbnktD6jomruGph6Qga/uRSiBl+2GUPuK5Gh
-	 FR7dts4/XXdBCezI+iKyApUndkD1G3/MZer0gVzQRc0mjB3cjbM6zdclyxyPMjYP4U
-	 VO4YKoFUOdBRrbyMw5/L2Qm1LykFnUxFnZ7RFBnbVUXRJptN05FcmFxX9v8x78vJNF
-	 2Dz7Viu6KkF1HU8KAK2amHfN7eQbze7lnlmQu2KqKOdGUEocY17yH5RXJUP7WlT/Pd
-	 DGU4XM3L0oOJw==
+	s=mail; t=1796999184;
+	bh=rh49yAUxb00jogUtL/8PjUorJkMPvPKYTZHpA43IVCU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=HaeustTftXNsvkPvLClsjTbUqqybEs+MCdH2w6PhbAbcwgWith42EPQO7P1/gPgG+
+	 mRwSVlzIJI0o7tNfVOHrGhqqk6Ad87whQeqYAiYldmBbr06179GM4/xnZ6SrMBMTzt
+	 3azUbnsLwSawNyKJe5uRxxTVRamKBYvCCM1MbngHtYh9urwzfLL6S+PcX1wiiv/M5g
+	 6eR3pYlwI0Zkixnq5B9e/HCBqBkE2OGxOjPIt5IZFN7L94dL/1x/qNk7Cz4ipk/OTc
+	 7l+Xj+Ok8XPugZiETJ6pBjt5N9TW5bdFmf8l2fzpMNCkTmnXKMPVS/sUJzV1wtWnSc
+	 IxQUP6UAXQ2uA==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9211E17E0223;
-	Fri, 11 Dec 2026 15:26:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CD75117E035A;
+	Fri, 11 Dec 2026 15:26:22 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Subject: [PATCH v3 0/6] media: rkvdec: Enable multi-core support
-Date: Fri, 11 Dec 2026 09:26:05 -0500
-Message-Id: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
+Date: Fri, 11 Dec 2026 09:26:06 -0500
+Subject: [PATCH v3 1/6] media: rkvdec: Keep RCB to the correct size
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WPy07EMAxFf6XKmqDUfSVd8R9oFq7jzATayZC0F
- WjUfyftIIHE8lr28bl3kTh6TqIv7iLy6pMP1xyqp0LQBa9nlt7mLEBBq2qlZXxfLZOclnH2FCJ
- Lo3VVWmxK1YHIZ7fIzn8eyNfTI6dleGOad87PRuSPJf+aH2tiwMSSwjT5uS+07RxnakMtODJom
- sE1jTV2gLq2pu0ANaIl8dexLw7DVoFMt0XGM1a/isiaNKFTJZt+BbFrXXyaQ/w6iufRbnEQdKn
- +d1xBqly0ddpYALL0QmEccQgRn7O2OG3b9g1QiO/7SwEAAA==
-X-Change-ID: 20260408-rkvdec-multicore-98831da51072
+Message-Id: <20261211-rkvdec-multicore-v3-1-4046795546a1@collabora.com>
+References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
+In-Reply-To: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
  Heiko Stuebner <heiko@sntech.de>, 
@@ -66,13 +62,11 @@ Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>,
  kernel@collabora.com, linux-media@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- Lukas Splavec <lukas.splavec@puresig.cz>, 
- Arun Iyengar <aiyengar1990@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>
+ Detlev Casanova <detlev.casanova@collabora.com>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_062624_789115_57D07F7E 
-X-CRM114-Status: GOOD (  16.48  )
+X-CRM114-CacheID: sfid-20261211_062626_494232_AA08BBA8 
+X-CRM114-Status: GOOD (  16.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,8 +77,8 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -93,85 +87,167 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-U2luY2UgdGhlIGRyaXZlciBpcyB1c2VkIGZvciBkZWNvZGluZyBvbiByazM1ODggYW5kIHRoYXQg
-dGhlIFNvQyBoYXMKMiBpZGVudGljYWwgZGVjb2RpbmcgY29yZXMsIGVuYWJsZSBzdXBwb3J0IGZv
-ciBpdC4KCkluc3RlYWQgb2YgZXhwb3NpbmcgMiB2NGwyIGRldmljZXMgdG8gdXNlcnNwYWNlLCB0
-aGUgZHJpdmVyIHdpbGwgb25seQpleHBvc2Ugb25lIGFuZCBoYW5kbGUgdGhlIDIgY29yZXMgdHJh
-bnNwYXJlbnRseS4KClRoZSAyIGNvcmVzIGFyZSBhYmxlIHRvIHdvcmsgaW4gcGFyYWxsZWwsIGJ1
-dCBvbmx5IGNvbnRleHRzIGFyZQpwYXJhbGxlbGl6ZWQ6IDEgc3RyZWFtLCB0aGF0IHVzZXMgMSBj
-b250ZXh0LCB3aWxsIG9ubHkgYmUgYWJsZSB0byB1c2UKMSBjb3JlIGFzIGl0IHVzdWFsbHkgbmVl
-ZHMgcHJldmlvdXMgZnJhbWVzIGFscmVhZHkgZGVjb2RlZCB0byB1c2UgYXMKcmVmZXJlbmNlIGZy
-YW1lcy4KVG8gYXZvaWQgY29tcGxleCBzY2hlZHVsaW5nLCBvbmx5IGRpZmZlcmVudCBzdHJlYW1z
-IGNhbiB1c2UgY29yZXMgYXQgdGhlCnNhbWUgdGltZS4KClRoZSBpbXBsZW1lbnRhdGlvbiBpcyBi
-YXNlZCBvbiBTdmVuIFDDvHNjaGVsJ3MgUkdBIG11bHRpLWNvcmUgc3VwcG9ydFsxXQooYW5kIHRo
-aXMgcGF0Y2ggc2V0IGRlcGVuZHMgb24gaXQpLgpJdCB1c2VzIHRoZSBtYXhpbXVtIHBhcmFsbGVs
-IGpvYnMgaW1wbGVtZW50YXRpb24gaW4gdjRsMi1jb3JlIGFuZCBhbHNvCnVzZXMgdGhlIHNhbWUg
-Y29tcG9uZW50cyBtZWNoYW5pc20gdG8gaGFuZGxlIGNvcmUgcHJvYmluZy4KCkEgZml4IGZvciB0
-aGUgUkNCIChSb3cgYW5kIENvbHMgQnVmZmVyKSBzaXplIGNvbXB1dGF0aW9uIGlzIGFsc28gcHJv
-dmlkZWQKYXMgaXQgd2FzIGNhdXNpbmcgaXNzdWVzIHdpdGggc29tZSBmbHVzdGVyIHRlc3RzLgoK
-VGhlIHY0bDIgY29tbWl0IGlzIG5vdCBzaWduZWQgYXMgaXQgc2hvdWxkIGJlIHBhcnQgb2YgU3Zl
-bidzIHBhdGNoIHNldAp2Mi4KClBlcmZvcm1hbmNlLXdpc2UsIGZsdXN0ZXIgZG9lc24ndCBzZWVt
-IHRvIHJ1biBtdWNoIGZhc3RlciwgYnV0IEkgdGVzdGVkCndpdGggYW4gSEVWQyB0ZXN0IHZpZGVv
-IGZyb20gSmVsbHlmaW4gYW5kIG9ic2VydmVkIHRoYXQgZnJhbWVzIHN0YXJ0CmRyb3BwaW5nIHdp
-dGggNiBjb25jdXJyZW50IGdzdHJlYW1lciBpbnN0YW5jZXMsIGluc3RlYWQgb2YgNCB3aXRob3V0
-Cm11bHRpLWNvcmUgZW5hYmxlZC4KClsxXTogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzIw
-MjYwNjA2LXNwdS1yZ2EzbXVsdGljb3JlLXYxLTAtM2VjMmIxNTY3NWY3QHBlbmd1dHJvbml4LmRl
-LwoKQ2hhbmdlcyBpbiB2MzoKLSBSZWJhc2Ugb24gMDA3NzIyYjgyMTFmN2IzNGZkZjIxYjFlNmE5
-YzMyNDk3NjMzZWEyOQotIFNwbGl0IG11bHRpLWNvcmUvSU9NTVUgY29tbWl0cwotIFJlb3JkZXIg
-UkNCIE5VTEwgcG9pbnRlcnMgY2hlY2sKLSBGaXggY29tbWl0IHR5cG9zCi0gUmVtb3ZlIG1heF9w
-YXJhbGxlbF9qb2JzIGV4cG9ydCBjb21taXQgYW5kIGRlcGVuZCBvbiBSR0EncwogIG11bHRpLWNv
-cmUgc2VyaWVzCi0gVXNlIGRtYSBhcGkgdG8gbWFwIFJDQiBzcmFtIGJ1ZmZlcnMKLSBGaXggSVNf
-RVJSKCkgbWlzbWF0Y2ggb24gZG9tYWluIGZhaWx1cmUKLSBMaW5rIHRvIHYyOiBodHRwczovL3Bh
-dGNoLm1zZ2lkLmxpbmsvMjAyNjA4MTAtcmt2ZGVjLW11bHRpY29yZS12Mi0wLTk4NmY4OWQyMmNk
-Y0Bjb2xsYWJvcmEuY29tCgpDaGFuZ2VzIGluIHYyOgogLSBSZW1vdmUgam9iX2ZpbmlzaC9idWZf
-ZG9uZSBkYW5jZSBhbmQgdXNlIFN2ZW4ncyBtYXggcGFyYWxsZWwKICAgaW1wbGVtZW50YXRpb24g
-aW5zdGVhZC4KIC0gUmV3b3JrIGhpc3RvcnkgdG8gaGF2ZSBhIHdvcmtpbmcgZHJpdmVyIGF0IGVh
-Y2ggY29tbWl0LgogLSBSZW1vdmUgdGhlIDIgY29yZXMgbGltaXRhdGlvbiwgYW55IG51bWJlciBv
-ZiBjb3JlcyBjYW4gYmUgdXNlZCBub3cuCgpTaWduZWQtb2ZmLWJ5OiBEZXRsZXYgQ2FzYW5vdmEg
-PGRldGxldi5jYXNhbm92YUBjb2xsYWJvcmEuY29tPgotLS0KRGV0bGV2IENhc2Fub3ZhICg2KToK
-ICAgICAgbWVkaWE6IHJrdmRlYzogS2VlcCBSQ0IgdG8gdGhlIGNvcnJlY3Qgc2l6ZQogICAgICBt
-ZWRpYTogcmt2ZGVjOiBSZW1vdmUgdW51c2VkIG5lZWRfcmVzZXQKICAgICAgbWVkaWE6IHJrdmRl
-YzogVXNlIHRoZSBETUEgQVBJIHRvIG1hcCBTUkFNIFJDQiBidWZmZXJzCiAgICAgIG1lZGlhOiBy
-a3ZkZWM6IFNwbGl0IGludG8gY29yZSBhbmQgbWFzdGVyIHBsYXRmb3JtIGRyaXZlcnMKICAgICAg
-bWVkaWE6IHJrdmRlYzogVXNlIGEgZ2xvYmFsIElPTU1VIGRvbWFpbiBmb3IgYWxsIGNvcmVzCiAg
-ICAgIG1lZGlhOiBya3ZkZWM6IEFkZCBtdWx0aWNvcmUgc3VwcG9ydAoKIC4uLi9tZWRpYS9wbGF0
-Zm9ybS9yb2NrY2hpcC9ya3ZkZWMvcmt2ZGVjLWgyNjQuYyAgIHwgIDE3ICstCiAuLi4vbWVkaWEv
-cGxhdGZvcm0vcm9ja2NoaXAvcmt2ZGVjL3JrdmRlYy1oZXZjLmMgICB8ICAxNiArLQogLi4uL21l
-ZGlhL3BsYXRmb3JtL3JvY2tjaGlwL3JrdmRlYy9ya3ZkZWMtcmNiLmMgICAgfCAxMDEgKystLQog
-Li4uL21lZGlhL3BsYXRmb3JtL3JvY2tjaGlwL3JrdmRlYy9ya3ZkZWMtcmNiLmggICAgfCAgIDgg
-Ky0KIC4uLi9wbGF0Zm9ybS9yb2NrY2hpcC9ya3ZkZWMvcmt2ZGVjLXZkcHUzODEtaDI2NC5jIHwg
-IDI0ICstCiAuLi4vcGxhdGZvcm0vcm9ja2NoaXAvcmt2ZGVjL3JrdmRlYy12ZHB1MzgxLWhldmMu
-YyB8ICAyNCArLQogLi4uL3BsYXRmb3JtL3JvY2tjaGlwL3JrdmRlYy9ya3ZkZWMtdmRwdTM4My1o
-MjY0LmMgfCAgMjQgKy0KIC4uLi9wbGF0Zm9ybS9yb2NrY2hpcC9ya3ZkZWMvcmt2ZGVjLXZkcHUz
-ODMtaGV2Yy5jIHwgIDI2ICstCiAuLi4vbWVkaWEvcGxhdGZvcm0vcm9ja2NoaXAvcmt2ZGVjL3Jr
-dmRlYy12cDkuYyAgICB8ICAyNyArLQogZHJpdmVycy9tZWRpYS9wbGF0Zm9ybS9yb2NrY2hpcC9y
-a3ZkZWMvcmt2ZGVjLmMgICAgfCA2MTUgKysrKysrKysrKysrKysrLS0tLS0tCiBkcml2ZXJzL21l
-ZGlhL3BsYXRmb3JtL3JvY2tjaGlwL3JrdmRlYy9ya3ZkZWMuaCAgICB8ICAzMSArLQogMTEgZmls
-ZXMgY2hhbmdlZCwgNTk2IGluc2VydGlvbnMoKyksIDMxNyBkZWxldGlvbnMoLSkKLS0tCmJhc2Ut
-Y29tbWl0OiA4ZDdmZTk4ODVjNjJmYzlhOTViZjU1ZDlkYjI0NGQ5NjcyYThhYWRjCmNoYW5nZS1p
-ZDogMjAyNjA0MDgtcmt2ZGVjLW11bHRpY29yZS05ODgzMWRhNTEwNzIKcHJlcmVxdWlzaXRlLWNo
-YW5nZS1pZDogMjAyNjA2MDItc3B1LXJnYTNtdWx0aWNvcmUtYWU4YzhjYWYwMWU5OnYyCnByZXJl
-cXVpc2l0ZS1wYXRjaC1pZDogNTc0OTZkZWY0NmY0YjhiZjEzZDcwYTZmNzNkZDkwMDViNTlkOWVk
-ZQpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGU4OWU4YTg5OTM3M2FhYWE4Y2QxMjQyZDMwZjg2YTk1
-N2I0ZDdlMjcKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiBkMWYyYmZjMmEzY2EzYWVmMTJhOTY3OGZl
-MTViYjkzZjM0NmNhZjk1CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogZjQ2ZmYyNmJiMDBhZmFmNDUx
-MjIyNTZkMzBmNjg0NjQ1ODlkOTk0MwpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGQ1MTYwNzg3MTlk
-N2RiYmRmNjMyY2ZlZWQ3NGU1NjRkOTk3NzczNzQKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiA2YWQ5
-NTUwZjk2YWVlZDg0Mjk3Mzc4MDBlNGFmYzZlMzViZTJjM2VkCnByZXJlcXVpc2l0ZS1wYXRjaC1p
-ZDogNDIyNTJiYTUyZDljNjVlYTAxMWY2OTcxMzk1ZTcwOWNjNGJmZjY4NApwcmVyZXF1aXNpdGUt
-cGF0Y2gtaWQ6IGVlODhjODQ1YzM0OTdlZjk2Yzg4ZmU0OGFhMDg5OWM5MDRlYmJhYjcKcHJlcmVx
-dWlzaXRlLXBhdGNoLWlkOiBjYjZhMTRkMTQ0YzRlZmE3N2FkNjM5NmIwMDVmYTFmOTdkM2E4MzRl
-CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogY2I4ZTAzNTI1YTRmYjc3MTY2ZWJjODZjOTE5MDFhMGI5
-ZTM0NGZmMApwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGQ0MWJiZTQ5NzZjYmY5MDY5Y2UyMDc3Nzc4
-NzI1NmVmNTNmYmJkMTgKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiA3M2I2MGZmMjU1YzAzN2M3ZGMz
-NmZhOWJlYTg1N2M3MjQ3NzE5ZGM1CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogMjgwYzZhM2EwNWE5
-YWYyYzliNDJiZTJlZWQyMjhjMzlkOWZiMjQxNgpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IDM0NTU2
-OTY5YjQ2NWI4ZGYyYjQ0ZWY4MGRiMjgwYTExZjMyZDg5OWQKcHJlcmVxdWlzaXRlLXBhdGNoLWlk
-OiA0ZDI5MDlmYjQzMTdmZjcxOTdmYmJlMjg5NTJhYmMxYjBjNTg4OWVlCnByZXJlcXVpc2l0ZS1w
-YXRjaC1pZDogNmE0MjE4MGNjMjA3YTkyOTI2NWMxNDhmZDc1MTg4NTA5NjdmNWU4NApwcmVyZXF1
-aXNpdGUtcGF0Y2gtaWQ6IDkwOTIyYzhkNzBlZTNmNWQyYjk5MTA5YzI5Njc4ZDYxMjhmZWZhMzkK
-CkJlc3QgcmVnYXJkcywKLS0gIApEZXRsZXYgQ2FzYW5vdmEgPGRldGxldi5jYXNhbm92YUBjb2xs
-YWJvcmEuY29tPgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZy
-YWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
-dXgtcm9ja2NoaXAK
+Currently, if a video changes resolution, the RCB size might be too small
+and the HW could try to write out of the allocated buffer.
+
+To fix that, make sure that the RCB size is validated for each run and
+increase the buffer size when needed.
+
+Fixes: e5640dbb991c ("media: rkvdec: Add RCB and SRAM support")
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    | 28 ++++++++++++++++---
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.h    |  3 ++-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 31 +++++++++++-----------
+ 3 files changed, 42 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
+index 3828e2a5c665..039e575f4fbd 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
+@@ -17,6 +17,8 @@
+ struct rkvdec_rcb_config {
+ 	struct rkvdec_aux_buf *rcb_bufs;
+ 	size_t rcb_count;
++	u32 width;
++	u32 height;
+ };
+ 
+ static size_t rkvdec_rcb_size(const struct rcb_size_info *size_info,
+@@ -40,6 +42,23 @@ int rkvdec_rcb_buf_count(struct rkvdec_ctx *ctx)
+ 	return ctx->rcb_config->rcb_count;
+ }
+ 
++bool rkvdec_rcb_buf_validate_size(struct rkvdec_ctx *ctx)
++{
++	struct rkvdec_rcb_config *cfg = ctx->rcb_config;
++
++	if (!cfg)
++		return false;
++
++	if (cfg->width < ctx->decoded_fmt.fmt.pix_mp.width ||
++	    cfg->height < ctx->decoded_fmt.fmt.pix_mp.height) {
++		dev_dbg(ctx->dev->dev, "RCB size %ux%u -> %ux%u\n", cfg->width, cfg->height,
++			ctx->decoded_fmt.fmt.pix_mp.width, ctx->decoded_fmt.fmt.pix_mp.height);
++		return false;
++	}
++
++	return true;
++}
++
+ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
+ {
+ 	struct rkvdec_dev *dev = ctx->dev;
+@@ -76,15 +95,16 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
+ 	if (cfg->rcb_bufs)
+ 		devm_kfree(dev->dev, cfg->rcb_bufs);
+ 
++	ctx->rcb_config = NULL;
++
+ 	devm_kfree(dev->dev, cfg);
+ }
+ 
+-int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx,
++int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx, u32 width, u32 height,
+ 			const struct rcb_size_info *size_info,
+ 			size_t rcb_count)
+ {
+ 	int ret, i;
+-	u32 width, height;
+ 	struct rkvdec_dev *rkvdec = ctx->dev;
+ 	struct rkvdec_rcb_config *cfg;
+ 
+@@ -105,8 +125,8 @@ int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx,
+ 		goto err_alloc;
+ 	}
+ 
+-	width = ctx->decoded_fmt.fmt.pix_mp.width;
+-	height = ctx->decoded_fmt.fmt.pix_mp.height;
++	cfg->width = width;
++	cfg->height = height;
+ 
+ 	for (i = 0; i < rcb_count; i++) {
+ 		void *cpu = NULL;
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.h b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.h
+index 30e8002555c8..0662a4359bdf 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.h
+@@ -20,10 +20,11 @@ struct rcb_size_info {
+ 	enum rcb_axis axis;
+ };
+ 
+-int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx,
++int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx, u32 width, u32 height,
+ 			const struct rcb_size_info *size_info,
+ 			size_t rcb_count);
+ dma_addr_t rkvdec_rcb_buf_dma_addr(struct rkvdec_ctx *ctx, int id);
+ size_t rkvdec_rcb_buf_size(struct rkvdec_ctx *ctx, int id);
+ int rkvdec_rcb_buf_count(struct rkvdec_ctx *ctx);
++bool rkvdec_rcb_buf_validate_size(struct rkvdec_ctx *ctx);
+ void rkvdec_free_rcb(struct rkvdec_ctx *ctx);
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 5250dd59df2e..5283dee06f43 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -978,8 +978,7 @@ static int rkvdec_start_streaming(struct vb2_queue *q, unsigned int count)
+ {
+ 	struct rkvdec_ctx *ctx = vb2_get_drv_priv(q);
+ 	const struct rkvdec_coded_fmt_desc *desc;
+-	const struct rkvdec_variant *variant = ctx->dev->variant;
+-	int ret;
++	int ret = 0;
+ 
+ 	if (V4L2_TYPE_IS_CAPTURE(q->type))
+ 		return 0;
+@@ -988,20 +987,8 @@ static int rkvdec_start_streaming(struct vb2_queue *q, unsigned int count)
+ 	if (WARN_ON(!desc))
+ 		return -EINVAL;
+ 
+-	ret = rkvdec_allocate_rcb(ctx, variant->rcb_sizes, variant->num_rcb_sizes);
+-	if (ret)
+-		return ret;
+-
+-	if (desc->ops->start) {
++	if (desc->ops->start)
+ 		ret = desc->ops->start(ctx);
+-		if (ret)
+-			goto err_ops_start;
+-	}
+-
+-	return 0;
+-
+-err_ops_start:
+-	rkvdec_free_rcb(ctx);
+ 
+ 	return ret;
+ }
+@@ -1174,6 +1161,20 @@ static void rkvdec_device_run(void *priv)
+ 		return;
+ 	}
+ 
++	if (!rkvdec_rcb_buf_validate_size(ctx)) {
++		rkvdec_free_rcb(ctx);
++
++		ret = rkvdec_allocate_rcb(ctx,
++					  ctx->decoded_fmt.fmt.pix_mp.width,
++					  ctx->decoded_fmt.fmt.pix_mp.height,
++					  ctx->dev->variant->rcb_sizes,
++					  ctx->dev->variant->num_rcb_sizes);
++		if (ret) {
++			rkvdec_job_finish(ctx, VB2_BUF_STATE_ERROR);
++			return;
++		}
++	}
++
+ 	ret = desc->ops->run(ctx);
+ 	if (ret)
+ 		rkvdec_job_finish(ctx, VB2_BUF_STATE_ERROR);
+
+-- 
+2.56.1
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
