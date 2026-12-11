@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6F4606A6A0
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD68606A31A
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:29:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X8/UJ22E;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=el8C4v0V;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypYQMb1m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,59 +14,94 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3nVi/vb/biq8YVZxOo1s+W7un9OKG8eGkh+XlUYVvJo=; b=X8/UJ22E4kwYRnB+mzCZWY/ycL
-	9eWMLMdOPHhfvXyl2D+1P7WqEly4S6pxmMbY0uUA0fqVrQ8fOITd7jBLrLbHwCsu2SVTKy6Tqg1zZ
-	29+eU05pfqFSiJcghBdNs/iIcWLycnRT6tedRNfZnyHJ545vS3x2mXWcXn7LCi7baBIBmqJTnzfOL
-	jhdH4JyF65P3Q3Mh+Sf8mMcGVOmb9J1DSvGY8OxuYCv5ytoJF/tvSpPMJ3XBTLdxBx4857mnMTd1h
-	EGpsqeJKRNegQMs19vF9qbiKto1cFnsyKHPhR6J/K3qOGRWTWaFegmfyYBBNzY2YjFmWc7uUN4Vvz
-	JXxfkyRA==;
+	bh=YEpMojxCMzMAjf/UR/SFLahG0yKzKrHy9jVAXHvJeMY=; b=el8C4v0VQJN5nZv+X+J6IgGnWu
+	2vE20BQ2cfb47RF5nvGJigGtsy6tXaFwa9NmldPSIi3HIFvF6KHMM1b/ajLUnBNKTQSlhlMdm0kqK
+	prj51W5BD2UClHOvvU3+dj0vAbYMDh/K8G6vWVxjDt7kTE83P/axfYsj561c3PZKVNyTiV8kJSlVS
+	9JfHdKmuHOS0xASkUsh01xsiPXNWxIS1cHaMZjPj8Nl2qOAdoMYrnWtiL20n4o5VoWfNxt5RVnOnJ
+	umEWj3meR3BDMFq49BKU+S0jwSxiIKe9zONavVO66Go71lW6D2foTMqoVGYirlWoqiHVc0RoVCBo9
+	xwuTgSUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3UZ-00000001KDG-2fdd;
-	Fri, 11 Dec 2026 16:29:07 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xc4Qj-00000001TGw-2Q6Q;
+	Fri, 11 Dec 2026 17:29:13 +0000
+Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3UY-00000001KC2-0LQm;
-	Fri, 11 Dec 2026 16:29:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D0EA643901;
-	Fri, 11 Dec 2026 16:29:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBA71F0156E;
-	Fri, 11 Dec 2026 16:29:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006545;
-	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gbiKt4ffsAjt1wqXYkrAPasWQmHFTHwe0rrn+qPUJtyS4hvwzYmYBcXPmEXNB8wmr
-	 HE7VNcdGF8dBtJR2ofKlmKiSBwKrW7yDpWumuDyRSJjQvbkq2ICA24mWN+pLHPL757
-	 0w6LzkLRylhXEsBFPsVh2TM8NzTI/YGdqJiVj/PjrYzbs2Ybqpm6c47iYda3TgW4pR
-	 TS3BInEXAvBgs8lYUYvJ6R83AT1XMM7tgsSa3G+2YrBnATf1+KbzTI9ICLGSpEaBZc
-	 5+fegNegYF24La0cfc94HvKV6eS2F0903Tola6QGQ5252jHjbcec9YPLmwmcy4ZpjU
-	 CAbEJWFuusYTQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
+	id 1xc4Qg-00000001TFu-1iWw
+	for linux-rockchip@lists.infradead.org;
+	Fri, 11 Dec 2026 17:29:12 +0000
+Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-1b546061d58so2597539c88.1
+        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 09:29:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797010149; x=1797614949; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xNOEraC+3xkSL8XQtP7316J/FHQomDxSN4JBCdLuGMM=;
+        b=ypYQMb1mFWCtJKAZ8b55R8clTdXhGgDY4vavOsnnRZsJRmXnrFhnCdTKdh6ptz7zKa
+         Ty144SqMGPs4toVdCZd7XSSWpl8ewkuQRPmH+JsND+B/QbLBaphzq4Yb2C1sRukgwhHV
+         O9VwHMwIK0NpMQLXvmveRo7yFi7OmpNJPucbdJ+gu9BY/5AjqeO+9nfl8qpWQ6dMPxtt
+         oRqUicPE3nNWblA5YAkIvylJu6sdicyHmCyv6Q6wtv0C996rRnOKVfb/UY8B8yDrGR37
+         W+VUx589Zi9J64Gb5lKxpvRcN+2MtyqHgXN2nIvqLlbSKmKQbrLwjJwUluKH97sM/ns+
+         k3Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797010149; x=1797614949;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xNOEraC+3xkSL8XQtP7316J/FHQomDxSN4JBCdLuGMM=;
+        b=he0dxBnISMZgvik7sJ161wJ4qhgK3ZxpwRiDHxxkGvdwMcQljeERVkx1hmcwBGxgq1
+         i2NJ73gpxv9Dt7QkJi1JfdHWt+0oQE7nZDSTJTrmycnG7wEWVW4wfUYljqQzfrpvcVIz
+         uIXeYMeIh7XZ7gYeCh6fXjODuxU7Myxvzt1Kb26ghHWsR3xOudlByCHhhNuEg0q4uf22
+         OibdELsSc4lkzeaFCe+hRu6LaSSbzwZwlDDF7z/+IO6PdItpDBNCrKJcyq83RddXyGrD
+         xc0X9oiRx9mhh5mVsX3pKhlK6dm0AvayL7/868sJ7vmaBOBQibfBd8aPWXNriy/8jW79
+         N75Q==
+X-Forwarded-Encrypted: i=1; AL+hErHtU1wH22rkdvlVrR2femjB2o165ndoBfaUywFoptICUlfLkNBiyRFCIwG88VDM/1/IJRIMgfKqBk18oTTV1Q==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+PgQJ3ybw4ejEHQ8OrYCef38sPcAdQl5eMTivEH9qxO3E5Gxn1
+	B7Zm9FS9qkVaR/e8SE211EkGqT8bJgSyfsv9FWx0lhW99vEDL1d92dfY
+X-Gm-Gg: AZFdTZe71feMVCPjeipXpFso/7R1BE/Ec/z8T3abHFSpXImNs0poOy4NXJdBpMudDIe
+	kY2b9I+NuYwHSHrxW5rJ1lv+TVvfsbQIqmPffQPrmixEppCecMHcL++UWPXCZGeQvBp3l4eeB8J
+	VUndAl0Cs9F1+TXbVpyTJNnesl3sLTGGPrF3OplnBHEvc2rBkAULFLXMxg2jCH00tfDQyq5eL67
+	SHDAZbzM4J7Gb7/0RsK6KK3wqe1HOv6t9wvCiTgA1xfM4rzBTdGAhiBCZ4NZhMug0uUHm8X0kO6
+	JhShvwSEBaBHc7Qv5ADHujKMPF62zwiNX1MRaVDBrjHHW2W74AyxH1lNp9SCMdCdNO6ycZCBfvM
+	auWJPGqL+VlD1dmaipejp5SodWxMFtGTr2Hxgdb2WRTZUOKSIoYYm50Uql25iqR7LAQUrpzeumh
+	is4syDVWkzsPLDW9B70C4px27hz+k3r7C9ZuDqRbRV8JJ/QOlyk4lWjy29wK9wy0U8kHOso/ELg
+	RV4eOPWifHGaB9r/GLL/Jr8yvd/NE22U3edglXn5+7w7K9kwvXKp8TLZXp6itx95/x9nlaVS6Sb
+	Irv3urUyWm9mpucf+Ub+Q+4Q4d1SinT0td4IifBeH051Sc1DNV3kV61U+kdBCW+g+bWhdaoBqzO
+	s
+X-Received: by 2002:a05:7022:6ba8:b0:1b2:6cba:7f48 with SMTP id a92af1059eb24-1b614f1b96amr4428770c88.31.1797010148900;
+        Fri, 11 Dec 2026 09:29:08 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef63dsm7970631c88.3.2026.12.11.09.29.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:29:08 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Simon Xue <xxm@rock-chips.com>,
-	Peter Geis <pgwipeout@gmail.com>,
-	Marc Zyngier <maz@kernel.org>,
-	linux-pci@vger.kernel.org,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Alex Bee <knaerzche@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 09/12] PCI: rockchip-dwc: Tear down INTx handler and IRQ domain on host init failure
-Date: Fri, 11 Dec 2026 16:26:18 +0000
-Message-ID: <20261211162734.32596-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/7] media: rkvdec: vdpu381: refuse HEVC jobs without RPS sets
+Date: Fri, 11 Dec 2026 17:28:37 +0000
+Message-ID: <20261211172839.1695733-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <114caf6a80ded7185458027c729bbb4b4a4ba17b.1795217229.git.daniel@makrotopia.org>
+References: <cover.1795217229.git.daniel@makrotopia.org> <114caf6a80ded7185458027c729bbb4b4a4ba17b.1795217229.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_092910_447802_FBD9E0A3 
+X-CRM114-Status: GOOD (  13.84  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,48 +114,72 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If dw_pcie_host_init() fails in rockchip_pcie_configure_rc(), the
-chained INTx handler and rockchip->irq_domain remain registered after
-probe fails and devres frees rockchip, allowing a subsequent interrupt
-to use freed memory.
+Hi Daniel,
 
-Clear the chained handler, wait for any in-flight hardirq handler with
-synchronize_rcu(), clear the handler data, and remove
-rockchip->irq_domain on the dw_pcie_host_init() error path.
+I ran the series on an RK3588 laptop (YourLand CodeBook, VDPU381) with
+FFmpeg's v4l2request hwaccel: Jonas's PR #20847 plus a patch of mine
+that sets the EXT_SPS RPS controls [1]. Kernel 7.4-rc6, with the rkvdec
+directory from media-committers next (fe39b5f05004) built as a module.
+Fluster, one stream at a time:
 
-Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
-Closes: https://sashiko.dev/#/bug/linux-ad1fc26b-fb91-4418-9180-13dbf99b5cd9
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 4 ++++
- 1 file changed, 4 insertions(+)
+                        JCT-VC-HEVC_V1   JVT-AVC_V1
+  next                  142/147          130/135
+  next + this series    134/147          130/135
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index a1b0d8b9c34f..2ae9e24cea01 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -821,6 +821,10 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
- 	ret = dw_pcie_host_init(pp);
- 	if (ret) {
- 		dev_err(dev, "failed to initialize host\n");
-+		irq_set_chained_handler(irq, NULL);
-+		synchronize_rcu();
-+		irq_set_handler_data(irq, NULL);
-+		irq_domain_remove(rockchip->irq_domain);
- 		return ret;
- 	}
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+DELTAQP_A_BRCM_4 now passes (the 6/7 case, as you saw on the RK3568),
+but nine streams that passed before now fail: ipcm_A_NEC_3 to
+ipcm_E_NEC_2, IPRED_A_docomo_2, IPRED_B_Nokia_3, IPRED_C_Mitsubishi_3
+and MAXBINS_A_TI_5.
 
+They all have one short term set with no pictures in it
+(num_short_term_ref_pic_sets = 1, num_negative_pics = num_positive_pics
+= 0). FFmpeg sets EXT_SPS_ST_RPS to that one set, but that equals the
+control's initial value (one zeroed element), so cluster_changed() sees
+no change, rkvdec_s_ctrl() isn't called, has_sps_st_rps stays false,
+run.ext_sps_st_rps stays NULL, and the job is refused. With
+ipcm_A_NEC_3, FFmpeg sends the control and the kernel logs "Long and
+short term RPS not set" for the frame. Before the series these streams
+decoded correctly, presumably because an empty set needs nothing
+programmed.
+
+So the driver can't tell a control set to its default from one never
+set: has_changed only sees a difference from the current value. The
+VDPU383 back end already refuses on the same flag, so by reading the
+code this should already happen on RK3576 (not tested, I have none).
+
+That would explain your 146/147 on the ROCK 5B: with GStreamer 1.28.9
+(v4l2slh265dec) all nine pass here too, with and without the series,
+and so does DELTAQP_A_BRCM_4 even without it. So GStreamer's empty set
+differs somewhere from the all-zero one FFmpeg sends; I haven't looked
+at which field.
+
+Series-wide, the rest works here:
+
+- Without the RPS controls (the FFmpeg PR alone), the HEVC suite is at
+  3/147: the other jobs are refused, and there is no "Frame processing
+  timed out!". On plain 7.4-rc6, that run stopped at DBLK_E_VIXS_2 with
+  that timeout, both times I did it.
+
+- RPS_A_docomo_5, one process per run, frames differing from the
+  software decoder, with / without / with / with the controls:
+  0, 40, 32, 0 of 44 on next; 0, 44 (refused), 0, 0 with the series.
+  So a decode without the controls no longer breaks the next one.
+
+I'll send a Tested-by once those nine streams pass again, and I'm happy
+to test a v3.
+
+[1] https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20847#issuecomment-106727
+
+Thanks,
+Weihong
 
 _______________________________________________
 Linux-rockchip mailing list
