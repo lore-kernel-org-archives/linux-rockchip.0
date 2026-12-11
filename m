@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61265606A327
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C111E606A334
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ENdbJ4LR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=CRRER59T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XBaLHQOH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8YMdux
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,51 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=25tM4j1G1Yvs4oLv2r+1hiHNSZXsKM4gu7gjnczT9QM=; b=ENdbJ4LRl+LR00HCHfzSuvq7dV
-	Dm04m48EuO2XhvFrCY8cOuy6uNLQSxABpSzA/8Cf/4l31tDoDh2UvE8baFd/EYaxZO/Xe6+JD/5KJ
-	Yfr42u4/TqOAI4cyb0BGbTWWgcCE6UYM6uXvTxPvotJdfpPak9aq5+Eb4ooxKuiDEmPK1S+6ynRHG
-	HwEDxX/uncfxYmKvhIb3VI00sB9SXO+10SwBHMPOFEglojk8/RVEHHXBjv4M+WXsHTdTIQZMam4h4
-	EOi1C/0c7yBIDVKwfnHPcjggw18WtRZbJf9IZxTE9yv9AzUcOp9DGZfGou67Inysw/EoGYpA83qGR
-	i08/ZD9g==;
+	bh=CH+d1X+yj7EVWHPl7YnVkUR20VDEvEhMWAR07UsEiu0=; b=XBaLHQOHoD678G4LXodGPSCdAP
+	ikGA+mSn9JZJgcYxjWfUOh2zrf1SAa8fcDwtsn1lbmZn3avsvkpRNex+3sTXzrRg/psCMPMxw4vUe
+	ATAY25liuQQW03X8GaXXO7oEXQluyGCg0i9XEO2VawHtiTK+VZ+91ZyqQtzPOg1539xPUkPhkEaut
+	Pugp6HHCSlpibmoXQ+UmU4IogSvF8L7TrKxyjHT3nM9D6Afqhl07S9Y/7VdSkx8LSC2FfZdFYQRNq
+	qt8gGJkKHTvstVMqxPozrzxe0pnrVFzBK255gxVghoSaUkY3tCEC2Mc8V1esov7l7EwajaxFm8M7x
+	6cpS/VrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0U0-00000000mXV-3gEd;
-	Fri, 11 Dec 2026 13:16:20 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xc101-00000000qet-1ATK;
+	Fri, 11 Dec 2026 13:49:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0Ty-00000000mWz-0KR6
-	for linux-rockchip@lists.infradead.org;
-	Fri, 11 Dec 2026 13:16:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=t/GrU9puP/9a5sF07WkP5ZVTJViyogwQ5JawxSAhmWU=; b=CRRER59T5onTraG1P19CHBLBSp
-	eqYUH80zHNniyCJxsIfNAYcMGj4Pe+OVmWUIY2XHuAHtHdQCu2480vj4MBNRdvTDriGm0oVp0pqe3
-	IXwPoBCg0+C/zzC6X0QGosEzkbUBVx9DDtowq0FeMj6V/CRYY7aTGUTP2rtcSU5EmXuRW84QkEInO
-	BEjw0umrwf7tl9AgYdPmhZN9QA4YjihfEIpqivpxhklEmz0DyYxDYhA9anNM85bnxS6BbXlOSgoGP
-	cBBy3XX8JCBLCJDoMDaTO6HjkD03gyh/pBetLHnP30/i5KDkiUwJIYTRO+OOElnQW+DREgCxmCJbV
-	Cb8H0dLA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: "Sally A.haj" <sallysocial-int@yahoo.com>,
- Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, Pavel Skripkin <paskripkin@gmail.com>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Fri, 11 Dec 2026 14:16:08 +0100
-Message-ID: <iZCzGkjaSiudy7SiA4MsyQ@sntech.de>
-In-Reply-To: <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
- <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
+	id 1xc0zz-00000000qdX-0mfA;
+	Fri, 11 Dec 2026 13:49:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C8D041986;
+	Fri, 11 Dec 2026 13:49:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55B41F00A11;
+	Fri, 11 Dec 2026 13:49:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996962;
+	bh=ZHSN49P1Rdae+DBOUIz49n+naWNDVW5u0CokN7c4FSk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Sq8YMduxII2/eC0QPkd8lOT7oQgDhWkwwTahPPxC06HFfzyjlyGiJl4Lkb6hiBOrH
+	 JIQ5Aiubh4+VJH3pMp3eRSRvyjpKkBNhIsycXoshAhydHlo62OBJNvNHYh/pgnPqiB
+	 YiulRs7Sw2OcASjy2XPGkWzpk/KINjF1/gUuBR5K44wLExQPHXukpAeYPKPxSO86TP
+	 wN6HOCk7vSx0SXiYy4R6qNHw1GPqSdmOyvXjeM2qsAMWADAiawE4iwAbwVGZYFhcix
+	 Yf/NhSl+5mC8rnrQqXSn5xal+nxFRhS5/+fTGW7un6cMqD2dlqZXaw8EBkABzlDbx3
+	 LZfBdwMfxVwnQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	kernel@pengutronix.de,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Cunhao Lu <1579567540@qq.com>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
+Date: Fri, 11 Dec 2026 13:47:44 +0000
+Message-ID: <20261211134857.3855305-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211134857.3855305-1-lee@kernel.org>
+References: <20261211134857.3855305-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_051618_146375_154F96E5 
-X-CRM114-Status: GOOD (  15.41  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,59 +72,100 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGV5IFRvcnN0ZW4sCgpBbSBGcmVpdGFnLCAxMS4gRGV6ZW1iZXIgMjAyNiwgMTM6MjE6MjQgTWl0
-dGVsZXVyb3DDpGlzY2hlIE5vcm1hbHplaXQgc2NocmllYiBUaG9yc3RlbiBMZWVtaHVpczoKPiBP
-biAxMi8xMS8yNiAwNzoyMSwgU2FsbHkgQS5oYWogd3JvdGU6Cj4gPiAKPiA+IEFmdGVyIHVwZ3Jh
-ZGluZyBmcm9tIExpbnV4IDcuMy41IHRvIDcuMy42IG9uIGEgUGluZTY0IFBpbmVib29rIFBybwo+
-ID4gKFJLMzM5OSArIFJLODA4IFBNSUMpLCBgcG93ZXJvZmZgIG5vIGxvbmdlciBwb3dlcnMgdGhl
-IGhhcmR3YXJlIG9mZgo+ID4gY29tcGxldGVseS4KPiA+IAo+ID4gU3ltcHRvbXM6Cj4gPiAtIFVz
-ZXJzcGFjZSBzaHV0ZG93biAoc3lzdGVtZCkgY29tcGxldGVzIGNsZWFubHkgaW4gfjQgc2Vjb25k
-cyBhbmQgdGhlCj4gPiAgIGRpc3BsYXkgdHVybnMgb2ZmLgo+ID4gLSBIb3dldmVyLCB0aGUgYm9h
-cmQgcmVtYWlucyBwYXJ0aWFsbHkgcG93ZXJlZDogZmFpbnQgZWxlY3RyaWNhbC9jb2lsCj4gPiAg
-IG5vaXNlIGlzIGF1ZGlibGUgZnJvbSB0aGUgdW5kZXJzaWRlIG9mIHRoZSBsYXB0b3AsIGFuZCBs
-ZWF2aW5nIHRoZQo+ID4gICBsYXB0b3AgcG93ZXJlZCBvZmYgZm9yIDItMyBkYXlzIGRyYWlucyB0
-aGUgYmF0dGVyeSB0byAwJSAob2JzZXJ2ZWQKPiA+ICAgdHdpY2U6IDMzJSAtPiAwJSBvdmVyIDcy
-aCwgYW5kIDIyJSAtPiAwJSBvdmVyIDY0aCkuCj4gPiAtIEJvb3RpbmcgYmFjayBpbnRvIDcuMy41
-IGFuZCBydW5uaW5nIGBwb3dlcm9mZmAgcG93ZXJzIHRoZSBsYXB0b3Agb2ZmCj4gPiAgIGNvbXBs
-ZXRlbHkgKGNvbXBsZXRlbHkgc2lsZW50KS4KPiA+IAo+ID4gSGFyZHdhcmUgJiBlbnZpcm9ubWVu
-dDoKPiA+IC0gRGV2aWNlOiBQaW5lNjQgUGluZWJvb2sgUHJvIChyazMzOTktcGluZWJvb2stcHJv
-LmR0YikKPiA+IC0gUE1JQzogUm9ja2NoaXAgUks4MDggb24gaTJjMCAoaTJjQGZmM2MwMDAwL3Bt
-aWNAMWIsIHN5c3RlbS1wb3dlci0KPiA+IGNvbnRyb2xsZXIpCj4gPiAtIFN0b3JhZ2U6IE5WTWUg
-U1NEIChCSVdJTiBDRTQzMFQ1RDEwMC01MTJHIG9uIFJLMzM5OSBQQ0llKQo+ID4gLSBCb290OiBV
-RUZJICsgR1JVQiAoRGViaWFuIGZvcmt5L3NpZCBhcm02NCkKPiA+IC0gTGFzdCBrbm93biBnb29k
-OiA3LjMuNSAoRGViaWFuIGxpbnV4LWltYWdlLTcuMy41K2RlYjE0LWFybTY0IDcuMy41LTEpCj4g
-PiAtIEZpcnN0IGtub3duIGJhZDogNy4zLjYgKERlYmlhbiBsaW51eC1pbWFnZS03LjMuNitkZWIx
-NC1hcm02NCA3LjMuNi0xKQo+ID4gCj4gPiBTdXNwZWN0ZWQgY29tbWl0Ogo+ID4gQmV0d2VlbiA3
-LjMuNSBhbmQgNy4zLjYsIHRoZSBvbmx5IHJrOHh4IC8gcmszMzk5IHBvd2Vyb2ZmIGNoYW5nZSBp
-czoKPiA+ICAgMTI4MTE1YjUyMGM2ICgibWZkOiByazh4eDogUmVnaXN0ZXIgcG93ZXJvZmYgaGFu
-ZGxlciBpbiBhdG9taWMKPiA+IHBoYXNlIikKPiA+ICAgKGJhY2twb3J0ZWQgdG8gNy4zLjYgYXMg
-NzI1YjRiYTZlNTkyKQo+IAo+IE5vdCBteSBhcmVhIG9mIGV4cGVydGlzZSwgYnV0IEZXSVc6IFBh
-dmVsIChub3cgQ0NlZCkgc3VibWl0dGVkIGEgZml4IGZvcgo+IDEyODExNWI1MjBjNiwgYnV0IHRo
-YXQgd2FzIG5vdCBhcHBsaWVkIHlldCBhbnl3aGVyZSBhZmFpY3MgLS0gYW5kIEknbQo+IHdvbmRl
-cmluZyBpZiBpdCBtaWdodCBiZSByZWxhdGVkLgo+IAo+IFtQQVRDSF0gbWZkL3JrOHh4OiBmaXgg
-c2xlZXAgZHVyaW5nIFJDVSByZWFkIHNpZGUgY3JpdGljYWwgc2VjdGlvbgo+IGh0dHBzOi8vbG9y
-ZS5rZXJuZWwub3JnL2FsbC8yMDI2MTAyOTE5MjIyMy40NjIzNjctMS1wYXNrcmlwa2luQGdtYWls
-LmNvbS8KCnRoZSB3aG9sZSByazh4eCBwb3dlcm9mZiB0aGluZyBpcyBhIG5ldmVyZW5kaW5nIHNh
-Z2EgOy0pIC4KCkFuZCB3ZSdyZSBzb3J0LW9mZiBnb2luZyBiZXR3ZWVuIGJhZDEgYW5kIGJhZDIg
-LgpFaXRoZXIgU1BJIGhvbGxlcmluZyBhYm91dCAgdGhlIHNsZWVwLCBkZXZpY2VzIG5vdCBwb3dl
-cmluZyBvZmYgaW4gdGhlCnByZXBhcmUtc3RhZ2UgLSBhbmQgc2VlbWluZ2x5IG5vdyBkZXZpY2Vz
-IGNhdXNpbmcgaXNzdWVzIGluIHRoZSBjb3JyZWN0CnNodXRkb3duIHN0YWdlIDotUyAuCgpBZnRl
-ciB3YWl0aW5nIGZvciAyIHllYXJzIGZvciBzb21lb25lIHRvIHR1cm4gdXAsIEkgYml0IHRoZSBi
-dWxsZXQgYW5kCmRpZCBmaXggdGhlIHVuZGVybHlpbmcgU1BJIGlzc3VlIGluIHRpbWUgZm9yIDcu
-NSBbMF0gdGhvdWdoIGF0IGxlYXN0LgoKClNvIGF0IGxlYXN0IHRoZSB3aG9sZSBzbGVlcCB0b3Bp
-YyBzaG91bGQgZ28gYXdheS4KQnV0IGl0IHNlZW1zIHdlIGhhdmUgYW5vdGhlciBpc3N1ZSBub3cu
-CgpIZWlrbwoKWzBdIGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8yMDI2MTExOTEzNTgwOC4y
-Mzc3ODQ5LTEtaGVpa29Ac250ZWNoLmRlLwoKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9j
-a2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+On bus-off in hardirq context, rkcanfd_chip_stop() calls the
+asynchronous cancel_delayed_work() on priv->timestamp.  If
+rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
+subsequent bus-off recovery calls rkcanfd_timestamp_init() which runs
+INIT_DELAYED_WORK() on the active delayed work, corrupting the timer
+wheel.
+
+Initialise priv->timestamp once during probe via a new
+rkcanfd_timestamp_setup() helper, and stop any pending work
+synchronously at the start of rkcanfd_timestamp_init().
+
+Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
+Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/net/can/rockchip/rockchip_canfd-core.c      | 2 ++
+ drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 8 +++++++-
+ drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+index 37c1c22c40c9..3d9ef1bc0aa5 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-core.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+@@ -929,6 +929,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
+ 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
+ 	}
+ 
++	rkcanfd_timestamp_setup(priv);
++
+ 	err = can_rx_offload_add_manual(ndev, &priv->offload,
+ 					RKCANFD_NAPI_WEIGHT);
+ 	if (err)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+index 72774cd2f94b..85562fa8f097 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
+ 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+ }
+ 
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
++{
++	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
++}
++
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ {
+ 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
+@@ -46,6 +51,8 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	u64 work_delay_ns;
+ 	u64 max_cycles;
+ 
++	rkcanfd_timestamp_stop_sync(priv);
++
+ 	/* At the standard clock rate of 300Mhz on the rk3658, the 32
+ 	 * bit timer overflows every 14s. This means that we have to
+ 	 * poll it quite often to avoid missing a wrap around.
+@@ -73,7 +80,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	max_cycles = min(max_cycles, cc->mask);
+ 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
+ 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
+-	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+ 
+ 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
+ 		   priv->can.clock.freq / MEGA,
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
+index 95bea9bfd8a2..dabd0ca9e692 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.h
++++ b/drivers/net/can/rockchip/rockchip_canfd.h
+@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
+ 
+ void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp);
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
