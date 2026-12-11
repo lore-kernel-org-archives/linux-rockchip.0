@@ -2,70 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37EB7606A31A
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 21:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327E2606A31A
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 22:23:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z0AR5u3K;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nJ2SEwty
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HMJYHIa4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o8Dx03x+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=drcHSbGuscTg7MLV98wK9CZUaL8El+XW8xqvt6TNZTs=; b=z0AR5u3KCWCAGPgTBlws+4b7NE
-	9jbywmsb1GJ5MKlYFFXaK0H2/3jLR2QI7vX9uFclnsziFRV0OvvgtNQVjdmmZLzHGWnj90rpYO2Kj
-	XxuaA+gTRxLx/XR9p57cZpNFsJliy7zuJ4+JeiNNmOv789yX2tjZF1FdfNsJpKD8lScpgumiB8lS/
-	jbWtXfuNxaYuMp/FcMkh0YWFYWB/d/8r/Gk+w2qKxbTpegheWa4+aArmpV4r/AOIfJhJ8knik2r/i
-	EvWlpDu7JL01A6PAITeRr3xshT1gdn+qVXLeNIzaOMei+Y8cKqhkxgQ64209kJGOSSPf/y9jiN4Me
-	F8wXY31w==;
+	bh=r+oNdcy7RyNNMvCbe6wtH+K7t8VsbYEe5sYPr/NH908=; b=HMJYHIa4Es8KfkjpF3t9wU4il8
+	KhgrlV9WwbON4DYDaIbmPrNMUeuySMVgMChcMf0c58naArIeeF47HoUJO4c6jR3KXr9YGAOsG6E4f
+	sXQs3fz3f3sBMkSZse9d2L/Ma3uyQtTqWje7MpeKHNQiUV0qptjCng0wsJspBeIzpLwtdbghFnqWD
+	Zb8bUu3rlZnYPbG9dUC9xHhX70Yf6Y7OfggS7a7YnY6axUif6CKvZujqWkxtx/Qe7u3IlCs47P0Hs
+	LqS3Dx+6Vm64XVrB5UJvXMHGfAP1t/il2iMYCx6QKP2bW+HdX7Y+UlqOUOgji+XiI4W9ZANR+PaPI
+	XxplkEVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc809-00000001zzs-3hnh;
-	Fri, 11 Dec 2026 21:18:01 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xc911-000000024cW-35B8;
+	Fri, 11 Dec 2026 22:22:59 +0000
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc807-00000001zzR-1aOT
+	id 1xc90z-000000024bp-0EHn
 	for linux-rockchip@lists.infradead.org;
-	Fri, 11 Dec 2026 21:18:00 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797023877;
-	bh=Qn73xdo9Uki6zyRLx/8vQ54nuVUtT7LrfNGsw3/o/vs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=nJ2SEwtyDOo8+7PEDY7MazUMcVhytmDDGI8KrH7axrIx2u+uA5JxNEaOiN/nCjQ7d
-	 l0jufPFOSv8TxI04MIowz6KvlEbd9rdForFDQpBHhX2280XaPQqGxyOUxEYP0ctX9C
-	 Co4WGhtiXWjndX4KTsUhK1HnN8eUEmL5jlpvm5yr1rjvCnrCDeNVG6jeZlNbdjiI/4
-	 TxgcqPqiaKOtOWXVm4c+XRY7uEUhvKCNBrneipRe/ODs0h3yr9CF/US8+vf2URk9gg
-	 mVBcnV+L4LAEN8vo4zljylf+kVBSFLmyXM4TkmyPX3thtW30OybjQgygBjJHZKs0tY
-	 dfG3vV8wwQZLw==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E2BB917E02F2;
-	Fri, 11 Dec 2026 22:17:56 +0100 (CET)
-Message-ID: <11ef0bb2-f12b-438a-b612-f8198267f795@collabora.com>
-Date: Fri, 11 Dec 2026 23:17:56 +0200
+	Fri, 11 Dec 2026 22:22:58 +0000
+Received: by mail-pg1-x530.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so599455a12.1
+        for <linux-rockchip@lists.infradead.org>; Fri, 11 Dec 2026 14:22:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797027776; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f1jfD8MYB5Tm4gr4GTTi9xg1bgvmSobTSXuMwPce4emkXybDA+W7VQ/IVf09MURXUv
+         1SlapiSwyK5jSi00sn7oGOCoUXgT5dhKqjFJFe7VJzUpI3wkJEXQy06+5cKWk8uh+m6c
+         7friSLaGxgzng+PcDRQK8yBDlgXFBYgL9KXtkp1odNKBqmbwUImmloBoI+EFf2RmY6KY
+         TCR4v2rRLuwsl0vI8sBC9LLX71potfXQDY82ziKqYSXr4cDyrBqeUj9/sH0FqPtzmD+H
+         0ixRm4uN+MJfEjsha8D4DADnM7kaI0vf1xYV5HOkoKg/bjbxqAosJF3/0rNbfUDtsTnj
+         RmMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hScgltg0nQADAAwoqkOTqCHXHCO/aPya7c+9tj+D4LQ=;
+        fh=V7ONIGCFGBO6csWMDhHxO8zTkal4Eu2++m/5l4td7jo=;
+        b=rruJ/aqRnZ8SAdk66WJXuVq6bhOEmf4RoG9p+rasfediyLLAu5Ism5aVPUNryB0xm1
+         VeJX1dppr3cr0O03gNyx+5rxIPzlJ4fB/ijUQNWLi7uX4QH3ZzCgLg5uBYySUZ7UHU1h
+         66+XTYXkI3ylEDgAlrWNCcb9Ldac9HdRdp245FsrGmolc9qAA+kMvxzcoxFi+7VV4OM7
+         ySkvoBNy7tLtPbIpIBsRa8qaw+yMmu9aJnGXjxf/dBEGOtkR2XuGeqr0EVlP6+JHUHZ0
+         HwgwoGwZa2+eirX1nmWkyBFVpKHdiwp2zBDSWfPyNwmgSNR6pf+s6e7HwYVaysCD5paW
+         fKiQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797027776; x=1797632576; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hScgltg0nQADAAwoqkOTqCHXHCO/aPya7c+9tj+D4LQ=;
+        b=o8Dx03x+dftWIwnWkhDFtaKF2t7W8O4zPfD/0EtIR11XijlzUxPT/S4KjTnRUULfSd
+         F/34FYVddBN/EPQrVC2Inus6+asHYiq2o8L5O+l5S3WI2srLXS60dmOohAO/i5SHlx9r
+         J6i51KP0ABzcgbQ6Eezux+4IoICAlEj+fjHtWk1jfB1dzoraZvNBGxLXEsnqhaE1ef58
+         OFvVtSw85Rl0F/rtCfeFyJgSnEtf7TElO6z/h5MvK6Iiqoswmgsnj0RnJWvLaGTyTphy
+         tAxkJ1TZ4KrRBkAAJO25qBdyW7xvKU3AkvqNwm6AI47SS3wAczH/nFZ1oIUBzwopwdP7
+         SyQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027776; x=1797632576;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hScgltg0nQADAAwoqkOTqCHXHCO/aPya7c+9tj+D4LQ=;
+        b=HRFjdUL2lUsbUHcg5ynNxIUMLnaWoAlMb1jZ24D9v/e7TFNG8faM55EAwtcHvbHWl7
+         KjmtBiwToxcKh2Er5gvlbdzGSQn/GkOd7H2UNdMP7uGW1N7QF6KwP1Ekgtqd9UgsHCvk
+         uzvyBBwuTthoziuoa071qeo9h40vxQQGZkcWkTVaHL1g2LnL/K6/G2cfZppeK6EQETy/
+         h9RFnntPYBqTVxupRbnCWjF8Wz8E73TjSqMJJuqOFykBI+FDGRBVHOg4rSqxDwrdFayK
+         lzaiPeeF7K/I9KRCcgHMYi8RcA447W9Zq1BMBTcYG2dEnZL9wTg8l0oNOCV2hks+2noe
+         voYA==
+X-Forwarded-Encrypted: i=1; AL+hErGzCa/+71l7gdGyWgW5ZG5mNURLmViQnDE/3mvlUJcsA3hKI2zaWxzUJ73K/4D4nxRAoeeRmqyR1D6WBLD/yw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHZxJwPsEgZh+13BngZ/eaepbUiNrsyblhOwxp8snIL7nTnDzTh
+	vZDj4iSnAA/B/8/Y4nPnqbQ4g3rtesj/L4gWztwFPawWJSrC55b7+KJp0AKYXKiH4FXm0fU6qko
+	sP8fjZzTbCQNyVWVJueJwvw9Sr88jOCs=
+X-Gm-Gg: AZFdTZcyldSHVZiibTNiOwfcDS6TFHZo9gL+bLhK7+2do6oyJG0BO0cKBI6PLn6xQCo
+	fbP19Po3qLokbSAyNt5euRg4dOT516YHWOHwIxQJdnCS9kJUuJV9KImtynnBP9+RIU/Ji9KmcL2
+	2mvdi8n7gAyeE4Zjb4wGsFTNFNb1zTUI+fncXOgYuKiGmm37TbEgYjk0V5UR5DDfUCa4b+alk3r
+	eGYUvXDYnALsmUOIcDpuFpFqiSAJEDCwcTEtrI+IsD/5KyDUfGsoWn/4YB61/xERKfqST5+Pt8M
+	+4hvxSdsqDNAP7btjNfFT5uoRzl4tu5896D22rLBR6+rRZJowMbsHaq3WS3U5u1pYt9qTs2czi+
+	g3lxZKQPXElPmvmvhP+VMDVQWI/LTI4hvKJIjtGQqxhhV09XkB7ERM7FB5iqj+MMTBN8pIg02Nb
+	YdlrvLC57txsCpc2kvmWe23FNjQemEQTAaatejlHqBP0kkLhWhhptb7LdkVe5CRGJBK5POmvAa1
+	ygdfw==
+X-Received: by 2002:a17:90b:3f4c:b0:3ad:7f4d:2839 with SMTP id
+ 98e67ed59e1d1-3b8dd73a424mr164626a91.14.1797027775806; Fri, 11 Dec 2026
+ 14:22:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: rockchip-devel 7.4-rc4: no HDMI signal on an LG TV, fbdev client
- involved
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-rockchip@lists.infradead.org
-References: <5029d8bc-1ed6-47e8-9f1c-45c33ea2e93e@collabora.com>
- <20261204163221.20977-1-pavone.lawyer@gmail.com>
- <94a6ec0c-8f5c-487e-b03c-c24ccb45c2c2@collabora.com>
- <20261208085508.56715-1-pavone.lawyer@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261208085508.56715-1-pavone.lawyer@gmail.com>
+References: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com> <b58743ea-b48e-455b-9768-9d6b2cd883e3@slotpi18m62>
+In-Reply-To: <b58743ea-b48e-455b-9768-9d6b2cd883e3@slotpi18m62>
+From: Joachim Eastwood <joachim.eastwood@gmail.com>
+Date: Fri, 11 Dec 2026 23:22:44 +0100
+X-Gm-Features: Aa3M54rgomeliz9KN1OJAOwHd4Li5mDQxfXmqd9ICoNlbyGfBeQOG5_v4PgtR28
+Message-ID: <CAPSPb=u4nsfMSKJPg6MFRotQ_nbye50iw5b9K4LeAfHRmufx4w@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] arm64: dts: rockchip: fix hdmi on rk3588-h96-max-v58
+To: Viktor Oreshkin <imselfish@stek29.rocks>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alexey Charkov <alchark@gmail.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_131759_605282_7C3EAFAC 
-X-CRM114-Status: GOOD (  16.29  )
+X-CRM114-CacheID: sfid-20261211_142257_088843_2081A453 
+X-CRM114-Status: UNSURE (   9.92  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,77 +122,38 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Francesco,
+Hi Viktor,
 
-On 12/8/26 10:55 AM, Francesco Saverio Pavone wrote:
-> Hi Cristian,
-> 
-> On 2026-12-04 23:58, Cristian Ciocaltea wrote:
->> Regardless, I made several improvements to the code and it's worth giving a
->> new test run to the updated branch.
-> 
-> Done on f462b36a0418 (7.4.0-rc2), set up like run 2 of last time:
-> fbdev client on, sway started by greetd, drm.debug=0x4 on the command
-> line, cable not touched. The desktop is on the screen. This is one
-> boot; the old branch failed three boots out of three this way.
-> 
->     0.385  fbdev client, FRL 10x4, 10 bpc
->     0.390  LTS:1, then LTS:2 "set rate=10x4 maxffe=3"
->     0.480  "FRL LTS:P training succeeded"
->    15.465  drm_mode_addfb2, "Trying RGB output format with 8 bpc",
->            rk_hdptx_phy_configure TMDS rate=497750000 bpc=8
->    15.467  "Disabling FRL"
->    15.493  "FRL LTS:P link disabled"
->    15.501  TMDS 497750000, 8 bpc
->    15.510  scrambler enabled, "PHY lane locked"
-> 
-> None of the -22 lines and no runtime PM underflow. The old log also
-> had "Resetting CRTC to restore SCDC status" at 10.90 and 15.28; this
-> one has none, so no training is running when sway's first commit
-> arrives. From one boot I cannot say whether the race is closed or just
-> not hit any more here.
+On Fri, 11 Dec 2026 at 11:52, Viktor Oreshkin <imselfish@stek29.rocks> wrote:
+>
+> Tested v4 on my H96 Max V58, on top of v7.3.8 (Armbian edge), in
+> place of my pull-up change.
+>
+> So SCL had only your pull_none override, and SDA stays at the SoC default.
+> Removing the Schmitt trigger on SCL alone was enough for my board.
+>
+> On my 4K monitor, EDID reads reliably, including across hotplug, and
+> both 3840x2160@60 and 2560x1440@144 work. HDMI audio (patch 2) still
+> works fine in both modes.
 
-That's good news.
+Excellent
 
-> 
-> I have not redone the replug steps from a multi-user.target boot.
-> 
->> I also picked a few audio-related fixes from the ML, though the symptoms
->> they were meant to address are not quite similar.
-> 
-> The Oops is still there, at 7.80 s, NULL pointer at 0x60:
-> 
->   pc : mutex_lock+0xc/0x60
->   lr : snd_soc_dapm_add_routes+0x2c/0x8c
->   Call trace:
->    mutex_lock+0xc/0x60 (P)
->    hdmi_dai_probe+0xa8/0x1d8
->    snd_soc_pcm_dai_probe+0x68/0xe4
->    snd_soc_bind_card+0x4b0/0x86c
->    call_soc_bind_card+0x68/0xe0
->    snd_soc_register_card+0xd0/0x100
->    devm_snd_soc_register_card+0x18/0x24
->    simple_parse_of.constprop.0+0x308/0x408 [snd_soc_simple_card]
->    simple_probe+0x60/0x78 [snd_soc_simple_card]
+> So, for both patches:
+>
+> Tested-by: Viktor Oreshkin <imselfish@stek29.rocks>
 
-I'm still unable to reproduce, but I investigated further and found no
-indication that it might be DRM or hdmi-codec related.
+Thanks a lot for testing.
 
-This seems indeed to be related to commit d00ba321499c ("ASoC: soc-core: reset
-rtd->num_components after allocation"), which fixes a recent ASoC regression
-that is compiler dependent, i.e. it affects kernels built with gcc 15+ or clang
-19+.
-
-I've been using gcc 14, which would explain why I'm not seeing this.
-
-Cristian
+best regards,
+Joachim Eastwood
 
 _______________________________________________
 Linux-rockchip mailing list
