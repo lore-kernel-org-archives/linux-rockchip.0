@@ -2,88 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87BD606A31D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9514606A699
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 13:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j28kRmtz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFrE9IeM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YvUr4hjD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=aDT8ECBL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fgremw8dMlvgaGnych4myAm+pyC/y1wCO4meqj0AVsQ=; b=j28kRmtza0rXWpV5cuf1tXloxQ
-	MNR6XYtUeGgo56VP+KJ5LFDkvj7ik1feFkXolRCmFhuti1f4Ja9vGiJ0SCMQUx7vhBHj+f0igwg/2
-	sG9iWsKXSYLhRS03vA3pH1a/YL5fFyDiqAo2F2i6X1il0pvfiHYY+weVV+iFcb/FTqw1DYrzdUb2r
-	wRjMuHRlmFIEFTNKDkVIooiKu3ax3pgViK5XZXfxKNsV9+/IxPtg4o+1MM+csV69DYShTIkrS51X6
-	VLHEnlWiLH2xfjEXgmgbIW+dwpmmVnCl6NHH//OIlyUzw7I4WuAcTTozlwDLJwb3ZENS26CxdTzl7
-	DpQLRyNA==;
+	bh=3wp8fBijQrDCqdquRKNcZy21Vl5dTYkQuDvDUOO+V/w=; b=YvUr4hjDS6F1qSF/28WtInZfBO
+	4i/lipEKL3IiC5GkE6ImuTIH6r3hDT2i5XlgL1t6qgp51nZHYLDDKP5zPxQzKkEst+NqlSE34nlEC
+	x3bBRYep8JYIQBduGfltEKdJyAVaVH+kTk9nV2g+Is/lV8xk0L6MJCO150IzkeUtzU4WsFzSoTsae
+	l4ls8MUIc2WjBfeYv47JlWLvx56qqw7szuKfrPO6op1U7mJnfSPYy5/p1w1UMwuZkG8yArkDWa7/b
+	Q4oKQzOLFuZxGJ81sSwTi3JHhXQXGFTibKbEAscdQVebwUYjPJNjQaQHq0sEhEDshyHHudpifCWss
+	Y3QBaMpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0zi-00000000qYc-3ZXU;
-	Fri, 11 Dec 2026 13:49:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc13C-00000000rRQ-2H82;
+	Fri, 11 Dec 2026 13:52:47 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0zh-00000000qYL-2sDA;
-	Fri, 11 Dec 2026 13:49:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1600342D9D;
-	Fri, 11 Dec 2026 13:49:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEE211F0092B;
-	Fri, 11 Dec 2026 13:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996945;
-	bh=j2Hrg0HAUa659awyY26bVWkYsL8rIvgWfwFzH7gQwT8=;
-	h=From:To:Cc:Subject:Date;
-	b=OFrE9IeMNf3atfhvQqWCR8TvNZOdk6fkttUK/z+i4ivuwGHcJxKBWkwVimxIH7H3H
-	 Xjsu0GwESQCOo8VDDOcJDUdxtKQifzZ9XZhJb6uahSISi7jm2d1oD5LEOx6pmtZNZ5
-	 yUN2SfsaJEH/xiQ+G3rkTmiRTa8VX0ZCPXOpulYuTwkLdzfCWjZk03SNRanVyJ7kTg
-	 SpT1DAFZuqLJHwtEvdb6NrDCh+MsNRGTcX8vjM9tz8Jxm+lhJW96VB+aR/Bzh0wnxU
-	 BGHKe8Odqpk6HlcOVXHfhunt6PiyUS77Z8X0EH3QtYBM/zgm1wmrp90zPDtNObveRy
-	 KG9I7qCBIuLXQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
-	Akshay Bhat <akshay.bhat@timesys.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
-	Christer Beskow <chbe@kvaser.com>,
-	Cunhao Lu <1579567540@qq.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Henning Colliander <henning.colliander@evidente.se>,
-	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
-	Jimmy Assarsson <extja@kvaser.com>,
-	Johan Hovold <johan@kernel.org>,
-	kernel@pengutronix.de,
-	Kvaser AB <support@kvaser.com>,
-	Laurence Culhane <loz@holmes.demon.co.uk>,
-	linux-can@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
-	Max Staudt <max@enpas.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Pavel Skripkin <paskripkin@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Wolfgang Grandegger <wg@grandegger.com>
-Subject: [PATCH 00/10] can: Fix lifecycle, bounds, and locking issues
-Date: Fri, 11 Dec 2026 13:47:43 +0000
-Message-ID: <20261211134857.3855305-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	id 1xc133-00000000rJb-0Cvx;
+	Fri, 11 Dec 2026 13:52:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796997149;
+	bh=G+xfVRE1nRUFQklEC91ULVNvTNwTTzrix/Kk4EUloUk=;
+	h=From:Subject:Date:To:Cc:From;
+	b=aDT8ECBLB/1DZXv7jmMhhKzVucfRm262dTPfb77rfCDwt359BWn2ZWxUmHGnGEZfl
+	 QORdEZU/8fqGZt6MyBHkYsGsmH2cFyqeC8LGzHqy6InP06l8DldD8eyjm6K0SA/xIO
+	 iZC23B8ftCszVxzWgB1j5pFnQN7yvym7sLKWqgXTcLxenrrkrVFzgKluIP1ZzjlVra
+	 E1J38eeIBZZieWWlYi2nVMDYsJz5Tm1OiXx8GniFFjfEI1UsldqpQkCnrwVjG9QhTy
+	 qprjQNPHEfbfAF+7bMpuxCoPya92/dBOF2Ud854LBXI7PV89nU46U5g0Ket4WJKCSv
+	 dqe9FdIiOm3+Q==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A002617E0564;
+	Fri, 11 Dec 2026 14:52:27 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v6 0/8] v4l2: Add tracing for stateless codecs
+Date: Fri, 11 Dec 2026 08:52:20 -0500
+Message-Id: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23RwU7DMAwG4FepciYocdKk7Yn3QBycxGFBWwtpF
+ 4GmvTvphhhiPVqyP1u/T2ymnGhmQ3NimUqa0zTWwjw0zO9wfCWeQq0ZCDDCiI4XvQeOIfC4ZPT
+ EkbwhG41A41mdes8U0+dFfH651vPRvZFfVmbt2KV5mfLXZWWBte9Hl+JOL8AF721rKEQL6OWTn
+ /Z7dFPGRz8d2LqhqF9DSmjvDVUNGWRwulMWKGwZ+q9h7w1dDdBSddr2QkDcMtqbARtJlbYaGqn
+ tDBqjWvxvnK9xZfo41j8s1wxvbxiajZhCGuPEsR4VPaFT0A/FrCk7nIlX9pCWoRHCWgDXgZTRO
+ qVjiCCdJIO9V6B7a5QihL7ecP4G9ItGshMCAAA=
+X-Change-ID: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>, 
+ Tomasz Figa <tfiga@chromium.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_055233_280641_4A459595 
+X-CRM114-Status: GOOD (  20.58  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,78 +89,185 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+Hi !
 
-This series fixes ten lifecycle, bounds-checking, error-unwind, and
-locking bugs across the CAN core and drivers.
+This patchset aims to improve codec event tracing in v4l2.
 
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
-Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
-Cc: Akshay Bhat <akshay.bhat@timesys.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
-Cc: Christer Beskow <chbe@kvaser.com>
-Cc: Cunhao Lu <1579567540@qq.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Henning Colliander <henning.colliander@evidente.se>
-Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
-Cc: Jimmy Assarsson <extja@kvaser.com>
-Cc: Johan Hovold <johan@kernel.org>
-Cc: kernel@pengutronix.de
-Cc: Kvaser AB <support@kvaser.com>
-Cc: Laurence Culhane <loz@holmes.demon.co.uk>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-can@vger.kernel.org
+The traces added in visl by Daniel Almeida are moved to the global trace
+events.
+They are adapted to trace each field separately and not just the
+whole struct so that userspace can filter on different fields and
+libraries like libtracefs and libtraceevent can be used to list the
+fields instead of parsing the trace printk's.
+
+The trace event templates are also reworked to avoid long lines, but
+quoted string splits are kept as they don't cut words.
+
+A client_id field is also added to each trace event, helping userspace
+track different decoding sessions (contexts). It matches the
+v4l2-client-id value exposed in the fdinfo of the corresponding file
+descriptor.
+
+This series is based on the v4l2 fdinfo series [2], which provides the
+client_id.
+
+Also for better tracking, stream on and stream off events are added as
+well as HW run and HW done events to track decoder core usage.
+
+The main focus is to be able to generate perfetto traces to show VPU usage,
+a perfetto producer using this can be found at [1].
+Other controls can be traced later as well, this patch set only focuses on
+mem2mem type drivers.
+
+checkpatch.pl --strict reports alignment issues in the trace headers,
+they are intentional. No other warnings should be reported.
+
+[1]:
+https://gitlab.collabora.com/detlev/v4l2-perfetto.git
+[2]:
+https://lore.kernel.org/all/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com/
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+Changes in v6:
+- Move TRACE_SYSTEM outside of the include guard in v4l2_controls.h
+- Fix the HEVC SPS flags in visl.rst
+- Keep the v4l2_controls print formats parsable by libtraceevent:
+- Add the HEVC ext SPS short/long term RPS pointers to union v4l2_ctrl_ptr
+- Trace all elements of the HEVC slice params and AV1 tile group entry
+  dynamic array controls
+- Trace controls before copying them back to userspace, so that a
+  new_to_user() failure doesn't skip tracing applied values
+- visl: Drop the control lookups only used by the removed traces
+- Emit stream on/off events from vb2 when queues actually start or stop
+  streaming, instead of in the STREAMON/STREAMOFF ioctls, to cover file
+  close and read()/write() and avoid duplicate or unpaired events
+- Link to v5: https://patch.msgid.link/20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com
+
+Changes in v5:
+- Base the series on the v4l2 fdinfo series [2]
+- Drop "media: Add tgid and fd fields in v4l2_fh struct"
+- Replace tgid/fd with the v4l2_fh client_id in all trace events, matching
+  v4l2-client-id in fdinfo
+- Rename the v4l2_fh_class event class to v4l2_client_class
+- Trace all controls of a cluster, not only the master
+- Only trace active H.264 reference list entries (by slice type), valid
+  H.264 DPB entries and active HEVC DPB entries
+- Add the entry index to the HEVC DPB entry trace
+- Add missing AV1 frame fields (frame_type, interpolation_filter, tx_mode,
+  global_motion, segmentation feature_data)
+- Add missing HEVC decode params num_delta_pocs_of_ref_rps_idx field
+- Fix missing flags, field types and print formats in control traces
+- hantro: Use the cycle count from the fdinfo metrics series instead of
+  reading it in the driver
+- hantro: Trace hw_done on VP9 prepare errors to keep run/done paired
+- Document that hw_cycles is 0 when the driver cannot provide it
+- Document client_id in visl.rst
+- Reword commit messages and fix typos
+- Link to v4: https://patch.msgid.link/20261127-v4l2-add-ftrace-v4-0-24138479002f@collabora.com
+
+Changes in v4:
+- Update visl doc with new trace names
+- hantro: Move hw_cycles in vpu to avoid ctx race in irq with watchdog
+- hantro: trace run before starting watchdog and done after canceling watchdog
+- Trace controls from p_new instead of p_cur
+- Trace controls if there was no errors
+- Add missing EXT_SPS_LT and EXT_SPS_ST tracing
+- Allow fd to be 0
+- Also report queue type in run trace
+- Move v4l2_ctrl_vp9_frame tracepoint symbol to the VP9 code block
+- Use s32 instead of u32 for file descriptors
+- Fix a HEVC flag print in trace
+- Link to v3: https://patch.msgid.link/20261125-v4l2-add-ftrace-v3-0-1d1db48372ed@collabora.com
+
+Changes in v3:
+- Rebased on master
+- Fixed sps_st field size in traces
+- Fixed checkpatch issues (except parenthesis alignment in trace headers)
+- Link to v2: https://patch.msgid.link/20260610-v4l2-add-ftrace-v2-0-9756edf72ac1@collabora.com
+
+Changes in v2:
+- Don't modify the printk format
+- Trace all fields of the structs instead of the whole struct as a buffer
+- Remove fdinfo patches (they will come in another patch set)
+- Fix long lines
+- Rename v4l2_requests.h trace header to v4l2_controls.h
+- Add basic documentation
+
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+To: Masami Hiramatsu <mhiramat@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Heiko Stuebner <heiko@sntech.de>
+To: Tomasz Figa <tfiga@chromium.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: kernel@collabora.com
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
 Cc: linux-rockchip@lists.infradead.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
-Cc: Max Staudt <max@enpas.org>
-Cc: Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: Pavel Skripkin <paskripkin@gmail.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Sebastian Haas <haas@ems-wuensche.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
+Cc: linux-arm-kernel@lists.infradead.org
 
-Lee Jones (10):
-  can: rockchip_canfd: Initialise timestamp delayed work once in probe
-  can: can327: Validate DLC and skip payload copy on RTR frames
-  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
-    hi3110_do_set_mode()
-  can: f81604: Anchor TX URBs to urbs_anchor
-  can: f81604: Cancel clear_reg_work on f81604_start() failure
-  can: f81604: Cancel clear_reg_work after unregistering URBs on close
-  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
-  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
-  can: ems_usb: Prevent double-free of RX DMA buffers in
-    unlink_all_urbs()
-  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
+---
+Detlev Casanova (8):
+      media: Move visl traces to v4l2-core
+      media: Map each struct field to its own trace field
+      media: Add client id to the v4l2_controls trace fields
+      media: Add missing types to v4l2_ctrl_ptr
+      media: v4l2-ctrls: Trace stateless controls when they are set
+      media: Trace stream on/off when vb2 queues start and stop streaming
+      media: Add HW run/done trace events
+      media: hantro: Add v4l2_hw run/done traces
 
- drivers/net/can/can327.c                      | 17 +++++++++----
- .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 17 ++++++++++---
- .../net/can/rockchip/rockchip_canfd-core.c    |  2 ++
- .../can/rockchip/rockchip_canfd-timestamp.c   |  8 ++++++-
- drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
- drivers/net/can/spi/hi311x.c                  |  7 +++---
- drivers/net/can/usb/ems_usb.c                 | 14 +++++++----
- drivers/net/can/usb/f81604.c                  |  5 +++-
- drivers/net/can/usb/ucan.c                    | 24 +++++++++++++++++--
- 9 files changed, 75 insertions(+), 20 deletions(-)
+ Documentation/admin-guide/media/visl.rst           |   30 +-
+ drivers/media/common/videobuf2/videobuf2-core.c    |    4 +
+ drivers/media/common/videobuf2/videobuf2-v4l2.c    |   24 +
+ drivers/media/platform/verisilicon/hantro_drv.c    |    8 +
+ .../media/platform/verisilicon/hantro_g2_vp9_dec.c |    4 +
+ drivers/media/test-drivers/visl/Makefile           |    2 +-
+ drivers/media/test-drivers/visl/visl-dec.c         |   96 -
+ drivers/media/test-drivers/visl/visl-dec.h         |   17 -
+ drivers/media/test-drivers/visl/visl-trace-av1.h   |  314 ---
+ drivers/media/test-drivers/visl/visl-trace-fwht.h  |   66 -
+ drivers/media/test-drivers/visl/visl-trace-h264.h  |  349 ---
+ drivers/media/test-drivers/visl/visl-trace-hevc.h  |  464 ----
+ drivers/media/test-drivers/visl/visl-trace-mpeg2.h |   99 -
+ .../media/test-drivers/visl/visl-trace-points.c    |   11 -
+ drivers/media/test-drivers/visl/visl-trace-vp8.h   |  156 --
+ drivers/media/test-drivers/visl/visl-trace-vp9.h   |  292 ---
+ drivers/media/v4l2-core/v4l2-ctrls-api.c           |   15 +
+ drivers/media/v4l2-core/v4l2-ctrls-core.c          |  151 ++
+ drivers/media/v4l2-core/v4l2-trace.c               |   53 +
+ include/media/v4l2-ctrls.h                         |   23 +
+ include/media/videobuf2-core.h                     |    7 +
+ include/trace/events/v4l2.h                        |   86 +
+ include/trace/events/v4l2_controls.h               | 2691 ++++++++++++++++++++
+ 23 files changed, 3086 insertions(+), 1876 deletions(-)
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+prerequisite-change-id: 20260610-v4l2-add-fdinfo-a790fceab329:v6
+prerequisite-patch-id: 67cc947b66df690df25d2d46632f221c26c5cbc7
+prerequisite-patch-id: 936e19d965caf476d82f90b230f9a7be5a7056bf
+prerequisite-patch-id: 087431e5b4edafc657446a5104c99eccc2641e94
+prerequisite-patch-id: 15fe104c6da3e977496e8c160d033f92bc44a8f1
+prerequisite-patch-id: 4e26c408287d32dff9a88d3d1a8ad77143949c9a
+prerequisite-patch-id: b04912566b050f39e0e08ca643726a502839ca9d
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
 
 
 _______________________________________________
