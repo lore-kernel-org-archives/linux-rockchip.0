@@ -2,74 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683DE606A31A
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 14:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0171F606A32F
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 14:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E7C1pHDq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=R1n8UBAw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Aup1U3Al;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GNG4L9/Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:To:Cc:
+	Subject:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2XF1t9Am75kA9OtKjosDLOAiUeroBIFDw9VMqRGN3lI=; b=E7C1pHDqCLYb45s8hpV5cvv857
-	Z3Vba4S7JO0CgSaHQ7TaqBXGC5Jii3MYRE+uYIcMVsnD3t1qb1Z1uqwHgWcUA9UZXY55ufk4CzKUx
-	QSb5Ytr0A8XuzL8SAvN1xujN+/39l3Nf0tGOs18b9ENKwj1B2IDLHBxMuVmoBKgKHE8nr1hrdDoj9
-	2zM/Ep7SW2V8OrnAfU5lS47c7MP/fkD2QM7bOi6OfA+6EKYvJpEr3KA5TCkW4Gb2ZO+SpvQPNpo4d
-	T3IxSW83aPpUhKIGThg53v9wTHJD9iuRMi6zKjlfpNuovvOX+E6xDRwJAMzWBVFCZeoAukIlReP8Q
-	hpW0wRLA==;
+	bh=IgpuVX9hj/zy60uigNBPp7OqWbHmESylbdtg0/1WMaM=; b=Aup1U3Al+t+ReLv4oC0vqD0972
+	5xuQdXlc7T6KtCmBdlhRmi1RKO+w9rNhc+z6w4cNGljOWPEj9zOlp6kIBVVRAO4sre9Ia4MrS1VYy
+	fD3mZRnL4+s4m7qjWCMJdwH4PqAgoQ1mYmtHdy/54JTjSqSZfDqlUasliYkYoj1f/x8L02YrjzXVq
+	Auv45ckuBNaJQt8xPs+AJIU3cLosWfh0iJIA27RtQrQXqsDOAq3/f4JFSN4/XI3049921U6yo7J3a
+	bqAXVWdILeK7TOgW7RkBEqfco44GcOa0IuR/zZcrOQlk1ieFaU/fx199W8dxmeiyVXQ1DuBsTSYB4
+	ErM27bBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1a6-00000000xAK-2AQp;
-	Fri, 11 Dec 2026 14:26:42 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xc1ef-00000000yQr-1gqy;
+	Fri, 11 Dec 2026 14:31:25 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1Zy-00000000wyo-3m8l;
-	Fri, 11 Dec 2026 14:26:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796999192;
-	bh=ipXvc/rIe9VQhCuMSjQuK7cgI/Q/Q7yuxrXl4G1Gj6w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=R1n8UBAwzodBuK/aWQ37DoUkCjjKD477hZPIaPbb1etbTSnMuWvAuqMPdvinw8q1X
-	 XIWqwg+53D9TldCsAmaDEbVLqGWXyyy7RetQ1YAmQPoeDOQ4F9WVJzhZ5taOgWjaKj
-	 vqz/lj3vkGjxRT5vjRDyCayG6hwwOyaKWleB2qX+lh6Qe7XGgf+aC8q+vb3/CoDzN4
-	 Ac8z0Xs/rb+zcgwqR8Phfem93eTP6X7zvlCWnoHmnL4XVbngo/Wwu3ip5FUsr0Ybxd
-	 9P7q8zPBuTWTOn3SWAA1pFgY3zLL01cepQXH4tP8iRh/9acGdpm3/jmserMdMDxQbr
-	 o4RAJGmaKxLKg==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 15AAD17E0E71;
-	Fri, 11 Dec 2026 15:26:30 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 09:26:10 -0500
-Subject: [PATCH v3 5/6] media: rkvdec: Use a global IOMMU domain for all
- cores
+	id 1xc1ec-00000000yPi-1ret
+	for linux-rockchip@lists.infradead.org;
+	Fri, 11 Dec 2026 14:31:24 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B53014E4196D;
+	Fri, 11 Dec 2026 14:31:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7BCAE60223;
+	Fri, 11 Dec 2026 14:31:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 27F0411ED0B09;
+	Fri, 11 Dec 2026 15:30:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796999471; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=PM4iIP08VPPuc4BcHXInofd3DuSJ2QL//fcS3u5gD5E=;
+	b=GNG4L9/Y71tB9KI74EzZJS5K1QE1d5aN5AGDvqsHjRdBsJpitcxBEU7rM6lvDa4aG1Unj8
+	1CqgdLZxYEy0Yez+ynHeGbCKLlIJ+t+JstuezOchltczQcIDObZDOmgV991GbpTLtMzova
+	zXrBULrxEHYX5QFwsYFH5xYY14TdjT1N7RY2SZNCn39DuECUWZU/8pFHMUaN0td+IkuvSZ
+	oyZzHkx++aun+bEOfmEbME4jeRPePrinteIuTpG+svzPjAjA/Zv93sI5iTod1nq/sslXoT
+	jbldR2lfJrWupid20jzlY+wtPI8oyo5i2aPoLZSljYhLGnmrhrUGJtJabtHgRQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Message-Id: <20261211-rkvdec-multicore-v3-5-4046795546a1@collabora.com>
-References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
-In-Reply-To: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>
-Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>, 
- kernel@collabora.com, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- Lukas Splavec <lukas.splavec@puresig.cz>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
+Mime-Version: 1.0
+Date: Fri, 11 Dec 2026 15:30:56 +0100
+Message-Id: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+Subject: Re: [PATCH v11 68/74] drm/connector: Remove
+ drmm_connector_hdmi_ini2()
+Cc: <kernel@collabora.com>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-sunxi@lists.linux.dev>, <linux-rockchip@lists.infradead.org>,
+ <linux-fbdev@vger.kernel.org>, "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Dave
+ Stevenson" <dave.stevenson@raspberrypi.com>, "Dmitry Baryshkov"
+ <lumag@kernel.org>, "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
+ <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Chen-Yu Tsai" <wens@kernel.org>,
+ "Samuel Holland" <samuel@sholland.org>, =?utf-8?q?Ma=C3=ADra_Canal?=
+ <mcanal@igalia.com>, "Raspberry Pi Kernel Maintenance"
+ <kernel-list@raspberrypi.com>, "Raphael Gallais-Pou"
+ <rgallaispou@gmail.com>, "Sandy Huang" <hjc@rock-chips.com>,
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Andy Yan"
+ <andy.yan@rock-chips.com>, "Algea Cao" <algea.cao@rock-chips.com>, "Daniel
+ Stone" <daniels@collabora.com>, "Liu Ying" <victor.liu@nxp.com>, "Phong LE"
+ <ple@baylibre.com>, "Helge Deller" <deller@gmx.de>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
+ <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+In-Reply-To: <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_062635_149935_1B87217C 
-X-CRM114-Status: GOOD (  22.83  )
+X-CRM114-CacheID: sfid-20261211_063122_618567_C2B969D6 
+X-CRM114-Status: UNSURE (   7.88  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,165 +97,37 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rockchip SoCs like the RK3588 have multiple independent decoder cores,
-each with its own IOMMU. To be able to run a job on any core without
-having to remap everything, buffers must be mapped in each core's IOMMU.
+Hello Cristian,
 
-To do that, we use rockchip iommu domain's iommu devices list.
-With that, one IOMMU domain can be mapped on multiple devices, meaning
-that each call to iommu_map() will flush the new mapping on all devices
-in the list.
-The IOMMU domain that will have all devices in its list is the first
-core's default domain.
+On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
+> All callers have been converted to the new drmm_connector_hdmi_init()
+> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
+> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
+>
+> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
+> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-Another domain cannot be used because VB2 allocates buffers through the
-DMA engine, which uses iommu_get_dma_domain() to find the domain to map
-buffers through.
+Any news about removing the old drmm_connector_hdmi_ini2()?
 
-The IOMMU restore function can still work as before, but needs to be more
-explicit in what domain to attach the device to.
-That is because detaching the empty domain will reattach the core's default
-domain, which is wrong (except for the first "main" core).
+As of current drm-misc-next it is used only by tests, so I guess the test
+need to be converted to the new _init() API first. After all, testing a
+function that is unused outside of testing is pretty useless, isn't it? :)
 
-The RCB temporary buffers are allocated in a dedicated SRAM, and each
-core has its own SRAM, so the mapping for each core's SRAM is added in the
-global domain.
+So I was wondering whether you have a specific series to do that.
 
-Everything else is mapped through the first core's default domain, making
-the driver write the mappings on all IOMMU cores.
+Luca
 
-As only one core can be bound for now, this is a no-op: the global domain
-is the main core's default domain.
-
-Tested-by: Lukas Splavec <lukas.splavec@puresig.cz>
-Tested-by: Arun Iyengar <aiyengar1990@gmail.com>
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
----
- .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    |  9 ++++-----
- drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 22 +++++++++++++++++++++-
- drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  1 +
- 3 files changed, 26 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-index f428c4aafe7f..54f888403c8a 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-@@ -11,7 +11,6 @@
- 
- #include <linux/dma-mapping.h>
- #include <linux/genalloc.h>
--#include <linux/iommu.h>
- #include <linux/sizes.h>
- #include <linux/types.h>
- 
-@@ -76,7 +75,7 @@ void rkvdec_free_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core)
- 
- 		switch (cfg->rcb_bufs[i].type) {
- 		case RKVDEC_ALLOC_SRAM:
--			dma_unmap_resource(core->dev, cfg->rcb_bufs[i].dma,
-+			dma_unmap_resource(rkvdec->main_core->dev, cfg->rcb_bufs[i].dma,
- 					   rcb_size, DMA_BIDIRECTIONAL, 0);
- 			gen_pool_free(core->sram_pool,
- 				      (unsigned long)cfg->rcb_bufs[i].cpu,
-@@ -135,7 +134,7 @@ int rkvdec_allocate_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core,
- 
- 		/* Try allocating an SRAM buffer */
- 		if (core->sram_pool) {
--			if (iommu_get_domain_for_dev(core->dev))
-+			if (rkvdec->iommu_global_domain)
- 				rcb_size = ALIGN(rcb_size, SZ_4K);
- 
- 			cpu = gen_pool_dma_zalloc_align(core->sram_pool,
-@@ -148,9 +147,9 @@ int rkvdec_allocate_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core,
- 		if (cpu) {
- 			phys_addr_t phys_addr = dma;
- 
--			dma = dma_map_resource(core->dev, phys_addr, rcb_size,
-+			dma = dma_map_resource(rkvdec->main_core->dev, phys_addr, rcb_size,
- 					       DMA_BIDIRECTIONAL, 0);
--			if (dma_mapping_error(core->dev, dma)) {
-+			if (dma_mapping_error(rkvdec->main_core->dev, dma)) {
- 				gen_pool_free(core->sram_pool,
- 					      (unsigned long)cpu,
- 					      rcb_size);
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index b1383fa601f2..200016e5ddaf 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1424,6 +1424,7 @@ static void rkvdec_v4l2_cleanup(struct rkvdec_dev *rkvdec)
- 
- static void rkvdec_iommu_restore(struct rkvdec_core *core)
- {
-+	int ret;
- 	if (core->empty_domain) {
- 		/*
- 		 * To rewrite mapping into the attached IOMMU core, attach a new empty domain that
-@@ -1432,8 +1433,14 @@ static void rkvdec_iommu_restore(struct rkvdec_core *core)
- 		 * This is safely done in this interrupt handler to make sure no memory get mapped
- 		 * through the IOMMU while the empty domain is attached.
- 		 */
--		iommu_attach_device(core->empty_domain, core->dev);
-+		iommu_detach_device(core->curr_ctx->dev->iommu_global_domain, core->dev);
-+		ret = iommu_attach_device(core->empty_domain, core->dev);
-+		if (ret)
-+			dev_warn(core->dev, "Cannot attach empty domain: %d\n", ret);
- 		iommu_detach_device(core->empty_domain, core->dev);
-+		ret = iommu_attach_device(core->curr_ctx->dev->iommu_global_domain, core->dev);
-+		if (ret)
-+			dev_warn(core->dev, "Cannot attach global domain: %d\n", ret);
- 	}
- }
- 
-@@ -1724,6 +1731,8 @@ static int rkvdec_core_bind(struct device *dev, struct device *master, void *dat
- 	struct platform_device *pdev = to_platform_device(dev);
- 	struct rkvdec_core *core = platform_get_drvdata(pdev);
- 	struct rkvdec_dev *rkvdec = data;
-+	struct iommu_domain *domain;
-+	int ret;
- 
- 	if (rkvdec->main_core)
- 		return dev_err_probe(dev, -EBUSY,
-@@ -1731,6 +1740,17 @@ static int rkvdec_core_bind(struct device *dev, struct device *master, void *dat
- 
- 	rkvdec->main_core = core;
- 
-+	domain = iommu_get_domain_for_dev(dev);
-+	if (domain) {
-+		if (!rkvdec->iommu_global_domain) {
-+			rkvdec->iommu_global_domain = domain;
-+		} else {
-+			ret = iommu_attach_device(rkvdec->iommu_global_domain, dev);
-+			if (ret)
-+				dev_warn(dev, "cannot attach global domain\n");
-+		}
-+	}
-+
- 	dev_info(dev, "Registered core\n");
- 
- 	return 0;
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-index 36eadcfcabdb..baed67cd5be1 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-@@ -147,6 +147,7 @@ struct rkvdec_dev {
- 	struct mutex vdev_lock; /* serializes ioctls */
- 	const struct rkvdec_variant *variant;
- 	struct rkvdec_core *main_core;
-+	struct iommu_domain *iommu_global_domain;
- };
- 
- struct rkvdec_ctx {
-
--- 
-2.56.1
-
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
 _______________________________________________
 Linux-rockchip mailing list
