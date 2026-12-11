@@ -2,63 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48DA606A684
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 02:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F74A606A329
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 03:52:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ArToJdeA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RXAc7ntG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z+M7PEGo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ7rI1o1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:References:To:Subject:From:MIME-Version:
-	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:To:Message-Id:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NYo7q8DewfDJdOlEXK0NFvKRlOOOggTmViRmM/LNcHk=; b=ArToJdeAvK7+d39aGzC+HWp6nD
-	iMZ3OvvdXMFj+CaI52kxSKWR5P5RpAjffu4J5pRZgYPsSXAgYwXTPqaV3lXY/LtbYKH05QMr+G/+u
-	13gWXEIwsEl9uxJDGbuFBky0hkdKP2mMQjV8SBWHx/FhpeJOrpvHdXy89XBD8/lBaLGqIcTtFFQUK
-	nEzGBCk923JAWPSceKJA8m4KqzlSZCzE177fDyzJXQkR0qWhIj2oNwrfqbTSBnwRF7gUE47vNx7Y6
-	F5J77/jX77zbRxPXQ+Dt5dGbAdtyrYhrJJ7AWPUu+YQRNH4AsGPbuAUfZta0cnQm+1bMLaMzW4nOM
-	SobB5jfw==;
+	bh=r29lyuWYBh9gAiBq55b19jl3OGkbrD5WlJ+q3knWAF8=; b=Z+M7PEGokeymjuDEZRrlDiwETe
+	aNLOCK3bZUKAHD6dEuqbcKsAxwFQVPha0jsWvJKfafF44moQuTtzPLCOtQhhuKZQaTQtmGpLn5C2Z
+	smTzjVJZShxLXIa2LpvL3M96toJZcvfQPWv0TNBbe9nfpqNMpBsC8nszYzfYFTKBHqITKbPiV2mk/
+	KldGzA0S7wSWxqueai2snly59QSdcJHz9jlvQ8FGodFQtsCIMyIEugL0tapWe4RhNX+gFWp7zMsUT
+	5ga6K0Sp1fJ2ji1gngs14KkVL6cYM7HTbktJNn9P7YIUM8Nc7PNSTKSLv8YTEapMlW+7CalAyQhT3
+	3EY9GYsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbq4u-0000000H4v7-1SJk;
-	Fri, 11 Dec 2026 02:09:44 +0000
-Received: from mail-m128137.netease.com ([103.209.128.137])
+	id 1xbrfs-0000000HDY4-3jrH;
+	Fri, 11 Dec 2026 03:52:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbq4q-0000000H4ug-0jLs;
-	Fri, 11 Dec 2026 02:09:42 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7085d69c5;
-	Fri, 11 Dec 2026 10:09:34 +0800 (GMT+08:00)
-Message-ID: <7c980f0a-a50d-4b4c-bc51-352c02e234f5@rock-chips.com>
-Date: Fri, 11 Dec 2026 10:09:35 +0800
+	id 1xbrfq-0000000HDXQ-34Cs;
+	Fri, 11 Dec 2026 03:51:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0589B60E5C;
+	Fri, 11 Dec 2026 03:51:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796961117;
+	b=e6zDdXht1rZ/5jHtDqUtXvKYJRadFozfj6UCPq9ZhSRx5PZh33pq+3PxDRUzKWZDyJ1B
+	 Vi9ti9WoiOh7e4EbSZQaHc6EzCL0gse3O6PogOoeU9zFnnAp/h4R8AQl5vNpPC9yaHv5X
+	 4uxLGz7klM05lCimtYu493cUdQAbeCJKCnTo86HHrGUu1qn+22cjZvoNkGjr/luUC/0gs
+	 TLWIqJU3XhOSDFuM+tV5fJCwFV/2rRv3HabfpJ10F0f713jQ4KbrB033g3TXDWhqxb+iL
+	 f7pd56O/IBgwE4QslX9oa9v9n8r7n6lrIPuMDpylj5U44Qow9L+7zux1tfLHvwnLUHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796961117;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=MX7gFrAIlu+X64g/A+TnHkkeze4it+FQYCx2l3IWNxQ=;
+	b=XMsThRNZpeUKVR51S+qmbgEuRjyuU+7HxDUD843AIF2fbssefDTt0sv+xJN3ooyj0lm6
+	 OEWs08GDkWoMoOFEVoJzh342h/CkheR5L+ruy9D+dG6ZfICkhYZRvumDth6Qe+xZRQUzA
+	 cSaAy8+2BA2FsgDbbIP1qcfzW23kxNKLkpQIGwlN7tvvqD1ymUbydOBnLhVCjeVnquWiT
+	 3gHul9b5fGoyFICK3RPvgRSgpUc56Azoc12xPt3vAurqR+5aKEENlrY5m+33Au8dE1VqE
+	 r/29L4KEqBYHnQgBxZYpgOHPAeMs8Zv7fxHdiT+KSIits3V7M9RwKKlKY/Dw++DZTVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D1691F0092B;
+	Fri, 11 Dec 2026 03:51:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796961117;
+	bh=MX7gFrAIlu+X64g/A+TnHkkeze4it+FQYCx2l3IWNxQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WZ7rI1o1mxUW5WJ3XMDhaTCyi6/9kNuARSipNeIpB2z2Bx+m+A+0jQqqM6aUBSyqs
+	 dN5ag4YuwLzGAbQJkqEFH5nRM3w1vNNat6meZgXhGlew9RNyBg+7ak0kUV+LsQK2Ns
+	 C2I8WXJnduZMxT12I+9EAD0/8qJcav8PliZBN3av6WqEh5fP+zbUUk/AAVzv1bijjh
+	 3VwST8uH271rxga2e0F7zxPxSln16TEgkjvwcRAlgoiXEwFma/3Sd0Bdnj+eJxbTl9
+	 o2SUubFu50hh7GbHDCLa1ld6KuVLsU6ViDwlYmSrJ45MTm+TE6zScrVmh6sVA64v5B
+	 JQNykLrv+iB7w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9106B5248E;
+	Fri, 11 Dec 2026 03:51:56 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Fri, 11 Dec 2026 03:51:54 +0000
+Subject: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints in
+ D0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
-To: Rob Herring <robh@kernel.org>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
- <20261211013432.GA1904045-robh@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261211013432.GA1904045-robh@kernel.org>
-X-HM-Tid: 0aa262dce9d403a8kunmfe1468ea193152
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB1LVkoaGUoaSk9KGUhOQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RXAc7ntGzywTf/hZPTIM5ePAzxRTD646r/HJGRaWz90X51swNQY/AyBsUeZz0yllU8ENOqOvB2cmTmstSmyQXh/gs9lwlCkAhAZdjToq3AjdHCHmYm/jAUtcWQXW4OSDFiuV4VMV4IBJjI5x8WZm02jtNJ6kwKXrJ1go+7f3EGo=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=Tx6UKIMdjZAaSZuv4dO5dTfd7KNEI5G7yiqI9jBrYAE=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_180940_809856_75F3CEDC 
-X-CRM114-Status: GOOD (  27.41  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAFpzG2sC/4WNQQrCMBBFr1Jm7UgmxBZdeQ/pop1MzaA0JZGgl
+ N7d2Au4fA/++ytkSSoZLs0KSYpmjXMFe2iAwzDfBdVXBmtsS0RnHB2myA8OuuDCKhh0RGOc0OD
+ ZGWehTpckk7737K2vHDS/YvrsL4V+9k+wEBKak5+sY+46aa86lOOzQL9t2xdLd5SUtQAAAA==
+To: Shawn Lin <shawn.lin@rock-chips.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6755; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=PBxLXYGTDK5q3+gikAZ89TSZQaHNxLjvQWjrxmLUI34=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSxdHfKlMOrvM2q2G8GbtiFluUwZK1G3gv1naHJaRF6
+ FwK/N/VUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACai+YLhn/qGBYo3fUPFbOcm
+ Xj6Wzun+fbuoNtP9Lax9u36tmpYi6MHwh8s+7vRfT06mRxKHhL7f3BwfWPCs0V7p1qJJnSEf1/y
+ dzggA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,257 +108,197 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
+Reply-To: iav@iav.lv
+Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, linux-pci@vger.kernel.org, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rob,
+From: Igor Velkov <iav@iav.lv>
 
-On 12/11/2026 9:34 AM, Rob Herring wrote:
-> On Thu, Dec 10, 2026 at 06:01:27PM +0800, Damon Ding wrote:
->> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
->> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
->> several new features, and consequently differs in its bindings.
->>
->> The PWMv4 hardware is a multi-function block: PWM generation, capture
->> and other functions share the same register range, clocks and
->> interrupt. Model the shared resources in the controller node; only one
->> function may be active per channel at a time, selected by the
->> "rockchip,pwm-mode" property.
->>
->> The controller can use the "pwm", "osc" or "rc" clock as its working
->> clock. And the interrupt is used to signal events of the individual
->> functions, such as the end of a capture.
->>
->> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
->> takes over maintainership of the existing pwm-rockchip driver and its
->> binding.
->>
->> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> ---
->>
->> Changes in v6:
->> - Model the PWMv4 block as a multi-function controller node with
->>    function child nodes instead of a single PWM controller node.
->> - Add child bindings for the PWM generation and capture functions.
->> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->>    "ROCKCHIP PWM".
->> - Describe the clocks as controller working clocks, and select the
->>    source statically via "rockchip,clk-src".
->> - Drop the Reviewed-by tags, as the binding was substantially reworked.
->>
->> Changes in v7:
->> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->>    the channel function out of the six hardware functions (default PWM
->>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
->> - Drop the now unnecessary #address-cells and #size-cells properties.
->>    (Sashiko)
->> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->>    the channel node carries the pinctrl of the active function.
->>    (Sashiko)
->> - Move rockchip,clk-src after the standard properties. (Sashiko)
->> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->>    remaining files to it together with the patches introducing them.
->>    (Sashiko)
->> - Drop Nicolas from the maintainers of the new binding and the
->>    MAINTAINERS entry; he is welcome to be added back if he wants to
->>    continue maintaining Rockchip PWM.
->> ---
->>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->>   MAINTAINERS                                   |  10 ++
->>   2 files changed, 157 insertions(+)
->>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->>
->> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> new file mode 100644
->> index 000000000000..f972927eabfd
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> @@ -0,0 +1,147 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Rockchip PWMv4 controller
->> +
->> +maintainers:
->> +  - Damon Ding <damon.ding@rock-chips.com>
->> +
->> +description: |
->> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
->> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
->> +  signals, capturing PWM signals and several other functions that share the
->> +  same register range, clocks and interrupt.
->> +
->> +  The node describes the shared resources of a single channel. Only one
->> +  function may be enabled per channel at a time. The function is selected
->> +  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
->> +
->> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
->> +  The interrupt is used to signal events of the individual functions, such
->> +  as the end of a capture.
->> +
->> +properties:
->> +  compatible:
->> +    const: rockchip,rk3576-pwm
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    items:
->> +      - description: Working clock of the controller, from a configurable PLL.
->> +      - description: APB bus clock used for register accesses.
->> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
->> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
->> +
->> +  clock-names:
->> +    items:
->> +      - const: pwm
->> +      - const: pclk
->> +      - const: osc
->> +      - const: rc
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +    description: Used by the individual functions to signal events.
->> +
->> +  "#pwm-cells":
->> +    const: 3
->> +    description:
->> +      Makes the channel a PWM provider for consumers to reference. It is
->> +      required when the channel generates PWM output and must not be
->> +      present for any other function.
->> +
->> +  rockchip,clk-src:
->> +    description: |
->> +      Select the clock source of the PWM controller. The "pwm" clock comes
->> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
->> +      RC oscillator.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, osc, rc]
->> +    default: pwm
->> +
->> +  rockchip,pwm-mode:
->> +    description: |
->> +      Select the function of the channel:
->> +      - "pwm": PWM signal generation (default)
->> +      - "capture": measure the durations of high/low levels of an input signal
->> +      - "freq-meter": measure the frequency of an input signal
->> +      - "ab-counter": count edges of A/B phase signals
->> +      - "ir-tx": infrared transmit
->> +      - "ir-rx": infrared receive
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
->> +    default: pwm
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +
->> +allOf:
->> +  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
->> +  - if:
->> +      allOf:
->> +        - required: [rockchip,pwm-mode]
->> +        - properties:
->> +            rockchip,pwm-mode:
->> +              enum: [capture, freq-meter, ab-counter, ir-tx, ir-rx]
->> +    then:
->> +      not:
->> +        required: ["#pwm-cells"]
-> 
-> That's the default, so completely unnecessary. You just need:
-> 
-> if:
->    properties:
->      rockchip,pwm-mode:
->        const: pwm
-> then:
->    required: ["#pwm-cell"]
-> 
-> The if is true also when the property is not present which you want
-> here.
-> 
+The driver runs its suspend callback on every system sleep transition,
+including hibernation freeze and the quiesce step of the kernel that
+loads the image. The PCI core leaves the endpoints in D0 there, the
+link does not enter L2 after PME_Turn_Off, and hibernation aborts:
 
-Thanks for the review. Will update as suggested in the next version.
+  rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
+  rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
 
-> 
->> +    else:
->> +      required:
->> +        - "#pwm-cells"
->> +
->> +unevaluatedProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            #pwm-cells = <3>;
->> +            pinctrl-names = "default";
->> +            pinctrl-0 = <&pwm1m0_ch0>;
->> +        };
->> +    };
->> +
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            rockchip,pwm-mode = "capture";
->> +            pinctrl-names = "default";
->> +            pinctrl-0 = <&pwm1m0_ch0>;
->> +        };
->> +    };
-> 
-> Just one example please.
->
+Outside firmware suspend, broadcast PME_Turn_Off and power the port
+down only if pci_host_common_d3cold_possible() allows D3cold for the
+hierarchy, and skip resume if the port stayed up. This also keeps the
+port up across suspend-to-idle with an endpoint in D0. Firmware suspend
+powers the port down as before, because the firmware may cut its power.
+On restore, power the port down and bring it up as on resume, because
+the kernel that loaded the image may have left it in any state.
 
-I'll keep the first example, as the most common use case is standard
-PWM. Also reorder pinctrl-0 before pinctrl-names as Sashiko reported.
+Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Tested on pci/next of 7 Dec with this patch, before the firmware suspend
+check was added (it is false on these paths), ROCK Pi 4A with a WD SN770
+NVMe: 5 of 5 hibernation cycles restored; s2idle 10 of 10 with ASPM
+disabled (NVMe in D3hot, port powered down) and 5 of 5 with ASPM L1
+(NVMe left in D0, port left up), the NVMe readable after each. Deep
+sleep does not resume on this board, so the firmware suspend path is
+untested.
+---
+Changes in v2:
+- Broadcast PME_Turn_Off only if pci_host_common_d3cold_possible()
+  allows D3cold, instead of dropping the freeze and thaw callbacks (Mani)
+- Keep powering the port down on firmware suspend
+- Keep the callbacks listed one by one, now with freeze and thaw:
+  NOIRQ_SYSTEM_SLEEP_PM_OPS() followed by .restore_noirq trips
+  -Woverride-init with W=1
+- Drop the comment above the pm_ops (Mani)
+- Say "Fix" in the subject, add the Fixes tag (Mani)
+- Rebase onto pci/next 403f34154288
+- Link to v1: https://lore.kernel.org/r/20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv
+---
+ drivers/pci/controller/Kconfig              |  1 +
+ drivers/pci/controller/pcie-rockchip-host.c | 42 +++++++++++++++++++++++++++--
+ drivers/pci/controller/pcie-rockchip.h      |  1 +
+ 3 files changed, 42 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
+index d246bbe37948..5685b501358c 100644
+--- a/drivers/pci/controller/Kconfig
++++ b/drivers/pci/controller/Kconfig
+@@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
+ 	depends on OF
+ 	depends on PCI_MSI
+ 	select MFD_SYSCON
++	select PCI_HOST_COMMON
+ 	select PCIE_ROCKCHIP
+ 	help
+ 	  Say Y here if you want internal PCI support on Rockchip SoC.
+diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+index 1e1556e436b8..285429225efd 100644
+--- a/drivers/pci/controller/pcie-rockchip-host.c
++++ b/drivers/pci/controller/pcie-rockchip-host.c
+@@ -25,8 +25,10 @@
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/suspend.h>
+ 
+ #include "../pci.h"
++#include "pci-host-common.h"
+ #include "pcie-rockchip.h"
+ 
+ static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
+@@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ {
+ 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
++	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
++	bool pme_capable;
+ 	int ret;
+ 
++	/* Keep the link up unless firmware suspend or D3cold may cut power */
++	if (!pm_suspend_via_firmware() &&
++	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
++		return 0;
++
+ 	/* disable core and cli int since we don't need to ack PME_ACK */
+ 	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
+ 			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+@@ -863,6 +872,8 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ 
+ 	regulator_disable(rockchip->vpcie0v9);
+ 
++	rockchip->powered_down = true;
++
+ 	return ret;
+ }
+ 
+@@ -871,6 +882,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+ 	int err;
+ 
++	if (!rockchip->powered_down)
++		return 0;
++
+ 	err = regulator_enable(rockchip->vpcie0v9);
+ 	if (err) {
+ 		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
+@@ -893,6 +907,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	rockchip_pcie_update_txcredit_mui(rockchip);
+ 	rockchip_pcie_enable_interrupts(rockchip);
+ 
++	rockchip->powered_down = false;
++
+ 	return 0;
+ 
+ err_err_deinit_port:
+@@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+ 	return err;
+ }
+ 
++static int rockchip_pcie_restore_noirq(struct device *dev)
++{
++	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
++
++	/*
++	 * The boot kernel may have left the port in any state. Drop the PHY,
++	 * clock and 0.9 V references held in the image so resume starts afresh.
++	 */
++	if (!rockchip->powered_down) {
++		rockchip_pcie_deinit_phys(rockchip);
++		rockchip_pcie_disable_clocks(rockchip);
++		regulator_disable(rockchip->vpcie0v9);
++		rockchip->powered_down = true;
++	}
++
++	return rockchip_pcie_resume_noirq(dev);
++}
++
+ static int rockchip_pcie_probe(struct platform_device *pdev)
+ {
+ 	struct rockchip_pcie *rockchip;
+@@ -1012,8 +1046,12 @@ static void rockchip_pcie_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct dev_pm_ops rockchip_pcie_pm_ops = {
+-	NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
+-				  rockchip_pcie_resume_noirq)
++	.suspend_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.resume_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
++	.freeze_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.thaw_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
++	.poweroff_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
++	.restore_noirq = pm_sleep_ptr(rockchip_pcie_restore_noirq),
+ };
+ 
+ static const struct of_device_id rockchip_pcie_of_match[] = {
+diff --git a/drivers/pci/controller/pcie-rockchip.h b/drivers/pci/controller/pcie-rockchip.h
+index b5da15601b58..51877678d3df 100644
+--- a/drivers/pci/controller/pcie-rockchip.h
++++ b/drivers/pci/controller/pcie-rockchip.h
+@@ -324,6 +324,7 @@ struct rockchip_pcie {
+ 	void    __iomem *msg_region;
+ 	phys_addr_t msg_bus_addr;
+ 	bool is_rc;
++	bool powered_down;
+ 	struct resource *mem_res;
+ };
+ 
+
+---
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+change-id: 20261119-b4-rockchip-pcie-hib-004e1adc4042
 
 Best regards,
-Damon
+-- 
+Igor Velkov <iav@iav.lv>
+
+
 
 _______________________________________________
 Linux-rockchip mailing list
