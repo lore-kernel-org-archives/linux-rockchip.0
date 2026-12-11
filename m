@@ -2,87 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0EF606A334
-	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D804C606A687
+	for <linux-rockchip@archiver.kernel.org>; Fri, 11 Dec 2026 17:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ELdBKy7O;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Bt84a4K/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f6w/e2fU;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ijC3ruVU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wyPBHnUL84+ATg6FqvGIvvnFqg5usY7BWfccqSN3Alw=; b=ELdBKy7ODKR0nStzmn0Kwijj7m
-	POG5qof2h2iJhT7/PHyq3MD5inX2DVo845RiRJ2mI9WjFv58PxyEDMWjQZKW7XCMzU4KRWUP1PgdP
-	vNkRVE7FMLn0WPA7z/aUZk6qGRJJzjRzIi1T61De18g3PHEvLKNic9WJ8lqW454Bij9O37A05AjXW
-	PIhKtgG3/W9weY0KaW+86LvzMjQsXHplGlM2ayNYpbJieDJB4kFq8dByz5eW7spkJm4o+rabmBtTi
-	XOh9pJ7X4OICWUGyLnZo7vopcovQPx9cOlqemwifX3XCG6WibBuPq5xEw7oNby8IYQzvn//Qif5SP
-	PQjPul+A==;
+	bh=F0fVY15q0pPNt91oSmkhhm7profon7J8l0e/Y4OF3Vc=; b=f6w/e2fUJeAY5R0qSGrS2AnUpF
+	tFwMqwmflb1CDnVlbWQwoq7iP4C1nnYyIuBi2LWpgTEbJ+onrz5vRPwYUKrHaX0m5/vFLFc4ZDW8O
+	8leskDHp2PJhfQyfFRCGOiqey+XR99/iAEQxFrLdBfTYucCYrQhtqmWMF3kWqllM335DMLx7ytDTZ
+	xiaHsnfcRkCxYa7o74f3I5p8uZsye0OwwS7OnJWneBWLUK9RmNOL+i0Cj4fUuSOwbegiSdfFi1TO9
+	NZXR+qJyzriLEsIE+E+9olzXwVRvbq4x9eMD8Fppulr1fuycF2hktcC1GjIbOd1AY0c/M3fAfyHQg
+	55Jax2wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4f9-00000001Vb7-2Xpi;
-	Fri, 11 Dec 2026 17:44:07 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xc4ji-00000001Xb6-005s;
+	Fri, 11 Dec 2026 17:48:50 +0000
+Received: from 013.lax.mailroute.net ([199.89.1.16])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4f6-00000001VaF-190k;
-	Fri, 11 Dec 2026 17:44:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797011041;
-	bh=z2V0tmg0o58CQxmxyd9sjDJW5xwoToc/J7jFIxLPuhY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Bt84a4K/E3It8XiPWEUtzdyDCq0oQTrbICq/p2JMSqpQgjiUyQuk+5Wm21619ZIQW
-	 4V7T4Kc1jyLJXnYq/OOiKTIrP4Ib0rujXLcxBVpM60AAmyuazyHSSGOvm8zpLItkfv
-	 0HWOLhgIylzzMNzgWdxNCgUlVJ5kWQ/EvQd1DdNkwqR/UtnbuMCuJq7ACmbsPAUk9M
-	 Kfb+128ZOMfEyFFFj5xu28VWRN+KYk5FlVsfz/xTgEV0AN2I/ar4sdy58KO4p5RQYI
-	 nH+3sj6U6I3OANhaHqo1ZwEI7ecmoYB5gXP6Jd0HONzX714MI0+tKkUHPY692FXgvZ
-	 aFLcjoTVfJUBQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	id 1xc4jd-00000001XYx-3FY7;
+	Fri, 11 Dec 2026 17:48:48 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHB45vGyzlqdrB;
+	Fri, 11 Dec 2026 17:48:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797011318; x=1799603319; bh=vT0M6zJi8tUlrRq8j7aVochF
+	eK5vb4kGtp0wM+KkTqU=; b=ijC3ruVUscTvig1Sqte3tf1ioOFQ1uUuUYhvtKYN
+	tv+7B2bqA9yacWYRARz1p+8c3AbxEzGJHFKoZYBj379y7r37pl0bXtMM98xjT0Ci
+	Q7dxYFQVLntlOo1Dnrf12/pPuObO/7h5UzLwxCszCdfIH/kggloAHvgMV8ivGZKv
+	kgE0gJIQYFMWirBAoBMGWEZEHVg7Kn8/ZEmYsVUa5jXkcDWUeMIqawxTSDJR9gqD
+	Hq+WPUiMCYL3PZoJbtMmbTUUPK7hypu2dajXMD1VpQmK3SHz075s1Q/2HEGE067S
+	D3hCmU+CO7wQOScGlJyVxbTFA9X4PexNl879EHH0+MApZQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id I9Yvov7AzACk; Fri, 11 Dec 2026 17:48:38 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85C3217E061F;
-	Fri, 11 Dec 2026 18:44:00 +0100 (CET)
-Message-ID: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-Date: Fri, 11 Dec 2026 19:43:59 +0200
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmH9w2lC8zlgy0Z;
+	Fri, 11 Dec 2026 17:48:36 +0000 (UTC)
+Message-ID: <c53d72a5-9dff-4c65-b83f-a9936ac63883@acm.org>
+Date: Fri, 11 Dec 2026 09:48:35 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
- <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
- Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
- Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
-Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
- linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+Subject: Re: [PATCH v13 02/15] ufs: dwc: Return a negative error if the link
+ is down
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+ Pedro Sousa <pedrom.sousa@synopsys.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
+ Chaotian Jing <chaotian.jing@mediatek.com>,
+ Stanley Jhu <chu.stanley@gmail.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
 Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_094404_472575_CF7B78CB 
-X-CRM114-Status: GOOD (  16.97  )
+X-CRM114-CacheID: sfid-20261211_094845_836764_B6F6552B 
+X-CRM114-Status: GOOD (  11.79  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,8 +106,8 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -103,62 +116,17 @@ X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
-
-On 12/11/26 4:30 PM, Luca Ceresoli wrote:
-> Hello Cristian,
+On 12/11/26 1:41 AM, Larisa Grigore wrote:
+> ufshcd_dwc_link_is_up() returns 1 when the UniPro link is not up, and it
+> ignores the return value of ufshcd_dme_get(), so a failed read of
+> VS_POWERSTATE is also reported as "link down" with the value 1.
 > 
-> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->> All callers have been converted to the new drmm_connector_hdmi_init()
->> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>
->> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-> 
-> Any news about removing the old drmm_connector_hdmi_ini2()?
-> 
-> As of current drm-misc-next it is used only by tests, so I guess the test
-> need to be converted to the new _init() API first. After all, testing a
-> function that is unused outside of testing is pretty useless, isn't it? :)
-> 
-> So I was wondering whether you have a specific series to do that.
-
-Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
-happy with:
-
-  [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
-
-The remaining 5 patches are just tests that need R-b/A-b, and some of them have
-a runtime dependency on a couple of commits from drm-misc-fixes that haven't
-been merged back to drm-misc-next yet.
-
-Now I'm wondering why b4 didn't pick you among the target email recipients. The
-only bridge-related changes in that series are for
-drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
-
-  $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
-  Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
-  Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
-  Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
-  David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
-  Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
-  Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
-  [...]
-
-So you are not listed as maintainer, and b4 seems to trigger separate
-invocations, and both exclude non-maintainers:
-
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
-  scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
-
-I added you manually to the recipients list in the cover letter so you won't
-miss the next revision(s).
-
-Regards,
-Cristian
-
-[1] https://lore.kernel.org/all/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com/
+> A subsequent patch exports this helper for use by other DWC glue
+> drivers. Before doing so, make it follow the usual kernel convention:
+> return -ENOLINK when the link is down, and report a failed
+> ufshcd_dme_get() as a negative errno instead of its positive UIC result.
+> Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 
 _______________________________________________
 Linux-rockchip mailing list
