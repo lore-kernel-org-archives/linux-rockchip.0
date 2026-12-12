@@ -2,65 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06220606A327
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 09:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B641D606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 11:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=imt+KQqp;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=g09zUNTs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ogt+QhNs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s7fJ2hHJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=i5nTfIC4zaT4oUVvgIPwqtC+Qfwx4mjXq26qkyNnBNM=; b=imt+KQqpkBk2b1Ck/bHFK8GsZf
-	Xo66IYWQRg9FgjreujmTLJWpB1+JPmMwUl5EvOqWFkMwR6oCalsXo1WyD6ewSwckJkKgBLsFD/7cH
-	5vepcvJ3dnRw8Ee/UlGGV9ANOKkzDCLC6ixbG5xkgfau+3W3co4fuLhnTDbsnbkYEXQ4Btfmu2N6s
-	Pc2Gve2rqjf8KTrG6z5x6EigYcwZKUxDTga3Qe27TVBGeWzgBpUIruaHtZvbGbKD/QUW8aZb1p+yX
-	EhYspQt7t1bTe+thc9Rt3nTduD+coBV/1nIsGbO2EBWw7a6D0pmIPI4B8GLAJSzl8BQKGMXF/gjoP
-	+Y1RQFLg==;
+	bh=o+Aq6IWE/kXud/wpI9KLm1o8z23IetUVSNdx2I2VxrM=; b=Ogt+QhNsmCSuv8+tUxd98EnS9v
+	tUJ/WFh5CBTqIGMIcI8yDk0Et/RNYYOdtG3b0AhEjbw7GbvYjc4bBSs3Op0/kbG5FfbFhZvkhlP77
+	WztBM+S2mky8aut3L7CZJOCLo/sMffAQePvsCsaGtQgdOv7qccP6R9FG5BaaWHSnwf6pOvU7jQnHZ
+	VOKZ/QpK0AJKQDvlNgJ+PisUlUz6cYPuAToMTeArtqHnnTjRjLQyemOZTUGUyHr+hs1gFQi0H+mKS
+	j0EARizY6SLD6aGnonsgXGHIxpoUMTZoULWK4BBGDTSLbYrOx0GDUQdq72LbFThxkXh0zUV+6pU/w
+	ITsyo0dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJN6-00000002kcr-0Vlu;
-	Sat, 12 Dec 2026 09:26:28 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xcL0p-00000002vqE-09MO;
+	Sat, 12 Dec 2026 11:11:35 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJN2-00000002kcO-06Ct;
-	Sat, 12 Dec 2026 09:26:25 +0000
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad8b6c4;
-	Sat, 12 Dec 2026 17:26:16 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rkvdec: disable the IRQ before releasing m2m_dev
-Date: Sat, 12 Dec 2026 17:26:14 +0800
-Message-Id: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	id 1xcL0k-00000002vpe-2fmD;
+	Sat, 12 Dec 2026 11:11:33 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C6E544E4198A;
+	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 77AED60439;
+	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6483711ED1466;
+	Sat, 12 Dec 2026 12:11:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797073884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tKa6KLCRl5MUI8OoZe9bwL961yg7I8aLY/O/kmTWuVg=;
+	b=s7fJ2hHJBXD6fe7dEt3VT8HtAslmolz8LMkxq7LMr5pJGCHpSOho5mdy4SSc+HxAuW7PMz
+	BKpsLqQoDu6gPbPZ4mY1TLP07UXS6wSNvecBOk2RP8DmF4U+/pelemk+Ymge2tQ32xIt7i
+	2XH1Le2bUOzdI6ZsPPj8NsSRPM1nTqb1IULPxxGzetLAJsLjkANQnUSoOB6bx5QvF7QWr7
+	It2CU5EAcJw0eyOhBFwN+X08LzmYCHM7GyRfl6DlrdrU6SOCZTF3uRmz7ysnh0QcwJ/KNl
+	YaK8XoZizGIhTVIFQQJ6mjmejsFM849sqicmeHSY52h1tJJRB0wgSKh/r63nYw==
+Message-ID: <c82dcc13-2501-45af-906e-054deb39bc92@bootlin.com>
+Date: Sat, 12 Dec 2026 12:11:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa26993152203a1kunmf8986b9c110ed8
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQhhMVkodTUJDShlMSE8dGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=g09zUNTsojjVh6cOgjAI0ustV2q5W1ZaLBMVqbq6NtoeRYwfRLZJeBj/q4chfbRSc6AGO0ZMVJ/DzXUq2frVkvB/QZKKcXIz265aFaNzMIgU6HM99sK0vs6adBq9WqS+CytIiOhe3xHmHHSc4DMPACJxN3sDwaUsMpDbBoSRQ+M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=4Nc1+hFTAh843hum3lDstmre9ro4KjEQJcf1qPoyvDU=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ stable@vger.kernel.org
+References: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_012624_335617_70908A9C 
-X-CRM114-Status: GOOD (  15.92  )
+X-CRM114-CacheID: sfid-20261212_031130_986744_7DBB28B7 
+X-CRM114-Status: GOOD (  39.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,97 +82,186 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rkvdec_remove() releases the m2m device while the interrupt handler that
-rkvdec_probe() registered is still installed.  rkvdec_v4l2_cleanup() calls
-v4l2_m2m_release(), which kfree()s rkvdec->m2m_dev, but the IRQ requested
-by probe with devm_request_threaded_irq() is only released by
-devres_release_all() after rkvdec_remove() returns.  rkvdec_irq_handler()
-calls v4l2_m2m_get_curr_priv(rkvdec->m2m_dev) unconditionally on entry, so
-an interrupt delivered in that window locks the job_spinlock of an already
-freed struct v4l2_m2m_dev.  With KASAN enabled this is reported as a
-slab-use-after-free; without it the access can go unnoticed.
 
-A KASAN report of the use-after-free is included below.  The allocation
-comes from v4l2_m2m_init() in rkvdec_probe(), the free from
-rkvdec_v4l2_cleanup() in rkvdec_remove(), and the access from the threaded
-interrupt handler.  The same report reproduces on Linux 7.4-rc6
-(292ac9b693fa) and on current mainline (07aa4b02beee) with the unmodified
-rockchip-vdec module.
 
-Stop the handler before the m2m device it uses is released: disable the
-IRQ at the beginning of rkvdec_remove(), before cancel_delayed_work_sync()
-and rkvdec_v4l2_cleanup().  The driver keeps using
-devm_request_threaded_irq(), so the action is still released by
-devres_release_all() when the device is detached.  disable_irq() keeps
-rkvdec_irq_handler() from being invoked in the meantime, and when it
-actually disables the line it synchronizes with a hardirq and threaded
-handler that are already running (synchronize_irq() is built in), so no
-separate synchronize_irq() call is needed.  v4l2_m2m_release() can then
-no longer race with the handler, and no explicit free_irq() is needed.
+On 12/11/26 13:31, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in a helper in the platform code, so that the
+> other platform glue drivers can adopt it as they get tested.
+> 
+> Don't rely on userspace taking the interface down first: "kexec -e" from
+> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
+> the reboot syscall itself since systemd v261, as do initramfs loaders.
+> On an RK3576 board with the link up and LAN traffic flowing, the next
+> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
+> corrupt") or oopses later, with frames sent after the handover found in
+> its memory.
+> 
+> Leave an interface armed for Wake-on-LAN, by the MAC or by the PHY,
+> alone on power-off, as closing it detaches the PHY and asserts its
+> reset, while a running DMA is harmless once the power is cut. Check for
+> it under RTNL, as ethtool can still change it while devices shut down.
+> 
+> Drop a pending adapter reset, as its dev_open() would runtime-resume the
+> device after shutdown.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+> Testing: on an RK3576 board. To make the problem visible, kexec with
+> --no-ifdown while another host sends frames to an unused unicast address
+> and the old kernel's interface is in promiscuous mode, then scan the new
+> kernel's RAM through /proc/kcore for frames sent after the old kernel
+> printed "Bye!". Without the fix, the next kernel failed to unpack its
+> initramfs, hung before mounting the root filesystem or oopsed, and the
+> scan found such frames in pages the old receive ring had posted. With
+> it, 3 of 3 kexecs booted with no such frames.
+> 
+> The Wake-on-LAN exception on power-off is there because dev_close()
+> ends in phy_detach(), which asserts the PHY reset: a board waking from
+> power-off through its PHY would lose that, while a running DMA does no
+> harm once the power is cut.
+> 
+> The other platform glue drivers will follow through net-next, once this
+> reaches it.
+> ---
+> Changes in v3:
+> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
+>   follow-up through net-next (Maxime)
+> - Point Fixes: back at the dwmac-rk driver
+> - Leave an interface alone on power-off when its PHY handles
+>   Wake-on-LAN too, and check for that under RTNL (Sashiko)
+> - Drop a pending adapter reset on shutdown (Sashiko)
+> - Mention "systemctl kexec" in the commit message, as systemd issues the
+>   reboot syscall itself since v261
+> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
+> 
+> Changes in v2:
+> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+>   it in every platform glue driver, calling it from the dwmac-sun8i
+>   shutdown callback too (Maxime)
 
-Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-(07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_DEBUG_SPINLOCK=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
-KASAN report reproduces in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
-with this version applied the same unbind produces no KASAN report in 1/1
-run, while the removal window was still widened with a kretprobe and a fake
-interrupt was still injected into it; the IRQ is disabled, so the handler
-does not run.  A reproducer is available privately on request.
+Thanks :)
 
-[   10.907527] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[   10.907549] Read of size 1 at addr ffff88800bdf6a30 by task irq/26-rkvdec/85
-[   10.907575] CPU: 1 UID: 0 PID: 85 Comm: irq/26-rkvdec Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-[   10.907609] Call Trace:
-[   10.907615]  <TASK>
-[   10.907787]  _raw_spin_lock_irqsave+0x3b/0x60
-[   10.907853]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[   10.907934]  rkvdec_irq_handler+0x21/0x60 [rockchip_vdec]
-[   10.907972]  irq_thread_fn+0x40/0xb0
-[   10.908000]  irq_thread+0x28a/0x4b0
-[   10.908086]  kthread+0x1d7/0x220
-[   10.908219]  </TASK>
-[   10.908227] Allocated by task 83:
-[   10.908282]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[   10.908323]  rkvdec_probe+0x47b/0x960 [rockchip_vdec]
-[   10.908608] Freed by task 97:
-[   10.908659]  kfree+0x31f/0x500
-[   10.908670]  rkvdec_remove+0x82/0xd0 [rockchip_vdec]
-[   10.908793] The buggy address belongs to the object at ffff88800bdf6800
-[   10.908793]  which belongs to the cache kmalloc-1k of size 1024
-[   10.908803] The buggy address is located 560 bytes inside of
-[   10.908803]  freed 1024-byte region [ffff88800bdf6800, ffff88800bdf6c00)
+> - Leave an interface armed for Wake-on-LAN alone on power-off
+> - Point Fixes: at the original driver, which every platform glue
+>   inherits the problem from
+> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 30 ++++++++++++++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+>  3 files changed, 32 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 01fec12aa16a..1bb4833964b1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> @@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+>  
+>  static struct platform_driver rk_gmac_dwmac_driver = {
+>  	.probe  = rk_gmac_probe,
+> +	.shutdown = stmmac_pltfr_shutdown,
+>  	.driver = {
+>  		.name           = "rk_gmac-dwmac",
+>  		.pm		= &stmmac_simple_pm_ops,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> index fc5c62b77588..8a997331898a 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/of_net.h>
+>  #include <linux/of_mdio.h>
+>  #include <linux/phy.h>
+> +#include <linux/rtnetlink.h>
+>  
+>  #include "stmmac.h"
+>  #include "stmmac_platform.h"
+> @@ -913,6 +914,35 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+>  
+> +/**
+> + * stmmac_pltfr_shutdown
+> + * @pdev: pointer to the platform device
+> + * Description: Closes a running interface, so that the DMA stops before
+> + * kexec hands its buffers to the next kernel. Leaves an interface armed for
+> + * Wake-on-LAN alone on power-off.
+> + */
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
+> +{
+> +	struct net_device *ndev = platform_get_drvdata(pdev);
+> +	struct stmmac_priv *priv = netdev_priv(ndev);
+> +
+> +	rtnl_lock();
+> +	if (system_state == SYSTEM_POWER_OFF &&
+> +	    (ndev->ethtool->wol_enabled || device_may_wakeup(&pdev->dev))) {
 
- drivers/media/platform/rockchip/rkvdec/rkvdec.c |    5 +++++
- 1 file changed, 5 insertions(+)
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index 5250dd59d..02003df19 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1861,6 +1861,11 @@ static int rkvdec_probe(struct platform_device *pdev)
- static void rkvdec_remove(struct platform_device *pdev)
- {
- 	struct rkvdec_dev *rkvdec = platform_get_drvdata(pdev);
-+	int irq;
+I don't see other drivers looking at ndev->ethtool->wol_enabled for this.
+
+
+> +		rtnl_unlock();
+> +		return;
+> +	}
+> +
+> +	netif_device_detach(ndev);
+> +	if (netif_running(ndev))
+> +		dev_close(ndev);
+> +	clear_bit(STMMAC_RESET_REQUESTED, &priv->state);
+> +	rtnl_unlock();
+> +
+> +	cancel_work_sync(&priv->service_task);
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
+
+I'm sorry if this is frustrating, sashiko saying things on one side, and me on the
+other, but the LLM bots have a tendency of raising so many points that the original
+intent is lost.
+
+I think we need to go simpler, your issue is that you have corruptions as DMA is kept
+runnig during shutdown->kexec.
+
+Maybe something like this would work, and wouldn't have the nasty effects of dealing
+with the WoL and PHY handling aspects ?
+
++void stmmac_shutdown(struct device *dev)
++{
++       struct net_device *ndev = dev_get_drvdata(dev);
++       struct stmmac_priv *priv = netdev_priv(ndev);
 +
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq > 0)
-+		disable_irq(irq);
- 
- 	cancel_delayed_work_sync(&rkvdec->watchdog_work);
- 
--- 
-2.43.0
++       rtnl_lock();
++       netif_device_detach(ndev);
++
++       if (netif_running(ndev)) {
++               mutex_lock(&priv->lock);
++               stmmac_disable_all_queues(priv);
++               stmmac_stop_all_dma(priv);
++               stmmac_mac_set(priv, priv->ioaddr, false);
++               mutex_unlock(&priv->lock);
++       }
++
++       rtnl_unlock();
++}
++EXPORT_SYMBOL_GPL(stmmac_shutdown);
+
+I haven't tested though :( Can you give this a try ?
+
+Maxime
+
 
 _______________________________________________
 Linux-rockchip mailing list
