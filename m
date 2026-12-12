@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE39606A32D
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 16:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF42D606A335
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 16:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yHJgRevJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0K/Qcyf3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,30 +13,30 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qehpvDAnDQs9KvCGypFSZCM5p8HAnszey1H3EBEOeGI=; b=yHJgRevJmrtkfKsNOhD8cV9GEZ
-	4KJ1Zmn8ZiK8JOW72nLBvH6N31A6eGbRqW4wzrnpxDvxYX/YR3f+qo4H9OmnBzjXVJDavuiEzTlKb
-	PEQdm/xMDd2bFfOY3EbGYMqqYs43LhA50hC12+MbjBTpnCiFo1ki29dRGcak/wEytALuzNzMKRxRL
-	bnSq4H/cTJG2m6X0MMJLCgowAdpVL69BNKFm7dH2pp3gA1PYFUxch5dR8rCipP82U3TYWa4HTnjCW
-	ObFktkzMrQte7oKYhpjyo43fYf+ELr8TLgqhKBkHPr3jffKB6UIoN7b2pnVPw2flngKajd5IcnycI
-	rc9dPXwA==;
+	bh=129VlAWE1Cz9EFBeSlkvi6C65sRnnKij++24Dy7bJPg=; b=0K/Qcyf3EUSYGygOMgg4GkUE9n
+	Cis1s1xfTCek86BFsAqrulN9MBnjZgOpSykzf7XdtzoTglx4011Lj9W2fiD0agMraLSdNf108Az25
+	TKS0tOOPEFryZumt6CyECNHO05bz5qulW6i1bzAydgfJ9WVZWsJuwrnhHbpQOUg4Wa9ef0taisYEI
+	t34m3bTwR7X3aNzk2kzAEMAiAtesBUNJpjIGgmhop6sEJpw/Ze3WqSPtdTwBkrZJ45BPScXSnI8Xk
+	VOgWrrb/hJD1rAIEosxdJw7TCIsEjpohIRDnKPnbjKw3NpZD6x7LHrNFH0n5oHqj1GcwbVBcsU4RJ
+	l8csp/Cw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPZX-00000003IYA-0HBN;
-	Sat, 12 Dec 2026 16:03:43 +0000
+	id 1xcPaJ-00000003IhM-3UlM;
+	Sat, 12 Dec 2026 16:04:31 +0000
 Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcPZU-00000003IXI-3Vn3;
-	Sat, 12 Dec 2026 16:03:41 +0000
+	id 1xcPaG-00000003Igd-1llW;
+	Sat, 12 Dec 2026 16:04:29 +0000
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xcNyQ-000000005N6-04gV;
-	Sat, 12 Dec 2026 16:03:34 +0000
-Date: Sat, 12 Dec 2026 16:03:31 +0000
+	id 1xcNzB-000000005NJ-2aaH;
+	Sat, 12 Dec 2026 16:04:21 +0000
+Date: Sat, 12 Dec 2026 16:04:19 +0000
 From: Daniel Golle <daniel@makrotopia.org>
-To: Michael Riesch <michael.riesch@collabora.com>
-Cc: Mehdi Djait <mehdi.djait@linux.intel.com>,
+To: Mehdi Djait <mehdi.djait@linux.intel.com>
+Cc: Michael Riesch <michael.riesch@collabora.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>,
@@ -46,18 +46,17 @@ Cc: Mehdi Djait <mehdi.djait@linux.intel.com>,
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 2/6] media: rockchip: rkcif: fix the MIPI stop path
  locking
-Message-ID: <ax1wU8mkwyy2ORfS@makrotopia.org>
+Message-ID: <ax1wg_L24sdZxb26@makrotopia.org>
 References: <cover.1793702189.git.daniel@makrotopia.org>
  <744eeec346f96d580a9215c657951f5a737e734e.1793702189.git.daniel@makrotopia.org>
- <e5dc7278-519f-4211-9969-bcae3bda4ea3@collabora.com>
+ <avstwwwxx0KrGe23@mdjait-mobl>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <e5dc7278-519f-4211-9969-bcae3bda4ea3@collabora.com>
+In-Reply-To: <avstwwwxx0KrGe23@mdjait-mobl>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_080340_897423_96B8E27E 
-X-CRM114-Status: UNSURE (   9.67  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_080428_508394_7992988F 
+X-CRM114-Status: GOOD (  16.63  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,22 +77,30 @@ X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
+Hi Mehdi,
 
-On Wed, Dec 09, 2026 at 10:24:16AM +0100, Michael Riesch wrote:
-> > +	spin_lock_irqsave(&interface->irq_lock, flags);
+On Mon, Nov 16, 2026 at 05:25:52PM +0100, Mehdi Djait wrote:
+> Could you please add this to this patch to fix the timeout issue when
+> stopping the stream: I sent a patch series to fix some issues on the
+> rkcif driver.
 >
-> Please use any of the modern guard helpers instead.
-
-Done in v2, scoped_guard(spinlock_irqsave, ...) around the two
-read-modify-write sequences.
-
-> > +	/* interrupt enable and status are shared by the streams of a block */
-> > +	spinlock_t irq_lock;
+> I fixed also the stop stream timeout issue and then I saw
+> that it is quite similar to your patch.
 >
-> Please weave in some notion of register into the name.
+> You can give this a test and tell me how it goes:
 
-It is irq_reg_lock in v2.
+Thanks, it is folded into v2 1/6 with your Suggested-by. The two
+belong together: with the source stopped after the wait, every stop
+completes from the interrupt handler, which is exactly the path that
+took the state mutex.
+
+Tested on an RV1126 with an IMX415: from the last frame to the exit of
+cam, a stop took 1.13-1.21 s before, the rkcif one second timeout
+included, and 0.11-0.14 s with the change; the slower stops that
+remain come from an out-of-tree ISP driver further down that pipeline.
+Ten service restarts and a forced line slip with the restart from
+patch 4 ran clean, and the interrupt stayed free of unhandled
+counts.
 
 _______________________________________________
 Linux-rockchip mailing list
