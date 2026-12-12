@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16D2606A6A3
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABB8606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nawjzn9P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FAOGSduy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZGI/frbJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X/EwyyQK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ffPWe3IGo2SCKUtOJcBM7IhM5OLLZ6UWJtb/WSPR66Y=; b=nawjzn9Pc+j64PRNd4+Zg0Zk08
-	m9uJVX+jbEm1oz7Kvdf7LLBhdbD4K3m/P+BpzzdO3UPI3sI8Y1mVHoR0FLz4dTRBCa9k/eznmX2xb
-	JLUmbBL8UlqZodK9jYK0luGC+TinxiFZftkzIktIgpeVgdSjKPXRQejEYFhL1vMA9fOz7L96t/TDb
-	UVWnAWGZEY9Lqw8ogYQaYEA6G6N/Jx5y29WMwrVV64o/FZiacPZS0oLQhk24iBDJAS9fuxXCYS55q
-	kodccHiylhvoFcYb2METKpo+EC0zo7uBrso8Ar2fc+RMN0oU46aYDHuQVo66atXi/FKbMAS3hVPff
-	uBNYVEQA==;
+	bh=2hT3ZpuuLr1RGiRX5aDZ0weYX8+W9YiPh7I+/3QKvTM=; b=ZGI/frbJnG2QVe0ddS6X3A0uo4
+	8LwgoBY2pNXfNH+Am9rT6nTNEnQBPFFClyXzvHndiNr/YFLkjcaeh1UfT/2mpw1wqcefrSzLC1Iz7
+	XfQ83CfUT2C7uclFUawHoC672Dg0RXuVeFVlmt85T33q/lOMX4zKr/kxUstFj25wbv2H71eW4vIo4
+	idzrLtLcgx9Xlbtte+xsD5coAu0+knkI/T/W8BckK+vyK9gDrDaEniDvggrPbQyK9UZUv0OhWb6Bn
+	zsvYgK9ZF2jHyQXK+70w+GeBK76zZ+VE8UNcELmsusANGRvB3/ljbiQK33SQoDx77u+z9GY42WmKo
+	jXl+zxjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRng-00000003Q5j-2SHU;
-	Sat, 12 Dec 2026 18:26:28 +0000
+	id 1xcRnf-00000003Q3T-1mru;
+	Sat, 12 Dec 2026 18:26:27 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnV-00000003Pkf-06JO;
+	id 1xcRnU-00000003PkV-3FBM;
 	Sat, 12 Dec 2026 18:26:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797099970;
-	bh=qbfA/2EKwmD4mWNU09kecGwvW592l4WF0Gg696tHtSE=;
+	s=mail; t=1797099969;
+	bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=FAOGSduy5gPEc+M4MwNbssSAVbvhdLh3kChXS1eupCRXS8RUD2f8x6V5RO/dIcgBi
-	 CvjuxEjXo/HidVKQgjbwydq/IUjvzEYh5zF/CRDDt9DrznuloKmCz/WrZp6opgUW16
-	 x079TGUCZbObO+5r0cm2jUHmolCGxMq4F6HANlboP4A6+pPv/7qBleJ2LB3OjJzfO8
-	 XMvW+EEQ+hLfw+bDfb6Ar6HRY7cPlij8+wWUV/9f0uMHKTKu2bor5RcuPkXht1CV0o
-	 nzwpqVm/5iFFB7bItsN+EnVd5QFh4crXRsw32Zmcb6eKjnowI+BomDm6DeopZ5n4Ri
-	 YT51487hxyFVw==
+	b=X/EwyyQK1+Ma6QgtRM4Gzlt+VxCk1Xh7KWMyIQEmuMYUtLF28v2+TKoXdQDjPILFu
+	 d8nJt97AdCh1A6eAYyjgvWscV3nEjZy69ZjmpGBTW+zNd2CcPrC3XOhs2RWGsLwR9t
+	 garANwLQIo3+dmb9gLK5PaQYuQKxiV1zjvdzcwm02qfafGAutGF8jNylnvNpy57ZIQ
+	 fZqw8hwCMpZEnR91DH0eGfL6UCjax7C0SE9TpK3RKidE9Aexq45sHgaMPHQoV8XPF5
+	 G/429XiBr42nNYnYhnE3Jlr6so0wz3KBvfvDUdFvGSgNA5bHLYOBX3allTzkT26if5
+	 RLhZEXzfOpTlg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C55FC17E3C91;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082717E3C8B;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 2659D480047; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 248EA480041; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:54 +0100
-Subject: [PATCH v13 07/23] drm/bridge: synopsys: dw-dp: Fix support for
- short I2C reads
+Date: Sat, 12 Dec 2026 19:25:53 +0100
+Subject: [PATCH v13 06/23] drm/bridge: synopsys: dw-dp: Fix AUX transfer
+ timeout race condition
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-7-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-6-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -72,26 +72,26 @@ To: Sandy Huang <hjc@rock-chips.com>,
  Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1677;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2362;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=qbfA/2EKwmD4mWNU09kecGwvW592l4WF0Gg696tHtSE=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCQWx07az3Jaek87QvjpWU8levnGoML1
- p3wJ+EJCd536okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaWvsP/1rQLF1s7ZKlki7HpIa7FoiCaIdUwbaw9aw3dXGvYSuArOJ6pqlJ48irrkC1m2jkRsO
- pg09yffeHyK3A/JmrKuTY1qHHl+B0LCR/ubmzfzZ8UQemSppZlMaVwDbPnCP1MgmumSEGjS8k+1
- 4zdaLzLtr0bnb4D6jTHg3CWBmpVdET10rLgAf1lZcPeB6IQ5lNc5JGx/FIsP7bcMccdLNpIrRLm
- UsTLT+yS/dhyNb3xJjfefPJ2JhX548+XNHCazuHBfnSbsfk0USIO+XC0Ael/g+qpPF3avMyxY1C
- 2K7CcZz/i3FL/v6ZVxd12rh5GgDivTd8wowO2LPsbPa2naCIGSh56W+6ElXAasngteyqNKvYbk1
- wE0sNaSsknQixnvd1R5vBIX5OcbKucRMcXm3uH824lYHm2uKud2e/O5mxdoBtOimik9prel/b9T
- tasuzT0IdZkjyuCvgzl4jc4uGbt2n8EAmpeL4tZtp2tplkzV1kiKdT8MQCHCIAiAx3mefhTZd9V
- grSFGS7wTGoLtkzpfvA/MVcpjE1mve4nHhuVCmxlquNdiQ+B+6HE2wbrPIw1N0oY59/2k8FBuoD
- 4djXv8jbzlknMSREJx+jCzzzXZ7PRu0foe6NibkLFgeHpT7aRxdc5tPtN28E7CLUbjk71v6RpzM
- W9yGM/7ViNz77E6wZuLc9HA==
+ bh=kZZMeL2rdRlWdNaX0vINnIw4MXBmwYF8zcpCRQEhNfo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD5sRm1Y07utF/Trp5INAU4TtXeCkUdq
+ FXtfhJmal2DX4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa1acP/icSzRkBKO9aRUul6/PJJF6ncU6JNCieDdkuE/C6wMDl8f/Ebg76roc28GgVvAIquoU
+ IVIeVt9c6ZgGqGG0CNvJzs1x6BZAz2RIQoB/WRLGXY1d1OQPMCeZTjFU0hlpFMsgzNsWgSnTNKR
+ ZMbgdZc71YqvJhpAnbjTEIVi3pstW8+8DdYky35iu0pjw2vPIgeowSZezgNjHZl5QmWD2/hPPuF
+ hKRvYqVrZSFZAdNrkanoddOXcVpUPLY/XZ0kqDJOl5wTvEo1Rk/wXG78z77RgFahJxpmGR+10i2
+ oGxLaPhj+qKY5pCPMQyARJIYLc5pOZ3CoUBfMe3RK1lJ6cD4DQY/H/ONQXLFoDoIjKXLX4MthQN
+ PKXjyZZdFGK3T/7BUiB33yNvPh+Uqf5EDst4UjZY1ob3uktR//r9IDLSJRWBnRwGiJXQZ2zOnab
+ JPt9p0dNfxIQBubCLz8tKxS68TKVj3fqCdIKTac/CT3SXdtrNJwVlET8N4/YloRMzUUJhT1kgcO
+ 9wtiNVUtXOxhBNiavyryWBt612COzS3TRnFg7usDyQOAM6anRe+NM1hiVWqqVlzJTvvzhV1SXbM
+ jOdoPgyb7kZKaCwV3D2H6uOAIcxH4mzv9xm5MStgNuYATvuDA8UEStSOvjmm5Tjgq8iP8Tt2p/I
+ KJtZ+LSlODmUciDEP2MkpvA==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102617_449282_5767F82E 
-X-CRM114-Status: GOOD (  14.08  )
+X-CRM114-CacheID: sfid-20261212_102617_031818_C64F5AAD 
+X-CRM114-Status: GOOD (  14.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,7 +102,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Igor Paunovic <royalnet026@gmail.com>, devicetree@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, Andy Yan <andyshrk@163.com>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, Sashiko <sashiko-bot@kernel.org>, kernel@collabora.com, linux-arm-kernel@lists.infradead.org
+Cc: Igor Paunovic <royalnet026@gmail.com>, devicetree@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, Sashiko <sashiko-bot@kernel.org>, kernel@collabora.com, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -113,42 +113,59 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The transfer functions returns the amount of bytes read for
-DP_AUX_I2C_READ. By returning -EBUSY for short reads, the caller has
-less information available what is going wrong and possibly simply
-resends the read request. On sinks not supporting long reads, this will
-simply run into the same issue again.
+The DP AUX transfer method uses a completion triggered by an interrupt,
+which can timeout. If the function runs into the timeout and the
+interrupt fires afterwards, the following DP aux transfer completion
+would trigger immediately without waiting for the interrupt. This in
+turn means the next one would also be broken and so on.
 
-Instead it makes more sense to return the data from the short read with
-the length information, which allows drm_dp_i2c_do_msg() to read data in
-smaller chunks and succeed in the end.
+Fix this potential issue by re-initializing the completion directly
+before sending the AUX command.
 
-Due to lack of a sink, which only supports short reads, this change is
+As this is racy (the interrupt might arrive between the completion
+re-init and the new command being programmed), also reset the AUX
+controller on timeouts and synchronize pending interrupts to guarantee
+that there are no pending AUX transfers when the dw_dp_aux_transfer()
+returns. The AUX reset is held for 10us, which is the same value used
+for the controller reset in dw_dp_reset() since the driver was
+introduced.
+
+Due to lack of a sink, which generates AUX timeouts, this change is
 effectively untested.
 
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 5a1138d7fc52..00eb9ad4f468 100644
+index 10777ac5d000..5a1138d7fc52 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1510,7 +1510,7 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
- 		if (msg->request & DP_AUX_I2C_READ) {
- 			size_t count = FIELD_GET(AUX_BYTES_READ, value) - 1;
+@@ -1465,6 +1465,8 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	if (WARN_ON(msg->size > 16))
+ 		return -E2BIG;
  
--			if (count != msg->size)
-+			if (!count || count > msg->size)
- 				return -EBUSY;
++	reinit_completion(&dp->complete);
++
+ 	switch (msg->request & ~DP_AUX_I2C_MOT) {
+ 	case DP_AUX_NATIVE_WRITE:
+ 	case DP_AUX_I2C_WRITE:
+@@ -1491,6 +1493,10 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
+ 	status = wait_for_completion_timeout(&dp->complete, timeout);
+ 	if (!status) {
+ 		dev_err(dp->dev, "timeout waiting for AUX reply\n");
++		regmap_set_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		fsleep(10);
++		regmap_clear_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, AUX_RESET);
++		synchronize_irq(dp->irq);
+ 		return -ETIMEDOUT;
+ 	}
  
- 			ret = dw_dp_aux_read_data(dp, msg->buffer, count);
 
 -- 
 2.53.0
