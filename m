@@ -2,67 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F43606A31A
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 19:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BF7606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 23:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DVauwKML;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=iYOgJYI6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OC9Ickbj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBKuAzUG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Subject:Cc:To:
-	From:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eFUsNw7ZGxDVBN1Bc2LfEl5fATVCmuB82eAo0AfjTXU=; b=DVauwKML0FiMqAfwY16VNOK/xY
-	8IZ3Xv+PAH1QAUyW31rdw+7zw5o8jIlrvE6EWO0tRpnjMToVdqYyUTLRYr92qjUn1XcGKPo6ZGuhx
-	kt+6bOhEGtvIGw2E8E2clFro1CyMNcaUetysT1O9+sea/Oi9ODl7EE3aFOmYq6IYjyoeU2gw8SW+w
-	zgZKcicNO7K4uf+lSMdgvnRuKmOXS4Y8cbfvtJkq7bCIFKTBXnF0usTtx8tiF2ASxQhG/yM74ByG2
-	GrrOSP2RUZ9Y9gZSxr5Qq7aw9cL3/p0vpEtHCakwgnNkO3n+Uv7s/1LAlca0wgUwNzZzvUbwY4EaQ
-	uvefJntQ==;
+	bh=j1wWCJr+1Ay1nQqy1NQ/BZUqyfbPUDFiIWUoxerMSJk=; b=OC9IckbjeW7OM2fudYXPgLvHn3
+	RkdVNEKj5AnCf/EfMY/98eaJuoNK9+yaDkyiP2jt/Icb9h+/q+Y9BBYYgMPiIUnc28xWq7GOqbUxF
+	F30wKKSG53bDjNmg8O1++UBYhMEZuQoIESMj8qV+ggChYgMeWDALf0+WlPPN47Z/SgbhoCbXmCTJp
+	ourK2NP3srAP19ViSFT2UQ6ZterlnIJFFm+Z4V/MfJmx8Hlx3XkPgLETPSAeqRFy8p/SnOSlnrdED
+	UX/UTYExK+xIBmFeh7tHlCReVaM5eGXbgF5FPLabtTO0K1WtyK8gFMRfiQq+vbsv11m9RdwoT7GZ4
+	gIYbcg+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcT1o-00000003Xk1-335o;
-	Sat, 12 Dec 2026 19:45:08 +0000
-Received: from out-34.mta1.migadu.com ([2001:41d0:203:375::22] helo=mta1.migadu.com)
+	id 1xcWZg-00000003kQr-3YVg;
+	Sat, 12 Dec 2026 23:32:20 +0000
+Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcT1m-00000003XjB-2MVf
+	id 1xcWZd-00000003kQ9-3n39
 	for linux-rockchip@lists.infradead.org;
-	Sat, 12 Dec 2026 19:45:08 +0000
-X-Envelope-To: linux-rockchip@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Tw6DxU/MXaMOwHJzApZro0K+oTS6UGZTHE+qRahhNKU=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797104704; v=1; x=1797709504;
- b=iYOgJYI6Rp5ch3clY0L+SzbRaeFA7Ge9yEpTJTPQmN6VfvQVNNb2j3XQGPJ/VRnlkS1oy02X
- xrd4DfCka2+SseisFTLK6IKZ6HTM5DhmptQoCGQ8S7G0DMmFgKHKSLTJo0sStxUExAxDcA61suR
- UJPWOSicwfb7HCMwBR8IctW5FpdDIoZUik+2vwOVuVgyOtIA5Tuwbdu9U3MFFPpsRp/KxeR2Z/Q
- PfTTTCondsMQds0Zf3YPMQrlYeYttfzPpdJAd4rl1I1b9m7XMWwEBKkRCbSnA578q1mY7lTB0r1
- 6PZSoqp900k3HOvf8vuFq1fUwpyjSu6g5xOZsZZBiHswA==
-X-Envelope-To: linux-rockchip@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id ae6252d9b0cd0fc4;
-	Sat, 12 Dec 2026 19:45:03 +0000
-X-Mizu-Trace-ID: ae6252d9b0cd0fc4
-X-Migadu-Flow: FLOW_OUT
+	Sat, 12 Dec 2026 23:32:19 +0000
+Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-55e0e8bdd43so13041201cf.0
+        for <linux-rockchip@lists.infradead.org>; Sat, 12 Dec 2026 15:32:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797118336; x=1797723136; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
+        b=lBKuAzUGjp2jS2gpuhi4lfHSEGnmKchj0beW0eLeu/4SEtN9v8os7JKN9J6gnas2Kp
+         G5hgBJf1BoHjf+bL6aOpDewjW8fWHcvqxHY7fa5LUZT9qsV3CQa3T+1sdY4Obd6EOLTq
+         1uJXtJjLxOLXdDjLFfF+tQSxRrNwIDkae58BmozO0K/gCdUK/S7F7CFub8LsRYmh1o61
+         PMzpiGZ9ZQLazj9O/OftRGhma5vN1bs2jc4vsUHiAvdyGcqSAv4MFCqHmNQ7sk0Kyj1t
+         +jcQ4Di5+FRL/flhTijLWBydhY0kvA4IgjN60Hg+a6X4QDKqteNd+vEtpSRE7+w1zycN
+         s6uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797118336; x=1797723136;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0wNaE2M5urJccNCJ6Tb6EuqrI2Q7L9QgcfE5Db07W28=;
+        b=e+3ystxd+zRYWComqi5VIzv93R+e8qbIpUgPAdizr7bt0DobBnYWQ9Yb4v6Zd1M2iq
+         h/WIeaSSUr4OHvDpX3zbGsJCmZgc5f5Rzym/0GIJ9tuR1mKEM1kzJPtQQsy6GwvVtYkM
+         PUFAWSLgc+rzCcM/bFT23VPW4tIne93bQjthpydF/E8OmEjhlkxDdSyAjgjnK6gqGw3v
+         S0lzFecX/sZ0OZI8EDonRvmfz3YNdkDWrMLNhgMt+LfA3B3wQ7i7gDVSjQZQoOaFzHSQ
+         vMZIbFhxjIQjU9jUuPyNOSfBR4wIY9GSutd0IKKitVH0PVXNbWJTs0NfanpjjSEG5abK
+         ivCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRzWx/0oi1Q+Q0I+0f2LBeqcnGqFf79kMrZZLB/eFwJyV6EwvkvrcfOY9/txQe1+ko1LxoVAWcuM/YZxWFwg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z/0Q49LetTYvXkdNRf7elUM4ka9JHacDpraJuSx5hOKr11Mk/rb
+	x5ZXFAswTXbATIi5ITdw/FseM9W61FLvPyXd0EqIM0Y7IBxyeJ3ZzGet
+X-Gm-Gg: AZFdTZeycfBrQCwPYv25rR4DTQvDqZAJ+HX4h4Vnux+hfIiRfFlIrq5PdxTcZcZfWG2
+	mlUewvTZMZQuhpYzJl4X7dIVtwL2rXA93qQ/H5rgDwlWXjk8OqhQ7F4KP3HMvD0QcrKOJDcWrCJ
+	Ud7Dh7jvlNEL8Nh0ksyddssm/WLPKr3wTNwzqGrkWbdgPqXT8JqWTgNo/BU+1ODpiNdN9ZqHlpp
+	/Hm+f8iXBdQPUleSZRG+QlXkp1Bj4yUaqSNmwKZsev9dfSqj0VrsbH/0ISYHkuMc/EDGnLVqw7y
+	4tlw4Z5FqrXTnkXrDjg5obdMu6GqanmcA/yxrFXdM4WWyxy1+LEaHPaVLq2MGw0QlMLTc+kBo7w
+	suNZSpdQj4arll1NlZWo5wAN3V30DVfikbrehwqqax6rb/uJbB6lpG5jjnr9ywdvLG1cHV1xDyK
+	UtYEHdJS3Q+Vrlr3xPL5+JWLlmVreY29KpPasNEPPBkIijIfVrYs/UYhLXDi/tnDT0HLcEnaxVB
+	veniVZ7eQQ469KGeXebJntYvZfmws1lwvwBjske3eQl7Xv5IQKJ6ZXRV0AUke/XjZxrKJ0jQAYQ
+	CToGiMQebBKl90PVJm2GaOoRYWq1POr7WybFTSPRGsQ+gGv9n95qK/UGpTZguPaX4GdhnG8avt+
+	tcvHh1xu/Cgg/yIBVgc2qA+26u+aCJzxHeHZAtM7s/g==
+X-Received: by 2002:a05:622a:7593:b0:55e:af3a:ff5f with SMTP id d75a77b69052e-55eaf3b033amr23689481cf.5.1797118335920;
+        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
+Received: from p620.localdomain (modemcable175.9-80-70.mc.videotron.ca. [70.80.9.175])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795a514sm1458686d6.3.2026.12.12.15.32.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 15:32:15 -0800 (PST)
+From: Alexis Cuglietta <alexis.cuglietta@gmail.com>
+To: aiyengar1990@gmail.com
+Cc: badhri@google.com,
+	heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	linux@roeck-us.net,
+	heiko@sntech.de,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] usb: typec: tcpm: Don't cut a pending state delay short on a re-queue
+Date: Sat, 12 Dec 2026 18:31:22 -0500
+Message-ID: <20261212233122.2815174-1-alexis.cuglietta@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
+References: <20261126-tcpm-attach-reboot-v3-1-1c97dfa5024a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Sat, 12 Dec 2026 20:45:02 +0100
-Message-Id: <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sebastian Reichel"
- <sebastian.reichel@collabora.com>, "Heiko Stuebner" <heiko@sntech.de>,
- "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang" <wsa@kernel.org>,
- "Jensen Huang" <jensenhuang@friendlyarm.com>
-Cc: <linux-arm-kernel@lists.infradead.org>,
- <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
- <kernel@collabora.com>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com>
-In-Reply-To: <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com>
+MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_114506_750418_089FB1F1 
-X-CRM114-Status: GOOD (  16.32  )
+X-CRM114-CacheID: sfid-20261212_153217_989865_F9030EE5 
+X-CRM114-Status: GOOD (  10.24  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,92 +110,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 12, 2026 at 6:39 PM CET, Diederik de Haas wrote:
-> On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
->> On the RK3576 Sige5 during shutdown the following trace appears on
->> kernels with multi-core support and lockdep enabled:
->>
->> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
->> ...
->> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
->> ...
->> [  167.972228] Call trace:
->> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
->> [  167.972796]  disable_irq+0x44/0x60
->> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
->> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
->> [  167.973925]  __i2c_transfer+0x180/0x9d8
->> [  167.974269]  i2c_transfer+0xc4/0x180
->> [  167.974589]  regmap_i2c_read+0x64/0xc0
->> [  167.974924]  _regmap_raw_read+0x120/0x468
->> [  167.975283]  _regmap_bus_read+0x4c/0xa8
->> [  167.975626]  _regmap_read+0x6c/0x260
->> [  167.975945]  _regmap_update_bits+0x104/0x160
->> [  167.976325]  regmap_update_bits_base+0x5c/0x90
->> [  167.976720]  rk808_power_off+0x70/0x110
->> ...
->>
->> Avoid waiting for a handler from another CPU to finish to fix the
->> problem. At shutdown time this won't happen as the other CPUs are
->> already stopped. Apart from that disable_irq_nosync() still prevents new
->> invocations of the handler, which is what avoids the spinlock recursion.
->> A handler already running on another CPU is serialized against the poll
->> loop via i2c->lock.
->>
->> Cc: stable@vger.kernel.org
->> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
->> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->
-> In an entirely different context (I think) I tested this patch:
-> https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com/
->
-> So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5S,
-> so feel free to include:
->
-> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+Hi Arun,
 
-I just replied to my above linked mail: I did similar tests on NanoPC-T6 Plus
-and either reverting 128115b520c6 or applying this patch also resolved the
-poweroff issue I had with my NanoPC-T6 Plus.
-So AFAIC, you can add that to the Tested-by device list.
+I independently reproduced the same TCPM timing issue on an
+Orange Pi Zero 3W (Allwinner A733) connected to a UPERFECT
+18.5-inch USB-C DisplayPort touchscreen monitor.
 
-Cheers,
-  Diederik
+The display remained black after boot with the USB-C cable
+connected, while unplugging and reconnecting the cable restored
+normal operation.
 
->> ---
->>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
->>  1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
->> index 9ec3beced9f9..a07c60ab07b4 100644
->> --- a/drivers/i2c/busses/i2c-rk3x.c
->> +++ b/drivers/i2c/busses/i2c-rk3x.c
->> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapter *adap,
->>  			time_left = wait_event_timeout(i2c->wait, !i2c->busy,
->>  						       msecs_to_jiffies(WAIT_TIMEOUT));
->>  		} else {
->> -			disable_irq(i2c->irq);
->> +			disable_irq_nosync(i2c->irq);
->>  			rk3x_i2c_start(i2c);
->>  
->>  			time_left = rk3x_i2c_wait_xfer_poll(i2c);
->>
->> ---
->> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
->> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
->>
->> Best regards,
->> --  
->> Sebastian Reichel <sebastian.reichel@collabora.com>
+During debugging, I observed the PORT_RESET to PORT_RESET_WAIT_OFF
+transition taking only 8 us instead of the requested 100 ms.
 
+I applied your v3 patch 1/2 without modification to the Orange Pi
+vendor kernel based on Linux 6.6.98, without applying patch 2/2.
 
+Results with patch 1/2 applied:
+
+- 10/10 warm reboots and 5/5 cold boots with DRM connectivity
+  and USB touchscreen enumeration.
+- All 34 observed PORT_RESET delays respected the requested
+  100 ms interval, ranging from 100.023 to 100.162 ms.
+- 5/5 USB-C hotplug tests restored DP Alt Mode and HPD.
+
+One hotplug test still resulted in a black display after two
+USB-PD Hard Resets, despite subsequent recovery of PD negotiation,
+DP Alt Mode and HPD. I am investigating this separately.
+
+For completeness, the tested vendor kernel includes pre-existing
+local driver and diagnostic changes, as well as Device Tree
+changes including the self-powered property and a USB 2.0-only
+PHY configuration. These were held constant for the before/after
+comparison.
+
+Regarding a possible stable backport, I also verified that the
+patch applies cleanly to the official Linux 6.6.164 tree
+(git apply --check, exit status 0).
+
+While I have not runtime-tested the official 6.6.164 tree,
+the successful tests on the 6.6.98-based vendor kernel provide
+additional validation on an older kernel series and a different
+SoC platform.
+
+Tested-by: Alexis Cuglietta <alexis.cuglietta@gmail.com>
+
+Thank you for your work on this issue.
+
+Best regards,
+Alexis
 
 _______________________________________________
 Linux-rockchip mailing list
