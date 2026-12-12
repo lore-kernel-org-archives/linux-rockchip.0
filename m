@@ -2,63 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B7E606A31D
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 14:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD92606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 14:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dNhywM4q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=cnXxb8pi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oy9IbH7l;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=c7ZbD+Q8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:Subject:Cc:
+	To:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WlvGfN+eXP6QXUA3kwCD24hItITq1GYOiJnkGAxTbmw=; b=dNhywM4qo1+j0pkHRQA67yKEYh
-	8nwquUjilUnqQH/TFzpC8EzYoKC3tR6UHcukm++tQAStCeux6BLF/ZwlYB4LqAkOa3mibac9y+yV1
-	zbyG6vnCDTzjN3zI/YdynxqucRrde/3gc3Xd8cLPJPsWRMyCzgf3P/MRbQxzT3YLHW5541O7NEGRU
-	JmLoDJfMmJkfG4YQ9oNUkAnszUiX4yQmBiF7XL1lp1itAYiKSvAaUFtPIH8tIX6p7FZxx7Cm/9DdT
-	hqa4xNWe9r8LlvDksT8gsdN8mlY1bqXcYUPk/Wz9X1E57Dlr5uae+IpkVGadXX7mcMURZ/4wMAk4U
-	qNquddww==;
+	bh=rIKDVH4x2e5BiRSm0B/pF0CE3N0/JshVoXIOghxVAZc=; b=Oy9IbH7ldMrwRKeLrEInDIlDD7
+	uoW21VjHlTxOShJ+GU3I34L1hH/udSmsEx8bS4ZaPTa7jP0h0b8k4vg88hD/20ZApKJcx4VPQ5ZC7
+	8pMnZ9lpJ8oJmZGSDkvedL5ur9YQXHxhp7SvzJzpb8vLzYnaJx2zrjhRA10hWmChA8BD8zLTzrjdg
+	fx0gZnf/ZkrDtU0R5QRrwD5lKfHfl0lN74R/5ppemVQ07IEAzgyiYHm0R+jbIFaqHrtvD4VNaz7C/
+	JVVsWEB+d4SiU4KihtPgpBQorYuJukhXoAiNneNb6jouc6obZBRhNsO7VZ6hZb192JEjk5XsJalPY
+	y/P340NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcO3H-00000003AkD-3xTI;
-	Sat, 12 Dec 2026 14:26:19 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xcO4x-00000003Awe-0fLZ;
+	Sat, 12 Dec 2026 14:28:03 +0000
+Received: from out-115.mta0.migadu.com ([2001:41d0:1004:224b::73] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcO3D-00000003AiL-3Bh7
+	id 1xcO4u-00000003Avy-09rz
 	for linux-rockchip@lists.infradead.org;
-	Sat, 12 Dec 2026 14:26:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=LhDftLj0XMyOZ+/vjlFAqc+VJHWEYjt3AhUIxItOHTI=; b=cnXxb8piLyxt/Z/puUaBtY8I8U
-	0GsNJn8tQkyuKrAtzRgZMrgEdAR+eo/TJ1veHKc544nQrnDH3o1pLPOhtKqzOpwvpVfKhSlEn14Le
-	N1eoTogHXAWTLB92XyUsF57sCI70nrsNWNmh4CmRIzL7k60HylDE93kolJ5tcbcXSf7cwY6Vl0vO6
-	97OvlaNP/wM4a+xlruqtDj7i4KdMPjYPJGd5XHEAHUwY0jV1oE2h/IxHGts4CFghQHmW1IcFxGCAa
-	tJ0oshwNpoU0ybECPn/CI7Tbje+x/HtWIDhhF9sFEZHFQS8gHsF1uCtbmYzkDo0/7yTRtk8kginH6
-	0kQk9rIw==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Tobias Schramm <t.schramm@manjaro.org>,
- Sally Haj <sallysocial-int@yahoo.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Sat, 12 Dec 2026 15:26:07 +0100
-Message-ID: <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
-In-Reply-To: <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
- <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
+	Sat, 12 Dec 2026 14:28:02 +0000
+X-Envelope-To: linux-rockchip@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=FvExjAh/OEdOnHt0/dwJT2K9luwXGRbqX0ZiPSu0GrY=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797085674; v=1; x=1797690474;
+ b=c7ZbD+Q8c2VJbVojxi8X/ZrcmJL21QWM9mOUtpcub3z1E5l59K0beZ6wP8w9KmGiYeYr/vGH
+ wFmSWakU97iELEPQZywsoPuWyPZHfzh7M/o+8mKKggSrSnjlV3KCMvTbi/D7YkwiP7miGocKD/k
+ 9e+ziKF43tuchcAxwmNQdCCWktyE4PdL8vjtFNg48TswXFUGqTkHu1XuCvV6RfYLEjr6yHmEp9K
+ vjp8/j6ntz07UAnyESBRpzpMdXvWOL5m7DVp6tShczr4AsUriTduiywdGwyQHG1lfux4Zn8E+rB
+ U1ltRTYI3N8evDTQaPrqxBjyJ4T3vXIxt6kZyEfpAQJKg==
+X-Envelope-To: linux-rockchip@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 03507c364a4b3dd6;
+	Sat, 12 Dec 2026 14:27:54 +0000
+X-Mizu-Trace-ID: 03507c364a4b3dd6
+X-Migadu-Flow: FLOW_OUT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+Date: Sat, 12 Dec 2026 15:27:53 +0100
+Message-Id: <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+To: "Sally A.haj" <sallysocial-int@yahoo.com>, "Eric Anderson"
+ <ejona86@gmail.com>, "Lee Jones" <lee@kernel.org>, "Heiko Stuebner"
+ <heiko@sntech.de>
+Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
+ power off completely since v7.3.6
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_062616_038388_1DFE4B4E 
-X-CRM114-Status: GOOD (  40.88  )
+X-CRM114-CacheID: sfid-20261212_062800_700857_7C212A6C 
+X-CRM114-Status: GOOD (  10.65  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -69,163 +74,72 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgU2FsbHksCgpBbSBTYW1zdGFnLCAxMi4gRGV6ZW1iZXIgMjAyNiwgMDQ6MTY6NTggTWl0dGVs
-ZXVyb3DDpGlzY2hlIE5vcm1hbHplaXQgc2NocmllYiBTYWxseSBIYWo6Cj4gSGkgSGVpa28sCj4g
-Cj4gVGhhbmtzIGZvciBsb29raW5nIGludG8gdGhpcyEgSSBjb25uZWN0ZWQgYSBzZXJpYWwgY29u
-c29sZSBhbmQgY2hlY2tlZAo+IHRoZSByZWdpc3RlcmVkIHBvd2VyLW9mZiBoYW5kbGVycywgYW5k
-IGl0IHR1cm5zIG91dCB5b3VyIFNZU19PRkZfUFJJTwo+IHN1c3BpY2lvbiB3YXMgc3BvdCBvbiDi
-gJQgc3BlY2lmaWNhbGx5LCBlZmlfcG93ZXJfb2ZmIGlzIHByZWVtcHRpbmcKPiByazgwOF9wb3dl
-cl9vZmYuCgpUaGFua3MgYSBsb3QgZm9yIGRpdmluZyB0aGF0IGRlZXAgaW50byB0aGlzLgoKSnVz
-dCBmb3Iga2lja3MsIGNhbiB5b3UgY2hlY2sgd2hhdCBoYXBwZW5zIHdoZW4geW91IGdpdmUgdGhl
-IHJrODA4CnBvd2Vyb2ZmIGEgU1lTX09GRl9QUklPX0ZJUk1XQVJFICsgMiA/CgoKTGlrZSByaWdo
-dCBub3csIHBzY2lfc3lzX3Bvd2Vyb2ZmICBpcyBydW5uaW5nIGFzIFNZU19PRkZfUFJJT19ERUZB
-VUxUCnByaW9yaXR5ICh2aWEgdGhlIGxlZ2FjeSBoYW5kbGluZykgYW5kIGVmaV9wb3dlcl9vZmYg
-aXMgdHJ5aW5nIHRvIGdldCBpbgpmcm9udCBvZiBhY3BpIGFzIHlvdSBmb3VuZCBvdXQgLSBhbmQg
-d2Ugc29ydCBvZiBuZWVkIHRvIGJlIG1vcmUgaW1wb3J0YW50CnRoYW4gYWxsIG9mIHRoZW0gLgoK
-U28gaXQgd291bGQgYmUgaW50ZXJlc3RpbmcgdG8gc2VlIHdoYXQgaGFwcGVucyBpZiB3ZSB0cnkg
-dG8gZ2V0IGluIGZyb250Cm9mIGVmaSBoZXJlIDstKSAuCgoKQmVjYXVzZSB3aGlsZSBhIHJldmVy
-dCBtaWdodCBiZSB0aGUgZWFzeSBjaG9pY2UsIHRoaXMgZ2V0cyB1cyBiYWNrIHRvCndoZXJlIHRo
-aXMgdGhlbiBmYWlscyBmb3Igc29tZW9uZSBlbHNlIGFnYWluLCBzbyB3ZSBnZXQgYW5vdGhlciBj
-b21taXQKaW4gdGhlIChzaG9ydCkgZnV0dXJlLgoKSW4gdGhlIGVuZCBhIHJldmVydCBtaWdodCBz
-dGlsbCBiZSB0aGUgc2hvcnQgdGVybSAic29sdXRpb24iIEkgZ3Vlc3MuCgoKQW5kIGZvciBhIGJp
-dCBtb3JlIGxpa2UgMiB5ZWFycyB3ZSBoYXZlIFthXSBkb2luZyBzb21lIG9mIHRoZSBzYW1lLCBh
-bmQKb25seSBqdXN0IHN0b3BwZWQgYmVjYXVzZSBvZiB0aGUgbWlzc2luZyBzcGkgYXRvbWljIHRy
-YW5zZmVyICh3aGljaCBJCmltcGxlbWVudGVkIGxhc3QgbW9udGgpLgoKRXNwZWNpYWxseSBiZWNh
-dXNlIG9mIHRoZSAia2lsbCBvZmYgdGhlIGJvYXJkIHBvd2VyIGFuZCB0aGUga2VybmVsIGRvZXMK
-c29tZSBleHRyYSBzdGVwcyBhZnRlciB0aGUgcHJlcGFyZSBoYW5kbGVyIiBpbiB0aGF0IHBhdGNo
-IG1lc3NhZ2UuCgoKQWxzbyB0aGVyZSBpcyBbYl0gdG8gY29udGVudCB3aXRoIC0gc29tZSBzbGVl
-cCBpc3N1ZSBpbiB0aGUgaTJjIHRyYW5zZmVyCnRoYXQgd291bGQgYWN0dWFsbHkgc2VuZCB0aGUg
-cG93ZXItb2ZmIGNvbW1hbmQgdG8gdGhlIHBtaWMuCgoKSGVpa28KCgpbYV0gaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvYWxsLzIwMjQwNzMwMTgwOTAzLjgxNjg4LTEtc2ViYXN0aWFuLnJlaWNoZWxA
-Y29sbGFib3JhLmNvbS8KW2JdIGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2xpbnV4LWkyYy8yMDI2
-MTEyNy1yazN4LWF0b21pYy10cmFuc2Zlci1maXgtdjEtMS0wNzZjOTRjMDcyNDFAY29sbGFib3Jh
-LmNvbS8KCgo+IEZpcm13YXJlIC8gYm9vdCBlbnZpcm9ubWVudDoKPiAKPiDigKIgQm9vdGxvYWRl
-cjogVS1Cb290IDIwMjYuMDQgKEFwciAxMSAyMDI2KSAtPiBVRUZJICsgR1JVQgo+IOKAoiBSZWxl
-dmFudCBib290IGRtZXNnIGxpbmVzIG9uIDcuMy42Ogo+IGVmaTogRUZJIHYyLjExIGJ5IERhcyBV
-LUJvb3QKPiBlZmk6IFJUUFJPUD0weGYzZWE3MDQwIFNNQklPUyAzLjA9MHhmNGYzMjAwMCBNT0t2
-YXI9MHhmM2U2MDAwMAo+IElOSVRSRD0weGYzZTNjMDQwIFJORz0weGYzZTNiMDQwIE1FTVJFU0VS
-VkU9MHhmM2UzYTA0MAo+IHBzY2k6IHByb2JpbmcgZm9yIGNvbmR1aXQgbWV0aG9kIGZyb20gRFQu
-Cj4gcHNjaTogUFNDSXYxLjEgZGV0ZWN0ZWQgaW4gZmlybXdhcmUuCj4gcHNjaTogVXNpbmcgc3Rh
-bmRhcmQgUFNDSSB2MC4yIGZ1bmN0aW9uIElEcwo+IHBzY2k6IE1JR1JBVEVfSU5GT19UWVBFIG5v
-dCBzdXBwb3J0ZWQuCj4gcHNjaTogU01DIENhbGxpbmcgQ29udmVudGlvbiB2MS41Cj4gUmVtYXBw
-aW5nIGFuZCBlbmFibGluZyBFRkkgc2VydmljZXMuCj4gcms4MDgtcnRjIHJrODA4LXJ0Yy4yLmF1
-dG86IHJlZ2lzdGVyZWQgYXMgcnRjMAo+IAo+IFNlcmlhbCBjb25zb2xlIHNodXRkb3duIGNvbXBh
-cmlzb246Cj4gCj4g4oCiIE9uIDcuMy41ICh3b3JrcywgY3V0cyBwb3dlciBjbGVhbmx5KToKPiBT
-ZXJpYWwgb3V0cHV0IHN0b3BzIGltbWVkaWF0ZWx5IGFmdGVyIHN5c3RlbWQgcmVhY2hlcyBwb3dl
-cm9mZi50YXJnZXQg4oCUCj4gcmVib290OiBQb3dlciBkb3duIGlzIG5ldmVyIHByaW50ZWQsIGJl
-Y2F1c2Ugcms4MDhfcG93ZXJfb2ZmKCkgY3V0cwo+IHBvd2VyIGR1cmluZyBkb19rZXJuZWxfcG93
-ZXJfb2ZmX3ByZXBhcmUoKS4KPiDigKIgT24gNy4zLjYgd2l0aCBsb2dsZXZlbD03IChmYWlscyB0
-byBjdXQgcG93ZXIsIGJvYXJkIHJlbWFpbnMgcGFydGlhbGx5Cj4gcG93ZXJlZCB3aXRoIGF1ZGli
-bGUgY29pbCBub2lzZSk6Cj4gWyAgMTkzLjk4MzMzNF0gc3lzdGVtZC1zaHV0ZG93blsxXTogUG93
-ZXJpbmcgb2ZmLgo+IFsgIDE5NC4yMTEyMTVdIHhoY2ktaGNkIHhoY2ktaGNkLjUuYXV0bzogcmVt
-b3ZlLCBzdGF0ZSA0Cj4gLi4uCj4gWyAgMTk0LjIyNjk0MF0ga3ZtOiBleGl0aW5nIGhhcmR3YXJl
-IHZpcnR1YWxpemF0aW9uCj4gWyAgMTk0LjIyODQ2OV0gcmVib290OiBQb3dlciBkb3duCj4gTm8g
-ZXJyb3Igb3Igd2FybmluZyBpcyBwcmludGVkIGFmdGVyIHJlYm9vdDogUG93ZXIgZG93biAobm90
-aGluZyBmcm9tCj4gcms4MDhfcG93ZXJfb2ZmKCkgb3IgaTJjLXJrM3gpLgo+IAo+IEluc3BlY3Rp
-bmcgcG93ZXJfb2ZmX2hhbmRsZXJfbGlzdCwgcG93ZXJfb2ZmX3ByZXBfaGFuZGxlcl9saXN0LCBh
-bmQKPiBwbV9wb3dlcl9vZmYgdmlhIC9wcm9jL2tjb3JlIG9uIDcuMy41IHNob3dzOgo+IAo+IHBt
-X3Bvd2VyX29mZiA9IHBzY2lfc3lzX3Bvd2Vyb2ZmCj4gcG93ZXJfb2ZmX2hhbmRsZXJfbGlzdCAo
-U1lTX09GRl9NT0RFX1BPV0VSX09GRik6Cj4gcHJpbz0yMjUgIGNiPWVmaV9wb3dlcl9vZmYgICAg
-ICAgIChTWVNfT0ZGX1BSSU9fRklSTVdBUkUgKyAxKQo+IHBvd2VyX29mZl9wcmVwX2hhbmRsZXJf
-bGlzdCAoU1lTX09GRl9NT0RFX1BPV0VSX09GRl9QUkVQQVJFKToKPiBwcmlvPTE5MiAgY2I9cms4
-MDhfcG93ZXJfb2ZmICAgICAgKFNZU19PRkZfUFJJT19ISUdIKQo+IAo+IFNvIG9uIHRoaXMgVUVG
-SS1ib290ZWQgUGluZWJvb2sgUHJvOgo+IAo+IOKAoiBlZmlfc2h1dGRvd25faW5pdCgpIChkcml2
-ZXJzL2Zpcm13YXJlL2VmaS9yZWJvb3QuYykgcmVnaXN0ZXJzCj4gZWZpX3Bvd2VyX29mZiBpbiBT
-WVNfT0ZGX01PREVfUE9XRVJfT0ZGIGF0IHByaW9yaXR5Cj4gU1lTX09GRl9QUklPX0ZJUk1XQVJF
-ICsgMSAoMjI1KSwgYmVjYXVzZSBhcm02NCdzCj4gZWZpX3Bvd2Vyb2ZmX3JlcXVpcmVkKCkKPiBy
-ZXR1cm5zIHRydWUgd2hlbmV2ZXIgRUZJX1JVTlRJTUVfU0VSVklDRVMgaXMgZW5hYmxlZCBhbmQg
-VS1Cb290Cj4gYWR2ZXJ0aXNlcyBFRklfUlRfU1VQUE9SVEVEX1JFU0VUX1NZU1RFTS4KPiDigKIg
-Q29tbWl0IDEyODExNWI1MjBjNiAoIm1mZDogcms4eHg6IFJlZ2lzdGVyIHBvd2Vyb2ZmIGhhbmRs
-ZXIgaW4gYXRvbWljCj4gcGhhc2UiKSBtb3ZlZCByazgwOF9wb3dlcl9vZmYgZnJvbSBTWVNfT0ZG
-X01PREVfUE9XRVJfT0ZGX1BSRVBBUkUgaW50bwo+IFNZU19PRkZfTU9ERV9QT1dFUl9PRkYgYXQg
-U1lTX09GRl9QUklPX0hJR0ggKDE5MikuCj4g4oCiIEJlY2F1c2UgMjI1ID4gMTkyLCBlZmlfcG93
-ZXJfb2ZmIG5vdyBydW5zIGJlZm9yZSByazgwOF9wb3dlcl9vZmYuCj4gVS1Cb290J3MgZWZpX3Jl
-c2V0X3N5c3RlbShFRklfUkVTRVRfU0hVVERPV04pIGNhbGxzCj4gUFNDSV8wXzJfRk5fU1lTVEVN
-X09GRiBhbmQgc3BpbnMgZm9yZXZlciAod2hpbGUgKDEpOykuIE9uIFJLMzM5OSwKPiBURi1BJ3Mg
-cm9ja2NoaXBfc29jX3N5c3RlbV9vZmYoKSBvbmx5IHRvZ2dsZXMgYSBncGlvLXBvd2Vyb2ZmIHBp
-bgo+ICh3aGljaCBQaW5lYm9vayBQcm8gZG9lc24ndCBoYXZlOyBpdCBwb3dlcnMgb2ZmIHZpYSBS
-SzgwOCBJMkMpLCBzbyBpdAo+IG5ldmVyIHBvd2VycyBvZmYgYW5kIG5ldmVyIHJldHVybnMgdG8g
-TGludXgg4oCUIHJrODA4X3Bvd2VyX29mZiBpcyBuZXZlcgo+IHJlYWNoZWQuCj4gCj4gQmVmb3Jl
-IDEyODExNWI1MjBjNiwgdGhpcyB3YXMgbWFza2VkIGJlY2F1c2Ugcms4MDhfcG93ZXJfb2ZmIHJh
-biBpbgo+IFNZU19PRkZfTU9ERV9QT1dFUl9PRkZfUFJFUEFSRSBhaGVhZCBvZiBhbGwgU1lTX09G
-Rl9NT0RFX1BPV0VSX09GRgo+IGhhbmRsZXJzLgo+IAo+IEZ1bGwgZG1lc2cgZnJvbSA3LjMuNiBp
-cyBhdHRhY2hlZCwgYW5kIEknbSBoYXBweSB0byB0ZXN0IGFueSBwYXRjaC4KPiBUaGFua3MsCj4g
-U2FsbHkKPiAKPiAKPiBPbiBGcmksIDIwMjYtMTItMTEgYXQgMTM6MDUgKzAxMDAsIEhlaWtvIFN0
-w7xibmVyIHdyb3RlOgo+ID4gSGksCj4gPiAKPiA+IEFtIEZyZWl0YWcsIDExLiBEZXplbWJlciAy
-MDI2LCAwNzoyMToyOCBNaXR0ZWxldXJvcMOkaXNjaGUgTm9ybWFsemVpdAo+ID4gc2NocmllYiBT
-YWxseSBBLmhhajoKPiA+ID4gQWZ0ZXIgdXBncmFkaW5nIGZyb20gTGludXggNy4zLjUgdG8gNy4z
-LjYgb24gYSBQaW5lNjQgUGluZWJvb2sgUHJvCj4gPiA+IChSSzMzOTkgKyBSSzgwOCBQTUlDKSwg
-YHBvd2Vyb2ZmYCBubyBsb25nZXIgcG93ZXJzIHRoZSBoYXJkd2FyZSBvZmYKPiA+ID4gY29tcGxl
-dGVseS4KPiA+IAo+ID4gVGhpcyBpcyBtb3JlIG9mIGEgZ2F0aGVyaW5nIG9mIGluZm9zLCB3aGVy
-ZSBJIHN0ZXBwZWQgdGhyb3VnaCB0aGUKPiA+IGNvZGUgdG8KPiA+IHNlZSB3aGF0IGhhcHBlbnMg
-d2hlcmU6Cj4gPiAKPiA+IC0gVGhlIHBpbmVib29rIHBybyB3YXMgYWRkZWQgYmFjayBpbiAyMDIw
-IFswXSB3aXRoIHRoZQo+ID4gICBzeXN0ZW0tcG93ZXItY29udHJvbGxlciBwcm9wZXJ0eSBhbHJl
-YWR5IGluIHBsYWNlCj4gPiAtIEkgYXNzdW1lIHBvd2VyLW9mZiB3b3JrZWQgYXQgdGhhdCBwb2lu
-dAo+ID4gCj4gPiAtIEJhY2sgdGhlbiB0aGUgbWZkL3JrODA4LmMgd2FzIHN0aWxsIHVzaW5nIHRo
-ZSBwbV9wb3dlcl9vZmYgZnVuY3Rpb24KPiA+ICAgcG9pbnRlciwgaXQgd2FzICJvbmx5IiBjb252
-ZXJ0ZWQgdG8gdGhlIHN5c19vZmZfaGFuZGxlciBpbiAyMDIzIFsxXQo+ID4gLSB0aGUgcG1fcG93
-ZXJfb2ZmIGNhbGxiYWNrIGNvbnZlcnRzIHRvIHN5c19vZmZfaGFuZGxlciBpbiB0aGUKPiA+ICAg
-U1lTX09GRl9NT0RFX1BPV0VSX09GRiArIFNZU19PRkZfUFJJT19ERUZBVUxUIHN0YWdlcyBbMl0K
-PiA+IAo+ID4gU28gdGhlIG9ubHkgZGlmZmVyZW5jZSBpcyB0aGUgU1lTX09GRl9QUklPLWxldmVs
-IHJpZ2h0IG5vdywgYmV0d2Vlbgo+ID4gd29ya2luZyBpbiB0aGUgYmVnaW5uaW5nIGFuZCBub3Qt
-d29ya2luZyBub3cgaXQgc2VlbXMuCj4gPiAKPiA+IFNhZGx5IEkgZG9uJ3QgaGF2ZSBhIFBpbmVi
-b29rIFBybyBteXNlbGYgdG8gc2VlIHdoYXQncyB1cCwgc28ga2VybmVsCj4gPiBsb2dzIHdvdWxk
-IGRlZmluaXRseSBiZSBhcHByZWNpYXRlZC4KPiA+IAo+ID4gSWRlYWxseSBhbHNvIHRoZSBvbmVz
-IGZyb20gc2h1dGRvd24gaXRzZWxmLCBidXQgSSBkb24ndCBrbm93IGlmIHlvdQo+ID4gaGF2ZSBh
-IHNlcmlhbCBjb25zb2xlIG9uIHlvdXIgZGV2aWNlLgo+ID4gCj4gPiAKPiA+IEhlaWtvCj4gPiAK
-PiA+IAo+ID4gWzBdCj4gPiBodHRwczovL2dpdC5rZXJuZWwub3JnL3B1Yi9zY20vbGludXgva2Vy
-bmVsL2dpdC90b3J2YWxkcy9saW51eC5naXQvY29tbWl0Lz9pZD01YTY1NTA1YTY5ODg0NDNiMjEx
-ZDNiZjNmNWJiNWI3OTkwN2MzM2I5Cj4gPiBbMV0KPiA+IGh0dHBzOi8vZ2l0Lmtlcm5lbC5vcmcv
-cHViL3NjbS9saW51eC9rZXJuZWwvZ2l0L3RvcnZhbGRzL2xpbnV4LmdpdC9jb21taXQvP2lkPTRm
-ZWM4YTVhODVjNDk1ODUxMDA3MDg0ZTYzMmI3ZjNmODdjYjdiZGIKPiA+IFsyXQo+ID4gaHR0cHM6
-Ly9naXQua2VybmVsLm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvdG9ydmFsZHMvbGludXgu
-Z2l0L3RyZWUva2VybmVsL3JlYm9vdC5jP2lkPTRmZWM4YTVhODVjNDk1ODUxMDA3MDg0ZTYzMmI3
-ZjNmODdjYjdiZGIjbjY1MAo+ID4gCj4gPiA+IFN5bXB0b21zOgo+ID4gPiAtIFVzZXJzcGFjZSBz
-aHV0ZG93biAoc3lzdGVtZCkgY29tcGxldGVzIGNsZWFubHkgaW4gfjQgc2Vjb25kcyBhbmQKPiA+
-ID4gdGhlCj4gPiA+ICAgZGlzcGxheSB0dXJucyBvZmYuCj4gPiA+IC0gSG93ZXZlciwgdGhlIGJv
-YXJkIHJlbWFpbnMgcGFydGlhbGx5IHBvd2VyZWQ6IGZhaW50Cj4gPiA+IGVsZWN0cmljYWwvY29p
-bAo+ID4gPiAgIG5vaXNlIGlzIGF1ZGlibGUgZnJvbSB0aGUgdW5kZXJzaWRlIG9mIHRoZSBsYXB0
-b3AsIGFuZCBsZWF2aW5nCj4gPiA+IHRoZQo+ID4gPiAgIGxhcHRvcCBwb3dlcmVkIG9mZiBmb3Ig
-Mi0zIGRheXMgZHJhaW5zIHRoZSBiYXR0ZXJ5IHRvIDAlCj4gPiA+IChvYnNlcnZlZAo+ID4gPiAg
-IHR3aWNlOiAzMyUgLT4gMCUgb3ZlciA3MmgsIGFuZCAyMiUgLT4gMCUgb3ZlciA2NGgpLgo+ID4g
-PiAtIEJvb3RpbmcgYmFjayBpbnRvIDcuMy41IGFuZCBydW5uaW5nIGBwb3dlcm9mZmAgcG93ZXJz
-IHRoZSBsYXB0b3AKPiA+ID4gb2ZmCj4gPiA+ICAgY29tcGxldGVseSAoY29tcGxldGVseSBzaWxl
-bnQpLgo+ID4gPiAKPiA+ID4gSGFyZHdhcmUgJiBlbnZpcm9ubWVudDoKPiA+ID4gLSBEZXZpY2U6
-IFBpbmU2NCBQaW5lYm9vayBQcm8gKHJrMzM5OS1waW5lYm9vay1wcm8uZHRiKQo+ID4gPiAtIFBN
-SUM6IFJvY2tjaGlwIFJLODA4IG9uIGkyYzAgKGkyY0BmZjNjMDAwMC9wbWljQDFiLCBzeXN0ZW0t
-cG93ZXItCj4gPiA+IGNvbnRyb2xsZXIpCj4gPiA+IC0gU3RvcmFnZTogTlZNZSBTU0QgKEJJV0lO
-IENFNDMwVDVEMTAwLTUxMkcgb24gUkszMzk5IFBDSWUpCj4gPiA+IC0gQm9vdDogVUVGSSArIEdS
-VUIgKERlYmlhbiBmb3JreS9zaWQgYXJtNjQpCj4gPiA+IC0gTGFzdCBrbm93biBnb29kOiA3LjMu
-NSAoRGViaWFuIGxpbnV4LWltYWdlLTcuMy41K2RlYjE0LWFybTY0Cj4gPiA+IDcuMy41LTEpCj4g
-PiA+IC0gRmlyc3Qga25vd24gYmFkOiA3LjMuNiAoRGViaWFuIGxpbnV4LWltYWdlLTcuMy42K2Rl
-YjE0LWFybTY0Cj4gPiA+IDcuMy42LTEpCj4gPiA+IAo+ID4gPiBTdXNwZWN0ZWQgY29tbWl0Ogo+
-ID4gPiBCZXR3ZWVuIDcuMy41IGFuZCA3LjMuNiwgdGhlIG9ubHkgcms4eHggLyByazMzOTkgcG93
-ZXJvZmYgY2hhbmdlCj4gPiA+IGlzOgo+ID4gPiAgIDEyODExNWI1MjBjNiAoIm1mZDogcms4eHg6
-IFJlZ2lzdGVyIHBvd2Vyb2ZmIGhhbmRsZXIgaW4gYXRvbWljCj4gPiA+IHBoYXNlIikKPiA+ID4g
-ICAoYmFja3BvcnRlZCB0byA3LjMuNiBhcyA3MjViNGJhNmU1OTIpCj4gPiA+IAo+ID4gPiBJbiA3
-LjMuNSwgcms4MDhfcG93ZXJfb2ZmKCkgd2FzIHJlZ2lzdGVyZWQgaW4KPiA+ID4gU1lTX09GRl9N
-T0RFX1BPV0VSX09GRl9QUkVQQVJFIChiZWZvcmUgc3lzY29yZV9zaHV0ZG93bigpIGFuZAo+ID4g
-PiBsb2NhbF9pcnFfZGlzYWJsZSgpKSwgYW5kIGN1dCBwb3dlciBjbGVhbmx5IG9uIHRoaXMgUksz
-Mzk5L1JLODA4Cj4gPiA+IGJvYXJkLgo+ID4gPiBJbiA3LjMuNiwgcmVnaXN0ZXJpbmcgaXQgaW4g
-U1lTX09GRl9NT0RFX1BPV0VSX09GRiAoYXRvbWljIHBoYXNlLAo+ID4gPiB1c2luZwo+ID4gPiBp
-MmMtcmszeCBwb2xsaW5nIGFmdGVyIHN5c2NvcmVfc2h1dGRvd24oKSAvIGxvY2FsX2lycV9kaXNh
-YmxlKCkpCj4gPiA+IGZhaWxzCj4gPiA+IHRvIHBvd2VyIG9mZiB0aGUgUks4MDggcmFpbHMgb24g
-UGluZWJvb2sgUHJvLgo+ID4gPiAKPiA+ID4gI3JlZ3pib3QgaW50cm9kdWNlZDogMTI4MTE1YjUy
-MGM2YjYxYWZiZmZkMDE4MDljZmMzZThjYmI3ODUxNgo+ID4gPiAKPiA+ID4gSGFwcHkgdG8gdGVz
-dCBwYXRjaGVzIG9yIGNvbGxlY3QgYWRkaXRpb25hbCBkZWJ1ZyBvdXRwdXQgKGUuZy4KPiA+ID4g
-Y29uc29sZQo+ID4gPiBsb2dzIHdpdGggYHF1aWV0YCByZW1vdmVkKSBpZiBoZWxwZnVsLgo+ID4g
-PiAKPiA+ID4gVGhhbmtzLAo+ID4gPiBTYWxseQo+ID4gPiAKPiA+IAo+ID4gCj4gPiAKPiAKCgoK
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1y
-b2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
-dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlw
-Cg==
+On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
+> Hi,
+>
+> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+> completely.
+>
+> Symptoms:
+> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+>   display turns off.
+> - However, the board remains partially powered: faint electrical/coil
+>   noise is audible from the underside of the laptop, and leaving the
+>   laptop powered off for 2-3 days drains the battery to 0% (observed
+>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
+>   completely (completely silent).
+>
+> Hardware & environment:
+> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+> controller)
+> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+> - Boot: UEFI + GRUB (Debian forky/sid arm64)
+> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+>
+> Suspected commit:
+> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+> phase")
+>   (backported to 7.3.6 as 725b4ba6e592)
+>
+> In 7.3.5, rk808_power_off() was registered in
+> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+> to power off the RK808 rails on Pinebook Pro.
+>
+> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+>
+> Happy to test patches or collect additional debug output (e.g. console
+> logs with `quiet` removed) if helpful.
+
+On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
+with 7.4-rc1 (it actually uses more power then idle :-O)
+On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
+my board again. So that seems to confirm 128115b520c6 as the 'offending'
+commit.
+
+In case it matters: I'm NOT using (U)EFI on this board.
+
+Cheers,
+  Diederik
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
