@@ -2,96 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BD4606A325
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EFF606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 19:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=peXvsAD2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H1jiUEoH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1kwSscfv;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:Message-Id:
-	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:From:Subject:
+	Cc:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WVyh5WfxO64HaMYT3tbOf/zFhifwMFZZsNDDEvXbKys=; b=peXvsAD2Q/IH/NVtv8/DrYhndY
-	dnJ4l4Mg6E1pnRw+MXCztapQTweSGd4ID5UXTbLOJjDO1sYPiUwCXvYgP+0Tlyg1SHlnch5lrNf+Z
-	PJI3P8KfsDdITPmOldKcZuS9RqxPIXctR1dQqAESM/C6eoUmIAC5AQ8eBHhPH5FA+ju+EW7KACo23
-	dhq3JKxZe2Qlb+6pdMQUGN5sydXyEcVXMRZ7WPv+Qp1zaT2SFjpg0xk0pFwgYoVwRdqWMALN4CbO8
-	rCz/CZGLAcQPFIlhhy2WIY2Kjv23p8ajULUhF1gjU3ThI6hvrRf+ekyyscLx3Yfnrw6oYVSEq41YE
-	r+edecIw==;
+	bh=JyuoepAsw8+/l8AV50N8lOFPuWvmEcTSJbWnCUaDNT4=; b=1kwSscfvmMyTTcC52atDDaUQGO
+	UbmvJXihQo7eC4oFcm7BIZjRtzSO5xUUou2jZXtwgH6PF6Us4GNyr9TvvgT1F+aiFhexMZwYVnRqZ
+	wmTBt9YALvVUWvtXsBdjyr5+CI8GcwmUtx/0HmgqTCmQOsRmQ0YpDOre+uMiM6wIDBl0UvR61Z6xD
+	O9ii2F8m/lzAHyECW9wFwFntLlN1rnyTUx7B8JF2OWUl7mTSw22PKDL/joqeaZXuzx0nIgn9EYOc2
+	R2Vwf1D/NzIvmfFUrztV2r2IYD+61BSlSEJ1crqR0xV918dPYKa9pyV5beSsN0tBnGOafiJLSaEl1
+	jhg1gZkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRql-00000003SVy-2AKf;
-	Sat, 12 Dec 2026 18:29:39 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xcSwf-00000003XKb-0FTI;
+	Sat, 12 Dec 2026 19:39:49 +0000
+Received: from out-241.mta1.migadu.com ([2001:41d0:203:375::f1] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRqg-00000003SPR-054d;
-	Sat, 12 Dec 2026 18:29:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797100171;
-	bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=H1jiUEoHfLdVYSmKumtWSL1l+501EpPmYR+vKprwruTd2Tro3pFjddw79dpcmlrxw
-	 2I2v0Pdto9oO4czTJeO3I8SY4lC04QTIl0sxQyVWTzOykL0sKpa04jobOghDi4LgDg
-	 QTDb1WTOspNN9IrrdUOj4FDvqSzzbpDV5tXcyLAM2bGPq0kFoFV1mUxfQmJde3HRnM
-	 LFd2g6SZcc5fgIUcxZCi9t3SBmnPN/gIdL1iAvZnic6WC6IppzY9L5vH3UHo5KJAre
-	 /k0pGoxhvrPdCYaA/MasavRR4lQ+BP0t60LC44KhoVu2LF6k2BtpavMOjcBPdBIcBq
-	 PVju5WISFEjYA==
-Received: from jupiter.universe (unknown [100.64.1.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9998E17E3CBA;
-	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id 36BB1480066; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:04 +0100
-Subject: [PATCH v13 17/23] drm/bridge: synopsys: dw-dp: Protect
- sdp_reg_bank from concurrent access
+	id 1xcSwa-00000003XJo-3lA4
+	for linux-rockchip@lists.infradead.org;
+	Sat, 12 Dec 2026 19:39:47 +0000
+X-Envelope-To: linux-rockchip@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=Vlaq2CMZ9kawSH7KWXcqCkJic5jnmm2t5BmI5opoYs4=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797104382; v=1; x=1797709182;
+ b=VMQdhqoXKTm+NP3wiVtAitNCoywH+JzjT5xf7B2JbWVAUbKFqofL6vnuVQdzj018Xu0gSsNf
+ NVnxUWiiCneHs9OZo5fQ8DiM3H3Hu9ATmj0jc7XYy5cpRjz2vprbx3Mhu3i5NStxAXEBqnkIuRJ
+ bOz+9hbo+HAT/FCPyqaTDpFVULINjfRRilNMx7CwJ+ZW5cL+DaqyaqqZU/QoQ3wwVMeuQ68PMvs
+ pN6kx1FmQkidF68Ao51UZfxlUy2JavvS6sLhXpoh+BKpWHpbDoN5xYO7wMh1zJBzCvXQ3P48rdT
+ YLCgnyIZOzg2EUnZsF/ApDOqEQBvjEQhfp62YXUAyQi1Q==
+X-Envelope-To: linux-rockchip@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 3e67b8941289efdc;
+	Sat, 12 Dec 2026 19:39:42 +0000
+X-Mizu-Trace-ID: 3e67b8941289efdc
+X-Migadu-Flow: FLOW_OUT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-17-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2525;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD0Q8PDeBFC0DsmUjGJysmrO98r7k1SO
- B8qlhpTcUF48okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qamPUP/j+dbQOWgnxkur0yql1E3R1M0K2GI7mTLBkcRHOSyB6rp06cabQqtpEbMhppJL+jP/h
- SYpxE0ESNGkRsfS70UGKHQA88PRW0kKJoYkxfItForEA/wXRJPQlZ2wPbM5htAFfhI9Pxvn9Gnm
- W+9OVp/1UFAlmf+lB2yd6V8gaaCOboRfpx9G0vkHeQO9lWeaChtFxcJyXUbF3WXRaGcBA17L+OI
- 6JFng+YSD9OblQQwOnef9UO1x1535LXY4lp4/xt2RP5DCVJOpx/SVgI85R0fPhpHGVuBrZau63p
- t/Mjb5mOLu3UcyoRJ0dPadljZkvMweIhVsR6dKeqJ0Rafu8bAzWCMPydLp+rcI6jF5PYQPS1jYB
- +TfcP8ZoubxA+I7G4JIFPU6kc66Yhh3/1S3zYJJRFb4AUmRksA4bJcrJV3B02jd/IF5Mtjqq3ox
- p7cBAUKdi4Hp58PyawxCSSS0BwqUkqnB1z1WGRYYNxI44qZ2GeZ+uZSTTUwH+tBHXBLsG2ljaBI
- 4UwXy3GwSh7a/C1j7+QO3qD7PhP1aJIxd3ZJBUBpHer4ORP1UTzcc8VgnDkgto5CYGIYSzt7uMV
- Mhtb6C38AbQou4epoAUSSXNpqt7bwukPMixhQQGt3Wn+yRfk9dm1GJGc3ajnG9cAvBCYC04cnEP
- TRuu72uujwPZNKqRM8Xokyg==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
+Mime-Version: 1.0
+Date: Sat, 12 Dec 2026 20:39:41 +0100
+Message-Id: <DNJ0C3RQWO8T.2U4KCRNB9VKHB@cknow-tech.com>
+Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
+ power off completely since v7.3.6
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
+ <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
+ Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+ <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+ <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
+In-Reply-To: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102934_253357_66410F9B 
-X-CRM114-Status: GOOD (  12.37  )
+X-CRM114-CacheID: sfid-20261212_113945_349292_CBBA8424 
+X-CRM114-Status: UNSURE (   9.10  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,96 +77,80 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Igor Paunovic <royalnet026@gmail.com>, devicetree@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, kernel@collabora.com, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Right now sdp_reg_bank is only used during atomic enable/disable and
-thus there is no risk of two threads accidently claiming the same bit.
+On Sat Dec 12, 2026 at 6:10 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
+>> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
+>>> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+>>> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+>>> completely.
+>>>
+>>> Symptoms:
+>>> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+>>>   display turns off.
+>>> - However, the board remains partially powered: faint electrical/coil
+>>>   noise is audible from the underside of the laptop, and leaving the
+>>>   laptop powered off for 2-3 days drains the battery to 0% (observed
+>>>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+>>> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
+>>>   completely (completely silent).
+>>>
+>>> Hardware & environment:
+>>> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+>>> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+>>> controller)
+>>> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+>>> - Boot: UEFI + GRUB (Debian forky/sid arm64)
+>>> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+>>> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+>>>
+>>> Suspected commit:
+>>> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+>>>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+>>> phase")
+>>>   (backported to 7.3.6 as 725b4ba6e592)
+>>>
+>>> In 7.3.5, rk808_power_off() was registered in
+>>> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+>>> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+>>> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+>>> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+>>> to power off the RK808 rails on Pinebook Pro.
+>>>
+>>> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+>>>
+>>> Happy to test patches or collect additional debug output (e.g. console
+>>> logs with `quiet` removed) if helpful.
+>>
+>> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
+>> with 7.4-rc1 (it actually uses more power then idle :-O)
+>> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
+>> my board again. So that seems to confirm 128115b520c6 as the 'offending'
+>> commit.
+>
+> Just did another test with 128115b520c6 restored and with this patch applied:
+> https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com/
+>
+> That made poweroff succeed too.
 
-This changes once more SDP users (like audio support) are added, so
-introduce a mutex to protect concurrent access to the bitmap.
+I did similar tests on my NanoPC-T6 Plus (RK3588) and with either commit
+128115b520c6 reverted or the above mentioned patch applied on top of 7.4-rc1,
+my NanoPC-T6 Plus powers off properly again, which in turn means the 'power'
+button at the side works again to power it back on. 
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
----
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Cheers,
+  Diederik
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 9b3fc19e1f0e..0d1c0b616323 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -322,6 +322,8 @@ struct dw_dp {
- 	struct dw_dp_hotplug hotplug;
- 	/* Serialize hpd status access */
- 	struct mutex irq_lock;
-+	/* Serialize sdp_reg_bank access */
-+	struct mutex sdp_lock;
- 
- 	struct drm_dp_aux aux;
- 
-@@ -1046,11 +1048,13 @@ static int dw_dp_send_sdp(struct dw_dp *dp, struct dw_dp_sdp *sdp)
- 	u32 reg;
- 	int i, nr;
- 
--	nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
--	if (nr < SDP_REG_BANK_SIZE)
--		set_bit(nr, dp->sdp_reg_bank);
--	else
--		return -EBUSY;
-+	scoped_guard(mutex, &dp->sdp_lock) {
-+		nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
-+		if (nr < SDP_REG_BANK_SIZE)
-+			set_bit(nr, dp->sdp_reg_bank);
-+		else
-+			return -EBUSY;
-+	}
- 
- 	reg = DW_DP_SDP_REGISTER_BANK + nr * 9 * 4;
- 
-@@ -1706,7 +1710,8 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		return;
- 	}
- 
--	set_bit(0, dp->sdp_reg_bank);
-+	scoped_guard(mutex, &dp->sdp_lock)
-+		set_bit(0, dp->sdp_reg_bank);
- 
- 	ret = dw_dp_link_enable(dp);
- 	if (ret < 0) {
-@@ -1750,7 +1755,8 @@ static void dw_dp_bridge_atomic_disable(struct drm_bridge *bridge,
- 
- 	dw_dp_video_disable(dp);
- 	dw_dp_link_disable(dp);
--	bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
-+	scoped_guard(mutex, &dp->sdp_lock)
-+		bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
- 	dw_dp_reset(dp);
- 	pm_runtime_put_autosuspend(dp->dev);
- }
-@@ -2244,6 +2250,10 @@ int dw_dp_probe(struct dw_dp *dp)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_mutex_init(dev, &dp->sdp_lock);
-+	if (ret)
-+		return ret;
-+
- 	res = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(res))
- 		return PTR_ERR(res);
-
--- 
-2.53.0
+>> In case it matters: I'm NOT using (U)EFI on this board.
 
 
 _______________________________________________
