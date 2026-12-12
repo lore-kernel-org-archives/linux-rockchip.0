@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02884606A32D
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BD4606A325
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4Lti1CU2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=k8GmkKpM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=peXvsAD2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=H1jiUEoH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aO0EfH36SoPsSAK9pKSbdbTNKbBX1OrieVXhCfzTOYw=; b=4Lti1CU2GVl8AM7fivD88MmoJp
-	hTNcbIUbqfZChUpwAtq++8qSl1qTW6WN9yvmVab1H22H4keo1MiB8eX5RtjR5VeGvuEq6K72XyWqe
-	YTc8KG17n/cOTJ9Wvr1DN/RkjeX7o3+gt3Vxx64LS7wW7Y5N7E/iWgPwe7ljjjfQGdNRDH/LobPSh
-	LrYVDfoY2XFoVRigVCnlcuQyjlTGRvtZhK729BPdIIbtvyR08ACGrMCcv3HfLaKhEyx97nOgQvLYE
-	McCIT9WIHwvX5y6Bu0m52QUYxgoZCFqhJrn+o3Gk9LA8pcoDoDWIxlcvdSYyvfuQFLKWvXcVyW8d+
-	fYhQh5JQ==;
+	bh=WVyh5WfxO64HaMYT3tbOf/zFhifwMFZZsNDDEvXbKys=; b=peXvsAD2Q/IH/NVtv8/DrYhndY
+	dnJ4l4Mg6E1pnRw+MXCztapQTweSGd4ID5UXTbLOJjDO1sYPiUwCXvYgP+0Tlyg1SHlnch5lrNf+Z
+	PJI3P8KfsDdITPmOldKcZuS9RqxPIXctR1dQqAESM/C6eoUmIAC5AQ8eBHhPH5FA+ju+EW7KACo23
+	dhq3JKxZe2Qlb+6pdMQUGN5sydXyEcVXMRZ7WPv+Qp1zaT2SFjpg0xk0pFwgYoVwRdqWMALN4CbO8
+	rCz/CZGLAcQPFIlhhy2WIY2Kjv23p8ajULUhF1gjU3ThI6hvrRf+ekyyscLx3Yfnrw6oYVSEq41YE
+	r+edecIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRqj-00000003STO-3Z0O;
-	Sat, 12 Dec 2026 18:29:37 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xcRql-00000003SVy-2AKf;
+	Sat, 12 Dec 2026 18:29:39 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRqf-00000003SPQ-3Ogn;
-	Sat, 12 Dec 2026 18:29:35 +0000
+	id 1xcRqg-00000003SPR-054d;
+	Sat, 12 Dec 2026 18:29:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797100171;
-	bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
+	bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=k8GmkKpMxuW5h3vqetJdUwYMvY5sfiqUBm4PNvlG783cl3na81IJy9UzIsE6Ckaif
-	 8CL1aCOYToW3br3eVF5eK47oDje8JMcWttEuSRB6zYPCaC3buO1xunRIrLx+AR4Rnh
-	 zCCCpnEzKL8eawkCm9AmXm5pHguSKaHZfgmGXWq9ZfLYjyWEG6NDP2MwHwBJOBOGDO
-	 c9m0veqkMeNsBj6wkxVlfdoPh+XKuHFqDBnQQz/TOLrpmdu3AxDQC9s9QTbA+Yz04K
-	 OtkmoN2OiVco8UrbcIVNpw8s+M+KJz5jFa27peQB924GPNLNaGWjE4JRLVzlL5H8Ol
-	 x7QMBkY+glE8g==
+	b=H1jiUEoHfLdVYSmKumtWSL1l+501EpPmYR+vKprwruTd2Tro3pFjddw79dpcmlrxw
+	 2I2v0Pdto9oO4czTJeO3I8SY4lC04QTIl0sxQyVWTzOykL0sKpa04jobOghDi4LgDg
+	 QTDb1WTOspNN9IrrdUOj4FDvqSzzbpDV5tXcyLAM2bGPq0kFoFV1mUxfQmJde3HRnM
+	 LFd2g6SZcc5fgIUcxZCi9t3SBmnPN/gIdL1iAvZnic6WC6IppzY9L5vH3UHo5KJAre
+	 /k0pGoxhvrPdCYaA/MasavRR4lQ+BP0t60LC44KhoVu2LF6k2BtpavMOjcBPdBIcBq
+	 PVju5WISFEjYA==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9686417E3CB9;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9998E17E3CBA;
 	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 385E2480067; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 36BB1480066; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:05 +0100
-Subject: [PATCH v13 18/23] drm/bridge: synopsys: dw-dp: Drop useless
- reservation of first slot
+Date: Sat, 12 Dec 2026 19:26:04 +0100
+Subject: [PATCH v13 17/23] drm/bridge: synopsys: dw-dp: Protect
+ sdp_reg_bank from concurrent access
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-18-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-17-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -72,26 +72,26 @@ To: Sandy Huang <hjc@rock-chips.com>,
  Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1447;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2525;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcC0mlt0is6TmuHdyvPUVPp0p1hnf0ceQ
- 9FEfZLsBgJdEokCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaqMAP/2RPtr+UYUCMKBoWGU8SFJUAqFXVBiXxYJR9X1KSx946PvHtVAT/cN1JQZbWZPff/Gq
- K3DKvKKcCehtSStonbZ6p2oaVO8uq6r4WgB51StqOHina9B4BKbl/VERxgb6fc/VLHj0Ob8ibJZ
- 7MiSg5DpUza04Fc4y/yj98VpLzmN9j9vLRthWh4y8LGpv7wTvWs/fhZz63W2buoyP2aJe8bizw8
- MD/TB8snKIdO4T2usyEV71XbhTLt2ErmqVE6oVXtIvZK4neOlYwFmQxBZMKmdFdDFVrN6iePJdC
- a14/8WoRfvvGFpT+R4zfZNbfca7N3Ev9/S26nOlqa2c6gW1UuecXIi59wbnHc9QyzG57qDurBd6
- W0zlN0vMEmtSaFF/muTPrCuRbUnhD68MJV5jIBU+IF7NmgZiO89Y7L1+pvvsdb2NAxathOq6a/w
- 3A16HdQOa+p8BnbVG1yZH5aqKIdLAAL+cPI0FgOv4sO7/Rpnxvvq5X1H0VP6XNf5H17r7C5dIl/
- 95I8Y+shV0Os5XZRleh5v6Wa1GyLzV65FzMbWvu35Dd/bhgDlNPb0lS4Bqm4mAJ6PwqD9LhVfeu
- IfAtnlLMdRy2TPGZw0nS/WeGZ1MxirVKDW2TvT+sRDwwv7HxatFSLg4xQxvXydahICGHSBwH5U1
- vUS5DToWk/MRYvgkixSM0+w==
+ bh=cJnufQKXDO53EQT9kaGTlAiDVw23LOqT18aS2nUW0rk=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcD0Q8PDeBFC0DsmUjGJysmrO98r7k1SO
+ B8qlhpTcUF48okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qamPUP/j+dbQOWgnxkur0yql1E3R1M0K2GI7mTLBkcRHOSyB6rp06cabQqtpEbMhppJL+jP/h
+ SYpxE0ESNGkRsfS70UGKHQA88PRW0kKJoYkxfItForEA/wXRJPQlZ2wPbM5htAFfhI9Pxvn9Gnm
+ W+9OVp/1UFAlmf+lB2yd6V8gaaCOboRfpx9G0vkHeQO9lWeaChtFxcJyXUbF3WXRaGcBA17L+OI
+ 6JFng+YSD9OblQQwOnef9UO1x1535LXY4lp4/xt2RP5DCVJOpx/SVgI85R0fPhpHGVuBrZau63p
+ t/Mjb5mOLu3UcyoRJ0dPadljZkvMweIhVsR6dKeqJ0Rafu8bAzWCMPydLp+rcI6jF5PYQPS1jYB
+ +TfcP8ZoubxA+I7G4JIFPU6kc66Yhh3/1S3zYJJRFb4AUmRksA4bJcrJV3B02jd/IF5Mtjqq3ox
+ p7cBAUKdi4Hp58PyawxCSSS0BwqUkqnB1z1WGRYYNxI44qZ2GeZ+uZSTTUwH+tBHXBLsG2ljaBI
+ 4UwXy3GwSh7a/C1j7+QO3qD7PhP1aJIxd3ZJBUBpHer4ORP1UTzcc8VgnDkgto5CYGIYSzt7uMV
+ Mhtb6C38AbQou4epoAUSSXNpqt7bwukPMixhQQGt3Wn+yRfk9dm1GJGc3ajnG9cAvBCYC04cnEP
+ TRuu72uujwPZNKqRM8Xokyg==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102934_022376_C685D7DC 
-X-CRM114-Status: GOOD (  13.64  )
+X-CRM114-CacheID: sfid-20261212_102934_253357_66410F9B 
+X-CRM114-Status: GOOD (  12.37  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,38 +113,82 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The origin of this reservation is unclear, but it is a problem in the
-atomic_enable code since it potentially races with the audio SDP
-reservation once that feature is added. I suppose it was either meant to
-be bitmap_zero(), but that is obviously not needed (and would also be a
-problem for audio support) or some left-over development code before the
-VSC SDP slot was allocated automatically.
+Right now sdp_reg_bank is only used during atomic enable/disable and
+thus there is no risk of two threads accidently claiming the same bit.
 
-From my tests SDP slot 0 works fine and can be used. If SDP slot 0
-really needs to be reserved for some reason, the bit should be set in
-the probe function to ensure there are no race conditions.
+This changes once more SDP users (like audio support) are added, so
+introduce a mutex to protect concurrent access to the bitmap.
 
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 0d1c0b616323..31fc8d000e93 100644
+index 9b3fc19e1f0e..0d1c0b616323 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1710,9 +1710,6 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+@@ -322,6 +322,8 @@ struct dw_dp {
+ 	struct dw_dp_hotplug hotplug;
+ 	/* Serialize hpd status access */
+ 	struct mutex irq_lock;
++	/* Serialize sdp_reg_bank access */
++	struct mutex sdp_lock;
+ 
+ 	struct drm_dp_aux aux;
+ 
+@@ -1046,11 +1048,13 @@ static int dw_dp_send_sdp(struct dw_dp *dp, struct dw_dp_sdp *sdp)
+ 	u32 reg;
+ 	int i, nr;
+ 
+-	nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
+-	if (nr < SDP_REG_BANK_SIZE)
+-		set_bit(nr, dp->sdp_reg_bank);
+-	else
+-		return -EBUSY;
++	scoped_guard(mutex, &dp->sdp_lock) {
++		nr = find_first_zero_bit(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
++		if (nr < SDP_REG_BANK_SIZE)
++			set_bit(nr, dp->sdp_reg_bank);
++		else
++			return -EBUSY;
++	}
+ 
+ 	reg = DW_DP_SDP_REGISTER_BANK + nr * 9 * 4;
+ 
+@@ -1706,7 +1710,8 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
  		return;
  	}
  
--	scoped_guard(mutex, &dp->sdp_lock)
--		set_bit(0, dp->sdp_reg_bank);
--
+-	set_bit(0, dp->sdp_reg_bank);
++	scoped_guard(mutex, &dp->sdp_lock)
++		set_bit(0, dp->sdp_reg_bank);
+ 
  	ret = dw_dp_link_enable(dp);
  	if (ret < 0) {
- 		dev_err(dp->dev, "failed to enable link: %d\n", ret);
+@@ -1750,7 +1755,8 @@ static void dw_dp_bridge_atomic_disable(struct drm_bridge *bridge,
+ 
+ 	dw_dp_video_disable(dp);
+ 	dw_dp_link_disable(dp);
+-	bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
++	scoped_guard(mutex, &dp->sdp_lock)
++		bitmap_zero(dp->sdp_reg_bank, SDP_REG_BANK_SIZE);
+ 	dw_dp_reset(dp);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ }
+@@ -2244,6 +2250,10 @@ int dw_dp_probe(struct dw_dp *dp)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_mutex_init(dev, &dp->sdp_lock);
++	if (ret)
++		return ret;
++
+ 	res = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(res))
+ 		return PTR_ERR(res);
 
 -- 
 2.53.0
