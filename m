@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8261F606A33E
-	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64E4606A33E
+	for <linux-rockchip@archiver.kernel.org>; Sat, 12 Dec 2026 18:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UdMoKoVY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=K3H3wLjl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZeAnLscK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JLJtZZEc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GUW6eTB8KU7SvyLx0vhvie7cj75EMD5v9EQmu5SJVjE=; b=UdMoKoVYgCGoMxZodm+BLmzAhR
-	zPOZvXP3pIUohZoYx1IB6RRhQ3zM6H7H2H6EUpt8vFbPNsuZ8kU7BA4itftbomZJHhbYIyV3v6Pkj
-	CbiXGIGrNadZSmgAfbbx1BtIODckVWTvdCIOM/eHHE0kzTyDPMyKu2ACfRy8AInYhdXMp+X5opsrb
-	dVXTI1NXeIKqRodL7i/CW3skrj9udLYqX1cil/MnK1wQ6Pwjrc9zftPGO27vQBWOwOfDp7FEAw1h7
-	Xng8LE0w0QrBKfMY48KWf3fIuYyG7Ly0HoD9nAESJ82OGvi4qy8sryQi6CUGNuZFtAO478Wn/Kq5p
-	FILU8qMg==;
+	bh=/yiCzWhTl4dt46CQ7df5H3NXgNcXF3yPJHZfNRU/UyE=; b=ZeAnLscKk1uGyKZFlGDmwlZ19W
+	ItCwjPc9Vxtl5+/5VUF8o9/wImhVybSpAJi+uI2YBYZRwCbr5QNGo+W1riRr/Q6pL6it/jqEhV2mx
+	EI99z6OfFPSc82JSi5geTgUOXYvh5ZVouWZJgW7WqNzmGu/PLSz/yt9lBUKkxE8utpBG0j0bqFXLK
+	h7km//PliVCVa+ABvjznMViiANEbKZHbstuBd6YX/tRLYJUwUhoG4cETEZYv8fWXx0jFNpITqyUP6
+	1hzo2K1aeiT5XXilmA9uUEI0nW+YnkwHHdCP6ZGyY3secePmgQ7RiTkFqSlp7c9P+S9Paw59wum4U
+	OHScJKXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnk-00000003QEO-21cs;
+	id 1xcRnk-00000003QFl-3kIl;
 	Sat, 12 Dec 2026 18:26:32 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcRnW-00000003Pl8-0fv6;
+	id 1xcRnW-00000003Plo-2Bzj;
 	Sat, 12 Dec 2026 18:26:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
+	bh=RJhOGoxsLzdh2//zGcQe3LR9l+tUrOrLTvtlexzWz70=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=K3H3wLjlPzN6UibcNrWCeIEiMSNpLZqZoDjvnrkt4Ch46+gX10SgmDUHHe0o6Bqd0
-	 +anLrrp5K0QnTD0SDNYn5RUGPW5foYT0PFD1ThH5oH8U/FXYtN8MSc52/h7OSYrMUG
-	 J3gCDTqzAyCVZY+SrX/LLUJ+lcm8L4iEQ0tMcGpqS70bNgRDwvgZaegdlURX+uigdR
-	 ErQ1wdepb7ShYaFaE4b8/XrspQfs6IHrqe5SzuBMLyhLZpXoPl+mNwrQkD/2KCyoln
-	 qo0mbOwyDKoQowORJFtwD7sp8BxmLiIxnMGIFdBWfzCJy6Bt9+k9eMCgcoys5ektgr
-	 6o+byMHDfnnRg==
+	b=JLJtZZEcxQb2q/r8iLerQT9Y0JMTztZxU9Knya5ufNF8H/prKXAi6Hn1EnAja1Emq
+	 Mh8XvKN5k2VYDZFQxNgW6wlsfTZJSLHY0K2+iu21d4sUANo0BNoGq3IOArbGygSIn7
+	 hLewUmTP4OW/8xrRM+qmum6R8rMoYy4iNdA0VkE3Pdh2L72le0FlUAhymQ2RcmTkSV
+	 ki410ev5/mBsdhoMPp2p6YpOU6sZ4q/KnT9xgRxXFxHUB6xEqUoQWuYM6hrMALemMC
+	 ZLy6ENLTRWUB/S8QDPg6YLCYzqtshWErt55zr4oddph58YfY4ehpMGYvY+gYKxPt+k
+	 ggry3kPlHCWeA==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D40C417E3C9E;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id DD32617E3CA0;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 2B5A248004E; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 2EB3B480055; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:57 +0100
-Subject: [PATCH v13 10/23] drm/bridge: synopsys: dw-dp: Add follow-up
- bridge support
+Date: Sat, 12 Dec 2026 19:25:59 +0100
+Subject: [PATCH v13 12/23] drm/bridge: synopsys: dw-dp: Support software
+ triggered OOB HPD
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-10-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -72,26 +72,26 @@ To: Sandy Huang <hjc@rock-chips.com>,
  Luca Ceresoli <luca.ceresoli@bootlin.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3286;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4341;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
- b=kA0DAAoB2O7X88g7+poByyZiAGsdkcCjiJsug7frguA4aRUn+1eVwK7CLIM2Y9mZVO9nH2xar
- IkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PIO/qaiuYP/2xr
- C69BAqNGG+zwPZFUpxjDQwNaX/J6JoMeJZOQtFC5WnuAetwMcX1EDLvOxrwUn1l+kz/WYOzeoWT
- VR9fVavpPlIlLDmP9TCUzWoBqTfD85F1biCm3L03aBW9BiC2+pAwmpEXCtERM56a32hJiae+e1R
- 5QF6WiQL0Coe0aeYY08EphVfPHcCenVVeAkDyMqdsNKt4rVl5j+bTX8jSiQkNR/YfZcp7f0cxqo
- kRNK2L/oLnzxryE428z7UeRjUOIXSSCbYkZEsZrKeeF0O+814H0y3ufGdqNcpcIoX03ZEDEuHCi
- 5R1TeFyZ8j+p95Ix1mpy8Su9latCQ7N8JpNbstS7vFumhCN3HVK8sd8nQkOnXBaxjvwpjX8MCjA
- KWWcGD2Hs42+n47bPWCK+o3PGcGxMD451feHET+3MfYpvoeOkTLyxNMiFwY4DObIQ/7aqn8Yrwy
- UHUoUMTEeDGuUkGzAnNaFlCMGNo1rJeJJkZ5sXscxUyka1DIbtHiJaBVtmMXtUJ/5yuhLR1IonJ
- YrHWM20Xow51F0Psqtn5+IRAuHMY3vndXo0HH2/Gh6t1/cCSirOSXn/hj/XMCYvhtW3/ErXTfIW
- 9ni3F//AFTuBSRNI9kZHP4ShSv4/ZG6hfMzCILEEdxKFeGz8MzPF/wDyEe6eC5pF7poRBuAHso3
- 9Ztn9
+ bh=RJhOGoxsLzdh2//zGcQe3LR9l+tUrOrLTvtlexzWz70=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcC+AOBxlR8VL0dxYsXNgSdhQ99SGbMfv
+ IS6zkGBKBdG0YkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qa5zMQAIzBs0UH0tlQBazaPuxnCJVemcKqwJQVG9ZsZmlP3cafc8w3vgXGvg8bjwFNJx0aS9h
+ l8kEsFimDOBtSaUMhhEujPj/i2e5KrNJcGvNiAYvsUjNolEAW6I27aGBcrLyFvPg1QnYNMZrIOE
+ EFZwfEyMrH7SUgtLgiqkcOwY7DRD4yFmaI7/s3KCHYkx1nLbvWVUmshAPJPqJegZmUW9vSCAo0L
+ q5af7RB1mmt+jULl/nNmJeAeYdrZPrcSCZaCXUbpI5UfXHgduN3wM4MXCjFStTuJxbPXhdzdXgb
+ HKmJFP2R8Glqp0B2GGroynrdlzi9rnHaNbwaypkXq9D++mq7a3n5mkTUrUgS3RGalO3TD8yXjad
+ Eo23dbsXghYeSX8eYfoLhiqtqcdDzx55zkG+DGYPEdmgnDXJ/z7oRzUzgXez7rMKk3JfYuTc7T3
+ ykOuyNe4K0edhAsNzfD43BtZv+5ZJ6SV9DfnJd3snWOb+I9XRODIHc2FVaN4AxhUcdq4dMjSzm/
+ zBDBW8MoVDRPXhz6Y0J219ezTGpRdnTNDnUSJlqvU5JL/72o6gQGZbGUxVEek2hOoQi5iwhAOZ8
+ VZYh/SP9r40zOWipTq9WCT219ZpfN+ljdw4UYJ0y+EdstDA/XRgh3xq9b+bvwfb845TVzz3DyDZ
+ fMG4AuWobbh9Sh3INyGApow==
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_102618_405321_E978BA9E 
-X-CRM114-Status: GOOD (  14.88  )
+X-CRM114-CacheID: sfid-20261212_102618_847004_556E6FD5 
+X-CRM114-Status: GOOD (  14.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,7 +102,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Igor Paunovic <royalnet026@gmail.com>, devicetree@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, kernel@collabora.com, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-arm-kernel@lists.infradead.org
+Cc: devicetree@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, Sebastian Reichel <sebastian.reichel@collabora.com>, Alexey Charkov <alchark@flipper.net>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, kernel@collabora.com, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -113,106 +113,127 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support to use USB-C connectors with the DP altmode helper code on
-devicetree based platforms. To get this working there must be a DRM
-bridge chain from the DisplayPort controller to the USB-C connector.
-E.g. on Rockchip RK3576:
+Add support for USB-C DP AltMode out-of-band hotplug handling. The
+handling itself is implemented in the platform specific driver as the
+registers to force HPD state are not part of the Designware DisplayPort
+IP itself. Instead the platform integration might provide the necessary
+functionality to mux the HPD signal.
 
-root@rk3576 # cat /sys/kernel/debug/dri/0/encoder-0/bridges
-bridge[0]: dw_dp_bridge_funcs
-        refcount: 7
-        type: [10] DP
-        OF: /soc/dp@27e40000:rockchip,rk3576-dp
-        ops: [0x47] detect edid hpd
-bridge[1]: drm_aux_bridge_funcs
-        refcount: 4
-        type: [0] Unknown
-        OF: /soc/phy@2b010000:rockchip,rk3576-usbdp-phy
-        ops: [0x0]
-bridge[2]: drm_aux_hpd_bridge_funcs
-        refcount: 5
-        type: [10] DP
-        OF: /soc/i2c@2ac50000/typec-portc@22/connector:usb-c-connector
-        ops: [0x4] hpd
+After forcing the HPD level, wait for the controller to finish debouncing
+and update its HPD state. Otherwise the connector probe, which happens
+directly after the out-of-band notification, reads a stale HPD state.
 
-It's fine to fatally error out when there is no follow-up bridge
-as the Rockchip Designware Displayport controller is the only
-user of the bridge helper and has the port marked as required
-in its binding.
-
-Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 52 +++++++++++++++++++++++++++++++++
+ include/drm/bridge/dw_dp.h              |  3 ++
+ 2 files changed, 55 insertions(+)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 136032d44100..7d4bd9ef5d09 100644
+index 7d4bd9ef5d09..a8373782e338 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -327,6 +327,7 @@ struct dw_dp {
+@@ -1873,6 +1873,19 @@ static struct drm_bridge_state *dw_dp_bridge_atomic_duplicate_state(struct drm_b
+ 	return &state->base;
+ }
  
- 	struct dw_dp_link link;
- 	struct dw_dp_plat_data plat_data;
-+	struct drm_bridge *next_bridge;
- 	u8 pixel_mode;
++static bool dw_dp_is_routed_to_usb_c(struct drm_encoder *encoder)
++{
++	struct drm_bridge *last_bridge __free(drm_bridge_put) =
++		drm_bridge_chain_get_last_bridge(encoder);
++	struct fwnode_handle *fwnode;
++
++	if (!last_bridge)
++		return false;
++
++	fwnode = of_fwnode_handle(last_bridge->of_node);
++	return fwnode_device_is_compatible(fwnode, "usb-c-connector");
++}
++
+ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 			       struct drm_encoder *encoder,
+ 			       enum drm_bridge_attach_flags flags)
+@@ -1902,6 +1915,13 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 		goto err_disable;
+ 	}
  
- 	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
-@@ -1894,7 +1895,21 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
- 	enable_work(&dp->hpd_work);
- 	enable_irq(dp->irq);
- 
-+	ret = drm_bridge_attach(encoder, dp->next_bridge, bridge,
-+				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	if (ret) {
-+		dev_err(dev, "Failed to attach next bridge: %d\n", ret);
-+		goto err_disable;
++	if (dw_dp_is_routed_to_usb_c(encoder)) {
++		dev_dbg(dev, "USB-C mode\n");
++
++		if (dp->plat_data.hpd_sw_sel)
++			dp->plat_data.hpd_sw_sel(dp->plat_data.data, 1);
 +	}
 +
  	return 0;
-+
-+err_disable:
-+	disable_work_sync(&dp->hpd_work);
-+	drm_dp_aux_unregister(&dp->aux);
-+	disable_irq(dp->irq);
-+
-+	return ret;
+ 
+ err_disable:
+@@ -1921,6 +1941,33 @@ static void dw_dp_bridge_detach(struct drm_bridge *bridge)
+ 	disable_irq(dp->irq);
  }
  
- static void dw_dp_bridge_detach(struct drm_bridge *bridge)
-@@ -2054,6 +2069,13 @@ int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder)
- }
- EXPORT_SYMBOL_GPL(dw_dp_bind);
- 
-+static void dw_dp_put_next_bridge(void *data)
++static void dw_dp_bridge_oob_notify(struct drm_bridge *bridge,
++				    struct drm_connector *connector,
++				    enum drm_connector_status status)
 +{
-+	struct dw_dp *dp = data;
++	bool hpd_high = status != connector_status_disconnected;
++	struct dw_dp *dp = bridge_to_dp(bridge);
++	u32 value;
++	int ret;
 +
-+	drm_bridge_put(dp->next_bridge);
-+}
-+
- static void dw_dp_phy_exit(void *data)
- {
- 	struct dw_dp *dp = data;
-@@ -2150,6 +2172,16 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
- 	if (ret)
- 		return ERR_PTR(ret);
- 
-+	dp->next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
-+	if (IS_ERR(dp->next_bridge)) {
-+		dev_err_probe(dev, PTR_ERR(dp->next_bridge), "failed to get follow-up bridge\n");
-+		return ERR_CAST(dp->next_bridge);
++	if (!dp->plat_data.hpd_sw_cfg) {
++		dev_err_once(dp->dev, "Missing platform handler for OOB HPD handling\n");
++		return;
 +	}
 +
-+	ret = devm_add_action_or_reset(dev, dw_dp_put_next_bridge, dp);
-+	if (ret)
-+		return ERR_PTR(ret);
++	dev_dbg(dp->dev, "Force HPD connected=%s\n", str_yes_no(hpd_high));
++	dp->plat_data.hpd_sw_cfg(dp->plat_data.data, hpd_high);
 +
- 	dw_dp_init_hw(dp);
++	/* Wait for controller HPD debounce */
++	ret = regmap_read_poll_timeout(dp->regmap, DW_DP_HPD_STATUS, value,
++				       (FIELD_GET(HPD_STATE, value) ==
++					DW_DP_HPD_STATE_PLUG) == hpd_high,
++				       1000, 200000);
++	if (ret)
++		dev_warn(dp->dev, "timeout waiting for HPD %s\n",
++			 hpd_high ? "plug" : "unplug");
++}
++
+ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+ 	.attach = dw_dp_bridge_attach,
+ 	.detach = dw_dp_bridge_detach,
+@@ -1935,6 +1982,7 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+ 	.atomic_disable = dw_dp_bridge_atomic_disable,
+ 	.detect = dw_dp_bridge_detect,
+ 	.edid_read = dw_dp_bridge_edid_read,
++	.oob_notify = dw_dp_bridge_oob_notify,
+ };
  
- 	ret = phy_init(dp->phy);
+ static int dw_dp_link_retrain(struct dw_dp *dp)
+@@ -2097,6 +2145,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 
+ 	dp->dev = dev;
+ 	dp->pixel_mode = plat_data->pixel_mode;
++
++	dp->plat_data.hpd_sw_sel = plat_data->hpd_sw_sel;
++	dp->plat_data.hpd_sw_cfg = plat_data->hpd_sw_cfg;
++	dp->plat_data.data = plat_data->data;
+ 	dp->plat_data.max_link_rate = plat_data->max_link_rate;
+ 
+ 	INIT_WORK(&dp->hpd_work, dw_dp_hpd_work);
+diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
+index 20391ce8561a..07ef7346a90d 100644
+--- a/include/drm/bridge/dw_dp.h
++++ b/include/drm/bridge/dw_dp.h
+@@ -21,6 +21,9 @@ enum {
+ struct dw_dp_plat_data {
+ 	u32 max_link_rate;
+ 	u8 pixel_mode;
++	void *data;
++	void (*hpd_sw_sel)(void *data, bool hpd);
++	void (*hpd_sw_cfg)(void *data, bool hpd);
+ };
+ 
+ int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder);
 
 -- 
 2.53.0
