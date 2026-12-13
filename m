@@ -2,71 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2B4606A327
-	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 03:13:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8724B606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 03:33:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VJjk9J34;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9sK3Ufc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5ATGY7i7;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rxp0+s00
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bIMyidpwSvblqSQahuJ9vp/9bTBFAvYldAkPS8X0QT0=; b=VJjk9J34MExOF4m903DWLc3Bxv
-	VeZDBuAbNcRDCo9/NH+S3eilu3CMmFr/0IgalGrU0MgapSzJOPg5rzAD15j/HlvGWxmcjp6nB4cBP
-	UeX93BuNOoA3as8qftz1U737queyLnFVKsPGq+FVmjxLZE4AxfnwmzCUCgewNNTQ0J/HNGiCu9xlI
-	iIZ5NUkjT2JFeKbSkgpD4tdFmQIP/hPXSd6iN3Sx9r4xS9b+GxF/Hoh3s6GN7kgx2w+ruqDEex/Qd
-	rUa6+iB8Xf39g26YPxgyC2WQorioZhMrTDmPHo6X7zJSpZ2AvrOaiqBJS3+MLYTINWxCS/TPs4K8l
-	VeCl46yw==;
+	bh=RiILq3cg7DUNOg45tP2drE+z+HfALBVSITcGd0J1heM=; b=5ATGY7i7wcJGK+snaz92pDr6/C
+	AxfFZrxwGpuQQWh4LiFr4c7sGyj1HkEDc5zLJt3a0votX6tLCQ0dUx/JU4gItz63Pfc1pZqIAkYav
+	k4dc8xt6u/+rpb2ZX7/VdmtMV7pmi7SxF9S+4Qjow+Ok0TN4HqW9lRpIIGtKVXwF8sB/xZEp9qIoP
+	k9amU0p3Ji7SIbFoaQ9e+YIKQwxD0J7gnqMYp4hiLhP1L/9iIg8DOrE6ELnudohANdi1EZRqh9ahW
+	hMNsM/y2zxtu+w/FtOcgdadfKbCU30cOirpJBTWdxZE6RkqJE1cHwNykXcbavg6rI8sKsX1NGqMz4
+	5SlB8zJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca1F-00000003ukp-24uT;
-	Sun, 13 Dec 2026 03:13:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcaKx-00000003vjC-1UW8;
+	Sun, 13 Dec 2026 03:33:23 +0000
+Received: from m16.mail.163.com ([220.197.31.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xca17-00000003ueI-1pTy;
-	Sun, 13 Dec 2026 03:12:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 31F6345072;
-	Sun, 13 Dec 2026 03:12:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E7E1F01566;
-	Sun, 13 Dec 2026 03:12:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797131573;
-	bh=+tP+t58z7To2LkP88pCzQVIzFVJ8czgHAF4seYxBdRo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M9sK3UfcivRMjEOi1V57oMBpgbEAkvZTqTnt46+CC7DISrD2n+KBh41EWy+XARe2G
-	 kev3BNi30XceReQmRyTy2EsPCv5+9uvgcX859Z7VsNz1z/MsSTw5Lo6O4iemzPz8Ay
-	 dHl7bGLr1o3XKgMRc6cTvH/Qv+xUrGdAGjJ7d5IZvTGsDxN9HgxuUT3tLCC64r5TRy
-	 BK6+SQLpi5Ms7BSP3VYI3mSVBfGAQpT7SP6+Fb4xTFUD6AtO5QBaQOB6/pZlud63lU
-	 YUrbY5OjYHaN+MHTUokuEkjdLVteqOVZdKGA6KThvIW+S1czO4uRlTIIeJUzW9jjQI
-	 aeSNc/Eq1WBKA==
-Subject: Re: [PATCH 06/10] can: f81604: Cancel clear_reg_work after
- unregistering URBs on close
-From: netdev-bot+sashiko@kernel.org
-To: lee@kernel.org
-Cc: heiko@sntech.de, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- davem@davemloft.net, peter_hong@fintek.com.tw, waltje@uwalt.nl.mugnet.org,
- akshay.bhat@timesys.com, akpm@linux-foundation.org,
- andriy.shevchenko@intel.com, casey.fitzpatrick@timesys.com, chbe@kvaser.com,
- 1579567540@qq.com, gregkh@linuxfoundation.org, henning.colliander@evidente.se,
- jakob.unterwurzacher@theobroma-systems.com, extja@kvaser.com,
- johan@kernel.org, kernel@pengutronix.de, support@kvaser.com,
- loz@holmes.demon.co.uk, linux-can@vger.kernel.org, mkl@pengutronix.de,
- martin.elshuber@theobroma-systems.com, max@enpas.org, socketcan@hartkopp.net,
- paskripkin@gmail.com, pengpeng@iscas.ac.cn,
- philipp.tomsich@theobroma-systems.com, rdunlap@infradead.org,
- haas@ems-wuensche.com, mailhol@kernel.org, wg@grandegger.com, kuba@kernel.org
-Date: Sun, 13 Dec 2026 03:12:50 +0000
-Message-ID: <179713157061.3133.6285979617074631840@kernel.org>
-In-Reply-To: <20261211134857.3855305-7-lee@kernel.org>
-References: <20261211134857.3855305-7-lee@kernel.org>
-X-sashiko-severity: High
+	id 1xcaKt-00000003vih-3QTb;
+	Sun, 13 Dec 2026 03:33:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=In
+	J+/hSwXGm5Qx3unxJAxK7hhgEchpTBGEfLPYLRpDk=; b=Rxp0+s00WS24x+8RNo
+	fSbKvTvcVBSUrMgzj2JgVibUIHJrAokf9CZbQERi95QZCtB4mptoq6j9rlwUidSd
+	IpY0kgFdJPZWClZ8LISkR0NIfdzkayaN5CA7JbBlIajoPwYX9aSgx4MLfaeT9us5
+	7vU4XThjbpTSyxEjoSaA+ZgKo=
+Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnmn_SER5rZIktLg--.22288S2;
+	Sun, 13 Dec 2026 11:32:36 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: maxime.chevallier@bootlin.com,
+	heiko@sntech.de,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	p.zabel@pengutronix.de
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net-next] net: stmmac: rk: Fix PHY reset control leak on probe failure
+Date: Sun, 13 Dec 2026 11:32:29 +0800
+Message-Id: <20261213033229.799892-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: PygvCgCnmn_SER5rZIktLg--.22288S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1UZr13Kr13tF4ftw13urg_yoW5Xw4kpa
+	yDAay29rWxXr1fKa1FyrWkZFyrAw1IgFyYgr4xKwsa9FySy34DJFnYvFWFyryrArWkWa43
+	Jw1jyF1kuFsrCr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U1OJOUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7hbbe2seEdYnewAA32
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_193320_328689_DC874543 
+X-CRM114-Status: GOOD (  11.48  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,103 +78,95 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUocykgdG8gY29uc2lkZXIuCgpDcml0aWNhbDogMCDCtyBIaWdoOiAx
-ICgxKSDCtyBNZWRpdW06IDAgwrcgTG93OiAwCgpJZiB5b3UgYmVsaWV2ZSBub25lIG9mIHRoZSBp
-c3N1ZXMgYXJlIGxlZ2l0aW1hdGUsIHBsZWFzZSByZXBseSB0byBlYWNoCmlzc3VlIG9mIE1lZGl1
-bSBzZXZlcml0eSBvciBoaWdoZXIgYW5kIGV4cGxhaW4gd2h5IHRoZSBBSSBpcyB3cm9uZy4KSWYg
-YW55IG9mIHRoZW0gYXJlIGxlZ2l0aW1hdGUgYW5kIHlvdSBwbGFuIHRvIHJlc3BpbiwgcGxlYXNl
-IGxldCBwYXRjaHdvcmsKa25vdyBieSBpbmNsdWRpbmcgInB3LWJvdDogY3IiIGFzIGEgc2VwYXJh
-dGUgbGluZSBhdCB0aGUgZW5kIG9mIHlvdXIgcmVwbHkKKG9uZSBzdWNoIHJlcGx5IHBlciBzZXJp
-ZXMgaXMgZW5vdWdoKS4KCi0gW0hpZ2hdIFRoZSBmaXggaXMgaW5jb21wbGV0ZS4KClByZS1leGlz
-dGluZyBpc3N1ZXM6Ci0gW0hpZ2hdIFRoaXMgcHJvYmxlbSB3YXNuJ3QgaW50cm9kdWNlZCBieSB0
-aGlzIHBhdGNoLCBidXQgdGhlcmUgaXMgYQogIGRhdGEgcmFjZSBvbiBwcml2LT5lY2hvX3NrYlsw
-XSBkdXJpbmcgY2xvc2UgdGhhdCBjYW4gZG91YmxlLWZyZWUgYW7igKYKCi0tCgpjYW46IGY4MTYw
-NDogQ2FuY2VsIGNsZWFyX3JlZ193b3JrIGFmdGVyIHVucmVnaXN0ZXJpbmcgVVJCcyBvbiBjbG9z
-ZQoKVGhpcyBjb21taXQgbW92ZXMgY2FuY2VsX3dvcmtfc3luYygmcHJpdi0+Y2xlYXJfcmVnX3dv
-cmspIGluCmY4MTYwNF9jbG9zZSgpIHNvIHRoYXQgaXQgcnVucyBhZnRlciBmODE2MDRfdW5yZWdp
-c3Rlcl91cmJzKCkuIFRoZSBnb2FsCmlzIHRvIHN0b3AgaW50ZXJydXB0IFVSQiBjb21wbGV0aW9u
-cyBmcm9tIHJlLXF1ZXVlaW5nIGNsZWFyX3JlZ193b3JrCmFmdGVyIGl0IGhhcyBiZWVuIGNhbmNl
-bGxlZCwgd2hpY2ggd291bGQgbGVhZCB0byBhIHVzZS1hZnRlci1mcmVlIG9uCmRpc2Nvbm5lY3Qu
-CgpDbG9zZXM6IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9idWcvbGludXgtNDMzMTczOTItNzcyZi00
-ODQzLWI0Y2YtZDgyODdkZTA1NzUwCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9jYW4vdXNi
-L2Y4MTYwNC5jIGIvZHJpdmVycy9uZXQvY2FuL3VzYi9mODE2MDQuYwo+IGluZGV4IDRjM2UyMjEx
-MGExOTAuLmY1YjI5NzUyZTM1MzcgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9uZXQvY2FuL3VzYi9m
-ODE2MDQuYwo+ICsrKyBiL2RyaXZlcnMvbmV0L2Nhbi91c2IvZjgxNjA0LmMKPiBAQCAtMTA3OCwx
-MCArMTA3OCwxMCBAQCBzdGF0aWMgaW50IGY4MTYwNF9jbG9zZShzdHJ1Y3QgbmV0X2RldmljZSAq
-bmV0ZGV2KQo+ICAJZjgxNjA0X3NldF9yZXNldF9tb2RlKHByaXYpOwo+ICAKPiAgCW5ldGlmX3N0
-b3BfcXVldWUobmV0ZGV2KTsKPiAtCWNhbmNlbF93b3JrX3N5bmMoJnByaXYtPmNsZWFyX3JlZ193
-b3JrKTsKPiAgCWNsb3NlX2NhbmRldihuZXRkZXYpOwo+ICAKPiAgCWY4MTYwNF91bnJlZ2lzdGVy
-X3VyYnMocHJpdik7Cj4gKwljYW5jZWxfd29ya19zeW5jKCZwcml2LT5jbGVhcl9yZWdfd29yayk7
-CgpbU2V2ZXJpdHk6IEhpZ2hdCgpJcyB0aGlzIGZpeCBjb21wbGV0ZT8gY2xvc2VfY2FuZGV2KCkg
-c3RpbGwgcnVucyBiZWZvcmUKZjgxNjA0X3VucmVnaXN0ZXJfdXJicygpLCBhbmQgY2xvc2VfY2Fu
-ZGV2KCkgaXMgdGhlIGNhbGwgdGhhdCBjYW5jZWxzCnByaXYtPmNhbi5yZXN0YXJ0X3dvcms6Cgpj
-bG9zZV9jYW5kZXYoKQogICAgY2FuY2VsX2RlbGF5ZWRfd29ya19zeW5jKCZwcml2LT5yZXN0YXJ0
-X3dvcmspOwogICAgY2FuX2ZsdXNoX2VjaG9fc2tiKGRldik7CgpUaGUgaW50ZXJydXB0IFVSQiBp
-cyBzdGlsbCBsaXZlIGJldHdlZW4gdGhvc2UgdHdvIGNhbGxzLiBTdXBwb3NlIGl0CmNvbXBsZXRl
-cyB3aXRoIEY4MTYwNF9TSkExMDAwX0lSUV9FSSBzZXQgaW4gaXNyYyBhbmQKRjgxNjA0X1NKQTEw
-MDBfU1JfQlMgc2V0IGluIHNyLiBUaGVuIGY4MTYwNF9oYW5kbGVfY2FuX2J1c19lcnJvcnMoKQpj
-b21wdXRlcyBDQU5fU1RBVEVfQlVTX09GRi4gVGhhdCBkaWZmZXJzIGZyb20gdGhlIENBTl9TVEFU
-RV9TVE9QUEVECndoaWNoIGY4MTYwNF9zZXRfcmVzZXRfbW9kZSgpIGp1c3Qgc3RvcmVkOgoKCWlm
-IChjYW5fc3RhdGUgIT0gcHJpdi0+Y2FuLnN0YXRlKSB7CgkJLi4uCgkJaWYgKGNhbl9zdGF0ZSA9
-PSBDQU5fU1RBVEVfQlVTX09GRikKCQkJY2FuX2J1c19vZmYobmV0ZGV2KTsKCX0KCklmIHJlc3Rh
-cnRfbXMgaXMgc2V0LCBjYW5fYnVzX29mZigpIHJlLWFybXMgdGhlIHdvcmsgdGhhdApjbG9zZV9j
-YW5kZXYoKSBqdXN0IGNhbmNlbGxlZDoKCglpZiAocHJpdi0+cmVzdGFydF9tcykKCQlzY2hlZHVs
-ZV9kZWxheWVkX3dvcmsoJnByaXYtPnJlc3RhcnRfd29yaywKCQkJCSAgICAgIG1zZWNzX3RvX2pp
-ZmZpZXMocHJpdi0+cmVzdGFydF9tcykpOwoKTm90aGluZyBjYW5jZWxzIHJlc3RhcnRfd29yayBh
-ZnRlciB0aGF0LiBmODE2MDRfZGlzY29ubmVjdCgpIG9ubHkgY2FsbHMKdW5yZWdpc3Rlcl9uZXRk
-ZXYoKSBhbmQgZnJlZV9jYW5kZXYoKSwgYW5kIG5kb19zdG9wIGlzIG5vdCBjYWxsZWQgYWdhaW4K
-b24gYW4gaW50ZXJmYWNlIHRoYXQgaXMgYWxyZWFkeSBkb3duLgoKSWYgdGhlIGRldmljZSBpcyBk
-aXNjb25uZWN0ZWQgYmVmb3JlIHRoZSB0aW1lciBmaXJlcywKY2FuX3Jlc3RhcnRfd29yaygpIHJ1
-bnMgYWdhaW5zdCB0aGUgZnJlZWQgbmV0ZGV2IHByaXZhdGUgYXJlYS4KCklmIHRoZSB0aW1lciBm
-aXJlcyBmaXJzdCwgY2FuX3Jlc3RhcnQoKSBjYWxscwpwcml2LT5kb19zZXRfbW9kZShkZXYsIENB
-Tl9NT0RFX1NUQVJUKSB3aXRob3V0IGNoZWNraW5nCm5ldGlmX3J1bm5pbmcoKToKCmNhbl9yZXN0
-YXJ0X3dvcmsoKQogIGNhbl9yZXN0YXJ0KCkKICAgIGY4MTYwNF9zZXRfbW9kZShDQU5fTU9ERV9T
-VEFSVCkKICAgICAgZjgxNjA0X3N0YXJ0KCkKICAgICAgICBmODE2MDRfcmVnaXN0ZXJfdXJicygp
-CgpUaGF0IHJlc3VibWl0cyB0aGUgaW50ZXJydXB0IFVSQnMgb24gYSBjbG9zZWQgaW50ZXJmYWNl
-LiBUaG9zZSBVUkJzIGNhbgpjYWxsIHNjaGVkdWxlX3dvcmsoJnByaXYtPmNsZWFyX3JlZ193b3Jr
-KSBhZnRlciBmODE2MDRfY2xvc2UoKSBoYXMKYWxyZWFkeSBydW4gY2FuY2VsX3dvcmtfc3luYygp
-LiBXb3VsZG4ndCBhIGxhdGVyIGRpc2Nvbm5lY3QgdGhlbiBoaXQKdGhlIHNhbWUgY2xlYXJfcmVn
-X3dvcmsgdXNlLWFmdGVyLWZyZWUgdGhhdCB0aGlzIGNvbW1pdCBkZXNjcmliZXM/CgpUaGUgaW50
-ZXJydXB0IHBheWxvYWQgY29tZXMgZnJvbSB0aGUgVVNCIGRldmljZS4gRGlzYWJsaW5nIElFUiBp
-bgpmODE2MDRfc2V0X3Jlc2V0X21vZGUoKSBkb2VzIG5vdCBzdG9wIGEgcmVwb3J0IHRoYXQgaXMg
-YWxyZWFkeSBpbgpmbGlnaHQuCgpDb3VsZCBmODE2MDRfdW5yZWdpc3Rlcl91cmJzKCkgYmUgY2Fs
-bGVkIGJlZm9yZSBjbG9zZV9jYW5kZXYoKSwgd2l0aApjYW5jZWxfd29ya19zeW5jKCZwcml2LT5j
-bGVhcl9yZWdfd29yaykgYWZ0ZXIgaXQ/IFdpdGggdGhhdCBvcmRlciwgbm8KVVJCIGNvbXBsZXRp
-b24gY291bGQgcmUtYXJtIGVpdGhlciByZXN0YXJ0X3dvcmsgb3IgY2xlYXJfcmVnX3dvcmsuCkxh
-dGVyIHBhdGNoZXMgaW4gdGhlIHNlcmllcyBkb24ndCBjaGFuZ2UgZjgxNjA0LmMsIHNvIHRoaXMg
-d2luZG93IGlzCnN0aWxsIG9wZW4gYXQgdGhlIGVuZCBvZiB0aGUgc2VyaWVzLgoKW1NldmVyaXR5
-OiBIaWdoXQoKVGhpcyBpcyBhIHByZS1leGlzdGluZyBpc3N1ZSwgYnV0IGNhbiBjbG9zZV9jYW5k
-ZXYoKSBoZXJlIGRvdWJsZS1mcmVlCmVjaG9fc2tiWzBdPwoKY2xvc2VfY2FuZGV2KCktPmNhbl9m
-bHVzaF9lY2hvX3NrYigpIHJ1bnMgd2hpbGUgdGhlIGludGVycnVwdCBVUkIgYW5kCmFueSBpbi1m
-bGlnaHQgYnVsay1vdXQgVVJCIGFyZSBzdGlsbCBzdWJtaXR0ZWQuIFRoZSBmbHVzaCBjaGVja3Ms
-IGZyZWVzCmFuZCBjbGVhcnMgdGhlIHNsb3Qgd2l0aG91dCBhIGxvY2s6CgoJZm9yIChpID0gMDsg
-aSA8IHByaXYtPmVjaG9fc2tiX21heDsgaSsrKSB7CgkJaWYgKHByaXYtPmVjaG9fc2tiW2ldKSB7
-CgkJCWtmcmVlX3NrYihwcml2LT5lY2hvX3NrYltpXSk7CgkJCXByaXYtPmVjaG9fc2tiW2ldID0g
-TlVMTDsKCkF0IHRoZSBzYW1lIHRpbWUsIFVSQiBjb21wbGV0aW9uIGNvbnRleHQgY2FuIGNvbnN1
-bWUgdGhlIHNhbWUgc2xvdDoKCiAgLSBmODE2MDRfcmVhZF9pbnRfY2FsbGJhY2soKS0+ZjgxNjA0
-X2hhbmRsZV90eCgpIGNhbGxzCiAgICBjYW5fZ2V0X2VjaG9fc2tiKG5ldGRldiwgMCwgTlVMTCks
-IG9yIGNhbl9mcmVlX2VjaG9fc2tiKG5ldGRldiwgMCwKICAgIE5VTEwpIGluIG9uZS1zaG90IG1v
-ZGUuCgogIC0gZjgxNjA0X3dyaXRlX2J1bGtfY2FsbGJhY2soKSBjYWxscyBjYW5fZnJlZV9lY2hv
-X3NrYihuZXRkZXYsIDAsCiAgICBOVUxMKSBmb3IgYW55IGVycm9yIHN0YXR1cyBvdGhlciB0aGFu
-IC1FTk9FTlQsIC1FQ09OTlJFU0VUIG9yCiAgICAtRVNIVVRET1dOLCBmb3IgZXhhbXBsZSAtRVBJ
-UEUuCgpJZiBib3RoIHNpZGVzIHNlZSBlY2hvX3NrYlswXSBhcyBub24tTlVMTCBiZWZvcmUgZWl0
-aGVyIG9uZSBjbGVhcnMgaXQsCnRoZSBza2IgY291bGQgYmUgZnJlZWQgdHdpY2UsIG9yIGZyZWVk
-IHdoaWxlIG5ldGlmX3J4KCkgaXMgc3RpbGwgdXNpbmcKaXQuCgpUaGUgcmVvcmRlcmluZyBzdWdn
-ZXN0ZWQgYWJvdmUsIHdpdGggZjgxNjA0X3VucmVnaXN0ZXJfdXJicygpIGJlZm9yZQpjbG9zZV9j
-YW5kZXYoKSwgd291bGQgYWxzbyBjbG9zZSB0aGlzIHdpbmRvdy4KClsgLi4uIF0KCi0tIApTYXNo
-aWtvIEFJIHJldmlldyDCtyBodHRwczovL25ldGRldi1haS5ib3RzLmxpbnV4LmRldi9zYXNoaWtv
-LyMvcGF0Y2hzZXQvMjAyNjEyMTExMzQ4NTcuMzg1NTMwNS0xLWxlZSU0MGtlcm5lbC5vcmcKCl9f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tj
-aGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6
-Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+rk_gmac_setup() acquires a reset control from the PHY node. If
+rk_gmac_clk_init() or rk_gmac_init() fails, probe returns without
+calling rk_gmac_exit(), causing a leak.
+
+Fix this by using devm_add_action_or_reset() to release the reset
+control and removing the explicit reset_control_put() calls.
+
+Sashiko flagged this leak. Code inspection confirmed both error paths.
+Compile-tested passed.
+
+Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
+Link: https://lore.kernel.org/netdev/93e351e3-5a91-4725-bfa8-1bd0920964e6@bootlin.com/
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+This follows up on the review of the PHY clock fix in commit
+ad34f9a4feae ("net: stmmac: rk: Fix clock reference leak on probe failure").
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index 051f338bb71f..c9f9eebb8a6c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1347,6 +1347,11 @@ static struct phylink_pcs *rk_select_pcs(struct stmmac_priv *priv,
+ 	return xpcs_to_phylink_pcs(priv->hw->xpcs);
+ }
+ 
++static void rk_gmac_put_phy_reset(void *data)
++{
++	reset_control_put(data);
++}
++
+ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 					  struct plat_stmmacenet_data *plat,
+ 					  const struct rk_gmac_ops *ops)
+@@ -1463,6 +1468,11 @@ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 			if (IS_ERR(bsp_priv->phy_reset)) {
+ 				dev_err(&pdev->dev, "No PHY reset control found.\n");
+ 				bsp_priv->phy_reset = NULL;
++			} else {
++				ret = devm_add_action_or_reset(dev, rk_gmac_put_phy_reset,
++							       bsp_priv->phy_reset);
++				if (ret)
++					return ERR_PTR(ret);
+ 			}
+ 		}
+ 	}
+@@ -1487,7 +1497,6 @@ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 	if (ops->init) {
+ 		ret = ops->init(bsp_priv);
+ 		if (ret) {
+-			reset_control_put(bsp_priv->phy_reset);
+ 			dev_err_probe(dev, ret, "failed to init BSP\n");
+ 			return ERR_PTR(ret);
+ 		}
+@@ -1718,13 +1727,9 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+ 	return rk_gmac_powerup(bsp_priv);
+ }
+ 
+-static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
++static void rk_gmac_exit(struct device *dev, void *bsp_priv)
+ {
+-	struct rk_priv_data *bsp_priv = bsp_priv_;
+-
+ 	rk_gmac_powerdown(bsp_priv);
+-
+-	reset_control_put(bsp_priv->phy_reset);
+ }
+ 
+ static int rk_gmac_probe(struct platform_device *pdev)
+
+base-commit: 80aae0ee2c1cdd80d8233030a9f08f4a3aae5d3d
+-- 
+2.25.1
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
