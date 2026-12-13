@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA7D606A31D
-	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 17:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C88606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 19:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vanhOdiI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsRlyzNa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eGkEDBs/;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Xn3oGTvV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TmGf1e5JEhnqEmp6dIZrXRH0ln2aQ7xqb4nR7bbSLh0=; b=vanhOdiILwfx5Ms0X7tQtHCxEi
-	iqEmfx9dcW9jWSYq9lgWg2f3qzhb7YpJeDx3JddXlePluRitWvnGg6VmzNTao4N1vw4iJBfvd1zCN
-	jmoH+oNbQK93TUV1XZB62oPupo1mBwm8jlLuvj2/EagJOUJ+ulXwIE62ZKPs3sDEMV7diOVIFT+RE
-	uxnY0kjK/QbOsf5mQXIK7WeTAmY+ifpRA6MTXM55gcIzITRcFQUO9WaLVs9XPa/Xi8SzjcdeY7oiz
-	53g5KVH+6sZNkNLsFBiKQ4tyJJMu77A6wbdPT2y86OpXjiYb8H4ZxDFYZNWBnYYL4GbPduXb87cHq
-	52VNvigw==;
+	bh=vjnukghm049Nrmu8V0qvXqAXXTqi4XFwmKyay2nrTmw=; b=eGkEDBs/+LK+HmMXXy1uXx5jd9
+	d7YnkwO01iqQp1PyfjhBYSfr9lleyobA8iPAgHW49ODhIY2j8brbP2K6Ja+lVRjPGq0HsvDAwYKvc
+	bkSFW+N/cTR061saqzahCHcvnHE1LTlN8mJWABqxyDM4DkvVloR6NoblCDoNSzRA1cHXvuHIV2Iaf
+	EPl2Z+zuE1OXvIR0Ve9R8trYwd64cbzdZc5HiR6BKTdm2KsltuyB0P16bjXEEUCXkDOJb1ojjBMLD
+	bSzvJh0ThLTajeXygBSlJljsJyddaBPOKciRU6jNodUPVHCf/wSdoV48G7sxqc2GXM9ExTsIdwf/y
+	uFeMs4Cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnXn-00000005SAw-2npc;
-	Sun, 13 Dec 2026 17:39:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xcoqd-00000005air-2pZh;
+	Sun, 13 Dec 2026 19:03:03 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnXk-00000005S9l-13Te;
-	Sun, 13 Dec 2026 17:39:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B514940224;
-	Sun, 13 Dec 2026 17:39:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2CC1F00936;
-	Sun, 13 Dec 2026 17:39:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183567;
-	bh=DknK8f78U26SN9A3F95DFrzclue0SmAP7sjqOX/1gHg=;
-	h=From:To:Cc:Subject:Date;
-	b=JsRlyzNaKZjquE7dZCORGZYrWDj51vBqhYP9stzUXUCybIYoogM/4HbqiS/Qn+62L
-	 mDY/a5VEZcu/d5dQIqqCAa5aj9jNCIZ2xRHBMyUCKRtt/rXKIEGtasH+mmVtaz/DDv
-	 8B5jjoGToq8l+PXKJ1VNzpYBUB1nwSNPl1DngDJZyxSfl/Li34BxR2ehcK956wbqll
-	 8eopbfqEG7itb6cjGpUPOF6yHfsMlDxoQBFmUmP1k86BsjhiddeKREXspsiwCLb9wd
-	 WjqD13gYll1/KmKuFjqgx8OcoNuomr7R4XFGU+/Tw1dVWKIe1DigQ1LROdFU4pClj1
-	 2xwcRwh4tB91g==
-From: Sasha Levin <sashal@kernel.org>
-To: Cristian Marussi <cristian.marussi@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Lucas Tanure <tanure@linux.com>,
-	arm-scmi@vger.kernel.org,
+	id 1xcoqa-00000005aiL-1RQr;
+	Sun, 13 Dec 2026 19:03:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=78NzWPTW1lxyA4brbT4a4UKG2mmIwDtJ5lRJKqcOOgQ=; b=Xn3oGTvVjny5KurBZD5mBcfM0n
+	w8uyBM3zkKTIRH7V8IaKH0erwuYBzzz+JDqcXxdRY6enm7Xr2748SzW6MyJuroCVi3V0+LxzASDaO
+	mV7/d7AqLjHIGJtsN9+mvNd7fLh+2tMgeuO0Evkh9NEdLNwFooGHdu9KrE6w3ItZatd5gK2APFwN2
+	l8+fQ5i67ina7yY6PTme4VsQR8srzmnCjqxuQdS7lKhb6MipbaHfvaIpYnM+cA/d6nnQtJ1rwclGv
+	w3k9g6KVixiq508Y0Gml2v2IuHeidkK0qSgN8ES2HfGZmUe/EpW1cuUmrbJhXWGl5lfmcBDzKQs2o
+	FYi0KAcQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org
+Cc: heiko@sntech.de,
 	linux-rockchip@lists.infradead.org,
+	ejona86@gmail.com,
+	mfd@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+	sallysocial-int@yahoo.com,
+	diederik@cknow-tech.com,
+	sebastian.reichel@collabora.com,
+	stable@vger.kernel.org,
 	regressions@lists.linux.dev
-Subject: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and RK3568 since next-20261126
-Date: Sun, 13 Dec 2026 12:39:25 -0500
-Message-ID: <20261213173925.1577264-1-sashal@kernel.org>
+Subject: [PATCH] mfd: rk8xx: Move the poweroff handler before efi_power_off
+Date: Sun, 13 Dec 2026 20:02:40 +0100
+Message-ID: <20261213190240.3476278-1-heiko@sntech.de>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261213_110300_408011_37E68C98 
+X-CRM114-Status: GOOD (  13.81  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,71 +71,69 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cristian, Sudeep,
+The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+platforms released so far do not provide firmware-based poweroff
+functionality in trusted-firmware-a or any other firmware-parts.
 
-Since next-20261126 cpufreq does not register on two of the Rockchip
-boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
+On ARM64 platforms the EFI driver will always register its power-off
+handler if firmware simply reports that efi_runtime_services are
+available. Having basic EFI support i.e. from U-Boot helps of course
+for things like booting generic images.
 
-  cpufreq: cpufreq_policy_online: ->get() failed
-  [once per CPU]
-  cpufreq-dt cpufreq-dt: failed register driver: -19
+So with the current status, if EFI is enabled in U-Boot, efi_power_off
+will run before the rk8xx-based power-off, preventing actual power-off
+and instead the system will just spin in the final empty psci_power_off
+call to TF-A.
 
-On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
-it was 594000000. next-20261125 and mainline are fine on both boards,
-and so is rk3588-rock-5b, which runs BL31 v2.15.0.
+In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+acpi_power_off() when necessary") the EFI firmware-driver already solved
+a similar problem with acpi-power-off and simply set the EFI poweroff
+handler to SYS_OFF_PRIO_FIRMWARE + 1 .
 
-This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
-reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
-has no clock_enable_latency:
+So while not the most classy solution, use the same mechanism to move
+in front of efi_power_off, by setting the rk8xx priority to
+SYS_OFF_PRIO_FIRMWARE + 2 .
 
-  #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
+The rk8xx poweroff handler is conditional on the system-power-controller
+property and if set we can be very certain that "we" are supposed to be
+in control of the system power-off.
 
-  struct scmi_clock_attributes_p2a {
-  	int32_t status;
-  	uint32_t attributes;
-  	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
-  };
+If future firmware variants want to do power-off-handling themself, we
+should simply expect that the devicetree handed to the kernel does not
+contain the system-power-controller property.
 
-v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
-scmi: Add centralized detection of truncated replies") a 20 byte reply
-to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
-clock, clk-scmi registers none of them and the consumers get a NULL clk.
-37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
-missing latency") only matches "AMLOGIC", and the vendor here is:
+Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Cc: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev
+Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+---
+ drivers/mfd/rk8xx-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
-
-I don't have the boards, so I have not seen the "Truncated reply" line
-itself, and I can't tell what the rk3568 firmware is built from. This is
-from the KernelCI logs and the TF-A source.
-
-Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
-the first module probes.
-
-As this is the upstream scmi-msg code, other firmware built on TF-A
-v2.13 or older should reply the same way, whatever vendor string it has.
-
-next-20261211, rk3576-rock-4d:
-https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
-mainline, rk3576-rock-4d:
-https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
-next-20261211, rk3568-rock3a:
-https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
-next-20261211, rk3588-rock-5b:
-https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
-
-[1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed671a..5c2af8ddf97b 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
+ 	if (device_property_read_bool(dev, "system-power-controller") ||
+ 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
+ 		ret = devm_register_sys_off_handler(dev,
+-				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
++				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
+ 				    &rk808_power_off, rk808);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
 -- 
-Thanks,
-Sasha
+2.53.0
+
 
 _______________________________________________
 Linux-rockchip mailing list
