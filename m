@@ -2,65 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90F8606A32C
-	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 17:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA7D606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 17:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hxkQsS+u;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+glCzX8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vanhOdiI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsRlyzNa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MbQd40fpsxW1KmrFlmK54Cv5jc+WQjW5pQRE/AGzd84=; b=hxkQsS+uWsAuwM/VgN+Acqy7Bi
-	ueZVYHS7FbaYI7RGntVb8e0nLbd1oXTes0ldMqm0sBtwL7eGixbAxQN/+SWGSLGTEs49cTkfuy6ZF
-	/0+bX3qBbvsGa6kxcW5XEPW1ynpA6zXCSoIlhLmWIfoA3TTIcgKMY17Zrp1m6DaTo+sM+qxge6lqM
-	IIu9WksOmqkMdKSY0KWuD0iQta+HWnnDBE8dNC2i2twptkFS2AT3QgHnty354vGx9X3KyXDjfuUoQ
-	gicCxI7G1uS06X5GVDIA7We7LZ8Ppa1Oeq6pZ/jBQZpOvNnMzqbiAk7UrWxNPeDoYgsQpo6HL+321
-	sJSxVeRQ==;
+	bh=TmGf1e5JEhnqEmp6dIZrXRH0ln2aQ7xqb4nR7bbSLh0=; b=vanhOdiILwfx5Ms0X7tQtHCxEi
+	iqEmfx9dcW9jWSYq9lgWg2f3qzhb7YpJeDx3JddXlePluRitWvnGg6VmzNTao4N1vw4iJBfvd1zCN
+	jmoH+oNbQK93TUV1XZB62oPupo1mBwm8jlLuvj2/EagJOUJ+ulXwIE62ZKPs3sDEMV7diOVIFT+RE
+	uxnY0kjK/QbOsf5mQXIK7WeTAmY+ifpRA6MTXM55gcIzITRcFQUO9WaLVs9XPa/Xi8SzjcdeY7oiz
+	53g5KVH+6sZNkNLsFBiKQ4tyJJMu77A6wbdPT2y86OpXjiYb8H4ZxDFYZNWBnYYL4GbPduXb87cHq
+	52VNvigw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnHm-00000005Qpz-0wbH;
-	Sun, 13 Dec 2026 17:22:58 +0000
+	id 1xcnXn-00000005SAw-2npc;
+	Sun, 13 Dec 2026 17:39:31 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcnHl-00000005QpR-0g98;
-	Sun, 13 Dec 2026 17:22:57 +0000
+	id 1xcnXk-00000005S9l-13Te;
+	Sun, 13 Dec 2026 17:39:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9843940913;
-	Sun, 13 Dec 2026 17:22:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B145E1F00936;
-	Sun, 13 Dec 2026 17:22:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B514940224;
+	Sun, 13 Dec 2026 17:39:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2CC1F00936;
+	Sun, 13 Dec 2026 17:39:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182576;
-	bh=UHZ4xJi7rV+G1tBaR0R7WlSL4VgWumAKVXzhPT8x93g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V+glCzX86jMq/fb7WglYuFcTNs4XrUbGyXKqOlFvKuBJFuJItyH5ItamjF7sTZjPw
-	 r45wQfIHU6lIZ/KNsUDYGEpXic99KYx1ayimef3K1mipmESaZS/lJE79i/WW5BaNqG
-	 AIBvOcgf6TlS6tORr7xT/hkep0KaafbjZllkHJgXUwSmbNV8/9fFcwJZCqW6pdhSzE
-	 QQnPycDeEN56K6m1y0M7MKZ2Bxkt0kVYMESJ6bJ0YZq7Vnb8FcFXUBPhVBVZyVcD7y
-	 8iwsaa7TYQZ67kHYgbmtuA6UD8Yl6LCSstFfibzAa+BD6J/vno6crj2ajG3MAD8JC8
-	 DLUYt/ITTqPGQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	kernel@pengutronix.de,
-	Vincent Mailhol <mailhol@kernel.org>,
+	s=k20260515; t=1797183567;
+	bh=DknK8f78U26SN9A3F95DFrzclue0SmAP7sjqOX/1gHg=;
+	h=From:To:Cc:Subject:Date;
+	b=JsRlyzNaKZjquE7dZCORGZYrWDj51vBqhYP9stzUXUCybIYoogM/4HbqiS/Qn+62L
+	 mDY/a5VEZcu/d5dQIqqCAa5aj9jNCIZ2xRHBMyUCKRtt/rXKIEGtasH+mmVtaz/DDv
+	 8B5jjoGToq8l+PXKJ1VNzpYBUB1nwSNPl1DngDJZyxSfl/Li34BxR2ehcK956wbqll
+	 8eopbfqEG7itb6cjGpUPOF6yHfsMlDxoQBFmUmP1k86BsjhiddeKREXspsiwCLb9wd
+	 WjqD13gYll1/KmKuFjqgx8OcoNuomr7R4XFGU+/Tw1dVWKIe1DigQ1LROdFU4pClj1
+	 2xwcRwh4tB91g==
+From: Sasha Levin <sashal@kernel.org>
+To: Cristian Marussi <cristian.marussi@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Cunhao Lu <1579567540@qq.com>,
-	linux-can@vger.kernel.org,
+	Lucas Tanure <tanure@linux.com>,
+	arm-scmi@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
-Date: Sun, 13 Dec 2026 17:21:18 +0000
-Message-ID: <20261213172231.3533738-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
-References: <20261213172231.3533738-1-lee@kernel.org>
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and RK3568 since next-20261126
+Date: Sun, 13 Dec 2026 12:39:25 -0500
+Message-ID: <20261213173925.1577264-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -75,99 +72,71 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On bus-off in hardirq context, rkcanfd_chip_stop() calls the
-asynchronous cancel_delayed_work() on priv->timestamp.  If
-rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
-subsequent bus-off recovery calls rkcanfd_timestamp_init() which runs
-INIT_DELAYED_WORK() on the active delayed work, corrupting the timer
-wheel.
+Hi Cristian, Sudeep,
 
-Initialise priv->timestamp once during probe via a new
-rkcanfd_timestamp_setup() helper, and stop any pending work
-synchronously at the start of rkcanfd_timestamp_init().
+Since next-20261126 cpufreq does not register on two of the Rockchip
+boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
 
-Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
-Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+  cpufreq: cpufreq_policy_online: ->get() failed
+  [once per CPU]
+  cpufreq-dt cpufreq-dt: failed register driver: -19
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
+it was 594000000. next-20261125 and mainline are fine on both boards,
+and so is rk3588-rock-5b, which runs BL31 v2.15.0.
 
- drivers/net/can/rockchip/rockchip_canfd-core.c      | 2 ++
- drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 8 +++++++-
- drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
- 3 files changed, 10 insertions(+), 1 deletion(-)
+This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
+reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
+has no clock_enable_latency:
 
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index 37c1c22c40c9..3d9ef1bc0aa5 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -929,6 +929,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
- 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
- 	}
- 
-+	rkcanfd_timestamp_setup(priv);
-+
- 	err = can_rx_offload_add_manual(ndev, &priv->offload,
- 					RKCANFD_NAPI_WEIGHT);
- 	if (err)
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-index 72774cd2f94b..85562fa8f097 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
-@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
- 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
- }
- 
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
-+{
-+	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
-+}
-+
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- {
- 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
-@@ -46,6 +51,8 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	u64 work_delay_ns;
- 	u64 max_cycles;
- 
-+	rkcanfd_timestamp_stop_sync(priv);
-+
- 	/* At the standard clock rate of 300Mhz on the rk3658, the 32
- 	 * bit timer overflows every 14s. This means that we have to
- 	 * poll it quite often to avoid missing a wrap around.
-@@ -73,7 +80,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
- 	max_cycles = min(max_cycles, cc->mask);
- 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
- 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
--	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
- 
- 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
- 		   priv->can.clock.freq / MEGA,
-diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
-index 95bea9bfd8a2..dabd0ca9e692 100644
---- a/drivers/net/can/rockchip/rockchip_canfd.h
-+++ b/drivers/net/can/rockchip/rockchip_canfd.h
-@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
- 
- void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
- 			       struct sk_buff *skb, const u32 timestamp);
-+void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
- void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
+  #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
+
+  struct scmi_clock_attributes_p2a {
+  	int32_t status;
+  	uint32_t attributes;
+  	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
+  };
+
+v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
+scmi: Add centralized detection of truncated replies") a 20 byte reply
+to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
+clock, clk-scmi registers none of them and the consumers get a NULL clk.
+37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
+missing latency") only matches "AMLOGIC", and the vendor here is:
+
+  arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+
+I don't have the boards, so I have not seen the "Truncated reply" line
+itself, and I can't tell what the rk3568 firmware is built from. This is
+from the KernelCI logs and the TF-A source.
+
+Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
+the first module probes.
+
+As this is the upstream scmi-msg code, other firmware built on TF-A
+v2.13 or older should reply the same way, whatever vendor string it has.
+
+next-20261211, rk3576-rock-4d:
+https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
+mainline, rk3576-rock-4d:
+https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
+next-20261211, rk3568-rock3a:
+https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
+next-20261211, rk3588-rock-5b:
+https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
+
+[1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Sasha
 
 _______________________________________________
 Linux-rockchip mailing list
