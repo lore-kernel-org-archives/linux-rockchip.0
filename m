@@ -2,64 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50AAF606A327
-	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 16:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD3A606A31D
+	for <linux-rockchip@archiver.kernel.org>; Sun, 13 Dec 2026 17:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u23hEEEK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2f1YWAXo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI8JzCZ7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0kVvUCRI6dNVpxpYPScohHYGakDlejRwD8AljVdUwHA=; b=u23hEEEK+o+ALPJ85FAABr5rte
-	D42gRNQv7ZEatf8JBb7ZPbvkWFi8zNK5XtzpKF2xAFmqXx6wfasJ10xTErC6yGyldX1q2PAwZXKrm
-	zqSPQoaYKrJWzPRnZUI0fBCHzkRtVyK3pOyr8pmcRnqG0kc/Fz8t2yZYB+sn81JONSt5JSxw3ZD6T
-	aF8xlqXzhlra6YGUM6L8jN7tQ56LQTbpZPNA1MHoOIBPSslei5D5RTxcvsq0mipWxUFxcG+v51KUm
-	NCjKa82AIXVROXBi3m1zcTaKdoKl3NLdm1nhdhNOgJfglmn0gCg1jTZNrSXGzGYXPc1tSAp3vVCxf
-	WTDYP+oA==;
+	bh=7QccS6kk0a1HHiCK//Qq4V5vHyj7htmR1NYBAMtLThY=; b=2f1YWAXoTjjIz8Ocn8mVF9Ex4K
+	Rj3qTYaGEpCmPPs2y/cu6Jk/XYwEn3ElhEh7D60jK4udHpIa9ZI1cx08rPe+nznmvI4eBN4ReMU7C
+	5HjmIOMwBIbIKy5nXYc3V4f5jmpz8ZA1S+mTriuL4El/vW4KLdfk7ncUZ/jyXdY/20Do6JM0lHmcV
+	OxchP99rYzXovm862tXyJLVNeog10LF0wNtXXYYFc4QIW+07JNoKymCVdwLCal4nYiMVDxCdNdqer
+	NuKrqknouKX4RjLLmKidoy6up0Cla5HPRI5InQjBScjqg55bkGkkKsApz8r4Cv6FkbJGFQceAs6z4
+	qA5EkC6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmeV-00000005KXP-4AcG;
-	Sun, 13 Dec 2026 16:42:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcnHV-00000005Qkm-0E2G;
+	Sun, 13 Dec 2026 17:22:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcmeT-00000005KWl-42Mh;
-	Sun, 13 Dec 2026 16:42:21 +0000
+	id 1xcnHU-00000005QkS-0KCR;
+	Sun, 13 Dec 2026 17:22:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6B8B7430E4;
-	Sun, 13 Dec 2026 16:42:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A369E1F00936;
-	Sun, 13 Dec 2026 16:42:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1DFAE605CB;
+	Sun, 13 Dec 2026 17:22:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A2C1F00936;
+	Sun, 13 Dec 2026 17:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180141;
-	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BwwlR8CHq6eNcfMxaibovV9SMUMJ0Dy7MeimKMLM2irQAfUwE2oV84hyBjgJW0t45
-	 mk9y6SoO+5qrf/y9K4edRpof+PVqh6V00i3Nlh5MKrsi6meOY9Eipiyz+Up563i85G
-	 7KzGNOQq1ZUAzDY/RbJYiiZD8QFprNACCcl5kQreVjQi/hD3j1k+/CmZjGq7HbRDbv
-	 ZaQkqNAntjlIsn33z3pnIbqnnAXQbDO1tvcKqcxL2jv4hnvudx3KTqR5oEPfqmA98j
-	 D309T3LwFvYVXw8wS8UXrzMFPlpyZ5HUEDfF84Rv+uO6uFAEwiDvPagMXDpUl/vX7L
-	 SxcTgDZJrpPwA==
+	s=k20260515; t=1797182558;
+	bh=ViGp4iDR8o6M/heMi+CuonUqT/TWueiemSoXW4h1Z9U=;
+	h=From:To:Cc:Subject:Date;
+	b=KI8JzCZ7lY98OU7e9QDAMi9G95VxdM8qUVwT0SM8YWE1sRyZw0Ak08o0X1HHzbkV+
+	 iKgqmm1za0HmLaelLmnRYhdvbewd0NJae4BfiarhT7GPdL8vncj70syX/GSyEPQ7s4
+	 IezVZslJwOS878rF7wMl4XT4I0jGD2EyMpSYBbDw53yAK08k2vtBjvaStezpxSjsqR
+	 C6RGcKIMz7KBqvZDWvrFJXdJYTgr1K5Rz+slL/A4KFl0qGPKsfIh35xJhOJx4iFovG
+	 zJfLAYIc7EzTs+v+k6Be2dxgd2tzcpDwyzvFq7P3Rgn987MD8M+rWjVdfcfd6XpY/8
+	 3TJW+kTOiRlVQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-Date: Sun, 13 Dec 2026 16:40:31 +0000
-Message-ID: <20261213164134.3360665-5-lee@kernel.org>
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	Johan Hovold <johan@kernel.org>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v2 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Sun, 13 Dec 2026 17:21:17 +0000
+Message-ID: <20261213172231.3533738-1-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213164134.3360665-1-lee@kernel.org>
-References: <20261213164134.3360665-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -74,61 +95,94 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
-fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
-directly when the parent pinctrl node or device cannot be found,
-skipping the fail label that calls gpiochip_remove().
+These issues were reported by Sashiko.
 
-Jump to the fail label on both error paths so the GPIO chip is properly
-unregistered on probe failure.
+This series addresses ten Critical and High severity reports across CAN
+drivers, rebased onto linux-next.  The fixes cover timestamp work
+initialisation in rockchip_canfd, DLC/RTR validation in can327,
+CAN_MODE_START locking and close_candev() ordering in hi311x, TX URB
+anchoring and open/close URB and work teardown in f81604, DMA word
+bounds in kvaser_pciefd, error/RTR frame validation in ucan, and RX DMA
+buffer cleanup and close ordering in ems_usb.
 
-Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
-Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
-Cc: stable@vger.kernel.org
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v2 => v3:
- - Fold Reviewed-by from Linus Walleij
+v1 => v2:
  - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
 
- drivers/gpio/gpio-rockchip.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: Johan Hovold <johan@kernel.org>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 25e46f5af8bb..1502661ad162 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
- 		struct device_node *pctlnp = of_get_parent(bank->of_node);
- 		struct pinctrl_dev *pctldev = NULL;
- 
--		if (!pctlnp)
--			return -ENODATA;
-+		if (!pctlnp) {
-+			ret = -ENODATA;
-+			goto fail;
-+		}
- 
- 		pctldev = of_pinctrl_get(pctlnp);
- 		of_node_put(pctlnp);
--		if (!pctldev)
--			return -ENODEV;
-+		if (!pctldev) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
- 
- 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
- 					     bank->pin_base, bank->nr_pins);
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
+
+ drivers/net/can/can327.c                      | 17 +++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 ++--
+ drivers/net/can/usb/ems_usb.c                 | 14 ++++---
+ drivers/net/can/usb/f81604.c                  | 42 ++++++++++++-------
+ drivers/net/can/usb/ucan.c                    | 24 ++++++++++-
+ 9 files changed, 105 insertions(+), 35 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
