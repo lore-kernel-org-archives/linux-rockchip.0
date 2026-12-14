@@ -2,66 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE766606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 03:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEDD606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 04:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YAjav1zZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=H7YngGGQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ydit5wUj;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:Cc:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vF5lczNh4+UrMx4uVTbLrB2zDTIAqf4Z1OpTAmY8sDM=; b=YAjav1zZLQdyalgiQE33wIXG9+
-	vRjrFHK48RkK9dDNVb9VOqO2+ZiEFtET9kxsdfku8fY5NUrvjooRfVbZdA1aNFvFA/zCGbFcBw67d
-	/2LG84N+dQCe+yhi5ikTisFWAcnsOlr2Rj7g1qAX0hj0p6YZKHT8msh+c8f1EZl93TiJZ8fsqnm7G
-	aXq/hHmIyE/hP2eIhspzbfbH1uLyoWB5Jab5hgj2HHOTtkgD3DjaEreFqTJqRmteiUJ2qlim4kx04
-	T9SxgpGrV4O0tlTruJDIOXBthqD/kR+FwEI2A2rlcOUKku1Thb+uFwWG9L55V7x3bbtfWzbI+QnUb
-	m0bZ757g==;
+	bh=vF1Ati7XrTLjhn9WHVBaOMT176ewPB30IRGdcgJpmzs=; b=ydit5wUjg/1FfP/3JVahMi7QCQ
+	vXh/dM79z6nYq5uFLacySeqJAvFLIpdL1Aldy6ocHDSd+GKGL+CtZZhKJyuTHrzUyd8wAvef2+93r
+	NeKBJG2xw1rc8zs+2/G4qzxxwu7j/Qrg7VvriiEoC4tDAdi8a61xGDveQ07ieKe+fD9HSJWkxoabO
+	3cwEUwtRTlAqovZ2cLL856iPgAdf3YpRlSCxk1gmRI2Y140+lpAISreE2dLfh+eiiALJ9+UoRsVeE
+	rmZ9hRxb5MaDgl6x17ewhxPef0UlJWkDfM36rP59NZy2ThguaQntH6MZLahkfmISLKukS6B2pFMSE
+	uIxmb6gw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwMD-000000065dM-3GpG;
-	Mon, 14 Dec 2026 03:04:09 +0000
-Received: from mail-m60109.netease.com ([210.79.60.109])
+	id 1xcxys-00000006DBA-0esF;
+	Mon, 14 Dec 2026 04:48:10 +0000
+Received: from sender5-op-o11.zoho.com ([165.173.182.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwM9-000000065b3-2mMn
-	for linux-rockchip@lists.infradead.org;
-	Mon, 14 Dec 2026 03:04:08 +0000
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70c6e5c61;
-	Mon, 14 Dec 2026 11:03:59 +0800 (GMT+08:00)
-Message-ID: <c053a15c-8da4-417d-a6fd-ff1628f3d781@rock-chips.com>
-Date: Mon, 14 Dec 2026 11:03:58 +0800
+	id 1xcxyo-00000006DAe-3eD7;
+	Mon, 14 Dec 2026 04:48:08 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797223674; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZLL5UAGYB5NYc6KKH5+SNs4T4l+hwJJwUg6SPBwwh1JnIv1qGfmOlSsrq8Hn8fybxTNbTL3OLpCsJx8+oHTAbx5aNVOdMwJpuIqZaf5HUB39EtOvpZ6L5s06kYJVyVm5kUij037vJoGdqOAIX8eT61XpQ3imiSrfO7Hb0cNxC/k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797223674; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; 
+	b=UHTPAnaVlfcDOM9qqpgPwKVXppn/NKHLzZ6cz2WG7CVZRq9DvHY8nMN5+JifyNjbLFF8FmZpw9umiT+Y1QPNVFuuxoRSuLxCKDIze4KLsmIQOYzUT4xWA96DP3Gls14/jaK0mejtiXpGabLtJmGkDyIpPZFSTfXbg36UutiRsCM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=W4spIy8xipSxG+fRO6u7xjgrWSW/2pzNU8QPlg1gTuloV20O0ivx8GYqJ8L846IG5j+RV4T5S+8J98cOGgBcLKhL7PNHMx98Vci3n3e6bg+uojdSmkrdvYBbfDKLOhQMbw4liERqp+AMzygvIzLcRgI9cbNa/NgzSYtN0U3lYfE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797223671748864.6838654391232;
+	Sun, 13 Dec 2026 20:47:51 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C516EDBA308; Mon, 14 Dec 2026 05:47:47 +0100 (CET)
+Date: Mon, 14 Dec 2026 05:47:47 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: lee@kernel.org, linux-rockchip@lists.infradead.org, ejona86@gmail.com, 
+	mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org, sallysocial-int@yahoo.com, 
+	diederik@cknow-tech.com, stable@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
+ efi_power_off
+Message-ID: <ax90yyw13bwP3Zh8@saturn>
+References: <20261213190240.3476278-1-heiko@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
- Qiang Yu <qiang.yu@oss.qualcomm.com>, linux-rockchip@lists.infradead.org,
- Jingoo Han <jingoohan1@gmail.com>
-Subject: Re: [PATCH] PCI: dwc: Fix uninitialized pre_pos in
- dw_pcie_remove_ext_capability()
-To: Ja Mozart <zhangtao.ma@rock-chips.com>,
- Manivannan Sadhasivam <mani@kernel.org>
-References: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
-X-HM-Tid: 0aa27281cedb03a4kunm3aa6c9603f05b2
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ00fVkkYGklCSUkdQhkfQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=H7YngGGQqJw5LQYfjJuskkmi47kfKQA3Spv26eE1lgu/kHm82ETjlw1gWToMAvaqA75soeur1GnValdY57JjD8a58e0gHj3KEHb3YJvTHwnr5I+bTCDuDaelkLXOtQeiCiCzCbuLgZcYwgdvBqzLpxJvr3WIBQcORvVOZ4kQ1zI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=J3RvpNDyOPvlo0u7j47MR0T4StW7iZzUJfAMfHtCgrM=;
-	h=date:mime-version:subject:message-id:from;
+In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.213.25
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_190406_236622_CB453025 
-X-CRM114-Status: GOOD (  15.93  )
+X-CRM114-CacheID: sfid-20261213_204806_995202_CC3FDBB1 
+X-CRM114-Status: GOOD (  23.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,51 +73,134 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============5300919737347488340=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgSmEsCgrlnKggMjAyNi8xMi8xNCDmmJ/mnJ/kuIAgMTA6NTIsIEphIE1vemFydCDlhpnpgZM6
-Cj4gUENJX0ZJTkRfTkVYVF9FWFRfQ0FQKCkgc3RvcmVzIHRoZSBwcmVjZWRpbmcgY2FwYWJpbGl0
-eSBwb3NpdGlvbiB0aHJvdWdoIGEKPiB1MTYgcG9pbnRlcjoKPiAKPiAJKih1MTYgKilwcmV2X3B0
-ciA9IF9fcHJldl9wb3M7Cj4gCj4gYnV0IGR3X3BjaWVfcmVtb3ZlX2V4dF9jYXBhYmlsaXR5KCkg
-ZGVjbGFyZXMgcHJlX3BvcyBhcyBpbnQuICBPbmx5IHRoZSBsb3cKPiAxNiBiaXRzIGdldCBpbml0
-aWFsaXplZCwgdGhlIHVwcGVyIDE2IGJpdHMga2VlcCB3aGF0ZXZlciB3YXMgb24gdGhlIHN0YWNr
-LAo+IGFuZCB0aGF0IGdhcmJhZ2UgaXMgbGF0ZXIgdXNlZCBhcyBhIERCSSByZWdpc3RlciBvZmZz
-ZXQ6Cj4gCj4gCXByZV9oZWFkZXIgPSBkd19wY2llX3JlYWRsX2RiaShwY2ksIHByZV9wb3MpOwo+
-IAo+IHdoaWNoIGNhbiByZWFkIGZyb20gYW4gdW5tYXBwZWQgYWRkcmVzcyBhbmQgY3Jhc2g6Cj4g
-Cj4gICAgVW5hYmxlIHRvIGhhbmRsZSBrZXJuZWwgcGFnaW5nIHJlcXVlc3QgYXQgdmlydHVhbCBh
-ZGRyZXNzIGZmZmY4MDAwOWJkMTAxNDgKPiAgICAuLi4KPiAgICBkd19wY2llX3JlYWQKPiAgICBk
-d19wY2llX3JlbW92ZV9leHRfY2FwYWJpbGl0eQo+ICAgIHJvY2tjaGlwX3BjaWVfZXBfaW5pdAo+
-ICAgIGR3X3BjaWVfZXBfaW5pdF9yZWdpc3RlcnMKPiAKPiBEZWNsYXJlIHByZV9wb3MgKGFuZCBj
-YXBfcG9zKSBhcyB1MTYgc28gdGhlIHdob2xlIHZhcmlhYmxlIGlzIGluaXRpYWxpemVkCj4gYnkg
-dGhlIG1hY3JvLCBhcyBhbHJlYWR5IGRvbmUgaW4gZHdfcGNpZV9yZW1vdmVfY2FwYWJpbGl0eSgp
-IGZvciB0aGUKPiBzdGFuZGFyZCBjYXBhYmlsaXR5IHBhdGguCj4gCj4gRml4ZXM6IDAxODM1NjJm
-MWU4MiAoIlBDSTogZHdjOiBBZGQgbmV3IEFQSXMgdG8gcmVtb3ZlIHN0YW5kYXJkIGFuZCBleHRl
-bmRlZCBDYXBhYmlsaXR5IikKClRoYW5rcyBmb3IgdGhlIHBhdGNoISBJdCBmaXhlcyB0aGUgcmVw
-b3J0ZWQgcHJvYmxlbSB3ZSBzYXcgbGFzdCB3ZWVrLgoKUmV2aWV3ZWQtYnk6IFNoYXduIExpbiA8
-c2hhd24ubGluQHJvY2stY2hpcHMuY29tPgpUZXN0ZWQtYnk6IFNoYXduIExpbiA8c2hhd24ubGlu
-QHJvY2stY2hpcHMuY29tPgoKPiBTaWduZWQtb2ZmLWJ5OiBKYSBNb3phcnQgPHpoYW5ndGFvLm1h
-QHJvY2stY2hpcHMuY29tPgo+IC0tLQo+ICAgZHJpdmVycy9wY2kvY29udHJvbGxlci9kd2MvcGNp
-ZS1kZXNpZ253YXJlLmMgfCAzICsrLQo+ICAgMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygr
-KSwgMSBkZWxldGlvbigtKQo+IAo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BjaS9jb250cm9sbGVy
-L2R3Yy9wY2llLWRlc2lnbndhcmUuYyBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaWUt
-ZGVzaWdud2FyZS5jCj4gaW5kZXggNDRmODEyNWI5MjUxLi42MDk5ZTI5Y2FkYzAgMTAwNjQ0Cj4g
-LS0tIGEvZHJpdmVycy9wY2kvY29udHJvbGxlci9kd2MvcGNpZS1kZXNpZ253YXJlLmMKPiArKysg
-Yi9kcml2ZXJzL3BjaS9jb250cm9sbGVyL2R3Yy9wY2llLWRlc2lnbndhcmUuYwo+IEBAIC0yNjUs
-NyArMjY1LDggQEAgRVhQT1JUX1NZTUJPTF9HUEwoZHdfcGNpZV9yZW1vdmVfY2FwYWJpbGl0eSk7
-Cj4gICAKPiAgIHZvaWQgZHdfcGNpZV9yZW1vdmVfZXh0X2NhcGFiaWxpdHkoc3RydWN0IGR3X3Bj
-aWUgKnBjaSwgdTggY2FwKQo+ICAgewo+IC0JaW50IGNhcF9wb3MsIG5leHRfcG9zLCBwcmVfcG9z
-Owo+ICsJdTE2IGNhcF9wb3MsIHByZV9wb3M7Cj4gKwlpbnQgbmV4dF9wb3M7Cj4gICAJdTMyIHBy
-ZV9oZWFkZXIsIGhlYWRlcjsKPiAgIAo+ICAgCWNhcF9wb3MgPSBQQ0lfRklORF9ORVhUX0VYVF9D
-QVAoZHdfcGNpZV9yZWFkX2NmZywgMCwgY2FwLCAmcHJlX3BvcywgcGNpKTsKCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWls
-aW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+
+--===============5300919737347488340==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kwaybigy4ojkbvcq"
+Content-Disposition: inline
+
+
+--kwaybigy4ojkbvcq
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
+ efi_power_off
+MIME-Version: 1.0
+
+Hi,
+
+On Sun, Dec 13, 2026 at 08:02:40PM +0100, Heiko Stuebner wrote:
+> The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+> platforms released so far do not provide firmware-based poweroff
+> functionality in trusted-firmware-a or any other firmware-parts.
+>=20
+> On ARM64 platforms the EFI driver will always register its power-off
+> handler if firmware simply reports that efi_runtime_services are
+> available. Having basic EFI support i.e. from U-Boot helps of course
+> for things like booting generic images.
+>=20
+> So with the current status, if EFI is enabled in U-Boot, efi_power_off
+> will run before the rk8xx-based power-off, preventing actual power-off
+> and instead the system will just spin in the final empty psci_power_off
+> call to TF-A.
+>=20
+> In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+> acpi_power_off() when necessary") the EFI firmware-driver already solved
+> a similar problem with acpi-power-off and simply set the EFI poweroff
+> handler to SYS_OFF_PRIO_FIRMWARE + 1 .
+>=20
+> So while not the most classy solution, use the same mechanism to move
+> in front of efi_power_off, by setting the rk8xx priority to
+> SYS_OFF_PRIO_FIRMWARE + 2 .
+>=20
+> The rk8xx poweroff handler is conditional on the system-power-controller
+> property and if set we can be very certain that "we" are supposed to be
+> in control of the system power-off.
+>=20
+> If future firmware variants want to do power-off-handling themself, we
+> should simply expect that the devicetree handed to the kernel does not
+> contain the system-power-controller property.
+>=20
+> Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic pha=
+se")
+> Cc: stable@vger.kernel.org
+> Cc: regressions@lists.linux.dev
+> Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62=
+803a34da4fb.camel@yahoo.com/
+> Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+> ---
+
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+Greetings,
+
+-- Sebastian
+
+>  drivers/mfd/rk8xx-core.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+> index 058cd4ed671a..5c2af8ddf97b 100644
+> --- a/drivers/mfd/rk8xx-core.c
+> +++ b/drivers/mfd/rk8xx-core.c
+> @@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsi=
+gned int irq, struct regmap
+>  	if (device_property_read_bool(dev, "system-power-controller") ||
+>  	    device_property_read_bool(dev, "rockchip,system-power-controller"))=
+ {
+>  		ret =3D devm_register_sys_off_handler(dev,
+> -				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
+> +				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
+>  				    &rk808_power_off, rk808);
+>  		if (ret)
+>  			return dev_err_probe(dev, ret,
+> --=20
+> 2.53.0
+>=20
+
+--kwaybigy4ojkbvcq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsfdO8ACgkQ2O7X88g7
++proDBAAmFQUWA+i11YV6wNKNtNGNap1pQz8e0bENcMrsLljrBaZzCYceM3dlkvA
+zdCSo3zQReZ4xNJjObzWXd6Zes5WZeApQMEXgVrfD+064REkDxqzoSUkg9fW3sNn
+WfUbK/0MPanmb7mCEA6PUGR2vMfQcxHUdK73RxJKTJBTghgjYlmUp9q/WQa1NwTJ
+DH7beH4g6sU2kMJlptbWO+FZaQ1zVqreetvjA8u4tbXD5KtD+enTlHSiVtJ1Tf3V
+fVgWk1H1BqXPA9+kBdvBJj4CEdkDLF00HLFOiefJ5nzzXQn0WOzAFnOJNjBR7tyK
+2mdxMk3VmcASiAm2JiJsLFcx02zyBSXwjIiPwUQ+116uWYKlYJPsiitVVEWNxiRh
+8l8kSaQXIRxj/szgSg9UuetAyrCZ8tVTvB5qncPPXX+tvAsHTKvRBoymjAwLCGNk
+Sbl7iPbvCbaHW6rFt4xV6pDFwQ3G9UuBLlu/SaiX4TIW/zLLRTs+D07tiOCE7ugA
+dBlZFCAty3ix8zRmLl8cq3EoTFL33Woi5rq87w0nm4nbqPdVSHrbjPD516DfeMcz
+x6g2y4GKIkQM4QXOHglnkzNRZ46rFOj0xuCHPi6y/d0qxvBmkoYmVezpWuG5zUXj
+MuwabHIrQPcUFUc/B6DtwDc+ljqXPHzgKu+TLdftJOaHU0o8IN0=
+=LMUY
+-----END PGP SIGNATURE-----
+
+--kwaybigy4ojkbvcq--
+
+
+--===============5300919737347488340==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============5300919737347488340==--
+
