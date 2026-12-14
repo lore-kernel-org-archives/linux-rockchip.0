@@ -2,67 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEDD606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 04:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CE3606A327
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 06:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ydit5wUj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aTs4a6GF;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=bdAM/Ez2;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VH96qTWZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vF1Ati7XrTLjhn9WHVBaOMT176ewPB30IRGdcgJpmzs=; b=ydit5wUjg/1FfP/3JVahMi7QCQ
-	vXh/dM79z6nYq5uFLacySeqJAvFLIpdL1Aldy6ocHDSd+GKGL+CtZZhKJyuTHrzUyd8wAvef2+93r
-	NeKBJG2xw1rc8zs+2/G4qzxxwu7j/Qrg7VvriiEoC4tDAdi8a61xGDveQ07ieKe+fD9HSJWkxoabO
-	3cwEUwtRTlAqovZ2cLL856iPgAdf3YpRlSCxk1gmRI2Y140+lpAISreE2dLfh+eiiALJ9+UoRsVeE
-	rmZ9hRxb5MaDgl6x17ewhxPef0UlJWkDfM36rP59NZy2ThguaQntH6MZLahkfmISLKukS6B2pFMSE
-	uIxmb6gw==;
+	bh=2Pm1PPFqs7iPsoMYrmzS12sMzVBYGc2MFsTv21MbbXQ=; b=aTs4a6GFXvMZtlEZj9m3ozE/60
+	0wNg6mf943izoC6/IayqSl9ubFb42ytDkCfyCOg8F3t8X2PmBsmJ6T1vI0m5quLtXsH9oKCiHGljc
+	iSnvI72Uc4w4UwmPG/q9g4xg1W8d4LC0M97Ae0/ZCZFRtrK6PlEeOG6haIxVacdNYxMxmGrKmS8iJ
+	UGy4KGIlP1gX7Sc3hsKoou91QeHJ1xS4GMEW2lrKBaBcj1xUVUAU2Z1oq9q/VFDIHjRKZn5UtA/rQ
+	9U93ZkkO1zrpQJcMNaV79c2XgIWwiAk6dAP62QQ+thX4gkvcN15f0usamYpB3Rrsg0SMolETjYezP
+	Psv5jKpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxys-00000006DBA-0esF;
-	Mon, 14 Dec 2026 04:48:10 +0000
-Received: from sender5-op-o11.zoho.com ([165.173.182.11])
+	id 1xczog-00000006Mvh-0iCC;
+	Mon, 14 Dec 2026 06:45:46 +0000
+Received: from fhigh-b4-smtp.messagingengine.com ([202.12.124.155])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcxyo-00000006DAe-3eD7;
-	Mon, 14 Dec 2026 04:48:08 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797223674; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZLL5UAGYB5NYc6KKH5+SNs4T4l+hwJJwUg6SPBwwh1JnIv1qGfmOlSsrq8Hn8fybxTNbTL3OLpCsJx8+oHTAbx5aNVOdMwJpuIqZaf5HUB39EtOvpZ6L5s06kYJVyVm5kUij037vJoGdqOAIX8eT61XpQ3imiSrfO7Hb0cNxC/k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797223674; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; 
-	b=UHTPAnaVlfcDOM9qqpgPwKVXppn/NKHLzZ6cz2WG7CVZRq9DvHY8nMN5+JifyNjbLFF8FmZpw9umiT+Y1QPNVFuuxoRSuLxCKDIze4KLsmIQOYzUT4xWA96DP3Gls14/jaK0mejtiXpGabLtJmGkDyIpPZFSTfXbg36UutiRsCM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=W4spIy8xipSxG+fRO6u7xjgrWSW/2pzNU8QPlg1gTuloV20O0ivx8GYqJ8L846IG5j+RV4T5S+8J98cOGgBcLKhL7PNHMx98Vci3n3e6bg+uojdSmkrdvYBbfDKLOhQMbw4liERqp+AMzygvIzLcRgI9cbNa/NgzSYtN0U3lYfE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797223671748864.6838654391232;
-	Sun, 13 Dec 2026 20:47:51 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id C516EDBA308; Mon, 14 Dec 2026 05:47:47 +0100 (CET)
-Date: Mon, 14 Dec 2026 05:47:47 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: lee@kernel.org, linux-rockchip@lists.infradead.org, ejona86@gmail.com, 
-	mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org, sallysocial-int@yahoo.com, 
-	diederik@cknow-tech.com, stable@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
- efi_power_off
-Message-ID: <ax90yyw13bwP3Zh8@saturn>
-References: <20261213190240.3476278-1-heiko@sntech.de>
+	id 1xczod-00000006Mub-1JS7
+	for linux-rockchip@lists.infradead.org;
+	Mon, 14 Dec 2026 06:45:45 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id CA14C7A008E
+	for <linux-rockchip@lists.infradead.org>; Mon, 14 Dec 2026 01:45:38 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 01:45:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797230738; x=
+	1797317138; bh=jA4a/Dpf+hudXUFqCR1NCvO2Fk4sohyXXSNIqXBb7OY=; b=b
+	dAM/Ez2/MIxlyCsV/X+SJLNMGns3x2Rk1fJ3rQREW2svwZ4TS8MCmfpNAWfUfkiU
+	ZWEE5I9IfkhaG5Etp+ZfhKJoHSAHrhkPYWgXJIk+pJKh/FlR0C1m1Xo15U+Ftwxn
+	d8Z8XtDMlfCoxcfVGetdNB0ePRS/4cugxEELmsslle2xVRcUhoL91qqryJi9EL41
+	jD0iNGQxmKpk6XfeTcw1lWzVGOMcmFjeU16EAVkO5hQzdVY62Lh4Kb7CYvfza0FP
+	bY7Ga0ZK6WcHEhMCr+Kyt0cMXQSGyQA/jxWPmrOx9a1EE2XztYGqkZP+jDDpubLp
+	5r1vKLcIKi2WTafFWUT8g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797230738; x=1797317138; bh=j
+	A4a/Dpf+hudXUFqCR1NCvO2Fk4sohyXXSNIqXBb7OY=; b=VH96qTWZApa+A34x5
+	Qj3nSS7lx1dHa9aKcpJFqv5NP1KXz1DaRyCYkLeoTM9R6xZpSZw4bsCl0JqJ/2Yr
+	Z3w+RRtSLqbPFdC10bZcDDrooxEI/r/PnetWblrhQeb6v8pAz6ySxyZrrcYwfAU7
+	xQH1bwSrpGDlzXUoT2QdMwA0GrKV+L5kxIIGcmjf5ZJbYdkb8gmj8tODI2PEj7OM
+	AQyhBmc9BvR4OCHJfTLr9Evc0r+0f/nxJIvpuwwz7Y4godEs7ABbHrkVrSleyIIw
+	B8U+9lhN0nd+77bKcGumD45hxP/Ohkca/BNwzJsBRnv5VoYzQrNnkIMCL8rmloya
+	y0lEw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797230738; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm2:rsa-sha256:hpfbJzscbN2IYMsDV0a52A0NT9dxEtDNWRWKIvfTSCSkTxO
+	GAzI4lYQfmXdCONmBsRjg9eBhWIG4KwMvIA5TbzFF+oOuX+rOjwaPJPqhQ+NPKxH
+	AXbYIktEr5GFqz2r9ze2eMnFVTILuE54K5n85ljf7fIwvsOXtm0Z66tiiZWs+m8a
+	Wc7jX8/FK3j65lib00rXHMzZ9lj8y8W1D6JZbCV4NuvTv/HpQPIm8i/sk5GhW5sC
+	0CBoJKxkUa3X6/6VfH5qkMWEE6RdmuU1wq9/fFdLvNCdymbR4UUoE2T34kzxbLBD
+	Rv/r2JIZhuPD9xjVxLHs6H1LTvt7KGU6rc9kIQg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IJpSxi1bsEpuyrCPUvDps0RMrU3ccdYk5AU7SGi+sms=:bvFwSmwSmAksjJDWOzUVw1xOj1wm7f3eYUWttzsxqHk=;
+X-ME-Sender: <xms:kZAfazHmHZ6CSdSB1fNIe7URISa_cRfKXTdthPGFTHJ4BPffjMXKrw>
+    <xme:kZAfa6UmoFd7f6GVwnsxRIpPVxbcE_0que0JefjuiO0jFBG8msVnplsGcx6MGHNcN
+    _eq9JguoJdMCtWlNug5MSACGdUvfAkY-DuGmmt3-pdHnjVSy4uFuow>
+X-ME-Received: <xmr:kZAfa7xAQxBj1vCJzw9VV_g8xO-xvWQNWCksy5q1bR3VXiwTvRlrCUMhHlJ-e1ycePiMHdQimpcxy8b2Xk6IMen7LqSbIdQS3nQDKI_MGA>
+X-ME-Proxy-Cause: dmFkZTFTaRsPAh59cpI6RrRmqXZAJ3dHX9Hk7RnwTPXLD2JpEyz+kZZSVy8X1770jdhxCO
+    V8I+5v4fo4h83jYNguERa00kCbe4w22n3hLuCxI5GM2rXgSvnvenzRmKMGPlbVi8WiBUI/
+    EMzJUwvS/YC4QZLHv2l0/kgY+lxI7UDhOYDBgsN53fz8Qd6XaiypG3tUZKXtmJX02ioju2
+    OG5YA6rEIJsWe7J+OZykNX1Soe3I1J9M4VA+weD+7zDfmOSFDG532Eh70cAOvkPgB9xQwX
+    ZPxAEdfnD5ozLL0n51IKoFeMjwaD0o6n/egThOia8AkPCXRG6olx0suQIJjpdoZIkBw2jL
+    2dz0VEMC4uBryLtv5tPgty8WFZYfsS6Z+yrnHVnk87u5zV803EPnihjMiONt+FV7NaF6vU
+    YKlHbldesCNAGMhmtfpmOyltVce46MTVn1u4gIPXQ869Fk+bA9hqadKyT2PU5j9lYh6RRn
+    Pc+1tyD4A2EQb3ElhrAaTZyWJyXQWeyR5FZqO5TtvyIk6Xr0LWDAd5qj71/m/tnkWjqLS2
+    KQOraYJTvD9zh8pByggjsCcTHXM8e2kNwuRdR6UlJv+r9TfTufBQfec2NiCXChKE6o21N7
+    Myr/acXYv8NBE1aO9tbZcZZHFqhUWWa6WZ185N7TcQ7/uDDBkjMjn+jsloDg
+X-ME-Proxy: <xmx:kZAfa_R10-4aG-pPpxjgWyxq88GFg-erJUxlNKHDC5rzghIl-IXQYg>
+    <xmx:kZAfa3jBtYNSPJDaPxTsFXG1kCx2KcvQQIvAa1W4JpIRdfincLciOw>
+    <xmx:kZAfa2kQif05EqQtoC69QV8V5bGHOtzokYQPZ9p7zVvCtZuwE13tZg>
+    <xmx:kZAfa6snBM5WPeLCyx0BwtS7fDE5frvuhTvf5qdmyq5GJSAw29tp-w>
+    <xmx:kpAfa2-W5uyGGrbXPS6KO0XLaTK3bn333iiyNaMsVPAiqy8Yrko0HJcm>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 01:45:35 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Simon Xue <xxm@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	dri-devel@lists.freedesktop.org
+Subject: Re: RK3568 NPU: what triggers the CNA weight-fetch DMA after the executer engages? (mainline rocket vs vendor rknpu)
+Date: Mon, 14 Dec 2026 19:45:12 +1300
+Message-ID: <20261214064506.reply-rk356x-amount@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261120112754.1400099-1-midgy971@gmail.com>
+References: <20260721230746.175786-1-midgy971@gmail.com> <20261120112754.1400099-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.213.25
-X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_204806_995202_CC3FDBB1 
-X-CRM114-Status: GOOD (  23.81  )
+X-CRM114-CacheID: sfid-20261213_224543_644218_5A04AFB3 
+X-CRM114-Status: UNSURE (   6.30  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -73,134 +129,59 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============5300919737347488340=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Midgy,
 
---===============5300919737347488340==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kwaybigy4ojkbvcq"
-Content-Disposition: inline
+It is PC_REGISTER_AMOUNTS. RK3588 and RK3576 count the command stream in
+pairs of 64-bit entries, hence rocket's (n + 1) / 2 - 1. RK356x counts
+single entries (vendor: pc_data_amount_scale = 1 on rk356x; its rk3566
+tasks chain with 0x48 for 73 entries). With the pair count the PC fetches
+half of each task, so CMAC/DPU/RDMA setup and the final OP_EN never
+arrive and the CNA never fetches weights: your wt_rd = 0, dt_wr = 0.
 
+On a TaishanPi 1M (RK3566, 2 GiB) with your v4, that change alone took
+the vendor rk3566 1x1 conv from a 524 ms timeout to 0.6 ms, 2048/2048
+correct, 20/20 repeats.
 
---kwaybigy4ojkbvcq
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
- efi_power_off
-MIME-Version: 1.0
+Correct values also need CMAC enabled: 0x81 = 0x1f as the vendor writes
+it (Mesa's RK3588 0x1d gives wrong outputs) plus the CMAC writes at
+0x2004/0x200c. That is Mesa's side.
 
-Hi,
+I also dropped the probe-time SCMI kick to 1 GHz: the vendor rk356x OPP
+table has 1 GHz disabled, and the NPU runs fine at the 200 MHz from
+assigned-clocks.
 
-On Sun, Dec 13, 2026 at 08:02:40PM +0100, Heiko Stuebner wrote:
-> The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
-> platforms released so far do not provide firmware-based poweroff
-> functionality in trusted-firmware-a or any other firmware-parts.
->=20
-> On ARM64 platforms the EFI driver will always register its power-off
-> handler if firmware simply reports that efi_runtime_services are
-> available. Having basic EFI support i.e. from U-Boot helps of course
-> for things like booting generic images.
->=20
-> So with the current status, if EFI is enabled in U-Boot, efi_power_off
-> will run before the rk8xx-based power-off, preventing actual power-off
-> and instead the system will just spin in the final empty psci_power_off
-> call to TF-A.
->=20
-> In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
-> acpi_power_off() when necessary") the EFI firmware-driver already solved
-> a similar problem with acpi-power-off and simply set the EFI poweroff
-> handler to SYS_OFF_PRIO_FIRMWARE + 1 .
->=20
-> So while not the most classy solution, use the same mechanism to move
-> in front of efi_power_off, by setting the rk8xx priority to
-> SYS_OFF_PRIO_FIRMWARE + 2 .
->=20
-> The rk8xx poweroff handler is conditional on the system-power-controller
-> property and if set we can be very certain that "we" are supposed to be
-> in control of the system power-off.
->=20
-> If future firmware variants want to do power-off-handling themself, we
-> should simply expect that the devicetree handed to the kernel does not
-> contain the system-power-controller property.
->=20
-> Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic pha=
-se")
-> Cc: stable@vger.kernel.org
-> Cc: regressions@lists.linux.dev
-> Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62=
-803a34da4fb.camel@yahoo.com/
-> Signed-off-by: Heiko Stuebner <heiko@sntech.de>
-> ---
+With both changes and 12 Mesa commits, MobileNetV1 int8 runs through
+Teflon: top-5 identical to the CPU, 20 ms vs 110 ms on the CPU, runtime
+PM stable. Only tested on 2 GiB, so nothing about the >4 GiB MMU case.
 
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+The two patches follow as replies, on top of your v4. It is your series,
+so I'd suggest folding them into v5 with
 
-Greetings,
+  Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+  Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 
--- Sebastian
+I can test v5 on the 1M and send the Mesa side as a separate MR after.
 
->  drivers/mfd/rk8xx-core.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-> index 058cd4ed671a..5c2af8ddf97b 100644
-> --- a/drivers/mfd/rk8xx-core.c
-> +++ b/drivers/mfd/rk8xx-core.c
-> @@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsi=
-gned int irq, struct regmap
->  	if (device_property_read_bool(dev, "system-power-controller") ||
->  	    device_property_read_bool(dev, "rockchip,system-power-controller"))=
- {
->  		ret =3D devm_register_sys_off_handler(dev,
-> -				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-> +				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
->  				    &rk808_power_off, rk808);
->  		if (ret)
->  			return dev_err_probe(dev, ret,
-> --=20
-> 2.53.0
->=20
+Mesa branch (on top of your Mesa commits):
+  https://github.com/gahingwoo/mesa-rk3576/tree/rk356x-teflon
+Board logs, per-arm parameters and results:
+  https://github.com/gahingwoo/linux-rockchip-npu/tree/main/board-logs/r525-tspi1m-rk356x-npu
+  https://github.com/gahingwoo/linux-rockchip-npu/tree/main/board-logs/r527-tspi1m-rk356x-mobilenet
 
---kwaybigy4ojkbvcq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsfdO8ACgkQ2O7X88g7
-+proDBAAmFQUWA+i11YV6wNKNtNGNap1pQz8e0bENcMrsLljrBaZzCYceM3dlkvA
-zdCSo3zQReZ4xNJjObzWXd6Zes5WZeApQMEXgVrfD+064REkDxqzoSUkg9fW3sNn
-WfUbK/0MPanmb7mCEA6PUGR2vMfQcxHUdK73RxJKTJBTghgjYlmUp9q/WQa1NwTJ
-DH7beH4g6sU2kMJlptbWO+FZaQ1zVqreetvjA8u4tbXD5KtD+enTlHSiVtJ1Tf3V
-fVgWk1H1BqXPA9+kBdvBJj4CEdkDLF00HLFOiefJ5nzzXQn0WOzAFnOJNjBR7tyK
-2mdxMk3VmcASiAm2JiJsLFcx02zyBSXwjIiPwUQ+116uWYKlYJPsiitVVEWNxiRh
-8l8kSaQXIRxj/szgSg9UuetAyrCZ8tVTvB5qncPPXX+tvAsHTKvRBoymjAwLCGNk
-Sbl7iPbvCbaHW6rFt4xV6pDFwQ3G9UuBLlu/SaiX4TIW/zLLRTs+D07tiOCE7ugA
-dBlZFCAty3ix8zRmLl8cq3EoTFL33Woi5rq87w0nm4nbqPdVSHrbjPD516DfeMcz
-x6g2y4GKIkQM4QXOHglnkzNRZ46rFOj0xuCHPi6y/d0qxvBmkoYmVezpWuG5zUXj
-MuwabHIrQPcUFUc/B6DtwDc+ljqXPHzgKu+TLdftJOaHU0o8IN0=
-=LMUY
------END PGP SIGNATURE-----
-
---kwaybigy4ojkbvcq--
-
-
---===============5300919737347488340==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Jiaxing
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============5300919737347488340==--
-
