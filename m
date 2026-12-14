@@ -2,106 +2,126 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03299606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 02:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4516606A336
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 02:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0dBJUEf/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=tZ6UPSUm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RffSz3o;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6Y9g9rf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s0EMu9Npnx087dP7w4/DO3cizSp0JGWDnwzgCLJsacI=; b=0dBJUEf/Dfa3SxUo0IY7yb0UN6
-	Z5bx0SMOEVNJDjsL+t6xWCQBUIgeBGmj9be/Keg8SooefoetUjeSshuUVcaiqnUfh5XLomqcQ8UM1
-	rZ4GXEjGxB+dIbrYRZVjmutZJ2KnLMB4CMCt+0s3zE5CGdizQKXbOgtZJzfzqOgbV9ob5zK3TdNwS
-	QmQI0Qu+I5Q5okkdv+eJQmCy7KrDX6QXFahr6EN59tuspujTr3DdSYbCKqd089jaap8rNG8NKu0n0
-	Nve9P9N70HKBJEMJyIrNt5lV8N16AUZTFtC4B4NxdbMXYMqnefDotDlOSUn6mqJSTtv9U6nFKZnq6
-	x6MHvW+g==;
+	bh=TMuzjx5NxMQQWvgI0t+VPDRBFEPaRQUv2l1hff980is=; b=0RffSz3oTYcY9pFdi8YSPEbW53
+	Z+hjvx1oPMbyMvK6YhZ+C595AcCVC99t7diJZn/MLWVWil2ipqU6xN1Zo4GVYCU27nsnKqQwU1SQg
+	FuH/x459jRQ1uC4lkYfQ1OiF1JN4WJproEJcgUcQd8xIQ/It3pc1dUmOyJHqrKz/hbHCaDZK1n4FN
+	Pf5Y1UnjbsIIEIK9Qky+vT6EP3tkEbeoxzwOdVmQInGIi+1ydG9HNTTWe9jErlR0hkONunBxTiPu9
+	EbNLpQNh1LAfqkhoMTR1X67LERgOO1VXNOk1Y0Ee7HeKIfPK1sKdm8P+vYpbWSeoDGT3qpr2ONZ/v
+	nU6vDDOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvYZ-0000000605m-2WZy;
-	Mon, 14 Dec 2026 02:12:51 +0000
-Received: from sonic317-27.consmr.mail.bf2.yahoo.com ([74.6.129.82])
+	id 1xcvd7-000000060ij-360Z;
+	Mon, 14 Dec 2026 02:17:33 +0000
+Received: from mail-oa1-x35.google.com ([2001:4860:4864:20::35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvYX-0000000605A-1m69
+	id 1xcvd2-000000060gG-0TlC
 	for linux-rockchip@lists.infradead.org;
-	Mon, 14 Dec 2026 02:12:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797214367; bh=GDyrS0kl+fq1oRHpKdODaIyaDOk9b1UWitB8F4vPak8=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type;
- b=tZ6UPSUm6F0x7qHLmp12z9G1Yi6+8etTAmuftL2zZap9M5+ZRVmvxwOI3F33AEhkDsVO1j6mDD6
- B4dFRjuJWr19rOG5oh7nYAXvxdz5aT0dil7yUnVHiclFUWM2g2U407nDwEEfZAAZK5uUggpyvDFLn
- 2RbxrUqOypb1bbGe0x37QNwxfPwMbf6K4JLqenXfi6dDLfaAvNvfv0ndC/qdyl2VKCaDYt/mVYjcM
- 6w1wRQj6S1J1x1+QQ0Qk/xaEXayooGmFXeiMdYV5WRME9Ui7shHMhRrX62tb9TTd7gJbbmGynymeb
- 7FDXBdUGHFjVjWcdQFnvTPcRvIk/A9rIxYqQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797214367; bh=xKwu5Me9lbAw+CQHtxkl/4ghbrSarld3jZYHZdIjZgw=;
- h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=k2pCsPj5XowwYSbi2bb3XfDAGp4
- jWKowWIiHx6csL4NqYT20eF7z6WnvmR4e/3hq9GOsqRxT+Yrgl+xNYnZeT4UraOPZteYdE0WqzqLL
- scj1GwuL14TupfY23NQudHm1yFbhlMT5ekzNVm1I2Fdq0HmcjQCVCWjDWhEmqyyTjy8pI5VXli7/H
- IKdLZeMf+lWfDGG7Y7haxMstcuxk/FY58fg1uvlcEwOpZo/WVGyEZbFOeefsvmcgLWp3nxQzidXgm
- I7bumENYy63P8DPY9N32tCfx4ir7FE2u1c0SLi//5woUSauCkYNv20f9OgNRK7iloEkOgUMHpCel0
- IwK+A3A==
-X-YMail-OSG: QKKH4o4VM1lqLBjj9Tsv.xq1cO6sURUcs4thfpehVzS1dKIesiBWgTxdYocE3l0
- RJ_0pfXkNIhpwe3Sw5RrJWrxh7sPXLJ2zLZhEox..98tUnfz8AZmLa11rUqcQ_3BFUO2EX9A0cCi
- 9cLSj75Nuqm5yCjr9cVS66IOo1S1bCJo3xgYRXXDIXfPsXFNGvQEsuwRx8B0yBXNQjsZJ1TEzfi5
- pOxqf0tq533rn35JDHukCBiFUbms7DuP.sUo5o496WN5iMA5tkXBoNhIXX_mrXY1d8HYE.51B0Fv
- .mvEMbuQ1sGKPhG8kV3AfNBFNVZR8.fCa2JBsmNkPCDiE4qVeoAukGrk0jp0PoEFu4bVNAIBiL6j
- LWRm__LJ7xEAbDPelEryWvbNSAVY0LCZKOW56ScM.0vapgYJ9ra4_IlvCof3QDoMUVGsN3IBzXpr
- fYJBmKAAkx2UDbq5W513JE6uxuvR5LRd_Fwp02GzZZ4IdzNrOSQuLDrBnf0AIVGd3hMPUzCNGCc.
- TGOqE94cPjtBDvm2xWseJNHDxdj2DRokV3LfEqHphbwnlrQSwCRwcvFaahlwFNXEmaSMXg5jK.07
- yj4hF3Aq2ET74l1ADBm35R3IzG5Wh5woHgm6Z687TY3Xm.POOLAGdIRiK0A8G0Qoqq6B6VSJrjYA
- bXRf1hMLj5juiHK5_ZU1dSuYkM0zKABG.V6KTTR3fTq3JFzPxwrOeEiis_FBo4q142pAO7Vke.g6
- Xu7ZXhdOfcU_AnlkeUEjF64oKwquS7keywJDWSsi9VB9xKO2ys2S8RW1yKqqvdSNm9IM.Bntb9Sb
- Cxs.BUVy44HMe4qkSWkn0GTKvG6747NCLR3xlZkk3V90shV3LjCF7DGGh4VcTvSgmjV3Us68bNAi
- 9GPmXQA4VoWcOy_F8J_v6QpCTG98QdJhjsG_xYz2s4B6iSMxd_oN6eKItDprTza4ftuOqTl7ofcN
- weiYFme0W4DhkTEBfCMv6.Lw5o3vl.SU12rxL9AlZTSd7GLSrCDDkBM6_ReqVrO_dEwqG9wO1Clj
- voNoNldXOnudXgh0WVV89JkduXLRx31M9woUlcK4vFeFqbnPSg8RcimaXF87BEoiuas8MOAdBEdw
- v3tSTl67KBuNRcy0UY0.L99Ek1Su.Hm1c0N7u6LNM6xVMJIWlgDOMo3m69VoYY8QCf5uzu6Fys1X
- LK7Tj0wmRGSIH6Bk.7MPtDdKdnf.JOSrEjMP0EV6qyMjH29S5maTAq.xJ4PnrBenX6um_AV2JhFr
- mp6YH2Q2PW7aOHtEHRQBQYuLo5FxUIkL255o0YpfFXLJ9eXFxJDcaXNR57zKW4T0rNnchmYqaH4I
- qgX65VfN8_SjVmmMe8ZW1QpKo616DEvqLPrq8A7CO0AMXntoh7Bs_YJU8lMhwHbHVS6ZV.0rCeg4
- YGTN0LaASXOXzEg9pA_odL4pdjafqxFtwoBSc5cJcRxJxAWLNgboVelBz3QBvhJayc2bTe0JaS5X
- Hw5ASsQlWqylctWoP4SywgU_bfwJvcslsJGaBrESZmjSaxcIxJSwOEnhTHjjxTscAJCgJKGU5hbi
- h8SFZvyCZWI5juh374SgK3xZ3KOrnR5rxjb93wAPuWY9v.9bn99DO4PCRNl3SVwHIcp5AEIi4nmq
- OWBvEy1yd1XFBlgmtXhXIF61Szvas3LHV1W.mxCbEAlGpBnLtlWh0QxtpnzLKUyoTowxLQPbAPCp
- M3dYQ0UbHRT8NgdI4t6wvo0zX5R6_hbSP44vurs772piyBVVOHwJoSI6OIw73VP4HbP.da3pPnUu
- KzaGOqIX1CqwW0afXuk2f.Nta1YvVLattrjctRIjetwQvaDOC_5hDg__88KMMyX70aQqBXBPrLoa
- Y7nHDT8Ei1.4FlOaQi58NTP_1UtDhfQuuTRgnxU1AfK7Uk1i.ob7lPH_FO4IunWX6o_1gchIVWMm
- OIitYVEEwLuSG78Xl5C8v6A8noqVFsYk0L41MK909L4VTHZgAhZPBwsdqRYCf1ZbhrnnL4hvJuPM
- xoiWw9Ib8SVHkyVLnvxwL7FJy4JDDOqvx0OkVXS7S7Oqg5Xz8dV.6u1dOWpxp_EaOrOybNTlwtll
- l9pbp5GmS77.GM4T62MX0eYBOMILmyyt_zBk4dVzEVbkfLNjCx2oklR41OVesrcc8NZsEIqa9Ioc
- mMbk7sJfHbxYp4qmMuWtM3FK3eltRqLe1jk1plyI15XjPkZYn3FXi5PfoYIH3PJziCExO_uTHYie
- 9lBjOs.Hx7yRffUq2OMWnfKVq3snO2lYsCWLw_Ls5BdHxa9u.XdlWrQ--
-X-Sonic-MF: <sallysocial-int@yahoo.com>
-X-Sonic-ID: 5222a91e-893d-4871-ae5d-05a88bc6f4af
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.bf2.yahoo.com with HTTP; Mon, 14 Dec 2026 02:12:47 +0000
-Received: by hermes--production-bf1-8768df57c-29xxw (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5f792756697a11d1d64a523810d6fa71;
-          Mon, 14 Dec 2026 02:12:43 +0000 (UTC)
-Message-ID: <8a975535b2cdba74d301460a40bd913e1c7a72af.camel@yahoo.com>
-Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
- efi_power_off
-From: Sally Haj <sallysocial-int@yahoo.com>
-To: Heiko Stuebner <heiko@sntech.de>, lee@kernel.org
-Cc: linux-rockchip@lists.infradead.org, ejona86@gmail.com,
- mfd@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
- diederik@cknow-tech.com, 	sebastian.reichel@collabora.com,
- stable@vger.kernel.org, 	regressions@lists.linux.dev
-Date: Sun, 13 Dec 2026 21:12:42 -0500
-In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
-References: <20261213190240.3476278-1-heiko@sntech.de>
-User-Agent: Evolution 3.62.1-4 
+	Mon, 14 Dec 2026 02:17:31 +0000
+Received: by mail-oa1-x35.google.com with SMTP id 586e51a60fabf-483a66818edso1451410fac.0
+        for <linux-rockchip@lists.infradead.org>; Sun, 13 Dec 2026 18:17:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797214646; x=1797819446; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8Br6dCvTE+g+dVBtZR3wMNDZ5ItidQxO/dsooquIkBE=;
+        b=h6Y9g9rfw4IOSlmKCPYVTv+WZSJ81q5R79NxhYqJDsDeejVc5/ITXb4qPcqcQN4WTI
+         Z9FFr6fieX7at8YpdDLryeg4MlPrHy0AYFuped79/0AZyhkLe9zHsb1/LjTNuWHJZCsG
+         V8mCg2sQsq2ySZY9/M670XIWxoGglK50/Wkp4kZo15Hk3kXd7PDpzG0sAEtE/ReXjmv7
+         BP5Scp+cOzKYttXo3zdF5gcMamgQIe8v0ER+OGFWxMcsyci8UaRm6w13m7LqQfCIpnvu
+         S8Nlq/52Tyjl7GCu3W2TuYaj5j0HWVhi8Z0Me1wi/ZhFp3dEiEVjkxtPQ34rIr7nOh+4
+         BrAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214646; x=1797819446;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8Br6dCvTE+g+dVBtZR3wMNDZ5ItidQxO/dsooquIkBE=;
+        b=WRDRvc4hJsrzQGXhtAWIOSuWzhdWOdV+4wsnRDjiBZ3DgtoyG1I8Ong2E6HY0L2sz8
+         XpFulULOk4luFgri/y8oami/asLCik4nDIzgiany24PlyyeZrwVdDhLS2YpBP+g/o671
+         3U22GKchjhsVOn4IzT8R5/ST3EhYMXmYJixOn3b3wqdCONDovlDSp+/wzxSR/YUATMSR
+         NZhz5kBK6ZBDiAnccn7OPM7v5h2mKPsiIEjxL1DIERFqGe9sw/kVk32/hhRjAoZWst4W
+         8I+WAi2q17b7qHVRcy7iMSgkzFMVwVw3rqrZ5KU6mVeTwieyyDKZvMH1Oe1+pfHP7lTB
+         zkAA==
+X-Forwarded-Encrypted: i=1; AL+hErF+HxgyiDdt96W8+5rloro9Ulx0QyrwHf7sBy+314MZm/lf1iU/tjKNu/l/hj0pAKmAIDDdtcmsIDpqykWyaA==@lists.infradead.org
+X-Gm-Message-State: APuU4Z++VsW8KAkZjB0FKSfW3bGHexQlcQQ0+VOLW/zGClmE9+dQC4XA
+	VorzvTUlI/DSJYZdRzlV62nrSYasCLSabAFAWHqf0W8Nq2fpmVjWa/J2
+X-Gm-Gg: AZFdTZesd5Q/rC9IgjQbEmbq5Oq34Fv88K37mS5cuQq722NB5ssVdHJ7P0MXsMuwM7z
+	lXI29BjhbnfF8keUqXl/xU38M6+Hru94ZJ6Cf7QJLpJWnq5YkQgHZwf2cmjjBUh5uhbUn1fpTPb
+	x/0+rK3T0PMmexS6t+iH94awYA3syldK4XrZpfvH9oNuKfBI+F3F2d9D3wFjXLXr+rrY2PGh9V/
+	dyObRWr03jZLYmxnMynprOu8qRBNiphXYnpK1yTXK6J5BqacTP/LjOP/XN121XZckyADnaMyxFu
+	GjJhhpTzxGGAGz5xSWFAX3vxYEHlkYAu2GXzGzvq1/jKtm/EK9KGDx57A3ci615bZzjU9zQmqZZ
+	xqQ7LLYisuUeoh6QvAlOOyWv1CCepDEtijxngfOrOZkOm8YLl78rmqLxPibKRDejRggt2NcaxLr
+	4y0j5U4N3oUW2LyWp+n+nJuToE9aAKik6aroEeFVbyYGUFy3bEXxnJ0UOD2nXRa16IaPG4QHJiH
+	lTiBQt3LgApzxNEOxRew9pIjRrhmsIoim3Jy1UHmTc/78/muIU20Wd70cwFkvhLCVKvpl0LxCtR
+	ragWYKKn3CaV31aAXPM7996z4X0gCmRZufVYA2vHGKKMdedtqy4+e3WHOr3XERO0X8yYQpT1ukL
+	4PngV3fXMbgYMdL5I1FQBnMnIxmrc7i2sIo3/RuvoIZv/Jg4accvRDqNn4Zm+MvMEzL7V8m786Y
+	oVoxIhq+Bu+KXS3wgaZE7N6fZ90uXrzjYLQoO/pXOabn2SoQkiOO/O4VdhKmyhIBjuzoUYg5bI0
+	FA=
+X-Received: by 2002:a05:6870:c0e:b0:4ad:6c6d:ce63 with SMTP id 586e51a60fabf-4fef2f62153mr5050780fac.31.1797214646423;
+        Sun, 13 Dec 2026 18:17:26 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:17:26 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v3 00/19] clk: send abort notifications when a parent
+ change is vetoed
+Date: Sun, 13 Dec 2026 19:16:59 -0700
+Message-Id: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwQ7CIAwG4FcxnK3STpfNk+9hPADrHOqYAVw0Z
+ u8u6EFPxoTLT9sv/0ME9paD2MwewvNogx1cCsV8Jkyn3IHBNikLklSiJIRw1b2NYM4nuCjPLoL
+ Sg48wIuiaClKmKpoGRQIunlt7e+G7/Tun6yObmMW8oVVg0F450+WvhC4z7PgW87izIQ7+/io3Y
+ mb+6pEeAtVFiRVWRK3ZHnplzwsz9CL3GOlDEcqfFIGEdUtcyRJX9Qq/qWmanlwo1UVAAQAA
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Andrea Merello <andrea.merello@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, Michal Simek <michal.simek@amd.com>, 
+ Soren Brinkmann <soren.brinkmann@xilinx.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, Miles Chen <miles.chen@mediatek.com>, 
+ linux-mediatek@lists.infradead.org, Andi Shyti <andi.shyti@kernel.org>, 
+ Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-i2c@vger.kernel.org, Peter De Schrijver <pdeschrijver@nvidia.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-rockchip@lists.infradead.org, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181249_521837_E44E694F 
-X-CRM114-Status: UNSURE (   3.22  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261213_181728_169792_BDCDB666 
+X-CRM114-Status: GOOD (  19.37  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,25 +134,132 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Heiko,
+When a driver vetoes clk_set_parent(), the mux keeps its old parent,
+but drivers that prepared for the switch never get an abort. A timer
+can keep a divider chosen for a rate increase that did not happen.
+On a veto, clk_set_parent() now notifies those drivers and returns
+-EBUSY without asking the provider to switch parents.
 
-Thanks for sending the patch. I verified this exact change on my Pine64
-Pinebook Pro (RK3399 + RK808, UEFI via U-Boot 2026.04) on top of Linux
-7.3.6, and power-off works cleanly again on both AC and battery.
+The clock core still stops PRE at the first veto. It sends ABORT only
+to the clocks PRE reached, using the same old and proposed rates. On
+the vetoing clock, ABORT restarts at the head of the notifier chain,
+so a callback can receive ABORT without having received PRE. Only
+PRE can be vetoed. A new SRCU helper lets POST and ABORT reach the
+rest of the chain even if one callback returns an error.
 
-Tested-by: Sally Haj <sallysocial-int@yahoo.com>
+A notifier can also trigger a nested change with the same rates. A new
+helper lets drivers match a completion to the PRE that changed their
+hardware. Cadence and Rockchip I2C can then avoid rewriting registers
+if they never changed the dividers. OMAP SSI resumes only the ports it
+quiesced and keeps the TX divisors for the unchanged rate. Tegra20
+EMC restores timings only if it programmed its shadow registers.
 
-On Sun, 2026-12-13 at 20:02 +0100, Heiko Stuebner wrote:
-> Subject:[PATCH] mfd: rk8xx: Move the poweroff handler before
-> efi_power_off
+The same bookkeeping lets clk_set_rate() unwind preparations when a
+clock keeps its old rate or runtime resume skips part of the tree.
+Keep notifier chains on each clock so that dispatch visits only the
+handles monitoring that clock.
+
+Given the dependencies on the new clock notifier helpers, I suggest
+taking the series through the clk tree with acks from the respective
+subsystem maintainers.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v3:
+- Keep clk_set_parent()'s existing stop at the first veto. Record the
+  clocks reached by PRE and replay their saved rate pairs on ABORT,
+  including across nested parent changes.
+- Match driver cleanup to the change that prepared the hardware. Let
+  peer callbacks unwind if a Tegra power-domain update fails.
+- Keep the Tegra30 EMC usable when either timing check rejects a rate.
+  Restore Cadence and Rockchip I2C dividers only after a prepared
+  clock increase.
+- Pair Tegra20 EMC timing updates with successful preparations.
+- Let POST and ABORT reach all subscribers despite callback errors.
+- Abort outstanding preparations if clk_set_rate() skips POST. Keep
+  notifier chains on the clock they monitor.
+- Clarify how a veto affects later notifiers on the same clock and which
+  rates are reported on success.
+- Use KUnit-managed lifetimes throughout the mux notifier fixture and
+  cover child POST suppression, a temporary divider, nested changes,
+  multiple handles, completion errors and a retry after an unchanged
+  rate.
+- Rebase on clk-next.
+- Link to v2: https://patch.msgid.link/20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com
+
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
+
+---
+James Hilliard (19):
+      clk: tegra: do not stop clock change completion notifications
+      memory: tegra: Leave the Tegra30 EMC state unchanged on clock abort
+      clk: let notifiers match completion to their preparation
+      soc/tegra: pmc: unlock only for a prepared PCLK change
+      clocksource/drivers/arm_global_timer: Restore only a prepared prescaler
+      clocksource/drivers/cadence-ttc: Pair prescaler writes with their clock change
+      serial: xilinx_uartps: Do not reset FIFOs after an unprepared clock change
+      clk: tegra: Restore the power domain only after a prepared increase
+      HSI: omap-ssi: Resume only ports quiesced for a clock change
+      clk: mediatek: Restore the bypassed mux parent only for its clock change
+      i2c: cadence: Restore dividers only for a prepared clock increase
+      memory: tegra: Restore Tegra20 EMC timings only after preparation
+      i2c: rk3x: Restore dividers only for a prepared clock increase
+      notifier: Add an SRCU call for events that cannot be vetoed
+      clk: Deliver completion notifications even after a callback error
+      clk: send abort notifications when a parent change is vetoed
+      clk: Finish pending notifications when a rate change skips POST
+      clk: Keep notifier chains on the clock they monitor
+      clk: tests: Check notifier rollback on parent and rate changes
+
+ drivers/clk/clk.c                       | 322 ++++++++++++++-----
+ drivers/clk/clk_test.c                  | 539 ++++++++++++++++++++++++++++----
+ drivers/clk/mediatek/clk-mux.c          |  23 +-
+ drivers/clk/mediatek/clk-mux.h          |   2 +
+ drivers/clk/tegra/clk-device.c          |  28 +-
+ drivers/clocksource/arm_global_timer.c  |  12 +-
+ drivers/clocksource/timer-cadence-ttc.c |  36 +--
+ drivers/hsi/controllers/omap_ssi.h      |   3 +
+ drivers/hsi/controllers/omap_ssi_core.c |  32 +-
+ drivers/i2c/busses/i2c-cadence.c        |  38 ++-
+ drivers/i2c/busses/i2c-rk3x.c           |  17 +-
+ drivers/memory/tegra/tegra20-emc.c      |  21 +-
+ drivers/memory/tegra/tegra30-emc.c      |  20 +-
+ drivers/soc/tegra/pmc.c                 |  14 +-
+ drivers/tty/serial/xilinx_uartps.c      |  16 +
+ include/linux/clk.h                     |  81 ++++-
+ include/linux/notifier.h                |   2 +
+ kernel/notifier.c                       |  38 ++-
+ 18 files changed, 999 insertions(+), 245 deletions(-)
+---
+base-commit: c36cf83b2e77757f40d2d15a37f93629c0c61971
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
 
 _______________________________________________
 Linux-rockchip mailing list
