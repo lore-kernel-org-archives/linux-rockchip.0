@@ -2,91 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76EA606A33A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 20:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93560606A329
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 21:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TqUBJn+j;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xc26ppBR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=15B/vXvS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GIZka9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:CC:To:Subject:Date:From:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XM1/tivAoEOBE+6nFFe7WcaoGZ8E7Epm2ypP22B2bGs=; b=TqUBJn+jTcs9rJ1TPOL37PfS7t
-	AGxcUtekr21pTAvu0+pX7jwHWOcFPDLDUBZJziXdUamyAPxje9VShHqMDq9RF1NSj7QKWQ1sXUOd9
-	yIMr/BNpdAsMEgjYLQ/R9V1uIy0GqDZLSVYFswfkRDbomAqjuvJbR/IX5xZbWUq3V1lhF0gUX5ozC
-	tY7u+xjB5JDTCRcguuqcOBWsWXSWWRThAozihhiCdNKglQNxg3nIB5p6Y2YedJl+jwHCTBBCDtANo
-	POuQNObTo3Nez+xcUoAgBhL7f0QYBOczjplIqAGTVlhg3t5GYgrkb7gvWVTP92en5cbBgQT3511nx
-	j0vw9zCw==;
+	bh=Lq0nX83UipciWV2cWf0E8BCsnx/HjQBjgmI6v1G9w+s=; b=15B/vXvSnM2SbPjE6bALJvHZt+
+	fsKq+Tbko/6V1/Qnel2j1qSSTx57DgjhA8NuMTEpKCFXQygs+MRIIfEwUPAS6/7SnEBSw13cWmkfx
+	Gb3AgiuT0ZJ1S7xSkRqCA/fUP9vasOyhIhSqe2HOR6GqN1bjhEZ7LAzHbpFc8nzZ5giPQ8jw+aOfh
+	wsqQcT964gRadvQWl3VLJwbkBC2NKcBw4m9e2RUoSTdaDQ8SWyrfUPu0pAihJUOX+4siHA9wgMauN
+	zcH+e+YuXcJ493/+MSwy+j2qNeRc0aOgtITb0d4u0i3yYy/qUSi4vDljLKiLZm/p3UDiQZ3qzTf43
+	RyPGdVEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCEM-00000008nJO-2pnA;
-	Mon, 14 Dec 2026 20:01:06 +0000
-Received: from mail-lf1-x136.google.com ([2a00:1450:4864:20::136])
+	id 1xdDG4-00000008wIJ-3LZT;
+	Mon, 14 Dec 2026 21:06:56 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCEJ-00000008nHt-3xkp
-	for linux-rockchip@lists.infradead.org;
-	Mon, 14 Dec 2026 20:01:05 +0000
-Received: by mail-lf1-x136.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso2481772e87.1
-        for <linux-rockchip@lists.infradead.org>; Mon, 14 Dec 2026 12:01:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797278462; x=1797883262; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
-         :date:from:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6HgcbXBkGT59+sondB7c22nCucRhlXTqgP1BXz6STx0=;
-        b=xc26ppBR/3hOInUJmzveZQe+ujBMhlbe1sS50Nb20atEbSYLwL4IFoRxF+PRhp2jL9
-         GJ3vWC8ST+hp2kGp2QZnBXT/L3CNBblPL/8B29CbF5+iHYICDtaDWhuGa6b9SANs27kW
-         3KmTnRAX90GnsN10UEWhOHdYgn8uzdma8DToYlWII8EtybCNkdRpfuAmFQSsguTlhnnK
-         Aa8WQXwFzJ93rr9zxvdnLRRNp7g91PfRFTEhPWg1o8508AIh5Vvh/tWhTPyLXZY6AvGw
-         8KMKRKB1Afv4b09VE7Bq8I0uVU5peiAzh85eLmOATZwD6k4KMwFWoYZBx9iNWoR+oh0d
-         AIiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278462; x=1797883262;
-        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
-         :date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6HgcbXBkGT59+sondB7c22nCucRhlXTqgP1BXz6STx0=;
-        b=k7I/msDbmae2wpKNTEcwlgUG6bI6AQB930n1dNZCymcIXg+OGce8LcfLINhHa4dV5j
-         fn2Xm1agOrqGM6plSuZ1HZOR/V6fgqlLgUHIBoZknSz40bC0adwB/3H32tT155VylJkp
-         4dmiDrOMr4v7zNwjn/W4k1kGuShmn9BIW+0hsXWxk9I4JQNGWSFZgaZfQWd8uR6v15Wp
-         VqicamQHv8pdqvUCzoSwBv2ebMpHDz/4rNf0AOnW8Uy/KtP3rxCWVorEgg7YelT3qE0y
-         1PslF76bs3Sr2vyLW8L11YYplnoTJ+w5YOXq13rMJ+QXbMr5r84u1yoonRs3wZ86UGUC
-         4HuQ==
-X-Forwarded-Encrypted: i=1; AL+hErHl/+HpKxufuT/dBG1fwHsabfOv4l2Ov6ANiE51//CHpWPhV577cBAcICZjaHPkOMyqYuo/I5VOHlvDGnFkLg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHbl0FYTPN+imUKTb9jfAd9fFrvN5XrMkoDAOc9GqfvBOiqGQVJ
-	dtIqO/YcNZCN3rUgEtfylcAwCrxaziT30WUDOYTeOWAs1ehnYf34NxbdNelwmry6OE0=
-X-Gm-Gg: AZFdTZcu3XA3ASrskGFvAify2+yW2p2ER2eBE3pmkcmsqIzuTEZjP///IUx7jQl1qkb
-	L73Z/4OlcdiFxdPZtEypluwI4FPZq7RzU1cIZQ4b0UEUlCqAttoBBe7KqH5lCvoq/KEIFtiYeMt
-	uovkecI6YbKsqeTZ6r82JJIxdhbKlIly2xz11vaCKDr4eQCBYwCpB8E5Jg1EpvFyjJ0DyB3ZYyi
-	19zyieAvlMflnoNxC5lWNYJSsOecqixUIhjnWAFzDV1BK2hunZ0ppJ1+6RxsDTbUPMmf0iaYd4f
-	tT0YtH7wFnssGDnO5ap9luux4rOF4KKbUvCtanmX/jV7Y+kk6EtJ8/sp47ufLt8yw8ta1LNMIum
-	LDAiQQeaRReK9ID5MhzFoWzdCXw650+OKNDQgNl5HwFzIH4+3o8u/jCGGhvBZqUINSJG7gSimBT
-	Z3kTZxaWeT+wRXlcMSf0PduLuR8yyaP7+/QJSKt6dl3iuriHcsyoPZyCKQrnD+xfvgiLG2IbSSw
-	pmKzWpBn+G0s7LpjXVAUJzlrhJ0ZeHjoUuh6P8ueB8G2rKfpfG1Fh3V15ypyFX8DiA2Yh4I/zLN
-	h78RZ2kNhMWL9JX/LQIh1GGfH2/z/Z1+Y2Ev+w==
-X-Received: by 2002:a05:6512:108b:b0:5c3:98d3:242f with SMTP id 2adb3069b0e04-5c5189509aemr1778791e87.40.1797278461398;
-        Mon, 14 Dec 2026 12:01:01 -0800 (PST)
-Received: from ACME.lan ([178.184.250.4])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b012e79sm1565244e87.84.2026.12.14.12.00.59
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 12:01:00 -0800 (PST)
-Message-ID: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
-From: Nikolay Vostrikov <anergo@gmail.com>
-Date: Mon, 14 Dec 2026 23:59:52 +0800
-Subject: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
-To: Ulf Hansson <ulfh@kernel.org>
-CC: Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+	id 1xdDG4-00000008wHn-0BqH;
+	Mon, 14 Dec 2026 21:06:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 83E82454B1;
+	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797282415;
+	b=jj5f50DBrCIGzby+LZ24X6eq/JnDMcsBxaxy8YXfwuSQ+XooW1hjwI1GOiVo2kRGYtQv
+	 ZbzMlGWWtQ0q5ymk6KxYBTwEmwZexieIn8OcjEMAGkwcm4LV3yPjuhhvAVbfE/UCF5KwK
+	 ikrTjvjfHOhtL0APi9Zq5c5ygj0yf5Zd+YSU2yWeH+3LAht42MlwulvSZqiR4JHdbNeJ2
+	 H4a8kpgwtIvdrpv1rH3b5tEZZ1uXzwpZVEnHtPrvF+EKe3Rr9r0T0Q/AKYesecWD1D/I5
+	 /FzqAbGc7Rlhzn/rPDUDchES3lChF1C3uhSrFWsOHSLAwsKRP0+eOd/DuUQwGc4mvyw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797282415;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	b=IeCoBsq6yG8Xxh6S8ecwpkZhhp5B4WKWWY0+oNBF6innpgsTydJSS5ul7+eHac5JYna4
+	 qcSNBVkkoj3rFG/Fs/xt3GJgHbfSsb2W6TogyYTkvs/+BQivPgSy1li7A5R/PJ29wHPIc
+	 +iZAcY8tL/pzWwp/f6sgRw231/Y/s7wb9dy8TVkh4/xZa9mqQ0WVtSaOqkj9UzgO4Bnhi
+	 +A7KD0cpjC3uonsgpmmeOi3rWlHqQ7PUQGJa1JqKW7qvns1rtmtHZ+RIuTEyuJfywovWT
+	 k1AEdbmBgUpsShCXZJ5OZfRzv1DVPtzpwNMhwpMZjKatqExc3dxMgSuMRQARspyzglQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ACA9B1F01565;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797282415;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X1GIZka9/9umD28QacYRUJ56anRcSmqei3YY8JcOJpueY5Zu0xsqA8vKmUURzNsNV
+	 xDEiRAbdSKMrjyVN/mtT/JCMrAcheoyiSx6raIQkiMicFfkiCAvWNxI6MDB217pNin
+	 +AbvDwleH4cn93XSjVIJz2iieOEjjTCw6AgOAg+MwePAKTmaDJB+5pAOYPgBrAAh+q
+	 JqC7j0eGKOpKWisVelcSaEOTNL3hbuEMDhBbCjqzgUE6Re2+hGyFZ4PognXP/ZH30j
+	 TaRoWUNZdWb2gc4/OOn4GXeg2bHdazkq/M5CJLDKpLMaGIlN4enhIfxjd9RW+YAGS+
+	 7QDppL7Dy+ktQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 397F453D27;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+Date: Mon, 14 Dec 2026 21:06:46 +0000
+Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_120104_032645_C038F710 
-X-CRM114-Status: GOOD (  26.73  )
-X-Spam-Score: 0.5 (/)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XS22rEIBAG4FdZvK5FHQ+xV32P0guPXWE3myZBd
+ lny7p3mJkkhqYigg5/Dj08ypL6kgbydnqRPtQzl1uKGi5cTCWfXfiVaIh4QwYTmTFjqJe3Oj0v
+ x9OoC7a609N+0As1a6SgTD1pmgre7PuVyn+kP0qaRtuk+kk+snMsw3vrH/GaFuf6vjpNRZZlhU
+ mUQnL0XV18vdQarXCHA9xH5i3gnwEPO1skNohYExz6iEPE+R69c9ibCBtFrBPYRjQhDQCgGwYs
+ tYtbIQSYGkdj4JkvAZrTYIM0KEQedNIgkmw3TyVjNt5nYFQJsH7GIGG8DBOsCYhuEs0XBZV/hm
+ AkV2UITpYHM/zB8zZgDhs9/xaZGRTDMLrlM0/QDRpen7vICAAA=
+X-Change-ID: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4004; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=5T8+nf89wPlx18SCHTKFaJAQ28VTkZRNTfECV2EJ0qI=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUVnrTPVTSzw/Hw+4rXI7pJeZxSd5fv5ducpF9eeOz
+ oisbPzUUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYyL4+R4e3TOoGql6YuwQHq
+ PM49nbZPNEy/ejU9zlT6uPOBsXr8LYb/vqGsRZ5ruKxiX2yzvV2VoXoheOv56yVz32Xf1Dhe+52
+ bBQA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,190 +126,97 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the NanoPi NEO3 Plus, the kernel can take a synchronous external
-abort while genpd tries to idle the VO bus during boot. The fault
-occurs in the MMIO read while polling for the idle acknowledgment.
-This prevents the board from reaching userspace.
+When the MAC driver manages PHY PM, phylib does not postpone PHY
+interrupts during a sleep transition, and the PHY driver's handler can
+read the MDIO bus while the MAC has it powered down. On Helios64
+(dwmac-rk, RTL8211F) s2idle without Wake-on-LAN hung or reset the board
+10 of 10 times:
 
-VO on RK3528 is an idle-only domain. Keep it active with
-GENPD_FLAG_ALWAYS_ON and leave the other domains unchanged.
+  watchdog: CPU0: Watchdog detected hard LOCKUP on cpu 1
 
-If firmware left the bus idle, bring it up before registering the
-domain. Do this before setting up the QoS buffers so that the first
-power-on cannot restore register values that were never saved.
-Check the return value of pm_genpd_init() before publishing the
-domain, as genpd rejects an always-on domain that is still off.
+Patches 1-4 fix the existing postponing: a lost flag update, three
+paths that unbalance the line, a failed phy_suspend(), and a lost rerun
+behind a nested threaded irqchip. They come from code inspection and
+Sashiko review; none was reproduced. Patch 5 postpones the interrupts
+of MAC-managed PHYs and keeps a wake line that a postponed interrupt
+disabled usable in the noirq phase.
 
-Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
+Thomas, patch 5 reads irqd_irq_disabled() and irqd_is_wakeup_armed()
+from phylib. Would you rather have a helper in the irq core?
+
+Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+results in longer series:
+- Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+  resumed; with it, a magic packet woke the board 2 of 2, and under a
+  flood of magic packets a postponed packet aborted the suspend 5 of 5,
+  2 of them after the interface went down and up.
+- ODROID-HC4 (dwmac-meson8b, RTL8211F behind mdio-mux-meson-g12a):
+  under the flood a postponed packet aborted the suspend and was
+  replayed after stmmac_resume() 5 of 5, 2 of them after down and up;
+  without packets 2 of 2 slept until the RTC alarm. Hibernation: under
+  the flood 1 of 1 aborted, without it 1 of 1 restored.
+- Without the series, Helios64 hung or reset 10 of 10, and ODROID-HC4
+  slept through the packets 5 of 5.
+Haoning Cheng tested v5 on i.MX6 (fec).
+
+Not covered: closing or opening the interface while the MDIO bus is
+powered down; races with other users requesting or freeing a shared
+line; a MAC-managed PHY behind a nested threaded irqchip cannot wake
+the system after a postponed interrupt. On a level-triggered wake line,
+a PHY that keeps a link interrupt asserted aborts every suspend unless
+its driver masks it in its suspend callback; on an edge-triggered line,
+a magic packet during the transition does not abort it.
+
+Changes in v12:
+- patch 5 commit message: phy_interrupt() reports no wakeup only while
+  it postpones; a level-triggered wake line still asserted wakes the
+  system, an edge consumed during the transition may not; a shared line
+  gives its other users no interrupts until the complete callback
+  (Sashiko on v11)
+- patch 5 comments: the noirq wake line "can" wake the system
+- rebased on net-next 5522001ea087: PM ops in the style of
+  f1c42c4dd54f ("net: phy: convert mdio_bus_phy_pm_ops to
+  DEFINE_SIMPLE_DEV_PM_OPS()"), without __maybe_unused (patches 2, 5)
+- Link to v11: https://lore.kernel.org/r/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv
+
+Changes in v11:
+- net-next instead of net (Maxime)
+- shorter commit messages, with how each bug was found and tested
+- comments on irq_pm_lock, the direct handler call and MAC-managed
+  postponing (Sashiko on v10)
+- Link to v10: https://lore.kernel.org/r/20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv
+
 ---
-Hi Ulf, Heiko and Jonas,
+Igor Velkov (5):
+      net: phy: move irq_suspended and irq_rerun out of the bitfield
+      net: phy: fix three paths that unbalance a postponed PHY interrupt line
+      net: phy: stop postponing PHY interrupts when phy_suspend() fails
+      net: phy: run a postponed PHY interrupt handler directly on resume
+      net: phy: postpone PHY interrupts during sleep with MAC-managed PM
 
-I can reproduce an early boot failure on a NanoPi NEO3 Plus
-(RK3528A, PCB 2601) with both v7.4-rc7 and OpenWrt on Linux 6.18.67.
-With VO kept active, the board reached userspace on every attempt.
+ drivers/net/phy/phy.c        |  38 +++++++++--
+ drivers/net/phy/phy_device.c | 150 ++++++++++++++++++++++++++++++++++++-------
+ include/linux/phy.h          |  33 ++++++++--
+ 3 files changed, 187 insertions(+), 34 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
 
-Is there a VO consumer that needs to hold a reference across probe
-deferral? Would it make sense to try clearing GENPD_FLAG_NO_STAY_ON
-for VO first? This workaround keeps VO active on all RK3528 boards
-even with no users. I have only tested this board and have not measured
-the power cost. The cause of the abort is still unclear.
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
-I booted from microSD with U-Boot 2026.10. Within each pair I used
-the same DTB and kernel command line. A keeps VO active. B uses the
-kernel's normal VO policy. Each successful series includes one warm
-reboot with a USB SSD attached. The counts are boots to userspace.
-
-  Kernel                    A (VO kept active)    B (unchanged VO)
-  v7.4-rc7                         5/5                  0/3
-  OpenWrt, Linux 6.18.67           4/4                  0/3
-
-For v7.4-rc7 I used the same arm64 config and BusyBox rootfs for
-both kernels. B was built from unmodified v7.4-rc7. A had only the
-VO change. The board DTS came from the Rockchip v7.5-armsoc/dts64
-branch with a separate change titled "arm64: dts: rockchip: Fix USB
-Type-A wiring on NanoPi NEO3 Plus". Both pairs used DWC3 in host
-mode with phy-supply on usb2phy_otg.
-
-All three v7.4-rc7 failures occurred about 149 ms into boot. Here
-are selected lines from the first failure, with timestamps omitted.
-
-  Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
-  SError Interrupt on CPU2, code 0x00000000bf000000 -- SError
-  Workqueue: events_unbound deferred_probe_work_func
-  pc : __srcu_read_unlock+0x8/0x44
-  lr : reset_control_assert+0x80/0x1f8
-  Kernel panic - not syncing: Asynchronous SError Interrupt
-
-The PC and LR above are from the subsequent asynchronous SError.
-The log has no call trace for the initial abort on v7.4-rc7.
-
-On 6.18.67 the second failed boot captured the synchronous abort
-in the genpd power-off worker. Selected lines from that boot follow.
-
-  Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
-  Workqueue: pm genpd_power_off_work_fn
-  pc : regmap_mmio_read32le+0x8/0x20
-  Call trace:
-   regmap_mmio_read32le+0x8/0x20 (P)
-   _regmap_bus_reg_read+0x6c/0xb0
-   _regmap_read+0x60/0xe0
-   regmap_read+0x4c/0x80
-   rockchip_pmu_set_idle_request+0x84/0x170
-   rockchip_pd_power+0x134/0x59c
-   rockchip_pd_power_off+0x1c/0x80
-   genpd_power_off.part.0+0x1d8/0x2e0
-   genpd_power_off+0x48/0x60
-   genpd_power_off_work_fn+0x34/0x60
-
-On v7.4-rc7 with the change, genpd reported VO on after boot and
-again after 30 seconds in all five runs. I tested USB hotplug at
-480 and 5000 Mbit/s and read 64 MiB from the SSD before and after
-the warm reboot. On OpenWrt I also tested boot and sysupgrade with
-both ext4 and SquashFS images.
-
-This RFC is based on linux-pm/next at c27fbf5a02c3. I built the
-driver for arm64 with W=1 on that tree and on v7.4-rc7. The driver
-edits are identical apart from patch context. I have not booted
-linux-pm/next on the board.
-
-I used OpenAI Codex to help analyze the UART traces, draft this
-workaround and commit message, and compare the A/B results.
-
-A similar issue was reported on the NanoPi Zero2 [1].
-
-[1] https://lkml.iu.edu/hypermail/linux/kernel/2604.0/07434.html
-
-Thanks,
-Nikolay
-
- drivers/pmdomain/rockchip/pm-domains.c | 38 ++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
-index e56651de84a3..3d19f3b5650d 100644
---- a/drivers/pmdomain/rockchip/pm-domains.c
-+++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -837,6 +837,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	const struct rockchip_domain_info *pd_info;
- 	struct rockchip_pm_domain *pd;
- 	struct device_node *qos_node;
-+	bool is_off;
- 	int i, j;
- 	u32 id;
- 	int error;
-@@ -895,6 +896,28 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 		goto err_put_clocks;
- 	}
- 
-+	if (pd->info->name)
-+		pd->genpd.name = pd->info->name;
-+	else
-+		pd->genpd.name = kbasename(node->full_name);
-+
-+	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
-+	if (id == RK3528_PD_VO &&
-+	    of_device_is_compatible(pmu->dev->of_node, "rockchip,rk3528-power-controller")) {
-+		/*
-+		 * Idling the VO bus during boot can cause an external abort.
-+		 * Wake it before registering it as always on and before
-+		 * allocating QoS buffers that have never been saved.
-+		 */
-+		if (!rockchip_pmu_domain_is_on(pd)) {
-+			error = rockchip_pd_power(pd, true);
-+			if (error)
-+				goto err_unprepare_clocks;
-+		}
-+
-+		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
-+	}
-+
- 	pd->num_qos = of_count_phandle_with_args(node, "pm_qos",
- 						 NULL);
- 
-@@ -935,11 +958,6 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 		}
- 	}
- 
--	if (pd->info->name)
--		pd->genpd.name = pd->info->name;
--	else
--		pd->genpd.name = kbasename(node->full_name);
--
- 	/*
- 	 * power domain's needing a regulator should default to off, since
- 	 * the regulator state is unknown at probe time. Also the regulator
-@@ -960,12 +978,14 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	pd->genpd.power_on = rockchip_pd_power_on;
- 	pd->genpd.attach_dev = rockchip_pd_attach_dev;
- 	pd->genpd.detach_dev = rockchip_pd_detach_dev;
--	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
- 	if (pd_info->active_wakeup)
- 		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
--	pm_genpd_init(&pd->genpd, NULL,
--		      pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
--		      (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd)));
-+
-+	is_off = pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
-+		 (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd));
-+	error = pm_genpd_init(&pd->genpd, NULL, is_off);
-+	if (error)
-+		goto err_unprepare_clocks;
- 
- 	pmu->genpd_data.domains[id] = &pd->genpd;
- 	return 0;
-
-base-commit: c27fbf5a02c3b0fb7834cc0561a9764e283b67e9
 
 
 _______________________________________________
