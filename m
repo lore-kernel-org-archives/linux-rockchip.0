@@ -2,58 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECEF606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 22:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CED8606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 22:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OHSwKEg0;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FmFpI4tJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zh6Uas5d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3DKLgMAPvJSQ01JNS8Gk2Bzar2FMreQp4rVg7BJypJs=; b=OHSwKEg0ctNh9HX3GtqgTB7d5u
-	hcKcJoswZISBzXWh3jUAL6V4Wa27nq814g8Q+7oGb9NEJgXGMoAAtMsCL9lJWIS23AqzZBdabkuM/
-	emgpfOzCrU8bz8Flrhd+aFinFrCz0DLdtJrdhH2qfWRGsgIlCNkwe/eteFwoY1qi5zv/8citp2oIm
-	246S+TQHkpDSc6e0nOEBqg4vbxsuR6AbAXLWyBOGSpHX/EPZ8u3qSZNXceVFujZ8RNAedpTNbzmjp
-	QuLvKLbgqu7fWn7CdN7HaAqgdl0SlNquVqfzuVifRvH+XU+LvHa15v+6qbPkSfUVvxvKmqII8q4Lx
-	xXtPq+Iw==;
+	bh=JBmLUkaNhuP5gcsuKCBrIQk5LWzlYDpagdYHTyPQK6w=; b=Zh6Uas5de3zKg2Rt+5FLMAAQu3
+	edfdet6jv58zD+QzjsBFLVV5wZtqidr4h8v7AKKz/BeefHIriN8aBfylLSqor9QAIBLZam+aQBJd+
+	JLQlUTGl0ASAYcK2ZG9FZ5lRk+UxEkAXTKK75m8bmjeh/bITIte4q0UFLSwes3QqEqy3OqOQLy+mQ
+	aNdV8ghBwLqMYYSVz2tiWBbdibIoqztS7SSIVtdn8WaCoCO7La8RW6LtC8U/+W5FhexCl0pKD8zT5
+	2RgdpK/AeKa3M2MBe13A850pC4UoPJ77BiOPtY0tQzXJEv+KgA+FPb3wHEsuB3JygsJDDHzX9hc0n
+	Dy7f0YXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdENZ-00000009204-1lms;
-	Mon, 14 Dec 2026 22:18:45 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xdEpC-000000095d1-3rtx;
+	Mon, 14 Dec 2026 22:47:18 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdENV-000000091zX-3I92;
-	Mon, 14 Dec 2026 22:18:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=SJHjIZmDCWqJLRUTzf2IsYQdErXn3k7KNfoCYqG6gbM=; b=FmFpI4tJAxRCisjOAWsSbcXE6P
-	J62b5/DI4Tbfz2vvX197ti3+B/QOOwoBdtVEb5DQrOpv7K6UjwYJQx7ehj5sPDCbs+gR48vEUoVKz
-	GuAYDdgd3FbrLXUYktqOcgCEd9z5ub1+/jWiy/aQR9gPvo7MHcJoc8LANjTuGvdCkXkDlg2N15Ak2
-	6B86mqNG25J+iAAzil8AYGxXxMMSxAQfqmx280/Q6O4IImWZ96lXj4LQ4h0xtumRfeMe7f6eu3fHy
-	eQU0PGwSiKXlcfbKh3rgMGBg7Z157atrGfGUZMiCiUqO6Nj8muMdEbEYDUST0d8l/zquuwprpX8JX
-	h7Amw9Tw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Ulf Hansson <ulfh@kernel.org>, Nikolay Vostrikov <anergo@gmail.com>,
- Finley Xiao <finley.xiao@rock-chips.com>
-Cc: Jonas Karlman <jonas@kwiboo.se>, linux-pm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>
-Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
-Date: Mon, 14 Dec 2026 23:18:26 +0100
-Message-ID: <rLlFCASIQq-NxJPUcGQkCg@sntech.de>
-In-Reply-To: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
-References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
+	id 1xdEpA-000000095cY-2wmy;
+	Mon, 14 Dec 2026 22:47:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 29E526023B;
+	Mon, 14 Dec 2026 22:47:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188FF1F00936;
+	Mon, 14 Dec 2026 22:47:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797288435;
+	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d+EEcTHOaY/wBe+Nw7vPgyCQwLOWj8rUC7GZpnZG73+xjSLI8h/mQQzFWPuo7PfTv
+	 Qc7LUFTslU6viPRnSC0XWbZqxioUBXPAKRStT886FsIy3d12SrIHsSZezuCofxw9Lj
+	 hsF52Sd0CaBCETsrUC163omENLzePBOX6YshifuQAfQiOycRl96tUe4TqhiI6V1ozJ
+	 KVVtN/cAN0kIEKnoxX6U5mtBqA79dboZE4RCxWLSyJdDsBT00iEuPmPAzLJePpyFvn
+	 PCEYOv4sIn3jkhnYqUkzY2GVfIs8L1L2bfFAHAvXkenytuDKvI40p7pK/LItrirysE
+	 7GZ2I82cQh4fA==
+Date: Mon, 14 Dec 2026 23:47:11 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Wolfram Sang <wsa@kernel.org>, 
+	Jensen Huang <jensenhuang@friendlyarm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, kernel@collabora.com, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+Message-ID: <ayBx3ADXCZ459bfE@zenone.zhora.eu>
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_141841_924807_3C5BF18B 
-X-CRM114-Status: GOOD (  37.70  )
-X-Spam-Score: -1.1 (-)
+Content-Disposition: inline
+In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,8 +66,8 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -73,100 +76,49 @@ X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGksCgpbYWRkaW5nIEZpbmxleSBhbmQgU2hhd24sIGVzcGVjaWFsbHkgYXMgU2hhd24gd2FzIHJl
-cXVlc3RpbmcKIGludGVybmFsIGluZm9ybWF0aW9uIGJhY2sgaW4gdGhlIG90aGVyIHRocmVhZF0K
-CkFtIE1vbnRhZywgMTQuIERlemVtYmVyIDIwMjYsIDE2OjU5OjUyIE1pdHRlbGV1cm9ww6Rpc2No
-ZSBOb3JtYWx6ZWl0IHNjaHJpZWIgTmlrb2xheSBWb3N0cmlrb3Y6Cj4gT24gdGhlIE5hbm9QaSBO
-RU8zIFBsdXMsIHRoZSBrZXJuZWwgY2FuIHRha2UgYSBzeW5jaHJvbm91cyBleHRlcm5hbAo+IGFi
-b3J0IHdoaWxlIGdlbnBkIHRyaWVzIHRvIGlkbGUgdGhlIFZPIGJ1cyBkdXJpbmcgYm9vdC4gVGhl
-IGZhdWx0Cj4gb2NjdXJzIGluIHRoZSBNTUlPIHJlYWQgd2hpbGUgcG9sbGluZyBmb3IgdGhlIGlk
-bGUgYWNrbm93bGVkZ21lbnQuCj4gVGhpcyBwcmV2ZW50cyB0aGUgYm9hcmQgZnJvbSByZWFjaGlu
-ZyB1c2Vyc3BhY2UuCj4gCj4gVk8gb24gUkszNTI4IGlzIGFuIGlkbGUtb25seSBkb21haW4uIEtl
-ZXAgaXQgYWN0aXZlIHdpdGgKPiBHRU5QRF9GTEFHX0FMV0FZU19PTiBhbmQgbGVhdmUgdGhlIG90
-aGVyIGRvbWFpbnMgdW5jaGFuZ2VkLgo+IAo+IElmIGZpcm13YXJlIGxlZnQgdGhlIGJ1cyBpZGxl
-LCBicmluZyBpdCB1cCBiZWZvcmUgcmVnaXN0ZXJpbmcgdGhlCj4gZG9tYWluLiBEbyB0aGlzIGJl
-Zm9yZSBzZXR0aW5nIHVwIHRoZSBRb1MgYnVmZmVycyBzbyB0aGF0IHRoZSBmaXJzdAo+IHBvd2Vy
-LW9uIGNhbm5vdCByZXN0b3JlIHJlZ2lzdGVyIHZhbHVlcyB0aGF0IHdlcmUgbmV2ZXIgc2F2ZWQu
-Cj4gQ2hlY2sgdGhlIHJldHVybiB2YWx1ZSBvZiBwbV9nZW5wZF9pbml0KCkgYmVmb3JlIHB1Ymxp
-c2hpbmcgdGhlCj4gZG9tYWluLCBhcyBnZW5wZCByZWplY3RzIGFuIGFsd2F5cy1vbiBkb21haW4g
-dGhhdCBpcyBzdGlsbCBvZmYuCj4gCj4gU2lnbmVkLW9mZi1ieTogTmlrb2xheSBWb3N0cmlrb3Yg
-PGFuZXJnb0BnbWFpbC5jb20+Cj4gLS0tCj4gSGkgVWxmLCBIZWlrbyBhbmQgSm9uYXMsCj4gCj4g
-SSBjYW4gcmVwcm9kdWNlIGFuIGVhcmx5IGJvb3QgZmFpbHVyZSBvbiBhIE5hbm9QaSBORU8zIFBs
-dXMKPiAoUkszNTI4QSwgUENCIDI2MDEpIHdpdGggYm90aCB2Ny40LXJjNyBhbmQgT3BlbldydCBv
-biBMaW51eCA2LjE4LjY3Lgo+IFdpdGggVk8ga2VwdCBhY3RpdmUsIHRoZSBib2FyZCByZWFjaGVk
-IHVzZXJzcGFjZSBvbiBldmVyeSBhdHRlbXB0Lgo+IAo+IElzIHRoZXJlIGEgVk8gY29uc3VtZXIg
-dGhhdCBuZWVkcyB0byBob2xkIGEgcmVmZXJlbmNlIGFjcm9zcyBwcm9iZQo+IGRlZmVycmFsPyBX
-b3VsZCBpdCBtYWtlIHNlbnNlIHRvIHRyeSBjbGVhcmluZyBHRU5QRF9GTEFHX05PX1NUQVlfT04K
-PiBmb3IgVk8gZmlyc3Q/IFRoaXMgd29ya2Fyb3VuZCBrZWVwcyBWTyBhY3RpdmUgb24gYWxsIFJL
-MzUyOCBib2FyZHMKPiBldmVuIHdpdGggbm8gdXNlcnMuIEkgaGF2ZSBvbmx5IHRlc3RlZCB0aGlz
-IGJvYXJkIGFuZCBoYXZlIG5vdCBtZWFzdXJlZAo+IHRoZSBwb3dlciBjb3N0LiBUaGUgY2F1c2Ug
-b2YgdGhlIGFib3J0IGlzIHN0aWxsIHVuY2xlYXIuCj4gCj4gSSBib290ZWQgZnJvbSBtaWNyb1NE
-IHdpdGggVS1Cb290IDIwMjYuMTAuIFdpdGhpbiBlYWNoIHBhaXIgSSB1c2VkCj4gdGhlIHNhbWUg
-RFRCIGFuZCBrZXJuZWwgY29tbWFuZCBsaW5lLiBBIGtlZXBzIFZPIGFjdGl2ZS4gQiB1c2VzIHRo
-ZQo+IGtlcm5lbCdzIG5vcm1hbCBWTyBwb2xpY3kuIEVhY2ggc3VjY2Vzc2Z1bCBzZXJpZXMgaW5j
-bHVkZXMgb25lIHdhcm0KPiByZWJvb3Qgd2l0aCBhIFVTQiBTU0QgYXR0YWNoZWQuIFRoZSBjb3Vu
-dHMgYXJlIGJvb3RzIHRvIHVzZXJzcGFjZS4KPiAKPiAgIEtlcm5lbCAgICAgICAgICAgICAgICAg
-ICAgQSAoVk8ga2VwdCBhY3RpdmUpICAgIEIgKHVuY2hhbmdlZCBWTykKPiAgIHY3LjQtcmM3ICAg
-ICAgICAgICAgICAgICAgICAgICAgIDUvNSAgICAgICAgICAgICAgICAgIDAvMwo+ICAgT3Blbldy
-dCwgTGludXggNi4xOC42NyAgICAgICAgICAgNC80ICAgICAgICAgICAgICAgICAgMC8zCj4gCj4g
-Rm9yIHY3LjQtcmM3IEkgdXNlZCB0aGUgc2FtZSBhcm02NCBjb25maWcgYW5kIEJ1c3lCb3ggcm9v
-dGZzIGZvcgo+IGJvdGgga2VybmVscy4gQiB3YXMgYnVpbHQgZnJvbSB1bm1vZGlmaWVkIHY3LjQt
-cmM3LiBBIGhhZCBvbmx5IHRoZQo+IFZPIGNoYW5nZS4gVGhlIGJvYXJkIERUUyBjYW1lIGZyb20g
-dGhlIFJvY2tjaGlwIHY3LjUtYXJtc29jL2R0czY0Cj4gYnJhbmNoIHdpdGggYSBzZXBhcmF0ZSBj
-aGFuZ2UgdGl0bGVkICJhcm02NDogZHRzOiByb2NrY2hpcDogRml4IFVTQgo+IFR5cGUtQSB3aXJp
-bmcgb24gTmFub1BpIE5FTzMgUGx1cyIuIEJvdGggcGFpcnMgdXNlZCBEV0MzIGluIGhvc3QKPiBt
-b2RlIHdpdGggcGh5LXN1cHBseSBvbiB1c2IycGh5X290Zy4KPiAKPiBBbGwgdGhyZWUgdjcuNC1y
-YzcgZmFpbHVyZXMgb2NjdXJyZWQgYWJvdXQgMTQ5IG1zIGludG8gYm9vdC4gSGVyZQo+IGFyZSBz
-ZWxlY3RlZCBsaW5lcyBmcm9tIHRoZSBmaXJzdCBmYWlsdXJlLCB3aXRoIHRpbWVzdGFtcHMgb21p
-dHRlZC4KPiAKPiAgIEludGVybmFsIGVycm9yOiBzeW5jaHJvbm91cyBleHRlcm5hbCBhYm9ydDog
-MDAwMDAwMDA5NjAwMDAxMCBbIzFdICBTTVAKPiAgIFNFcnJvciBJbnRlcnJ1cHQgb24gQ1BVMiwg
-Y29kZSAweDAwMDAwMDAwYmYwMDAwMDAgLS0gU0Vycm9yCj4gICBXb3JrcXVldWU6IGV2ZW50c191
-bmJvdW5kIGRlZmVycmVkX3Byb2JlX3dvcmtfZnVuYwo+ICAgcGMgOiBfX3NyY3VfcmVhZF91bmxv
-Y2srMHg4LzB4NDQKPiAgIGxyIDogcmVzZXRfY29udHJvbF9hc3NlcnQrMHg4MC8weDFmOAo+ICAg
-S2VybmVsIHBhbmljIC0gbm90IHN5bmNpbmc6IEFzeW5jaHJvbm91cyBTRXJyb3IgSW50ZXJydXB0
-Cj4gCj4gVGhlIFBDIGFuZCBMUiBhYm92ZSBhcmUgZnJvbSB0aGUgc3Vic2VxdWVudCBhc3luY2hy
-b25vdXMgU0Vycm9yLgo+IFRoZSBsb2cgaGFzIG5vIGNhbGwgdHJhY2UgZm9yIHRoZSBpbml0aWFs
-IGFib3J0IG9uIHY3LjQtcmM3Lgo+IAo+IE9uIDYuMTguNjcgdGhlIHNlY29uZCBmYWlsZWQgYm9v
-dCBjYXB0dXJlZCB0aGUgc3luY2hyb25vdXMgYWJvcnQKPiBpbiB0aGUgZ2VucGQgcG93ZXItb2Zm
-IHdvcmtlci4gU2VsZWN0ZWQgbGluZXMgZnJvbSB0aGF0IGJvb3QgZm9sbG93Lgo+IAo+ICAgSW50
-ZXJuYWwgZXJyb3I6IHN5bmNocm9ub3VzIGV4dGVybmFsIGFib3J0OiAwMDAwMDAwMDk2MDAwMDEw
-IFsjMV0gIFNNUAo+ICAgV29ya3F1ZXVlOiBwbSBnZW5wZF9wb3dlcl9vZmZfd29ya19mbgo+ICAg
-cGMgOiByZWdtYXBfbW1pb19yZWFkMzJsZSsweDgvMHgyMAo+ICAgQ2FsbCB0cmFjZToKPiAgICBy
-ZWdtYXBfbW1pb19yZWFkMzJsZSsweDgvMHgyMCAoUCkKPiAgICBfcmVnbWFwX2J1c19yZWdfcmVh
-ZCsweDZjLzB4YjAKPiAgICBfcmVnbWFwX3JlYWQrMHg2MC8weGUwCj4gICAgcmVnbWFwX3JlYWQr
-MHg0Yy8weDgwCj4gICAgcm9ja2NoaXBfcG11X3NldF9pZGxlX3JlcXVlc3QrMHg4NC8weDE3MAo+
-ICAgIHJvY2tjaGlwX3BkX3Bvd2VyKzB4MTM0LzB4NTljCj4gICAgcm9ja2NoaXBfcGRfcG93ZXJf
-b2ZmKzB4MWMvMHg4MAo+ICAgIGdlbnBkX3Bvd2VyX29mZi5wYXJ0LjArMHgxZDgvMHgyZTAKPiAg
-ICBnZW5wZF9wb3dlcl9vZmYrMHg0OC8weDYwCj4gICAgZ2VucGRfcG93ZXJfb2ZmX3dvcmtfZm4r
-MHgzNC8weDYwCj4gCj4gT24gdjcuNC1yYzcgd2l0aCB0aGUgY2hhbmdlLCBnZW5wZCByZXBvcnRl
-ZCBWTyBvbiBhZnRlciBib290IGFuZAo+IGFnYWluIGFmdGVyIDMwIHNlY29uZHMgaW4gYWxsIGZp
-dmUgcnVucy4gSSB0ZXN0ZWQgVVNCIGhvdHBsdWcgYXQKPiA0ODAgYW5kIDUwMDAgTWJpdC9zIGFu
-ZCByZWFkIDY0IE1pQiBmcm9tIHRoZSBTU0QgYmVmb3JlIGFuZCBhZnRlcgo+IHRoZSB3YXJtIHJl
-Ym9vdC4gT24gT3BlbldydCBJIGFsc28gdGVzdGVkIGJvb3QgYW5kIHN5c3VwZ3JhZGUgd2l0aAo+
-IGJvdGggZXh0NCBhbmQgU3F1YXNoRlMgaW1hZ2VzLgo+IAo+IFRoaXMgUkZDIGlzIGJhc2VkIG9u
-IGxpbnV4LXBtL25leHQgYXQgYzI3ZmJmNWEwMmMzLiBJIGJ1aWx0IHRoZQo+IGRyaXZlciBmb3Ig
-YXJtNjQgd2l0aCBXPTEgb24gdGhhdCB0cmVlIGFuZCBvbiB2Ny40LXJjNy4gVGhlIGRyaXZlcgo+
-IGVkaXRzIGFyZSBpZGVudGljYWwgYXBhcnQgZnJvbSBwYXRjaCBjb250ZXh0LiBJIGhhdmUgbm90
-IGJvb3RlZAo+IGxpbnV4LXBtL25leHQgb24gdGhlIGJvYXJkLgo+IAo+IEkgdXNlZCBPcGVuQUkg
-Q29kZXggdG8gaGVscCBhbmFseXplIHRoZSBVQVJUIHRyYWNlcywgZHJhZnQgdGhpcwo+IHdvcmth
-cm91bmQgYW5kIGNvbW1pdCBtZXNzYWdlLCBhbmQgY29tcGFyZSB0aGUgQS9CIHJlc3VsdHMuCj4g
-Cj4gQSBzaW1pbGFyIGlzc3VlIHdhcyByZXBvcnRlZCBvbiB0aGUgTmFub1BpIFplcm8yIFsxXS4K
-PiAKPiBbMV0gaHR0cHM6Ly9sa21sLml1LmVkdS9oeXBlcm1haWwvbGludXgva2VybmVsLzI2MDQu
-MC8wNzQzNC5odG1sCj4gCj4gVGhhbmtzLAo+IE5pa29sYXkKClBsZWFzZSB0cmltIGRvd24gTExN
-IHRleHRzLgoKVGhhbmtzIGZvciBsaW5raW5nIHRoZSBvdGhlciB0aHJlYWQsIGVzcGVjaWFsbHkg
-dGhlIHBhcnQgaW4gdGhlcmUKdGhhdCB0aGlzIGlzIHJlbGF0ZWQgdG8gdGhlIHF1YWxpdHkgb2Yg
-c2VydmljZSBibG9ja3MuCgpJbnN0ZWFkIG9mIGNoYW5naW5nIHRoZSBkcml2ZXIsIGNvdWxkIHlv
-dSBmaXJzdCBjaGVjayB3aGF0IGhhcHBlbnMKd2hlbiB5b3UgZHJvcCB0aGUgcG1fcW9zIGZyb20g
-dGhlIG5vZGUgZW50cnkgaW4gcmszNTI4LmR0c2kgYW5kIGlmCnRoYXQgYnJpbmdzIGJhY2sgdGhl
-IGRvbWFpbiBpbnRvIGEgd29ya2luZyBzdGF0ZSwgY2FuIHlvdSBjaGVjayBpZgphbnl0aGluZyBj
-aGFuZ2VzIHdoZW4geW91IGFkZCBiYWNrIGluZGl2aWR1YWwgcW9zIGJsb2NrcyBvbmUgYnkgb25l
-PwoKQWxzbyB3ZSBtaWdodCBqdXN0IG1pc3MgZW5hYmxpbmcgY2xvY2tzIGZvciB0aGUgZG9tYWlu
-LCB3aGVuIGFjY2Vzc2luZwp0aGUgcW9zIGJsb2NrcywgSSBndWVzcy4gSS5lLiByaWdodCBub3cg
-dGhlIGlkbGUtb25seSBibG9ja3MgZG8gbm90CmRlY2xhcmUgY2xvY2tzIHRoYXQgd291bGQgZ2V0
-IGVuYWJsZWQgb24gcG93ZXItZG9tYWluIG9wZXJhdGlvbnMuCgoKSSBob3BlIEknbGwgZmluZCBz
-b21lIHRpbWUgdG8gdGFrZSBhIGxvb2sgaW50byB3aGF0IGhhcHBlbnMgaGVyZS4KQnV0IEkgd291
-bGQgcmVhbGx5IGxpa2UgdG8gX25vdF8ganVzdCBhZGQgYmFuZGFpZHMgLSBsaWtlIHRoaXMgZG9l
-cy4KCgpUaGFua3MKSGVpa28KCgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBs
-aXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
-dGluZm8vbGludXgtcm9ja2NoaXAK
+Hi Sebastian,
+
+On Fri, Nov 27, 2026 at 01:33:05PM +0100, Sebastian Reichel wrote:
+> On the RK3576 Sige5 during shutdown the following trace appears on
+> kernels with multi-core support and lockdep enabled:
+> 
+> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
+> ...
+> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
+> ...
+> [  167.972228] Call trace:
+> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
+> [  167.972796]  disable_irq+0x44/0x60
+> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
+> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
+> [  167.973925]  __i2c_transfer+0x180/0x9d8
+> [  167.974269]  i2c_transfer+0xc4/0x180
+> [  167.974589]  regmap_i2c_read+0x64/0xc0
+> [  167.974924]  _regmap_raw_read+0x120/0x468
+> [  167.975283]  _regmap_bus_read+0x4c/0xa8
+> [  167.975626]  _regmap_read+0x6c/0x260
+> [  167.975945]  _regmap_update_bits+0x104/0x160
+> [  167.976325]  regmap_update_bits_base+0x5c/0x90
+> [  167.976720]  rk808_power_off+0x70/0x110
+> ...
+> 
+> Avoid waiting for a handler from another CPU to finish to fix the
+> problem. At shutdown time this won't happen as the other CPUs are
+> already stopped. Apart from that disable_irq_nosync() still prevents new
+> invocations of the handler, which is what avoids the spinlock recursion.
+> A handler already running on another CPU is serialized against the poll
+> loop via i2c->lock.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+pushed to i2c/i2c-fixes.
+
+Thanks,
+Andi
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
