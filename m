@@ -2,103 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC30606C33F
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 02:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A648606A32D
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 02:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tvkj+4xU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcFL/J71
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEABeuG/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UIaZqNDb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o7dNAZ6X804IrNsitS6nroqQAMDRRnnNjEg6zVZHgYc=; b=tvkj+4xU+s2WCGUdyUdg+C2Srf
-	LuT8GbStz+XC8v1OHWpUin7gqIGK3ESkyx/pdVgk/fJQRUX1GKAMT4qsnLK0cMCrlhs+TGxOwVLo0
-	v2YJjytiT0Xa0ukaq5fEYUVj5AXKUWaKwHc/8Y38Q1MWKPo3wvyqPGp04fwfBcd2IF392DpZJkyhL
-	ukLsIlEREt4m5Nshnx2u/XAvtDkOIUIBrNUbrNCm+rY7TXdXgNEGw0/WGJ1C7kqoffwA+aiJzf+Ka
-	mMI/OomFiTpWo9d5gfdxZxa5Rtu5r8YDTzfUgIiXSnLYx9On+p2hVxaVcUyO/Xz+tvOO+5HsM/7jG
-	QzreguEQ==;
+	bh=dyqREBfgEjXZMX9A84fxoygfWsUwV8aCQttsQpftzM4=; b=gEABeuG/sy3dO20N+Y87GYhw9a
+	c6v/SH7SKxghDQwK/98SS7CQ7yYUGFbKmlwMxPzC8u0KFvqGxSGiqIRx52NH07e2tVEGEkf7K7hGc
+	AEnzl/aZMs0kxIsgggi0KlNvuIPgaMxBi4YvyUEVKsnNWNpWaHslpNOFIpflJqO71EJTXpPvRlfyZ
+	/yDiVnQCOHOo3FPhAIwmBiVrZHYOy1HzVQR7Tisvfyr61KFCT9uYyfdP2gXnn7tweGMR69qvKz8iW
+	v3Iwj/hbVCuSX4/t0Ica1wEC39Swo6oKmAH3lc4Y7QSyFZ7tygun48owfgq5R5yMjYEoFiBNlunAD
+	lADwaZrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvdU-00000006137-1TQA;
-	Mon, 14 Dec 2026 02:17:56 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+	id 1xcw2w-000000063kZ-18Ds;
+	Mon, 14 Dec 2026 02:44:14 +0000
+Received: from mail-m15596.qiye.163.com ([101.71.155.96])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcvdI-000000060tZ-3Ubc
-	for linux-rockchip@lists.infradead.org;
-	Mon, 14 Dec 2026 02:17:46 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-86428dfb8a9so1611049a34.0
-        for <linux-rockchip@lists.infradead.org>; Sun, 13 Dec 2026 18:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214664; x=1797819464; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=YcFL/J71L3gOSTvCxdCjJj2uWrVf8bd7f9Iw//uuKD3oWPaVa7jI1SWfFUlIqVbphO
-         O0qlgRa3FyI0fDMsHmDvabY6jFKn9ew29OaQKkp1ONfNPHJDm/TwvsHzNCPo0RuHlIcX
-         oRtGZ5XnPEgrPZFm3iaZSsc7QCO4h/QX5D3T+9Wohj8VptJOloSdgZklTRPLih4KDm6E
-         yglKmEsuh+muEpsRga5FzpEwrwEPkDpyK6c53pxB3hqPPwU6UeEqmDpMlTzXt8tHyhX0
-         2CeiJKxScVk5IBW+7UvG48kLoqVJjZsmSVnMd2zzKir8SyG7HEoWEIM+YWuwpR0aplEp
-         PDjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214664; x=1797819464;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7wh1O87Q53nPXjgubz1lPAZOoqRS+nUPBxgZ3ioOR5Y=;
-        b=A9Na6a7hkrXgPYt0/ZqJguU9OVzzfP+mjadADNh5Nez2yr00dHFnE8t1rFLxFXMJBI
-         LDmLOeukbY3V+dr1Ilz0vGnwCpW9yUxzE5YXjMWNzJVPbMVLzLNmJb+D3a586l6YRWYO
-         TpFy4x6/TlBs85FaQGAkMSvstP32CWOVJafhJyH2Bdtp5EUdNRsMIAKrTQOo9i9fn5g6
-         P+64lLF41SnME7xaQPITf5ss6fvMgvjvxzC+4/V6qgCOA5EcGdBgAmGQ7uYWEmqN7hML
-         Pu9nXXT03ygaY+3sLzg1dPkutE0fci4GOdls6pw4bSum34Cmfuof9hLik35e4InwB9i6
-         wJkw==
-X-Forwarded-Encrypted: i=1; AL+hErFsie21bTsYThZzXVYZStcQUx6SaD1A1colTA6gW4cebTkBW1SvDNJuPLgHoYE8bdjczKJTtZnYxC8NaZwCnw==@lists.infradead.org
-X-Gm-Message-State: APuU4Z++Qn1Tf7d8WFtBFXCN6QHmySaPp3cstdXfZRZxb+etEmYwbAJo
-	ukRY3HnuZyA9fylMnRnQmePE2lX4vtqNA76049n0YBpUCwuOfcgnYzHj
-X-Gm-Gg: AZFdTZf95VC2seLTh9KbcRI2tspw/0LRwIRb+NkPa8XjI4zko9bnp8ZFw7/eM6DmlgD
-	HCAjotS0T6FrrI9S15VGVATp44hEBTxTwSt4GossMG6R+iOVarbKE6AKudYsrhhkYg/vVsEdbS5
-	ob3p6D22zQ69vpv83Npw6lG0nFZ6shyjJRxD2opuu6pWRxfJ7WrG+ypYtvygQjmsqJNr/WWNx7u
-	Tj8p6JfADGaoP4qmKa1dUCGJ7wStVS/ynqPEDLbk0eo1dVo1uNSSDBBZSsDmvaxZYCmNSbLWsUk
-	Fxu2BSEiNtsHkvP9XhWGOvDIae1V73hTW14SLLPIwPDDNE89rH4Evgh+MmREyATdgNWOx+jAsxI
-	vlkgjtAy6qLWiEdRrMISFrVtiawqnI4VPovfMFJqaw4BjfTrejx148erogkRWZFXiIVlhfrb/aL
-	rLvSHDfFFYntVvu4EMn1K81ZXjg9J+VmeXVg62rTUSSH2FPm8ciTv9l/c7uoKplfJFzwu8VA+IC
-	jXCgEXOZ4OjUx0fHFuQYE2oYIoY7aNb5DTSwaq86ChY0ifB71ipNT3UWyAdwgYNzCRKzUbfxecX
-	uYXyo/yQGqP65Ftnpx0VoG4MMcDAHUnjEsLEwTdtVBN18HZBvtFkbQ2PW1Np1FeqQF2JVltaTEo
-	Q+sooIG13tPL+nRW0qCH3faVWarADDnpEjPutIc25CosBhFMyE7FgWmh3Iu4lc00SOC+AQa53k9
-	E3JWwpnVp8C5otqK6lgKejqNIcGRZTHt5aaE1AF4PyBhuH53MqUSe4tr4f7mii3phgp3WUiEZqX
-	GI=
-X-Received: by 2002:a05:6820:2016:b0:71b:7deb:6531 with SMTP id 006d021491bc7-71c623939famr5296834eaf.22.1797214663706;
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca8c2sm3954068fac.9.2026.12.13.18.17.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:17:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 13 Dec 2026 19:17:12 -0700
-Subject: [PATCH v3 13/19] i2c: rk3x: Restore dividers only for a prepared
- clock increase
+	id 1xcw2s-000000063jK-3rhU;
+	Mon, 14 Dec 2026 02:44:13 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70c605282;
+	Mon, 14 Dec 2026 10:44:00 +0800 (GMT+08:00)
+Message-ID: <be9b3cd2-c3f9-4c43-abad-07188c92bdf2@rock-chips.com>
+Date: Mon, 14 Dec 2026 10:43:58 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261213-submit-clk-parent-abort-v1-v3-13-c1028917ac0d@gmail.com>
-References: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-In-Reply-To: <20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
- Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
- linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.17-dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 12/23] drm/bridge: synopsys: dw-dp: Support software
+ triggered OOB HPD
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
+X-HM-Tid: 0aa2726f840903a7kunmf8c1af15662a05
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSRpIVh9KGRhJQ0keTx5KSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=UIaZqNDb8j5HcXFn3BjpUA6G624ERWphuEpXguInJCqHuTS2f0gnmssW81EdWPu+ntwJD3jtpckLFDzx8yVBPmDDPJxy4zkKVeaRdR53g+NFBWSERjzMM+jyT0LfwzsiEgVqcJzVoAdwkc/+nbNDBG6ysJtpBcURBuFYOb1kiKY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=IFgZCf4ai5eVVROpfKsM/T9U1XuudftvGpS+S24O98Q=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_181744_920904_66AC1097 
-X-CRM114-Status: GOOD (  16.16  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261213_184411_489626_CA45BB19 
+X-CRM114-Status: GOOD (  20.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,102 +67,152 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Jonas Karlman <jonas@kwiboo.se>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a clock rate increase is vetoed before the controller programs
-its dividers, ABORT still enables the peripheral clock and rewrites
-the tuning and divider registers. An earlier notifier may have vetoed
-the change, or this driver may have rejected the proposed timings.
+Hi Sebastian,
 
-Record the change only after validating the timings and before
-programming the new dividers. Restore the old settings only for its
-matching ABORT. Keep an enclosing change's dividers in place across
-nested notifications.
+On 12/13/2026 2:25 AM, Sebastian Reichel wrote:
+> Add support for USB-C DP AltMode out-of-band hotplug handling. The
+> handling itself is implemented in the platform specific driver as the
+> registers to force HPD state are not part of the Designware DisplayPort
+> IP itself. Instead the platform integration might provide the necessary
+> functionality to mux the HPD signal.
+> 
+> After forcing the HPD level, wait for the controller to finish debouncing
+> and update its HPD state. Otherwise the connector probe, which happens
+> directly after the out-of-band notification, reads a stale HPD state.
+> 
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 52 +++++++++++++++++++++++++++++++++
+>  include/drm/bridge/dw_dp.h              |  3 ++
+>  2 files changed, 55 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> index 7d4bd9ef5d09..a8373782e338 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> @@ -1873,6 +1873,19 @@ static struct drm_bridge_state *dw_dp_bridge_atomic_duplicate_state(struct drm_b
+>  	return &state->base;
+>  }
+>  
+> +static bool dw_dp_is_routed_to_usb_c(struct drm_encoder *encoder)
+> +{
+> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =
+> +		drm_bridge_chain_get_last_bridge(encoder);
+> +	struct fwnode_handle *fwnode;
+> +
+> +	if (!last_bridge)
+> +		return false;
+> +
+> +	fwnode = of_fwnode_handle(last_bridge->of_node);
+> +	return fwnode_device_is_compatible(fwnode, "usb-c-connector");
+> +}
+> +
+>  static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+>  			       struct drm_encoder *encoder,
+>  			       enum drm_bridge_attach_flags flags)
+> @@ -1902,6 +1915,13 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+>  		goto err_disable;
+>  	}
+>  
+> +	if (dw_dp_is_routed_to_usb_c(encoder)) {
+> +		dev_dbg(dev, "USB-C mode\n");
+> +
+> +		if (dp->plat_data.hpd_sw_sel)
+> +			dp->plat_data.hpd_sw_sel(dp->plat_data.data, 1);
+> +	}
+> +
+>  	return 0;
+>  
+>  err_disable:
+> @@ -1921,6 +1941,33 @@ static void dw_dp_bridge_detach(struct drm_bridge *bridge)
+>  	disable_irq(dp->irq);
+>  }
+>  
+> +static void dw_dp_bridge_oob_notify(struct drm_bridge *bridge,
+> +				    struct drm_connector *connector,
+> +				    enum drm_connector_status status)
+> +{
+> +	bool hpd_high = status != connector_status_disconnected;
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +	u32 value;
+> +	int ret;
+> +
+> +	if (!dp->plat_data.hpd_sw_cfg) {
+> +		dev_err_once(dp->dev, "Missing platform handler for OOB HPD handling\n");
+> +		return;
+> +	}
+> +
+> +	dev_dbg(dp->dev, "Force HPD connected=%s\n", str_yes_no(hpd_high));
+> +	dp->plat_data.hpd_sw_cfg(dp->plat_data.data, hpd_high);
+> +
+> +	/* Wait for controller HPD debounce */
+> +	ret = regmap_read_poll_timeout(dp->regmap, DW_DP_HPD_STATUS, value,
+> +				       (FIELD_GET(HPD_STATE, value) ==
+> +					DW_DP_HPD_STATE_PLUG) == hpd_high,
+> +				       1000, 200000);
+> +	if (ret)
+> +		dev_warn(dp->dev, "timeout waiting for HPD %s\n",
+> +			 hpd_high ? "plug" : "unplug");
+> +}
+> +
+>  static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+>  	.attach = dw_dp_bridge_attach,
+>  	.detach = dw_dp_bridge_detach,
+> @@ -1935,6 +1982,7 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+>  	.atomic_disable = dw_dp_bridge_atomic_disable,
+>  	.detect = dw_dp_bridge_detect,
+>  	.edid_read = dw_dp_bridge_edid_read,
+> +	.oob_notify = dw_dp_bridge_oob_notify,
+>  };
+>  
+>  static int dw_dp_link_retrain(struct dw_dp *dp)
+> @@ -2097,6 +2145,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+>  
+>  	dp->dev = dev;
+>  	dp->pixel_mode = plat_data->pixel_mode;
+> +
+> +	dp->plat_data.hpd_sw_sel = plat_data->hpd_sw_sel;
+> +	dp->plat_data.hpd_sw_cfg = plat_data->hpd_sw_cfg;
+> +	dp->plat_data.data = plat_data->data;
+>  	dp->plat_data.max_link_rate = plat_data->max_link_rate;
+>  
+>  	INIT_WORK(&dp->hpd_work, dw_dp_hpd_work);
+> diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
+> index 20391ce8561a..07ef7346a90d 100644
+> --- a/include/drm/bridge/dw_dp.h
+> +++ b/include/drm/bridge/dw_dp.h
+> @@ -21,6 +21,9 @@ enum {
+>  struct dw_dp_plat_data {
+>  	u32 max_link_rate;
+>  	u8 pixel_mode;
+> +	void *data;
+> +	void (*hpd_sw_sel)(void *data, bool hpd);
+> +	void (*hpd_sw_cfg)(void *data, bool hpd);
+>  };
 
-Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Doug Anderson <dianders@chromium.org>
-Cc: Max Schwarz <max.schwarz@online.de>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/i2c/busses/i2c-rk3x.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Maybe it would be better to add some comments for these callback?
 
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 9ec3beced9f9..7adeba691168 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -179,6 +179,7 @@ struct rk3x_i2c_soc_data {
-  * @clk: function clk for rk3399 or function & Bus clks for others
-  * @pclk: Bus clk for rk3399
-  * @clk_rate_nb: i2c clk rate change notify
-+ * @clk_guard: clock change that installed temporary dividers
-  * @irq: irq number
-  * @t: I2C known timing information
-  * @lock: spinlock for the i2c bus
-@@ -202,6 +203,7 @@ struct rk3x_i2c {
- 	struct clk *clk;
- 	struct clk *pclk;
- 	struct notifier_block clk_rate_nb;
-+	struct clk_notifier_guard clk_guard;
- 	int irq;
- 
- 	/* Settings */
-@@ -932,6 +934,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 
- 	switch (event) {
- 	case PRE_RATE_CHANGE:
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_STOP;
-+
- 		/*
- 		 * Try the calculation (but don't store the result) ahead of
- 		 * time to see if we need to block the clock change.  Timings
-@@ -942,18 +947,24 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 			return NOTIFY_STOP;
- 
- 		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (ndata->new_rate > ndata->old_rate) {
-+			if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
-+				return NOTIFY_STOP;
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
-+		}
- 
- 		return NOTIFY_OK;
- 	case POST_RATE_CHANGE:
-+		clk_notifier_complete(&i2c->clk_guard, ndata);
-+		if (clk_notifier_is_prepared(&i2c->clk_guard, ndata))
-+			return NOTIFY_OK;
-+
- 		/* scale down */
- 		if (ndata->new_rate < ndata->old_rate)
- 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		/* scale up */
--		if (ndata->new_rate > ndata->old_rate)
-+		if (clk_notifier_complete(&i2c->clk_guard, ndata))
- 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
- 		return NOTIFY_OK;
- 	default:
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+
+>  
+>  int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder);
+> 
 
 -- 
-2.53.0
+Best, 
+Chaoyi
 
 
 _______________________________________________
