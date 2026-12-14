@@ -2,81 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E0C606A31D
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 16:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40210606A33F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 16:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=US+5s3kR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZgmG3Xx4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A8S58xKT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0veJsD+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gmJTL2Z0qBiF7BUgQ+d2kFbu4n5UCUZarjj7N4lIMo0=; b=US+5s3kRLE9zfmvTIwD2CeMy3q
-	NO5Z5g9ygYBZ/4xarnhOCJKXm4elLz8NHcnXGfjHh3s/ZbM/WiWDL4DASmU/jfpi85IQzVPBu6rnp
-	wO9qQsud/uoO84yvsGR4RSZSRlrJBQhVWmOLTWCGhyWHAo7LH6hH7y2e/PlFf1/l2rcs4KpV6N7VO
-	7p/gZgF5noECac+YlQSwbMHof1sZhZDIYw/jFCKODImH8bNQBGX8xUeEz6SDHnAutn2ofoRlRfEJw
-	P+Lb6rVLCYpAZbQja/O9RdLyY/pTfSrosncDhBZLG/iACDrY85SjtpEGyRk0f1F7+ir9t1guZSWFt
-	BmhKWaYA==;
+	bh=HO0kA+uQ9oAc4ghLXRsXHzjBSVi4i5F+m6NSCMPvUqI=; b=A8S58xKT5c4kSYszejCDdxLlw7
+	A4OqEWJV8IFgpXSSCYn/vvSoB18SnZ8vkids3e1mAQaP3n18O60wVrZIobtu2Xf5u23R84/sm9gak
+	naKBQi23G00/cOkCUIaYl0lTkpX8NYgEpoQk52WeHG3FjYO569TIWO/K/zD6x8XjCxdRcHqoQZztz
+	I8oWHHWqofh20vLTrAcEatk1qYWnFe0EBbhn77+3blwJ6Wsm7Aunc/5NBStSN+1mq0Ulln/RMzXZ9
+	WDjelME0V3S0NdYFIviI5FCIngUH+/JKrvHvJvjtlzOgOt7j7maucx2AjaNVeAOHh43Z8ZgC5EpkS
+	ovdolfdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8Xy-000000088EL-1QYc;
-	Mon, 14 Dec 2026 16:05:06 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xd9EW-00000008Ggz-0CK7;
+	Mon, 14 Dec 2026 16:49:04 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8Xu-000000088D0-0I98
+	id 1xd9EU-00000008Ggr-08YX
 	for linux-rockchip@lists.infradead.org;
-	Mon, 14 Dec 2026 16:05:04 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id CCA5FC0A2BA;
-	Mon, 14 Dec 2026 16:05:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7020760223;
-	Mon, 14 Dec 2026 16:04:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E2887103C1B8B;
-	Mon, 14 Dec 2026 17:04:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797264291; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=CB9GMhKPHVETMnVGYA/Y+IRPc/EJPHTl09EaOQ5OML0=;
-	b=ZgmG3Xx4HLNkNLNYEXB6LqHRIjXjunEJ6/ldp2oB4Fnsqg8VN33zmM/qH9n33zdpT1hbl5
-	/qRFJzUMqh+N5qB+i4A3/KmP+typyKAZxLg9nZ/a+7oAZrVamnlfq/ZTtKgYMsYzbsVcx4
-	CMQtVJN66GeNyBkIMIRr2vAHav4bo/IKBZVySMw1Sc10Ui2IksAg0GmDYflnLDvPjOlaEw
-	bnVo5kZsToJofOHVY+ouQgwI6Ho2eWSudhx/H7bdDsq0XypwpnU4Fu1kp7Fx4gyBh2UYiT
-	qRQFTBP/SH5zwN3smV2rJOs7jgGrujcVdXEcI+kcpsjaaINOMgbPGXFcCv55SQ==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Heiko Stuebner <heiko@sntech.de>, Damon Ding <damon.ding@rock-chips.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sandy Huang <hjc@rock-chips.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Andy Yan <andyshrk@163.com>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>
-In-Reply-To: <20261130094346.1776736-1-damon.ding@rock-chips.com>
-References: <20261130094346.1776736-1-damon.ding@rock-chips.com>
-Subject: Re: [PATCH v1] drm/bridge: analogix_dp: Drop the redundant
- plat_data NULL checks
-Message-Id: <179726427760.265303.6101639863784816913.b4-ty@b4>
-Date: Mon, 14 Dec 2026 17:04:37 +0100
+	Mon, 14 Dec 2026 16:49:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8398E440BF;
+	Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353D61F00936;
+	Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266941;
+	bh=DNppjrHMAx+fOXQn1nh65vVQjMpn2xg9fTvGQH/Bryk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Y0veJsD+4ar9/SIult9+wyXaUyEUD13Mj1ACQE5esrj5dJvz7tfdQlGLEw/uIdm2M
+	 7RTTDyhCrhExwabUH1xAFj7bkPVPtxbwgSwv537wt3rAFBgLxml1QPFgKb+KK9hGVv
+	 Rlthi7czhTIHUDN8WCiL2PowFEK/bBF3xt0BnI3cmKe+eG4ce6Hz+IO/DKyPFK4MRb
+	 ejLGI3PbMMlodAqSYO1Jmd2FHz8PmpVK/OpTlFyg9dtZzm1+1aMX13qKGk+4HAxcMC
+	 xCjyzkYTrWWA7GMb2msD/FWNr0P7x1o9YzTE5d8iLvkZ/51RSoYRmEcKLKZe7pXXcE
+	 x1sU26ls94B8w==
+Date: Mon, 14 Dec 2026 10:49:00 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ja Mozart <zhangtao.ma@rock-chips.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dwc: Fix uninitialized pre_pos in
+ dw_pcie_remove_ext_capability()
+Message-ID: <20261214164900.GA2461217@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_080502_263528_52717F87 
-X-CRM114-Status: UNSURE (   5.82  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,31 +73,64 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Dec 14, 2026 at 10:52:12AM +0800, Ja Mozart wrote:
+> PCI_FIND_NEXT_EXT_CAP() stores the preceding capability position through a
+> u16 pointer:
+> 
+> 	*(u16 *)prev_ptr = __prev_pos;
+> 
+> but dw_pcie_remove_ext_capability() declares pre_pos as int.  Only the low
+> 16 bits get initialized, the upper 16 bits keep whatever was on the stack,
+> and that garbage is later used as a DBI register offset:
+> 
+> 	pre_header = dw_pcie_readl_dbi(pci, pre_pos);
+> 
+> which can read from an unmapped address and crash:
+> 
+>   Unable to handle kernel paging request at virtual address ffff80009bd10148
+>   ...
+>   dw_pcie_read
+>   dw_pcie_remove_ext_capability
+>   rockchip_pcie_ep_init
+>   dw_pcie_ep_init_registers
+> 
+> Declare pre_pos (and cap_pos) as u16 so the whole variable is initialized
+> by the macro, as already done in dw_pcie_remove_capability() for the
+> standard capability path.
+> 
+> Fixes: 0183562f1e82 ("PCI: dwc: Add new APIs to remove standard and extended Capability")
+> Signed-off-by: Ja Mozart <zhangtao.ma@rock-chips.com>
 
-On Mon, 30 Nov 2026 17:43:46 +0800, Damon Ding wrote:
-> The &analogix_dp_device.plat_data is always set by analogix_dp_probe(),
-> which rejects a NULL pointer, and both platform drivers pass a pointer
-> to an embedded struct member. The checks are therefore redundant.
+Applied to pci/for-linus for v7.4, thank you!
 
-Applied, thanks!
-
-[1/1] drm/bridge: analogix_dp: Drop the redundant plat_data NULL checks
-      commit: 4838cc2c41b5490b9c4e53fadba28fd946097495
-
-Best regards,
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+> ---
+>  drivers/pci/controller/dwc/pcie-designware.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+> index 44f8125b9251..6099e29cadc0 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware.c
+> @@ -265,7 +265,8 @@ EXPORT_SYMBOL_GPL(dw_pcie_remove_capability);
+>  
+>  void dw_pcie_remove_ext_capability(struct dw_pcie *pci, u8 cap)
+>  {
+> -	int cap_pos, next_pos, pre_pos;
+> +	u16 cap_pos, pre_pos;
+> +	int next_pos;
+>  	u32 pre_header, header;
+>  
+>  	cap_pos = PCI_FIND_NEXT_EXT_CAP(dw_pcie_read_cfg, 0, cap, &pre_pos, pci);
+> -- 
+> 2.34.1
+> 
 
 _______________________________________________
 Linux-rockchip mailing list
