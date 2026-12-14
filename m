@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BCB606A32C
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 07:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E7D606A327
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 07:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ff0Jd1Z7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qucG+g7s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CG1R76La;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=J72wcS3n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:CC:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Tc9Z7mLtKr+p716wViDmOhiE3TviNH/Q+tDsMpMs7LU=; b=Ff0Jd1Z7M53IktI+mtY8vdVBVe
-	w4B1LA3GeoFgcw8d540ZvJov9nfwlJ7SbCYMg3hnOBhSHuq+NX9nL0qxReHVw6pUtp+LCAYhxl/G2
-	HEOTtfiAmpGKJ4mEppsMFVRdwDNGKj4RUhFdfhFQifZuqKIYNDPJIKYWidUxU49wSqe+nFW5qyiVV
-	flHuCXyRXvnSm/o54KVFnwoNOEZZngqawZM2+HowTu/nWDDh1zSXO765R350o5Tpq5/klrTRgmu0P
-	F5LKe4uyff/r6WoWV5B8Wcdo3uQAklix9Tk1IoVCEgKqid3EN82hoSdHetKPEoNtM5YTsNoKEJjgr
-	rwSTiHkg==;
+	bh=8JW+2+1aDq++bYX8p0ToMgz+t9L7TXobgbPxf3I1t6Q=; b=CG1R76LaGzjpNNnXzJXEXDjapJ
+	odu7iSdXiyvuJm32lBcfatRH1GihiAxfZ5G+2KkHzarrs5yX6f0NPd3TVwqpRsXqyhIC4gAT5IoNF
+	bZ5hB6CpC0aoMD3vL6zxqXYIUfGeFPGEbEesSzPh4DkBLPaXAVfCJI8UblEW1b86lrkW89TyalX3L
+	R0yAfB+DHVrincabhFkaRhJUCwppqbkK5b6TjwocDwOIib/NbTbbZp/p0VAvdNLWrcyrg1qk6hZIZ
+	ztX9/EDPun6WWi7PQUGWFq5+4KysQd/RfujfLdR84WY45bH0DgWdm8wx5XxAdGztTR3hJsgVfo4R/
+	vhe/lhdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0sY-00000006ZtN-1myW;
-	Mon, 14 Dec 2026 07:53:50 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xd0tC-00000006aA0-40s8;
+	Mon, 14 Dec 2026 07:54:30 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0sV-00000006Zro-0tkm;
-	Mon, 14 Dec 2026 07:53:48 +0000
-X-UUID: 796a9cf6f79311f1a36277631523a8d6-20261214
+	id 1xd0sy-00000006a52-3qEp;
+	Mon, 14 Dec 2026 07:54:18 +0000
+X-UUID: 8d919b12f79311f1a170bf5142e12a73-20261214
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=zzw94Rsf3XspCngBi6GcqkqTs0m9OsUtw0w3DjYZ7Os=;
-	b=qucG+g7sETJRPht77lAB4/PzGHodWdH/zFksj3oNJ0+CGEyzYCpkpOkLfdjDhr+04k9rw11ODwJiVGjl4OOAjiohOL3BcbEdsm2U5744/Y9Np2DhCGGsqJHOgjMM8X6t8tUWcgxpG1cFzN8pjKE/DgDtmmy+GEijALagXmxx0B4=;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=Qu6uj+oJ6tOS8A62cxv/lrXoYOx1TPOD1nhWjIKbXn8=;
+	b=J72wcS3nrtRKL/TsT3bamt1nSfmPIz11Qwn7Xj460Fc8yCoc5nq84dB0L3aT76aMyQFXZJuTC88w8ayxfkwcR9iDC8iyyycCBsdcO9PVXhV/i7abw972COGiYTNJ2HEGUlNbSPSyR79U6gNBhr5NfwgZp5wEtVFKe/3+qGbmJY0=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:63337ecd-16a6-45ef-8779-7487800afac1,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:f2e4be9c-ed14-4e1e-9868-1832e60eb46f,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:eaebc765-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-META: VersionHash:d36851b,CLOUDID:0beec765-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|160|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil
+	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
+	0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 796a9cf6f79311f1a36277631523a8d6-20261214
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+X-UUID: 8d919b12f79311f1a170bf5142e12a73-20261214
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
 	(envelope-from <peter.wang@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 254648285; Mon, 14 Dec 2026 00:53:39 -0700
+	with ESMTP id 2008570015; Mon, 14 Dec 2026 00:54:13 -0700
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 15:53:36 +0800
+ 15.2.2562.56; Mon, 14 Dec 2026 15:54:10 +0800
 Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
  (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 15:53:36 +0800
-Message-ID: <1897ff48cbbf0c73ca079076b4eb757c7b1e4fc8.camel@mediatek.com>
-Subject: Re: [PATCH v13 04/15] ufs: unipro: Add TX/RX FSM state attributes
+ Transport; Mon, 14 Dec 2026 15:54:10 +0800
+Message-ID: <f5d0a69c3487115851745eebce892dd7912e96b4.camel@mediatek.com>
+Subject: Re: [PATCH v13 07/15] ufs: dwc: Export common clock divider and
+ link status helpers
 From: Peter Wang <peter.wang@mediatek.com>
 To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
 	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
@@ -83,17 +85,18 @@ CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
 	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
 	"Frank Li" <Frank.Li@nxp.com>
-Date: Mon, 14 Dec 2026 15:53:36 +0800
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-4-9c196a0a00a8@oss.nxp.com>
+Date: Mon, 14 Dec 2026 15:54:10 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
 References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
-	 <20261211-b4-ufs-s32n7-v13-4-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-7-9c196a0a00a8@oss.nxp.com>
 User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_235347_263203_B15AB80C 
-X-CRM114-Status: GOOD (  10.09  )
+X-CRM114-CacheID: sfid-20261213_235417_141956_BFDA6DE0 
+X-CRM114-Status: UNSURE (   7.81  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,24 +118,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
-> Add TX_FSM_STATE and RX_FSM_STATE to include/ufs/unipro.h, as these
-> are
-> UniPro M-PHY attribute definitions rather than host controller
-> specific
-> ones.
+> Make ufshcd_dwc_program_clk_div() and ufshcd_dwc_link_is_up()
+> available to
+> DWC-based platform glue drivers. These helpers are needed by platform
+> drivers that must program the controller HCLK divider and verify link
+> state
+> during their vendor-specific initialization flows.
 > 
-> Remove the duplicated local definitions from the HiSilicon, Qualcomm
-> and
-> DesignWare UFS headers, and update the HiSilicon, Qualcomm and AMD
-> Versal2
-> users accordingly.
-> 
-> This also prepares for using these definitions in a subsequent
-> commit.
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > ---
 
 Reviewed-by: Peter Wang <peter.wang@mediatek.com>
