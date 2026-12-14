@@ -2,116 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30904606A339
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 21:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECEF606A31D
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 22:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LkHoZoK2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6poZDzl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OHSwKEg0;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FmFpI4tJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZJpzB6/xCN5Vy/FbC9RC24OT6hZO/j2x0JKgByzxdQY=; b=LkHoZoK28Fb0+BtZ+556t0Z9US
-	VMWwpXJyRQxfTvWK3uyi3ZT9aBrKD3s2ZfQmBUxuA4IHeDLK+DJY+k7ybObr7jSyYWKt5jB/9y3Ip
-	FD8XiYafmQYK+g3ga037XT1ivSkA2uJCNRG02gylf9DP1BXT04JRGEQzetL2iqn3Mde1vUgOlWHhk
-	POdwk+328TMOB7Y87kD0gr9cOQYVsN31mip+B3l046ibKW+Hpy/Urerrn3TGBg9wUxN1F8pxvqJ0A
-	KHl6QFuiF7MNbQYM69EzKVM8TQ9IhIwed4MoUS/N8GlZU0wsUuQYB2ZqfTXXrSto9XslOPwgPSUl8
-	GvfyCBzw==;
+	bh=3DKLgMAPvJSQ01JNS8Gk2Bzar2FMreQp4rVg7BJypJs=; b=OHSwKEg0ctNh9HX3GtqgTB7d5u
+	hcKcJoswZISBzXWh3jUAL6V4Wa27nq814g8Q+7oGb9NEJgXGMoAAtMsCL9lJWIS23AqzZBdabkuM/
+	emgpfOzCrU8bz8Flrhd+aFinFrCz0DLdtJrdhH2qfWRGsgIlCNkwe/eteFwoY1qi5zv/8citp2oIm
+	246S+TQHkpDSc6e0nOEBqg4vbxsuR6AbAXLWyBOGSpHX/EPZ8u3qSZNXceVFujZ8RNAedpTNbzmjp
+	QuLvKLbgqu7fWn7CdN7HaAqgdl0SlNquVqfzuVifRvH+XU+LvHa15v+6qbPkSfUVvxvKmqII8q4Lx
+	xXtPq+Iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDGC-00000008wQZ-3Eek;
-	Mon, 14 Dec 2026 21:07:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdENZ-00000009204-1lms;
+	Mon, 14 Dec 2026 22:18:45 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDG5-00000008wJO-2qQC;
-	Mon, 14 Dec 2026 21:06:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6BC8A40260;
-	Mon, 14 Dec 2026 21:06:57 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282417;
-	b=1ZSx53XnZOb+qa3IEQFyUgEIqDiJO6Ae106CZVds2dkPxs9a/zAeINkdbPdNlUxe915Q
-	 kNx+34XgoTyFtPGBDRnnPpDm/U1GlJ8jVSH7RuqZR4dWbP5jgyNq3f5hAFEM/lfdGq2dw
-	 YuosEFSnAueO5MLUn9sMwwKgrvoUOOoBAnAz7IPp9CjFpGpt4bnOcu9YgKJmA4jVFBXoz
-	 WU8lWkQfwsDOiZljFqslUuQS7dvPST5KVMCiw8YZ7ygyZUAHpBCYYSJHIr1eCEGJwAHeV
-	 UH177QndoLViyoUnOpEplz05gXArG3lJKddga/D70avINo5pC0YVs9Xi9aBc7AnNlvQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282417;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PmjFQ0Gsc7fwzrM+3fx/Xs/wiHQmsigSC0glU0D9qE0=;
-	b=lbHMO2YezgH9Y1aWR5sa6omv3+5qJuWnNSjPjUjq17YiMsqhDY36ScPhnsZMr9+34qsf
-	 eX3VEoTNessvr4Dk0K5vTJsfIcuGlGHK010XueBF4N6aKSPcc8QpjTBmchFIdDyg7L2Lt
-	 TYHWBVFuw7shrP6VNad1BuPvndiHBWZUhHmOX3l0kAr3yKD2rqfA9Punzb+1E07y/3oTl
-	 CtZHdub82Rd86Ardf8lCLFNlzUcGkJNokUt8L3h/FfzF8MWId3wRxyLRIMCAu420601hG
-	 bIvcqlg0UTA/i4wkObhGjxzZjhgozcp9IwE79OnuqSJsnMxQVlg8jWmvevmHQHaKzJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F2B7B1F00936;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282417;
-	bh=PmjFQ0Gsc7fwzrM+3fx/Xs/wiHQmsigSC0glU0D9qE0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z6poZDzlmRxi2PMsh3I5CHPlrneLDh8rJiX4AnxY3qrCi8el8TKzf9lWnKjKQaj/j
-	 u6WxyQ9oQTvUXKnM8U+5c/VZmNWEtK/Vm/sx+YK3eAjbuUbpwWXyBudp9O35TrwmYA
-	 TcIiyL0gejJyUEcrKpFjUqRVZnxHOMiVXVjIb7MG5FB3v9ifdMQhM7Mlv+XQZOplwe
-	 jwE9bLORQ2t6MPQwRnKxgbu5tJdZmsX+gQgiR9NQZGWh91NnUVfWFKxbg4xiBbXCea
-	 EJwK4rlCX+bmcQLgkaShs+xBLEe+XnHCRs49GW84yEllFv60VVx63atqeagvF7yNwc
-	 t5kicn1Td4MNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7209953D3C;
-	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 14 Dec 2026 21:06:51 +0000
-Subject: [PATCH net-next v12 5/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
+	id 1xdENV-000000091zX-3I92;
+	Mon, 14 Dec 2026 22:18:43 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=SJHjIZmDCWqJLRUTzf2IsYQdErXn3k7KNfoCYqG6gbM=; b=FmFpI4tJAxRCisjOAWsSbcXE6P
+	J62b5/DI4Tbfz2vvX197ti3+B/QOOwoBdtVEb5DQrOpv7K6UjwYJQx7ehj5sPDCbs+gR48vEUoVKz
+	GuAYDdgd3FbrLXUYktqOcgCEd9z5ub1+/jWiy/aQR9gPvo7MHcJoc8LANjTuGvdCkXkDlg2N15Ak2
+	6B86mqNG25J+iAAzil8AYGxXxMMSxAQfqmx280/Q6O4IImWZ96lXj4LQ4h0xtumRfeMe7f6eu3fHy
+	eQU0PGwSiKXlcfbKh3rgMGBg7Z157atrGfGUZMiCiUqO6Nj8muMdEbEYDUST0d8l/zquuwprpX8JX
+	h7Amw9Tw==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Ulf Hansson <ulfh@kernel.org>, Nikolay Vostrikov <anergo@gmail.com>,
+ Finley Xiao <finley.xiao@rock-chips.com>
+Cc: Jonas Karlman <jonas@kwiboo.se>, linux-pm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>
+Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
+Date: Mon, 14 Dec 2026 23:18:26 +0100
+Message-ID: <rLlFCASIQq-NxJPUcGQkCg@sntech.de>
+In-Reply-To: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
+References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-5-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10127; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=wDrZ37gRlc9YVHQBQjILXwd3aeFE0QT5VyO2ha2bI5E=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUTlsUy/PjlhjddbS0DnXjO9L2fcZTQW3LB+yFHEf+
- 99dw2LXUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACby+C0jw9lfpUU+8lLcO2fc
- epDTJD/ntuzq77P/LndROeaRHRS3qp/hv/N61kD9TvXnS2ov6vKZ1ExymLF2+65iL7FTUmvWXlV
- uYQIA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_141841_924807_3C5BF18B 
+X-CRM114-Status: GOOD (  37.70  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,273 +63,110 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
-
-mdio_bus_phy_suspend() and mdio_bus_phy_resume() return early when the
-MAC driver manages PHY PM, so the interrupts of these PHYs are not
-postponed. Their handler then reads the MDIO bus while the MAC has it
-powered down. On Helios64 (dwmac-rk, RTL8211F) this hangs the board on
-suspend and on resume.
-
-Postpone them from the prepare callback, which runs before any MAC
-suspends, also where a device link makes the MAC suspend first, as on
-ODROID-HC4 (mdio-mux-meson-g12a). Replay the postponed interrupt in the
-complete callback, after the MAC has resumed. While it postpones,
-phy_interrupt() reports no wakeup for such a PHY: it cannot tell
-Wake-on-LAN from a link change that the MAC causes. From its first
-interrupt in that window until the complete callback, a shared line
-delivers no interrupts to its other users; a level-triggered one is
-delayed, not lost. Doing this in phylink_suspend() would miss macb,
-which sets mac_managed_pm but suspends with phylink_stop().
-
-suspend_device_irqs() leaves a disabled wake line disabled unless the
-irqchip sets IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND, and the PHY could not
-wake the system. For any PHY, the noirq suspend callback enables the
-line a postponed interrupt disabled if it is armed for wakeup. A
-level-triggered line still asserted then wakes the system, whatever the
-PHY latched. An edge-triggered line does not: the postponed interrupt
-consumed the edge, and a PHY that holds the pin asserted until its
-status is read gives no new one, so Wake-on-LAN can be lost for that
-sleep cycle.
-
-Found by the hang on Helios64. Tested on Helios64 and ODROID-HC4 with
-s2idle and hibernation, with and without Wake-on-LAN.
-
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/net/phy/phy.c        | 16 +++++++---
- drivers/net/phy/phy_device.c | 76 ++++++++++++++++++++++++++++++++++++++++++--
- include/linux/phy.h          | 19 +++++++----
- 3 files changed, 98 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 48c3dc87291f..bf2a5795bf33 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1421,12 +1421,16 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 	irqreturn_t ret;
- 
- 	/* Wakeup interrupts may occur during a system sleep transition.
--	 * Postpone handling until the PHY has resumed.
-+	 * Postpone handling until the PHY has resumed, or with MAC-managed
-+	 * PM until the complete callback.
- 	 */
- 	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
- 		struct net_device *netdev = phydev->attached_dev;
- 
--		if (netdev) {
-+		/* With MAC-managed PM, a postponed interrupt cannot tell
-+		 * Wake-on-LAN from a link change the MAC causes.
-+		 */
-+		if (netdev && !phydev->mac_managed_pm) {
- 			struct device *parent = netdev->dev.parent;
- 
- 			if (netdev->ethtool->wol_enabled)
-@@ -1493,8 +1497,10 @@ void phy_request_interrupt(struct phy_device *phydev)
- 
- 	/* A line without users restarts at depth 0, so our disable is gone */
- 	mutex_lock(&phydev->irq_pm_lock);
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 
- 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
- 				   IRQF_ONESHOT | IRQF_SHARED,
-@@ -1532,8 +1538,10 @@ void phy_free_interrupt(struct phy_device *phydev)
- 	/* free_irq() shuts down a line left without users and the next request
- 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
- 	 */
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- EXPORT_SYMBOL(phy_free_interrupt);
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 9c716bca306c..60b8fbb22f6b 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -18,6 +18,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mdio.h>
-@@ -334,7 +335,8 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
- 
- /* Wakeup interrupts may occur during the system sleep transition when
-  * the PHY is inaccessible. Set flag to postpone handling until the PHY
-- * has resumed. Wait for concurrent interrupt handler to complete.
-+ * has resumed, or with MAC-managed PM until the complete callback. Wait
-+ * for concurrent interrupt handler to complete.
-  */
- static void mdio_bus_phy_suspend_irq(struct phy_device *phydev)
- {
-@@ -372,6 +374,34 @@ static void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- 
-+static int mdio_bus_phy_prepare(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The MAC can suspend the PHY or power the MDIO bus down before our
-+	 * suspend callback runs, so we postpone interrupts from here on.
-+	 */
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_suspend_irq(phydev);
-+		phydev->irq_prepared = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static void mdio_bus_phy_complete(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* With a device link the MAC resumes after the PHY, so we rerun the
-+	 * postponed interrupt only once all devices have resumed.
-+	 */
-+	if (phydev->irq_prepared) {
-+		phydev->irq_prepared = false;
-+		mdio_bus_phy_resume_irq(phydev);
-+	}
-+}
-+
- static int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
-@@ -446,8 +476,48 @@ static int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
--			 mdio_bus_phy_resume);
-+static int mdio_bus_phy_suspend_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+	struct irq_data *d;
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	/* We enable the line a postponed interrupt disabled if the irq core
-+	 * armed it for wakeup, so that it can wake the system.
-+	 */
-+	if (phydev->irq_rerun) {
-+		d = irq_get_irq_data(phydev->irq_rerun_line);
-+		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-+			enable_irq(phydev->irq_rerun_line);
-+			phydev->irq_wake_enabled = true;
-+		}
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static int mdio_bus_phy_resume_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phydev->irq_wake_enabled) {
-+		phydev->irq_wake_enabled = false;
-+		disable_irq_nosync(phydev->irq_rerun_line);
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mdio_bus_phy_pm_ops = {
-+	.prepare = pm_sleep_ptr(mdio_bus_phy_prepare),
-+	.complete = pm_sleep_ptr(mdio_bus_phy_complete),
-+	SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend, mdio_bus_phy_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend_noirq,
-+				  mdio_bus_phy_resume_noirq)
-+};
- 
- /**
-  * genphy_match_phy_device - match a PHY device with a PHY driver
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index ade07860644b..ebac1918992f 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -650,11 +650,16 @@ struct phy_oatc14_sqi_capability {
-  * @mdix_ctrl: User setting of crossover
-  * @pma_extable: Cached value of PMA/PMD Extended Abilities Register
-  * @interrupts: Flag interrupts have been enabled
-- * @irq_suspended: Flag indicating PHY is suspended and therefore interrupt
-- *                 handling shall be postponed until PHY has resumed
-+ * @irq_suspended: Flag indicating a system sleep transition, so interrupt
-+ *                 handling shall be postponed until the PHY has resumed,
-+ *                 with MAC-managed PM until the complete callback
-  * @irq_rerun: Set by the postponed interrupt that disabled the line
-  * @irq_rerun_line: The line the postponed interrupt disabled
-  * @irq_requested: Set while the PHY has its interrupt requested
-+ * @irq_wake_enabled: Set while we keep @irq_rerun_line enabled across the
-+ *                    noirq phase, so that it can wake the system
-+ * @irq_prepared: Set for a PHY with MAC-managed PM from the prepare callback
-+ *                until the complete callback
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-  * @interface: enum phy_interface_t value
-@@ -678,9 +683,9 @@ struct phy_oatc14_sqi_capability {
-  * @max_n_ports: Max number of ports this PHY can expose
-  * @lock:  Mutex for serialization access to PHY
-  * @irq_pm_lock: Held where the PM callbacks and the requesting and freeing
-- *               of the interrupt test and clear @irq_rerun;
-- *               protects @irq_requested; taken before @lock;
-- *               phy_interrupt() never takes it
-+ *               of the interrupt test and clear @irq_rerun and
-+ *               @irq_wake_enabled; protects @irq_requested; taken before
-+ *               @lock; phy_interrupt() never takes it
-  * @state_queue: Work queue for state machine
-  * @link_down_events: Number of times link was lost
-  * @shared: Pointer to private data shared by phys in one package
-@@ -739,6 +744,8 @@ struct phy_device {
- 	bool irq_rerun;
- 	int irq_rerun_line;
- 	bool irq_requested;
-+	bool irq_wake_enabled;
-+	bool irq_prepared;
- 
- 	unsigned default_timestamp:1;
- 
-@@ -817,7 +824,7 @@ struct phy_device {
- 
- 	struct mutex lock;
- 	/* Protects irq_requested; held where the PM callbacks and the interrupt
--	 * request and free paths test and clear irq_rerun
-+	 * request and free paths test and clear irq_rerun and irq_wake_enabled
- 	 */
- 	struct mutex irq_pm_lock;
- 
-
--- 
-2.53.0
-
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+SGksCgpbYWRkaW5nIEZpbmxleSBhbmQgU2hhd24sIGVzcGVjaWFsbHkgYXMgU2hhd24gd2FzIHJl
+cXVlc3RpbmcKIGludGVybmFsIGluZm9ybWF0aW9uIGJhY2sgaW4gdGhlIG90aGVyIHRocmVhZF0K
+CkFtIE1vbnRhZywgMTQuIERlemVtYmVyIDIwMjYsIDE2OjU5OjUyIE1pdHRlbGV1cm9ww6Rpc2No
+ZSBOb3JtYWx6ZWl0IHNjaHJpZWIgTmlrb2xheSBWb3N0cmlrb3Y6Cj4gT24gdGhlIE5hbm9QaSBO
+RU8zIFBsdXMsIHRoZSBrZXJuZWwgY2FuIHRha2UgYSBzeW5jaHJvbm91cyBleHRlcm5hbAo+IGFi
+b3J0IHdoaWxlIGdlbnBkIHRyaWVzIHRvIGlkbGUgdGhlIFZPIGJ1cyBkdXJpbmcgYm9vdC4gVGhl
+IGZhdWx0Cj4gb2NjdXJzIGluIHRoZSBNTUlPIHJlYWQgd2hpbGUgcG9sbGluZyBmb3IgdGhlIGlk
+bGUgYWNrbm93bGVkZ21lbnQuCj4gVGhpcyBwcmV2ZW50cyB0aGUgYm9hcmQgZnJvbSByZWFjaGlu
+ZyB1c2Vyc3BhY2UuCj4gCj4gVk8gb24gUkszNTI4IGlzIGFuIGlkbGUtb25seSBkb21haW4uIEtl
+ZXAgaXQgYWN0aXZlIHdpdGgKPiBHRU5QRF9GTEFHX0FMV0FZU19PTiBhbmQgbGVhdmUgdGhlIG90
+aGVyIGRvbWFpbnMgdW5jaGFuZ2VkLgo+IAo+IElmIGZpcm13YXJlIGxlZnQgdGhlIGJ1cyBpZGxl
+LCBicmluZyBpdCB1cCBiZWZvcmUgcmVnaXN0ZXJpbmcgdGhlCj4gZG9tYWluLiBEbyB0aGlzIGJl
+Zm9yZSBzZXR0aW5nIHVwIHRoZSBRb1MgYnVmZmVycyBzbyB0aGF0IHRoZSBmaXJzdAo+IHBvd2Vy
+LW9uIGNhbm5vdCByZXN0b3JlIHJlZ2lzdGVyIHZhbHVlcyB0aGF0IHdlcmUgbmV2ZXIgc2F2ZWQu
+Cj4gQ2hlY2sgdGhlIHJldHVybiB2YWx1ZSBvZiBwbV9nZW5wZF9pbml0KCkgYmVmb3JlIHB1Ymxp
+c2hpbmcgdGhlCj4gZG9tYWluLCBhcyBnZW5wZCByZWplY3RzIGFuIGFsd2F5cy1vbiBkb21haW4g
+dGhhdCBpcyBzdGlsbCBvZmYuCj4gCj4gU2lnbmVkLW9mZi1ieTogTmlrb2xheSBWb3N0cmlrb3Yg
+PGFuZXJnb0BnbWFpbC5jb20+Cj4gLS0tCj4gSGkgVWxmLCBIZWlrbyBhbmQgSm9uYXMsCj4gCj4g
+SSBjYW4gcmVwcm9kdWNlIGFuIGVhcmx5IGJvb3QgZmFpbHVyZSBvbiBhIE5hbm9QaSBORU8zIFBs
+dXMKPiAoUkszNTI4QSwgUENCIDI2MDEpIHdpdGggYm90aCB2Ny40LXJjNyBhbmQgT3BlbldydCBv
+biBMaW51eCA2LjE4LjY3Lgo+IFdpdGggVk8ga2VwdCBhY3RpdmUsIHRoZSBib2FyZCByZWFjaGVk
+IHVzZXJzcGFjZSBvbiBldmVyeSBhdHRlbXB0Lgo+IAo+IElzIHRoZXJlIGEgVk8gY29uc3VtZXIg
+dGhhdCBuZWVkcyB0byBob2xkIGEgcmVmZXJlbmNlIGFjcm9zcyBwcm9iZQo+IGRlZmVycmFsPyBX
+b3VsZCBpdCBtYWtlIHNlbnNlIHRvIHRyeSBjbGVhcmluZyBHRU5QRF9GTEFHX05PX1NUQVlfT04K
+PiBmb3IgVk8gZmlyc3Q/IFRoaXMgd29ya2Fyb3VuZCBrZWVwcyBWTyBhY3RpdmUgb24gYWxsIFJL
+MzUyOCBib2FyZHMKPiBldmVuIHdpdGggbm8gdXNlcnMuIEkgaGF2ZSBvbmx5IHRlc3RlZCB0aGlz
+IGJvYXJkIGFuZCBoYXZlIG5vdCBtZWFzdXJlZAo+IHRoZSBwb3dlciBjb3N0LiBUaGUgY2F1c2Ug
+b2YgdGhlIGFib3J0IGlzIHN0aWxsIHVuY2xlYXIuCj4gCj4gSSBib290ZWQgZnJvbSBtaWNyb1NE
+IHdpdGggVS1Cb290IDIwMjYuMTAuIFdpdGhpbiBlYWNoIHBhaXIgSSB1c2VkCj4gdGhlIHNhbWUg
+RFRCIGFuZCBrZXJuZWwgY29tbWFuZCBsaW5lLiBBIGtlZXBzIFZPIGFjdGl2ZS4gQiB1c2VzIHRo
+ZQo+IGtlcm5lbCdzIG5vcm1hbCBWTyBwb2xpY3kuIEVhY2ggc3VjY2Vzc2Z1bCBzZXJpZXMgaW5j
+bHVkZXMgb25lIHdhcm0KPiByZWJvb3Qgd2l0aCBhIFVTQiBTU0QgYXR0YWNoZWQuIFRoZSBjb3Vu
+dHMgYXJlIGJvb3RzIHRvIHVzZXJzcGFjZS4KPiAKPiAgIEtlcm5lbCAgICAgICAgICAgICAgICAg
+ICAgQSAoVk8ga2VwdCBhY3RpdmUpICAgIEIgKHVuY2hhbmdlZCBWTykKPiAgIHY3LjQtcmM3ICAg
+ICAgICAgICAgICAgICAgICAgICAgIDUvNSAgICAgICAgICAgICAgICAgIDAvMwo+ICAgT3Blbldy
+dCwgTGludXggNi4xOC42NyAgICAgICAgICAgNC80ICAgICAgICAgICAgICAgICAgMC8zCj4gCj4g
+Rm9yIHY3LjQtcmM3IEkgdXNlZCB0aGUgc2FtZSBhcm02NCBjb25maWcgYW5kIEJ1c3lCb3ggcm9v
+dGZzIGZvcgo+IGJvdGgga2VybmVscy4gQiB3YXMgYnVpbHQgZnJvbSB1bm1vZGlmaWVkIHY3LjQt
+cmM3LiBBIGhhZCBvbmx5IHRoZQo+IFZPIGNoYW5nZS4gVGhlIGJvYXJkIERUUyBjYW1lIGZyb20g
+dGhlIFJvY2tjaGlwIHY3LjUtYXJtc29jL2R0czY0Cj4gYnJhbmNoIHdpdGggYSBzZXBhcmF0ZSBj
+aGFuZ2UgdGl0bGVkICJhcm02NDogZHRzOiByb2NrY2hpcDogRml4IFVTQgo+IFR5cGUtQSB3aXJp
+bmcgb24gTmFub1BpIE5FTzMgUGx1cyIuIEJvdGggcGFpcnMgdXNlZCBEV0MzIGluIGhvc3QKPiBt
+b2RlIHdpdGggcGh5LXN1cHBseSBvbiB1c2IycGh5X290Zy4KPiAKPiBBbGwgdGhyZWUgdjcuNC1y
+YzcgZmFpbHVyZXMgb2NjdXJyZWQgYWJvdXQgMTQ5IG1zIGludG8gYm9vdC4gSGVyZQo+IGFyZSBz
+ZWxlY3RlZCBsaW5lcyBmcm9tIHRoZSBmaXJzdCBmYWlsdXJlLCB3aXRoIHRpbWVzdGFtcHMgb21p
+dHRlZC4KPiAKPiAgIEludGVybmFsIGVycm9yOiBzeW5jaHJvbm91cyBleHRlcm5hbCBhYm9ydDog
+MDAwMDAwMDA5NjAwMDAxMCBbIzFdICBTTVAKPiAgIFNFcnJvciBJbnRlcnJ1cHQgb24gQ1BVMiwg
+Y29kZSAweDAwMDAwMDAwYmYwMDAwMDAgLS0gU0Vycm9yCj4gICBXb3JrcXVldWU6IGV2ZW50c191
+bmJvdW5kIGRlZmVycmVkX3Byb2JlX3dvcmtfZnVuYwo+ICAgcGMgOiBfX3NyY3VfcmVhZF91bmxv
+Y2srMHg4LzB4NDQKPiAgIGxyIDogcmVzZXRfY29udHJvbF9hc3NlcnQrMHg4MC8weDFmOAo+ICAg
+S2VybmVsIHBhbmljIC0gbm90IHN5bmNpbmc6IEFzeW5jaHJvbm91cyBTRXJyb3IgSW50ZXJydXB0
+Cj4gCj4gVGhlIFBDIGFuZCBMUiBhYm92ZSBhcmUgZnJvbSB0aGUgc3Vic2VxdWVudCBhc3luY2hy
+b25vdXMgU0Vycm9yLgo+IFRoZSBsb2cgaGFzIG5vIGNhbGwgdHJhY2UgZm9yIHRoZSBpbml0aWFs
+IGFib3J0IG9uIHY3LjQtcmM3Lgo+IAo+IE9uIDYuMTguNjcgdGhlIHNlY29uZCBmYWlsZWQgYm9v
+dCBjYXB0dXJlZCB0aGUgc3luY2hyb25vdXMgYWJvcnQKPiBpbiB0aGUgZ2VucGQgcG93ZXItb2Zm
+IHdvcmtlci4gU2VsZWN0ZWQgbGluZXMgZnJvbSB0aGF0IGJvb3QgZm9sbG93Lgo+IAo+ICAgSW50
+ZXJuYWwgZXJyb3I6IHN5bmNocm9ub3VzIGV4dGVybmFsIGFib3J0OiAwMDAwMDAwMDk2MDAwMDEw
+IFsjMV0gIFNNUAo+ICAgV29ya3F1ZXVlOiBwbSBnZW5wZF9wb3dlcl9vZmZfd29ya19mbgo+ICAg
+cGMgOiByZWdtYXBfbW1pb19yZWFkMzJsZSsweDgvMHgyMAo+ICAgQ2FsbCB0cmFjZToKPiAgICBy
+ZWdtYXBfbW1pb19yZWFkMzJsZSsweDgvMHgyMCAoUCkKPiAgICBfcmVnbWFwX2J1c19yZWdfcmVh
+ZCsweDZjLzB4YjAKPiAgICBfcmVnbWFwX3JlYWQrMHg2MC8weGUwCj4gICAgcmVnbWFwX3JlYWQr
+MHg0Yy8weDgwCj4gICAgcm9ja2NoaXBfcG11X3NldF9pZGxlX3JlcXVlc3QrMHg4NC8weDE3MAo+
+ICAgIHJvY2tjaGlwX3BkX3Bvd2VyKzB4MTM0LzB4NTljCj4gICAgcm9ja2NoaXBfcGRfcG93ZXJf
+b2ZmKzB4MWMvMHg4MAo+ICAgIGdlbnBkX3Bvd2VyX29mZi5wYXJ0LjArMHgxZDgvMHgyZTAKPiAg
+ICBnZW5wZF9wb3dlcl9vZmYrMHg0OC8weDYwCj4gICAgZ2VucGRfcG93ZXJfb2ZmX3dvcmtfZm4r
+MHgzNC8weDYwCj4gCj4gT24gdjcuNC1yYzcgd2l0aCB0aGUgY2hhbmdlLCBnZW5wZCByZXBvcnRl
+ZCBWTyBvbiBhZnRlciBib290IGFuZAo+IGFnYWluIGFmdGVyIDMwIHNlY29uZHMgaW4gYWxsIGZp
+dmUgcnVucy4gSSB0ZXN0ZWQgVVNCIGhvdHBsdWcgYXQKPiA0ODAgYW5kIDUwMDAgTWJpdC9zIGFu
+ZCByZWFkIDY0IE1pQiBmcm9tIHRoZSBTU0QgYmVmb3JlIGFuZCBhZnRlcgo+IHRoZSB3YXJtIHJl
+Ym9vdC4gT24gT3BlbldydCBJIGFsc28gdGVzdGVkIGJvb3QgYW5kIHN5c3VwZ3JhZGUgd2l0aAo+
+IGJvdGggZXh0NCBhbmQgU3F1YXNoRlMgaW1hZ2VzLgo+IAo+IFRoaXMgUkZDIGlzIGJhc2VkIG9u
+IGxpbnV4LXBtL25leHQgYXQgYzI3ZmJmNWEwMmMzLiBJIGJ1aWx0IHRoZQo+IGRyaXZlciBmb3Ig
+YXJtNjQgd2l0aCBXPTEgb24gdGhhdCB0cmVlIGFuZCBvbiB2Ny40LXJjNy4gVGhlIGRyaXZlcgo+
+IGVkaXRzIGFyZSBpZGVudGljYWwgYXBhcnQgZnJvbSBwYXRjaCBjb250ZXh0LiBJIGhhdmUgbm90
+IGJvb3RlZAo+IGxpbnV4LXBtL25leHQgb24gdGhlIGJvYXJkLgo+IAo+IEkgdXNlZCBPcGVuQUkg
+Q29kZXggdG8gaGVscCBhbmFseXplIHRoZSBVQVJUIHRyYWNlcywgZHJhZnQgdGhpcwo+IHdvcmth
+cm91bmQgYW5kIGNvbW1pdCBtZXNzYWdlLCBhbmQgY29tcGFyZSB0aGUgQS9CIHJlc3VsdHMuCj4g
+Cj4gQSBzaW1pbGFyIGlzc3VlIHdhcyByZXBvcnRlZCBvbiB0aGUgTmFub1BpIFplcm8yIFsxXS4K
+PiAKPiBbMV0gaHR0cHM6Ly9sa21sLml1LmVkdS9oeXBlcm1haWwvbGludXgva2VybmVsLzI2MDQu
+MC8wNzQzNC5odG1sCj4gCj4gVGhhbmtzLAo+IE5pa29sYXkKClBsZWFzZSB0cmltIGRvd24gTExN
+IHRleHRzLgoKVGhhbmtzIGZvciBsaW5raW5nIHRoZSBvdGhlciB0aHJlYWQsIGVzcGVjaWFsbHkg
+dGhlIHBhcnQgaW4gdGhlcmUKdGhhdCB0aGlzIGlzIHJlbGF0ZWQgdG8gdGhlIHF1YWxpdHkgb2Yg
+c2VydmljZSBibG9ja3MuCgpJbnN0ZWFkIG9mIGNoYW5naW5nIHRoZSBkcml2ZXIsIGNvdWxkIHlv
+dSBmaXJzdCBjaGVjayB3aGF0IGhhcHBlbnMKd2hlbiB5b3UgZHJvcCB0aGUgcG1fcW9zIGZyb20g
+dGhlIG5vZGUgZW50cnkgaW4gcmszNTI4LmR0c2kgYW5kIGlmCnRoYXQgYnJpbmdzIGJhY2sgdGhl
+IGRvbWFpbiBpbnRvIGEgd29ya2luZyBzdGF0ZSwgY2FuIHlvdSBjaGVjayBpZgphbnl0aGluZyBj
+aGFuZ2VzIHdoZW4geW91IGFkZCBiYWNrIGluZGl2aWR1YWwgcW9zIGJsb2NrcyBvbmUgYnkgb25l
+PwoKQWxzbyB3ZSBtaWdodCBqdXN0IG1pc3MgZW5hYmxpbmcgY2xvY2tzIGZvciB0aGUgZG9tYWlu
+LCB3aGVuIGFjY2Vzc2luZwp0aGUgcW9zIGJsb2NrcywgSSBndWVzcy4gSS5lLiByaWdodCBub3cg
+dGhlIGlkbGUtb25seSBibG9ja3MgZG8gbm90CmRlY2xhcmUgY2xvY2tzIHRoYXQgd291bGQgZ2V0
+IGVuYWJsZWQgb24gcG93ZXItZG9tYWluIG9wZXJhdGlvbnMuCgoKSSBob3BlIEknbGwgZmluZCBz
+b21lIHRpbWUgdG8gdGFrZSBhIGxvb2sgaW50byB3aGF0IGhhcHBlbnMgaGVyZS4KQnV0IEkgd291
+bGQgcmVhbGx5IGxpa2UgdG8gX25vdF8ganVzdCBhZGQgYmFuZGFpZHMgLSBsaWtlIHRoaXMgZG9l
+cy4KCgpUaGFua3MKSGVpa28KCgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBs
+aXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
+dGluZm8vbGludXgtcm9ja2NoaXAK
