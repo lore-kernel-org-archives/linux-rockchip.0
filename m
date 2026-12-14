@@ -2,65 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AB16085F9F
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F708606A69A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 11:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=27AGXC6R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4Gsdf7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rs78yOmk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZk1cF1X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1uveufzLQrMRmWnK9AQwJBU7IwcgJmCMt0l7kuoSMQo=; b=27AGXC6Rd0v9IwwTOXA3+uPlnr
-	DIzul0F9S81VzSAb2D8GEjACY1/47o6jiclIGF1z7b6j+lsq3tI6f8lDGjAVL+dt19l8qZfEl6fWp
-	40DeZYrvsMdOEPt9CpkJyZgAvtbURETzSn5dYtLdNOmatabHEiiDK9xas2/kNG/Uy0HDJmWqILwap
-	H6bn9f/XhVSdc0gCYG1Z5xlkjD6ZJVqsc+mPaX+z1fp0wJJ7Zz2kyHcyGukiIrLE6dIm0+N8IxIw8
-	syKlHy1e3Mx8MFfOnRWnUekUblYOmKW1ktiCL0Mz/SuWVFHX7ziNhTIyRkrLclfMyyUh2hBxMSAto
-	ILljSFxA==;
+	bh=43EEOo2h7ZQQ/hVbm2aubVRVAfZ4BH/T64Pfizja6Ag=; b=rs78yOmkVLR+kDsD8i1PwshorL
+	jS1azr13vlrN879Fff0Gdznt9JvcawhMrBK8EbVHysm/hVTnxx4CJxgtch737BbkUwwVOVVPoQv78
+	1tlTk7WewUBozxhyvWsO55grJMOCPfIkA2bO8zrf+s0oTPyf9oVHAHDJYkjZSVxtdMr1b2l9UU/+a
+	0jMAnkErB2LGom8k6vf8DFVrgMdEadZCsNQkAZdWrmRhfEMoeWG32Mxq+7O+un9nicAe4V5bzkp5e
+	ABpHKAlD4KbHd2ByLx0+riwM1sAbj519EoMKGFB+lKN1iI0Td7JEIHJR258kp14Zjkgm7JPz9e4Kv
+	H8HfC0DQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22q-00000006orR-2v16;
-	Mon, 14 Dec 2026 09:08:32 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xd4Cq-00000007Lci-3WeY;
+	Mon, 14 Dec 2026 11:27:00 +0000
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22P-00000006o0K-3Hw4;
-	Mon, 14 Dec 2026 09:08:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 399E261F59;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3322B1F031C7;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239284;
-	bh=8eoP2rnnqB6p3TKhNyFfQhO4O1XHQlfq0yychlHqAxY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IW4Gsdf7FvJzv6pJaaSshNkQC7+1WkkujEwBsYn1ij/3eO9kG3WEQ7XJCHgCL6Y43
-	 WfIybQZDPDWgHAlR8kyNVAE8ZNMaFc6PuasA20bFJlei78hAq9iZGTbWqb+sNvGWrZ
-	 quJUbHvCJALA7POw4ErcilKpxRs4kF+1YDPY0V25QP/xivvwWISSDdDkbR/ifeeQFY
-	 p9lOauxVqErlj9iYSoprwKKMfZyuvaqhxm/zg+QCWq4vvKcaRBDkW28dF/4oWso6nl
-	 z0HPYsvzHy+9qcQcVmhGTEu4ByxV8EYW0s6nmFle4iCiCa/QXs7A5wiANkTaKkBfX4
-	 ZaeJGq7J8r9+g==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	linux-rockchip@lists.infradead.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Andy Yan <andyshrk@163.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	linux-arm-kernel@lists.infradead.org, Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>
-Subject: Re: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs
- exist
-Message-ID: <20261214-burrowing-macho-gorilla-6fdb7c@quoll>
-References: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
+	id 1xd4Cn-00000007Lal-3oLd
+	for linux-rockchip@lists.infradead.org;
+	Mon, 14 Dec 2026 11:26:59 +0000
+Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so1267204b3a.2
+        for <linux-rockchip@lists.infradead.org>; Mon, 14 Dec 2026 03:26:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797247617; x=1797852417; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ma6x/SWauuumC9xe9LLC83yH2efmh5r0W6zlAj2MY8g=;
+        b=tZk1cF1XBRlfwdbR5dH6wRGjv3JmjYQCDowUHXAjD17E/PKzCn12YIiHZi6Pl29NL2
+         LPZIVm8uv2+6+9z/s1FpDjK/1sKeHfIUDMOapljWjYm4YALl6pzDLB2yPBzFQZQmf7HU
+         mGn7N2XRhxo+JbaR95lWX21fdWCuCQzV6/U4jydDCxUEiZbwW+5wq709SV/VyT8Ngu2L
+         8tz5PzTrS8STzpg5cX1s+aXQ2ZF7a5UaLTU5I6Ga5v7LAz8SnbUYIO5DbjpweOLqH+oH
+         fs6tOdoAD31eJt3NNeAEZLbCjD15ByzqSFyZRVV/kEUEiQOv2D8agwlqYUP3vcjbKesF
+         yrQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247617; x=1797852417;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ma6x/SWauuumC9xe9LLC83yH2efmh5r0W6zlAj2MY8g=;
+        b=Y1lK0jpMZ3FHqL9LerfYeHxC5I1dUIPvY36N6pX8WuCJvBcPShRR+FKnDUYLhTrVFB
+         1MINZBls8GQwBICyLHiYx+DXjUWCnu4WW+sjEcyBhOqc0JhhF71/1cdIz5auSjasFXQz
+         9BCcn1n2sf1RxXcNHZumRCxcIl/bYhx0+2p90sNXXpPW0W5PSm0q2onA2qlTZhfjkJYi
+         OOtz7FAoNJsbQ0bCwoluWMcMCPT3cZnGwGuxv15QOepXU3r/RO675tnw0X6m96oRiF8W
+         rWG/JeP3Pbw1SbZY1BCYzWyDTQKEYSwHWzbRfgnf/7PAATwinWQOb9nnN8CLAQ+Q7TC9
+         T4rA==
+X-Forwarded-Encrypted: i=1; AL+hErEtA1eT22MCeg1za2QTHdS2A/GXBGVbzs55Jq/om7FedlpHtw/PDq4xnz2Qsq3k8nQDDBA/Su9FVk+vlVT6ZQ==@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Tx79zWnzve/AxbyHM8P7bHWWR1VSAP9ZFFoYxU5A8/e653h/L
+	GghwpLm03xEqYvaZ7dadjSm55WGsYuul8DQNVdGAtSIlN1Xf8kjGmKv7
+X-Gm-Gg: AZFdTZeHixk+zKO5CfN9E3HDPThdfK9//5S2OMzrScTC110SrQjoMPdZf9xnol/r6eq
+	tGEOBIrgVwqUIorAuH05+csqWKFFYNRxS+T2EKlNC9WI4A8+hLsOLClG8RRVhY1lNhxd2P8ifQU
+	copN8nyLj81K3QCCplqbAh2Lq9UkhV6t5FbXlClyRxR9Sw+u3SABNVHgzkMruVspxy9x7H7PEHw
+	toQe4QsQcwuSl1H9rBIK2Rbt5n3XIo6JiLkBbFDQCJ6NirTMwaZaFM5qEgPkmd2McDCDlJKdfb2
+	PR2MjeiglylG7hn9qiN0YZO97xjTyRhtR9zmAKGBzBzv5dmdLv7LMnjpFZZykYZKFn49WUO+Aw1
+	7n12S1WWcCU4RBe8BHYND/JlUHvhgjGuMjay0lgrNAKa3BZ7R23sUaMOjehLSZNmsSNhehFzPEc
+	An0cRGwsFo/Lo2WdxubkPrOAMp6VCfuEw3mKfApocUSRmdmRp9BEviSQelNOdjSqefvUJ8gpmE0
+	JVhyoZZGQeMWFIjOKJ3Su5cOyPQ4ytNJhlbOEzvzEND2lezVUsdQdUkGWgBrFMUyqAEy1ezDQlD
+	olx6zj9ZlCyTicR2e8w9vubH7yJ0avxGNj+4RYasn/ep2CHWGsEp76EyjUW/6vVi2m13c2ZlSZv
+	eiPVBcmMo0zcOuy+uf0p266SGeJqT60rDOSC9/X2hsyZGDifOsWQGmP2WlM3dlGy2e40=
+X-Received: by 2002:a05:6a00:4507:b0:886:46c:8a1f with SMTP id d2e1a72fcca58-8e983f2ea97mr5017324b3a.35.1797247616765;
+        Mon, 14 Dec 2026 03:26:56 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff814sm3356527b3a.8.2026.12.14.03.26.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:26:56 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 0/3] ASoC: rockchip: rockchip_sai: Runtime PM and IRQ probe cleanups
+Date: Mon, 14 Dec 2026 18:26:37 +0700
+Message-ID: <20261214112640.532744-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_032657_957387_0BE687E9 
+X-CRM114-Status: UNSURE (   6.82  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,116 +107,42 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-On Sat, 12 Dec 2026 11:00:29 +0800, Yuanfu Xie wrote:
-> vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
-> vop2_isr() consumes valid. devm_request_irq() at
-> drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
-> the handler is on the interrupt line as soon as the call returns, and
-> that line is also used by the IOMMU. The fields the handler reads are
-> still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
-> and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
-> written by vop2_create_crtcs() at :2904.
-> 
-> The handler's only guard is
-> if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
-> runs at :2947, so inside this window disable_depth is 1 and
-> pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
-> guard does not return, and the handler runs on with the uninitialised
-> data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
-> complete() on the zeroed vp->dsp_hold_completion, which follows
-> wait.task_list.next == NULL and reads NULL - 8; when it has
-> VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
-> interrupt context. With neither bit set the handler still drops a
-> runtime-PM reference it never took (pm_runtime_put() at :2441), which
-> underflows the usage count. From a KASAN test kernel, with the driver
-> built from the unmodified source as a module:
-> 
->  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->  Read of size 8 at addr fffffffffffffff8 by task repro/84
->  Call Trace:
->   <IRQ>
->   complete+0x5f/0xe0
->   vop2_isr+0x4c7/0x520 [b155_vop2]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   </IRQ>
-> 
-> Register the handler after vop2_create_crtcs() has run, and make both
-> pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
-> treat a negative return like the disabled state they test for, so a
-> handler that does run in the window returns IRQ_NONE. A failed
-> devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
-> already provides, so the CRTCs are torn down before the component
-> devres group is released.
-> 
-> Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
-> 
-> Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
-> from the unmodified source as an out-of-tree module, bound to a stub
-> platform device whose register window is reserved RAM.  A kretprobe on
-> devm_request_threaded_irq() held the probe thread for 2.5 s while the
-> stub's timer raised the shared interrupt every 100 ms and the fake
-> VP_INT_STATUS word was 0x60; the unmodified module reported
-> "BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
-> the stack in 4 of 4 runs, each ending in a panic in interrupt context.
-> Without the kretprobe the window runs from devm_request_irq() returning
-> at :2900 to the per-port init_completion() at :2645 near the end of
-> vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
-> :2529, the OF graph is walked at :2534 and :2541, the planes are
-> initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
-> :2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
-> an IOMMU interrupt arrives anywhere in that interval on real hardware
-> has not been measured.
-> With this patch applied the same test bound the driver with no report in
-> 1 of 1 run. checkpatch --strict is clean, and the patch applies to
-> master b3b75d4f18c4.
-> 
-> A reproducer is available privately on request.
-> 
+Hi all, 
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+This series cleans up runtime PM and IRQ handling in rockchip_sai and has
+been tested on a Rockchip RK3576 ArmSoM Sige5 board:
+ - Acquire a runtime PM reference in the IRQ handler while the device is 
+   active.
+ - Enable runtime PM earlier in probe and use a devm action for suspend 
+   cleanup.
+ - Propagate negative error codes other than -ENXIO from 
+   platform_get_irq_optional().
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
+Best regards, 
+Phuc
 
 
+bui duc phuc (3):
+  ASoC: rockchip: rockchip_sai: Hold a runtime PM reference in IRQ
+    handlers
+  ASoC: rockchip: rockchip_sai: Enable runtime PM earlier in probe
+  ASoC: rockchip: rockchip_sai: Propagate optional IRQ lookup errors
 
+ sound/soc/rockchip/rockchip_sai.c | 118 ++++++++++++++----------------
+ 1 file changed, 55 insertions(+), 63 deletions(-)
+
+-- 
+2.43.0
 
 
 _______________________________________________
