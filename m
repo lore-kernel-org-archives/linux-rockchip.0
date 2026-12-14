@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B608560A3810
-	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AB16085F9F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rjKRUcvD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ss4i7tbW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=27AGXC6R;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4Gsdf7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VjHS6MHVN6jQ78I9ACs0mdXC3vl9rzYkpq45TNt4dqU=; b=rjKRUcvDtFeA2cbLNVsEu2cu/R
-	7KVgrKT4aGOAxDT05WML6sQe4qcILCXQqMgX0A0TFTyTwHgMkR2v+DO7YzzQo/wJ1FCef4KHGgp7t
-	BVbbB6GYM2l95h5fc5b7Oo4lKM2K05w41FwUQQluLCHZl3rpi682UolNeV+NDBhQeLRxkAZnG8ECT
-	UKoZidvaVRQXjn5FXXbsWI1aSSP3NEgKcRdAe7KToO0pqeo98HHkhDDfm5Wr5bQPsZKBdRK0Ik0l9
-	7l5LM68F6KwKTvqmkaOkLK+Trkdz+VBPIyPC5FUgVQQ4QMFOpyxYaB8VoJgrtcZSA0JoMvVlLgk5p
-	Nwpig8aQ==;
+	bh=1uveufzLQrMRmWnK9AQwJBU7IwcgJmCMt0l7kuoSMQo=; b=27AGXC6Rd0v9IwwTOXA3+uPlnr
+	DIzul0F9S81VzSAb2D8GEjACY1/47o6jiclIGF1z7b6j+lsq3tI6f8lDGjAVL+dt19l8qZfEl6fWp
+	40DeZYrvsMdOEPt9CpkJyZgAvtbURETzSn5dYtLdNOmatabHEiiDK9xas2/kNG/Uy0HDJmWqILwap
+	H6bn9f/XhVSdc0gCYG1Z5xlkjD6ZJVqsc+mPaX+z1fp0wJJ7Zz2kyHcyGukiIrLE6dIm0+N8IxIw8
+	syKlHy1e3Mx8MFfOnRWnUekUblYOmKW1ktiCL0Mz/SuWVFHX7ziNhTIyRkrLclfMyyUh2hBxMSAto
+	ILljSFxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22M-00000006ntm-2HSE;
-	Mon, 14 Dec 2026 09:08:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd22q-00000006orR-2v16;
+	Mon, 14 Dec 2026 09:08:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22I-00000006nnu-1ZGD;
-	Mon, 14 Dec 2026 09:07:58 +0000
+	id 1xd22P-00000006o0K-3Hw4;
+	Mon, 14 Dec 2026 09:08:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EA45A4011E;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257081F01812;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 399E261F59;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3322B1F031C7;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=bhz+q47RvPA/WYf+xwWvpm4D5D85Z+X/6MQH8/eGLd4=;
+	s=k20260515; t=1797239284;
+	bh=8eoP2rnnqB6p3TKhNyFfQhO4O1XHQlfq0yychlHqAxY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ss4i7tbW1DXolZSzJ9jZoGO3SmFdJMKhp8TfWs2oDy9x32UszBxdWR43G7QtVl8yJ
-	 gxdPmhpNyZI45sd7dlLDQwPaqilBpr8cHXWT83XIhEPTWJXnz2g4nDBViPUtdohFCx
-	 D5363PUnC/NPdtjhSSftms4TDumK4LJO8GcKiXqdlRFcCZtTLdX2MLdCcMCyUqmX99
-	 zqg0kMusK41yoFyp48UFWhS78NkkN39b1xvtgbzIJYeTcU9ljvchOXnrP+3b6kalTk
-	 8HGi8nCuzojzHF9k/lMHQGAGVawjVb9pyXWy+B/PhMBtSgU0Y3zvr0QC4MVwQ/o9rl
-	 j9hVABvpQyeow==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=IW4Gsdf7FvJzv6pJaaSshNkQC7+1WkkujEwBsYn1ij/3eO9kG3WEQ7XJCHgCL6Y43
+	 WfIybQZDPDWgHAlR8kyNVAE8ZNMaFc6PuasA20bFJlei78hAq9iZGTbWqb+sNvGWrZ
+	 quJUbHvCJALA7POw4ErcilKpxRs4kF+1YDPY0V25QP/xivvwWISSDdDkbR/ifeeQFY
+	 p9lOauxVqErlj9iYSoprwKKMfZyuvaqhxm/zg+QCWq4vvKcaRBDkW28dF/4oWso6nl
+	 z0HPYsvzHy+9qcQcVmhGTEu4ByxV8EYW0s6nmFle4iCiCa/QXs7A5wiANkTaKkBfX4
+	 ZaeJGq7J8r9+g==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-rockchip@lists.infradead.org, 
-	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>
-Subject: Re: [PATCH] media: rkvdec: disable the IRQ before releasing m2m_dev
-Message-ID: <20261214-kickass-independent-earthworm-d5eae9@quoll>
-References: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	linux-rockchip@lists.infradead.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Andy Yan <andyshrk@163.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Damon Ding <damon.ding@rock-chips.com>, 
+	linux-arm-kernel@lists.infradead.org, Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>
+Subject: Re: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs
+ exist
+Message-ID: <20261214-burrowing-macho-gorilla-6fdb7c@quoll>
+References: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261212092614.2751849-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,73 +81,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 17:26:14 +0800, Hao Jiang wrote:
-> rkvdec_remove() releases the m2m device while the interrupt handler that
-> rkvdec_probe() registered is still installed.  rkvdec_v4l2_cleanup() calls
-> v4l2_m2m_release(), which kfree()s rkvdec->m2m_dev, but the IRQ requested
-> by probe with devm_request_threaded_irq() is only released by
-> devres_release_all() after rkvdec_remove() returns.  rkvdec_irq_handler()
-> calls v4l2_m2m_get_curr_priv(rkvdec->m2m_dev) unconditionally on entry, so
-> an interrupt delivered in that window locks the job_spinlock of an already
-> freed struct v4l2_m2m_dev.  With KASAN enabled this is reported as a
-> slab-use-after-free; without it the access can go unnoticed.
+On Sat, 12 Dec 2026 11:00:29 +0800, Yuanfu Xie wrote:
+> vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
+> vop2_isr() consumes valid. devm_request_irq() at
+> drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
+> the handler is on the interrupt line as soon as the call returns, and
+> that line is also used by the IOMMU. The fields the handler reads are
+> still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
+> and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
+> written by vop2_create_crtcs() at :2904.
 > 
-> A KASAN report of the use-after-free is included below.  The allocation
-> comes from v4l2_m2m_init() in rkvdec_probe(), the free from
-> rkvdec_v4l2_cleanup() in rkvdec_remove(), and the access from the threaded
-> interrupt handler.  The same report reproduces on Linux 7.4-rc6
-> (292ac9b693fa) and on current mainline (07aa4b02beee) with the unmodified
-> rockchip-vdec module.
+> The handler's only guard is
+> if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
+> runs at :2947, so inside this window disable_depth is 1 and
+> pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
+> guard does not return, and the handler runs on with the uninitialised
+> data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
+> complete() on the zeroed vp->dsp_hold_completion, which follows
+> wait.task_list.next == NULL and reads NULL - 8; when it has
+> VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
+> interrupt context. With neither bit set the handler still drops a
+> runtime-PM reference it never took (pm_runtime_put() at :2441), which
+> underflows the usage count. From a KASAN test kernel, with the driver
+> built from the unmodified source as a module:
 > 
-> Stop the handler before the m2m device it uses is released: disable the
-> IRQ at the beginning of rkvdec_remove(), before cancel_delayed_work_sync()
-> and rkvdec_v4l2_cleanup().  The driver keeps using
-> devm_request_threaded_irq(), so the action is still released by
-> devres_release_all() when the device is detached.  disable_irq() keeps
-> rkvdec_irq_handler() from being invoked in the meantime, and when it
-> actually disables the line it synchronizes with a hardirq and threaded
-> handler that are already running (synchronize_irq() is built in), so no
-> separate synchronize_irq() call is needed.  v4l2_m2m_release() can then
-> no longer race with the handler, and no explicit free_irq() is needed.
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task repro/84
+>  Call Trace:
+>   <IRQ>
+>   complete+0x5f/0xe0
+>   vop2_isr+0x4c7/0x520 [b155_vop2]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   </IRQ>
 > 
-> Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Register the handler after vop2_create_crtcs() has run, and make both
+> pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
+> treat a negative return like the disabled state they test for, so a
+> handler that does run in the window returns IRQ_NONE. A failed
+> devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
+> already provides, so the CRTCs are torn down before the component
+> devres group is released.
+> 
+> Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-> CONFIG_DEBUG_SPINLOCK=y and CONFIG_PROVE_LOCKING=y.  Without the patch the
-> KASAN report reproduces in 3/3 runs on 7.4-rc6 and in 2/2 runs on mainline;
-> with this version applied the same unbind produces no KASAN report in 1/1
-> run, while the removal window was still widened with a kretprobe and a fake
-> interrupt was still injected into it; the IRQ is disabled, so the handler
-> does not run.  A reproducer is available privately on request.
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
-> [   10.907527] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.907549] Read of size 1 at addr ffff88800bdf6a30 by task irq/26-rkvdec/85
-> [   10.907575] CPU: 1 UID: 0 PID: 85 Comm: irq/26-rkvdec Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-> [   10.907609] Call Trace:
-> [   10.907615]  <TASK>
-> [   10.907787]  _raw_spin_lock_irqsave+0x3b/0x60
-> [   10.907853]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   10.907934]  rkvdec_irq_handler+0x21/0x60 [rockchip_vdec]
-> [   10.907972]  irq_thread_fn+0x40/0xb0
-> [   10.908000]  irq_thread+0x28a/0x4b0
-> [   10.908086]  kthread+0x1d7/0x220
-> [   10.908219]  </TASK>
-> [   10.908227] Allocated by task 83:
-> [   10.908282]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   10.908323]  rkvdec_probe+0x47b/0x960 [rockchip_vdec]
-> [   10.908608] Freed by task 97:
-> [   10.908659]  kfree+0x31f/0x500
-> [   10.908670]  rkvdec_remove+0x82/0xd0 [rockchip_vdec]
-> [   10.908793] The buggy address belongs to the object at ffff88800bdf6800
-> [   10.908793]  which belongs to the cache kmalloc-1k of size 1024
-> [   10.908803] The buggy address is located 560 bytes inside of
-> [   10.908803]  freed 1024-byte region [ffff88800bdf6800, ffff88800bdf6c00)
+> Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
+> from the unmodified source as an out-of-tree module, bound to a stub
+> platform device whose register window is reserved RAM.  A kretprobe on
+> devm_request_threaded_irq() held the probe thread for 2.5 s while the
+> stub's timer raised the shared interrupt every 100 ms and the fake
+> VP_INT_STATUS word was 0x60; the unmodified module reported
+> "BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
+> the stack in 4 of 4 runs, each ending in a panic in interrupt context.
+> Without the kretprobe the window runs from devm_request_irq() returning
+> at :2900 to the per-port init_completion() at :2645 near the end of
+> vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
+> :2529, the OF graph is walked at :2534 and :2541, the planes are
+> initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
+> :2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
+> an IOMMU interrupt arrives anywhere in that interval on real hardware
+> has not been measured.
+> With this patch applied the same test bound the driver with no report in
+> 1 of 1 run. checkpatch --strict is clean, and the patch applies to
+> master b3b75d4f18c4.
 > 
->  drivers/media/platform/rockchip/rkvdec/rkvdec.c |    5 +++++
->  1 file changed, 5 insertions(+)
+> A reproducer is available privately on request.
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
