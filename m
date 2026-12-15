@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61AE6606A321
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 02:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA55606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 02:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N6bI+6u0;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PhhHcL28
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S81FzZBZ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jzCRhvVE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,73 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=68V/rb0piDwxLHJpPf+nMK2XF2JWeBjFhRQe0B7pmuw=; b=N6bI+6u0VTeM9t9EL/dKId2E6W
-	ye7HkUoUORCMVgukFnkx1tl+EI2iBPRLXZ4wTp1/WaxR6XNQF9mUzOk7Sx//Le2zSrB954+/PGmGi
-	+jeofELJrwny2kK6Q/5ioB45lM+M+fiYT/T/6cG8hIGmQ1CxhOch8fLMU3qNLsT3Uk4HN++Cq6jTr
-	DGKWe04z1J2cNTrPELObuWBa4TfbaKYczorDcFqIlBen3g3TSSBqGrgANGI30qVm+zaQHDGM4fZPQ
-	LQZoJW/3AJhqK0neFj0rexreLXDdDsADlPH2RELUSvdp9LXaFCP2ASkKl1r6h/cjiTzj8M7fAmedO
-	7YbLhPLA==;
+	bh=lUo/Kxc7hsc265XUtlhYvw4IbABR82SwInhuVPfHenA=; b=S81FzZBZXV3OS7OCxOAzbQSw7n
+	kcLthflFFO9RSVPAjxJDzaFlSZopDko0ZCivO+5+jn1WxG2kJYW0SxSkIqP37ZQgF+ch/rvGp1OK3
+	RDf3TwtG+CmHwGnQGJ/O1wEf2PEEyIysU6w6Q1J0t1jbOAV/5FfkOLI/Yn+MoXGND17mV1pJpCMDp
+	RE2NrT9EP8LWZAo2u+1BRbIdMjGh3+N1ju8ZUy4ZewmvdBre7mCfV9m2kHhWq720ncJEyZL4ZKAmq
+	eagW616hhW1q5E9NgtL8SybUiFrJu30qLhOt5jtq3sXZLGlCzmYJD5V6fQRq0VI8YQnGarCKnd0CZ
+	mb0PoJZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRU-00000009SQi-0XES;
-	Tue, 15 Dec 2026 02:39:04 +0000
-Received: from mail-m17242.xmail.ntesmail.com ([45.195.17.242])
+	id 1xdIWf-00000009TSd-19rD;
+	Tue, 15 Dec 2026 02:44:25 +0000
+Received: from mail-m32118.qiye.163.com ([220.197.32.118])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIRO-00000009SOO-2YvD;
-	Tue, 15 Dec 2026 02:39:02 +0000
+	id 1xdIWc-00000009TPc-0vh5;
+	Tue, 15 Dec 2026 02:44:23 +0000
 Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ede4f7e;
-	Tue, 15 Dec 2026 10:38:52 +0800 (GMT+08:00)
-Message-ID: <2516cbcc-704f-4a18-9787-ae5a38082a8a@rock-chips.com>
-Date: Tue, 15 Dec 2026 10:38:50 +0800
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ee1d1ae;
+	Tue, 15 Dec 2026 10:44:12 +0800 (GMT+08:00)
+Message-ID: <b27b1d1a-505e-4de5-b235-6e6d2593f9f0@rock-chips.com>
+Date: Tue, 15 Dec 2026 10:44:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
- support
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Igor Paunovic <royalnet026@gmail.com>, Andy Yan <andyshrk@163.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- linux-rockchip@lists.infradead.org, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Jonas Karlman <jonas@kwiboo.se>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+Subject: Re: [PATCH v2 2/3] drm/rockchip: vop: Add support for RK3308
+To: thesnowfield@sakurapi.org
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
  Damon Ding <damon.ding@rock-chips.com>,
- linux-arm-kernel@lists.infradead.org,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
- <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
- <20261122152148.GC2881876@killaraus.ideasonboard.com>
- <ax2LoOcb78ToHyfo@saturn>
- <20261213062105.GE2111496@killaraus.ideasonboard.com>
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Yuanpai Zhang <ssp97@sakurapi.org>
+References: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
+ <20261208-b4-rk3308-vop-v2-2-7697e1ae05c0@sakurapi.org>
 Content-Language: en-US
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261213062105.GE2111496@killaraus.ideasonboard.com>
-X-HM-Tid: 0aa277912dd803a7kunmbfd290b67983cf
+In-Reply-To: <20261208-b4-rk3308-vop-v2-2-7697e1ae05c0@sakurapi.org>
+X-HM-Tid: 0aa277960e6503a7kunm13c07ac8799a41
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUgaVhhKQkNLHxgeH0gZGFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTU8ZVhgZHkxPGkIfThoYSFYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=PhhHcL28LjZxsjrlOEEzaVG78UTcK5dshig1olUAnrj3OYBtv+Ip2yc+4xHKiX2qz6jtDqpuNi+yfkpwZ0RqA2QWh5KPMXw5oxaqZEkPD5Fqi/ezMFN73TEeVrv86kWdePzvBgCM4k+wNa9U6dt+yEQlB7TDuVkGPQKFJX4N9tA=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=0M5yR+BR/zioHAWLG74jDkuUoYMIyWVlmMsf99KJPak=;
+	b=jzCRhvVEU+pRbG4yySGLEq/RN8m/jLKA3FfxoWzn+p5k8DqBh4+nJg86tNZIcHwpd/24A6CvSPJJBo4gNzLiAvo8MLR7ewFF/w64Nn32GL6be9rpOST8CwQ2rsIrCcw/y72fRq9BI8QePtbag8kQOC/YQmHgxqX+8i1Q9xoAxNU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=RbkFyTrz/9p/a+HbgPG7FPljggbVz1/Y0Z4FdXCsB3g=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_183859_251153_C3D8467D 
-X-CRM114-Status: GOOD (  28.90  )
+X-CRM114-CacheID: sfid-20261214_184422_523089_D71F1F36 
+X-CRM114-Status: GOOD (  12.46  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,160 +87,87 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On 12/8/2026 11:55 AM, Chiyuki Akatsuki via B4 Relay wrote:
+> From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+> 
+> Add VOP support for the Rockchip RK3308 SoC:
+> - Internal RGB LCDC output interface.
+> - WIN0 (primary, with scaling) and WIN1 (cursor) planes.
+> - Max output resolution of 1920x1080.
+> 
+> Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
+> Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
+> Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++
+>  1 file changed, 40 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> index 72301e0a3..38fb863be 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = {
+>  	.max_output = { 1280, 1280 },
+>  };
+>  
+> +static const struct vop_output rk3308_output = {
+> +	.rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0),
+> +	.rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1),
+> +	.rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2),
+> +};
+> +
+> +static const struct vop_common rk3308_common = {
+> +	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
+> +	.cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0),
+> +	.dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14),
+> +	.dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8),
+> +	.dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7),
+> +	.dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6),
+> +	.dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2),
+> +	.dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5),
+> +	.gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0),
+> +	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
+> +};
+> +
+> +static const struct vop_win_data rk3308_vop_win_data[] = {
+> +	{ .base = 0x00, .phy = &px30_win0_data,
+> +	  .type = DRM_PLANE_TYPE_PRIMARY },
+> +	{ .base = 0x00, .phy = &px30_win1_data,
+> +	  .type = DRM_PLANE_TYPE_CURSOR },
+> +};
+> +
+> +static const struct vop_data rk3308_vop = {
+> +	.version = VOP_VERSION(2, 7),
+> +	.feature = VOP_FEATURE_INTERNAL_RGB,
+> +	.intr = &px30_intr,
+> +	.common = &rk3308_common,
+> +	.modeset = &px30_modeset,
+> +	.output = &rk3308_output,
+> +	.win = rk3308_vop_win_data,
+> +	.win_size = ARRAY_SIZE(rk3308_vop_win_data),
+> +	.max_output = { 1920, 1080 },
+> +};
+> +
+>  static const struct vop_common rv1126_common = {
+>  	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
+>  	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
+> @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
+>  	  .data = &rk3188_vop },
+>  	{ .compatible = "rockchip,rk3288-vop",
+>  	  .data = &rk3288_vop },
+> +	{ .compatible = "rockchip,rk3308-vop",
+> +	  .data = &rk3308_vop },
+>  	{ .compatible = "rockchip,rk3368-vop",
+>  	  .data = &rk3368_vop },
+>  	{ .compatible = "rockchip,rk3366-vop",
+> 
 
-On 12/13/2026 2:21 PM, Laurent Pinchart wrote:
-> Hi Sebastian,
-> 
-> On Sat, Dec 12, 2026 at 07:14:50PM +0100, Sebastian Reichel wrote:
->> On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
->>> On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
->>>> Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
->>>> driver. Support is not enabled automatically and must be hooked up
->>>> in the platform specific glue code.
->>>>
->>>> The early bits of the dw_dp_probe function are split into a new
->>>> function called dw_dp_alloc, so that the platform driver can assign
->>>> it before running dw_dp_probe. This is necessary because the runtime
->>>> PM resume/suspend events land at the platform driver and must be
->>>> forwarded to the helper once runtime PM is enabled in the middle
->>>> of the probe function.
->>>>
->>>> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
->>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->>>> ---
->>>>  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 +++++++++++++++++++++++++-----
->>>>  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
->>>>  include/drm/bridge/dw_dp.h                |   7 +-
->>>>  3 files changed, 187 insertions(+), 35 deletions(-)
->>>>
->>>> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> index b4eed4d0a520..4d61ca8f0174 100644
->>>> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
->>>> @@ -329,6 +329,9 @@ struct dw_dp {
->>>>  	struct dw_dp_plat_data plat_data;
->>>>  	struct drm_bridge *next_bridge;
->>>>  	u8 pixel_mode;
->>>> +	bool usbc_mode;
->>>> +	bool usbc_hpd;
->>>> +	bool pm_active;
->>>>  
->>>>  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
->>>>  };
->>>> @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
->>>>  	if (WARN_ON(msg->size > 16))
->>>>  		return -E2BIG;
->>>>  
->>>> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
->>>> +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
->>>> +	if (ret)
->>>> +		return ret;
->>>> +
->>>>  	reinit_completion(&dp->complete);
->>>>  
->>>>  	switch (msg->request & ~DP_AUX_I2C_MOT) {
->>>> @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->>>>  	struct drm_connector_state *conn_state;
->>>>  	int ret;
->>>>  
->>>> +	ret = pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
->>>
->>> What's wrong with the usual pm_runtime_resume_and_get() (which
->>> does not set RPM_TRANSPARENT)?
->>
->> I wrote the bridge layer in a way that it works with or without
->> runtime PM support.
-> 
-> Is it worth the complexity ? Do you expect a need to run this driver on
-> !CONFIG_PM platforms ?
-> 
->> It is only enabled when the platform sets
->> plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
->> call succeeds when RPM is not enabled instead of failing with
->> -EACCESS.
->>
->> Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
->> the same. So RPM_TRANSPARENT is used throughout the driver and
->> not just here.
->>
->>> The pm_active logic seems overly complicated. Runtime PM is
->>> reference-counted, if you need more than get/put, please explain
->>> why.
->>
->> The complexity is due to atomic_enable being void and me not simply
->> ignoring the failed state and running into SErrors as a follow-up.
-> 
-> Have you encountered that ?
-> 
-> If .atomic_enable() being void causes complexity across drivers, then a
-> core change would be a better solution.
-> 
->> See also Dmitry Baryshkov's talk at LPC:
->>
->> https://www.youtube.com/watch?v=5Ell3CpdCr4
->>
-
-I just watched this talk, and it seems people want to add some
-new hooks, like atomic_pre_enable/atomic_pre_commit to achieve
-state rollback. I guess Dmitry will try to add them in msm first?
-
-But this obviously needs more discussion. I think it's too big if
-this series includes this. Maybe we can use these methods first
-and migrate once the state rollback mechanism is ready?
-
->>>> +	if (ret) {
->>>> +		dev_err(dp->dev, "runtime PM failure\n");
->>>> +		return;
->>>> +	}
->>>> +	dp->pm_active = true;
->>>> +
->>
->> [...]
->>
->>>> @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
->>>>  	dp->rstc = devm_reset_control_get(dev, NULL);
->>>>  	if (IS_ERR(dp->rstc)) {
->>>>  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
->>>> -		return ERR_CAST(dp->rstc);
->>>> +		return PTR_ERR(dp->rstc);
->>>>  	}
->>>>  
->>>>  	dp->irq = platform_get_irq(pdev, 0);
->>>>  	if (dp->irq < 0)
->>>> -		return ERR_PTR(dp->irq);
->>>> +		return dp->irq;
->>>>  
->>>>  	ret = devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
->>>>  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
->>>>  	if (ret)
->>>> -		return ERR_PTR(ret);
->>>> +		return ret;
->>>> +
->>>> +	/*
->>>> +	 * Disable IRQ a second time; this ensures the interrupt is only
->>>> +	 * enabled when the bridge is attached AND runtime PM is enabled.
->>>
->>> I's quite unusual to disable interrupts manually when runtime-suspending
->>> a device. Please explain why this is needed.
->>
->> It ensures there are no issues with spurious interrupts. Running the
->> interrupt handler while the device is runtime suspended is a safe
->> way into an SError. FWIW I don't expect any spurious interrupts to
->> arrive, but it's also not very expensive to handle it in an
->> always-safe manner.
-> 
-> Please document that somewhere then.
-> 
->>>> +	 * Also register a devm action to restore the correct balance during
->>>> +	 * device removal.
->>>> +	 */
->>>> +	disable_irq(dp->irq);
-> 
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
 -- 
 Best, 
 Chaoyi
+
 
 _______________________________________________
 Linux-rockchip mailing list
