@@ -2,62 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314CD606A31F
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 17:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A832606A32C
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 17:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=epxQ41S5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oE7T1ocd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cbEUS20W;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBRjH9Xw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:Cc:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OQ1Av+FKCYeiW9lrYtpuLujSx3W/jre8/U4m0Z9O0Gw=; b=epxQ41S5ZA2RaW6IK2s1ZkOkS3
-	qPAi8an8FX/LjzClzndEaWQrqYeNqRnttcb59DYZi0YThvCWHG2bA0rv++3QbQz1W/ju62mXgr4PE
-	Bl0/tFhJLNIT/o9ZgSQo5uJFueEoR/R6umYdhiP75Ji/tr7xXke1QMQ3I9XTA6twJ0NuTXr2sSbZv
-	4ifRxESyj+jclilrPyPhXu1VJxn7j60LRYEAYOl57HGOpMH083L9yrl3vBWfrLfVj/Dsbf6jZ2Kj0
-	8gvrR6BtFcuZ7BbsYzUg9ozls8qRfa5XxrKr3cHF28asnGxNRZS983cGbINnYZEILYe9lNQwdL7gA
-	6MXPO1wg==;
+	bh=Yw15XKcr1sKnNizW/DUMO0iD0CHaDJyFqzQx21J/wM0=; b=cbEUS20WkIFvwhNyq3I5L3d0ov
+	CSQA1ma99nuO3PK7w1lPYplSP1pW7BRvDhaTc0u43VxZ9pXceJx4CGh+7S6ZEw+F5bFrVj5BUo+tY
+	PpWa08JNK/zCnnKpdIA92IpmUBRSIl+LaVyFshR1ZEcllTfRE5PgvoplNurImaqrQGgZO6JaUkaLh
+	zeiElEJOK62e2Bwv1KWeWKIzhCpGOG6e47hZUucN7bGgUvo1HRSVljG3fhzTkl99zq9wX3/Agacq/
+	dDJ56+4EuJlZjUdGBcXPPLEsn6fx0YGciRTcjtog2ptMWN48GR40KjKfFzg0bgUoZYOczbMVl8B5/
+	/m/aqBjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWVY-0000000BJCo-3jSU;
-	Tue, 15 Dec 2026 17:40:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdWkV-0000000BLCA-1S4F;
+	Tue, 15 Dec 2026 17:55:39 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWVT-0000000BJA5-0eV3;
-	Tue, 15 Dec 2026 17:40:07 +0000
+	id 1xdWkT-0000000BLBg-3nuW;
+	Tue, 15 Dec 2026 17:55:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 59B3C625DA;
-	Tue, 15 Dec 2026 17:40:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0C2F1F00936;
-	Tue, 15 Dec 2026 17:40:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 296CD625C7;
+	Tue, 15 Dec 2026 17:55:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8A1F00936;
+	Tue, 15 Dec 2026 17:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356406;
-	bh=EF/dWOi+r5J12FkWNcyKOFZQfzW2kWIEGlS/FEQYTU0=;
+	s=k20260515; t=1797357336;
+	bh=aLaqtzZ+g2SsZqAbXp3wupYiVcRzjPtnriBy/cZ5K/0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oE7T1ocd1jLGjQVFwYVW6td7KS9XvdYnFl/RVCQhrgNn6+aJ1dlPrDZ9mPopiNwGI
-	 L/dVR6xBz9WpzO23GSqdIa4bdQ/1nbzQt9Fn5vIZQzbZYjtIhr+Pqs2u/DW3fb4b2r
-	 9ykR/soVAUIhhHh4WXvCHVUfT7tu57yshcl9NzMtQ9X9EFkGhZ/z5KLzQOXEAdc3t6
-	 LuME+4XsQJBFAWyWs0t5E0+61Qb2OsRmVnm4GJxNXxvlgDtvpJTWujNKLeySEtIFm+
-	 Ql4RDMesLTAa486TIRZs1AFtzypAVtzFVRqLErqr9GUYI8tf632Wmo1kDCAZohpBFf
-	 bUT5PCKdQ/4Cw==
-Date: Tue, 15 Dec 2026 17:39:59 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Message-ID: <20261215-tycoon-object-35a3ee149be4@spud>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
- <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+	b=ZBRjH9Xw6ZcpMXOefdWtRQoJKxHAkUv6RtL/iBAbRSwtFUpimmO1oHmnp4lxzdg1g
+	 ddpNL12Bv/asaVR3KWVF+Nu9pdsz3jTkonJSGrLIA8L8eK9Ni8NIAE0HtYyit8WGR4
+	 5n71tOmpuNs0NLw2ur6lPHTT0ZT6NZL8oW4pyE6oeJbywnIa4Id9FZnoGBuz7OHYpr
+	 cc/YqpgmeKnOggcA7jbXtzhNYG4p5cyMKT+gn16NuHuIQJm2V13mANTj3cyPFJT5Wx
+	 wcapDyj4mCVtDWx2W+yOpWc05ZGvmEbTR2GN6v3PTHZZQkEsJWWQSYdnZXL4z9vxr1
+	 Q21v1Q6PD+7sg==
+Date: Tue, 15 Dec 2026 11:55:35 -0600
+From: Rob Herring <robh@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Subject: Re: [PATCH 1/4] dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+Message-ID: <20261215175535.GA2739550-robh@kernel.org>
+References: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
+ <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+Content-Disposition: inline
+In-Reply-To: <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,178 +63,33 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
-Content-Type: multipart/mixed; boundary="===============4003620835205704177=="
+Cc: devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, Dennis Gilmore <dgilmore@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4003620835205704177==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qRGHXyVWpm3a/5M9"
-Content-Disposition: inline
+On Thu, Dec 03, 2026 at 08:50:59PM +0000, Igor Velkov wrote:
+> Reference usb-hub.yaml instead of usb-device.yaml, so that a board can
+> describe the downstream ports of the hub and the devices wired to them.
+> Drop the peer-hub definition, which usb-hub.yaml already provides.
+> Limit the port numbers to the four downstream ports.
+> 
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+>  .../devicetree/bindings/usb/vialab,vl817.yaml       | 21 +++++++++++++++------
+>  1 file changed, 15 insertions(+), 6 deletions(-)
 
---qRGHXyVWpm3a/5M9
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+There's a similar patch already applied.
 
-On Wed, Dec 09, 2026 at 11:37:12AM +0800, Damon Ding wrote:
-> Hi Conor,
->=20
-> On 12/9/2026 3:42 AM, Conor Dooley wrote:
-> > On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
-> >=20
-> > > > > +
-> > > > > +  interrupts:
-> > > > > +    maxItems: 1
-> > > > > +    description: Used by the individual functions to signal even=
-ts.
-> > > > > +
-> > > > > +  "#address-cells":
-> > > > > +    const: 0
-> > > > > +
-> > > > > +  "#size-cells":
-> > > > > +    const: 0
-> > > > > +
-> > > > > +  pwm:
-> > > > > +    type: object
-> > > > > +    allOf:
-> > > > > +      - $ref: /schemas/pwm/pwm.yaml#
-> > > > > +    additionalProperties: false
-> > > > > +    description: PWM generation function.
-> > > > > +
-> > > > > +    properties:
-> > > > > +      compatible:
-> > > > > +        const: rockchip,rk3576-pwm-output
-> > > > > +
-> > > > > +      "#pwm-cells":
-> > > > > +        const: 3
-> > > > > +
-> > > > > +    required:
-> > > > > +      - compatible
-> > > > > +      - "#pwm-cells"
-> > > >=20
-> > > > Why is this not just part of the parent node?
-> > > > There's no conflict of resources, it looks like a convince to probe=
- a
-> > > > driver rather than some actual property of the hardware.
-> > > >=20
-> > > > > +  capture:
-> > > > > +    type: object
-> > > > > +    additionalProperties: false
-> > > > > +    description: PWM capture function, exposed through the count=
-er framework.
-> > > > > +
-> > > > > +    properties:
-> > > > > +      compatible:
-> > > > > +        const: rockchip,rk3576-pwm-capture
-> > > > > +
-> > > > > +    required:
-> > > > > +      - compatible
-> > > >=20
-> > > > Same here, no properties at all so this looks like it exists just to
-> > > > probe a driver conveniently.
-> > > >=20
-> > > > Why can't you drop the child nodes entirely and do your pwm v
-> > > > tach/counter decision based on whether or not there is a #pwm-cells
-> > > > property in the node?
-> > >=20
-> > > Agreed. Will follow your suggestion in v7.
-> > >=20
-> > > I think the boards can use /delete-property/ to make that choice, sin=
-ce
-> > > there are only two functions now.
-> > >=20
-> > > For the future: when we add more functions (say an A/B phase counter =
-or
-> > > IR transmit), would a "rockchip,pwm-mode" property selecting the
-> > > function be acceptable, similar to "atmel,usart-mode" in
-> > > drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
-> > > drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
-> > > function driver based on the mode?
-> >=20
-> > It's going to be hard to add this after the fact though, because what is
-> > the default that no property represents? The current binding brings in
-> > two modes - counter and PWM.
-> >=20
-> > This kind of thing is why we like having bindings complete from their
-> > addition, even if the drivers don't make use of the features.
-> >=20
-> > A/B phase counter sounds more like a counter mode than a PWM mode. IR
-> > transmit on the other hand does seem like a PWM-ish thing, but how does
-> > it actually work? Seems like something that would require more
-> > properties than just a mode in order to use properly, like a carrier
-> > frequency or similar?
->=20
-> Let me list all PWMv4 IP functions, all mutually exclusive. This series
-> only implements the first two:
->=20
-> 1. PWM TX: standard PWM output
-> 2. Capture: measure pulse durations on input
-> 3. Frequency meter/Counter: measure input signal frequency or count
-> input edges
-> 4. A/B phase counter: quadrature encoder, motor control
-> 5. IR TX: infrared transmit
-> 6. IR RX: infrared receive
->=20
-> #pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
-> subsystem and are mutually exclusive with capture; a generic counter
-> mode would still need extra properties to differentiate them. IR RX
-> works with the standard `linux,rc-map-name`, while IR TX has no matching
-> standard binding.
->=20
-> So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
-> select the mode up front would be a better fit.
-
-Oh god, I let this get away from me - sorry.
-
-I think doing something about this up front is the right idea, yeah.
-foo,pwm-mode doesn't seem all that far from having different
-compatibles, but we much prefer things to be done that way.
-
-Having a mode for pwm itself feels redundant, so maybe you have
-
-foo,pwm-mode:
-  type: string
-  enum:
-    - pwm
-    - bla
-    - blah
-    - blagh
-  default: pwm
-or just made it mutually exclusive with pwm-cells (in which case my OCD
-objects cos foo,pwm-mode then can't do the thing it is named after!)
-
-
---qRGHXyVWpm3a/5M9
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayF7bwAKCRB4tDGHoIJi
-0ii8AP0V08XD8rG0m4btecu9+AchxVZcnhMoZOJAv9aoNwoXngEA/9nDbHyDsJP1
-3S1nk3h1n88i11AgzKT579nlEVBPDQ8=
-=Nt+J
------END PGP SIGNATURE-----
-
---qRGHXyVWpm3a/5M9--
-
-
---===============4003620835205704177==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Rob
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============4003620835205704177==--
-
