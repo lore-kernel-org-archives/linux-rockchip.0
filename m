@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E364C606A321
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 17:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6A6606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 17:12:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VOo0Lvii;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhvO//MY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NDVu5jnF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CM9jRbVO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,95 +14,97 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=m94yFlgsEwWkjbHVfAA4TIoSH2HCikRVs0dUUYG7d0E=; b=VOo0LviiJEwXl82ZT8dFny4J1r
-	LtbBPFrhq9PLtLTQhKLm/dZ6AiO7Fx28zGLRlrVbApcU6Al3BseUbWel8ZZx9LZXGO8hAzUuScVAo
-	6IG+LXSRFbgZNUop21wzdU3yEMJuhXrsVN8PDrd4K0NhxVCzfK2EQTI4We7zsSdD2W0Ovb8G+Shf6
-	lz7BbPKDDzgyWnRgT5V4+oDiTiy4oqPmUl3qwv92UTdxU66t4NnYQiptAiqv8ubGHb/O3rwyLNNFN
-	pl3qDPiiL5JOuSeqVNx8d7GRhAqgAa6WieDfgl7RX0ikLu5aViConJ+AYri9rTfWQBABETnQGS5SE
-	vj1RCflw==;
+	bh=XGyWz6/zb/fK+DbHcex2HvbTkIGJL1RXCw3eynmKhb0=; b=NDVu5jnFNE/FWiseA0v87CqUbm
+	CRqEYMX1lihUYsqZSJy2/q3uI/Lt8+5w9LefjHMlLU/PE3rQ+8naJjVeIMFDwe/SAKrYcaA28UjpI
+	PLmekwI9FXZrPKqu0Mqijx3WKELonwqG9Lvs5eEpzmnWt1GZKlsLPeEdT9UDBmw4W2/oxzokcCY9Q
+	RuqU/+7MLNqhmVhKSjEBvWXQmUF8ZAaiTaYKKbZbUH5A1SBRVI+dI88680hyWnIrJIkLpLqLq0j/4
+	b++d91dWiPDGIFTKWgb0nJtwufIESM3ezo5L03QJu080cVx93A5+752mCvR7dDZhTBLHEjKoG9/3q
+	MR/6enBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdW4d-0000000BEaP-2Yn0;
-	Tue, 15 Dec 2026 17:12:23 +0000
-Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
+	id 1xdW4e-0000000BEbi-0J8M;
+	Tue, 15 Dec 2026 17:12:24 +0000
+Received: from mail-dl1-x1230.google.com ([2607:f8b0:4864:20::1230])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdW3R-0000000BENm-3N6o
+	id 1xdW4L-0000000BEOa-1wL3
 	for linux-rockchip@lists.infradead.org;
-	Tue, 15 Dec 2026 17:12:17 +0000
-Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38a456f1491so2319050eec.1
-        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 09:11:05 -0800 (PST)
+	Tue, 15 Dec 2026 17:12:18 +0000
+Received: by mail-dl1-x1230.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1119507c88.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 09:11:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354665; x=1797959465; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797354678; x=1797959478; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BT5zQhjmJOw0PmP583Ad7viv2mQNwWXjCzPz6wloEbU=;
-        b=KhvO//MYmlO1IXcSj0sI6kmI69seiK6lFkwG3uCLX/sgNfQ99yj9QXX7aICESfv8Ct
-         QM2NwfOV+EPSTxN5r5A9V310E7uNoo3YFibXTIWOdLmP67bLfhXRXoXfShwmvlA6OYq9
-         08Hj8/AQRni7wO/wbhYHZmG0Hq2Vh41ZUKT8e63r1PuYJmJy4gD1jqM6ha7YHRnPo1o9
-         EqH9ypDip7X5sLIEklb86BQAYQZahECW6IIm1dJont/8Lb4GnMPhX58jJTfi16NdFcFR
-         bRn0e93dsx5kLXrRHgM9RB2oueA5CTIwrkYhoKkYqfFR0mzGflcOAWkEzJupCgOCSFq1
-         7jyg==
+        bh=Ei0z7Kt8g2jd2A6A/1wgT4vXHKyvCnVjqFg2EYVn5Ew=;
+        b=CM9jRbVOFQj3RMuh9F7fZ6Kkg+n5b00hPcSOj7cXIYUjpo2JZ3TIW5hkK7+UQ4tTyX
+         6Hf26vd+PcfDinxeq3hznMWI1I53RPkYtIughPWp0Xpkhmabc4uGAA6h6MalyWL+Hox2
+         5Fwg78M161Uha3QxqVWGBnwDGc+Knkl3xmybx8kIYf5na6+fByuNJqDd75vQqpeaHHKl
+         H8sbmJJMXKjw008jJHTsrG0nkkzzYe3QnlitIz/NiUgVbTKLyulEyYY0BG6EWCAqHvgZ
+         sR6CYGnwcjM8weTlpiszCpbQ6sULOBeFRFwsAqqPV47rWRsO9hTiNkZg7SIhDenmDAUJ
+         ctag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354665; x=1797959465;
+        d=1e100.net; s=20260707; t=1797354678; x=1797959478;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BT5zQhjmJOw0PmP583Ad7viv2mQNwWXjCzPz6wloEbU=;
-        b=bYIzHk2mPq+nUI0bvm2u8cliVZWgZgza4MlmwFg9+Mq78IZQ6mB8KFqNXqHGmY6mIz
-         3G+pdFKLcIuIUAXIRUDK/NvErH5lwlwWf6CxgiAgBC9+QTice5WqULRzkpVbAZjv/0/U
-         tN9DoPLSHO355MfX8IEXjrffdwiZhCI1MRP0gt4KvEfQytyTAgF21xnhYTa0NfZRwlGV
-         PlHnljNS0zo/1WP2jOxurGQlbnEbbb5ru9Oo5IAOP4riFBscL4k4r3Tm0a8Sxj1sXj6/
-         diyigx3jnq2UDtY71RyqlvtuC0WC2sgfX+4f7DJ96ksqYg17muKWGmCQf/TznUh5Vob7
-         m/QQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBJaoHymT+Pj6Q5SAhucyG5F5SHK09QEl3Hv/y1S1PQB/SN3SO2URAOp8M3tuZRVIz9wfx4PYRitZA02ZoIw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEuiXvXzKsTukzTPGwPd3ZzQg7tUu7LbhqLgHulgKo2DUZoqG8z
-	N153twN/nc/Bwgj/qyt+6VjCyVMa75lXVD+i4mGy0uES1FptF2B8sQGu
-X-Gm-Gg: AZFdTZdsRb3x0CCdGhYFljGu05JZjRoqDtn6vwhuME4x+XHo/Ivc8T+jLVZyhjzOnqG
-	OwKsUthJgBSZMdLIMRkStjjOIiMcrZW26zYrcA73238auKpXRmpRGpUksjcSH8jdLvjwxVY9Nva
-	77PvMylIGgUpSY2nu6kao/Iiw7D83QuBx1DHfqGp3Nwz9CKzFfnxlL88orJDZ5vjmBdHCXpWMsv
-	ZSxNz7TK1QUcUjwPYzeXa06PYjP2iT3MzgFR7h0zyF658NbzxviwglWUAp20873tBxx42XIlCao
-	B4d3eYx/FhohB+NCHxpdXn1NBDAKfIeosEorJbp9vJJqwFQuSbZDJ4rW+sCECgnSfJsPc+1pHdB
-	coy5Ay/J2rOorxsUBBtxxkA3k4v5ibrm34hNiCSUWD+u73163c9EInu+bE7f63N4smnEJEuD74O
-	hcCzrF9zKGbsIdEU+gdrj486RmRe/WXnSlTr9FAEESJz1re2sutMKfOcrWqv09HMY00rHKmSOG1
-	pvePVN/v73uzQ0HYOJ5jrPrgOibuEHiH8ZvIlpDVjXqP+sCOnt+PWU+Pbmq3QqAWagMHzN7A5Yz
-	u3IOn2gO3UqDFYnF7ddC136KAiyNbJ8ZFZlEZjMkDoyHdBAxrrejVPdkQKMOkf76NLJmrER1wrc
+        bh=Ei0z7Kt8g2jd2A6A/1wgT4vXHKyvCnVjqFg2EYVn5Ew=;
+        b=mzNT8vrJUbDRU/MzwbZbdCDJQtXNuxb/1Nw6Uskl3v8I0NKA/VJUFWSCgkK5mw5BUU
+         tRegoLHUbe9Br/T/xDIEl9cxXs8PacwMITsTXSYI4eSJr4+F3LQ6R/I8d89Ez4DWLps+
+         ixNop+wLeMLCWPFyIXioEXnzQ1WojWCSqGN8cmwSdnuMOw8VqwrZ3nxyCiLKD9mrCP2v
+         ObLENeWZsxcRVwWw9Ds4f/mVkxr4x3BJgZs8ttHc9AvrlkO74hD15I4777nej59WagDX
+         0KQylicew6Ow/cmbWz3kkJ+EG/CoTKykSa1V4HoRWZM+5tpp9/nxO5CxRVnkQMgOjXPq
+         tdfw==
+X-Forwarded-Encrypted: i=1; AL+hErGKmKN6zpWpKwRcYaxmGBqIxF4GK0ZGZvjJ3PaX+AmR6lWZscyO1AZKzx5iQ/Et8nwSq2aQF+anA94gdaB87g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHbDVir/m8CcSfyAZcddKc+pKodi+bjSnijRli1CKq/21/BvoEM
+	yZFHB2EOJ+9pwySdLSXI/WGW0zHLSdV5B8jRIoOePMVBx0KCHYC2P3GY
+X-Gm-Gg: AZFdTZduA+3S3ha8UhEP2hEWiEr2a5YUtNKDasvpKDM6gYwx0WImYo9iXNDF00aIOEN
+	oxaRC3D8tCQ1oS5/5FPMwfJ4YPfTmwdcbV4tYLu4sLuF6BYJNBW8xT0CEhRprPv1sppYiHnOOfS
+	D0Q/xQchDj+rU2AHSb4D8YSoSwzocRpyOB8TZyptqkC66o57txkn6eZooKFVS+yD5u/TxP1uVo4
+	8VRxQ0uZOP+cSpLsk6oqR4nwxlLQEVfZGKreOPVWF6mwZbaqYqh1LzMObsQmXKkKYmxxAQNoLiP
+	PNia8WlHskzGuyJmQuLZCEKS8qWYp+Yv+Ae5yNIaPC+p2UyoNIPD0VdnUsnBSTFhq8bQTwr4AC5
+	joj8hFfOSjt6CZJn4AiY8iDN5wYP6JWD7hQSbctianXmAU57RTlcu/Cb2WfAU97eytujCxplFvX
+	0gBiGJ6SLu1031Skb0kMvppKd9K8lMKk3FoUTiWnXVcusV0zKMCaw4qrxsQlEBhkRlKdpEnsm+E
+	T2iT74NcBTWB/J5WBpCazc2VNjFFOZpSdfMGV+j7I9YonHoZCJR+t3O8rUtQgsW6orn0xOAfgFa
+	MZvVNcVXmOEumo8OtpfFL1t7fy4QlDMtKOY95eLRdpRohpf1kT4tMTPCaykTssSe62JznRHRFHg
 	=
-X-Received: by 2002:a05:7300:f692:b0:380:c3d7:c263 with SMTP id 5a478bee46e88-38a407cba4emr4331142eec.5.1797354664698;
-        Tue, 15 Dec 2026 09:11:04 -0800 (PST)
+X-Received: by 2002:a05:7300:80d6:b0:366:83dd:46f7 with SMTP id 5a478bee46e88-389fc94be6bmr12701346eec.17.1797354678004;
+        Tue, 15 Dec 2026 09:11:18 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm6316175eec.13.2026.12.15.09.11.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm6316175eec.13.2026.12.15.09.11.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:11:03 -0800 (PST)
+        Tue, 15 Dec 2026 09:11:12 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
+To: Sergei Khomenkov <shomenkow@gmail.com>
 Cc: Weihong Guan <weihong.guan@gmail.com>,
 	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
 	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Andrzej Pietrasiewicz <andrzej.p@collabora.com>,
-	Sergei Khomenkov <shomenkow@gmail.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Hugues Fruchet <hugues.fruchet@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 2/5] media: verisilicon: Keep the encoder coded size in sync with OUTPUT
-Date: Tue, 15 Dec 2026 17:10:44 +0000
-Message-ID: <20261215171051.2074901-1-weihong.guan@gmail.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] media: verisilicon: program the JPEG encoder stream limit in 64-bit words
+Date: Tue, 15 Dec 2026 17:10:48 +0000
+Message-ID: <20261215171051.2074901-5-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126-hantro-jpeg-enc-fixes-v3-2-07357d84a64b@gmail.com>
-References: <20261126-hantro-jpeg-enc-fixes-v3-0-07357d84a64b@gmail.com> <20261126-hantro-jpeg-enc-fixes-v3-2-07357d84a64b@gmail.com>
+In-Reply-To: <20261124-hantro-buflimit-v3-2-780903970ca0@gmail.com>
+References: <20261124-hantro-buflimit-v3-0-780903970ca0@gmail.com> <20261124-hantro-buflimit-v3-2-780903970ca0@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_091203_736391_9703C893 
-X-CRM114-Status: UNSURE (   8.40  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_091205_563236_8169BC9E 
+X-CRM114-Status: GOOD (  10.64  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,22 +126,30 @@ X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 05:00:54PM +0000, Arun Iyengar wrote:
-> Setting the OUTPUT format leaves the coded size at the 96x32 default,
-> so the JPEG header does not match the encoded frame.
+On Tue, Nov 24, 2026 at 04:40:18PM +0300, Sergei Khomenkov wrote:
+> it write up to 56 bytes past it. rockchip_vpu2_jpeg_enc_set_buffers()
+> has the same bug with VEPU_REG_STR_BUF_LIMIT, which
+> rockchip_vpu2_jpeg_enc_done() reads back as a bit count; give the VEPU2
+> the same limit.
 
-Hi Arun,
+Hi Sergei,
 
-Tested on an RK3588 laptop (VEPU121), v7.4-rc6 plus the laptop's own
-patches, Sergei Khomenkov's stream-limit v3, then this series (3/5 and
-5/5 applied by hand next to Sergei's min_size lines, as your cover says
-they need git am -3; your lines unchanged).
+The VEPU2 side, which your cover says you couldn't test: an RK3588
+laptop (VEPU121, the VEPU2 JPEG code), v7.4-rc6 plus the laptop's own
+patches, then your v3 and Arun Iyengar's "Fix the JPEG encoder format
+handling" v3.
 
-With only the OUTPUT format set (NM12 1280x720, YUYV 640x480), G_FMT on
-CAPTURE reads the same size, sizeimage 6768 as your cover says.
+Without the series, a second YM12 job once faulted in the IOMMU with a
+write past its CAPTURE buffer.
 
-1/5 (a format change while CAPTURE buffers exist) I didn't provoke, so
-no tag there.
+With it, a quality 100 noise frame (1.85 MB when it fits) into 1 MB,
+100 kB and 8 kB planes ends with an empty buffer, no IOMMU fault and no
+timeout. 35 jobs into the default 6768-byte plane ended the same way,
+and the encodes that followed in the same boot were good (1, 10 and
+50-frame runs). So on the VEPU121 the unchanged VEPU2 interrupt handler
+seems to need no stop like 1/3's: the next job doesn't time out.
+
+1/3 is VEPU1 only and the RK3588 has none, so no tag there.
 
 Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588 VEPU121
 
