@@ -2,71 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54637606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDE5606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 14:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FChCH+oq;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=omG7eZA2;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=g3Se/+4T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uQucg6hs3kpVuC7Jmv6Yo8TO0boAeiR6nD7Gmc9EJpk=; b=FChCH+oqinHNT3yxdVxheAQnMz
-	RF+lkWtChTzOgWiLIoD7BjQi8+R7fq7oeIlJD3+B6uYFoEPoFz/uaSuV9H+MB1RQiKPGIbr+NUJYE
-	1GnXu29uoFlc8kQm+7cyrw365OiXKUI5UeOxzDNvfamMMLo8kFCDGlDwW4DHZcduQjjIJ5NZ+TDXU
-	0ixcqVjIoSN4P2thxdo/e25UB4dK3aZ0ZQ4xbskx+v5RSv0MMlcd1jw5+rVTdELGy7vwhf3a2tVS0
-	pId96EzhSotzey2fGnPB8JT1AYUdtMOtNhFKsTOl4XZMOA32MLcAerrRwkdsi3gDb1SHoxc8UrNFI
-	EJPlcExw==;
+	bh=VruDojgdI/yI+GF34ugbCQM3Je2KUOWfimBLuNIIvtw=; b=omG7eZA2tfniyAaffCYBX664/1
+	wz9mfL6EPJ5FdP6HpzhXRCX3pWOUxj3+5mjDbA4GK1tvzIOiFDmpAhOOM1aauyUC+pqqqutpXHQXB
+	z+RQUpnYyQ6kQeH1FkqJ6jzhxrWv3438kM2ICsZ+q6DV9Lkk8UpbmFGOuNh7WpRn0fGnHGMl6s4Vv
+	lPxIpMhAdqjmuWWDohpkaWkJVOBw7G3H/NcHr0dlwk3vTwghoAVC/r4FDGUW68936qapYD+DoGr2F
+	Rc5VDI/sj9PHBPGSS6WnUi61sd6tFqnIvQVBC4jDZUFC7oMWFjQ2SNhw/2rMcMWLT0SPvR668J7s4
+	wIK1HBKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT9R-0000000Am1Z-2eLb;
-	Tue, 15 Dec 2026 14:05:09 +0000
-Received: from sender5-op-o14.zoho.com ([165.173.182.14])
+	id 1xdTeN-0000000Arb7-2OsW;
+	Tue, 15 Dec 2026 14:37:07 +0000
+Received: from sender6-op-o14.zoho.com ([165.173.180.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT9O-0000000Am0l-2OMt;
-	Tue, 15 Dec 2026 14:05:07 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
+	id 1xdTeK-0000000ArYf-08DG;
+	Tue, 15 Dec 2026 14:37:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797345407; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
+	b=j+Bmqth9xNR9XpBXLcyboknXWXpSU+zQ+9+JKeZ5Y8HG48kNnM9L1JMufRjdq01gYPPFLDVctZwZ6x5T3yUJ15dY8ojDp3BbT5gVOqeUVTpGAhkNZEPHx/jE/NxWmXEg2gTjr3VV+Fhx6jsmmqYiPTXn6fOQs5GoVk6TH+OKU6A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
-	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
+	t=1797345407; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; 
+	b=HSca5epPO3gKQQkgX0wJI036iOrxhmpvbNQcdE60fp1aniNeDHI5/aBWAhgTqWHV3GXXpzUxdq8bZsWx+IXJmEhdkClDQk/dCbOf2ax/U2nfeK8Vm66GXnWiNGoHbC9ciXm8lE5OraTya3+wt4NCr+QoCOlWXpL/74/9vFZb4uQ=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
-	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
-Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
-Date: Tue, 15 Dec 2026 17:03:50 +0300
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=g3Se/+4T4ylkQ7vkFVmeHHE1IwDIfgvbKiDf+aITt8MJteIBPO6RQZdITKnabmhEi8vQ2KXyXucnpiqVPhegfHnitKnHVbmLCQMeUeZyTvGMJ3tmdXwO7jyfoRdDvZY8m8R+zceVN/XsbsAKnVr2VYbOwYgaFXJTgJDuX3ctLoc=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=gc3s7DyH+yRmzmcy1z1pNinIP1p98W8YG5mZ38vXJmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797345403848619.6695153806319;
+	Tue, 15 Dec 2026 06:36:43 -0800 (PST)
+From: Michael Riesch <michael.riesch@collabora.com>
+Date: Tue, 15 Dec 2026 15:36:31 +0100
+Subject: [PATCH] media: rockchip: rkcif: fix yuv422 packed capture support
+ for rk3588
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: Ricardo Pardini <ricardo@pardini.net>,
- Igor Paunovic <royalnet026@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
- <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Message-Id: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAG9QIWsC/yXMQQ5AMBBA0avIrDXRSVm4ilhQMwwJ0tIQcXfF8
+ i3+v8CTE/JQJhc4CuJlmSN0moAdmrknJV00YIaFRp0rN1lhde7BICq2GbPhzrR5AzFZHbEc366
+ qf/u9Hclu7wPu+wEfQo7AcAAAAA==
+X-Change-ID: 20261215-rkcif-yuv422-fc0ff4fd4b5a
+To: Gerald Loacker <gerald.loacker@wolfvision.net>, 
+ "Alex A. Mihaylov" <minimumlaw@rambler.ru>, 
+ Mehdi Djait <mehdi.djait@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Collabora Kernel Team <kernel@collabora.com>, 
+ linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@kernel.org, Michael Riesch <michael.riesch@collabora.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797345398; l=4465;
+ i=michael.riesch@collabora.com; s=20260428; h=from:subject:message-id;
+ bh=ZeJY8ENeXAP8mZ8IiBTlY1GrU6LFon5SvsruOK/CcHg=;
+ b=86qOABdjqcLHdwClsFn7CC0Knrky9VFnHXOUCIQW8PBW+ZgYPpPR9t2ESRx6WOrQgs7L9F4nN
+ y6JZi2CKrDKB/LUfjBWTEtpQ5Cv4UA3XSBw3AUAP4MqRQhjm1dqdHB5
+X-Developer-Key: i=michael.riesch@collabora.com; a=ed25519;
+ pk=tAbmpPTE1MELYweXqqDU40fa18uCO6s32GJL/RzyW2Y=
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_060506_695933_7D97E3E3 
-X-CRM114-Status: GOOD (  14.23  )
+X-CRM114-CacheID: sfid-20261215_063704_111818_55EFE9F7 
+X-CRM114-Status: GOOD (  13.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,50 +85,147 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 15:36, Ricardo Pardini wrote:
-> On 21/07/2026 08:41, Igor Paunovic wrote:
->> Add a shared simple-audio-card routing the receiver I2S DAI to
->> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
->> the receiver as bitclock and frame master.
-> 
-> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
-> 
-> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-> 
-> About the cold-start issue from your v3 testing note (EIO until a
-> video stream has been started once): the driver sets AUDIO_ENABLE but
-> never resets the audio domain, while the vendor driver writes
-> AUDIO_SWRESETREQ right after it. Doing the same in
-> hdmirx_audio_setup() fixes it here: capture works right after boot
-> and after each replug, without any video stream. I'm sending that as
-> a separate fix to linux-media eventually.
-> 
-> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-> anything else for those? Sorry for pestering, let me know.
+From: Gerald Loacker <gerald.loacker@wolfvision.net>
 
-Thanks for the testing. Feel free to send fixes.
+All the YUV422 packed formats (YUYV/UYVY/YVYU/VYUY) are incorrectly mapped
+to RKCIF_MIPI_TYPE_RAW8, resulting in corrupted data.
 
-Heiko, could you please apply the device-tree patches?
+Introduce a YUV422 packet type and an enum that represents the order of the
+components, and fix the definition of the MIPI capture formats. The YUV
+input order is known to be UYVY as per MIPI CSI-2 standard (data type
+0x1E). Then, implement the correct CTRL0 register content generation for
+the RK3588.
 
--- 
+Fixes: 2175323fdf82 ("media: rockchip: rkcif: add support for rk3588 vicap mipi capture")
+Cc: stable@kernel.org
+Signed-off-by: Gerald Loacker <gerald.loacker@wolfvision.net>
+[cleaned up for submission]
+Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
+---
+Tested on a custom RK3588 board with a Lontium LT6911GXD DP-to-CSI2 bridge
+as companion chip.
+---
+ .../platform/rockchip/rkcif/rkcif-capture-mipi.c     | 20 ++++++++++++++++----
+ drivers/media/platform/rockchip/rkcif/rkcif-common.h |  9 +++++++++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+index 4e172366f258..e7ca56bc99b1 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+@@ -40,6 +40,8 @@
+ 
+ #define RK3588_MIPI_CTRL0_DMA_EN      BIT(28)
+ #define RK3588_MIPI_CTRL0_HIGH_ALIGN  BIT(27)
++#define RK3588_MIPI_CTRL0_YUV_OUT(o)  ((o) << 18)
++#define RK3588_MIPI_CTRL0_YUV_IN(o)   ((o) << 16)
+ #define RK3588_MIPI_CTRL0_WRDDR(type) ((type) << 5)
+ #define RK3588_MIPI_CTRL0_CROP_EN     BIT(4)
+ #define RK3588_MIPI_CTRL0_PARSE(type) ((type) << 1)
+@@ -62,7 +64,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
+ 		.cplanes = 1,
+ 		.mipi = {
+ 			.dt = MIPI_CSI2_DT_YUV422_8B,
+-			.type = RKCIF_MIPI_TYPE_RAW8,
++			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
++			.yuv_order = RKCIF_YUV_ORDER_YUYV,
+ 		},
+ 	},
+ 	{
+@@ -72,7 +75,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
+ 		.cplanes = 1,
+ 		.mipi = {
+ 			.dt = MIPI_CSI2_DT_YUV422_8B,
+-			.type = RKCIF_MIPI_TYPE_RAW8,
++			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
++			.yuv_order = RKCIF_YUV_ORDER_UYVY,
+ 		},
+ 	},
+ 	{
+@@ -82,7 +86,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
+ 		.cplanes = 1,
+ 		.mipi = {
+ 			.dt = MIPI_CSI2_DT_YUV422_8B,
+-			.type = RKCIF_MIPI_TYPE_RAW8,
++			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
++			.yuv_order = RKCIF_YUV_ORDER_YVYU,
+ 		},
+ 	},
+ 	{
+@@ -92,7 +97,8 @@ static const struct rkcif_output_fmt mipi_out_fmts[] = {
+ 		.cplanes = 1,
+ 		.mipi = {
+ 			.dt = MIPI_CSI2_DT_YUV422_8B,
+-			.type = RKCIF_MIPI_TYPE_RAW8,
++			.type = RKCIF_MIPI_TYPE_YUV422_PACKET,
++			.yuv_order = RKCIF_YUV_ORDER_VYUY,
+ 		},
+ 	},
+ 	{
+@@ -691,6 +697,12 @@ rkcif_rk3588_mipi_ctrl0(struct rkcif_stream *stream,
+ 	case RKCIF_MIPI_TYPE_YUV400:
+ 		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x3);
+ 		break;
++	case RKCIF_MIPI_TYPE_YUV422_PACKET:
++		ctrl0 |= RK3588_MIPI_CTRL0_PARSE(0x4);
++		ctrl0 |= RK3588_MIPI_CTRL0_WRDDR(0x2);
++		ctrl0 |= RK3588_MIPI_CTRL0_YUV_IN(RKCIF_YUV_ORDER_UYVY);
++		ctrl0 |= RK3588_MIPI_CTRL0_YUV_OUT(active_out_fmt->mipi.yuv_order);
++		break;
+ 	default:
+ 		break;
+ 	}
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+index 08a213438d34..a5156f77f3a9 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+@@ -80,10 +80,18 @@ enum rkcif_mipi_format_type {
+ 	RKCIF_MIPI_TYPE_RAW12,
+ 	RKCIF_MIPI_TYPE_RGB888,
+ 	RKCIF_MIPI_TYPE_YUV422SP,
++	RKCIF_MIPI_TYPE_YUV422_PACKET,
+ 	RKCIF_MIPI_TYPE_YUV420SP,
+ 	RKCIF_MIPI_TYPE_YUV400,
+ };
+ 
++enum rkcif_yuv_order {
++	RKCIF_YUV_ORDER_UYVY = 0,
++	RKCIF_YUV_ORDER_VYUY = 1,
++	RKCIF_YUV_ORDER_YUYV = 2,
++	RKCIF_YUV_ORDER_YVYU = 3,
++};
++
+ struct rkcif_buffer {
+ 	struct vb2_v4l2_buffer vb;
+ 	struct list_head queue;
+@@ -126,6 +134,7 @@ struct rkcif_output_fmt {
+ 			u8 dt;
+ 			bool compact;
+ 			enum rkcif_mipi_format_type type;
++			enum rkcif_yuv_order yuv_order;
+ 		} mipi;
+ 	};
+ };
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+base-tree: https://gitlab.freedesktop.org/linux-media/media-committers.git next
+change-id: 20261215-rkcif-yuv422-fc0ff4fd4b5a
+
 Best regards,
-Dmitry
+--  
+Michael Riesch <michael.riesch@collabora.com>
+
 
 _______________________________________________
 Linux-rockchip mailing list
