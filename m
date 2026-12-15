@@ -2,69 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B20606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 13:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54637606A31D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1AfoP2Ck;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HJdTlmXv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FChCH+oq;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Subject:Cc:To:
-	From:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iTiirQVT7BeaWC8qZsxL58cJpNgjMAhpenXIphvcWYA=; b=1AfoP2Ckze1soIl89WvTv3koq3
-	qLFfh5neUezsONjFPRZAzBclfNoBqbGAqObzRvjDXPe59Z6icycU5bbQECnEBSfU7EccggDeOeqHE
-	eQGtH1AZ8ICzc6UzRil3JC3qfagh9PFEKHqXhouWfn4ySPscd+bM1Hdfanf+FhgXCGV+bR7SxNjxs
-	aCh0dgbrPAuBBnkuYX9ttLEsB+PiRNxtStetVz5eogPnoarYaXmqLEN683h7FUXeZf5s81jg7onao
-	I5TouS+w93yBzMD7024wl51w1kGq0DXG9XZ83NnRYuIIIoQu4Gx2/fvdiDFrp3h6QP5Seja+X8dhM
-	X+TZ64eA==;
+	bh=uQucg6hs3kpVuC7Jmv6Yo8TO0boAeiR6nD7Gmc9EJpk=; b=FChCH+oqinHNT3yxdVxheAQnMz
+	RF+lkWtChTzOgWiLIoD7BjQi8+R7fq7oeIlJD3+B6uYFoEPoFz/uaSuV9H+MB1RQiKPGIbr+NUJYE
+	1GnXu29uoFlc8kQm+7cyrw365OiXKUI5UeOxzDNvfamMMLo8kFCDGlDwW4DHZcduQjjIJ5NZ+TDXU
+	0ixcqVjIoSN4P2thxdo/e25UB4dK3aZ0ZQ4xbskx+v5RSv0MMlcd1jw5+rVTdELGy7vwhf3a2tVS0
+	pId96EzhSotzey2fGnPB8JT1AYUdtMOtNhFKsTOl4XZMOA32MLcAerrRwkdsi3gDb1SHoxc8UrNFI
+	EJPlcExw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT0A-0000000AkUv-01Fz;
-	Tue, 15 Dec 2026 13:55:34 +0000
-Received: from out-135.mta1.migadu.com ([2001:41d0:203:375::87] helo=mta1.migadu.com)
+	id 1xdT9R-0000000Am1Z-2eLb;
+	Tue, 15 Dec 2026 14:05:09 +0000
+Received: from sender5-op-o14.zoho.com ([165.173.182.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT07-0000000AkS0-22LM
-	for linux-rockchip@lists.infradead.org;
-	Tue, 15 Dec 2026 13:55:33 +0000
-X-Envelope-To: linux-rockchip@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=HHdAINh0LDYoNbb6qV4wehdfFi9MTrQ31EFet5qDWLs=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797342928; v=1; x=1797947728;
- b=HJdTlmXvaUVa6h1qYE50hyuhUW6Za1nxNAx8DnqoluBnu53TjmWPO5XHpCTSr+VRJTrvp7Nu
- Ye4IJNvRxdxjSW3qUOYCpF3TndaQ4B9D2Gmu6Gy97O6m4w2Fj59tk+4ZIPvN0EEo5AKFX08BZVE
- yO7b7AvzkZowXzp74q9ZoAclfGlMR3QjlL4DhbzYUll0+QbhGzF6MKIeQcKNTZA/UC8J8QwA9it
- EkO1K8nHYISqovn2Al0I6cWsq8Fx9Ew8by+2OqrpBAOrRfLiMPgbNLnZmOEOwmGXoUnKYkSwKl+
- J3m8Bc+khXIJ9GWClIJ8Ron2ARYn7Af1YZtbSr5EbGITA==
-X-Envelope-To: linux-rockchip@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 4599aed80137ba25;
-	Tue, 15 Dec 2026 13:55:26 +0000
-X-Mizu-Trace-ID: 4599aed80137ba25
-X-Migadu-Flow: FLOW_OUT
+	id 1xdT9O-0000000Am0l-2OMt;
+	Tue, 15 Dec 2026 14:05:07 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
+	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
+	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
+Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+Date: Tue, 15 Dec 2026 17:03:50 +0300
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Tue, 15 Dec 2026 14:55:24 +0100
-Message-Id: <DNLCW4U78UQZ.1WZDPJMPHZIDH@cknow-tech.com>
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Freimut Diener"
- <f.diener@pengutronix.de>, <wens@kernel.org>
-Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Andy
- Shevchenko" <andriy.shevchenko@linux.intel.com>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, <devicetree@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>,
- <linux-rockchip@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
- 5B/5B+/5T
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de> <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com> <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
-In-Reply-To: <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: Ricardo Pardini <ricardo@pardini.net>,
+ Igor Paunovic <royalnet026@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+ <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_055531_726168_BCF52798 
-X-CRM114-Status: GOOD (  13.72  )
+X-CRM114-CacheID: sfid-20261215_060506_695933_7D97E3E3 
+X-CRM114-Status: GOOD (  14.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,40 +77,52 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlIERlYyAxNSwgMjAyNiBhdCAxMjo0NyBQTSBDRVQsIEhlaWtvIFN0w7xibmVyIHdyb3Rl
-Ogo+IEFtIERpZW5zdGFnLCAxNS4gRGV6ZW1iZXIgMjAyNiwgMTI6MjM6MTIgTWl0dGVsZXVyb3DD
-pGlzY2hlIE5vcm1hbHplaXQgc2NocmllYiBDaGVuLVl1IFRzYWk6Cj4+IE9uIFR1ZSwgRGVjIDE1
-LCAyMDI2IGF0IDc6MTfigK9QTSBGcmVpbXV0IERpZW5lciA8Zi5kaWVuZXJAcGVuZ3V0cm9uaXgu
-ZGU+IHdyb3RlOgo+PiA+Cj4+ID4gUmVtb3ZlIHRoZSBETUEgcHJvcGVydGllcyBpbmhlcml0ZWQg
-ZnJvbSB0aGUgU29DIGRldmljZSB0cmVlCj4+ID4gdG8gYXZvaWQgdW5uZWNlc3NhcnkgRE1BIHNl
-dHVwIGZvciB0aGUgZGVzaWduYXRlZCBzZXJpYWwgY29uc29sZS4KPj4gPgo+PiA+IFVBUlQyIGlz
-IHJvdXRlZCB0byB0aGUgZGVidWcgVUFSVCBwaW5zIG9uIHRoZSBHUElPIGhlYWRlciBvZgo+PiA+
-IHRoZXNlIGJvYXJkcyBhbmQgc2VsZWN0ZWQgYXMgdGhlIHNlcmlhbCBjb25zb2xlIHZpYSB0aGUK
-Pj4gPiBzdGRvdXQtcGF0aCBwcm9wZXJ0eSBpbiB0aGUgY2hvc2VuIG5vZGUuCj4+ID4KPj4gPiBU
-aGUgODI1MCBkcml2ZXIgZGVsaWJlcmF0ZWx5IGRpc2FibGVzIERNQSBmb3Iga2VybmVsIGNvbnNv
-bGUKPj4gPiBwb3J0cywgcmVzdWx0aW5nIGluIHRoZSBmb2xsb3dpbmcgd2FybmluZyBkdXJpbmcg
-Ym9vdCBvbiB0aGUKPj4gPiBST0NLIDVUOgo+PiA+Cj4+ID4gICBkdy1hcGItdWFydCBmZWI1MDAw
-MC5zZXJpYWw6IGZvcmJpZCBETUEgZm9yIGtlcm5lbCBjb25zb2xlCj4+IAo+PiBZb3UgYXJlIHB1
-c2hpbmcgdGhlIG9wZXJhdGluZyBzeXN0ZW0ncyBkZWNpc2lvbiBpbnRvIHRoZSBkZXZpY2UgdHJl
-ZS4KPj4gRG9lc24ndCBzZWVtIHJpZ2h0Lgo+Cj4gWWVhaCwgdGhlIGRlc2NyaXB0aW9uIGlzIGFi
-b3V0IGEga2VybmVsLWlzc3VlIHRoYXQgaXMgbm90IGhhcmR3YXJlCj4gcmVsYXRlZC4KPgo+IEFs
-c28gaXQgc2VlbXMgbm9ib2R5IGhhcyByZXBvcnRlZCB0aGF0IFVBUlQvRE1BL2Zsb3ctY29udHJv
-bCBpc3N1ZSAgWzBdCj4gZm9yIHRoZSBSSzM1ODgsIHNvIGl0IHNlZW1zIHRoZXkgYWxzbyBmaXhl
-ZCB0aGF0IG5vd2FkYXlzPwoKSSBtYXkgbWlzdW5kZXJzdGFuZCBpdCwgYnV0IEFGQUlLIHRoZSBh
-Ym92ZSBrZXJuZWwgd2FybmluZyBpcyBhbHdheXMgdGhlcmUKb24gYWxsIG9mIG15IGRldmljZXMu
-IEF0IGxlYXN0IHdoZW4gdXNpbmcgYGBjb25zb2xlPXR0eVMyLDE1MDAwMDBuOGBgIGluCm15IGNt
-ZGxpbmUgLi4uIHdoaWNoIGlzIGVzc2VudGlhbGx5IGFsd2F5cy4KTmV2ZXIgcmVwb3J0ZWQgaXQg
-YXMgSSB0aG91Z2h0IGl0IHdhcyBleHBlY3RlZC4KCl9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1y
-b2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+On 12/15/26 15:36, Ricardo Pardini wrote:
+> On 21/07/2026 08:41, Igor Paunovic wrote:
+>> Add a shared simple-audio-card routing the receiver I2S DAI to
+>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+>> the receiver as bitclock and frame master.
+> 
+> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+> 
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+> 
+> About the cold-start issue from your v3 testing note (EIO until a
+> video stream has been started once): the driver sets AUDIO_ENABLE but
+> never resets the audio domain, while the vendor driver writes
+> AUDIO_SWRESETREQ right after it. Doing the same in
+> hdmirx_audio_setup() fixes it here: capture works right after boot
+> and after each replug, without any video stream. I'm sending that as
+> a separate fix to linux-media eventually.
+> 
+> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+> anything else for those? Sorry for pestering, let me know.
+
+Thanks for the testing. Feel free to send fixes.
+
+Heiko, could you please apply the device-tree patches?
+
+-- 
+Best regards,
+Dmitry
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
