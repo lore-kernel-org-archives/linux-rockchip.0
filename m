@@ -2,113 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8A9606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 12:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDAE2606A31F
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 12:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Bi5ZGW9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Ja3JL0dy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEMXxcca;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=aIeHVfgV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uhH0jw39Lmkwl/dEso374ohbwi00kroQ37zXvegMLdQ=; b=0Bi5ZGW9w6uZIhw5ub60WgpL1H
-	5lZ6FVEBJLVn6IN8qfz5XBVvZK3DKNR5bqohyCm5h+peEEHcfOaTAacsHCCpHOCymCI/HOnYK3CaP
-	FWbG2lfCxB/nteY0TucIVhz3wWU2Ygs8OARLoiw5DAbPlguaYR7bD2QuWPzoky73TMsLEWgfQ1716
-	8TBi0pl8w4Pqeg6JPSC93h2CTX2Mox5JZJ+h633qNjq/UGvPAoU28naAkOkup15fTucwfHI5J/tCL
-	eHWPXdGvmJ+y4WbZHUiKvKtcU8v1D/tJ4xwDWMimYBERFzLF5iVYligQJMM+fSoqK0nUqpeJDnwVS
-	3qbh5DEg==;
+	bh=UkWb/7QFNhzu5ch5FitTY5GHDg3Y7s4cfbuX+CFklYo=; b=gEMXxccaQCcto67lABOwhCVJCI
+	74HN2/uwLGEo5+oqbIWbA2rwpTqhY/3P7sXl3GyBCzRcMj9JfLj1okK7veXl10KgeBY4fum/KjVX0
+	a4sGNnCWvFXTyo9KSl3AogKQETWpBHS88x3muH8TfwP7lrA8PMw9J+vt8pTQpXbn+xKMN7MSQ7dTG
+	xMaAGcXuL/2U+LhDzWVrMkmchm1W/DQabK20UJzdFonnjH5hyLiGALhDP56DP+oOpyLN1AoNJIfAM
+	DtdGGU9sUXYb7Q3Vyxe+XP4m4U1X/HrtSQK6J4AraGk2Tc+i1gLjGBbr+GneC7iyFoXPwrs0aA+c7
+	7RNiFMwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRhv-0000000AUqa-1QDF;
-	Tue, 15 Dec 2026 12:32:39 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xdRlV-0000000AVrT-2TNe;
+	Tue, 15 Dec 2026 12:36:21 +0000
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdRhs-0000000AUoo-2jGD
+	id 1xdRlS-0000000AVpk-3oVp
 	for linux-rockchip@lists.infradead.org;
-	Tue, 15 Dec 2026 12:32:38 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so6836015e9.0
-        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 04:32:35 -0800 (PST)
+	Tue, 15 Dec 2026 12:36:20 +0000
+Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c52748f6330so108298566b.1
+        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 04:36:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797337954; x=1797942754; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
-        b=Ja3JL0dyowXS7HRh3tAA1dAyqTrY5+t5CWh+FQeO1iQbxaxp1CV5p0fkfXsNt2duK3
-         rwqdQ1usCjOjgncDILfI1oK/1I0a+HmQu+Dw9yB2hdC5TMZMbSa9Pe6CM5Y4Vaf8Jtyt
-         CDLV0Vjs/mKJTKGME9YvwfF4gcxDDWd1skCtmznKZu9lgq1crTp43632p5fjqSwJzYdl
-         ETufx7+m0kXM4KAEK2sPE7XAanSKEGx06JFmDJ6EYOCYpfkNBxZdWxURoLHU4II7DK+d
-         dNQ9kRdu8FfFKHs8YAmhtnURLIAEBxqILKb+t6bB/jQJC1w5FyXaAWgtNzALz5tUlkbW
-         vwVg==
+        d=pardini.net; s=google; t=1797338176; x=1797942976; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
+        b=aIeHVfgVFJLvqwQV0NmviMXvGqz0aGX/L4RTX+T66ROkD7crq+lTMjRcRpYJdInT7b
+         gBvUXLyslJb/hH3RPDclHxTSsLkniHOANXsoFrHHKSGn5zTbPKeUpkfIAq1QKJyU9JsR
+         5+xIh7h2NT4aaw/8LPutJ8ocowmus7T5GvRjvPH6bdSbO5kPU6N0zR/UieX/jjMGsKG2
+         /h9VtMN0/mSSCWKpHnOTgURDZq5iqmQwNnNsC6+3j4+/OI4NYCWZ8GgeN3HTgqqmflX/
+         DvzJb3xrlLDukt0Ef9kmmcgEHVp27HDf+PKLyDwQovArauVPJGEy7UoYcDHxC/5o+S7e
+         fgvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337954; x=1797942754;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
-        b=FsWvUCV+tFOXc2dxIgKNFMQFLTDieF7bBZdLYOI4ZyB2bCY+C1rUWQbJYmTiIc+A71
-         7+66uiqQLDx+vye0m29aWpn54XRHAh2/w+R/+hc9699q+K7Sb3cOJPhypSNImTNfruaN
-         nTkMdsLDjZ3odM50AyPY81r1A4dkgrTab2kwZLer4fr8VflRv+DwFa9/FGu4z+mfSEnL
-         3BuKWul09dcQ1D46Z+jDxpEgadmFjSWjWRieXiFYwBLUCMBoOzvwp7KgMr+7x/mjPkUe
-         hhV/ycBVPjujCfL+NdfdCKAexKN87B8JJWXREkIAlZeXzg8RQXhq554MVo253MbpXI5p
-         +j8w==
-X-Forwarded-Encrypted: i=1; AL+hErGuM6FaJVDwH/dK4teX+0ytmpAfIh9e3afBHnvwloHjqzZppy08I5tTggV1cQXSvMgdZTNbM4wWp4CkipXYTg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uG0mQ8qh6gH7M1dI8kkhgH4c+Klp2OOkFiNvZoQebjQq8UVDxE2
-	LlTWuW94BKEwnCJtiucKGNvOBp2Fc9V67Y1frvG1JIJFfkgijZcIoWNMMHVoqNfDYeg=
-X-Gm-Gg: AZFdTZcdxwJmDufkZriD1okn4appqK9aUr23LtsmpDz7mXfW9WUEygfqjdxlhK/qY1j
-	fUPeixpqsdxWO1Qlam3QPMTp0VPwzpkuXkc3r55lj0p7a1WLQDZZuTdXOF0w47A8sp3TdGz3x7c
-	hqXhABgeHfdm+q3d8GEg9OQCuFTiuxDEf4uIm0ThyKaCAJi3k9A6sx9ADJdiIT57jot6kJQ830F
-	VLOEUsn/eEDw28i84k+zbxKJEMh6RES40KZ1zusFNvx5YMKQZ9RysWFKJb1DY9J27mkqxNzfgMc
-	CA+JbrV/WF0aurKh8CFMvcuonDCwywTDwFpMd7QqiZUZ1xu32kMXUfswMPKIxoTa6BIXDKKk5TP
-	n0apswW3FNG0ENAnHdbAqkMlTjFhST1G+S9/vFJtP5p0zAzSkBzQuhcNHzx38i7tRoHdE7TMTC/
-	SOIJ3yImUzyeqOxCH9GV0aWLC5JUNh/pUNQi56DwHOfaG9ldpQOkCDgn05ufAaw9S4aHrrm3HGs
-	8PsHOWTpiQ5njh6lvKv0pAuGa+eNJ3PSZyALvebv85jd1PHZRH82n1cHItWWBjpiLstlATAO/Cs
-	wnbxtr8ejbQhptBtmK8tEfW4lGaLkzku26Jr2VNvRYFijrtnhguKeP11xfiHxL7TSElJOatUx6V
-	wTcmVtdTHcSEHj2GRgsriZaSjCwz4cC0=
-X-Received: by 2002:a05:600c:4f49:b0:4bd:8168:edb5 with SMTP id 5b1f17b1804b1-4bd8c0fd1a6mr35762045e9.2.1797337954213;
-        Tue, 15 Dec 2026 04:32:34 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm3363615f8f.44.2026.12.15.04.32.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:32:33 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Tue, 15 Dec 2026 16:32:26 +0400
-Subject: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+        d=1e100.net; s=20260707; t=1797338176; x=1797942976;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
+        b=Lo7DdXCzXraLB97VmZ3Hl9EPHV6oh1sOZ2sdDMvrxzXP+IirHxikQy0QbqN+nW8/ig
+         Gl/WKhhcdheHmc7NCBSw6J4B/VvxN/ZGinrbENUCWobc5aYJJ91uGbu/3nbqgJ6qX5yE
+         xcZGTK4Cb99daYBJ/Lw/u18LSoFPHkKiPIfj/naa9C2zz1omrNW72pSi6AroWdnX/HiY
+         J8o7nhjiNu8wOK1ImbazkMzd8fB8ROsFWGMgAUH1+gdcA/gnJgqRlNPSrO/TsolJETK3
+         P6Wa9qhEOUFaSu8FtI5L3ME2vEQEnitKEPT+a/NA+usc19AESqF+N4eqj9c32r2BSSvb
+         Cz6g==
+X-Forwarded-Encrypted: i=1; AL+hErF5ReXk8p09R1gkAKw4OsrtnRixiVBJ4EYTEJPf3eoAi+MdFWur40r2wXBvp8VSAvEW0bs0nyZYisfS2Ca4Eg==@lists.infradead.org
+X-Gm-Message-State: APuU4Z+SI7ISHKNWZdb1oFUUQVmCIm2A9FgREwvj6Ll35nVJ4keTaGbn
+	TFKuMVzH4XSNJX2s/O56kkFWQbS09ffYBGHWdMlgNTVPJgmPal07tdj9szL4TGX2eQ==
+X-Gm-Gg: AZFdTZd/EVx1Jz2Iy/dcXXll995B0WaAP1vazNEnrXSY4qHJPt36WDVvC87TzVtAqeS
+	LW289KYCEGRbyQEwShKOBlgi2K8Y3LXMgs1nCGjxcJCLY0//iG/9VN3mu8izLWmy1U3qJrBmzmd
+	g1tLLr2sqOjBWs2+zohli2jdSn1ib+zljFczeSszu3m6Vhj9phwDdVx9UIAS+9IzFVSl5vkbiMg
+	qr8KHZU/RZVgGQxfS/sVVrCN7XtfLsGp7rwFf1VpzdE6+aO5otNMZD2ZpSkNXC2CJ1xt5FrAI+0
+	tgw3EEkYW3gCp63zwCn/vwIJEnx+LR6EhA/c01hJ/w2d9JsQ7sZEndShqT/seloVX6NT7D/yCyP
+	/gF5PZvkc280/bEG4P/xSTboyZDp6sCtj5QacSw1jkHxee+hFtBBRQGbpd4mpL4vuY0sgfi1IoD
+	oVYdSuIOHXYN+eCbQqkVr6PNXi3YiAVJCULVnVd7qmgE8SgtAOoKzjmUOTepFuSiHFgSVNY6KXi
+	PVVvyTIUSfVenyyyYg8II+kIjLEcEPxqmw5Dg8BWmIayyWPhRv/+knfYX5k2kwo4gqd3poHJInk
+	NqtTw7j5B3PrId4R+mUIZSgRLUaLwL3P1Wf/E1Q+Ba0CovVcwB87p2CFaYEPDfQwKS6kGdw/viv
+	ON8wzk8RExhAMY8ShZPJ4b+Jjb8hLOIS+3mY3kC3p/X+211EV4dcXBEb/P4BTWOiDBornK2VEk3
+	0tixgfLSdZaKEiieF78vhPrQ==
+X-Received: by 2002:a17:907:6091:b0:c55:7351:eedb with SMTP id a640c23a62f3a-c55f384cf92mr689233966b.22.1797338176307;
+        Tue, 15 Dec 2026 04:36:16 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:708b:b0b8:18f7:2be9? (2a02-a466-4d7a-0-708b-b0b8-18f7-2be9.fixed6.kpn.net. [2a02:a466:4d7a:0:708b:b0b8:18f7:2be9])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee46sm54009466b.44.2026.12.15.04.36.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 04:36:15 -0800 (PST)
+Message-ID: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Date: Tue, 15 Dec 2026 13:36:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NywrCMBAF0F8pWRuZSWqkrvwPcdGkExsfbUn6U
- KT/bqwIisXlHe6ce2eBvKPANsmdeepdcHUVQ7pImCnz6kDcFTEzAUKhgIz7Ey+GS254KLu2qIe
- KS21ySAGMXSGLf40n666TuWMVtWz/OoZOH8m0T+1ZK11oa3+blnucyn9GeuTICZRWEjNVSLu1Z
- 9c05JfvhV58GAhzhojGGoUhK/NsrdJfQ34aOGfIaACllqSxoDV9G+M4PgDZkXhLUwEAAA==
-X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
-To: Heiko Stuebner <heiko@sntech.de>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Roger Chen <roger.chen@rock-chips.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8121; i=alchark@flipper.net;
- h=from:subject:message-id; bh=01XVIHPVCEDTCaXww0Dxp/5mG9vMvQ4CGpH7dw8CEbM=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWQrGsdL6p+VsJl+7OSiz90VtpFsmyblFaSv3W2j/jbI4
- 3XXUtdJHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- oZGOsY4RAxenAEw1gzzD/2De5GydSpEHxk8e/Tc88Wkvr+iG9s+KOv+141tu89cFRDMyrHDuEMi
- qiZSI8MvyuF5ZluSRIyHVV7lTQOv7vAhuh7XcAA==
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: Igor Paunovic <royalnet026@gmail.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, kernel@collabora.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_043236_756136_A6FEAD4F 
-X-CRM114-Status: GOOD (  24.38  )
+X-CRM114-CacheID: sfid-20261215_043618_984986_8993884D 
+X-CRM114-Status: GOOD (  10.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,192 +113,41 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Stop the DMA on shutdown, so that it no longer writes to memory once
-kexec hands that memory to the next kernel. The Rockchip glue driver has
-no .shutdown callback and nothing else on the platform bus stops the
-controller: received frames otherwise keep landing in buffers the old
-kernel had posted, until the next kernel probes the device and resets
-it. Put the shutdown logic in the stmmac core, behind a platform
-wrapper, so that the other glue drivers can adopt it as they get tested.
+On 21/07/2026 08:41, Igor Paunovic wrote:
+> Add a shared simple-audio-card routing the receiver I2S DAI to
+> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+> the receiver as bitclock and frame master.
 
-Don't rely on userspace taking the interface down first: "kexec -e" from
-kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
-the reboot syscall itself since systemd v261, as do initramfs loaders.
-On an RK3576 board with the link up and LAN traffic flowing, the next
-kernel then fails to unpack its initramfs ("ZSTD-compressed data is
-corrupt") or oopses later, with frames sent after the handover found in
-its memory.
+Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
 
-Stop only the queues, the DMA and the MAC, as suspend does, and leave
-the PHY alone: closing the interface would detach the PHY and assert its
-reset, cutting off Wake-on-LAN through the PHY on power-off.
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 
-Cc: stable@vger.kernel.org
-Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
-Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
----
-Testing: on an RK3576 board. To make the problem visible, kexec with
---no-ifdown while another host sends frames to an unused unicast address
-and the old kernel's interface is in promiscuous mode, then scan the new
-kernel's RAM through /proc/kcore for frames sent after the old kernel
-printed "Bye!". Without the fix, the next kernel failed to unpack its
-initramfs, hung before mounting the root filesystem or oopsed, and the
-scan found such frames in pages the old receive ring had posted. With
-it, 5 of 5 kexecs booted with no such frames.
+About the cold-start issue from your v3 testing note (EIO until a
+video stream has been started once): the driver sets AUDIO_ENABLE but
+never resets the audio domain, while the vendor driver writes
+AUDIO_SWRESETREQ right after it. Doing the same in
+hdmirx_audio_setup() fixes it here: capture works right after boot
+and after each replug, without any video stream. I'm sending that as
+a separate fix to linux-media eventually.
 
-As after stmmac_suspend(), the interface stays up with NAPI disabled, so
-a dev_close() after shutdown would disable NAPI a second time and never
-return. Nothing in the shutdown path closes it at that point.
+Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+anything else for those? Sorry for pestering, let me know.
 
-The other platform glue drivers will follow through net-next, once this
-reaches it.
----
-Changes in v4:
-- Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
-  leaving the PHY alone instead of closing the interface, which drops
-  the Wake-on-LAN and adapter reset handling (Maxime)
-- Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
-
-Changes in v3:
-- Use the helper in dwmac-rk only, leaving the other glue drivers to a
-  follow-up through net-next (Maxime)
-- Point Fixes: back at the dwmac-rk driver
-- Leave an interface alone on power-off when its PHY handles
-  Wake-on-LAN too, and check for that under RTNL (Sashiko)
-- Drop a pending adapter reset on shutdown (Sashiko)
-- Mention "systemctl kexec" in the commit message, as systemd issues the
-  reboot syscall itself since v261
-- Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
-
-Changes in v2:
-- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
-  it in every platform glue driver, calling it from the dwmac-sun8i
-  shutdown callback too (Maxime)
-- Leave an interface armed for Wake-on-LAN alone on power-off
-- Point Fixes: at the original driver, which every platform glue
-  inherits the problem from
-- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
- 5 files changed, 41 insertions(+)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index 051f338bb71f..dfe87c2461bc 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
- 
- static struct platform_driver rk_gmac_dwmac_driver = {
- 	.probe  = rk_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rk_gmac-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index db5d144adbc9..740aedf29fe2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
- int stmmac_get_phy_intf_sel(phy_interface_t interface);
- int stmmac_resume(struct device *dev);
- int stmmac_suspend(struct device *dev);
-+void stmmac_shutdown(struct device *dev);
- void stmmac_dvr_remove(struct device *dev);
- int stmmac_dvr_probe(struct device *device,
- 		     struct plat_stmmacenet_data *plat_dat,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 033e1a1bd3b6..f02f1c400306 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
- }
- EXPORT_SYMBOL_GPL(stmmac_suspend);
- 
-+/**
-+ * stmmac_shutdown - stop the DMA on shutdown
-+ * @dev: device pointer
-+ * Description: Stops the DMA, so that it no longer writes to memory once
-+ * kexec hands it to the next kernel. Leaves the PHY alone.
-+ */
-+void stmmac_shutdown(struct device *dev)
-+{
-+	struct net_device *ndev = dev_get_drvdata(dev);
-+	struct stmmac_priv *priv = netdev_priv(ndev);
-+
-+	rtnl_lock();
-+	netif_device_detach(ndev);
-+
-+	if (netif_running(ndev)) {
-+		mutex_lock(&priv->lock);
-+		stmmac_disable_all_queues(priv);
-+		stmmac_stop_all_dma(priv);
-+		stmmac_mac_set(priv, priv->ioaddr, false);
-+		mutex_unlock(&priv->lock);
-+	}
-+
-+	rtnl_unlock();
-+}
-+EXPORT_SYMBOL_GPL(stmmac_shutdown);
-+
- static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
- {
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-index fc5c62b77588..b5cc3121de0c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-@@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
- 
-+/**
-+ * stmmac_pltfr_shutdown - stop the DMA on shutdown
-+ * @pdev: pointer to the platform device
-+ * Description: Stops the DMA, so that it no longer writes to memory once
-+ * kexec hands it to the next kernel.
-+ */
-+void stmmac_pltfr_shutdown(struct platform_device *pdev)
-+{
-+	stmmac_shutdown(&pdev->dev);
-+}
-+EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-+
- static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
- {
- 	struct plat_stmmacenet_data *plat_dat = priv->plat;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-index 6e6561e29d6e..6da0f0d403d8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
- 			    struct plat_stmmacenet_data *plat,
- 			    struct stmmac_resources *res);
- void stmmac_pltfr_remove(struct platform_device *pdev);
-+void stmmac_pltfr_shutdown(struct platform_device *pdev);
- extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
- 
- static inline void *get_stmmac_bsp_priv(struct device *dev)
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
-
+Thanks,
+Ricardo
 
 _______________________________________________
 Linux-rockchip mailing list
