@@ -2,92 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81358606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 11:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD12B606A32D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 11:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4aqt+wWb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=NtzEyCUy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M0BuECBq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wvytTm4s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YLlXGEt+8j36eMTgbA4/2QLnKv9hUtP2ljeWPFJwsXU=; b=4aqt+wWbZfndLdhCEJcj07z6NL
-	khIqxaGo+y8a4rdKLzAvByIHMjOp4id4ywVCVLsG2qIgAOWob3VPS2RhuOZj5AwRstbLfM/teUEuh
-	1gA1nYNa/+xwGLpVlINzMlp3U/b+tJ2ha3DqiUVir5xG3Diguigs98seFjfXJTYqUgdbneiD9dOV9
-	4wk/ZM1HtWqABYghexBBSGuHWln21MwkaZoEMywX0iB0cYQ85n4spwT7hnCD78VoYPGUPuXIjy8PL
-	HKbxejFOr7n+DW4fP9JFf96zK+doWGI5yMXUnM3mA/4D9scNXsO9tjWeUZUPQsyCG7V3qwnEl4WwV
-	KKydK5og==;
+	bh=OywcUoOZVrwXeLz3ldbZOo0bZTs2GeAyIvTDGbyTCcY=; b=M0BuECBq+HVdkqSdnOqDtu7lhP
+	s2AxNDrLP2R9+4xxbDP3zx8hliB8wjAxiBIEZyGeqXYnkwyA09M7/2Yj2O455uY5nBmeRqCWR3ae8
+	D3dVxTl0RlGfFne6rM0jxQ8MHku5+auMNhrjBicO6rFg2X6ej1g7bYfzc3ZU83HQcreXDT7d7Czpz
+	2rTaIIS3dpk1J3B0+AwrTUGeE4JsFNRvQw28L09SgizdkZ3KZejImFXS9NeOXqRMAyMymzCVEhFaq
+	lbUCBDt2xYzYDj4SgvWFzryWys1xJcGUX3ObayvFHhDIXvmKgejLRuq0hBxY9z848Xm2yAuT1/mSD
+	3gyDfymw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQyT-0000000ALjb-0Rrj;
-	Tue, 15 Dec 2026 11:45:41 +0000
-Received: from smtpbgbr2.qq.com ([54.207.22.56])
+	id 1xdR0d-0000000AM1T-2w1p;
+	Tue, 15 Dec 2026 11:47:55 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQyM-0000000ALgf-3bML;
-	Tue, 15 Dec 2026 11:45:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
-	s=altu2504; t=1797335045;
-	bh=eY1POD18mnHiQxiqEId34B4+ctPiC6WdwXUQO3KtXtw=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=NtzEyCUyDCWVdpzTEmXmSsuvs6KzCeZ/HsB0qqNHbnWTVhpSCRv9TBCIY5DPM0D9c
-	 YjO2/AsMbqXR/C3+DZeWmovRku37IUzZHJ4XIXCSU5jWQsb26YG8y1x+CbvqmHf9Qh
-	 lk1HFYSVqUCundTDg8qX7+GE9B3n8JMDFuZCryJo=
-X-QQ-mid: zesmtpgz8t1797335044tf54178cb
-X-QQ-Originating-IP: LWuE1Z2tHoYLDxVehxuP+xy8U4TQKj0YxhiIaM6JdHU=
-Received: from [127.0.1.1] ( [61.154.14.86])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 15 Dec 2026 19:44:01 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 11356729195631804030
-From: Chaoyi Chen <kernel@airkyi.com>
-Date: Tue, 15 Dec 2026 19:44:01 +0800
-Subject: [PATCH] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
+	id 1xdR0a-0000000AM0M-2RLk;
+	Tue, 15 Dec 2026 11:47:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=mKnTGqcUFZtGc1h56HnIKkFU3M0wmJ0ch4E+wrbq8XE=; b=wvytTm4sBc6Y/uzuehnW4FuRfs
+	g45VI9opLJOloC/2NdjBlxqMvQQJ1zYLVaAOo2jDetZNiRwwVenjaU9E29WknM7OHxOd7di1l+967
+	yVY1e/P5JEp4S6AbBcG/HYrrGnocpM/sw8FcRKUw1/yny1AXTmQ0RRuzr7FPBjOq2TaBRKovdoYH8
+	Lf0TTZRcUTIhQ/mefDyJU3dQ4lK575OVt+a1ROwsF7XYcJapcCFJMtmFNmzU2YWIJQuDddKJariso
+	J/TghPOawFE17WZH1Rlh66b1JBXotK12jFZoeWmjJy2EduzlaLON2M/U5GacJAC22dHuATAD0x03q
+	DA5uzVng==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+Date: Tue, 15 Dec 2026 12:47:43 +0100
+Message-ID: <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+In-Reply-To: <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWuijUt4FbHQMWUQpKWRiHdXb
- E7yLc5/gSPL5KCKLrDk2fG6BMg4AhzapSfBXTCoROVSyUz4dVMCB8JJdDiHMWlmtC4wKQnCa7N
- k+PyKdfPbHXok3N8M3PcD8bnQSXMAAAA=
-X-Change-ID: 20261215-vop2-check-dclk-df45fbb7c09e
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>
-X-Mailer: b4 0.16.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: Mv37UJ2TlOgQr5DZxQl5pl5lwaL87+WfdCBH2OvJcqqGISdUZsPXJ9Gb
-	i0dcPD6hCsoYBJF/9ViZmrjD9GGI0QnwXE8bRK6yEI3uEVHYDSCc5p+SEAjjHtLZcpdJTtW
-	harmHjHQ0iha0bG7XYmERUjw8oCVg5fGgIt/wpvRsHGuoBtWhXOKyPjQ9ilswrVFA2J3vLC
-	k7X0s/ZJZn/c84Eh/z7mPWFtqyNbHgDdyto19hRGrlZA5J2ew+Jm0q7F3m+ALnFghEHAyFW
-	bMa4XSFS3Ulqw8KPe4oc4uHTF6lbruH37WjpTeg2gCWmv0qZzOM3iVpkW0Wjesfynx17KgU
-	+qRUEsC4J2TjUyQGKpdET3KC6ysQmATMlTA3qpKDedLOJMxHR+uEN1mn9b7PFRNoFhjkYx1
-	6DMAv7Ei/gCzYvKt9AzgBZ704nur2+zMvJmNcghEUFVXa9B2GVFOdGwbesrZc4C8vzXrbyr
-	DYx0YlY0REgA+t9zyoc+sdFt3S0JPugxcbbPNiS04Nuiy2MyvnWJJB/YUUlV12/WJoBXBjK
-	0pCvxaoBmHy1lFowzRKAqvRX/TRt5eEuexhBoyerMHDd8x4PeXdtmDFrlR51eZ9d1s1omrE
-	/q3JtpTvWfsjp0HW++yKAySk+K2QiA1sNExEVqd5ZdGQRndaMMsXhbHcFrlHmZ1uUsIfyE3
-	EFDj+QoCRrQoehai5qCWOr6PNf88rMCX36BsL7BWkM/XMuwdecR4GDnkXFfWwJAO8IY4kNY
-	ETt3uTXGcwa7SkHf2DaCzUCa/Dg5D1Ju7nTYZeWNqtFurTWl38/eY7hXfUjRaf7RCViF+GD
-	qp70Kkja5CemhxqF7qXT0AMDLl0meibGR8u/L4axShD073vCMD3gtdkX6CisD5DujxXg/J9
-	sWsFz2LhH0W84tZX36w+ugpdfiSlRqGl1VpBPYpcIHMHxCW/3ooExXYVMD2t8lqQK1EgTrw
-	Zuv8tF9i/xhQ4Qa/7Qf5ZgvuFBfpie8aXwIxp+evB1KincpVZ3gnExJb26EtnpssJkwSZJ3
-	IP0PxBfIlKpddqMjKsdCs8PeztNvUYDB78GgYHOsP1GLfYhuJc+zpKJi8F7TvE6eqAKr71D
-	Q==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_034536_087699_0F38A8A9 
-X-CRM114-Status: GOOD (  11.05  )
+X-CRM114-CacheID: sfid-20261215_034753_258742_246C6426 
+X-CRM114-Status: GOOD (  14.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,86 +66,36 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-
-HDMI and DP generally require an accurate pixel clock, otherwise it
-may cause display glitches.
-
-Let's check it in vop2_crtc_atomic_check().
-
-Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index 76d151b8bc52..16c0e4ae24d1 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
- 	return 0;
- }
- 
-+static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
-+					struct drm_crtc *crtc,
-+					struct drm_atomic_commit *state,
-+					struct drm_crtc_state *crtc_state)
-+{
-+	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
-+	unsigned long request_rate, round_rate;
-+
-+	if (crtc_state->active &&
-+	    drm_atomic_crtc_needs_modeset(crtc_state) &&
-+	    (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
-+	     vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
-+		request_rate = crtc_state->mode.clock;
-+		round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
-+		if (round_rate != request_rate) {
-+			drm_err(vp->vop2->drm,
-+				"round rate %lu is not equal to request rate %lu\n",
-+				round_rate, request_rate);
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 				  struct drm_atomic_commit *state)
- {
-@@ -2062,6 +2087,10 @@ static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
- 	int ret;
- 
-+	ret = vop2_crtc_atomic_check_dclk(vp, crtc, state, crtc_state);
-+	if (ret)
-+		return ret;
-+
- 	ret = vop2_crtc_atomic_check_gamma(vp, crtc, state, crtc_state);
- 	if (ret)
- 		return ret;
-
----
-base-commit: a9083f011185065cf8a5118ee16750175cf130a3
-change-id: 20261215-vop2-check-dclk-df45fbb7c09e
-
-Best regards,
---  
-Chaoyi Chen <chaoyi.chen@rock-chips.com>
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+QW0gRGllbnN0YWcsIDE1LiBEZXplbWJlciAyMDI2LCAxMjoyMzoxMiBNaXR0ZWxldXJvcMOkaXNj
+aGUgTm9ybWFsemVpdCBzY2hyaWViIENoZW4tWXUgVHNhaToKPiBPbiBUdWUsIERlYyAxNSwgMjAy
+NiBhdCA3OjE34oCvUE0gRnJlaW11dCBEaWVuZXIgPGYuZGllbmVyQHBlbmd1dHJvbml4LmRlPiB3
+cm90ZToKPiA+Cj4gPiBSZW1vdmUgdGhlIERNQSBwcm9wZXJ0aWVzIGluaGVyaXRlZCBmcm9tIHRo
+ZSBTb0MgZGV2aWNlIHRyZWUKPiA+IHRvIGF2b2lkIHVubmVjZXNzYXJ5IERNQSBzZXR1cCBmb3Ig
+dGhlIGRlc2lnbmF0ZWQgc2VyaWFsIGNvbnNvbGUuCj4gPgo+ID4gVUFSVDIgaXMgcm91dGVkIHRv
+IHRoZSBkZWJ1ZyBVQVJUIHBpbnMgb24gdGhlIEdQSU8gaGVhZGVyIG9mCj4gPiB0aGVzZSBib2Fy
+ZHMgYW5kIHNlbGVjdGVkIGFzIHRoZSBzZXJpYWwgY29uc29sZSB2aWEgdGhlCj4gPiBzdGRvdXQt
+cGF0aCBwcm9wZXJ0eSBpbiB0aGUgY2hvc2VuIG5vZGUuCj4gPgo+ID4gVGhlIDgyNTAgZHJpdmVy
+IGRlbGliZXJhdGVseSBkaXNhYmxlcyBETUEgZm9yIGtlcm5lbCBjb25zb2xlCj4gPiBwb3J0cywg
+cmVzdWx0aW5nIGluIHRoZSBmb2xsb3dpbmcgd2FybmluZyBkdXJpbmcgYm9vdCBvbiB0aGUKPiA+
+IFJPQ0sgNVQ6Cj4gPgo+ID4gICBkdy1hcGItdWFydCBmZWI1MDAwMC5zZXJpYWw6IGZvcmJpZCBE
+TUEgZm9yIGtlcm5lbCBjb25zb2xlCj4gCj4gWW91IGFyZSBwdXNoaW5nIHRoZSBvcGVyYXRpbmcg
+c3lzdGVtJ3MgZGVjaXNpb24gaW50byB0aGUgZGV2aWNlIHRyZWUuCj4gRG9lc24ndCBzZWVtIHJp
+Z2h0LgoKWWVhaCwgdGhlIGRlc2NyaXB0aW9uIGlzIGFib3V0IGEga2VybmVsLWlzc3VlIHRoYXQg
+aXMgbm90IGhhcmR3YXJlCnJlbGF0ZWQuCgpBbHNvIGl0IHNlZW1zIG5vYm9keSBoYXMgcmVwb3J0
+ZWQgdGhhdCBVQVJUL0RNQS9mbG93LWNvbnRyb2wgaXNzdWUgIFswXQpmb3IgdGhlIFJLMzU4OCwg
+c28gaXQgc2VlbXMgdGhleSBhbHNvIGZpeGVkIHRoYXQgbm93YWRheXM/CgoKSGVpa28KClswXSBo
+dHRwczovL2xvcmUua2VybmVsLm9yZy9saW51eC1hcm0ta2VybmVsL0NBTWRZellwWHRNb2NDdENw
+WkxVX3h1V21PcDJKYV92MEFqMGU2WUZOUkEteVY3dTE0Z0BtYWlsLmdtYWlsLmNvbS8KCgoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2No
+aXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDov
+L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
