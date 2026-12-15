@@ -2,114 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12D0606A31F
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 10:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D03606A68E
+	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 10:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NcPoq/ZO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySn1qrVI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s/UncxHP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVa9lN1O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v+Ki8WQaBbNZbtbO3FvwmqxOosYJy7X7OgitvmHXnkI=; b=NcPoq/ZOcyqAIy1LvtQs4I3p1H
-	bxMdgQ1aDvYsH890NrOsFnYmzLNWzrVfYk3tp/sEqeNIk/WxYDHHHT9rVH9b4317KDFWkv3ICBlJJ
-	dqsDmsu1vZvOkAWJVbqFnXILp7QtUwtlY0kPiOI99YHJccNlutV39g/ooQZ/Ae+zQz3anMfptNF9p
-	R/T6BZ3PK2090/kVw7d/bjhpOgaES02ugi5JerXFJIy1FqEIdQc1mAGjcSsaDqvo6hZA2nmQCR+8b
-	QMU4hBxeiA+wKcbt0ZlCq3oVDRYLPk2k2GvE1okPNlu/ohgRq/77J8L4I8O7baisOmIgGz1B6XwX5
-	h54Hyk3w==;
+	bh=my0Khlg0J7/9iIF9bJEMc1i2CMANhSPKDAORm73AQo4=; b=s/UncxHPkvXTZQG+WKofKTKLJH
+	M7K33DHcAXkd9EiVVDuVDFiKvm8kSxFOcCvVt++N16tpHvKUdZS2/bRJ5HCAvhTf6O6ABZW325xpA
+	iUVKanKfq6X2D8xCprKxbVnGC58hb+uuuFyiElUXCYVIhi2hXZWAfIcXPDgklv7ClIJM4VEk/SQF0
+	pi9rVDGV/5qmYgF8hKO/yXyXcyn4xPadZHDZ8l+8FL8JWfTjYX7YxpqNYg7PVhtt6RK1j8GMQ99E6
+	Omdn1yOH3kFxWoooUtO94vyQCTuqxkfSKaSLgsC2q5u7/TLlUgQ8IBxzXB50Wxap8nqz1CKAw3MKG
+	TvJeTxxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPwH-0000000ABdE-1Ple;
-	Tue, 15 Dec 2026 10:39:21 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xdQ0Q-0000000ACSp-2CUp;
+	Tue, 15 Dec 2026 10:43:38 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPwE-0000000ABcX-4951
+	id 1xdQ0O-0000000ACPm-0Bnj
 	for linux-rockchip@lists.infradead.org;
-	Tue, 15 Dec 2026 10:39:20 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so5570585e9.0
-        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 02:39:18 -0800 (PST)
+	Tue, 15 Dec 2026 10:43:37 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4a9be758734so372427f8f.1
+        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 02:43:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797331157; x=1797935957; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zT8vNjSEDznpEJ86cO2LxMT7DZMXuUo5c31hUd55L/4=;
-        b=ySn1qrVIXSCf0u8pKpzVLq2snHF5VmAINiNlDZY2x292/zPmMvlOijYXKLs5B0+rBm
-         TLrgDaJKIZRwB94YWNrccHGJWMSRMZQ43wiPJOVX1J2NeoSHCDVTxZIFPjaf6KGAq4Ie
-         JDO6KhlbOK0AbeVq9kduTXkXao348/wrmHNJW5faSLOJGHpMMgdgU0wcRdbxgNUE6fRz
-         zY5aiB8yIatK4J0rPn9uIupS8eLwpSUSl8rlTj9g5d2ejAqu/j2UNJbSzMmd/KyPS7gb
-         PNOxOMmm44eYGIcaGt6+Cz5/sXVs9Yk1649Sq4t3G/mBvB69AuY2AQJEP/aTaFT4Z0/H
-         Z9GQ==
+        d=gmail.com; s=20260707; t=1797331414; x=1797936214; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=08gcJ/MvSw6Twdmj11Qpg4xh5eV4a3hFbPJdfB7OBjM=;
+        b=GVa9lN1OIWus7Gyr/PNHtMiOt+zyU28d8kXW16fke9GZPmQYNv1JRbA55DW2UyDpD0
+         YEKbAweuK7HrS9eDCVhCPlDxpJpizZNuwqwBrZN3cmKivPXPrWBcGpfBE0JNtyToV98R
+         4HJcAVxCHs/2lViG8vwEfBELTqeOE2J4NZMnpsFfVW/BrfQlNWYCsRHDzCedP1Cr0un0
+         eZLPHhCzynYrfS1OO/5e5K5fWg2/3IGWvq3mBXlTqT0mYHEKaItEY1rqag7UoqHkQ1Ae
+         inl5qpAhajZTBESeBrTcjzWHsIbE8W1Z9KG/KI1swA4JTZyscolosQ82HpBj+gF0WZ8N
+         K8gQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331157; x=1797935957;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zT8vNjSEDznpEJ86cO2LxMT7DZMXuUo5c31hUd55L/4=;
-        b=dZupsS76dw6VnkK2QqfqZFiwcxex/3aKOP+5TtOwkbwApA87i9NG1C4hKG3qnym69S
-         ibpH9xBE/Yba9EAOHPv8x2DzoStK1EaIjSX95SC8tw64jW8ksJThb8fcN86Pwpk96gpT
-         K9KDAvSPNhGErHn34e12tXx2CskUw+itcinqoWK+2SYRSaxuhHwxIQcmf+3Xj8a1CUgI
-         ELlU9T1em6/zad77tRwgqhS95mNEclcU6Ygzat3xWF8Y+bqXu5BtwUCgIGxRLPuXD8cw
-         OapT063d+w8fVqMpnzFqo0p29lsR4P8w2NndcZBhvxVIXNZnKOnO4seHVVoCUTr6yQhl
-         4ydA==
-X-Forwarded-Encrypted: i=1; AL+hErE5WLVjWpH4GIrRnESNZj1flnaJmQS3ITauRSHmKROk9t03T++uVbro9pVUEQN4FfKCE2nkDWcoIUI+RHxrhg==@lists.infradead.org
-X-Gm-Message-State: APuU4Z8OMALHsibbQzzcXUCxKrxL/90vplrvvt3FSA/bdyzroGEX34E3
-	c3nf81WpvWOwyEl6cfxwKdJwP9npUZfQCgLvgKuy3awx5jRnf5exi2w=
-X-Gm-Gg: AZFdTZfmObFZRpyulCiw9SY/ozovTT2vfx6QSQuMmVVL0Wklr1valqWYr4MGg4DT9aT
-	Re/xIOcsfDJDm83ceSeaTV3/E4wzQtkz9pCodI+bM33R2ZhcaIfFINey+x/qmoq93LUK4A593r9
-	PGF/g7UwTD2mvEcTYYwbsTdHKxjJG9EyoN43mE3QySvX9hVAiD8bUzqg9kehY7UP25SQEWVsRR7
-	CO/kOCD5aU1L8kvSVs9J9UekeVgQYwWOWQZl3zPcw/s3E3ehPHUHUwV6fdt8fO05x3I3Db3Xybl
-	jaT8kLIFvwB5UM+uXK3F+F/qAk2AvWP+dYcaSaFRlAnGy1hkuGmEvn515cFzwgVs7jfbG48/bdt
-	5ZJz3z1xL6pUBcfF3Q+X5tLtQPdbVuklTZcaIqv/FXhdoFL8QgzRlIfD1GTS+hPlQWDy4nbJJXA
-	d8DPubs8Ygowht+lh/uK58yjDMwx+/nb54/C3yzQXCJ4LVzP5+work80LwAnYeExSYC8xpy8WWo
-	PafS83edEAlHnFnsu+nR1KzqivecQmrHwBo7qMguSTmvRhIKQ8S4kQN27uDpLy/XP2mA4OPeHOI
-	Ge79m3YYiN9BF3gePU90GgFZHuXYGkLivcnvnaDzlOOynHM6Vo4aLhiNpf0wmA6SU52e6cUk9Db
-	qlegbdLEyNTam6KoOegr3O6Q892+URwPy+YvcEDYI
-X-Received: by 2002:a05:600c:6298:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bc368d8cd1mr166083515e9.35.1797331156916;
-        Tue, 15 Dec 2026 02:39:16 -0800 (PST)
-Received: from gm-5411 (host-94-89-17-99.business.telecomitalia.it. [94.89.17.99])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm72021595e9.7.2026.12.15.02.39.15
+        d=1e100.net; s=20260707; t=1797331414; x=1797936214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=08gcJ/MvSw6Twdmj11Qpg4xh5eV4a3hFbPJdfB7OBjM=;
+        b=F6NR1ogMKgtBgpiG/it3w7XvVwFvPw2E/YyQn8L87S7VN7kaSdcIXyWCK7BG5u4L0u
+         OX4e6JvA9vfUIhmxqGD76RelZ87bunxGzKtaVnM6F3nrLDEXnYqmTNvQh5ttLKnLcVmi
+         kEy7RFAqx0Ei4C787t511ggz2h5B9j+qoJ+18rQh8wZ7PETAwHhT/mZOMbFeU0UReWUR
+         DtX560QzqyNsj0ubbLv/J1QgyMHkOHVUEGqk/0bH59LyL1Yt+ya6ZaGG3Y64gZzLUn7U
+         2gXd7wPTAAjS4C2wXlG8nN6ecUJzgG+V7Bb+Guimdk/7xzbB/5CCO9Aewr4G6aSJfR5P
+         mczA==
+X-Forwarded-Encrypted: i=1; AL+hErE5PmOE7Hlgr9qevoXizNOV1ZbtX8Ncpxr//sE17QJeh0wxpuw2NByNnQkdzn7VL256JPxmTaz9E1VwudpJyg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGhCBGx6NHoqvHEdXwlz2u5JARa2i0QcnIIaz8Xt6ql9lgGQUi+
+	K9mzAhshPENHJJufCT2hBZ7J8VN/3wkLjK9CuY47XkkjKEVvDP8OpQEq
+X-Gm-Gg: AZFdTZfAfqAvaXAmgoS+UVKq3orePuOXYrUWCc46jjvQRAbQpUwui67OZ5fhNenTWDJ
+	1eZU1+U60uAJMqktQxyQTN9xBVEpufCL5dxMQO7hrxcOQ/njdPkUyOeFejaqFLezWZFMg4zKpol
+	ZvDiy2ZbxwtDgXpsd5rZaE2nj9YwZbJ7fCwmFCycU/BxDukls43bSBzByT3qQtEkbvePKphQNG2
+	7vBPuSSatvrtlW6IM9Zm1eMNoufHlrNeNG9i92ALn5/a7fQw8vmS9fxcDhUPQMfIR2PIshd/bqK
+	xD2vgGG4IKKgkzCmo98bEq7j5kWi2hrd2caDcLoLAY3BUNlwGbUusjcKK49x3z+AucX1af4Fo0D
+	WrW0OwwMoU9EGbeIJseFVEKQds+MlCB3Ikn9uwJBFzydOLK80F2A4TLCoXXib22LdhcfBudcJhK
+	FVLLgXylFRpjODIDwy7TdKo8Q2f07kPe9eNTgPlWo+8o+WrO9c0i26brKIf4pLxfkAaxKveqesM
+	Tjf0Sn6psbuiGzqLOitcEHILIo4okUB/a3VjzI+v4WCw9VQ0hkvt+FCuWlXtTgFOyT32PPS2wPM
+	T2I7RzU3gTvKK1uzl+HPLBjosKUzWNAwt5kfEl8CdED7poQmwgC2rRJDOvH/EMnkZz1N/6I9vPM
+	=
+X-Received: by 2002:a05:6000:4b12:b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4e9257de7cdmr2932792f8f.41.1797331413432;
+        Tue, 15 Dec 2026 02:43:33 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:39:16 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: chaoyi.chen@rock-chips.com
-Cc: Laurent.pinchart@ideasonboard.com,
-	airlied@gmail.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
+        Tue, 15 Dec 2026 02:43:32 -0800 (PST)
+From: MidG971 <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	gianfranco.mariotti94@gmail.com,
-	heiko@sntech.de,
-	jernej.skrabec@gmail.com,
-	krzk+dt@kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	luca.ceresoli@bootlin.com,
-	lumag@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	neil.armstrong@linaro.org,
-	rfoss@kernel.org,
+	linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	ogabbay@kernel.org,
+	joro@8bytes.org,
 	robh@kernel.org,
-	simona@ffwll.ch,
-	tzimmermann@suse.de,
-	u.kleine-koenig@baylibre.com
-Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-Date: Tue, 15 Dec 2026 11:39:13 +0100
-Message-ID: <20261215103913.10914-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
-References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com> <20261214183334.133780-3-gianfranco.mariotti94@gmail.com> <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC v5)
+Date: Tue, 15 Dec 2026 11:43:17 +0100
+Message-Id: <20261215104332.1959585-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_023919_101592_13EEEA1D 
-X-CRM114-Status: GOOD (  17.31  )
+X-CRM114-CacheID: sfid-20261215_024336_162924_3B072F95 
+X-CRM114-Status: GOOD (  11.15  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,78 +109,84 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chaoyi,
+From: Midgy BALON <midgy971@gmail.com>
 
-On Tue, Dec 15, 2026 at 02:30:12PM +0800, Chaoyi Chen wrote:
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
-> > +	usleep_range(10000, 11000);
-> > +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
-> > +	usleep_range(10000, 11000);
-> > +
->
-> Wrap this code with if (r628->reset_gpio) {}
+RFC v5: RK3568 support for the mainline rocket accel driver, on top of
+v7.4-rc4. Tested on a Radxa ROCK 3B (RK3568, 8 GiB) with Mesa Teflon
+(gahingwoo's rk356x-teflon branch): conv2d-cal int8 matches CPU with
+maxdiff=1 (stable across runs) and MobileNetV1 int8 classifies cat.bmp
+with top1 match, maxdiff=1, exact=99.2%.
 
-Makes sense, that also avoids the 40 ms delay when reset-gpios is not
-present.
+Patches 1-5 are the generic teardown fixes (also posted separately as
+Arun Iyengar's accel/rocket v4 series). 6-8 add the DT nodes, 9-10 are
+Jiaxing Hu's two fixes (command-stream scale=1, no probe-time 1 GHz
+clock kick) with his Co-developed-by. 11-12 fix the NPU MMU compatible
+and power the NPU power domain on ROCK 3B. 13-14 are the 8 GiB fixes
+found while testing on the 8 GiB ROCK 3B: the RK3568 NPU AXI master and
+MMU page walker are 32-bit, so both GEM pages and IOMMU page tables
+must stay below 4 GiB. Patch 15 is Jiaxing Hu's submit error
+propagation (from Armbian build PR #11860), kept with him as author;
+his rate-change quiesce patch from the same PR targets rocket_devfreq,
+which does not exist in the v7.4-rc4 base, so it is not included.
 
-> > +static void rk628_cru_init(struct rk628 *rk628)
-> > +{
-> > +	unsigned int val = 0;
-> > +	bool mcu_mode;
-> > +
-> > +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
-> > +	mcu_mode = !(val & I2C_ONLY_FLAG);
->
-> The mcu_mode is very likely 0? In this case, no additional read is needed.
+Known issue: a WARN_ON in rk_iommu_domain_free fires from
+rocket_postclose when the last file closes with the domain still
+attached (harmless, output unaffected).
 
-True, when driven from Linux over I2C it is always in I2C-only mode, so
-I'll drop the GRF_SYSTEM_STATUS0 read and just check rk628->version.
+Tooling disclosure (per Documentation/process/generated-content.rst):
+portions of this series authored by the submitter (notably the code and
+changelogs of patches 1-8 and 11-14) were drafted with AI assistance
+(Mistral Vibe), then reviewed, modified and verified by the author
+on a ROCK 3B board as described above; patches 9, 10 and 15
+are Jiaxing Hu's own work. All Signed-off-by tags are the human
+authors'. Testing: conv2d-cal int8 maxdiff=1 (3/3 runs) and
+MobileNetV1 int8 top1 match on the board; series builds clean on
+v7.4-rc4 (aarch64).
 
-> > +	if (rk628->version != RK628D_VERSION)
-> > +		return 0;
-> > +
-> > +	if (adj->clock <= 0)
-> > +		return -EINVAL;
-> > +
->
-> Do we really need this check? It seems no one does that.
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
 
-Agreed, mode_valid() already checks the clock range so I'll drop it.
+Midgy BALON (14):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+  arm64: dts: rockchip: rk356x: Add the NPU and
+  arm64: dts: rockchip: rk3568-rock-3b: Enable the
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+  arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+    NPU MMU
+  arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
 
-> > +static void rk628_bridge_atomic_disable(struct drm_bridge *bridge,
-> > +					struct drm_atomic_commit *state)
-> > +{
-> > +	struct rk628 *rk628 = bridge_to_rk628(bridge);
-> > +
-> > +	if (!rk628->powered)
-> > +		return;
-> > +
-> > +	rk628_lvds_disable(rk628);
-> > +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(0));
->
-> I think it's rk628_post_process_disable()? Add a simple helper inline
-> function for it?
->
-> > +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
-> > +			   VID_ENABLE_MASK, VID_ENABLE(0));
->
-> And rk628_hdmirx_disable()?
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 27 +++++++++-
+ .../boot/dts/rockchip/rk3568-rock-3b.dts      | 24 ++++++++-
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 38 +++++++++++++
+ drivers/accel/rocket/rocket_core.c            | 20 ++++++-
+ drivers/accel/rocket/rocket_core.h            | 20 +++++++
+ drivers/accel/rocket/rocket_device.c          | 16 ++----
+ drivers/accel/rocket/rocket_device.h          |  3 +-
+ drivers/accel/rocket/rocket_drv.c             | 28 +++++++++-
+ drivers/accel/rocket/rocket_gem.c             | 17 ++++++
+ drivers/accel/rocket/rocket_job.c             | 53 +++++++++++++++----
+ drivers/iommu/rockchip-iommu.c                | 25 +++++++++
+ 11 files changed, 242 insertions(+), 29 deletions(-)
 
-Will add both helpers in v3.
+-- 
+2.39.5
 
-Thanks,
-Gianfranco
 
 _______________________________________________
 Linux-rockchip mailing list
