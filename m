@@ -2,58 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4E1606A321
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 13:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B66DE606A6AF
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 13:58:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQZGbSqk;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=aLL3AYk7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kEX0tIa2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocF0IgZ7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Subject:Cc:From
-	:To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=O/7ZGu/mfIne1rDFGoS1jbyUomQ3zFf2xdm9+L0KJaU=; b=qQZGbSqkpfRyj+F8QabSOf3WjQ
-	kNtq7fa4YQTfmIpM4iBCpu4DzFKEWBUPuGI07z2Iw3auXHUyw7lpKpqujYLdA+jXHUYTmsqaKDdNR
-	NuIIKrb+i06oFn8hGyFO4D5lWdkhx9z4UctVQ+QNZYkfyr6oB8uxMLWwYHjwOVyYcT7z+IzNGyHTO
-	t7EbJ4a2zvyaci2t83QN+EaUF8x26AA10Og6oGBz/OUzwzEFLKD41hFZWDpiWNcZAH6fKpZHKgs8v
-	JSSswMlJ4to1I2IFkr+jwBGAhSuCstvdrwMwkby5mKS0lLEkgBax4ztBXJakBLutvvb7v46bLgeZK
-	PVB1lgWQ==;
+	bh=H4Wxy8pPsh5aL9MJxwJdvnkXtYZ49M4g/TnxWpjb5JM=; b=kEX0tIa2gep+KwEEQKVHejH1pw
+	QigB12SbQY7qP5F377VjL/YhCseXEj16qHEJDk0/Wwa5Um1X3xAS0sJaB849I/dyGS+RBiWri8aya
+	Y+HYXXGvv2LQATnJ880TftYLs/H9oLHZpj8xU9tE8ooEq5wfK98VMov8DbuSAaBonD1npL/5CNYT6
+	jOH7+MQlXqgYFfDU1kHXEcIfgKNimMiY3Yn84kWoafnfrImNpAdaghjc3kZ6EJcd3z3MTr9njKsi4
+	5cHd3HKLGf8xxYKkUdGO+NcRDPyU9NH7cLGlVYwT2S/PpZ37Dj55opQoFaZtbxS8QqQWHIfcNHbtv
+	4IEX23Ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpU3-0000000Dw82-15Y6;
-	Wed, 16 Dec 2026 13:55:55 +0000
-Received: from mail-106104.protonmail.ch ([79.135.106.104])
+	id 1xdpWX-0000000DwqM-1dYN;
+	Wed, 16 Dec 2026 13:58:29 +0000
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpU0-0000000Dw6m-1z4E;
-	Wed, 16 Dec 2026 13:55:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429349; x=1797688549;
-	bh=HBB23eR67Dy7pLebgIEKQO2i3ibNRnwMJEdVq4uPKmI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aLL3AYk7iEO7s+yAbZW1hIH+/fDTm4Bwyc+BzCL1xs2etiyiQegsUAJgmXH0unjyB
-	 4i7993y0bATNH0BJ0C6edwQFw6aHDAyfru7I/EP7UgMoPibEvFROsbmpRXbwjiIy8i
-	 VKEM6TO2NW6omXUVcj4rjl3Rf8M3Tm4+khWzbLrCRy+EyIWZoAS7y3fRD0KDZzWtVx
-	 voJTJwJnxANHVTEygJp2SeoZJaQJi2B/Y99q4baY13PWzY9JeqM4b/rUqS0HUhpgiy
-	 w9PboAdfaXU6hE3n+58fDpYKVmpfJSQNzyGKGkK3/mMiS169Ut/AWBRWFDaD251uPF
-	 uIupH+86Jj9nA==
-Date: Wed, 16 Dec 2026 13:55:45 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Heiko Stuebner <heiko@sntech.de>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, Matthias Kaehlcke <mka@chromium.org>, Jeffy Chen <jeffy.chen@rock-chips.com>
-Subject: [PATCH] ASoC: rockchip: gru: Release CPU OF node references
-Message-ID: <F3lb-E-q3et6ysxWRU9OTCn4kQajFEVabxq1Fbbd-S2CsYRAb3Mk12Mxv9oNz3ar1l4ioJzOdVTIMwpBAKKCwy8s8Olj9bVP30c1wD1mIr8=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 156ba609c5249b2c1625de66df62a2787d6792da
+	id 1xdpWT-0000000DwnY-2ezu
+	for linux-rockchip@lists.infradead.org;
+	Wed, 16 Dec 2026 13:58:27 +0000
+Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-38a4e434818so51097eec.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 05:58:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429505; x=1798034305; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hc44RRxs574/nY14YTwEt7/L+woJ9rfYKH5/krNKSXo=;
+        b=ocF0IgZ7gnu8hHm0mT1c87jDqMA2BGwf/fXAjGH1SWA5YWUuqUeQux/+hWzI+E/54A
+         VSoDW7tYhfrm8KBPPIfja0JwX+vJzQQBiop6wSeV9Jl05h1ZniySBXZvHFQ6VQoo1Hf2
+         f8YaDuJ2GGjVBu/w+JbXCt0HmrPe6ymsJWsM10uuIVq4KFPX8nS+LrlHagcVpa2ITQIF
+         INa6U+7eJgP/ibUhrxiIULk3H6e9dOXZXp7fbMDSxYa9PgJJDh3X1dr3czxZlb0UH/BV
+         3j5dyIiZwmVV/x8B8YTf5UHq3VylRcLqtJtGZ16Ry5iDmMt0DZ9vSt+XmyIDgdb7O2oz
+         TsFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429505; x=1798034305;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hc44RRxs574/nY14YTwEt7/L+woJ9rfYKH5/krNKSXo=;
+        b=0nOK4k2qWqKq8OIU4ysey6PSKsLygwF9d+ob+QvCDAlpNiZYnQtfDNPvtIvubJ258C
+         lVvD4MytFQApjiAcWmbt4mnTlhMdCRz4+RrZihaXf2ZPncBHdJi6iI+zzNoE5kTaz5OD
+         RE+wkhn2Z4SC6uoiHUTbgbchK6+ltZYckW4XVGfFojE8D4Hj6+3mTWPbXNQsvF1fj4QM
+         fQAxFQh7YuKkg8mmqES5iaxXWFdEye4U62l8HgHFi2UdYU6kNROa0nhrfdaxotWyBv9a
+         qHNJZ1NCBGkiqkLCXmMeWLCfwFu2/CIHnVgtaIriYbXLZVlwtZ5zihWiwJE3jdx2IZ62
+         lgUA==
+X-Forwarded-Encrypted: i=1; AL+hErHlUH3lnc7/tfMzrJttxea3l4m48uQjvIjnAoRJsoMFimBKOuplDEK7e+7E/EFo12WBshKztxZjUsGfTOdEow==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEr1vUtGK+a47UYMeHOEpkl+WFRou+j9LBFntlmMcUBfXW4Kwwo
+	WJqgFSPZ1xrij2GQN8RSLhmDciWxVThrqmGYXQaAHLIRz8NNQRusrvka
+X-Gm-Gg: AZFdTZfgbYXWEz8M0NXIANMoWtOQTQnpMckQA6urbR4HgF3YYyjT4Jnl+qErorEn5eM
+	avIfOmsJPdh1HLl5jzthxuXgM5Zx3xZwSmil/CtH5kIytyUYJXdNzpVuqsSE8lXwD5+dTLfOJmT
+	K1UD+rqMA9wqPatHjpQuRR3Cut8q23/pqtJfWRAmh2Fcggf2u8+uR/MBO6KJcDTQ2jZu+QQa7lL
+	mwLrVHLM6eb+Vg9Lu2mR5Prk7Xfgn3F+hZvJbzEOmhxVGD5XRBkQg5FPwFjG9SkKjLh1Qu0hfZZ
+	EcNH+dUWqEXyjyjkP5r+VAk51Ci1TiMjHnultWaENvtY1l3fiChu80biSGPNp75sTuVi89Ac0sz
+	fV++kDY+6yUNGufv8prqg1G1E8xldSH/krWnrqoBBTLh6pYst53ahzxtRdSPZM+VlH6Ruf+uaH5
+	TyAFD9Omwv0TMasOkXu25OqFgfAS+f1c7ynbay0kJ/pB35BSMhT1TAEj44w9zI45zxy2G4qUWA4
+	zhqrIG7u8l0Ud04Akrzok3I4PWsTmkuYgbOdV24le4b0+jn83tjJ5LUNFY4Wm/hmKdjNMhTBNVi
+	rWatxvC5bOqSjm7SP8EbgItIGQya307NAWs7Jd5QcOMUDKsKRA2oweeOOECRuB29KScx3MgqDC+
+	ngQhCIjfpAFj474EV3Nkq
+X-Received: by 2002:a05:693c:2298:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-38a6578d116mr134459eec.3.1797429504483;
+        Wed, 16 Dec 2026 05:58:24 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm12212946eec.11.2026.12.16.05.58.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:58:23 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Weihong Guan <weihong.guan@gmail.com>
+Subject: [PATCH 0/4] Add the YourLand CodeBook
+Date: Wed, 16 Dec 2026 13:57:53 +0000
+Message-ID: <20261216135757.2179563-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_055552_879438_D025B7C5 
-X-CRM114-Status: UNSURE (   7.81  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261216_055825_742664_726081F7 
+X-CRM114-Status: GOOD (  11.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,84 +111,63 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rockchip_sound_of_parse_dais() takes references to both rockchip,cpu
-nodes. It may store them in DAI links, but neither reference is ever
-released, including when no codec link uses a CPU node.
+The YourLand CodeBook is a 14-inch RK3588 laptop. This series adds the
+YourLand vendor prefix, the board's binding, a compatible for the
+Bluetooth part of its BCM43752 (AP6275S module) and the board's
+devicetree. GEDU Tech, the company behind YourLand, agreed to the prefix
+and to the board going upstream; Zhang Yinkui of GEDU Tech is on Cc.
 
-Register device-managed put actions immediately after parsing each
-node. The actions run after the managed sound card is unregistered,
-so DAI links can retain their nodes throughout the card lifetime.
+The BCM43752 compatible takes over Hugo Osvaldo Barrera's posting from
+June, which wasn't followed up: per Conor's review there, a binding
+entry with a fallback compatible and no driver change. Hugo is on Cc.
 
-An x86_64 QEMU KUnit test parsed synthetic CPU nodes and released the
-device resources. Each node's put count changed from zero to one.
+Tested on the machine with a 7.4-rc6 based kernel, booted with this
+devicetree built on for-next: the eDP panel and backlight, HDMI0 (a
+monitor's EDID and ELD, page flips, audio), NVMe, eMMC, SPI NOR, Wi-Fi
+and Bluetooth (on the fallback compatible), the keyboard, touchpad and
+both USB-A ports (USB storage), the USB camera, the GPU (panthor; Mesa
+Panfrost GLES 3.1 and PanVK), the NPU (Rocket, Teflon), video decoding
+(a conformance vector each for H.264 on Hantro and HEVC on rkvdec), CPU
+DVFS, audio playback and recording, the RTC, the lid switch and the
+charge LEDs.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Besides the usual Rockchip options, the board needs
+CONFIG_DRM_DISPLAY_CONNECTOR (HDMI0's 5 V supply),
+CONFIG_SND_SOC_SIMPLE_AMPLIFIER and CONFIG_SND_SOC_ES8326; arm64
+defconfig has the first two as modules, not the codec.
 
-Fixes: 0d52954ffe80 ("ASoC: rockchip: Parse dai links from dts")
+Left for a later series: the SC8886 battery charger (waiting for its
+binding), the CW2017 fuel gauge, the USB-C PD controller and suspend.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/rockchip/rk3399_gru_sound.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+The devicetree was written with the help of an AI coding assistant
+(Claude); I reviewed every line and ran the tests above on the hardware.
 
-diff --git a/sound/soc/rockchip/rk3399_gru_sound.c b/sound/soc/rockchip/rk3399_gru_sound.c
-index 0ace657c41c0543551f961559b866e6fb290853d..a3c8632d17faa15be9bd305b107052376e0517b2 100644
---- a/sound/soc/rockchip/rk3399_gru_sound.c
-+++ b/sound/soc/rockchip/rk3399_gru_sound.c
-@@ -505,6 +505,11 @@ static int rockchip_sound_codec_node_match(struct device_node *np_codec)
- 	return -1;
- }
- 
-+static void rockchip_sound_put_node(void *data)
-+{
-+	of_node_put(data);
-+}
-+
- static int rockchip_sound_of_parse_dais(struct device *dev,
- 					struct snd_soc_card *card)
- {
-@@ -512,7 +517,7 @@ static int rockchip_sound_of_parse_dais(struct device *dev,
- 	struct device_node *np_codec;
- 	struct snd_soc_dai_link *dai;
- 	struct snd_soc_dapm_route *routes;
--	int i, index;
-+	int i, index, ret;
- 	int num_routes;
- 
- 	card->dai_link = devm_kzalloc_objs(dev, *card->dai_link,
-@@ -529,7 +534,19 @@ static int rockchip_sound_of_parse_dais(struct device *dev,
- 	card->dapm_routes = routes;
- 
- 	np_cpu0 = of_parse_phandle(dev->of_node, "rockchip,cpu", 0);
-+	if (np_cpu0) {
-+		ret = devm_add_action_or_reset(dev, rockchip_sound_put_node,
-+					       np_cpu0);
-+		if (ret)
-+			return ret;
-+	}
- 	np_cpu1 = of_parse_phandle(dev->of_node, "rockchip,cpu", 1);
-+	if (np_cpu1) {
-+		ret = devm_add_action_or_reset(dev, rockchip_sound_put_node,
-+					       np_cpu1);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	card->num_dapm_routes = 0;
- 	card->num_links = 0;
+Weihong Guan (4):
+  dt-bindings: vendor-prefixes: Add YourLand
+  dt-bindings: arm: rockchip: Add YourLand CodeBook
+  Bluetooth: dt-bindings: net: bluetooth: Add BCM43752
+  arm64: dts: rockchip: Add YourLand CodeBook
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+ .../devicetree/bindings/arm/rockchip.yaml     |    5 +
+ .../net/bluetooth/brcm,bluetooth.yaml         |    1 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |    2 +
+ arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+ .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
+ 5 files changed, 1403 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+
+
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
 -- 
-2.54.0 (Apple Git-157)
-
+2.47.3
 
 
 _______________________________________________
