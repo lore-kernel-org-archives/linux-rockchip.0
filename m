@@ -2,66 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50559606A320
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 08:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12401606A320
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 08:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z53QmKkz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=fCAM7v3c;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=pTSxNHZf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YB+reje4;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EekKg5Zs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-ID:Subject:Cc
-	:To:From:References:In-Reply-To:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JMzb725yJRrDxD7T3BbkjecVnP2YkB21n08XprdRGhQ=; b=Z53QmKkzY68s1wi5Mv7mk7ClQY
-	Y5L7HHcKEMO16JZaBoFY3fni9N/WjFvrC7gniyZs5dc/Ms2nYClBEPydb9GKsHSicc4BBRwc6OCFe
-	r8dlIzBnlKqIoLwlgg6gWSpe7XQPh099mBQc34pcmFn5fhn56LC1VnrBDFHZxW0/DZzWbFDuhbefc
-	eXtvZ2b3DwvXvVVZErbmWnBi38VKheuR/VGms2YiPzDCMGV4D1mO90r7KTQvs/HZBHNihxyGummS+
-	atQYIkoR2a9ZUoSVwHSI9G1laS3EXYHlE7uK+Znf5Lq5OaEAi7JeFPjk37zpoFOvgA/kWVYsUR9cy
-	simRq/Kg==;
+	bh=2JpHjSLWyokankvNW7ibOTFxVWv1Ywy38w0MbV/T0Oo=; b=YB+reje4+1NtFmvpoaGxfgwe2j
+	h0yVf0BabV7ZkiBnsRFJwkgtmZn3zZXAkIkMDO03zobX3DkKNKGqMp05FSz5tiOujQWlQFFgbH7Ug
+	RgM4m++d7EMc1/i3h7kt4EuphtIIV76GaYW34cvkIRwNCmshKBaBH9+NLeyy6qTZxc7wq12XV3Lfe
+	WgJ7TyuxpEDtpEW7h1ZtP7mRVUaCtSOQJKIYRR1+61ptxZwE9h/wrwWqNmngE+knxmSuIAYb5s0Ov
+	hfNen5QngysNzA3avtRivRUTiCz+9f9ubyS6qgQfkakH/S5OlJryDpXRF65X8rlYXoVNrBCUrEftd
+	jC5u1zzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkmF-0000000D1Hw-0B4J;
-	Wed, 16 Dec 2026 08:54:23 +0000
-Received: from a48-56.smtp-out.amazonses.com ([54.240.48.56])
+	id 1xdkn2-0000000D1c6-310Y;
+	Wed, 16 Dec 2026 08:55:12 +0000
+Received: from mail-m16023652124.xmail.ntesmail.com ([160.236.52.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkmB-0000000D1F9-0x4E;
-	Wed, 16 Dec 2026 08:54:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1797411256;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=yqWYZpy+9uZ6KzRwBvNI/KQPXISzXMee+EyU/KqWa8Q=;
-	b=fCAM7v3ca66WdgtKew7Hgm03Hqk0IiAuw1chuH7xOiNBgHHZQT3ycsuCZ9KCBGiB
-	QN6OdV4nwMteeM9i5DhsLoJ1Mks2VxS4qNr0YlXyzOO1ebiQrDfGCYdB8okpLtVdRji
-	rjKXzOnJT3dongB2GLMm5t5mlHq2zEfhumFjSzmQ=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797411256;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=yqWYZpy+9uZ6KzRwBvNI/KQPXISzXMee+EyU/KqWa8Q=;
-	b=pTSxNHZfnj6ynfGz6ylJa1NpRTHJ31UXtqSSXQ/OlbqEOcSf3Vcah6bT6QBeHk/y
-	DpqgWqugavNgTrrrkUPON+9WuiOzu+SjsSFICUGL8pQKR7FKiB6oQ/KvhIA9yzh1Z2m
-	ANRIlPS1x+Jqw3TDStHOrQYQkKoQTbUbTNHJtw3M=
-In-Reply-To: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
-References: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Arthur Saylor <me@asailor.org>
-To: heiko@sntech.de, devicetree@vger.kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	shawn.lin@rock-chips.com, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <010001a27e0f390c-6c2dc9a7-4d95-4924-8070-9c7b5219e1f5-000000@email.amazonses.com>
-Date: Wed, 16 Dec 2026 08:54:16 +0000
+	id 1xdkmx-0000000D1Zt-39Vv;
+	Wed, 16 Dec 2026 08:55:11 +0000
+Received: from [172.16.12.90] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71234308b;
+	Wed, 16 Dec 2026 16:55:02 +0800 (GMT+08:00)
+Message-ID: <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
+Date: Wed, 16 Dec 2026 16:55:02 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.16-54.240.48.56
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
+ vop2_crtc_atomic_check()
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
+ <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
+ <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
+ <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
+ <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+X-HM-Tid: 0aa27e0fedb803a7kunmbf5cd26c929d4a
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGR0fH1ZPHkhNGRgfS0
+	MeSxpWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=EekKg5ZsIcHztWZtg3CIcEbNnE+iGSP+REuIFAubJP3I8tOzLzI+o3wuVNtwg2xIRk49mR4XTjINvGQaG3Gs7nbvPncjsQvasenhiTfU+7T6Ki1KHSex9Z3cV0RKt2vJYkPVmHw4sl6OAiNrSQ/WzieSoinwQW3mhe7+Ye/8B2o=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=ziUj2PuMxYFLxWXv5zj/NwRXdO2lhUq0w2FhHDM4/OY=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_005419_412438_B607A0C3 
-X-CRM114-Status: GOOD (  13.39  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261216_005509_234283_7D1E803F 
+X-CRM114-Status: GOOD (  18.42  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,851 +77,86 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: KCrO <2209352301@qq.com>
-
-Describe the RK3568-based XiGuaPi V3 carrier with onboard eMMC, a
-microSD slot, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB, a PWM
-fan and PCIe expansion slots.
-
-Use the common RK3568 device tree. Keep the eMMC and microSD aliases
-stable and use the SoC's CPU cooling map alongside the board's four
-fan cooling maps.
-
-Describe the PI6C557-05BLE as the 100 MHz reference clock for both
-PCIe 3.0 ports. GPIO0_D4 enables the clock regulator along with the
-separate Wi-Fi and WWAN supplies. Keep their shared enable asserted
-at boot so the clock is available before the PCIe PHY is initialized.
-
-Use the active-low GPIO0_A4 input with a pull-up for microSD card
-detection.
-
-Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af2d66606044c3ed8401639
-Signed-off-by: KCrO <2209352301@qq.com>
-Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
-Signed-off-by: Arthur Saylor <me@asailor.org>
----
-Changes in v3, following review by Shawn Lin:
-- Describe the PI6C557-05BLE clock and attach it as the PCIe 3.0
-  reference clock for both controllers.
-- Let SDHCI discover HS200 from the capability registers.
-- Drop sdmmc0_det from pinctrl and request the pull-up through the
-  existing active-low card-detect GPIO.
-
-Changes in v2:
-- Keep the PCIe clock supply enabled at boot and during runtime,
-  matching the other regulators sharing GPIO0_D4.
-- Enable the I2S0 controller used by the HDMI sound card.
-- Keep the SD supply on at probe and let MMC cycle card power.
-
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 442d322a2..2378ec7c9 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -171,6 +171,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-rock-3b.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-display-vz.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-io-expander.dtbo
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-xiguapi-v3.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-100ask-dshanpi-a1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-anbernic-rg-vita-pro.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-armsom-cm5-io.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-new file mode 100644
-index 0000000..85a377a
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-@@ -0,0 +1,778 @@
-+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-+// Copyright (c) 2021 Rockchip Electronics Co., Ltd.
-+// Copyright (c) 2022 AmadeusGhost <amadeus@jmu.edu.cn>
-+
-+/dts-v1/;
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <dt-bindings/soc/rockchip,vop2.h>
-+#include "rk3568.dtsi"
-+
-+/ {
-+	model = "NLnet XiGuaPi V3";
-+	compatible = "nlnet,xiguapi-v3", "rockchip,rk3568";
-+
-+	aliases {
-+		ethernet0 = &gmac0;
-+		ethernet1 = &gmac1;
-+		mmc0 = &sdhci;
-+		mmc1 = &sdmmc0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	adc-keys {
-+		compatible = "adc-keys";
-+		io-channels = <&saradc 0>;
-+		io-channel-names = "buttons";
-+		keyup-threshold-microvolt = <1750000>;
-+
-+		button-reset {
-+			label = "reset";
-+			linux,code = <KEY_RESTART>;
-+			press-threshold-microvolt = <0>;
-+		};
-+	};
-+
-+	hdmi-con {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-0 = <&sys_led_pin &net_led_pin>;
-+		pinctrl-names = "default";
-+
-+		net-led {
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_WAN;
-+			gpios = <&gpio3 RK_PA4 GPIO_ACTIVE_HIGH>;
-+		};
-+
-+		sys-led {
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
-+		};
-+	};
-+
-+	fan: pwm-fan {
-+		compatible = "pwm-fan";
-+		#cooling-cells = <2>;
-+		cooling-levels = <30 75 135 195 255>;
-+		pwms = <&pwm7 0 40000 0>;
-+	};
-+
-+	rfkill-modem {
-+		compatible = "rfkill-gpio";
-+		label = "M.2 USB Modem";
-+		radio-type = "wwan";
-+		shutdown-gpios = <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
-+	};
-+
-+	vcc0v6_ddr: regulator-vcc0v6-ddr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc0v6_ddr";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <600000>;
-+		regulator-max-microvolt = <600000>;
-+		vin-supply = <&vcc_sysin_b>;
-+	};
-+
-+	vcc_3v3: regulator-vcc-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_3v3";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+	};
-+
-+	/* 100 MHz PCIe 3.0 reference clock from the PI6C557-05BLE. */
-+	pcie_refclk: pcie-clock-generator {
-+		compatible = "gated-fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <100000000>;
-+		clock-output-names = "pcie-refclk";
-+		vdd-supply = <&vcc3v3_pi6c>;
-+	};
-+
-+	/* The PCIe clock, Wi-Fi and WWAN rails share GPIO0_D4. */
-+	vcc3v3_pi6c: regulator-vcc3v3-pi6c {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pcie_en>;
-+		regulator-name = "vcc3v3_pi6c";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc5v>;
-+	};
-+
-+	vcc3v3_sd: regulator-vcc3v3-sd {
-+		compatible = "regulator-fixed";
-+		gpio = <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
-+		regulator-name = "vcc3v3_sd";
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_3v3>;
-+	};
-+
-+	vcc_3v3_wifi: regulator-vcc-3v3-wifi {
-+		compatible = "regulator-fixed";
-+		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-name = "vcc_3v3_wifi";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_3v3>;
-+	};
-+
-+	/* U5 switches BAT+ to the M.2 WWAN slot. */
-+	vcc_4v0_5g: regulator-vcc-4v0-5g {
-+		compatible = "regulator-fixed";
-+		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-name = "vcc_4v0_5g";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <4000000>;
-+		regulator-max-microvolt = <4000000>;
-+	};
-+
-+	vcc5v: regulator-vcc5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
-+
-+	vcc5v0_usb_otg0: regulator-vcc5v0-usb-otg0 {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&vcc5v0_usb_otg_en>;
-+		regulator-name = "vcc5v0_usb_otg0";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc5v>;
-+	};
-+
-+	/* sourced from vcc5v and bat+ via rk817 sw5 */
-+	vcc_sysin_b: regulator-vcc-sysin-b {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sysin_b";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <4000000>;
-+		regulator-max-microvolt = <4000000>;
-+	};
-+};
-+
-+&combphy0 {
-+	status = "okay";
-+};
-+
-+&combphy1 {
-+	status = "okay";
-+};
-+
-+&combphy2 {
-+	status = "okay";
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&vdd_cpu>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&vdd_cpu>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&vdd_cpu>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&vdd_cpu>;
-+};
-+
-+&cpu_thermal {
-+	trips {
-+		cpu_low: cpu-low {
-+			temperature = <40000>;
-+			hysteresis = <5000>;
-+			type = "active";
-+		};
-+		cpu_warm: cpu-warm {
-+			temperature = <50000>;
-+			hysteresis = <5000>;
-+			type = "active";
-+		};
-+		cpu_hot: cpu-hot {
-+			temperature = <60000>;
-+			hysteresis = <3000>;
-+			type = "active";
-+		};
-+		cpu_hall: cpu-hall {
-+			temperature = <70000>;
-+			hysteresis = <2000>;
-+			type = "active";
-+		};
-+	};
-+
-+	cooling-maps {
-+		map1 {
-+			trip = <&cpu_low>;
-+			cooling-device = <&fan 0 1>;
-+		};
-+		map2 {
-+			trip = <&cpu_warm>;
-+			cooling-device = <&fan 1 2>;
-+		};
-+		map3 {
-+			trip = <&cpu_hot>;
-+			cooling-device = <&fan 2 3>;
-+		};
-+		map4 {
-+			trip = <&cpu_hall>;
-+			cooling-device = <&fan 3 4>;
-+		};
-+	};
-+};
-+
-+&gmac0 {
-+	assigned-clocks = <&cru SCLK_GMAC0_RX_TX>, <&cru SCLK_GMAC0>;
-+	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>;
-+	assigned-clock-rates = <0>, <125000000>;
-+	clock_in_out = "output";
-+	phy-handle = <&rgmii_phy0>;
-+	phy-mode = "rgmii-id";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&gmac0_miim
-+		     &gmac0_tx_bus2
-+		     &gmac0_rx_bus2
-+		     &gmac0_rgmii_clk
-+		     &gmac0_rgmii_bus>;
-+	status = "okay";
-+};
-+
-+&gmac1 {
-+	assigned-clocks = <&cru SCLK_GMAC1_RX_TX>, <&cru SCLK_GMAC1>;
-+	assigned-clock-parents = <&cru SCLK_GMAC1_RGMII_SPEED>;
-+	assigned-clock-rates = <0>, <125000000>;
-+	clock_in_out = "output";
-+	phy-handle = <&rgmii_phy1>;
-+	phy-mode = "rgmii-id";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&gmac1m1_miim
-+		     &gmac1m1_tx_bus2
-+		     &gmac1m1_rx_bus2
-+		     &gmac1m1_rgmii_clk
-+		     &gmac1m1_rgmii_bus>;
-+	status = "okay";
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_gpu>;
-+	status = "okay";
-+};
-+
-+&hdmi {
-+	avdd-0v9-supply = <&vdda0v9_image>;
-+	avdd-1v8-supply = <&vcca1v8_image>;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&i2c0 {
-+	status = "okay";
-+
-+	vdd_cpu: regulator@1c {
-+		compatible = "tcs,tcs4525";
-+		reg = <0x1c>;
-+		fcs,suspend-voltage-selector = <1>;
-+		regulator-name = "vdd_cpu";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <800000>;
-+		regulator-max-microvolt = <1150000>;
-+		regulator-ramp-delay = <2300>;
-+		vin-supply = <&vcc_sysin_b>;
-+
-+		regulator-state-mem {
-+			regulator-off-in-suspend;
-+		};
-+	};
-+
-+	rk817: pmic@20 {
-+		compatible = "rockchip,rk817";
-+		reg = <0x20>;
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pmic_int>;
-+		system-power-controller;
-+		wakeup-source;
-+		#clock-cells = <1>;
-+
-+		vcc1-supply = <&vcc_sysin_b>;
-+		vcc2-supply = <&vcc_sysin_b>;
-+		vcc3-supply = <&vcc_sysin_b>;
-+		vcc4-supply = <&vcc_sysin_b>;
-+		vcc5-supply = <&vcc_sysin_b>;
-+		vcc6-supply = <&vcc_sysin_b>;
-+		vcc7-supply = <&vcc_sysin_b>;
-+		vcc8-supply = <&vcc_sysin_b>;
-+		vcc9-supply = <&dcdc_boost>;
-+
-+		regulators {
-+			vdd_logic: DCDC_REG1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-initial-mode = <0x2>;
-+				regulator-min-microvolt = <500000>;
-+				regulator-max-microvolt = <1350000>;
-+				regulator-name = "vdd_logic";
-+				regulator-ramp-delay = <6001>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdd_gpu: DCDC_REG2 {
-+				regulator-always-on;
-+				regulator-initial-mode = <0x2>;
-+				regulator-min-microvolt = <500000>;
-+				regulator-max-microvolt = <1350000>;
-+				regulator-name = "vdd_gpu";
-+				regulator-ramp-delay = <6001>;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc_ddr: DCDC_REG3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-initial-mode = <0x2>;
-+				regulator-name = "vcc_ddr";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vcc3v3_sys: DCDC_REG4 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-initial-mode = <0x2>;
-+				regulator-name = "vcc3v3_sys";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_pmu: LDO_REG1 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca1v8_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vdda_0v9: LDO_REG2 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdda_0v9";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda0v9_pmu: LDO_REG3 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdda0v9_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vccio_acodec: LDO_REG4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vccio_acodec";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vccio_sd: LDO_REG5 {
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vccio_sd";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcc3v3_pmu: LDO_REG6 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc3v3_pmu";
-+
-+				regulator-state-mem {
-+					regulator-on-in-suspend;
-+				};
-+			};
-+
-+			vcca_1v8: LDO_REG7 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca_1v8";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vdda0v9_image: LDO_REG8 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdda0v9_image";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			vcca1v8_image: LDO_REG9 {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcca1v8_image";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			dcdc_boost: BOOST {
-+				regulator-always-on;
-+				regulator-boot-on;
-+				regulator-min-microvolt = <4700000>;
-+				regulator-max-microvolt = <5400000>;
-+				regulator-name = "dcdc_boost";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+
-+			otg_switch: OTG_SWITCH {
-+				regulator-name = "otg_switch";
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&i2c5 {
-+	status = "okay";
-+};
-+
-+&i2s0_8ch {
-+	status = "okay";
-+};
-+
-+&mdio0 {
-+	rgmii_phy0: ethernet-phy@1 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0x1>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&eth_phy0_reset_pin>;
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <100000>;
-+		reset-gpios = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&mdio1 {
-+	rgmii_phy1: ethernet-phy@1 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0x1>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&eth_phy1_reset_pin>;
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <100000>;
-+		reset-gpios = <&gpio3 RK_PB0 GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&pcie2x1 {
-+	reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc_3v3_wifi>;
-+	status = "okay";
-+};
-+
-+&pcie30phy {
-+	data-lanes = <1 2>;
-+	status = "okay";
-+};
-+
-+&pcie3x1 {
-+	clocks = <&cru ACLK_PCIE30X1_MST>, <&cru ACLK_PCIE30X1_SLV>,
-+		 <&cru ACLK_PCIE30X1_DBI>, <&cru PCLK_PCIE30X1>,
-+		 <&cru CLK_PCIE30X1_AUX_NDFT>, <&cru CLK_PCIE30X1_PIPE_DFT>,
-+		 <&pcie_refclk>;
-+	clock-names = "aclk_mst", "aclk_slv", "aclk_dbi", "pclk",
-+		      "aux", "pipe", "ref";
-+	num-lanes = <1>;
-+	reset-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc_3v3_wifi>;
-+	status = "okay";
-+};
-+
-+&pcie3x2 {
-+	clocks = <&cru ACLK_PCIE30X2_MST>, <&cru ACLK_PCIE30X2_SLV>,
-+		 <&cru ACLK_PCIE30X2_DBI>, <&cru PCLK_PCIE30X2>,
-+		 <&cru CLK_PCIE30X2_AUX_NDFT>, <&cru CLK_PCIE30X2_PIPE_DFT>,
-+		 <&pcie_refclk>;
-+	clock-names = "aclk_mst", "aclk_slv", "aclk_dbi", "pclk",
-+		      "aux", "pipe", "ref";
-+	num-lanes = <1>;
-+	reset-gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc_3v3_wifi>;
-+	status = "okay";
-+};
-+
-+&pinctrl {
-+	leds {
-+		net_led_pin: net-led-pin {
-+			rockchip,pins = <3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		sys_led_pin: sys-led-pin {
-+			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pcie {
-+		pcie_en: pcie-en {
-+			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmic {
-+		pmic_int: pmic-int {
-+			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	usb {
-+		vcc5v0_usb_otg_en: vcc5v0-usb-otg-en {
-+			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	gmac0 {
-+		eth_phy0_reset_pin: eth-phy0-reset-pin {
-+			rockchip,pins = <3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
-+	gmac1 {
-+		eth_phy1_reset_pin: eth-phy1-reset-pin {
-+			rockchip,pins = <3 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+};
-+
-+&pmu_io_domains {
-+	pmuio1-supply = <&vcc3v3_pmu>;
-+	pmuio2-supply = <&vcc3v3_pmu>;
-+	vccio1-supply = <&vccio_acodec>;
-+	vccio3-supply = <&vccio_sd>;
-+	vccio4-supply = <&vcca1v8_pmu>;
-+	vccio5-supply = <&vcc3v3_sys>;
-+	vccio6-supply = <&vcca1v8_pmu>;
-+	vccio7-supply = <&vcc3v3_sys>;
-+	status = "okay";
-+};
-+
-+&pwm7 {
-+	pinctrl-0 = <&pwm7_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+&saradc {
-+	vref-supply = <&vcca_1v8>;
-+	status = "okay";
-+};
-+
-+&sdhci {
-+	bus-width = <8>;
-+	max-frequency = <200000000>;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
-+	status = "okay";
-+};
-+
-+&sdmmc0 {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&gpio0 RK_PA4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-+	disable-wp;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd>;
-+	post-power-on-delay-ms = <800>;
-+	sd-uhs-sdr50;
-+	vmmc-supply = <&vcc3v3_sd>;
-+	vqmmc-supply = <&vccio_sd>;
-+	status = "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode = <1>;
-+	rockchip,hw-tshut-polarity = <0>;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&usb2phy0 {
-+	status = "okay";
-+};
-+
-+&usb2phy0_host {
-+	status = "okay";
-+};
-+
-+&usb2phy0_otg {
-+	phy-supply = <&vcc5v0_usb_otg0>;
-+	status = "okay";
-+};
-+
-+&usb2phy1 {
-+	status = "okay";
-+};
-+
-+&usb2phy1_host {
-+	status = "okay";
-+};
-+
-+&usb2phy1_otg {
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+&usb_host0_xhci {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usb_host1_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host1_ohci {
-+	status = "okay";
-+};
-+
-+&usb_host1_xhci {
-+	status = "okay";
-+};
-+
-+&vop {
-+	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
-+	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>;
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi_in_vp0>;
-+	};
-+};
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+T24gMTIvMTYvMjAyNiA0OjQxIFBNLCBBbGV4ZXkgQ2hhcmtvdiB3cm90ZToKPiBPbiBXZWQsIERl
+YyAxNiwgMjAyNiBhdCAxMjozMuKAr1BNIENoYW95aSBDaGVuIDxjaGFveWkuY2hlbkByb2NrLWNo
+aXBzLmNvbT4gd3JvdGU6Cj4+Cj4+IEhpIEFsZXhleSwKPj4KPj4gT24gMTIvMTYvMjAyNiA0OjI0
+IFBNLCBBbGV4ZXkgQ2hhcmtvdiB3cm90ZToKPj4+IEhpIENoYW95aSwKPj4+Cj4+PiBPbiBUdWUs
+IERlYyAxNSwgMjAyNiBhdCAzOjQ04oCvUE0gQ2hhb3lpIENoZW4gPGtlcm5lbEBhaXJreWkuY29t
+PiB3cm90ZToKPj4+Pgo+Pj4+IEZyb206IENoYW95aSBDaGVuIDxjaGFveWkuY2hlbkByb2NrLWNo
+aXBzLmNvbT4KPj4+Pgo+Pj4+IEhETUkgYW5kIERQIGdlbmVyYWxseSByZXF1aXJlIGFuIGFjY3Vy
+YXRlIHBpeGVsIGNsb2NrLCBvdGhlcndpc2UgaXQKPj4+PiBtYXkgY2F1c2UgZGlzcGxheSBnbGl0
+Y2hlcy4KPj4+Pgo+Pj4+IExldCdzIGNoZWNrIGl0IGluIHZvcDJfY3J0Y19hdG9taWNfY2hlY2so
+KS4KPj4+Pgo+Pj4+IFNpZ25lZC1vZmYtYnk6IENoYW95aSBDaGVuIDxjaGFveWkuY2hlbkByb2Nr
+LWNoaXBzLmNvbT4KPj4+PiAtLS0KPj4+PiAgZHJpdmVycy9ncHUvZHJtL3JvY2tjaGlwL3JvY2tj
+aGlwX2RybV92b3AyLmMgfCAyOSArKysrKysrKysrKysrKysrKysrKysrKysrKysrCj4+Pj4gIDEg
+ZmlsZSBjaGFuZ2VkLCAyOSBpbnNlcnRpb25zKCspCj4+Pj4KPj4+PiBkaWZmIC0tZ2l0IGEvZHJp
+dmVycy9ncHUvZHJtL3JvY2tjaGlwL3JvY2tjaGlwX2RybV92b3AyLmMgYi9kcml2ZXJzL2dwdS9k
+cm0vcm9ja2NoaXAvcm9ja2NoaXBfZHJtX3ZvcDIuYwo+Pj4+IGluZGV4IDc2ZDE1MWI4YmM1Mi4u
+MTZjMGU0YWUyNGQxIDEwMDY0NAo+Pj4+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS9yb2NrY2hpcC9y
+b2NrY2hpcF9kcm1fdm9wMi5jCj4+Pj4gKysrIGIvZHJpdmVycy9ncHUvZHJtL3JvY2tjaGlwL3Jv
+Y2tjaGlwX2RybV92b3AyLmMKPj4+PiBAQCAtMjA1Myw2ICsyMDUzLDMxIEBAIHN0YXRpYyBpbnQg
+dm9wMl9jcnRjX2F0b21pY19jaGVja19nYW1tYShzdHJ1Y3Qgdm9wMl92aWRlb19wb3J0ICp2cCwK
+Pj4+PiAgICAgICAgIHJldHVybiAwOwo+Pj4+ICB9Cj4+Pj4KPj4+PiArc3RhdGljIGludCB2b3Ay
+X2NydGNfYXRvbWljX2NoZWNrX2RjbGsoc3RydWN0IHZvcDJfdmlkZW9fcG9ydCAqdnAsCj4+Pj4g
+KyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0cnVjdCBkcm1fY3J0YyAq
+Y3J0YywKPj4+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3RydWN0
+IGRybV9hdG9taWNfY29tbWl0ICpzdGF0ZSwKPj4+PiArICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgc3RydWN0IGRybV9jcnRjX3N0YXRlICpjcnRjX3N0YXRlKQo+Pj4+ICt7
+Cj4+Pj4gKyAgICAgICBzdHJ1Y3Qgcm9ja2NoaXBfY3J0Y19zdGF0ZSAqdmNzdGF0ZSA9IHRvX3Jv
+Y2tjaGlwX2NydGNfc3RhdGUoY3J0Y19zdGF0ZSk7Cj4+Pj4gKyAgICAgICB1bnNpZ25lZCBsb25n
+IHJlcXVlc3RfcmF0ZSwgcm91bmRfcmF0ZTsKPj4+PiArCj4+Pj4gKyAgICAgICBpZiAoY3J0Y19z
+dGF0ZS0+YWN0aXZlICYmCj4+Pj4gKyAgICAgICAgICAgZHJtX2F0b21pY19jcnRjX25lZWRzX21v
+ZGVzZXQoY3J0Y19zdGF0ZSkgJiYKPj4+PiArICAgICAgICAgICAodmNzdGF0ZS0+b3V0cHV0X3R5
+cGUgPT0gRFJNX01PREVfQ09OTkVDVE9SX0hETUlBIHx8Cj4+Pj4gKyAgICAgICAgICAgIHZjc3Rh
+dGUtPm91dHB1dF90eXBlID09IERSTV9NT0RFX0NPTk5FQ1RPUl9EaXNwbGF5UG9ydCkpIHsKPj4+
+PiArICAgICAgICAgICAgICAgcmVxdWVzdF9yYXRlID0gY3J0Y19zdGF0ZS0+bW9kZS5jbG9jazsK
+Pj4+PiArICAgICAgICAgICAgICAgcm91bmRfcmF0ZSA9IGNsa19yb3VuZF9yYXRlKHZwLT5kY2xr
+LCByZXF1ZXN0X3JhdGUgKiAxMDAwKSAvIDEwMDA7Cj4+Pj4gKyAgICAgICAgICAgICAgIGlmIChy
+b3VuZF9yYXRlICE9IHJlcXVlc3RfcmF0ZSkgewo+Pj4KPj4+IFRoaXMgbG9va3Mgb3Zlcmx5IHN0
+cmljdC4gSSdtIHByZXR0eSBzdXJlIHRoZSBWRVNBIHNwZWMgYWxsb3dzIGZvciBhCj4+PiB+MC41
+JSB0b2xlcmFuY2UgYXJvdW5kIHRoZSByZXF1ZXN0ZWQgcmF0ZSwgc28gdGhpcyBjaGVjayB3aWxs
+IGZhaWwgb24KPj4+IHBlcmZlY3RseSB3b3JrYWJsZSBwaXhlbCBjbG9ja3MgZm9yIHdlaXJkIGRp
+c3BsYXkgbW9kZXMgKGkuZS4gbm90IDU5NCwKPj4+IG5vdCAxMTg4IGJ1dCBzb21lIG9ic2N1cmUg
+bm9uLXJvdW5kIHJhdGUgLSBJJ3ZlIHJ1biBpbnRvIGEgbG90IG9mCj4+PiB0aG9zZSB3aGVuIHNh
+bXBsaW5nIGEgZG96ZW4gb2YgZGlmZmVyZW50IG1vbml0b3JzIG15IGNvbGxlYWd1ZXMgaGFkCj4+
+PiBhY2Nlc3MgdG8pLgo+Pj4KPj4+IFNob3VsZCB0aGUgY2hlY2sgYmUgb24gYSByYW5nZSBhcm91
+bmQgdGhlIHJlcXVlc3RlZCByYXRlIGluc3RlYWQ/IEluCj4+PiBteSB0ZXN0aW5nLCB1cCB0byB+
+MC4yJSBkZXZpYXRpb24gd29ya2VkIGZpbmUsIGJ1dCBub3QgbmVjZXNzYXJpbHkKPj4+IDAuNSUu
+IFRoaXMgaXMgaW1wb3J0YW50IGJlY2F1c2Ugd2Ugb25seSB1c2UgYSB0YWJsZSBsb29rdXAgZm9y
+IFBMTAo+Pj4gcmF0ZXMgaW4gTGludXgsIGxhY2tpbmcgdGhlIGF1dG9tYXRpYyBwYXJhbWV0ZXIg
+Y2FsY3VsYXRpb24gdGhhdCB0aGUKPj4+IHZlbmRvciBrZXJuZWwgYW5kIFUtQm9vdCB1c2UuIFdl
+IGNhbm5vdCByZWFsaXN0aWNhbGx5IGFudGljaXBhdGUgdGhlCj4+PiBwYXJhbWV0ZXJzIGZvciBl
+dmVyeSBzaW5nbGUgb2JzY3VyZSBkY2xrIHJhdGUgdGhhdCBldmVyeSBkaXNwbGF5Cj4+PiB2ZW5k
+b3IgZGVjaWRlZCB0byBpbmNsdWRlIGluIHRoZWlyIEVESUQuCj4+Pgo+Pgo+PiBZZXMsIHRoZSBj
+dXJyZW50IGltcGxlbWVudGF0aW9uIGlzIHN0aWxsIHF1aXRlIHJvdWdoLiBUaGUgbWFpbiByZWFz
+b24KPj4gSSBkaWQgdGhpcyBpcyB0aGF0IHRoZSBIRE1JIFBMTCBjYW4gYmFzaWNhbGx5IGdlbmVy
+YXRlIGFueSBmcmVxdWVuY2llcwo+PiB3ZSB3YW50IC4gSSB3aWxsIHJlbGF4IHRoZSByZXF1aXJl
+bWVudHMgaW4gdGhlIG5leHQgdmVyc2lvbi4KPiAKPiBIRE1JIHllcywgYnV0IERQIGxlc3Mgc28s
+IGFzIGl0IHJlbGllcyBvbiBhIHN5c3RlbSBQTEwgZm9yIGl0cyBkY2xrCj4gc291cmNpbmcuIEZ1
+cnRoZXJtb3JlLCBvdXIgY3VycmVudCBkZWZhdWx0cyBsZWF2ZSB0aGUgZGNsayBwYXJlbnRzIGF0
+Cj4gYSBzaGFyZWQgc3lzdGVtIFBMTCByYXRoZXIgdGhhbiBhIGRlZGljYXRlZCBmcmFjdGlvbmFs
+IFBMTCwgd2hpY2gKPiBmdXJ0aGVyIGNvbXBsaWNhdGVzIHRoaW5ncyBmb3IgRFAuIEluIG15IGxv
+Y2FsIEZsaXBwZXIgdHJlZSBJJ20KPiByZXBhcmVudGluZyBSSzM1NzYgVlAwL1ZQMSBkY2xrcyBv
+bnRvIFZQTEwuIFRoaXMgaGFzIGJlZW4gd29ya2luZyBmaW5lCj4gZm9yIHNvbWUgbW9udGhzIGlu
+IG91ciB0ZXN0aW5nLCBzbyBJJ2xsIHByb2JhYmx5IHNlbmQgcGF0Y2hlcyBmb3IgdGhhdAo+IGFm
+dGVyIHRoZSBtZXJnZSB3aW5kb3cgKHRob3VnaCBJIGNhbid0IHZvdWNoIGZvciBvdGhlciBTb0Nz
+KS4KPiAKCldoYXQgcGF0Y2ggYXJlIHlvdSByZWZlcnJpbmcgdG8/IERvIHlvdSBtZWFuIGFkZGlu
+ZyBzb21lIHNwZWNpYWwKZnJlcXVlbmN5IHBvaW50cyB0byB0aGUgUExMIHRhYmxlPwoKPiBGb3Ig
+SERNSSBJIHdvdWxkIGV4cGVjdCB0aGF0IHRoaXMgY2hlY2sgYWx3YXlzIHBhc3NlcyBhbnl3YXkg
+LSBkb2Vzbid0IGl0Pwo+IAoKQmFzaWNhbGx5IHllcy4gTW9yZSBnZW5lcmFsbHksIGl0IGRlcGVu
+ZHMgb24gd2hldGhlciB0aGUgcGFyZW50IGNsb2NrIGNhbiBiZQphc3NpZ25lZCB0byB0aGUgSERN
+SSBQTEwuCgotLSAKQmVzdCwgCkNoYW95aQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tj
+aGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1h
+bi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
