@@ -2,67 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E0F606A320
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 12:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB552606A33B
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 12:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hG32ShvR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHmesejd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i3jh1Lfo;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VPtg0QRj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SWrO2wBXG6h7tQ06QKPnEAchSZy3bL+KH9CDMc0pGHE=; b=hG32ShvRuXCpgIydN131pA9clV
-	DSXbwdpn5cV+fYbEiKPvb7v/U8iIpc7+McZLqwYZHqiJDbFGhevQP/qUqOHpzgdwQdT3RWiIqEKNb
-	cuOibb92aGF6Nw/68eWP7up79d18AhOjEpyfe+tU7fN9Fy5DRFDDI/zytrREBjRVIS5Or7qbenrse
-	K/1Qhye2QHbsVNOMQ8RP7OJfecgw/jyjcOjO4ljzT0A0CPdAmwO97CyWu6hwbnDFvxtgABT9OB13i
-	G9JENgwxykJIWLH9g0MW7qgDe+cNGk7FmLtUdJci6G6Jk78qVzSgPU9UA6Q5FehLhvKPLg3fC2WAE
-	jECfO7yw==;
+	bh=cCDqXsatd8dKLZm0TASKTnmhm+gwFBoZEXWkdjCsg3Y=; b=i3jh1LfoLV0Z4uQG+cjSHnwchw
+	sav2KPZVEZfVYPEjOjK+0qklM+PofMcViYmrZLfPizM1OJP53/oQ/EGBqbW4iHTwr7pHTkRoPK3nv
+	VGNQkw1STsuwkwaTJmOMwV+hX4AJOQzTaZ1QjRhflh70LTCMr0A+jhfRW66ZNgr1WwysSQhHHbfi3
+	xXylWDgFOusgUihH/wSSgVCIvNTEol30CD0sT1GBCvJ1NCrIKKxT1Z6K4sH96s+0BxhkOMyhgK4Q2
+	STcYSyYI01/Z6P9E5iwurglVIpTJUPsQ+uHqlQ/9LtrWYwoKYa0FABqZeqU7H5z4ChIJZZeUGidNP
+	kZ+2gzwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnnY-0000000Df5k-06w3;
-	Wed, 16 Dec 2026 12:07:56 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdns4-0000000Dg92-350e;
+	Wed, 16 Dec 2026 12:12:36 +0000
+Received: from mail-m12860.netease.com ([103.209.128.60])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdnnO-0000000Df2L-2AwS;
-	Wed, 16 Dec 2026 12:07:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2EBE5458CF;
-	Wed, 16 Dec 2026 12:07:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF1A1F01562;
-	Wed, 16 Dec 2026 12:07:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422866;
-	bh=6rl6iVJpie3zPV9P0RKjejCFWX1m9nT4IwRo6k69xfE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DHmesejdf3mY/6n3+z6i8gtvB2t23JtT5BV7Unw2oQKfI6Ax2D0n9bVG5CEAoscoz
-	 5BU4ywSgzXLkoK/L9DABHWQHiOMw6A4yD5/nrq8XaHeGzn98t9noB/HW4/ZabW1wN+
-	 UrsnmUvuENbt5iTdUczn7EUniy9qyv+HrVwr6vxizOt+HpWvAr0nxrrkEn1luR9Zzj
-	 M6A0sBEXM8l97yvq3fluVyE+vDss2B7ZeKwWh7+6JR8bBKpzXcU9HIhlDEmHNAx9Cr
-	 OPlVNLCVoZvnkcGtptpiXezogUh9HGYvOh2h79oLMu0UOb4fCHW+Z6bxZFi2+uXIeB
-	 zNWM5VPpewZfg==
-Subject: Re: [PATCH net-next v12 5/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
-From: netdev-bot+sashiko@kernel.org
-To: iav@iav.lv
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev,
- florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
- shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:07:43 +0000
-Message-ID: <179742286398.3136.6946468936288340244@kernel.org>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-5-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-5-8fef3c4163a2@iav.lv>
-X-sashiko-severity: Medium
+	id 1xdns0-0000000Dg8J-3X5B;
+	Wed, 16 Dec 2026 12:12:35 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71297238f;
+	Wed, 16 Dec 2026 20:12:27 +0800 (GMT+08:00)
+Message-ID: <de759b11-281a-4fc3-9602-3ff276aa064b@rock-chips.com>
+Date: Wed, 16 Dec 2026 20:12:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 22/23] drm/bridge: synopsys: dw-dp: Add audio support
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
+X-HM-Tid: 0aa27ec4aa3403a7kunm12ee011f95582d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQxlNVktIGUtCHhoeTkodTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=VPtg0QRja9E/qwefgXfJI6jRwrTmp+1TWM4bZWmMEVSh1HhaYyT5yzUQBPYB4+yJVTuDbLuA/CfRl7a2Q1QkAGPKIeRVTUvFb/ebYmrrGdEWg053uDcjKNp+95ovpTJBOdgocKRfDE3NVhY7RfBTzJ879jdMJLnHxxJA4WrfRO4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=N9lfIQv6AutBcS+kcnIM6dsyDBaZ/cDqKp0H4fzOwQo=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_041234_383213_82EA1D84 
+X-CRM114-Status: GOOD (  30.23  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,310 +66,508 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Jonas Karlman <jonas@kwiboo.se>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NyBwb3RlbnRpYWwKaXNzdWUocykgdG8gY29uc2lkZXIuCgpDcml0aWNhbDogMCDCtyBIaWdoOiAw
-IMK3IE1lZGl1bTogNiAoMSkgwrcgTG93OiAxCgpJZiB5b3UgYmVsaWV2ZSBub25lIG9mIHRoZSBp
-c3N1ZXMgYXJlIGxlZ2l0aW1hdGUsIHBsZWFzZSByZXBseSB0byBlYWNoCmlzc3VlIG9mIE1lZGl1
-bSBzZXZlcml0eSBvciBoaWdoZXIgYW5kIGV4cGxhaW4gd2h5IHRoZSBBSSBpcyB3cm9uZy4KSWYg
-YW55IG9mIHRoZW0gYXJlIGxlZ2l0aW1hdGUgYW5kIHlvdSBwbGFuIHRvIHJlc3BpbiwgcGxlYXNl
-IGxldCBwYXRjaHdvcmsKa25vdyBieSBpbmNsdWRpbmcgInB3LWJvdDogY3IiIGFzIGEgc2VwYXJh
-dGUgbGluZSBhdCB0aGUgZW5kIG9mIHlvdXIgcmVwbHkKKG9uZSBzdWNoIHJlcGx5IHBlciBzZXJp
-ZXMgaXMgZW5vdWdoKS4KCi0gW01lZGl1bV0gbWRpb19idXNfcGh5X3N1c3BlbmRfbm9pcnEoKSB1
-bmRvZXMgdGhlIHdha2V1cCBzdXBwcmVzc2lvbgogIHRoYXQgcGh5X2ludGVycnVwdCgpIGFkZHMg
-Zm9yIG1hY19tYW5hZ2VkX3BtIFBIWXMsIHNvIGEgTUFDLWNhdXNlZOKApgotIFtNZWRpdW1dIE9u
-IGFuIGVkZ2UtdHJpZ2dlcmVkLCB3YWtlLWFybWVkIGxpbmUsIGEgUEhZIGludGVycnVwdCBpbiB0
-aGUKICBwcmVwYXJlLi5ub2lycSB3aW5kb3cgKFdha2Utb24tTEFOIG9yIGxpbmsgY2hhbmdlKSBj
-YW4gbGVhdmUgYeKApgotIFtNZWRpdW1dIG5ldDogcGh5OiBwcmVwYXJlLXRvLWNvbXBsZXRlIHBv
-c3Rwb25lbWVudCBzdGFydmVzIHNoYXJlZCBJUlEKICB1c2VycwotIFtNZWRpdW1dIG5ldDogcGh5
-OiBlbmFibGVfaXJxKCkgaW4gbm9pcnEgUE0gYnlwYXNzZXMgaXJxY2hpcCBQTQogIGNvbnRyYWN0
-Ci0gW01lZGl1bV0gbmV0OiBwaHk6IHNoYXJlZCBJUlEgZGVwdGggdW5iYWxhbmNlIGFjcm9zcyBN
-QUMtbWFuYWdlZCBQSFkKICBzbGVlcAotIFtNZWRpdW1dIG5ldDogcGh5OiBtZGlvX2J1c19waHlf
-c3VzcGVuZF9ub2lycSgpIHNraXBzIG5lc3RlZC10aHJlYWRlZAogIHdha2UgSVJRcwotIFtMb3dd
-IG5ldDogcGh5OiBkYXRhIHJhY2UgYmV0d2VlbiBwaHlfaW50ZXJydXB0KCkgYW5kCiAgbWRpb19i
-dXNfcGh5X3N1c3BlbmRfbm9pcnEoKQoKUHJlLWV4aXN0aW5nIGlzc3VlczoKLSBbTWVkaXVtXSBU
-aGlzIHByb2JsZW0gd2Fzbid0IGludHJvZHVjZWQgYnkgdGhpcyBwYXRjaCwgYnV0IGl0IGlzCiAg
-cmVsYXRlZC4KCi0tCgpuZXQ6IHBoeTogcG9zdHBvbmUgUEhZIGludGVycnVwdHMgZHVyaW5nIHNs
-ZWVwIHdpdGggTUFDLW1hbmFnZWQgUE0KCkZvciBQSFlzIHdpdGggbWFjX21hbmFnZWRfcG0sIHRo
-aXMgcGF0Y2ggcG9zdHBvbmVzIFBIWSBpbnRlcnJ1cHRzIGZyb20gYQpuZXcgcHJlcGFyZSBjYWxs
-YmFjayBhbmQgcmVwbGF5cyB0aGVtIGZyb20gYSBuZXcgY29tcGxldGUgY2FsbGJhY2suIFdoaWxl
-CmludGVycnVwdHMgYXJlIHBvc3Rwb25lZCwgcGh5X2ludGVycnVwdCgpIG5vIGxvbmdlciByZXBv
-cnRzIGEgd2FrZXVwIGZvcgp0aGVzZSBQSFlzLiBBIG5ldyBub2lycSBzdXNwZW5kIGNhbGxiYWNr
-IHJlLWVuYWJsZXMgYSBsaW5lIHRoYXQgYQpwb3N0cG9uZWQgaW50ZXJydXB0IGRpc2FibGVkLCBp
-ZiB0aGUgaXJxIGNvcmUgYXJtZWQgdGhhdCBsaW5lIGZvciB3YWtldXAuCgo+IGRpZmYgLS1naXQg
-YS9kcml2ZXJzL25ldC9waHkvcGh5LmMgYi9kcml2ZXJzL25ldC9waHkvcGh5LmMKPiBpbmRleCA0
-OGMzZGM4NzI5MWZmLi5iZjJhNTc5NWJmMzNiIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbmV0L3Bo
-eS9waHkuYwo+ICsrKyBiL2RyaXZlcnMvbmV0L3BoeS9waHkuYwo+IEBAIC0xNDIxLDEyICsxNDIx
-LDE2IEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBwaHlfaW50ZXJydXB0KGludCBpcnEsIHZvaWQgKnBo
-eV9kYXQpCj4gIAlpcnFyZXR1cm5fdCByZXQ7Cj4gIAo+ICAJLyogV2FrZXVwIGludGVycnVwdHMg
-bWF5IG9jY3VyIGR1cmluZyBhIHN5c3RlbSBzbGVlcCB0cmFuc2l0aW9uLgo+IC0JICogUG9zdHBv
-bmUgaGFuZGxpbmcgdW50aWwgdGhlIFBIWSBoYXMgcmVzdW1lZC4KPiArCSAqIFBvc3Rwb25lIGhh
-bmRsaW5nIHVudGlsIHRoZSBQSFkgaGFzIHJlc3VtZWQsIG9yIHdpdGggTUFDLW1hbmFnZWQKPiAr
-CSAqIFBNIHVudGlsIHRoZSBjb21wbGV0ZSBjYWxsYmFjay4KPiAgCSAqLwo+ICAJaWYgKElTX0VO
-QUJMRUQoQ09ORklHX1BNX1NMRUVQKSAmJiBSRUFEX09OQ0UocGh5ZGV2LT5pcnFfc3VzcGVuZGVk
-KSkgewo+ICAJCXN0cnVjdCBuZXRfZGV2aWNlICpuZXRkZXYgPSBwaHlkZXYtPmF0dGFjaGVkX2Rl
-djsKPiAgCj4gLQkJaWYgKG5ldGRldikgewo+ICsJCS8qIFdpdGggTUFDLW1hbmFnZWQgUE0sIGEg
-cG9zdHBvbmVkIGludGVycnVwdCBjYW5ub3QgdGVsbAo+ICsJCSAqIFdha2Utb24tTEFOIGZyb20g
-YSBsaW5rIGNoYW5nZSB0aGUgTUFDIGNhdXNlcy4KPiArCQkgKi8KPiArCQlpZiAobmV0ZGV2ICYm
-ICFwaHlkZXYtPm1hY19tYW5hZ2VkX3BtKSB7Cj4gIAkJCXN0cnVjdCBkZXZpY2UgKnBhcmVudCA9
-IG5ldGRldi0+ZGV2LnBhcmVudDsKPiAgCj4gIAkJCWlmIChuZXRkZXYtPmV0aHRvb2wtPndvbF9l
-bmFibGVkKQoKW1NldmVyaXR5OiBNZWRpdW1dCklmIHRoZSBQSFkgdXNlcyBhbiBlZGdlLXRyaWdn
-ZXJlZCBsaW5lIGFybWVkIGZvciB3YWtldXAsIGNhbiBhCm1hY19tYW5hZ2VkX3BtIFBIWSBsb3Nl
-IHRoZSBhYmlsaXR5IHRvIHdha2UgdGhlIHN5c3RlbSBmb3IgdGhlIHdob2xlCnNsZWVwPwoKPkZy
-b20gbWRpb19idXNfcGh5X3ByZXBhcmUoKSBvbiwgdGhpcyBwb3N0cG9uZSBicmFuY2ggZG9lcyBu
-b3QgcmVhZCB0aGUKUEhZIHN0YXR1cy4gRm9yIHRoZXNlIFBIWXMgaXQgYWxzbyBubyBsb25nZXIg
-Y2FsbHMgcG1fc3lzdGVtX3dha2V1cCgpLiBBClBIWSB0aGF0IGxhdGNoZXMgaXRzIElOVCBwaW4g
-a2VlcHMgdGhlIHBpbiBhc3NlcnRlZC4KCm1kaW9fYnVzX3BoeV9zdXNwZW5kX25vaXJxKCkgdGhl
-biBvbmx5IGNhbGxzIGVuYWJsZV9pcnEoKS4gVGhlIHBvc3Rwb25lZAppbnRlcnJ1cHQgYWxyZWFk
-eSBjb25zdW1lZCB0aGUgZWRnZSwgc28gY2hlY2tfaXJxX3Jlc2VuZCgpIGZpbmRzIG5vCklSUVNf
-UEVORElORyB0byByZXBsYXkuIFRoZSBhc3NlcnRlZCBwaW4gcHJvZHVjZXMgbm8gbmV3IGVkZ2Uu
-IExhdGVyCm1hZ2ljIHBhY2tldHMgb25seSBzZXQgc3RhdHVzIGJpdHMgdGhhdCBhcmUgYWxyZWFk
-eSBzZXQsIHNvIHRoZSBwaW4KbmV2ZXIgdG9nZ2xlcy4KCkJlZm9yZSB0aGlzIHBhdGNoLCBvbiBi
-b2FyZHMgd2hlcmUgdGhlIE1ESU8gYnVzIHN0YXlzIHJlYWNoYWJsZSwgdGhlCmhhbmRsZXIgb2Yg
-YSBtYWNfbWFuYWdlZF9wbSBQSFkgcmFuIGR1cmluZyB0aGlzIHdpbmRvdy4gSXQgcmVhZCB0aGUK
-c3RhdHVzIGFuZCByZWxlYXNlZCB0aGUgcGluLgoKVGhlIGNvbW1pdCBtZXNzYWdlIHNheXMgV2Fr
-ZS1vbi1MQU4gImNhbiBiZSBsb3N0IGZvciB0aGF0IHNsZWVwIGN5Y2xlIiwKYnV0IHRoZSBwYXRj
-aCBoYXMgbm8gZmFsbGJhY2sgZm9yIHRoaXMgY2FzZS4gQ291bGQgdGhlIHN1c3BlbmQgYmUgYWJv
-cnRlZApmb3IgYSB3YWtlLWFybWVkIGxpbmUgdGhhdCBpcyBub3QgbGV2ZWwtdHJpZ2dlcmVkIGFu
-ZCBoYXMgaXJxX3JlcnVuIHNldD8KT3IgY291bGQgSVJRQ0hJUF9TVEFURV9MSU5FX0xFVkVMIGJl
-IGNoZWNrZWQ/CgpTb21lIFBIWXMgY2xlYXIgdGhlaXIgc3RhdHVzIGluIHRoZWlyIHN1c3BlbmQg
-Y2FsbGJhY2ssIGZvciBleGFtcGxlCnJ0bDgyMTFmX3N1c3BlbmQoKSwgd2hpY2ggcmVhZHMgSU5T
-Ui4gVGhvc2UgYXJlIG9ubHkgZXhwb3NlZCB0byBldmVudHMKYWZ0ZXIgdGhhdCBjYWxsYmFjay4g
-T3RoZXJzIGFyZSBleHBvc2VkIGZvciB0aGUgd2hvbGUgd2luZG93LCBmb3IgZXhhbXBsZQpiY201
-NHh4X3N1c3BlbmQoKSwgd2hpY2ggb25seSBhY2tzIEJDTTU0WFhfV09MX0lOVF9TVEFUVVMuCgpb
-IC4uLiBdCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9waHkvcGh5X2RldmljZS5jIGIvZHJp
-dmVycy9uZXQvcGh5L3BoeV9kZXZpY2UuYwo+IGluZGV4IDljNzE2YmNhMzA2YzUuLjYwYjhmYmIy
-MmY2YmYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9uZXQvcGh5L3BoeV9kZXZpY2UuYwo+ICsrKyBi
-L2RyaXZlcnMvbmV0L3BoeS9waHlfZGV2aWNlLmMKClsgLi4uIF0KCj4gQEAgLTM3Miw2ICszNzQs
-MzQgQEAgc3RhdGljIHZvaWQgbWRpb19idXNfcGh5X3Jlc3VtZV9pcnEoc3RydWN0IHBoeV9kZXZp
-Y2UgKnBoeWRldikKPiAgCW11dGV4X3VubG9jaygmcGh5ZGV2LT5pcnFfcG1fbG9jayk7Cj4gIH0K
-PiAgCj4gK3N0YXRpYyBpbnQgbWRpb19idXNfcGh5X3ByZXBhcmUoc3RydWN0IGRldmljZSAqZGV2
-KQo+ICt7Cj4gKwlzdHJ1Y3QgcGh5X2RldmljZSAqcGh5ZGV2ID0gdG9fcGh5X2RldmljZShkZXYp
-Owo+ICsKPiArCS8qIFRoZSBNQUMgY2FuIHN1c3BlbmQgdGhlIFBIWSBvciBwb3dlciB0aGUgTURJ
-TyBidXMgZG93biBiZWZvcmUgb3VyCj4gKwkgKiBzdXNwZW5kIGNhbGxiYWNrIHJ1bnMsIHNvIHdl
-IHBvc3Rwb25lIGludGVycnVwdHMgZnJvbSBoZXJlIG9uLgo+ICsJICovCj4gKwlpZiAocGh5ZGV2
-LT5tYWNfbWFuYWdlZF9wbSkgewo+ICsJCW1kaW9fYnVzX3BoeV9zdXNwZW5kX2lycShwaHlkZXYp
-Owo+ICsJCXBoeWRldi0+aXJxX3ByZXBhcmVkID0gdHJ1ZTsKPiArCX0KPiArCj4gKwlyZXR1cm4g
-MDsKPiArfQo+ICsKPiArc3RhdGljIHZvaWQgbWRpb19idXNfcGh5X2NvbXBsZXRlKHN0cnVjdCBk
-ZXZpY2UgKmRldikKPiArewo+ICsJc3RydWN0IHBoeV9kZXZpY2UgKnBoeWRldiA9IHRvX3BoeV9k
-ZXZpY2UoZGV2KTsKPiArCj4gKwkvKiBXaXRoIGEgZGV2aWNlIGxpbmsgdGhlIE1BQyByZXN1bWVz
-IGFmdGVyIHRoZSBQSFksIHNvIHdlIHJlcnVuIHRoZQo+ICsJICogcG9zdHBvbmVkIGludGVycnVw
-dCBvbmx5IG9uY2UgYWxsIGRldmljZXMgaGF2ZSByZXN1bWVkLgo+ICsJICovCj4gKwlpZiAocGh5
-ZGV2LT5pcnFfcHJlcGFyZWQpIHsKPiArCQlwaHlkZXYtPmlycV9wcmVwYXJlZCA9IGZhbHNlOwo+
-ICsJCW1kaW9fYnVzX3BoeV9yZXN1bWVfaXJxKHBoeWRldik7Cj4gKwl9Cj4gK30KCltTZXZlcml0
-eTogTWVkaXVtXQpDYW4gdGhlIGRlZmVycmVkIGVuYWJsZV9pcnEoKSBpbiBtZGlvX2J1c19waHlf
-cmVzdW1lX2lycSgpIGhpdCBhIGxpbmUKd2hvc2UgZGVwdGggd2FzIHJlc2V0IGluIHRoZSBtZWFu
-dGltZT8KClNvbWUgTUFDcyB3aXRoIG1hY19tYW5hZ2VkX3BtIGZyZWUgYW5kIHJlcXVlc3QgdGhl
-IFBIWSBpbnRlcnJ1cHQgYWNyb3NzCnNsZWVwLiBXaXRob3V0IFdha2Utb24tTEFOLCByYXZiX3N1
-c3BlbmQoKSBjYWxscyByYXZiX2Nsb3NlKCksIHdoaWNoCmVuZHMgaW4gcGh5X2Rpc2Nvbm5lY3Qo
-KSBhbmQgcGh5X2ZyZWVfaW50ZXJydXB0KCkuIEl0cyByZXN1bWUgcGF0aApjb25uZWN0cyB0aGUg
-UEhZIGFnYWluIHRocm91Z2ggcGh5X3JlcXVlc3RfaW50ZXJydXB0KCkuIFdpdGggdGhpcwpwYXRj
-aCwgc3VjaCBhIFBIWSBpcyBwb3N0cG9uZWQgZnJvbSBtZGlvX2J1c19waHlfcHJlcGFyZSgpIG9u
-LgoKVGFrZSBhIGxpbmUgc2hhcmVkIGJ5IGRldkEgYW5kIGRldkIsIHJlZ2lzdGVyZWQgaW4gdGhh
-dCBvcmRlci4gZGV2Qgpkcml2ZXMgYSBtYWNfbWFuYWdlZF9wbSBQSFksIGFuZCBib3RoIGZyZWUg
-YW5kIHJlcXVlc3QgdGhlIGxpbmUgYWNyb3NzCnNsZWVwOgoKMS4gQW4gaW50ZXJydXB0IGFycml2
-ZXMgYWZ0ZXIgbWRpb19idXNfcGh5X3ByZXBhcmUoKSBhbmQgYmVmb3JlIGRldkIKICAgc3VzcGVu
-ZHMuIHBoeV9pbnRlcnJ1cHQoKSBzZXRzIGlycV9yZXJ1biBhbmQgY2FsbHMKICAgZGlzYWJsZV9p
-cnFfbm9zeW5jKCkuCjIuIGRldkIgc3VzcGVuZHMgZmlyc3QuIHBoeV9mcmVlX2ludGVycnVwdCgp
-IGtlZXBzIGlycV9yZXJ1biBzZXQsCiAgIGJlY2F1c2UgZGV2QSBzdGlsbCBoYXMgYW4gYWN0aW9u
-IG9uIHRoZSBsaW5lLgozLiBkZXZBIHN1c3BlbmRzIGFuZCBmcmVlcyB0aGUgbGFzdCBhY3Rpb24s
-IHNvIF9fZnJlZV9pcnEoKSBzaHV0cyB0aGUKICAgbGluZSBkb3duLgo0LiBkZXZBIHJlc3VtZXMg
-Zmlyc3QgYW5kIHJlcXVlc3RzIHRoZSBsaW5lLiBpcnFfc3RhcnR1cCgpIHNldHMKICAgZGVzYy0+
-ZGVwdGggdG8gMCwgYW5kIHRoZSBkaXNhYmxlIGZyb20gc3RlcCAxIGlzIGdvbmUuCjUuIGRldkIg
-cmVzdW1lcy4gcGh5X3JlcXVlc3RfaW50ZXJydXB0KCkgZmluZHMgZGV2QSdzIGFjdGlvbiBvbiB0
-aGUKICAgbGluZSBhbmQga2VlcHMgdGhlIHN0YWxlIGlycV9yZXJ1bi4KNi4gbWRpb19idXNfcGh5
-X2NvbXBsZXRlKCkgY2FsbHMgZW5hYmxlX2lycSgpIG9uIGEgZGVwdGggdGhhdCBubwogICBsb25n
-ZXIgaG9sZHMgaXRzIGRpc2FibGUuIFRoYXQgaGl0cyB0aGUgIlVuYmFsYW5jZWQgZW5hYmxlIGZv
-cgogICBJUlEiIHdhcm5pbmcsIG9yIHVuZG9lcyBhIGRpc2FibGUgdGhhdCBkZXZBIGhvbGRzLgoK
-VGhlIGNvbW1lbnQgaW4gcGh5X3JlcXVlc3RfaW50ZXJydXB0KCkgY292ZXJzIGEgbGluZSB0aGF0
-IHRoaXMgUEhZCnJlc3RhcnRzIGl0c2VsZi4gSXQgZG9lcyBub3QgY292ZXIgb25lIHRoYXQgYW5v
-dGhlciB1c2VyIHJlc3RhcnRlZApmaXJzdC4KClRoZSBQSFkgZGV2aWNlIG1heSBhbHNvIGdvIGF3
-YXkgYWZ0ZXIgcGh5X2ZyZWVfaW50ZXJydXB0KCkga2VwdAppcnFfcmVydW4gYW5kIGJlZm9yZSBt
-ZGlvX2J1c19waHlfY29tcGxldGUoKSBydW5zLiBUaGVuIGl0cyBkaXNhYmxlIGlzCm5ldmVyIGJh
-bGFuY2VkLCBhbmQgdGhlIGxpbmUgc3RheXMgZGlzYWJsZWQgZm9yIHRoZSBvdGhlciB1c2Vycy4K
-Ck9uY2UgcGh5X2ZyZWVfaW50ZXJydXB0KCkgaGFzIGdpdmVuIHVwIGl0cyBhY3Rpb24sIHNob3Vs
-ZCBpdCBiYWxhbmNlCml0cyBvd24gZGlzYWJsZSB0aGVyZSByYXRoZXIgdGhhbiBkZWZlciBpdCB0
-byB0aGUgY29tcGxldGUgY2FsbGJhY2s/CgpbU2V2ZXJpdHk6IE1lZGl1bV0KPkZyb20gbWRpb19i
-dXNfcGh5X3ByZXBhcmUoKSBvbiwgaG93IGxvbmcgY2FuIGEgc2hhcmVkIGxpbmUgc3RheQpkaXNh
-YmxlZCBmb3IgaXRzIG90aGVyIHVzZXJzPwoKcGh5X3JlcXVlc3RfaW50ZXJydXB0KCkgcmVxdWVz
-dHMgdGhlIGxpbmUgd2l0aCBJUlFGX1NIQVJFRCBhbmQgYSBOVUxMCnByaW1hcnkgaGFuZGxlci4g
-U28gaXJxX2RlZmF1bHRfcHJpbWFyeV9oYW5kbGVyKCkgd2FrZXMgcGh5X2ludGVycnVwdCgpCmZv
-ciBldmVyeSBpbnRlcnJ1cHQgb24gdGhlIGxpbmUsIHdoaWNoZXZlciBkZXZpY2UgcmFpc2VkIGl0
-LiBXaGlsZQppcnFfc3VzcGVuZGVkIGlzIHNldCwgcGh5X2ludGVycnVwdCgpIGNhbm5vdCBjaGVj
-ayB3aGV0aGVyIHRoZSBQSFkgd2FzCnRoZSBzb3VyY2UuIEl0IGNhbGxzIGRpc2FibGVfaXJxX25v
-c3luYygpIGFuZCByZXR1cm5zIElSUV9IQU5ETEVELgoKRm9yIGEgbWFjX21hbmFnZWRfcG0gUEhZ
-IHRoZSBsaW5lIGlzIG9ubHkgZW5hYmxlZCBhZ2FpbiBmcm9tCm1kaW9fYnVzX3BoeV9jb21wbGV0
-ZSgpLCBhZnRlciBkcG1fcmVzdW1lKCkgaGFzIGZpbmlzaGVkIGZvciBldmVyeQpkZXZpY2UuIElm
-IG1kaW9fYnVzX3BoeV9zdXNwZW5kX25vaXJxKCkgZW5hYmxlZCBpdCBhY3Jvc3MgdGhlIG5vaXJx
-CnBoYXNlLCBtZGlvX2J1c19waHlfcmVzdW1lX25vaXJxKCkgZGlzYWJsZXMgaXQgYWdhaW4uCgpU
-aGF0IHdpbmRvdyBjb3ZlcnMgZXZlcnkgc3VzcGVuZCBhbmQgcmVzdW1lIGNhbGxiYWNrIG9mIHRo
-ZSBvdGhlcgp1c2VycyBvZiB0aGUgbGluZS4gRm9yIGhpYmVybmF0aW9uIGl0IGFsc28gY292ZXJz
-CmhpYmVybmF0ZV9wcmVhbGxvY2F0ZV9tZW1vcnkoKS4gaGliZXJuYXRpb25fc25hcHNob3QoKSBj
-YWxscyBpdCBhZnRlcgpkcG1fcHJlcGFyZShQTVNHX0ZSRUVaRSkgYW5kIGJlZm9yZSBmcmVlemVf
-a2VybmVsX3RocmVhZHMoKSwgd2hpbGUKcmVjbGFpbSBhbmQgd3JpdGViYWNrIHN0aWxsIHJ1bi4K
-CkEgc3RvcmFnZSwgSTJDIG9yIFNQSSBjb250cm9sbGVyIG9uIHRoZSBzYW1lIGxpbmUgbWF5IHdh
-aXQgZm9yIGl0cyBvd24KaW50ZXJydXB0IGluIHRoYXQgd2luZG93LiBJdCB0aW1lcyBvdXQgZXZl
-biBpZiB0aGUgaW50ZXJydXB0IGlzIG9ubHkKZGVsYXllZCwgYW5kIGEgZmFpbGluZyBzdXNwZW5k
-IG9yIHJlc3VtZSBjYWxsYmFjayBjYW4gYWJvcnQgdGhlIHdob2xlCnRyYW5zaXRpb24uCgpUaGUg
-Y29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGF0IGEgc2hhcmVkIGxpbmUgZGVsaXZlcnMgbm8gaW50ZXJy
-dXB0cyB0bwppdHMgb3RoZXIgdXNlcnMgaW4gdGhpcyB3aW5kb3cuIEJ1dCB0aGUgd2luZG93IGlz
-IG11Y2ggd2lkZXIgdGhhbiBmb3IKYSBQSFkgd2l0aG91dCBtYWNfbWFuYWdlZF9wbSwgd2hlcmUg
-bWRpb19idXNfcGh5X3Jlc3VtZSgpIGVuZHMgaXQuCgpJcyB0aGF0IGFjY2VwdGFibGUgZm9yIGEg
-UEhZIHRoYXQgc2hhcmVzIGl0cyBsaW5lLCBvciBjYW4gdGhlIHdpbmRvdwpiZSBuYXJyb3dlZCBm
-b3IgaXQ/CgpbU2V2ZXJpdHk6IE1lZGl1bV0KVGhpcyBpcyBhIHByZS1leGlzdGluZyBpc3N1ZSBh
-bmQgd2FzIG5vdCBpbnRyb2R1Y2VkIGJ5IHRoaXMgcGF0Y2gsIGJ1dCBpdAppcyByZWxhdGVkIHRv
-IHRoZSBuZXcgY29tcGxldGUgY2FsbGJhY2suIFdoZW4gcGh5X2luaXRfaHcoKSBvcgpwaHlfcmVz
-dW1lKCkgZmFpbHMsIG1kaW9fYnVzX3BoeV9yZXN1bWUoKSByZXR1cm5zIGJlZm9yZSB0aGUgbm9f
-cmVzdW1lCmxhYmVsOgoKZHJpdmVycy9uZXQvcGh5L3BoeV9kZXZpY2UuYzptZGlvX2J1c19waHlf
-cmVzdW1lKCkgewogICAgLi4uCglyZXQgPSBwaHlfaW5pdF9odyhwaHlkZXYpOwoJaWYgKHJldCA8
-IDApCgkJcmV0dXJuIHJldDsKCglyZXQgPSBwaHlfcmVzdW1lKHBoeWRldik7CglpZiAocmV0IDwg
-MCkKCQlyZXR1cm4gcmV0Owpub19yZXN1bWU6CgltZGlvX2J1c19waHlfcmVzdW1lX2lycShwaHlk
-ZXYpOwogICAgLi4uCn0KCkZvciBQSFlzIHdpdGhvdXQgbWFjX21hbmFnZWRfcG0sIGlycV9zdXNw
-ZW5kZWQgdGhlbiBzdGF5cyB0cnVlLCBhbmQgZXZlcnkKbGF0ZXIgaW50ZXJydXB0IGlzIHBvc3Rw
-b25lZC4gQSBsaW5lIHRoYXQgYSBwb3N0cG9uZWQgaW50ZXJydXB0IGRpc2FibGVkCmFsc28gc3Rh
-eXMgZGlzYWJsZWQuIE9uIGEgc2hhcmVkIGxpbmUsIHRoYXQgaW5jbHVkZXMgaXRzIG90aGVyIHVz
-ZXJzLgoKbWRpb19idXNfcGh5X2NvbXBsZXRlKCkgb25seSBhY3RzIHdoZW4gaXJxX3ByZXBhcmVk
-IGlzIHNldCwgYW5kIG9ubHkKbWFjX21hbmFnZWRfcG0gUEhZcyBzZXQgaXQuIFNvIGl0IGRvZXMg
-bm90IHJlY292ZXIgdGhlc2UgUEhZcy4KCkFuIGVhcmxpZXIgcGF0Y2ggaW4gdGhpcyBzZXJpZXMs
-ICJuZXQ6IHBoeTogc3RvcCBwb3N0cG9uaW5nIFBIWQppbnRlcnJ1cHRzIHdoZW4gcGh5X3N1c3Bl
-bmQoKSBmYWlscyIsIHNheXMgdGhpcyBpcyBpbnRlbmRlZDogIlRoZSBlcnJvcgpyZXR1cm5zIG9m
-IG1kaW9fYnVzX3BoeV9yZXN1bWUoKSBrZWVwIHBvc3Rwb25pbmc6IHRoZSBoYW5kbGVyIG11c3Qg
-bm90CnJ1biBvbiBhIFBIWSB0aGF0IGRpZCBub3QgcmVzdW1lLiIKCklzIGl0IGFsc28gaW50ZW5k
-ZWQgdGhhdCBhIHNoYXJlZCBsaW5lIHN0YXlzIGRpc2FibGVkIGZvciBpdHMgb3RoZXIgdXNlcnMK
-b24gdGhpcyBwYXRoPwoKWyAuLi4gXQoKPiBAQCAtNDQ2LDggKzQ3Niw0OCBAQCBzdGF0aWMgaW50
-IG1kaW9fYnVzX3BoeV9yZXN1bWUoc3RydWN0IGRldmljZSAqZGV2KQo+ICAJcmV0dXJuIDA7Cj4g
-IH0KPiAgCj4gLXN0YXRpYyBERUZJTkVfU0lNUExFX0RFVl9QTV9PUFMobWRpb19idXNfcGh5X3Bt
-X29wcywgbWRpb19idXNfcGh5X3N1c3BlbmQsCj4gLQkJCSBtZGlvX2J1c19waHlfcmVzdW1lKTsK
-PiArc3RhdGljIGludCBtZGlvX2J1c19waHlfc3VzcGVuZF9ub2lycShzdHJ1Y3QgZGV2aWNlICpk
-ZXYpCj4gK3sKPiArCXN0cnVjdCBwaHlfZGV2aWNlICpwaHlkZXYgPSB0b19waHlfZGV2aWNlKGRl
-dik7Cj4gKwlzdHJ1Y3QgaXJxX2RhdGEgKmQ7Cj4gKwo+ICsJbXV0ZXhfbG9jaygmcGh5ZGV2LT5p
-cnFfcG1fbG9jayk7Cj4gKwkvKiBXZSBlbmFibGUgdGhlIGxpbmUgYSBwb3N0cG9uZWQgaW50ZXJy
-dXB0IGRpc2FibGVkIGlmIHRoZSBpcnEgY29yZQo+ICsJICogYXJtZWQgaXQgZm9yIHdha2V1cCwg
-c28gdGhhdCBpdCBjYW4gd2FrZSB0aGUgc3lzdGVtLgo+ICsJICovCj4gKwlpZiAocGh5ZGV2LT5p
-cnFfcmVydW4pIHsKPiArCQlkID0gaXJxX2dldF9pcnFfZGF0YShwaHlkZXYtPmlycV9yZXJ1bl9s
-aW5lKTsKPiArCQlpZiAoZCAmJiBpcnFkX2lycV9kaXNhYmxlZChkKSAmJiBpcnFkX2lzX3dha2V1
-cF9hcm1lZChkKSkgewo+ICsJCQllbmFibGVfaXJxKHBoeWRldi0+aXJxX3JlcnVuX2xpbmUpOwo+
-ICsJCQlwaHlkZXYtPmlycV93YWtlX2VuYWJsZWQgPSB0cnVlOwo+ICsJCX0KPiArCX0KPiArCW11
-dGV4X3VubG9jaygmcGh5ZGV2LT5pcnFfcG1fbG9jayk7Cj4gKwo+ICsJcmV0dXJuIDA7Cj4gK30K
-CltTZXZlcml0eTogTWVkaXVtXQpEb2VzIHRoaXMgY292ZXIgYSBQSFkgd2hvc2UgaW50ZXJydXB0
-IGlzIGEgbmVzdGVkIHRocmVhZGVkIGxpbmU/CgpzdXNwZW5kX2RldmljZV9pcnFzKCkgc2tpcHMg
-ZGVzY3JpcHRvcnMgd2l0aAppcnFfc2V0dGluZ3NfaXNfbmVzdGVkX3RocmVhZCgpIHNldC4gU28g
-c3VzcGVuZF9kZXZpY2VfaXJxKCkgbmV2ZXIKc2V0cyBJUlFEX1dBS0VVUF9BUk1FRCBvbiB0aGVt
-LiBGb3Igc3VjaCBhIGxpbmUsIGlycWRfaXNfd2FrZXVwX2FybWVkKCkKaXMgYWx3YXlzIGZhbHNl
-IGhlcmUuIEEgbGluZSB0aGF0IGEgcG9zdHBvbmVkIGludGVycnVwdCBkaXNhYmxlZCBpcwp0aGVu
-IG5ldmVyIGVuYWJsZWQgYWdhaW4gYmVmb3JlIHRoZSBzeXN0ZW0gc2xlZXBzLgoKcmVnbWFwLWly
-cSBtYXJrcyBpdHMgY2hpbGRyZW4gbmVzdGVkIGluIHJlZ21hcF9pcnFfbWFwKCkuIFRoZXJlIHRo
-ZQpkaXNhYmxlX2lycV9ub3N5bmMoKSBpbiBwaHlfaW50ZXJydXB0KCkgZ29lcyB0aHJvdWdoCnJl
-Z21hcF9pcnFfZGlzYWJsZSgpLCBhbmQgcmVnbWFwX2lycV9zeW5jX3VubG9jaygpIHdyaXRlcyB0
-aGUgbWFzayBiaXQKdG8gdGhlIGNoaXAgb3ZlciBJMkMgb3IgU1BJLiBUaGUgUEhZIGludGVycnVw
-dCB0aGVuIHN0YXlzIG1hc2tlZCBpbgpoYXJkd2FyZSBmb3IgdGhlIHdob2xlIHNsZWVwLCBhbmQg
-V2FrZS1vbi1MQU4gdGhyb3VnaCB0aGF0IGxpbmUgaXMKbG9zdC4KClRoZSBjb21taXQgbWVzc2Fn
-ZSBzYXlzIHRoYXQsIGZvciBhbnkgUEhZLCB0aGUgbm9pcnEgc3VzcGVuZCBjYWxsYmFjawplbmFi
-bGVzIHRoZSBsaW5lIGEgcG9zdHBvbmVkIGludGVycnVwdCBkaXNhYmxlZCBpZiBpdCBpcyBhcm1l
-ZCBmb3IKd2FrZXVwLiBDaGVja2luZyBpcnFkX2lzX3dha2V1cF9zZXQoKSBpbnN0ZWFkIHdvdWxk
-IG5vdCBiZSBzYWZlCmVpdGhlci4gVGhlIEkyQyBvciBTUEkgY29udHJvbGxlciBiZWhpbmQgdGhl
-IGxpbmUgbWF5IGFscmVhZHkgYmUKc3VzcGVuZGVkIGluIHRoZSBub2lycSBwaGFzZS4KClNob3Vs
-ZCBuZXN0ZWQgdGhyZWFkZWQgbGluZXMgYmUgaGFuZGxlZCBiZWZvcmUgdGhlIGJ1cyBjb250cm9s
-bGVyCnN1c3BlbmRzPyBPciBzaG91bGQgdGhlIGNvZGUgYW5kIHRoZSBjb21taXQgbWVzc2FnZSBh
-dCBsZWFzdCBzYXkgdGhhdAp0aGV5IGFyZSBub3QgY292ZXJlZD8KCltTZXZlcml0eTogTWVkaXVt
-XQpJcyBpdCBzYWZlIHRvIGNhbGwgZW5hYmxlX2lycSgpIG9uIGFuIGFyYml0cmFyeSBpcnFjaGlw
-IGZyb20gYSBub2lycQpzdXNwZW5kIGNhbGxiYWNrPwoKc3VzcGVuZF9kZXZpY2VfaXJxKCkgcmUt
-ZW5hYmxlcyBhIGRpc2FibGVkIHdha2V1cCBsaW5lIG9ubHkgd2hlbiB0aGUKY2hpcCBzZXRzIElS
-UUNISVBfRU5BQkxFX1dBS0VVUF9PTl9TVVNQRU5ELiBFdmVuIHRoZW4gaXQgb25seSB1c2VzCl9f
-ZW5hYmxlX2lycSgpIHVuZGVyIHRoZSBkZXNjcmlwdG9yIGxvY2suIGVuYWJsZV9pcnEoKSBhbmQK
-ZGlzYWJsZV9pcnFfbm9zeW5jKCkgYWxzbyB0YWtlIHRoZSBjaGlwIGJ1cyBsb2NrLiBTbyBoZXJl
-IHRoZXkgY2FsbAppcnFfYnVzX2xvY2soKSwgaXJxX3VubWFzaygpIG9yIGlycV9tYXNrKCkgYW5k
-IGlycV9idXNfc3luY191bmxvY2soKQpvbiBhIGNoaXAgdGhhdCBoYXMgbm90IG9wdGVkIGluLgoK
-QnkgdGhlIG5vaXJxIHBoYXNlLCBkZXZpY2Vfc3VzcGVuZF9sYXRlKCkgaGFzIGNhbGxlZApwbV9y
-dW50aW1lX2Rpc2FibGUoKSBvbiBldmVyeSBkZXZpY2UuIENoaXBzIHdpdGggbGF0ZSBzbGVlcCBj
-YWxsYmFja3MKYXJlIGFscmVhZHkgaWRsZS4KCmdwaW8tb21hcCBpcyBvbmUgZXhhbXBsZToKCi0g
-SXQgZG9lcyBub3Qgc2V0IElSUUNISVBfRU5BQkxFX1dBS0VVUF9PTl9TVVNQRU5ELgotIEl0IHN1
-c3BlbmRzIGZyb20gTEFURV9TWVNURU1fU0xFRVBfUE1fT1BTIHRocm91Z2ggb21hcF9ncGlvX2lk
-bGUoKS4KLSBvbWFwX2dwaW9faXJxX2J1c19sb2NrKCkgY2FsbHMgcG1fcnVudGltZV9nZXRfc3lu
-YygpIGFuZCBpZ25vcmVzIHRoZQogIHJlc3VsdC4KCldpdGggcnVudGltZSBQTSBkaXNhYmxlZCwg
-dGhhdCBjYWxsIGNhbm5vdCBicmluZyB0aGUgYmFuayBiYWNrLiBTbwpvbWFwX2dwaW9fdW5tYXNr
-X2lycSgpIHdyaXRlcyB0byBhIGJhbmsgdGhhdCBpcyBhbHJlYWR5IGlkbGUuIEJvYXJkcwpzdWNo
-IGFzIGFtMzM1eC1tYmEzMzV4IHdpcmUgdGhlaXIgRXRoZXJuZXQgUEhZIGludGVycnVwdHMgdG8g
-dGhlc2UKYmFua3MuCgptZGlvX2J1c19waHlfcmVzdW1lX25vaXJxKCkgaGFzIHRoZSBzYW1lIHBy
-b2JsZW0gd2l0aApkaXNhYmxlX2lycV9ub3N5bmMoKSwgYmVjYXVzZSBpdCBydW5zIGJlZm9yZSBk
-ZXZpY2VfcmVzdW1lX2Vhcmx5KCkKZW5hYmxlcyBydW50aW1lIFBNIGFnYWluLgoKVGhlIHRlc3Qg
-YWJvdmUgYWxzbyBkZXBlbmRzIG9uIGlycSBjb3JlIHN0YXRlIHRocm91Z2gKaXJxZF9pcnFfZGlz
-YWJsZWQoKSBhbmQgaXJxZF9pc193YWtldXBfYXJtZWQoKS4KCkEgY2hpcCBtYXkgbGVhdmUgSVJR
-Q0hJUF9FTkFCTEVfV0FLRVVQX09OX1NVU1BFTkQgY2xlYXIgYmVjYXVzZSBpdApjYW5ub3QgYmUg
-dG91Y2hlZCBhdCB0aGF0IHBvaW50LiBTaG91bGQgdGhpcyBiZSBoYW5kbGVkIGluIHRoZSBpcnEK
-Y29yZSwgb3IgYmVmb3JlIHRoZSBsYXRlIHN1c3BlbmQgcGhhc2UsIGluc3RlYWQgb2Ygb3ZlcnJp
-ZGluZyB0aGUKY2hpcCdzIGNob2ljZSBmcm9tIHBoeWxpYj8KCltTZXZlcml0eTogTG93XQpwaHlf
-aW50ZXJydXB0KCkgc3RvcmVzIGlycV9yZXJ1bl9saW5lIGFuZCB0aGVuIGlycV9yZXJ1biB3aXRo
-IHBsYWluCndyaXRlcyBhbmQgbmV2ZXIgdGFrZXMgaXJxX3BtX2xvY2suIFRoaXMgY2FsbGJhY2sg
-cmVhZHMgYm90aCBmaWVsZHMKdW5kZXIgaXJxX3BtX2xvY2sgb25seS4gVW5saWtlIG1kaW9fYnVz
-X3BoeV9yZXN1bWVfaXJxKCksIGl0IGRvZXMgbm90CmNhbGwgc3luY2hyb25pemVfaXJxKCkgZmly
-c3QuIENhbiB0aGUgdHdvIHJ1biBhdCB0aGUgc2FtZSB0aW1lPwoKZHBtX3N1c3BlbmRfbm9pcnEo
-KSBydW5zIHdoaWxlIHRoZSBzZWNvbmRhcnkgQ1BVcyBhcmUgc3RpbGwgb25saW5lLgpzdXNwZW5k
-X2RldmljZV9pcnFzKCkgc3luY2hyb25pemVzIG1vc3QgbGluZXMgYmVmb3JlIHRoZSBub2lycQpj
-YWxsYmFja3MsIGJ1dCBpdCBza2lwcyBuZXN0ZWQgdGhyZWFkZWQgZGVzY3JpcHRvcnMuIEFsc28s
-CnN1c3BlbmRfZGV2aWNlX2lycSgpIGxlYXZlcyBhIHBhcmVudCByZXF1ZXN0ZWQgd2l0aCBJUlFG
-X05PX1NVU1BFTkQKYWxvbmUuIFRoZSBjaGlsZCBvZiBzdWNoIGEgcGFyZW50IGtlZXBzIHJ1bm5p
-bmcgaXRzIGhhbmRsZXIuIEV4YW1wbGVzCmFyZSBncGlvLXBtaWMtZWljLXNwcmQsIHdoaWNoIHJl
-cXVlc3RzIGl0cyBwYXJlbnQgd2l0aCBJUlFGX05PX1NVU1BFTkQKYW5kIGRpc3BhdGNoZXMgdGhy
-b3VnaCBoYW5kbGVfbmVzdGVkX2lycSgpLCBhbmQgaGk2NTV4LXBtaWMgdGhyb3VnaApyZWdtYXAt
-aXJxLgoKT24gYSB3ZWFrbHkgb3JkZXJlZCBhcmNoaXRlY3R1cmUgc3VjaCBhcyBhcm02NCwgdGhp
-cyBjYWxsYmFjayBjYW4gdGhlbgpzZWUgaXJxX3JlcnVuIHNldCBiZWZvcmUgdGhlIHN0b3JlIHRv
-IGlycV9yZXJ1bl9saW5lIGlzIHZpc2libGUuIEl0CndvdWxkIHRoZW4gcGFzcyBhIHN0YWxlIGxp
-bmUsIDAgb24gdGhlIGZpcnN0IHNsZWVwIGN5Y2xlLCB0bwppcnFfZ2V0X2lycV9kYXRhKCkuIEtD
-U0FOIHdvdWxkIGFsc28gcmVwb3J0IHRoZSBwYWlyLgoKVGhlIHByYWN0aWNhbCBpbXBhY3QgbG9v
-a3Mgc21hbGwuIEEgbmVzdGVkIGxpbmUgaXMgbmV2ZXIgYXJtZWQgZm9yCndha2V1cCwgc28gZW5h
-YmxlX2lycSgpIGlzIG5vdCByZWFjaGVkLiBTdGlsbCwgc2hvdWxkIHBoeV9pbnRlcnJ1cHQoKQpw
-YWlyIFdSSVRFX09OQ0UoKSBvZiBpcnFfcmVydW5fbGluZSBhbmQgc21wX3N0b3JlX3JlbGVhc2Uo
-KSBvZgppcnFfcmVydW4gd2l0aCBzbXBfbG9hZF9hY3F1aXJlKCkgYW5kIFJFQURfT05DRSgpIGhl
-cmU/IE9yIHNob3VsZCB0aGlzCmNhbGxiYWNrIHNraXAgbGluZXMgd2hvc2UgaGFuZGxlciB0aGUg
-aXJxIGNvcmUgZG9lcyBub3Qgc3luY2hyb25pemU/CgpbU2V2ZXJpdHk6IE1lZGl1bV0KRG9lcyB0
-aGlzIGVuYWJsZV9pcnEoKSB1bmRvIHRoZSB3YWtldXAgc3VwcHJlc3Npb24gdGhhdCBwaHlfaW50
-ZXJydXB0KCkKbm93IGFwcGxpZXMgdG8gbWFjX21hbmFnZWRfcG0gUEhZcz8KCj5Gcm9tIG1kaW9f
-YnVzX3BoeV9wcmVwYXJlKCkgb24sIHBoeV9pbnRlcnJ1cHQoKSB0YWtlcyB0aGUgcG9zdHBvbmUg
-YnJhbmNoCmZvciB0aGVzZSBQSFlzLiBJdCBza2lwcyBwbV9zeXN0ZW1fd2FrZXVwKCkgYW5kIG5l
-dmVyIGNhbGxzCmRydi0+aGFuZGxlX2ludGVycnVwdCgpLiBUaGUgUEhZIHN0YXR1cyBpcyBub3Qg
-cmVhZCwgc28gdGhlIElOVCBvdXRwdXQKc3RheXMgYXNzZXJ0ZWQuIFRoZSBicmFuY2ggdGhlbiBk
-aXNhYmxlcyB0aGUgbGluZSBhbmQgc2V0cyBpcnFfcmVydW4uCgpJbiBkcG1fc3VzcGVuZF9ub2ly
-cSgpLCBzdXNwZW5kX2RldmljZV9pcnEoKSBvbmx5IGFybXMgYSBsaW5lIHRoYXQgaGFzCndha2V1
-cCBzZXQ6CgprZXJuZWwvaXJxL3BtLmM6c3VzcGVuZF9kZXZpY2VfaXJxKCkgewogICAgLi4uCglp
-ZiAoaXJxZF9pc193YWtldXBfc2V0KGlycWQpKSB7CgkJaXJxZF9zZXQoaXJxZCwgSVJRRF9XQUtF
-VVBfQVJNRUQpOwogICAgLi4uCn0KCkl0IG5laXRoZXIgZGlzYWJsZXMgdGhlIGxpbmUgbm9yIHNl
-dHMgSVJRU19TVVNQRU5ERUQuIFNvCm1kaW9fYnVzX3BoeV9zdXNwZW5kX25vaXJxKCkgc2VlcyBh
-IGRpc2FibGVkLCB3YWtlLWFybWVkIGxpbmUgYW5kIGNhbGxzCmVuYWJsZV9pcnEoKS4KCklmIGEg
-bGV2ZWwgbGluZSBpcyBzdGlsbCBhc3NlcnRlZCwgdGhlIG5leHQgZW50cnkgaW50byB0aGUgZmxv
-dyBoYW5kbGVyCmdvZXMgdGhyb3VnaDoKCmlycV9jYW5faGFuZGxlX3BtKCktPmlycV9wbV9oYW5k
-bGVfd2FrZXVwKCktPnBtX3N5c3RlbV9pcnFfd2FrZXVwKCkKCmFuZCB0aGUgc3VzcGVuZCBhYm9y
-dHMgd2l0aCAtRUJVU1kuIEFuIGVkZ2UgbGluZSB3aXRoIElSUVNfUEVORElORyBlbmRzCnVwIGlu
-IHRoZSBzYW1lIHBsYWNlIHRocm91Z2ggY2hlY2tfaXJxX3Jlc2VuZCgpLgoKTk9JUlFfU1lTVEVN
-X1NMRUVQX1BNX09QUyBhbHNvIHVzZXMgdGhpcyBjYWxsYmFjayBmb3IgZnJlZXplX25vaXJxIGFu
-ZApwb3dlcm9mZl9ub2lycSwgc28gYSBoaWJlcm5hdGlvbiBhdHRlbXB0IHdvdWxkIHJvbGwgYmFj
-ayB0aGUgc2FtZSB3YXkuCgpUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyBwaHlfaW50ZXJydXB0KCkg
-cmVwb3J0cyBubyB3YWtldXAgYmVjYXVzZSAiaXQKY2Fubm90IHRlbGwgV2FrZS1vbi1MQU4gZnJv
-bSBhIGxpbmsgY2hhbmdlIHRoYXQgdGhlIE1BQyBjYXVzZXMiLiBPbiBhCmxldmVsLCB3YWtlLWFy
-bWVkIGxpbmUsIGEgbGluayBjaGFuZ2UgY2F1c2VkIGJ5IHRoZSBNQUMgc3RpbGwgYWJvcnRzIHRo
-ZQpzdXNwZW5kLiBUaGUgYWJvcnQgb25seSBtb3ZlcyBmcm9tIGludGVycnVwdCB0aW1lIHRvIHRo
-ZSBub2lycSBwaGFzZS4KCklzIHRoYXQgdGhlIGludGVuZGVkIGJlaGF2aW9yPwoKT25lIGV4YW1w
-bGUgaXMgYSBCcm9hZGNvbSBQSFksIHdoZXJlIGJjbV9waHlfc2V0X3dvbCgpIGNhbGxzCmVuYWJs
-ZV9pcnFfd2FrZShwaHlkZXYtPmlycSkuIGJjbTU0eHhfc3VzcGVuZCgpIG9ubHkgYWNrbm93bGVk
-Z2VzCkJDTTU0WFhfV09MX0lOVF9TVEFUVVMsIG5vdCB0aGUgbWFpbiBpbnRlcnJ1cHQgc3RhdHVz
-LCBzbyBhIGxhdGNoZWQKbGluay1jaGFuZ2Ugc3RhdHVzIGlzIG5ldmVyIGNsZWFyZWQuCgpCZWZv
-cmUgdGhpcyBwYXRjaCwgb24gYm9hcmRzIHdoZXJlIE1ESU8gc3RheXMgcmVhY2hhYmxlLCB0aGUg
-aGFuZGxlciByYW4KZHVyaW5nIHRoZSB3aW5kb3cgYW5kIGNsZWFyZWQgdGhlIHN0YXR1cywgYW5k
-IHRoZSBzdXNwZW5kIHdlbnQgdGhyb3VnaC4KQ291bGQgdGhpcyBub3cgYWJvcnQgZXZlcnkgYXR0
-ZW1wdCBpZiB0aGUgTUFDJ3Mgc3VzcGVuZCByZWxpYWJseSBjYXVzZXMgYQpQSFkgZXZlbnQgdGhh
-dCB0aGUgUEhZJ3Mgb3duIHN1c3BlbmQgZG9lcyBub3QgY2xlYXI/CgpbIC4uLiBdCgotLSAKU2Fz
-aGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlr
-by8jL3BhdGNoc2V0LzIwMjYxMjE0LWI0LXBoeWxpYi1tYWMtcG0taXJxLXYzLXYxMi0wLThmZWYz
-YzQxNjNhMiU0MGlhdi5sdgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1yb2NrY2hpcAo=
+Hi,
+
+On 12/13/2026 2:26 AM, Sebastian Reichel wrote:
+> Implement audio support for the Synopsys DesignWare DisplayPort
+> controller.
+> 
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+Looks good for me. :)
+
+Tested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com> # RK3576 EVB2
+
+> ---
+>  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 352 +++++++++++++++++++++++++++++++-
+>  1 file changed, 351 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> index 7c528461ac1d..af54f74781e3 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> @@ -23,16 +23,20 @@
+>  #include <drm/drm_bridge.h>
+>  #include <drm/drm_bridge_connector.h>
+>  #include <drm/display/drm_dp_helper.h>
+> +#include <drm/display/drm_hdmi_audio_helper.h>
+>  #include <drm/drm_edid.h>
+>  #include <drm/drm_of.h>
+>  #include <drm/drm_print.h>
+>  #include <drm/drm_probe_helper.h>
+>  
+> +#include <sound/hdmi-codec.h>
+> +
+>  #define DW_DP_VERSION_NUMBER			0x0000
+>  #define DW_DP_VERSION_TYPE			0x0004
+>  #define DW_DP_ID				0x0008
+>  
+>  #define DW_DP_CONFIG_REG1			0x0100
+> +#define AUDIO_SELECT				GENMASK(2, 1)
+>  #define DW_DP_CONFIG_REG2			0x0104
+>  #define DW_DP_CONFIG_REG3			0x0108
+>  
+> @@ -109,6 +113,10 @@
+>  #define HBR_MODE_ENABLE				BIT(10)
+>  #define AUDIO_DATA_WIDTH			GENMASK(9, 5)
+>  #define AUDIO_DATA_IN_EN			GENMASK(4, 1)
+> +#define AUDIO_DATA_IN_EN_CHANNEL12		BIT(0)
+> +#define AUDIO_DATA_IN_EN_CHANNEL34		BIT(1)
+> +#define AUDIO_DATA_IN_EN_CHANNEL56		BIT(2)
+> +#define AUDIO_DATA_IN_EN_CHANNEL78		BIT(3)
+>  #define AUDIO_INF_SELECT			BIT(0)
+>  
+>  #define DW_DP_SDP_VERTICAL_CTRL			0x0500
+> @@ -252,6 +260,8 @@
+>  
+>  #define SDP_REG_BANK_SIZE			16
+>  
+> +#define DW_DP_SDP_VERSION			0x12
+> +
+>  struct dw_dp_link_caps {
+>  	bool enhanced_framing;
+>  	bool tps3_supported;
+> @@ -305,6 +315,19 @@ struct dw_dp_hotplug {
+>  	bool long_hpd;
+>  };
+>  
+> +enum dw_dp_audio_interface_support {
+> +	DW_DP_AUDIO_I2S_ONLY = 0,
+> +	DW_DP_AUDIO_SPDIF_ONLY = 1,
+> +	DW_DP_AUDIO_I2S_AND_SPDIF = 2,
+> +	DW_DP_AUDIO_NONE = 3,
+> +};
+> +
+> +enum dw_dp_audio_interface {
+> +	DW_DP_AUDIO_I2S = 0,
+> +	DW_DP_AUDIO_SPDIF = 1,
+> +	DW_DP_AUDIO_UNUSED,
+> +};
+> +
+>  struct dw_dp {
+>  	struct drm_bridge bridge;
+>  	struct device *dev;
+> @@ -320,10 +343,19 @@ struct dw_dp {
+>  	int irq;
+>  	struct work_struct hpd_work;
+>  	struct dw_dp_hotplug hotplug;
+> +	enum dw_dp_audio_interface audio_interface;
+> +	struct hdmi_audio_infoframe audio_infoframe;
+> +	int audio_channels;
+> +	int audio_sample_width;
+> +	bool audio_muted;
+> +	bool audio_plugged;
+> +	int audio_sdp_nr;
+>  	/* Serialize hpd status access */
+>  	struct mutex irq_lock;
+>  	/* Serialize sdp_reg_bank access */
+>  	struct mutex sdp_lock;
+> +	/* Serialize audio state */
+> +	struct mutex audio_lock;
+>  
+>  	struct drm_dp_aux aux;
+>  
+> @@ -1694,6 +1726,264 @@ static int dw_dp_link_enable(struct dw_dp *dp)
+>  	return ret;
+>  }
+>  
+> +static int dw_dp_audio_infoframe_send(struct dw_dp *dp)
+> +{
+> +	struct dw_dp_sdp sdp;
+> +	int ret;
+> +
+> +	ret = hdmi_audio_infoframe_pack_for_dp(&dp->audio_infoframe, &sdp.base,
+> +					       DW_DP_SDP_VERSION);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	sdp.flags = DW_DP_SDP_VERTICAL_INTERVAL;
+> +
+> +	return dw_dp_send_sdp(dp, &sdp);
+> +}
+> +
+> +static void dw_dp_audio_infoframe_clear(struct dw_dp *dp)
+> +{
+> +	if (dp->audio_sdp_nr >= 0) {
+> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
+> +		dp->audio_sdp_nr = -1;
+> +	}
+> +
+> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
+> +			  EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP);
+> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
+> +			  EN_AUDIO_STREAM_SDP);
+> +
+> +	regmap_clear_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_DATA_IN_EN);
+> +}
+> +
+> +static struct clk *dw_dp_audio_clk(struct dw_dp *dp,
+> +				   enum dw_dp_audio_interface audio_interface)
+> +{
+> +	switch (audio_interface) {
+> +	case DW_DP_AUDIO_I2S:
+> +		return dp->i2s_clk;
+> +	case DW_DP_AUDIO_SPDIF:
+> +		return dp->spdif_clk;
+> +	default:
+> +		return NULL;
+> +	}
+> +}
+> +
+> +static void __dw_dp_audio_disable(struct dw_dp *dp)
+> +{
+> +	dw_dp_audio_infoframe_clear(dp);
+> +
+> +	clk_disable_unprepare(dw_dp_audio_clk(dp, dp->audio_interface));
+> +
+> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
+> +}
+> +
+> +static int __dw_dp_audio_enable(struct dw_dp *dp)
+> +{
+> +	struct clk *unused_clk;
+> +	u8 audio_data_in_en;
+> +	int ret;
+> +
+> +	switch (dp->audio_channels) {
+> +	case 1:
+> +	case 2:
+> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12;
+> +		break;
+> +	case 8:
+> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12 |
+> +				   AUDIO_DATA_IN_EN_CHANNEL34 |
+> +				   AUDIO_DATA_IN_EN_CHANNEL56 |
+> +				   AUDIO_DATA_IN_EN_CHANNEL78;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * Only the clock of the selected interface is kept running, but both
+> +	 * must be running while AUDIO_INF_SELECT is switched.
+> +	 */
+> +	unused_clk = dw_dp_audio_clk(dp, dp->audio_interface == DW_DP_AUDIO_I2S ?
+> +				     DW_DP_AUDIO_SPDIF : DW_DP_AUDIO_I2S);
+> +	ret = clk_prepare_enable(unused_clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1,
+> +			   AUDIO_DATA_IN_EN | NUM_CHANNELS | AUDIO_DATA_WIDTH |
+> +			   AUDIO_INF_SELECT | HBR_MODE_ENABLE | AUDIO_MUTE,
+> +			   FIELD_PREP(AUDIO_DATA_IN_EN, audio_data_in_en) |
+> +			   FIELD_PREP(NUM_CHANNELS, dp->audio_channels - 1) |
+> +			   FIELD_PREP(AUDIO_DATA_WIDTH, dp->audio_sample_width) |
+> +			   FIELD_PREP(AUDIO_INF_SELECT, dp->audio_interface) |
+> +			   FIELD_PREP(HBR_MODE_ENABLE, 0) |
+> +			   FIELD_PREP(AUDIO_MUTE, dp->audio_muted));
+> +
+> +	/* Wait for inf switch */
+> +	usleep_range(20, 40);
+> +
+> +	clk_disable_unprepare(unused_clk);
+> +
+> +	/*
+> +	 * Send audio stream during vertical and horizontal blanking periods.
+> +	 * Send out audio timestamp SDP once per video frame during the vertical
+> +	 * blanking period
+> +	 */
+> +	regmap_update_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
+> +			   EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP,
+> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1) |
+> +			   FIELD_PREP(EN_AUDIO_TIMESTAMP_SDP, 1));
+> +	regmap_update_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
+> +			   EN_AUDIO_STREAM_SDP,
+> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1));
+> +
+> +	if (dp->audio_sdp_nr >= 0) {
+> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
+> +		dp->audio_sdp_nr = -1;
+> +	}
+> +
+> +	dp->audio_sdp_nr = dw_dp_audio_infoframe_send(dp);
+> +	if (dp->audio_sdp_nr < 0) {
+> +		dw_dp_audio_infoframe_clear(dp);
+> +		return dp->audio_sdp_nr;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int dw_dp_audio_startup(struct drm_bridge *bridge,
+> +			       struct drm_connector *connector)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +
+> +	dev_dbg(dp->dev, "audio startup\n");
+> +
+> +	return pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
+> +}
+> +
+> +static void dw_dp_audio_unprepare(struct drm_bridge *bridge,
+> +				  struct drm_connector *connector)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +
+> +	guard(mutex)(&dp->audio_lock);
+> +
+> +	__dw_dp_audio_disable(dp);
+> +}
+> +
+> +static int dw_dp_audio_prepare(struct drm_bridge *bridge,
+> +			       struct drm_connector *connector,
+> +			       struct hdmi_codec_daifmt *daifmt,
+> +			       struct hdmi_codec_params *params)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +	u8 supported_audio_interfaces;
+> +	enum dw_dp_audio_interface audio_interface;
+> +	u32 cfg1;
+> +	int ret;
+> +
+> +	guard(mutex)(&dp->audio_lock);
+> +
+> +	/*
+> +	 * prepare might be called multiple times, so release the clocks
+> +	 * from previous calls to keep the calls in balance.
+> +	 */
+> +	if (dp->audio_interface != DW_DP_AUDIO_UNUSED)
+> +		__dw_dp_audio_disable(dp);
+> +
+> +	/* channel setup has hardware limitation */
+> +	switch (params->channels) {
+> +	case 1:
+> +	case 2:
+> +	case 8:
+> +		break;
+> +	default:
+> +		dev_err(dp->dev, "invalid audio channels %d\n", params->channels);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (params->sample_width < 16 || params->sample_width > 24) {
+> +		dev_err(dp->dev, "invalid data sample width %d\n", params->sample_width);
+> +		return -EINVAL;
+> +	}
+> +
+> +	switch (daifmt->fmt) {
+> +	case HDMI_SPDIF:
+> +		audio_interface = DW_DP_AUDIO_SPDIF;
+> +		break;
+> +	case HDMI_I2S:
+> +		/*
+> +		 * It is recommended to use SPDIF instead of I2S, since the hardware
+> +		 * only inserts the PCUV control bits in SPDIF mode. In I2S mode they
+> +		 * would have to be provided manually.
+> +		 */
+> +		audio_interface = DW_DP_AUDIO_I2S;
+> +		break;
+> +	default:
+> +		dev_err(dp->dev, "invalid DAI format %d\n", daifmt->fmt);
+> +		return -EINVAL;
+> +	}
+> +
+> +	regmap_read(dp->regmap, DW_DP_CONFIG_REG1, &cfg1);
+> +	supported_audio_interfaces = FIELD_GET(AUDIO_SELECT, cfg1);
+> +
+> +	if (supported_audio_interfaces != DW_DP_AUDIO_I2S_AND_SPDIF &&
+> +	    supported_audio_interfaces != audio_interface) {
+> +		dev_err(dp->dev, "unsupported DAI %d\n", daifmt->fmt);
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret = clk_prepare_enable(dw_dp_audio_clk(dp, audio_interface));
+> +	if (ret)
+> +		return ret;
+> +
+> +	dp->audio_infoframe = params->cea;
+> +	dp->audio_channels = params->channels;
+> +	dp->audio_sample_width = params->sample_width;
+> +	dp->audio_interface = audio_interface;
+> +
+> +	ret = __dw_dp_audio_enable(dp);
+> +	if (ret < 0) {
+> +		dev_err(dp->dev, "failed to enable audio\n");
+> +		__dw_dp_audio_disable(dp);
+> +		return ret;
+> +	}
+> +
+> +	dev_dbg(dp->dev, "audio prepare with %d channels using DAI=%d\n",
+> +		dp->audio_channels, dp->audio_interface);
+> +
+> +	return 0;
+> +}
+> +
+> +static void dw_dp_audio_shutdown(struct drm_bridge *bridge,
+> +				 struct drm_connector *connector)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +
+> +	dev_dbg(dp->dev, "audio shutdown\n");
+> +
+> +	dw_dp_audio_unprepare(bridge, connector);
+> +	pm_runtime_put_autosuspend(dp->dev);
+> +}
+> +
+> +static int dw_dp_audio_mute_stream(struct drm_bridge *bridge,
+> +				   struct drm_connector *connector,
+> +				   bool enable, int direction)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +
+> +	dev_dbg(dp->dev, "audio %smute\n", enable ? "" : "un");
+> +
+> +	guard(mutex)(&dp->audio_lock);
+> +
+> +	dp->audio_muted = enable;
+> +
+> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_MUTE,
+> +			   FIELD_PREP(AUDIO_MUTE, enable));
+> +
+> +	return 0;
+> +}
+> +
+>  static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  				       struct drm_atomic_commit *state)
+>  {
+> @@ -1732,12 +2022,22 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  		dev_err(dp->dev, "failed to enable video: %d\n", ret);
+>  		return;
+>  	}
+> +
+> +	scoped_guard(mutex, &dp->audio_lock) {
+> +		if (dp->audio_interface != DW_DP_AUDIO_UNUSED) {
+> +			ret = __dw_dp_audio_enable(dp);
+> +			if (ret < 0)
+> +				dev_err(dp->dev, "failed to restore audio: %d\n", ret);
+> +		}
+> +	}
+>  }
+>  
+>  static void dw_dp_reset(struct dw_dp *dp)
+>  {
+>  	int val;
+>  
+> +	guard(mutex)(&dp->audio_lock);
+> +
+>  	disable_irq(dp->irq);
+>  	regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, CONTROLLER_RESET,
+>  			   FIELD_PREP(CONTROLLER_RESET, 1));
+> @@ -1826,6 +2126,30 @@ static const struct drm_edid *dw_dp_bridge_edid_read(struct drm_bridge *bridge,
+>  	return edid;
+>  }
+>  
+> +static void dw_dp_bridge_hpd_notify(struct drm_bridge *bridge,
+> +				    struct drm_connector *connector,
+> +				    enum drm_connector_status status)
+> +{
+> +	struct dw_dp *dp = bridge_to_dp(bridge);
+> +	bool plugged = status == connector_status_connected;
+> +	const struct drm_edid *drm_edid;
+> +
+> +	guard(mutex)(&dp->audio_lock);
+> +
+> +	if (plugged == dp->audio_plugged)
+> +		return;
+> +	dp->audio_plugged = plugged;
+> +
+> +	/* The audio codec reads the ELD on plug, so update it first */
+> +	if (plugged) {
+> +		drm_edid = dw_dp_bridge_edid_read(bridge, connector);
+> +		drm_edid_connector_update(connector, drm_edid);
+> +		drm_edid_free(drm_edid);
+> +	}
+> +
+> +	drm_connector_hdmi_audio_plugged_notify(connector, plugged);
+> +}
+> +
+>  static u32 *dw_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
+>  						    struct drm_bridge_state *bridge_state,
+>  						    struct drm_crtc_state *crtc_state,
+> @@ -1955,6 +2279,8 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+>  		goto err_runtime_pm_put;
+>  	}
+>  
+> +	dp->audio_plugged = false;
+> +
+>  	enable_work(&dp->hpd_work);
+>  	enable_irq(dp->irq);
+>  
+> @@ -2049,7 +2375,13 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
+>  	.atomic_disable = dw_dp_bridge_atomic_disable,
+>  	.detect = dw_dp_bridge_detect,
+>  	.edid_read = dw_dp_bridge_edid_read,
+> +	.hpd_notify = dw_dp_bridge_hpd_notify,
+>  	.oob_notify = dw_dp_bridge_oob_notify,
+> +
+> +	.dp_audio_startup = dw_dp_audio_startup,
+> +	.dp_audio_prepare = dw_dp_audio_prepare,
+> +	.dp_audio_shutdown = dw_dp_audio_shutdown,
+> +	.dp_audio_mute_stream = dw_dp_audio_mute_stream,
+>  };
+>  
+>  static int dw_dp_link_retrain(struct dw_dp *dp)
+> @@ -2266,6 +2598,10 @@ int dw_dp_probe(struct dw_dp *dp)
+>  	if (ret)
+>  		return ret;
+>  
+> +	ret = devm_mutex_init(dev, &dp->audio_lock);
+> +	if (ret)
+> +		return ret;
+> +
+>  	res = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(res))
+>  		return PTR_ERR(res);
+> @@ -2386,12 +2722,26 @@ int dw_dp_probe(struct dw_dp *dp)
+>  		return ret;
+>  
+>  	dp->vsc_sdp_nr = -1;
+> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
+> +	dp->audio_sdp_nr = -1;
+>  
+>  	bridge = &dp->bridge;
+>  	bridge->of_node = dev->of_node;
+> -	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
+> +	bridge->ops = DRM_BRIDGE_OP_DP_AUDIO |
+> +		      DRM_BRIDGE_OP_DETECT |
+> +		      DRM_BRIDGE_OP_EDID |
+> +		      DRM_BRIDGE_OP_HPD;
+>  	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
+>  	bridge->ycbcr_420_allowed = true;
+> +	bridge->hdmi_audio_dev = dev;
+> +	bridge->hdmi_audio_max_i2s_playback_channels = 8;
+> +	bridge->hdmi_audio_i2s_formats = SNDRV_PCM_FMTBIT_S16_LE |
+> +					 SNDRV_PCM_FMTBIT_S20_3LE |
+> +					 SNDRV_PCM_FMTBIT_S24_3LE |
+> +					 SNDRV_PCM_FMTBIT_S24_LE;
+> +	/* No OF graph port for audio; DAIs use #sound-dai-cells */
+> +	bridge->hdmi_audio_dai_port = -1;
+> +	bridge->hdmi_audio_spdif_playback = true;
+>  
+>  	return devm_drm_bridge_add(dev, bridge);
+>  }
+> 
+
+-- 
+Best, 
+Chaoyi
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
