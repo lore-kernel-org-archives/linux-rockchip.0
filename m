@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5FB606A339
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 03:15:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3C2606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 03:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UvLIrVkG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EQLp/DjE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y/q47ZGH;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=X07Uioov
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,54 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3Mpq51uzmxBZR4qyNoXXNtBxBx25RgQPWJlQJFJXA20=; b=UvLIrVkGFA0iXLnVGK3zFbE4iR
-	ZCCUhPO125g6cP05LiUumUGX4X3wpsVN1MLIzfpd3jlYhtoSmmHXdbLJMm3txoNlWBI7WRj9At4xd
-	S31QSfDMxZ6C86+Qx9ICduCPU6WOyZZqPDrWnofvp5jj0OHriPjdLndho1hoipXMSX4FsyGWH3GEd
-	gs5xd+NdFeEo8gnBL/nwLymmoxR8b+uQZvO9a8ouXAMAgxX7s5ZKSPVIQH3ehe0ay9F+iUzQM4A/H
-	/QOfZnIZWxf+Ijha0YkjwAIjm9IRnvYfdO1iTlyzFhXTVrLFCdMct2VhEv8d8jolnBZOYHhI9Sr3a
-	yZOpWA+A==;
+	bh=cvsDVzMtc+7FnqVZPfHvxUTgtJ+WmCteC+zTfB9ZyM8=; b=Y/q47ZGH1YhoQibuwAbi5IwUBc
+	YC10EXymffetRte5ka1TOR/2NN6iO5n93id/b8w9/f4oBLcKoVsFjduPE2qlEknp+n0KVt5thky4q
+	+I0u3N7Yf/5imyW7UW+GkDfoRjDkvBCsblvoI9tkvHRAh4NsuVJTSUnW44n1OiG6m/7pdmVy0/Ioy
+	HcDWy4FDYpZElp2psy1d/jknJ3w0qEn/sAPoAqaCUquTAZYAeyTFvbeXVG/nbuITe8GTq6HvBk8mt
+	aumIZqxu299j2icBFK+xt6CHkHhbj+He7tJrHcMzxQvVnWCwTyrQMh6LDi/BSpzYli5dzueLl1w3V
+	LeyxdnCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfUS-0000000CDVk-24yC;
-	Wed, 16 Dec 2026 03:15:40 +0000
-Received: from mail-m60128.netease.com ([210.79.60.128])
+	id 1xdfwK-0000000CJNT-0S9r;
+	Wed, 16 Dec 2026 03:44:28 +0000
+Received: from mail-m16023653172.xmail.ntesmail.com ([160.236.53.172])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfUQ-0000000CDVM-0DOz;
-	Wed, 16 Dec 2026 03:15:39 +0000
+	id 1xdfwG-0000000CJMR-12dk;
+	Wed, 16 Dec 2026 03:44:27 +0000
 Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71166b994;
-	Wed, 16 Dec 2026 11:15:33 +0800 (GMT+08:00)
-Message-ID: <52910b9b-4eb8-4da8-ab4b-dd5870b81399@rock-chips.com>
-Date: Wed, 16 Dec 2026 11:15:31 +0800
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71178f279;
+	Wed, 16 Dec 2026 11:44:19 +0800 (GMT+08:00)
+Message-ID: <8c3175d2-6161-44ee-bf70-15544c8adaa6@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:44:17 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/15] accel: rocket: Keep the IOMMU domain attached
- across jobs
+Subject: Re: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568
+ v2 IOMMUs
 To: MidG971 <midgy971@gmail.com>
 Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
- ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
+ linux-rockchip@lists.infradead.org, Simon Xue <xxm@rock-chips.com>,
+ tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org, joro@8bytes.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
 References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-6-midgy971@gmail.com>
+ <20261215104332.1959585-15-midgy971@gmail.com>
 Content-Language: en-US
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-6-midgy971@gmail.com>
-X-HM-Tid: 0aa27cd91ed403a7kunm83c951008d5e3d
+In-Reply-To: <20261215104332.1959585-15-midgy971@gmail.com>
+X-HM-Tid: 0aa27cf373c103a7kunme649320c8dd830
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUwZVkkdGE0aTR1OHk5NTFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTE4ZVhhMQx1LSUxLS01IH1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQkxVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=EQLp/DjE6Mj2NEcGklgK2Ni36wB1hK6HCWf3UZ7dLKJ4C8wdOkbvwl7GFb+scVzPZN9z2OKalxqFstAkNVA1t9V90F0kRAXyPrmYCLgCu95oDHbj5mnvSIpNaTevzr2SdVVGBUFwFnZdplPvmrfGjzsCAt1bvBNpEzSwWEMqcUU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=k/4BIm5hsmKS5UWdXXvGZXqrl9ryuF7/s4jryjORbPs=;
+	b=X07UioovTzHpQY3FXaU2Wwdeo7NS/cUqXeQc1xmmzkGIZausxnqTji4ch93uYOancu2R8w8KD4VqkPPS8lhrH3y1xI7ExbvoiAyarxU2pHhXu/eCYIyks3n2Omvfbc7iV9yhYB36JHhVTl4oveTgfvvYa8Yfc3oqqAH3y7DFTzE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=UThh684DHQywWTVICwj8nFiarPIzRXmCB/pvexaG9LQ=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_191538_333701_C778BD19 
-X-CRM114-Status: GOOD (  21.77  )
+X-CRM114-CacheID: sfid-20261215_194425_113586_55F5E695 
+X-CRM114-Status: GOOD (  19.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,142 +88,79 @@ Hi,
 On 12/15/2026 6:43 PM, MidG971 wrote:
 > From: Midgy BALON <midgy971@gmail.com>
 > 
-> Attach the job's IOMMU domain only when it differs from the one already
-> attached. Re-attaching per job toggles the rk_iommu stall/reset
-> handshake on an idle NPU MMU, which is slow and noisy; keep the domain
-> attached across jobs instead. On reset, drop the attached domain to
-> force the next job to re-attach and reprogram the page-table base.
-> 
-> Adapted to v7.4-rc4's job->vm->domain (struct iommu_domain *) instead
-> of v4's rocket_iommu_domain wrapper.
+> The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
+> v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
+> above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
+> fetch the DTE, so the first translation faults (BUS_ERROR). Select
+> 32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
 > 
 > Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->  drivers/accel/rocket/rocket_core.c | 13 ++++++++++++-
->  drivers/accel/rocket/rocket_core.h |  1 +
->  drivers/accel/rocket/rocket_job.c  | 30 +++++++++++++++++++++++++-----
->  3 files changed, 38 insertions(+), 6 deletions(-)
+>  drivers/iommu/rockchip-iommu.c | 25 +++++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
 > 
-> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-> index 336354524..c8cbb96e0 100644
-> --- a/drivers/accel/rocket/rocket_core.c
-> +++ b/drivers/accel/rocket/rocket_core.c
-> @@ -13,6 +13,7 @@
->  #include <linux/reset.h>
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b1..c967d4b64 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
+>  	}
+>  };
 >  
->  #include "rocket_core.h"
-> +#include "rocket_drv.h"
->  #include "rocket_job.h"
->  
->  int rocket_core_init(struct rocket_core *core)
-> @@ -116,9 +117,19 @@ void rocket_core_fini(struct rocket_core *core)
+> +static struct rk_iommu_ops iommu_data_ops_v2;
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
+> +
+>  static int rk_iommu_probe(struct platform_device *pdev)
 >  {
->  	pm_runtime_dont_use_autosuspend(core->dev);
->  	pm_runtime_disable(core->dev);
+>  	struct device *dev = &pdev->dev;
+> @@ -1233,6 +1236,13 @@ static int rk_iommu_probe(struct platform_device *pdev)
+>  	iommu->num_mmu = 0;
+>  
+>  	iommu->rk_ops = of_device_get_match_data(dev);
 > +
-> +	/*
-> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
-> +	 * job can no longer touch the (about to be detached) domain.
-> +	 */
-> +	rocket_job_fini(core);
+> +	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
+> +	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
+> +	if (iommu->rk_ops == &iommu_data_ops_v2 &&
+> +	    of_machine_is_compatible("rockchip,rk3568"))
+> +		iommu->rk_ops = &iommu_data_ops_v2_rk3568;
 > +
-> +	if (core->attached_domain) {
-> +		iommu_detach_group(NULL, core->iommu_group);
-> +		core->attached_domain = NULL;
-> +	}
->  	iommu_group_put(core->iommu_group);
->  	core->iommu_group = NULL;
-> -	rocket_job_fini(core);
->  }
+>  	if (!iommu->rk_ops)
+>  		return -ENOENT;
 >  
->  void rocket_core_reset(struct rocket_core *core)
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-> index db5f9a8a0..5a600bec2 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -68,6 +68,7 @@ struct rocket_core {
->  	struct reset_control_bulk_data resets[2];
+> @@ -1370,6 +1380,21 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>  	.gfp_flags = 0,
+>  };
 >  
->  	struct iommu_group *iommu_group;
-> +	struct iommu_domain *attached_domain;
->  
->  	struct mutex job_lock;
->  	struct rocket_job *in_flight_job;
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-> index 10ed89725..ccd46ad59 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -11,6 +11,7 @@
->  #include <linux/interrupt.h>
->  #include <linux/overflow.h>
->  #include <linux/iommu.h>
-> +#include <linux/kref.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
->  
-> @@ -349,9 +350,22 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
->  	if (ret < 0)
->  		goto err_put_fences;
->  
-> -	ret = iommu_attach_group(job->vm->domain, core->iommu_group);
-> -	if (ret < 0)
-> -		goto err_put_pm;
-> +	/*
-> +	 * Attach the job's IOMMU domain only when it differs from the one
-> +	 * already attached. Re-attaching per job toggles the rk_iommu
-> +	 * stall/reset handshake on an idle NPU MMU, which is slow and
-> +	 * noisy; keep the domain attached across jobs instead.
-> +	 */
-
-Drop this comment.
-
-> +	if (core->attached_domain != job->vm->domain) {
-> +		if (core->attached_domain)
-> +			iommu_detach_group(NULL, core->iommu_group);
+> +/*
+> + * RK3568 variant: the MMU page walkers are 32-bit AXI masters, so the
+> + * page table itself must live below 4 GiB.  On boards with more than
+> + * 4 GiB of RAM the generic v2 ops allocate the DTE above 4 GiB and the
+> + * walker cannot fetch it, so the first translation faults (BUS_ERROR at
+> + * the faulting IOVA).
+> + */
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+> +	.pt_address = &rk_dte_pt_address_v2,
+> +	.mk_dtentries = &rk_mk_dte_v2,
+> +	.mk_ptentries = &rk_mk_pte_v2,
+> +	.dma_bit_mask = DMA_BIT_MASK(32),
+> +	.gfp_flags = GFP_DMA32,
+> +};
 > +
-> +		ret = iommu_attach_group(job->vm->domain, core->iommu_group);
-> +		if (ret < 0)
-> +			goto err_put_pm;
 
-I think you should set core->attached_domain to NULL in error path.
+Simon told me that although the DTE is 32bit, you can still use a 40bit PA.
 
-> +
-> +		core->attached_domain = job->vm->domain;
-> +	}
->  
->  	scoped_guard(mutex, &core->job_lock) {
->  		core->in_flight_job = job;
-> @@ -388,7 +402,6 @@ static void rocket_job_handle_irq(struct rocket_core *core)
->  				return;
->  			}
->  
-> -			iommu_detach_group(NULL, core->iommu_group);
->  			dma_fence_signal(core->in_flight_job->done_fence);
->  			pm_runtime_put_autosuspend(core->dev);
->  			core->in_flight_job = NULL;
-> @@ -436,7 +449,14 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
->  	 */
->  	rocket_core_reset(core);
->  
-> -	iommu_detach_group(NULL, core->iommu_group);
-> +	/*
-> +	 * The reset wipes the IOMMU page-table base, so drop the attached
-> +	 * domain to force the next job to re-attach and reprogram it.
-> +	 */
+Perhaps he has a better way to help you handle this:
 
-Drop this comment.
+Cc: Simon Xue <xxm@rock-chips.com>
 
-> +	if (core->attached_domain) {
-> +		iommu_detach_group(NULL, core->iommu_group);
-> +		core->attached_domain = NULL;
-> +	}
->  
->  	if (put_job_ref)
->  		pm_runtime_put_autosuspend(core->dev);
+>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>  	{	.compatible = "rockchip,iommu",
+>  		.data = &iommu_data_ops_v1,
 
 -- 
 Best, 
 Chaoyi
+
 
 _______________________________________________
 Linux-rockchip mailing list
