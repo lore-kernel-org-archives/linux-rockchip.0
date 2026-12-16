@@ -2,61 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F19606A322
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 19:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAD9606A331
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 19:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YG72BbMT;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k93lGwnR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly0rTc1X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=impol1fc/c9Okp8mpP2YEdHwV2hyQSmy2ipxu8t7XwE=; b=YG72BbMTBRcckDEI7RkyBbc32X
-	nU4V4eBFVs37RUqWy/0qvwKN3lDMxQmw4ranw4Qk8kmT9LaY2FUcprBSbE0+imajd11qBGd3AydnR
-	fHdZJ5UXtRBYnItpj401/MnJEq7073Fccl2CYrdv5081pK9+Q6H4ShUmP27TR6HOoDjm0IHhPyrD+
-	F9MQigfaKGNTbAb3sKSVeuipSOTIWv4CH/vXfVnf1g9bysSKqvb061OguwwbHf4yNZEFXt8XsqBRw
-	FiIP0slIfjWSfn/yGqicrs3DClZU5j2RHfzvhOSHCZod72MnK6ryl3KB39LSq+lju8UwavuBoZCtn
-	CgPBpZIg==;
+	bh=xgquJOlA0b1fi5O+h+FDGj77EA8nPgUadIVejhdWIQA=; b=k93lGwnRDCvKuKY4bCAdLsihqM
+	U6WjQt/+at4U8xLlmAyJBpRyNoIHy2cCzFIMI2fSRf5wvs4pyW5XLSpVxgrWcQVN3bxOSvVbPVHBG
+	sGjwRZtsyPaw1bzcg6E+p5IW912OSVEbtluuV5SS6RouqdIOuPlITJMX5ief00RbGZ6xhY9soI8sY
+	8VAQZCA56od/4kBLi86esjsx+5JnCWCjh5CkTFTJq3qJu3Y4w5Bvp/nfNnP0qYP6jbOZa2xrQbE3X
+	Kg0+6s5ZWQdUzJBA0TplzofqoAD9FZaLnjvWgPwqxZ23KdnZjsPk4V13w8ynu3GITy/xgy2Y9YNa1
+	3NiHdSkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduw0-0000000Eyo3-3xz1;
-	Wed, 16 Dec 2026 19:45:08 +0000
-Received: from sender-op-o15.zoho.eu ([136.143.169.15])
+	id 1xdv0v-0000000EzSV-4BVQ;
+	Wed, 16 Dec 2026 19:50:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduvw-0000000EynG-1SnP;
-	Wed, 16 Dec 2026 19:45:06 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797450263; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HJHEUij/2Dus+qlAsx7+ROkiJHFxeA8bk+bX+Ef6IWkPqJKHgG+JG63uIlPphut4ZFf9Q25OSmQnE7Qm/ZeMsP4TlrGMQ1velDDFULXNdSC32Zip+U268I6xD9P56Xf0MFMS4isoJlm8Gy1NNKRy7Zslep3xV9zuXtraWnkJKEc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797450263; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; 
-	b=IyJLcR5kUZMS+V7CS9SirOLu8p8x2TLHYidfZrz+mz3TK3T+BuTNWcL0prmJxU2YZ/ADGB00wGBO5yxdiS8YPJwdpuSp39U5tHN5a3pk9FeFOHvE4A+9KLt7GIeXzCJzUiiRRB8Qg8/Pj0kyPNTVZQZyl7e9jpiXiqh09QiTzwQ=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=JtuehkgH6vXTGjlsaLfdzriP5hC1jbL4r7OADUKoVpnE+3tL1gV2xs08ILGkwUAdBH9dmnDas9dYSWQnMNWjOWQc+h2sfdkBbdGfTrFkb8Ja4rqkPQOTqo7XlQfXNQxCiuNnxOBNG321zbImxOmqIHoUkxZn23U18nD0YpaYzRo=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797450261950825.8685722420456;
-	Wed, 16 Dec 2026 20:44:21 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:44:19 +0200
-From: Igor Velkov <iav@iav.lv>
-To: iav@iav.lv
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, Lukas Wunner <lukas@wunner.de>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang <wei.fang@nxp.com>, =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>, Florian Fainelli <florian.fainelli@broadcom.com>, Doug Berger <opendmb@gmail.com>, Thangaraj Samynathan <Thangaraj.S@microchip.com>, Shenwei Wang <shenwei.wang@nxp.com>, Haoning Cheng <Haoning.CHENG@cn.bosch.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during sleep with MAC-managed PM
-Message-ID: <20261216-214128-re-72cbf9ae@iav.lv>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
+	id 1xdv0u-0000000EzS0-3rvb;
+	Wed, 16 Dec 2026 19:50:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3D084417E0;
+	Wed, 16 Dec 2026 19:50:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93F41F00936;
+	Wed, 16 Dec 2026 19:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797450612;
+	bh=3m9DH9u7tfwfPtPf4qdC1mMBMTB2zVv//FJnb38mG5k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ly0rTc1Xwgs3LLoMcRARKOHg2FeXO5vYSi++jbTzMmBLUxjyzqaNibhgbnhHFrN6h
+	 UtxnnKKhuNJrYLYPUlSNlpvqcMcUfC0K/IQNYr6ltp2TVTnnYVjBsBT5Cx5bWtiSto
+	 6Q0sM4ZkkkdwK18jSKlUA0FjRNCNknKtvsyV7EpBhWga+nmv9qrwfLGkJDXSix1z9U
+	 PtSwuSwGkAA0GkBA3BPgurAkx9d573hBM27Gw4dtHesZ7pK4BQPjXtcqwCXfC1IOW7
+	 AQ8DB0FjR/Hw8e2VREkRC/2uPXTgXzM3DSAbs4NhI/yZZyyUe00N1K7Db+j4M+nNtF
+	 OY67sMIgTGXKQ==
+Date: Wed, 16 Dec 2026 13:50:10 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: =?iso-8859-1?B?TW9sbuFyIE3hdOk=?= <matemolnar88@gmail.com>
+Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>, dri-devel@lists.freedesktop.org,
+	Maxime Ripard <mripard@kernel.org>, Andy Yan <andyshrk@163.com>,
+	devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+	Albert Esteve <aesteve@redhat.com>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	Simona Vetter <simona@ffwll.ch>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 2/5] dt-bindings: display: rockchip,lvds: Add RK3128 LVDS
+Message-ID: <179745060995.3803810.15227232349477815753.robh@kernel.org>
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-2-09543f8e1e9f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_114504_665664_AEDDA529 
-X-CRM114-Status: UNSURE (   9.31  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261206-rk3128-lvds-v1-2-09543f8e1e9f@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,38 +78,33 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 21:06 +0000, Igor Velkov via B4 Relay wrote:
-> Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
-> results in longer series:
-> - Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
->   resumed; with it, a magic packet woke the board 2 of 2, and under a
->   flood of magic packets a postponed packet aborted the suspend 5 of 5,
->   2 of them after the interface went down and up.
 
-This misstates the test setup. The kernel carried downstream patches:
-the Helios64 PHY interrupt in DT, and one that keeps the Rockchip GMAC
-powered with Wake-on-LAN enabled, so the Helios64 WoL results were
-taken with MDIO alive. Please drop v12; v13 will correct the texts and
-rerun the tests without that patch.
+On Sun, 06 Dec 2026 04:08:33 +0100, Moln=E1r M=E1t=E9 wrote:
+> The RK3126/RK3128 LVDS transmitter is the shared MIPI/LVDS Inno D-PHY,
+> configured through the GRF, the same as on PX30. It has no register
+> block, clock or supplies of its own, so describe it like PX30.
+> =
 
-> Not covered: closing or opening the interface while the MDIO bus is
-> powered down; races with other users requesting or freeing a shared
-> line;
+> Signed-off-by: Moln=E1r M=E1t=E9 <matemolnar88@gmail.com>
+> ---
+>  .../devicetree/bindings/display/rockchip/rockchip,lvds.yaml          | 5=
+ ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> =
 
-v13 will also describe the shared-line case Sashiko raised on patches 2
-and 5 as PM ordering, not a race.
 
-pw-bot: cr
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+
 
 _______________________________________________
 Linux-rockchip mailing list
