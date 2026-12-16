@@ -2,61 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB552606A33B
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 12:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2985606A31D
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 12:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i3jh1Lfo;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VPtg0QRj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2Eb9OnK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgD03Ndp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cCDqXsatd8dKLZm0TASKTnmhm+gwFBoZEXWkdjCsg3Y=; b=i3jh1LfoLV0Z4uQG+cjSHnwchw
-	sav2KPZVEZfVYPEjOjK+0qklM+PofMcViYmrZLfPizM1OJP53/oQ/EGBqbW4iHTwr7pHTkRoPK3nv
-	VGNQkw1STsuwkwaTJmOMwV+hX4AJOQzTaZ1QjRhflh70LTCMr0A+jhfRW66ZNgr1WwysSQhHHbfi3
-	xXylWDgFOusgUihH/wSSgVCIvNTEol30CD0sT1GBCvJ1NCrIKKxT1Z6K4sH96s+0BxhkOMyhgK4Q2
-	STcYSyYI01/Z6P9E5iwurglVIpTJUPsQ+uHqlQ/9LtrWYwoKYa0FABqZeqU7H5z4ChIJZZeUGidNP
-	kZ+2gzwg==;
+	bh=xFqKqYx3In2UAwTnBD+QgNU3lDr0g7UFOkj9nIb47r4=; b=t2Eb9OnKPPHMbCvHacNyXSmxcv
+	lpyGQEhBPvuWi4lGooeXmLSuWTislN4YG8JjCxM89tp5pgx6rHELd2C/hez5NRIjbciIQBnU7YO+H
+	AuxTGEUAAexmxkL5vd4dTCnsoCibjq5TqnHUpyKEHJZKrWc/nywC63FFtm3RNn23Y0nUwK6W+Y2m+
+	yX2eyYYrLltxkjwLTS+RFioQRXF+0TgMHIRq4zcx84zmf6Cy5uieakBJONTuMcSkfMzi7MxwiAIOD
+	xGFvWJBjqmBiKvlndgEjpmL06qbiVPRJDvDNKlzZOljxU2gPEwpOv73noqbEdCZw5e4lwcWalFMwE
+	TkWEnh/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdns4-0000000Dg92-350e;
-	Wed, 16 Dec 2026 12:12:36 +0000
-Received: from mail-m12860.netease.com ([103.209.128.60])
+	id 1xdoO7-0000000DkYB-1s81;
+	Wed, 16 Dec 2026 12:45:43 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdns0-0000000Dg8J-3X5B;
-	Wed, 16 Dec 2026 12:12:35 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71297238f;
-	Wed, 16 Dec 2026 20:12:27 +0800 (GMT+08:00)
-Message-ID: <de759b11-281a-4fc3-9602-3ff276aa064b@rock-chips.com>
-Date: Wed, 16 Dec 2026 20:12:26 +0800
+	id 1xdoO5-0000000DkXv-2kTN;
+	Wed, 16 Dec 2026 12:45:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 558D240F59;
+	Wed, 16 Dec 2026 12:45:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CE11F00936;
+	Wed, 16 Dec 2026 12:45:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425141;
+	bh=ZI4JsXR9kFFJJScbzXwvKGF2g7OqkA94slbD3CKzj0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZgD03Ndp4zuD8tgWJy2x5utyo+VeoR8H0d1s1oelE/XkFYm47A3epHG6epdiBurPA
+	 1yC78yUf+2zm+QN5BDPJ4H27pgFVqwbkVKQWYXua9GYzrnNZzS5w9wYzouKbr5Tune
+	 9TXla2+6w1fbbAVh2mFeVY9O1Zudp8CCzCYxlIX/UD/UzAFyKevOLk/U4kASzEn7Hc
+	 nUftxJUvSjus9JBW85ICxNKzcjz41iGs8S3RX9m3yoJWvROIOPLk+nTKqG5CDJiKnC
+	 umOVo/vCMMmVF/jxftQN841EbHqfGPq7eXbrMfDkQswQB9OHb/C7phJBHPBJr/fZfm
+	 FzpgM+5h/zcIA==
+Date: Wed, 16 Dec 2026 12:45:35 +0000
+From: Lee Jones <lee@kernel.org>
+To: aiyengar1990@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	driver-core@lists.linux.dev, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 1/2] regmap: Add an optional lockdep class to struct
+ regmap_config
+Message-ID: <20261216124535.GM87716@kernel.org>
+References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+ <20261128-syscon-lockdep-v3-1-2c786aa075bf@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 22/23] drm/bridge: synopsys: dw-dp: Add audio support
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
-X-HM-Tid: 0aa27ec4aa3403a7kunm12ee011f95582d
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQxlNVktIGUtCHhoeTkodTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=VPtg0QRja9E/qwefgXfJI6jRwrTmp+1TWM4bZWmMEVSh1HhaYyT5yzUQBPYB4+yJVTuDbLuA/CfRl7a2Q1QkAGPKIeRVTUvFb/ebYmrrGdEWg053uDcjKNp+95ovpTJBOdgocKRfDE3NVhY7RfBTzJ879jdMJLnHxxJA4WrfRO4=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=N9lfIQv6AutBcS+kcnIM6dsyDBaZ/cDqKp0H4fzOwQo=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_041234_383213_82EA1D84 
-X-CRM114-Status: GOOD (  30.23  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261128-syscon-lockdep-v3-1-2c786aa075bf@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,506 +72,76 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Andrzej Hajda <andrzej.hajda@intel.com>, kernel@collabora.com, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Jonas Karlman <jonas@kwiboo.se>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Alexey Charkov <alchark@flipper.net>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Needs a Regmap review.
 
-On 12/13/2026 2:26 AM, Sebastian Reichel wrote:
-> Implement audio support for the Synopsys DesignWare DisplayPort
-> controller.
+> From: Arun Iyengar <aiyengar1990@gmail.com>
 > 
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-Looks good for me. :)
-
-Tested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com> # RK3576 EVB2
-
+> The lockdep class of regmap's own lock is per regmap_init_*() call site.
+> Maps made at one call site, such as all syscons, share it, so lockdep
+> mixes up their unrelated lock chains.
+> 
+> Let the caller give each map its own class with config->lock_key.
+> 
+> Suggested-by: Lee Jones <lee@kernel.org>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 > ---
->  drivers/gpu/drm/bridge/synopsys/dw-dp.c | 352 +++++++++++++++++++++++++++++++-
->  1 file changed, 351 insertions(+), 1 deletion(-)
+>  drivers/base/regmap/regmap.c | 3 +++
+>  include/linux/regmap.h       | 3 +++
+>  2 files changed, 6 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> index 7c528461ac1d..af54f74781e3 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> @@ -23,16 +23,20 @@
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_bridge_connector.h>
->  #include <drm/display/drm_dp_helper.h>
-> +#include <drm/display/drm_hdmi_audio_helper.h>
->  #include <drm/drm_edid.h>
->  #include <drm/drm_of.h>
->  #include <drm/drm_print.h>
->  #include <drm/drm_probe_helper.h>
->  
-> +#include <sound/hdmi-codec.h>
-> +
->  #define DW_DP_VERSION_NUMBER			0x0000
->  #define DW_DP_VERSION_TYPE			0x0004
->  #define DW_DP_ID				0x0008
->  
->  #define DW_DP_CONFIG_REG1			0x0100
-> +#define AUDIO_SELECT				GENMASK(2, 1)
->  #define DW_DP_CONFIG_REG2			0x0104
->  #define DW_DP_CONFIG_REG3			0x0108
->  
-> @@ -109,6 +113,10 @@
->  #define HBR_MODE_ENABLE				BIT(10)
->  #define AUDIO_DATA_WIDTH			GENMASK(9, 5)
->  #define AUDIO_DATA_IN_EN			GENMASK(4, 1)
-> +#define AUDIO_DATA_IN_EN_CHANNEL12		BIT(0)
-> +#define AUDIO_DATA_IN_EN_CHANNEL34		BIT(1)
-> +#define AUDIO_DATA_IN_EN_CHANNEL56		BIT(2)
-> +#define AUDIO_DATA_IN_EN_CHANNEL78		BIT(3)
->  #define AUDIO_INF_SELECT			BIT(0)
->  
->  #define DW_DP_SDP_VERTICAL_CTRL			0x0500
-> @@ -252,6 +260,8 @@
->  
->  #define SDP_REG_BANK_SIZE			16
->  
-> +#define DW_DP_SDP_VERSION			0x12
-> +
->  struct dw_dp_link_caps {
->  	bool enhanced_framing;
->  	bool tps3_supported;
-> @@ -305,6 +315,19 @@ struct dw_dp_hotplug {
->  	bool long_hpd;
->  };
->  
-> +enum dw_dp_audio_interface_support {
-> +	DW_DP_AUDIO_I2S_ONLY = 0,
-> +	DW_DP_AUDIO_SPDIF_ONLY = 1,
-> +	DW_DP_AUDIO_I2S_AND_SPDIF = 2,
-> +	DW_DP_AUDIO_NONE = 3,
-> +};
-> +
-> +enum dw_dp_audio_interface {
-> +	DW_DP_AUDIO_I2S = 0,
-> +	DW_DP_AUDIO_SPDIF = 1,
-> +	DW_DP_AUDIO_UNUSED,
-> +};
-> +
->  struct dw_dp {
->  	struct drm_bridge bridge;
->  	struct device *dev;
-> @@ -320,10 +343,19 @@ struct dw_dp {
->  	int irq;
->  	struct work_struct hpd_work;
->  	struct dw_dp_hotplug hotplug;
-> +	enum dw_dp_audio_interface audio_interface;
-> +	struct hdmi_audio_infoframe audio_infoframe;
-> +	int audio_channels;
-> +	int audio_sample_width;
-> +	bool audio_muted;
-> +	bool audio_plugged;
-> +	int audio_sdp_nr;
->  	/* Serialize hpd status access */
->  	struct mutex irq_lock;
->  	/* Serialize sdp_reg_bank access */
->  	struct mutex sdp_lock;
-> +	/* Serialize audio state */
-> +	struct mutex audio_lock;
->  
->  	struct drm_dp_aux aux;
->  
-> @@ -1694,6 +1726,264 @@ static int dw_dp_link_enable(struct dw_dp *dp)
->  	return ret;
->  }
->  
-> +static int dw_dp_audio_infoframe_send(struct dw_dp *dp)
-> +{
-> +	struct dw_dp_sdp sdp;
-> +	int ret;
-> +
-> +	ret = hdmi_audio_infoframe_pack_for_dp(&dp->audio_infoframe, &sdp.base,
-> +					       DW_DP_SDP_VERSION);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	sdp.flags = DW_DP_SDP_VERTICAL_INTERVAL;
-> +
-> +	return dw_dp_send_sdp(dp, &sdp);
-> +}
-> +
-> +static void dw_dp_audio_infoframe_clear(struct dw_dp *dp)
-> +{
-> +	if (dp->audio_sdp_nr >= 0) {
-> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
-> +		dp->audio_sdp_nr = -1;
-> +	}
-> +
-> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
-> +			  EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP);
-> +	regmap_clear_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
-> +			  EN_AUDIO_STREAM_SDP);
-> +
-> +	regmap_clear_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_DATA_IN_EN);
-> +}
-> +
-> +static struct clk *dw_dp_audio_clk(struct dw_dp *dp,
-> +				   enum dw_dp_audio_interface audio_interface)
-> +{
-> +	switch (audio_interface) {
-> +	case DW_DP_AUDIO_I2S:
-> +		return dp->i2s_clk;
-> +	case DW_DP_AUDIO_SPDIF:
-> +		return dp->spdif_clk;
-> +	default:
-> +		return NULL;
-> +	}
-> +}
-> +
-> +static void __dw_dp_audio_disable(struct dw_dp *dp)
-> +{
-> +	dw_dp_audio_infoframe_clear(dp);
-> +
-> +	clk_disable_unprepare(dw_dp_audio_clk(dp, dp->audio_interface));
-> +
-> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
-> +}
-> +
-> +static int __dw_dp_audio_enable(struct dw_dp *dp)
-> +{
-> +	struct clk *unused_clk;
-> +	u8 audio_data_in_en;
-> +	int ret;
-> +
-> +	switch (dp->audio_channels) {
-> +	case 1:
-> +	case 2:
-> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12;
-> +		break;
-> +	case 8:
-> +		audio_data_in_en = AUDIO_DATA_IN_EN_CHANNEL12 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL34 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL56 |
-> +				   AUDIO_DATA_IN_EN_CHANNEL78;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	/*
-> +	 * Only the clock of the selected interface is kept running, but both
-> +	 * must be running while AUDIO_INF_SELECT is switched.
-> +	 */
-> +	unused_clk = dw_dp_audio_clk(dp, dp->audio_interface == DW_DP_AUDIO_I2S ?
-> +				     DW_DP_AUDIO_SPDIF : DW_DP_AUDIO_I2S);
-> +	ret = clk_prepare_enable(unused_clk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1,
-> +			   AUDIO_DATA_IN_EN | NUM_CHANNELS | AUDIO_DATA_WIDTH |
-> +			   AUDIO_INF_SELECT | HBR_MODE_ENABLE | AUDIO_MUTE,
-> +			   FIELD_PREP(AUDIO_DATA_IN_EN, audio_data_in_en) |
-> +			   FIELD_PREP(NUM_CHANNELS, dp->audio_channels - 1) |
-> +			   FIELD_PREP(AUDIO_DATA_WIDTH, dp->audio_sample_width) |
-> +			   FIELD_PREP(AUDIO_INF_SELECT, dp->audio_interface) |
-> +			   FIELD_PREP(HBR_MODE_ENABLE, 0) |
-> +			   FIELD_PREP(AUDIO_MUTE, dp->audio_muted));
-> +
-> +	/* Wait for inf switch */
-> +	usleep_range(20, 40);
-> +
-> +	clk_disable_unprepare(unused_clk);
-> +
-> +	/*
-> +	 * Send audio stream during vertical and horizontal blanking periods.
-> +	 * Send out audio timestamp SDP once per video frame during the vertical
-> +	 * blanking period
-> +	 */
-> +	regmap_update_bits(dp->regmap, DW_DP_SDP_VERTICAL_CTRL,
-> +			   EN_AUDIO_STREAM_SDP | EN_AUDIO_TIMESTAMP_SDP,
-> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1) |
-> +			   FIELD_PREP(EN_AUDIO_TIMESTAMP_SDP, 1));
-> +	regmap_update_bits(dp->regmap, DW_DP_SDP_HORIZONTAL_CTRL,
-> +			   EN_AUDIO_STREAM_SDP,
-> +			   FIELD_PREP(EN_AUDIO_STREAM_SDP, 1));
-> +
-> +	if (dp->audio_sdp_nr >= 0) {
-> +		dw_dp_clear_sdp(dp, dp->audio_sdp_nr);
-> +		dp->audio_sdp_nr = -1;
-> +	}
-> +
-> +	dp->audio_sdp_nr = dw_dp_audio_infoframe_send(dp);
-> +	if (dp->audio_sdp_nr < 0) {
-> +		dw_dp_audio_infoframe_clear(dp);
-> +		return dp->audio_sdp_nr;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int dw_dp_audio_startup(struct drm_bridge *bridge,
-> +			       struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio startup\n");
-> +
-> +	return pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
-> +}
-> +
-> +static void dw_dp_audio_unprepare(struct drm_bridge *bridge,
-> +				  struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	__dw_dp_audio_disable(dp);
-> +}
-> +
-> +static int dw_dp_audio_prepare(struct drm_bridge *bridge,
-> +			       struct drm_connector *connector,
-> +			       struct hdmi_codec_daifmt *daifmt,
-> +			       struct hdmi_codec_params *params)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +	u8 supported_audio_interfaces;
-> +	enum dw_dp_audio_interface audio_interface;
-> +	u32 cfg1;
-> +	int ret;
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	/*
-> +	 * prepare might be called multiple times, so release the clocks
-> +	 * from previous calls to keep the calls in balance.
-> +	 */
-> +	if (dp->audio_interface != DW_DP_AUDIO_UNUSED)
-> +		__dw_dp_audio_disable(dp);
-> +
-> +	/* channel setup has hardware limitation */
-> +	switch (params->channels) {
-> +	case 1:
-> +	case 2:
-> +	case 8:
-> +		break;
-> +	default:
-> +		dev_err(dp->dev, "invalid audio channels %d\n", params->channels);
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (params->sample_width < 16 || params->sample_width > 24) {
-> +		dev_err(dp->dev, "invalid data sample width %d\n", params->sample_width);
-> +		return -EINVAL;
-> +	}
-> +
-> +	switch (daifmt->fmt) {
-> +	case HDMI_SPDIF:
-> +		audio_interface = DW_DP_AUDIO_SPDIF;
-> +		break;
-> +	case HDMI_I2S:
-> +		/*
-> +		 * It is recommended to use SPDIF instead of I2S, since the hardware
-> +		 * only inserts the PCUV control bits in SPDIF mode. In I2S mode they
-> +		 * would have to be provided manually.
-> +		 */
-> +		audio_interface = DW_DP_AUDIO_I2S;
-> +		break;
-> +	default:
-> +		dev_err(dp->dev, "invalid DAI format %d\n", daifmt->fmt);
-> +		return -EINVAL;
-> +	}
-> +
-> +	regmap_read(dp->regmap, DW_DP_CONFIG_REG1, &cfg1);
-> +	supported_audio_interfaces = FIELD_GET(AUDIO_SELECT, cfg1);
-> +
-> +	if (supported_audio_interfaces != DW_DP_AUDIO_I2S_AND_SPDIF &&
-> +	    supported_audio_interfaces != audio_interface) {
-> +		dev_err(dp->dev, "unsupported DAI %d\n", daifmt->fmt);
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret = clk_prepare_enable(dw_dp_audio_clk(dp, audio_interface));
-> +	if (ret)
-> +		return ret;
-> +
-> +	dp->audio_infoframe = params->cea;
-> +	dp->audio_channels = params->channels;
-> +	dp->audio_sample_width = params->sample_width;
-> +	dp->audio_interface = audio_interface;
-> +
-> +	ret = __dw_dp_audio_enable(dp);
-> +	if (ret < 0) {
-> +		dev_err(dp->dev, "failed to enable audio\n");
-> +		__dw_dp_audio_disable(dp);
-> +		return ret;
-> +	}
-> +
-> +	dev_dbg(dp->dev, "audio prepare with %d channels using DAI=%d\n",
-> +		dp->audio_channels, dp->audio_interface);
-> +
-> +	return 0;
-> +}
-> +
-> +static void dw_dp_audio_shutdown(struct drm_bridge *bridge,
-> +				 struct drm_connector *connector)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio shutdown\n");
-> +
-> +	dw_dp_audio_unprepare(bridge, connector);
-> +	pm_runtime_put_autosuspend(dp->dev);
-> +}
-> +
-> +static int dw_dp_audio_mute_stream(struct drm_bridge *bridge,
-> +				   struct drm_connector *connector,
-> +				   bool enable, int direction)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +
-> +	dev_dbg(dp->dev, "audio %smute\n", enable ? "" : "un");
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	dp->audio_muted = enable;
-> +
-> +	regmap_update_bits(dp->regmap, DW_DP_AUD_CONFIG1, AUDIO_MUTE,
-> +			   FIELD_PREP(AUDIO_MUTE, enable));
-> +
-> +	return 0;
-> +}
-> +
->  static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->  				       struct drm_atomic_commit *state)
->  {
-> @@ -1732,12 +2022,22 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
->  		dev_err(dp->dev, "failed to enable video: %d\n", ret);
->  		return;
->  	}
-> +
-> +	scoped_guard(mutex, &dp->audio_lock) {
-> +		if (dp->audio_interface != DW_DP_AUDIO_UNUSED) {
-> +			ret = __dw_dp_audio_enable(dp);
-> +			if (ret < 0)
-> +				dev_err(dp->dev, "failed to restore audio: %d\n", ret);
-> +		}
-> +	}
->  }
->  
->  static void dw_dp_reset(struct dw_dp *dp)
->  {
->  	int val;
->  
-> +	guard(mutex)(&dp->audio_lock);
-> +
->  	disable_irq(dp->irq);
->  	regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL, CONTROLLER_RESET,
->  			   FIELD_PREP(CONTROLLER_RESET, 1));
-> @@ -1826,6 +2126,30 @@ static const struct drm_edid *dw_dp_bridge_edid_read(struct drm_bridge *bridge,
->  	return edid;
->  }
->  
-> +static void dw_dp_bridge_hpd_notify(struct drm_bridge *bridge,
-> +				    struct drm_connector *connector,
-> +				    enum drm_connector_status status)
-> +{
-> +	struct dw_dp *dp = bridge_to_dp(bridge);
-> +	bool plugged = status == connector_status_connected;
-> +	const struct drm_edid *drm_edid;
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	if (plugged == dp->audio_plugged)
-> +		return;
-> +	dp->audio_plugged = plugged;
-> +
-> +	/* The audio codec reads the ELD on plug, so update it first */
-> +	if (plugged) {
-> +		drm_edid = dw_dp_bridge_edid_read(bridge, connector);
-> +		drm_edid_connector_update(connector, drm_edid);
-> +		drm_edid_free(drm_edid);
-> +	}
-> +
-> +	drm_connector_hdmi_audio_plugged_notify(connector, plugged);
-> +}
-> +
->  static u32 *dw_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
->  						    struct drm_bridge_state *bridge_state,
->  						    struct drm_crtc_state *crtc_state,
-> @@ -1955,6 +2279,8 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
->  		goto err_runtime_pm_put;
+> diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+> index 0ba82fcc55bf..3534d27909a0 100644
+> --- a/drivers/base/regmap/regmap.c
+> +++ b/drivers/base/regmap/regmap.c
+> @@ -720,6 +720,9 @@ static int regmap_set_lock(struct regmap *map, const struct regmap_config *confi
+>  		return 0;
 >  	}
 >  
-> +	dp->audio_plugged = false;
+> +	if (config->lock_key)
+> +		lock_key = config->lock_key;
 > +
->  	enable_work(&dp->hpd_work);
->  	enable_irq(dp->irq);
+>  	if (fast_io) {
+>  		if (config->use_raw_spinlock) {
+>  			raw_spin_lock_init(&map->raw_spinlock);
+> diff --git a/include/linux/regmap.h b/include/linux/regmap.h
+> index 6194948ff9ed..872de9b3dcd5 100644
+> --- a/include/linux/regmap.h
+> +++ b/include/linux/regmap.h
+> @@ -347,6 +347,8 @@ typedef void (*regmap_unlock)(void *);
+>   * @lock_arg:	  This field is passed as the only argument of lock/unlock
+>   *		  functions (ignored in case regular lock/unlock functions
+>   *		  are not overridden).
+> + * @lock_key:	  Optional lockdep class for regmap's own lock, instead of
+> + *		  one per call site. Must stay registered while the map exists.
+>   * @max_register: Optional, specifies the maximum valid register address.
+>   * @max_register_is_0: Optional, specifies that zero value in @max_register
+>   *                     should be taken into account. This is a workaround to
+> @@ -445,6 +447,7 @@ struct regmap_config {
+>  	regmap_lock lock;
+>  	regmap_unlock unlock;
+>  	void *lock_arg;
+> +	struct lock_class_key *lock_key;
 >  
-> @@ -2049,7 +2375,13 @@ static const struct drm_bridge_funcs dw_dp_bridge_funcs = {
->  	.atomic_disable = dw_dp_bridge_atomic_disable,
->  	.detect = dw_dp_bridge_detect,
->  	.edid_read = dw_dp_bridge_edid_read,
-> +	.hpd_notify = dw_dp_bridge_hpd_notify,
->  	.oob_notify = dw_dp_bridge_oob_notify,
-> +
-> +	.dp_audio_startup = dw_dp_audio_startup,
-> +	.dp_audio_prepare = dw_dp_audio_prepare,
-> +	.dp_audio_shutdown = dw_dp_audio_shutdown,
-> +	.dp_audio_mute_stream = dw_dp_audio_mute_stream,
->  };
->  
->  static int dw_dp_link_retrain(struct dw_dp *dp)
-> @@ -2266,6 +2598,10 @@ int dw_dp_probe(struct dw_dp *dp)
->  	if (ret)
->  		return ret;
->  
-> +	ret = devm_mutex_init(dev, &dp->audio_lock);
-> +	if (ret)
-> +		return ret;
-> +
->  	res = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(res))
->  		return PTR_ERR(res);
-> @@ -2386,12 +2722,26 @@ int dw_dp_probe(struct dw_dp *dp)
->  		return ret;
->  
->  	dp->vsc_sdp_nr = -1;
-> +	dp->audio_interface = DW_DP_AUDIO_UNUSED;
-> +	dp->audio_sdp_nr = -1;
->  
->  	bridge = &dp->bridge;
->  	bridge->of_node = dev->of_node;
-> -	bridge->ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
-> +	bridge->ops = DRM_BRIDGE_OP_DP_AUDIO |
-> +		      DRM_BRIDGE_OP_DETECT |
-> +		      DRM_BRIDGE_OP_EDID |
-> +		      DRM_BRIDGE_OP_HPD;
->  	bridge->type = DRM_MODE_CONNECTOR_DisplayPort;
->  	bridge->ycbcr_420_allowed = true;
-> +	bridge->hdmi_audio_dev = dev;
-> +	bridge->hdmi_audio_max_i2s_playback_channels = 8;
-> +	bridge->hdmi_audio_i2s_formats = SNDRV_PCM_FMTBIT_S16_LE |
-> +					 SNDRV_PCM_FMTBIT_S20_3LE |
-> +					 SNDRV_PCM_FMTBIT_S24_3LE |
-> +					 SNDRV_PCM_FMTBIT_S24_LE;
-> +	/* No OF graph port for audio; DAIs use #sound-dai-cells */
-> +	bridge->hdmi_audio_dai_port = -1;
-> +	bridge->hdmi_audio_spdif_playback = true;
->  
->  	return devm_drm_bridge_add(dev, bridge);
->  }
+>  	unsigned int max_register;
+>  	bool max_register_is_0;
+> 
+> -- 
+> 2.55.0
+> 
 > 
 
 -- 
-Best, 
-Chaoyi
-
+Lee Jones
 
 _______________________________________________
 Linux-rockchip mailing list
