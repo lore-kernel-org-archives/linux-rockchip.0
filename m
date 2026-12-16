@@ -2,67 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3C2606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 03:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D4A606A31F
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 05:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y/q47ZGH;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=X07Uioov
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iWKOB3/g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cvsDVzMtc+7FnqVZPfHvxUTgtJ+WmCteC+zTfB9ZyM8=; b=Y/q47ZGH1YhoQibuwAbi5IwUBc
-	YC10EXymffetRte5ka1TOR/2NN6iO5n93id/b8w9/f4oBLcKoVsFjduPE2qlEknp+n0KVt5thky4q
-	+I0u3N7Yf/5imyW7UW+GkDfoRjDkvBCsblvoI9tkvHRAh4NsuVJTSUnW44n1OiG6m/7pdmVy0/Ioy
-	HcDWy4FDYpZElp2psy1d/jknJ3w0qEn/sAPoAqaCUquTAZYAeyTFvbeXVG/nbuITe8GTq6HvBk8mt
-	aumIZqxu299j2icBFK+xt6CHkHhbj+He7tJrHcMzxQvVnWCwTyrQMh6LDi/BSpzYli5dzueLl1w3V
-	LeyxdnCw==;
+	bh=7FS0WFOoGkxlsOitjnt+KF20X1eNvgBWYnsOzsuAAYs=; b=iWKOB3/gaTOIlkeuT2joC4rGnM
+	zT0gjO38lriAhH2jDyRVtKr75W7FVnQgzDlrgsqne1/oPa+mAl4eWIca3thUYv/4grQXTvNYfmyhS
+	60gUAAnSNmzpMANEJHdG2yeEzhx7x7Ux2mPrsgnRetarJz8npIdjhQd/Nmd01chUAOoroVl4lUIMg
+	8di4AjyP5UHCB+awCr7OoIfnDv3dJF2+kNubM4qsA9S+J99tZW0yKm8bQoB1kOhEbS7BXQsxt8KH0
+	sGHZbIApt6dR21rsAlHgOCs/nkyMMtgTk3XcZ2Hj6zZLK74XUOWeu6yk8ZtCsTTY/SLwutV3KHv6h
+	7+4LSCiA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfwK-0000000CJNT-0S9r;
-	Wed, 16 Dec 2026 03:44:28 +0000
-Received: from mail-m16023653172.xmail.ntesmail.com ([160.236.53.172])
+	id 1xdhVQ-0000000CTIO-08RU;
+	Wed, 16 Dec 2026 05:24:48 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdfwG-0000000CJMR-12dk;
-	Wed, 16 Dec 2026 03:44:27 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71178f279;
-	Wed, 16 Dec 2026 11:44:19 +0800 (GMT+08:00)
-Message-ID: <8c3175d2-6161-44ee-bf70-15544c8adaa6@rock-chips.com>
-Date: Wed, 16 Dec 2026 11:44:17 +0800
+	id 1xdhVO-0000000CTHm-3B8H;
+	Wed, 16 Dec 2026 05:24:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A6E9360E76;
+	Wed, 16 Dec 2026 05:24:45 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797398685;
+	b=GJs4rLPWC7JAsycOdIc73jSAxQh52fSgeztjlPXcJkzEGlJ45Dq3OIHh49VJOZwDCVSl
+	 HVUTGc77XMxDPgw91K7rhCKnHKOmDzShlRwWIyIwort4m6fn3N/BVSuqlNJdKyXIWmlHk
+	 ueDuYCivC2EjYaKBwb8y/Wy/UO2/7JsC1R6Hati5QwniGRnOO7fycQIn9VHI9cGD8WkKo
+	 sdpDDcZflMeJrhi4VlV5LKpd8PvGxlTgViWMgSvVbfWI3ad0zzJVapNpVZI5Nxc0rz5Ca
+	 iA5hSMoEATqs4FG0Z7BuAl+7wX5Xm2fht2Sw5/ybXBgTvmzNUFUmlzc/MVmLApQQEvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797398685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	b=CIoli935siBvlEcNmdOY5ywjFjT0SBPGOlHuUgPqge6uNyC5a9HsnsXLupn8vANjDYDp
+	 feRff37Uoa1dAVsd/Ma8vH0f6f6zhxFYAiPhMc20eFBQ4ds8jKFngXGqIpTJT6an6KBtP
+	 TzOYnXjoklo7G5yz/egv6K9gn6Fb8GLXW1J/2eso8C/PbJycnKY/BnpuIYVgcXLk9yR/7
+	 TIJTNjij6jOYO/1IQ+syKs3Hj5H7YfQtybu1SjgUXjcgtXPMxpuZ1D0IlNOJSQKvHPaXF
+	 GjTcggWpRcc6AEgQtEht14hTbP8yOKxiAHXsPTjNarA4iloVe8N73XlhmSdjFG5opug==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2F811F01562;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797398685;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QyKU4Be+CUGBC18eW0fJBJ5pWB6qAdL2LbmODdFjk+r/ZUnTl89QI9dXAxdm9RgiI
+	 pWzNbFeg3RA3cCZ/AZtrwr8hZhbWG4Cujmf0/TKJ/33GXtG06m9KEW+6wcl89+YeQa
+	 gvKoMyFLQS0ZmwugMtslbr51b9P+de0DBvGhcMmWZsk4VK9TaBuyIyyrRIl+GLX6zl
+	 q52WSUbPJ/Puzb1d6Rt1JXFX7DfAsP8ranGVcy/QpRRZseLYhU+PQFCnrBHqRqr4Bt
+	 NVREMCAJxa1t/HG5Id7Z/UXmjRvOx0kyhaaxeDHZgY6Y0aKf7N4TSgLxQJeqrDMKCy
+	 MGOsg+7TN+VAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 73A04544F3;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Wed, 16 Dec 2026 05:24:29 +0000
+Subject: [PATCH v2] dt-bindings: mmc: rockchip: Add RK3572 controllers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568
- v2 IOMMUs
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Simon Xue <xxm@rock-chips.com>,
- tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org, joro@8bytes.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-15-midgy971@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-15-midgy971@gmail.com>
-X-HM-Tid: 0aa27cf373c103a7kunme649320c8dd830
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTE4ZVhhMQx1LSUxLS01IH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=X07UioovTzHpQY3FXaU2Wwdeo7NS/cUqXeQc1xmmzkGIZausxnqTji4ch93uYOancu2R8w8KD4VqkPPS8lhrH3y1xI7ExbvoiAyarxU2pHhXu/eCYIyks3n2Omvfbc7iV9yhYB36JHhVTl4oveTgfvvYa8Yfc3oqqAH3y7DFTzE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=UThh684DHQywWTVICwj8nFiarPIzRXmCB/pvexaG9LQ=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_194425_113586_55F5E695 
-X-CRM114-Status: GOOD (  19.63  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261216-add-board-ok3572-c-mmc-v2-1-073d367b09f7@qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw6CMBBFf4XM2jHtNKC48j8Mi9JOpRqotEg0h
+ H+Xx9blSe49Z4LE0XOCSzZB5NEnH7oF6JCBaXR3Z/R2YSBBhSRZoLYW66CjxfBU+YnQYNsaLFW
+ hpXOuVMLAcn5Fdv6ziW/VzuldP9gMq21dND4NIX638ijX3R4RRP8io0SBohbOnnOtJPO1748mt
+ FDN8/wDp4/c+8cAAAA=
+X-Change-ID: 20261216-add-board-ok3572-c-mmc-936a1fff930c
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Jisheng Zhang <jszhang@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797398683; l=2001;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=iC8z2F9R8k7ZcdOqr49+ptJeqSv5NS/8zK6mZh8M7sU=;
+ b=vCJRRpz+60mAT6AFVM4o2vs/Ru2xDgHGmES/5fr+o/41emirb4YET52jnGZqehdmIval2rLTj
+ y3Sq//Vo9JUD7+/hMHirF7xtJpNI3ORBfVdhKk5RD8vlCRsCnVOGnfl
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,94 +110,72 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: 1579567540@qq.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Cunhao Lu <1579567540@qq.com>
 
-On 12/15/2026 6:43 PM, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
-> 
-> The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
-> v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
-> above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
-> fetch the DTE, so the first translation faults (BUS_ERROR). Select
-> 32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/iommu/rockchip-iommu.c | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-> index 1fa3110b1..c967d4b64 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
->  	}
->  };
->  
-> +static struct rk_iommu_ops iommu_data_ops_v2;
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
-> +
->  static int rk_iommu_probe(struct platform_device *pdev)
->  {
->  	struct device *dev = &pdev->dev;
-> @@ -1233,6 +1236,13 @@ static int rk_iommu_probe(struct platform_device *pdev)
->  	iommu->num_mmu = 0;
->  
->  	iommu->rk_ops = of_device_get_match_data(dev);
-> +
-> +	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
-> +	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
-> +	if (iommu->rk_ops == &iommu_data_ops_v2 &&
-> +	    of_machine_is_compatible("rockchip,rk3568"))
-> +		iommu->rk_ops = &iommu_data_ops_v2_rk3568;
-> +
->  	if (!iommu->rk_ops)
->  		return -ENOENT;
->  
-> @@ -1370,6 +1380,21 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->  	.gfp_flags = 0,
->  };
->  
-> +/*
-> + * RK3568 variant: the MMU page walkers are 32-bit AXI masters, so the
-> + * page table itself must live below 4 GiB.  On boards with more than
-> + * 4 GiB of RAM the generic v2 ops allocate the DTE above 4 GiB and the
-> + * walker cannot fetch it, so the first translation faults (BUS_ERROR at
-> + * the faulting IOVA).
-> + */
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-> +	.pt_address = &rk_dte_pt_address_v2,
-> +	.mk_dtentries = &rk_mk_dte_v2,
-> +	.mk_ptentries = &rk_mk_pte_v2,
-> +	.dma_bit_mask = DMA_BIT_MASK(32),
-> +	.gfp_flags = GFP_DMA32,
-> +};
-> +
+Add the RK3572 SD and eMMC compatibles using the RK3576 fallbacks.
 
-Simon told me that although the DTE is 32bit, you can still use a 40bit PA.
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
+---
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1: https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+---
+Raw dmesg: see the v1 cover letter.
+---
+ Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml   | 1 +
+ Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml | 3 +++
+ 2 files changed, 4 insertions(+)
 
-Perhaps he has a better way to help you handle this:
+diff --git a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+index 21ecfaa454f4..08db29af3e96 100644
+--- a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
++++ b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+@@ -50,6 +50,7 @@ properties:
+       # for Rockchip RK3576 with phase tuning inside the controller
+       - items:
+           - enum:
++              - rockchip,rk3572-dw-mshc
+               - rockchip,rv1103b-dw-mshc
+           - const: rockchip,rk3576-dw-mshc
+       - const: rockchip,rk3576-dw-mshc
+diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+index b5cdcc6e8f38..cd0a68d3c0f9 100644
+--- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
++++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+@@ -13,6 +13,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
++      - items:
++          - const: rockchip,rk3572-dwcmshc
++          - const: rockchip,rk3576-dwcmshc
+       - items:
+           - enum:
+               - rockchip,rk3528-dwcmshc
 
-Cc: Simon Xue <xxm@rock-chips.com>
+---
+base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
+change-id: 20261216-add-board-ok3572-c-mmc-936a1fff930c
 
->  static const struct of_device_id rk_iommu_dt_ids[] = {
->  	{	.compatible = "rockchip,iommu",
->  		.data = &iommu_data_ops_v1,
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
 
--- 
-Best, 
-Chaoyi
 
 
 _______________________________________________
