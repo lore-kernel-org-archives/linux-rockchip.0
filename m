@@ -2,193 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6D7606A31D
-	for <linux-rockchip@archiver.kernel.org>; Tue, 15 Dec 2026 23:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D166606A334
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 01:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vrn84BQ8;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=HDv5sQ+/;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Ngvdq7oF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mikkj6yz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lMTKZG86
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1IgLtUsrZDzhQtp89v93w9GaQZLidqfviqdEaR/q1GM=; b=vrn84BQ8NsVlBCnfz4sOIUxZn6
-	H1npUoH/A55bvkItP/SXZDhBzV9I2O2ZFNe1UwgcHm+o0Hp2mAOx9wG7DjRdL4CqrQHTz1B7fD+ow
-	Ljg4GRg9DwUz8g7ulvptFBzQvBxbnot+Ijl5UtRRnUEbkn5wlp7A5Gv11gJhmk3nEvTBS5WYPWwDA
-	6OObXDN43ySELSF6dQOlEbjbRbZ3MdBKl/tU+XSIpNAOPTGwQDdVryQuk/mNiTWvSpzNfUEEA9yze
-	adPCVTbR5yg3SjYDlVQt9nilHETnxz8VbwqKEQkE50JTu2+eP5j737gcbdyb/Fiasstinah1vpdxI
-	UcqCNIsg==;
+	bh=vN8/L98cqM4/5r5qPo7r73bgMh7w+WzTaQT/boJU6zQ=; b=mikkj6yzrEgZgw174uenp6delu
+	yLMp9JIw+PjEc0X0FkJ3FlNoB1xMGlKp+m2579gEA2sHcmPAHhT9QTmeN8gIUQdfKiepY17//2+hf
+	EomJER8oXT2uYSt7Bixs0RfQMysMEvMQjhkE/LXmtbrgB9MX9gUlZ1DuScMB+MR7JE+RLo5Am8vzg
+	Jfne9z4Oqx+d0FNv6H1m3r/wwATYcigXjNiAOzTOubNeaJviYENqVYIfHdusXu1Yzd1S+vlr5MfaQ
+	59IEsx7pPhdS051TXYSpA69SW0Rscc75rNuJfCEd1XA1PIR1g0mkSbJBsekSAGG4qzWzl0tQFDCFt
+	BiLyRMLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbZ4-0000000BoJD-43Lu;
-	Tue, 15 Dec 2026 23:04:10 +0000
-Received: from mx0b-00128a01.pphosted.com ([148.163.139.77])
+	id 1xddZF-0000000C0zL-21DU;
+	Wed, 16 Dec 2026 01:12:29 +0000
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbZ1-0000000BoIg-31Cl;
-	Tue, 15 Dec 2026 23:04:09 +0000
-Received: from pps.filterd (m0167091.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFbnX340108;
-	Tue, 15 Dec 2026 18:04:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=Z6Em8V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=; b=HDv5sQ+
-	/UtDhEoTr6j3xt8MxPK0gtuTNYFuJIwZmkQKs+AHCcIOzNmHJGgTp/0RP59u6u9N
-	Qf3Ug6e25y97hZg7tSXKdzelSVDwMwuby6Y7eDTCoc7UqBST7K3Jt9riBp9WyAMF
-	zMDibMxZDI8Tt4+u5/+IKtr4ixWsJQLjdvgAqbylyxePbqV4bvOPQ9n35mtVq6yH
-	rKBxR6j9rRL8lgAx3S5okj2J/N4mnR0yRfSbGHmbyDMFq7imXFRylZ/J93Lo217X
-	/OiXoKPfP0J7Om8OlfEXTX7jI/om7EGXzZqMZDfdHycsD2vxjsEsFArfrcxTuoGJ
-	lgG/vDCrQVmhn8w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=Z6Em8
-	V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=; b=Ngvdq7oF0j5W2lsHnBLzY
-	ABjzsN3BuN+Zoz0d+x38E7YsRJah+bSNshyLK+FaSzmshuc9SHIpDxDIC9ZSUfti
-	I/9ICCdzgXUHrcbCzkh/OKpZ9ogjGKqHv/KDd2EPJKlyOiVZqNFfaMJ1zoUtvkEC
-	PZuc2P6nzffENjF8sLzmOaYL9CfZkJ2gZHNKtHtrrLR9eVXvF9LjfbiekmcYSlpF
-	rmAVCbFnHByqXoXJ9etYjd/9ajGGlPBFzV+rHebOiUHrzKDww37rsPD2z74BEKbl
-	Sn+aGxtJEFmCxdZ0wnnYDnH6SNfHTP2cYOFSew1NJXFEU3MO3mwt5FfUjpgnyIWY
-	w==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011025.outbound.protection.outlook.com [52.101.57.25])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jjnq8e23n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:04:00 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HHH6dscObdvSMfLBSsbpXFg0JB8/ML07V3y7MLktpxANPoS9XBrVbBBWCwopadXzrjKeXcB+5ydry7WrRJqcc2XIZ6ZXl/bCuhsE7YIyZCiBNm6vo66i+I0iKjFDsGMCm4ci1DpJZWWE3EPD6JNKECJhrgRYeO0IwFCmijX/jRGmxkpO02I/7Iy2+gLeoEJa0tTWvofUEVoJ8JDe8XdjTy4iyOaAQ1JyMy0vbsmvwrJ2m5EYSAl9QfmcWgR5M4Mh09Fb4Yi1Cz6wL8XgxZti/q7cStzxLR3U8Y8kCTB+xQ1Cw8LJ2gTvl3IGzNmTglwt1vl3HAMwyOx+ronLiqAA/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z6Em8V/YI1fJ52P8A+DnuLBN9J/QYOum6Ke/bAULKHk=;
- b=y3Z17NgWojpThhZq7q8HOaeA0neo03rKGxnqils+DAS0tGV21CBidJIbg+gNxi32oy2lOdIHc2LHEvAW28FdvF6YWY3OuASg7nt2vUzdOfLRYvcENhA8LN+28NgWSIr8uYKFOiu1fMcLoEjAA/Hw2tt0kwQda0KOISqdGKrS7rGlfwsdyicqWU9oUUWufVTXUmo3m53vPHV4TfSzmCyPZSozp+RFoop84ZhJw0TwVonfLHDE1k7FDjyDg0dvDZMlnuqSLfG6h8P/whNuvCbm5Jsg3p8hl8kMGt3jVGwLUi4147UV2jaMr4NCKnKWv9svwBnQS7xxwQBTcpQziDVlCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
- by MN2PR03MB5310.namprd03.prod.outlook.com (2603:10b6:208:1f1::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 23:03:58 +0000
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 23:03:58 +0000
-Date: Wed, 16 Dec 2026 00:03:55 +0100
-From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Heiko Stuebner <heiko@sntech.de>,
-        Romain Perier <romain.perier@collabora.com>,
-        linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner =
- THIS_MODULE in snd_soc_card
-Message-ID: <ayHG0whGC59i3Izg@analog.com>
-References: <20261215224051.2181247-1-irogers@google.com>
-Content-Disposition: inline
-In-Reply-To: <20261215224051.2181247-1-irogers@google.com>
-X-ClientProxiedBy: AM8P190CA0016.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:219::21) To BN9PR03MB5977.namprd03.prod.outlook.com
- (2603:10b6:408:132::11)
+	id 1xddZC-0000000C0xz-0JKh
+	for linux-rockchip@lists.infradead.org;
+	Wed, 16 Dec 2026 01:12:28 +0000
+Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-86103aaac12so1101421a34.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 15 Dec 2026 17:12:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797383545; x=1797988345; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vfEw06Ta5d7aAPDu3wfR2oH7I0rBt1TK+LGJnnFn0ew=;
+        b=lMTKZG86+aHpbVPxumy01VEDEBflOVV4HR0TA2R96CaKS8p3kfIvGKjwQIvjVMYodr
+         5UYOVWgL0XMGcSfP2l5oep733fxq89ACfCIvfsPZZzZopojyOlRTGCYsxKXBcZX4+dNJ
+         4XjUfUKaRUkD4p/f9r0lnglZtDGVey5JZmMSRwUz4X8wkDLWXCAJf1hR5iCHqVtvZPAL
+         c0MJp4zyuN+Asjh5OKQo+3JSN7Lukl+VTNhDXo3LHbraokR6uzXok7CzluUM54B0+DYH
+         TbeXJURnn7uB/SEl+Xr+6eDalj8Rm/IR+CYFxy3xoxwRAMt3rJZWo4wXJ6yBSRdc0RvJ
+         0C7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797383545; x=1797988345;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vfEw06Ta5d7aAPDu3wfR2oH7I0rBt1TK+LGJnnFn0ew=;
+        b=qACtutQo+gDom0aUaxYvnwLeM0HQg4hoSZk94ZRznNk7hUD5P9UBGRCe7Qxw46jbkO
+         uuPngCVguus1vYF9yDoQFIWdmSb8vHGYXEw5DwGqKYiyZHynySxwj6SYlefFJFt/qeC3
+         6JfjqoGAZz+oFQM+H3BxnRIA7FDLyumY4VvJE3jOiT3wYL2JPVKFO03TvtZN/DHjr7fk
+         v/IYP6UMG8AKVXl1sKnKbGfbV/IyvSZrsLleEzfu6PVU0y1PSCqMUJbbSOiSLKS0VjzH
+         cYtJ3QYGy16GRb2kAmxiAKjCK1qQMF4a5rhp81YDd3LTNdflwzDVJvd/8cn6jyTYHf2L
+         u8Rw==
+X-Forwarded-Encrypted: i=1; AL+hErEJ69Z9LsjecZYAMa+N3fNh0Sl0/SZgIkmLW4Ywm8UsU5oIY7LEbZ6RUOg0/lGw3B9NDCYeSt5o50Y6cB7aNQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFaoSoW3k+ZLHFiWp2mSZoPYl9+ZelwnTAEwx0V1fBcAg7D3EzT
+	QtqU1YSZLEukrpxi28W0p9fqd9sttkDOrseFmtl7RpSSFjRsHgMya9ZI
+X-Gm-Gg: AZFdTZeb5GeYzrr9xbs8MiInM1NbtqajwCeMptl4ZKrIyLpjEcWGbmCApqRnOgs17oC
+	E1AqUVjFiZe8Rlsepk/Gk6TolbpDAaRsuF+CzXU5rpOrTyRtNlLIArRx2xxsDG+Kl8/Y81fAnsd
+	iMpBJAQOg+TDUdzKDe/l3AO+P9B23sAkS4Exa9T/egY8fr8SmQCnKwU9HvsKEqlVu64k2DBTYki
+	9uuk5lvIJT8m4Usgu7Rn19NsrrJwamFaHfawWaOSqNCn0Zks0G6pFOkuwNYmmYBo28zbPFv52lv
+	0XENIkvaO1kIFRRVJWyCI/yPiANRwa5S6tqCP0xdsL4PKlXAkq0+dlmK2KQa9fcpWJ6lAMjnD0H
+	kqa8tGRcIwiIE9uHkJEm2+JZE3ytnPACeYCFBPWZKqlZAE93j9DtvzNAdOgg+x0Q690xaN2rs+u
+	qx/1BLwFHBH2gxUXyb7WeLn+e/S1fw2rtpqmNKizIc4faUKPqOKfLPE6dAAKdynAFZQxDsBdxfH
+	UMXRK0bVMNgfCKpRDtoCWLmdKedzZychuRBKkx5IF2t5f+X1XwxxpNU4J9RMHC8RWPS4KPUL6LI
+	S0uIH4zC70uWiBqbWtmRbMWxltFNkND30tAGacQ3Wo2L9yZMqxwg78rIfW/0c7w4qM0M2uP/wWg
+	58Bx9TmSBLtT+JluUVobLIG3ZEpkF7VrLmi4Fm81b2dafHkQnrmwKkCubmER/UAQfK0KsyPUhgK
+	/QR92MxBKNlj1GjALdCyxYiQ3Zm//Xs6ZhmhzAe2tDZSe0fOQfFbiY66AkauwFStVsz1I5jmBam
+	vc=
+X-Received: by 2002:a05:6820:812:b0:71d:a6cf:9dc9 with SMTP id 006d021491bc7-71fe3d5015emr444671eaf.4.1797383544950;
+        Tue, 15 Dec 2026 17:12:24 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm3074160fac.2.2026.12.15.17.12.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 17:12:23 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v4 00/20] clk: send abort notifications when a parent
+ change is vetoed
+Date: Tue, 15 Dec 2026 18:12:11 -0700
+Message-Id: <20261215-submit-clk-parent-abort-v1-v4-0-fbef37de800e@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|MN2PR03MB5310:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9ca60a38-75c1-491b-c0f6-08df5affb349
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|7416014|56012099006|11063799006|6133799003|22082099003|18002099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Jm+UJ3ecjQLH7EP6eu9wk+/WyGBmN3EpDwfBVkgPzXXknIiK2+kODOuCS4ZEKRAspd9quC08LOr0uwr/MNlrivKBKi4l5VXVbDYH4eDa8MvrvBgfbPjouCxlEmzuXwtGFALN4c/aL61kmaEwbdUODcVnfHxPs+yMScJYjEYB9E6smPQJNOUn+7kJtqOaRA3p2nAyjIIWzfUC0kn+BBGZCLq4B8jAwZfnmHbRdUPj1XrsyNuIq1dqerZr8NtUkS0SmLRT2w29jPvz4KShKlNYtGcdOjHoWcUaEpqU4lhPKS1dcZ2Mm/kVOluZ7H19R9z19So/0ZgFwiQRW2CejUHq+l6CjycNiyC85qerpBeZw9YlfMb6rtGjTlMHpXkV+BOwjtlDNN6CNa5PaUSv4sa+Z3kQqXaXkeEYwlpD2IIlG1yiFNyTXa9SHD9HhQR4J93ZHU390vFyfS+bvA6O19RtymzAHXoFENr1ou9GS9PGyFHXlYF8pk8Lg2yY1++ztQ3bG3c+s6B/mIdOL4GoQSCAXxRvuR+biLi1iFZ52liNSFVia3vzOolEwPNlIs14+s/whn4aFa1Qu1XVcHjLL01is7Ilifi9jtwfd+2gePMmixSDhkJakwEMgjadt5MPR7u0LkEPrt6swReHNy74mYC/TivW2e0/ni85Ymq5uW4M9sY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(7416014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TGVoMi9WMWtJNUFXUk84ZlRNL2k0Smpwb0MwdnkyZGFwMjlIeGRqeUJUMXUy?=
- =?utf-8?B?V1Ruci9ENnZVbDVzbkhGdGlRakZEM1NlcTFVR3JsaER4NDRxK3FaaTZFNE1u?=
- =?utf-8?B?V3FzUkxyYzhKb04rSzFPN2svNXkvaTI4aEJPRWRvTmlZbWJpcnpnMHV0RmNU?=
- =?utf-8?B?OHlGdjMzWmZtSVllcFFZN2tUdkQ1ZFNyTTdUUUIxSE8ydlYvak4wdnU5ZEFR?=
- =?utf-8?B?eVhVcUVUSzN6NUlvTFdiejBLQjl0dmdPcXoyMDlvSlp5T201cUg5Qm5ja1Ux?=
- =?utf-8?B?bFliZmYzUUJ6RHU2V3o0SE53T3g0dDgwNjFjWXhrQWNvcjUzYnd5VWZ4R1Ry?=
- =?utf-8?B?RVpLOFB3N3N1WHhkUEdFU1diaVRkbk9Hb2VIQVh1N3c4dDRWSG1xTlFyY1cx?=
- =?utf-8?B?MVcyV05oOG9DUDgzRjJINytyNVdFOE5DY2x3ajlqc0tnZGNrWXRNeXREbTFL?=
- =?utf-8?B?MTdXcHNuSWMzY2YxK3dhZ1JzamFrSGhEcnhScTBmcHJlYkZqbU1yNWRPRnFm?=
- =?utf-8?B?RlFmRmRNTm5uQmd1dUFQRXJ5QUtVbmxnS3p5WXI4RVRGYzFZZ2RFWS9QbEh3?=
- =?utf-8?B?NEcrbnZvcFdIeXVVUzVWV1RqRG5lMEpqenNJSzNCRFJYeG9YeTBiZUthMTIy?=
- =?utf-8?B?ck9FUjNqMEtTeDIwclQ4NUhJWW5TbkNiTWFYUzdvWmprZDI3cHdZL2hsTXQ1?=
- =?utf-8?B?eUhNTldacVdCL2h5WGYrOXJYVlU5TldGeitZQjQxU0lJc0ZHNFZsWi93SklU?=
- =?utf-8?B?SzZnVERwenVlT3ZOYWQ0UlZzajFnZWNlUUUxcmRzYkZWTnVrY0VWWGczeXdC?=
- =?utf-8?B?VG9uUHlteUZ6Y1dHYTJtL0VUUU8xM2xwMWtWc0tzTGw0eGhEdms0Y1dYWXkr?=
- =?utf-8?B?c2tQZlZqN210dVZRN3ZBYTluVTN0MzZjN2xWL2VWMFpPVVEyRjg0UU5BWVdM?=
- =?utf-8?B?QWgvR0VnRUV6M3hYSUNnT2NSMXh2SjgrYTZ5U2pkRWE2dzl4UHRvbjI4VUhi?=
- =?utf-8?B?ZWQvbld5S09BSmVuZUpZWHpERUdRR3A0RXRlbUdGaWN5TUZIU2pRa0pFTVN6?=
- =?utf-8?B?TUZsYjVCblpqMEdQSzZaUzRPYnhFWDROd29aR1VlZWVNZDNBdEJaQnhIUVhG?=
- =?utf-8?B?Y0R4RlZhdGhYU09lYVpwdkx5elZ1UGgvbXl6Nk51Sk16alBiTGpWOVdZeWFP?=
- =?utf-8?B?aGVIUkV6UFBxbHA2eko4UVVQaFdPK1pRYjZpQk5DeFIrbnpxMzV3eW1PMElp?=
- =?utf-8?B?WnpjTXhPNHQ3UXB1dVY2VjUzQmdYNzczc0JxTm92TVRVNFFqUXhNUHpUdXJy?=
- =?utf-8?B?VmFKdk1sc2xNUjFRdDRqdnN6NThTYzRxMlZ5OStPZTdJazVSOWJNNFNNYjRD?=
- =?utf-8?B?cEt5WC9WcVVGbmQvRVNkeldzSkFWbUd3ckpiRU5OOUhaOXZXZUd3RlBqMkJ6?=
- =?utf-8?B?TjVCT3k4UEs4WCt4bjRCbzJiZjhWa1hYNkJISm9UTmZSN1o2aFh4V3BxU1Z3?=
- =?utf-8?B?Zkk4NHJ0S0t5RE1mREd0QTh2NVVjRlNVREhla0k2V3VyQWhiZ2lMcGRiZHNU?=
- =?utf-8?B?NnRiMWUranREb1NFejhUUnhTWnpFQmVpUDhOQnNPaUZQTVcvSE5XOE0zcVNG?=
- =?utf-8?B?RWc2QTNtNzl4dURoVUN3ZVB0SXQ4UmxtUU1BMnVaMjVKZGRINGdhMlhjQ0xO?=
- =?utf-8?B?VVBRRmNrR3FBY0phTi96UzRmN3VydTh4S3ppdjV3b3JVazZ6UGk0dHRMRnY3?=
- =?utf-8?B?K1hyT1JWUFRPVjd6NXpHalQrUDJ3VE9pTURNcDVQeXBMT2dEQjFHWDE1bWlC?=
- =?utf-8?B?MUMrNHRNM0F6N2tLaWlWVFdYMWlTZ3dZQk5qOXE0R0JXMmJmQTJNZE9tUU5S?=
- =?utf-8?B?Zk1PT2R5RXRUaVNxQi9ud283MXJMRGxVOXJYdFlURWd3M2QyT2t3SEFZQWE0?=
- =?utf-8?B?dWVpWWtoQVBXRDVoeXFaUWZJN0lhdm1Ba3I5U1djZ3ZRSUxaNklsdHc5cDZw?=
- =?utf-8?B?L1B3c2RmM3R5T1RySkEzeXhyUDZXZFdickNzUGo0dk5XdGgrRzVIUTFPNXg0?=
- =?utf-8?B?SjVvM3BOeW1ReEVVdjhnakhUVUN5UTh6dzdDYUI1ZWc2MHB5NDVSai9KNEpV?=
- =?utf-8?B?dTlJdjVXdU81YStVaUZ2OFF6ejBkTmRyYTVCbXRjYS9iVmtYa3ZRaGNHZ21n?=
- =?utf-8?B?Rk9GYXplWERFSXNycTBUTFRSSVo5M1hKTU1iazczM1JTWlcxZElra0kwODNs?=
- =?utf-8?B?MzlyUEhwRW5jNmZrUzY3QUpzbDY5L1NaUERoMDdxQkRwUnZIM2FERWQ0UTVM?=
- =?utf-8?B?a2pBV1ZWWVR5b2krM2EzWDI3M2RsRFpPY3ZaaHZqNTRuMVF1QU9DQT09?=
-X-Exchange-RoutingPolicyChecked: CSRw3cORYrzkhrcyFcAkzmiaNLrKGphnMY/Djgwnu0hwA6EVidhKaI6pJCb1npG+PFPMS4LGGaUu+BhVUj8yyyjCQCkqVJQ58UbkAlFuB6GmWVNbWCgPfZrA0szY3GD986hjDAALxl311747ajyRbPmmvcved7PJy+2xXiCmvJc8AKhSgDa0hsoSHPc7Yl5MrB0QOhh/AINk5zD13PSNTwiO/ouAJZp7P7bZDDpx3LOEpndeupB9+r1EU3DYsEovqAzu9TYzLrpoeLp3Pq/DZJFh9eDs1ihtj2ciErqS32/dT/i+9xf+1GatjVVlCM6ouC/QruiGFk3Ep+kYWhdGFg==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9ca60a38-75c1-491b-c0f6-08df5affb349
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 23:03:58.3341
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yAG2EjGNIw6RWDiTeV7APi+19B/cZQEdH4saT4mklB0L3MHd7bH4P4MMZIsttcb4rWvtsj7Ifsz8CY1UHLf5ft0HrBDYpYXbAx2yf7gUU0s=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR03MB5310
-X-Proofpoint-ORIG-GUID: PfjANeo9IjSeswNgdzoCUjQtfn_6z7Xf
-X-Authority-Analysis: v=2.4 cv=fak4WEQF c=1 sm=1 tr=0 ts=6b21c760 cx=c_pps
- a=bgRCuGbJS/816vsCyv256w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=ugNRTJOwpmtT476g4l8T:22
- a=1XWaLZrsAAAA:8 a=gAnH3GRIAAAA:8 a=GaqTrCuDQcqQtQRce9gA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MSBTYWx0ZWRfX478VzPd2P++q
- 3s8j6h/1679natPdeodbRJ1dIhtv5DlyXPsHsC5y4JAKdKs6C1U4VdJp4Eb4uzRyHJqr1C4J5dp
- pCRemnVgdFcZrITfv2h4wRjAPiZxhN6xeyr4+6X9zj3BsH7jzD5Ra5gwwFWY4Zv/RCTmwbJs2EK
- dpaIPWpHsOjP+z6O2WtG2oZUX8TLB2jh/q+wdwss9P8HIY3Gd67I0Bpb2kiuPSfi4qQkUm+SseM
- FciB7x3AWMw4nBTQip6CzC/E71DGs5gGQX2rheuob/5Ly8GBgM78phNrrlzUk89K3dJ8Pa3No+d
- mwz9gYk8IxZ07bDX7cQr9lI0qLbCf56SL4E2ZFJH9X/157vMXDUOgWgcrTQToTuRMY9AfaMWkWn
- +UAZlbJjVQNAEFRmrkbka4Yg5McL2X44NtYlFlRQLR5ip1ZbkPITpU011IQkTOZtI2Dti1M8cOZ
- /FjxXQYY0UePovm60zA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MSBTYWx0ZWRfXxLMDzIO1f350
- UoJggYdT0Fpin5GFoO4bVE+8aSe8/ZYU4Ze0+jLCn+ZYrW2UULQJFz2WeLL5tbdWEm1jkkzFkvC
- S2+rUgIokTQbccXq9bM/lS4z2oCdnvL0l3TLsn39cXo9CQKCUt7T
-X-Proofpoint-GUID: PfjANeo9IjSeswNgdzoCUjQtfn_6z7Xf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- adultscore=0 bulkscore=0 priorityscore=1501 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150091
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwW7DIAwG4FepOM8dNllGdtp7TDsAcRq2hlTAo
+ k5V3r3QHlrtUE3i8mP7038SiaPnJN42JxF58cnPoYTmaSPcaMKOwfclC5LUoiSE9GMnn8Htv+F
+ gIocMxs4xw4JgO1JknFZ9j6IAh8iDP17wj89rLtdf7HIV64Y1icFGE9xYvwr6XOHAx1zHo095j
+ r+XcgtW5l89ykOgTrWoURMN7n03Gb/funkStcdCN4pQPqQIJLwMxFq22HQN/qXUPaUeUqpQrnT
+ XHb4aJ/t7al3XM2Ymz2OLAQAA
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Patrice Chotard <patrice.chotard@foss.st.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Andrea Merello <andrea.merello@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, Michal Simek <michal.simek@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
+ Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, linux-mediatek@lists.infradead.org, 
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
+ linux-i2c@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, 
+ Doug Anderson <dianders@chromium.org>, Max Schwarz <max.schwarz@online.de>, 
+ linux-rockchip@lists.infradead.org, Paul Cercueil <paul@crapouillou.net>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-mips@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_150407_901488_2E5EABE0 
-X-CRM114-Status: GOOD (  11.88  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261215_171226_165967_8E686A2F 
+X-CRM114-Status: GOOD (  20.80  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -198,30 +134,151 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgMDI6NDA6NTFQTSAtMDgwMCwgSWFuIFJvZ2VycyB3cm90
-ZToKPiBzbmRfc29jX2JpbmRfY2FyZCgpIHBhc3NlcyBjYXJkLT5vd25lciB0byBzbmRfY2FyZF9u
-ZXcoKSwgd2hpY2gKPiB0cmlnZ2VycyBXQVJOX09OKElTX01PRFVMRShDT05GSUdfU05EKSAmJiAh
-bW9kdWxlKSBhbmQgc3RvcmVzIE5VTEwgaW4KPiBjYXJkLT5tb2R1bGUuIFN1YnNlcXVlbnQgY29u
-dHJvbCBhbmQgUENNIG9wZW4gcGF0aHMgY2FsbAo+IHRyeV9tb2R1bGVfZ2V0KGNhcmQtPm1vZHVs
-ZSksIGZhaWxpbmcgdG8gcGluIHRoZSBtb2R1bGFyIG1hY2hpbmUgZHJpdmVyCj4gd2hpbGUgYXVk
-aW8gZGV2aWNlcyBhcmUgb3Blbi4KPiAKPiBTZXQgLm93bmVyID0gVEhJU19NT0RVTEUgaW4gc25k
-X3NvY19jYXJkX3JrIHRvIG1hdGNoIHRoZSBvdGhlciBSb2NrY2hpcAo+IEFTb0MgbWFjaGluZSBk
-cml2ZXJzLgo+IAo+IEZpeGVzOiBlYWFlMmVhNzM1OTMgKCJBU29DOiByb2NrY2hpcDogQWRkIG1h
-Y2hpbmUgZHJpdmVyIGZvciBSSzMyODggYm9hcmRzIHRoYXQgdXNlIGFuYWxvZy9IRE1JIikKPiBT
-aWduZWQtb2ZmLWJ5OiBJYW4gUm9nZXJzIDxpcm9nZXJzQGdvb2dsZS5jb20+CgpSZXZpZXdlZC1i
-eTogQWx2aW4gxaBpcHJhZ2EgPGFsdmluLnNpcHJhZ2FAYW5hbG9nLmNvbT4KCkkgaGFkIGEgYnJp
-ZWYgbG9vayBhbmQgaXQgc2VlbXMgdGhhdCB0aGlzIHdhcyBpbiBmYWN0IHRoZSBvbmx5IGNhcmQg
-dGhhdApkaWRuJ3Qgc2V0IGl0cyBvd25lci4gSW1wcmVzc2l2ZSEKCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlz
-dApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRl
-YWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
+When a driver vetoes clk_set_parent(), the mux keeps its old parent,
+but drivers that prepared for the switch never get an abort. A timer
+can keep a divider chosen for a rate increase that did not happen.
+On a veto, clk_set_parent() now notifies those drivers and returns
+-EBUSY without asking the provider to switch parents.
+
+The clock core still stops PRE at the first veto. It sends ABORT only
+to the clocks PRE reached, using the same old and proposed rates. On
+the vetoing clock, ABORT restarts at the head of the notifier chain,
+so a callback can receive ABORT without having received PRE. Only
+PRE can be vetoed. A new SRCU helper lets POST and ABORT reach the
+rest of the chain even if one callback returns an error.
+
+A notifier can also trigger a nested change with the same rates. A new
+helper lets drivers match a completion to the PRE that changed their
+hardware. Cadence and Rockchip I2C can then avoid rewriting registers
+if they never changed the dividers. OMAP SSI resumes only the ports it
+quiesced and keeps the TX divisors for the unchanged rate. Tegra20
+EMC restores timings only if it programmed its shadow registers.
+Ingenic DRM unlocks its pixel clock mutex only for the change that
+acquired it.
+
+The same bookkeeping lets clk_set_rate() unwind preparations when a
+clock keeps its old rate or runtime resume skips part of the tree.
+Keep notifier chains on each clock so that dispatch visits only the
+handles monitoring that clock.
+
+Given the dependencies on the new clock notifier helpers, I suggest
+taking the series through the clk tree with acks from the respective
+subsystem maintainers.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v4:
+- Serialize Cadence I2C divider updates with clock gating and resume.
+  Reject nested changes while a prepared increase is outstanding, even
+  if the controller has suspended. Use the resulting rate on POST.
+- Pair the Ingenic DRM pixel clock mutex with the change that took it.
+- Allocate the first change record alongside the notifier chain under
+  the prepare lock.
+- Rebase on clk-next.
+- Link to v3: https://patch.msgid.link/20261213-submit-clk-parent-abort-v1-v3-0-c1028917ac0d@gmail.com
+
+Changes in v3:
+- Keep clk_set_parent()'s existing stop at the first veto. Record the
+  clocks reached by PRE and replay their saved rate pairs on ABORT,
+  including across nested parent changes.
+- Match driver cleanup to the change that prepared the hardware. Let
+  peer callbacks unwind if a Tegra power-domain update fails.
+- Keep the Tegra30 EMC usable when either timing check rejects a rate.
+  Restore Cadence and Rockchip I2C dividers only after a prepared
+  clock increase.
+- Pair Tegra20 EMC timing updates with successful preparations.
+- Let POST and ABORT reach all subscribers despite callback errors.
+- Abort outstanding preparations if clk_set_rate() skips POST. Keep
+  notifier chains on the clock they monitor.
+- Clarify how a veto affects later notifiers on the same clock and which
+  rates are reported on success.
+- Use KUnit-managed lifetimes throughout the mux notifier fixture and
+  cover child POST suppression, a temporary divider, nested changes,
+  multiple handles, completion errors and a retry after an unchanged
+  rate.
+- Rebase on clk-next.
+- Link to v2: https://patch.msgid.link/20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com
+
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
+
+---
+James Hilliard (20):
+      clk: tegra: do not stop clock change completion notifications
+      memory: tegra: Leave the Tegra30 EMC state unchanged on clock abort
+      clk: let notifiers match completion to their preparation
+      soc/tegra: pmc: unlock only for a prepared PCLK change
+      clocksource/drivers/arm_global_timer: Restore only a prepared prescaler
+      clocksource/drivers/cadence-ttc: Pair prescaler writes with their clock change
+      serial: xilinx_uartps: Do not reset FIFOs after an unprepared clock change
+      clk: tegra: Restore the power domain only after a prepared increase
+      HSI: omap-ssi: Resume only ports quiesced for a clock change
+      clk: mediatek: Restore the bypassed mux parent only for its clock change
+      i2c: cadence: Restore dividers only for a prepared clock increase
+      memory: tegra: Restore Tegra20 EMC timings only after preparation
+      i2c: rk3x: Restore dividers only for a prepared clock increase
+      drm/ingenic: Unlock the pixel clock mutex only after preparation
+      notifier: Add an SRCU call for events that cannot be vetoed
+      clk: Deliver completion notifications even after a callback error
+      clk: send abort notifications when a parent change is vetoed
+      clk: Finish pending notifications when a rate change skips POST
+      clk: Keep notifier chains on the clock they monitor
+      clk: tests: Check notifier rollback on parent and rate changes
+
+ drivers/clk/clk.c                         | 308 ++++++++++++-----
+ drivers/clk/clk_test.c                    | 539 ++++++++++++++++++++++++++----
+ drivers/clk/mediatek/clk-mux.c            |  23 +-
+ drivers/clk/mediatek/clk-mux.h            |   2 +
+ drivers/clk/tegra/clk-device.c            |  28 +-
+ drivers/clocksource/arm_global_timer.c    |  12 +-
+ drivers/clocksource/timer-cadence-ttc.c   |  36 +-
+ drivers/gpu/drm/ingenic/ingenic-drm-drv.c |  12 +-
+ drivers/hsi/controllers/omap_ssi.h        |   3 +
+ drivers/hsi/controllers/omap_ssi_core.c   |  32 +-
+ drivers/i2c/busses/i2c-cadence.c          | 101 ++++--
+ drivers/i2c/busses/i2c-rk3x.c             |  17 +-
+ drivers/memory/tegra/tegra20-emc.c        |  21 +-
+ drivers/memory/tegra/tegra30-emc.c        |  20 +-
+ drivers/soc/tegra/pmc.c                   |  14 +-
+ drivers/tty/serial/xilinx_uartps.c        |  16 +
+ include/linux/clk.h                       |  81 ++++-
+ include/linux/notifier.h                  |   2 +
+ kernel/notifier.c                         |  38 ++-
+ 19 files changed, 1035 insertions(+), 270 deletions(-)
+---
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
