@@ -2,66 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F232606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 02:07:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625DC606A680
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 02:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xl4fqoX/;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YDuQAbKI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnjcetyO;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LwBTxut2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Cc:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:MIME-Version:
-	Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zgr5L2XZoSRMw72oTdIpc9RrhjLaFHjI2+DktCTDxVg=; b=Xl4fqoX/2ONuIlIJ5aZw+69MGF
-	o/JwngionKIm0B/0EgnY2WALFxyVyULYE38Bw7eYBH1f9SBOQ1MbnMKcu7K1f1TXJDGkvaLCpdGKW
-	WGZ34S3YVkt4g9lEFBx9wIcq6c3LjnW+lmQV2oCKPdicC4KjTzE7e+Mxrm5PAqav+sgRGTcEFZSCq
-	mKtEUR3l+mqG5RAmEi75bbosXL2XYXeddJynkSEnEzFqK1lFa23MvYVgkV7CIEjDer3W8ybtXiZez
-	K4BQEPAkxnDzhXkqyaCQJRnqjAKqbZTX5H52Mupn4QXKZZcDUFjmMu9pkdmFKVblKaCrcuFZx79ZD
-	No4tj7RQ==;
+	bh=Sxw7hi1PchRcrcIJjxubW1iyfZ0yKuy/V62UZ2ByOt4=; b=nnjcetyOlWeodhZKXzBigUwaKl
+	yaTq3w+iWcYR5XxS1IC3/vbSIbYHuZi8AmvZw6ssDemSwfFloZA7pcvznuKvq6vhc/OcSdOGSRZf9
+	hVD25kASytSqTqsnCHC6uIs6HZ+nHzw+euti3SDtvxCitzflSyAXJymkoyHKffLEXFbYgVeAEY1Ni
+	GhdocTjJ020Gg3a3hxAiazbz/KvSt4j1H14zako/JKP4sIktp1LQqx6yh3U+jZmpcmMKCQRdhyG6l
+	RhrWTVip9bYD+JclS4RpgJS7ZdauH01O7IMNQZMATr9GOlFlzbjxidzStoTg+4aCCWYqsnnFssn8C
+	v/FGiS3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeQK-0000000C51K-3iBV;
-	Wed, 16 Dec 2026 02:07:20 +0000
-Received: from mail-m128188.netease.com ([103.209.128.188])
+	id 1xdexM-0000000C7hW-0ycn;
+	Wed, 16 Dec 2026 02:41:28 +0000
+Received: from mail-m60116.netease.com ([210.79.60.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdeQG-0000000C4yz-330a;
-	Wed, 16 Dec 2026 02:07:19 +0000
-Received: from [172.16.12.74] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71138bd93;
-	Wed, 16 Dec 2026 10:07:12 +0800 (GMT+08:00)
-Message-ID: <bb0ff50b-f06e-4143-a072-62819cc2bc72@rock-chips.com>
-Date: Wed, 16 Dec 2026 10:07:11 +0800
+	id 1xdexF-0000000C7h2-2qzV;
+	Wed, 16 Dec 2026 02:41:26 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7114fa78a;
+	Wed, 16 Dec 2026 10:41:17 +0800 (GMT+08:00)
+Message-ID: <0be329f8-b7a3-4f67-ae94-af3343e85763@rock-chips.com>
+Date: Wed, 16 Dec 2026 10:41:15 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
- <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
- <20261215-tycoon-object-35a3ee149be4@spud>
+Subject: Re: [PATCH 04/15] accel: rocket: Reset the NPU before detaching
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-5-midgy971@gmail.com>
 Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261215-tycoon-object-35a3ee149be4@spud>
-X-HM-Tid: 0aa27c9a88b703a8kunm5f812758479a18
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-5-midgy971@gmail.com>
+X-HM-Tid: 0aa27cb9bef303a7kunm50190d8f8ccaf2
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQx1CHlZKSU4dSEpKQ0
-	9KGEhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUJCSU5KVUpLS1VKQktCWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHhkaVh1LSkhDSkNKTh1LSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=YDuQAbKIpDxqurKTtc2uX9Y5+z6lfvBNXnEwHPIgc+4YB0qZTVlU/JWmjvkcQOa8mihYCVmmlgLuRWKhxUCF1BKjbNQIlZt4dIVvluc0pfell7DYrDBmJY+lVXgsf6zDfwEm/p3a7adjPAUzBo5DZL2Y8pMAJAN/yz6hsAJMv04=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=c2byCLn/9vZ6Zt6FGyZe59EPI3jrLPR5/XM4ZI1WQyk=;
+	b=LwBTxut20yKKNKw1NWNn6pZjGuRJFk5zU1tDRgvVRNqNoibMjXZjPbAGR/LZ44SDR85odirbuYLiylbGpjH5JNu/6AJ/xtgHOv27QxMh0wpo+bD0hjhO9PeTbCTcCPLRTe8YBjDZQqPpCtsAPoJyEpd4Wdb7Bp+NfDwZb931pJs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=NXw8k0J2ewgWfWVWLsAX8cxHfgf5L/j2TAQr/JOo1N4=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_180717_013084_E593A86A 
-X-CRM114-Status: GOOD (  27.22  )
+X-CRM114-CacheID: sfid-20261215_184124_313936_C4D512D0 
+X-CRM114-Status: GOOD (  18.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,153 +71,88 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, mfd@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
-
-On 12/16/2026 1:39 AM, Conor Dooley wrote:
-> On Wed, Dec 09, 2026 at 11:37:12AM +0800, Damon Ding wrote:
->>
->> On 12/9/2026 3:42 AM, Conor Dooley wrote:
->>> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
->>>
->>>>>> +
->>>>>> +  interrupts:
->>>>>> +    maxItems: 1
->>>>>> +    description: Used by the individual functions to signal events.
->>>>>> +
->>>>>> +  "#address-cells":
->>>>>> +    const: 0
->>>>>> +
->>>>>> +  "#size-cells":
->>>>>> +    const: 0
->>>>>> +
->>>>>> +  pwm:
->>>>>> +    type: object
->>>>>> +    allOf:
->>>>>> +      - $ref: /schemas/pwm/pwm.yaml#
->>>>>> +    additionalProperties: false
->>>>>> +    description: PWM generation function.
->>>>>> +
->>>>>> +    properties:
->>>>>> +      compatible:
->>>>>> +        const: rockchip,rk3576-pwm-output
->>>>>> +
->>>>>> +      "#pwm-cells":
->>>>>> +        const: 3
->>>>>> +
->>>>>> +    required:
->>>>>> +      - compatible
->>>>>> +      - "#pwm-cells"
->>>>>
->>>>> Why is this not just part of the parent node?
->>>>> There's no conflict of resources, it looks like a convince to probe a
->>>>> driver rather than some actual property of the hardware.
->>>>>
->>>>>> +  capture:
->>>>>> +    type: object
->>>>>> +    additionalProperties: false
->>>>>> +    description: PWM capture function, exposed through the counter framework.
->>>>>> +
->>>>>> +    properties:
->>>>>> +      compatible:
->>>>>> +        const: rockchip,rk3576-pwm-capture
->>>>>> +
->>>>>> +    required:
->>>>>> +      - compatible
->>>>>
->>>>> Same here, no properties at all so this looks like it exists just to
->>>>> probe a driver conveniently.
->>>>>
->>>>> Why can't you drop the child nodes entirely and do your pwm v
->>>>> tach/counter decision based on whether or not there is a #pwm-cells
->>>>> property in the node?
->>>>
->>>> Agreed. Will follow your suggestion in v7.
->>>>
->>>> I think the boards can use /delete-property/ to make that choice, since
->>>> there are only two functions now.
->>>>
->>>> For the future: when we add more functions (say an A/B phase counter or
->>>> IR transmit), would a "rockchip,pwm-mode" property selecting the
->>>> function be acceptable, similar to "atmel,usart-mode" in
->>>> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
->>>> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
->>>> function driver based on the mode?
->>>
->>> It's going to be hard to add this after the fact though, because what is
->>> the default that no property represents? The current binding brings in
->>> two modes - counter and PWM.
->>>
->>> This kind of thing is why we like having bindings complete from their
->>> addition, even if the drivers don't make use of the features.
->>>
->>> A/B phase counter sounds more like a counter mode than a PWM mode. IR
->>> transmit on the other hand does seem like a PWM-ish thing, but how does
->>> it actually work? Seems like something that would require more
->>> properties than just a mode in order to use properly, like a carrier
->>> frequency or similar?
->>
->> Let me list all PWMv4 IP functions, all mutually exclusive. This series
->> only implements the first two:
->>
->> 1. PWM TX: standard PWM output
->> 2. Capture: measure pulse durations on input
->> 3. Frequency meter/Counter: measure input signal frequency or count
->> input edges
->> 4. A/B phase counter: quadrature encoder, motor control
->> 5. IR TX: infrared transmit
->> 6. IR RX: infrared receive
->>
->> #pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
->> subsystem and are mutually exclusive with capture; a generic counter
->> mode would still need extra properties to differentiate them. IR RX
->> works with the standard `linux,rc-map-name`, while IR TX has no matching
->> standard binding.
->>
->> So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
->> select the mode up front would be a better fit.
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
 > 
-> Oh god, I let this get away from me - sorry.
-> 
-> I think doing something about this up front is the right idea, yeah.
-> foo,pwm-mode doesn't seem all that far from having different
-> compatibles, but we much prefer things to be done that way.
-> 
-> Having a mode for pwm itself feels redundant, so maybe you have
-> 
-> foo,pwm-mode:
->    type: string
->    enum:
->      - pwm
->      - bla
->      - blah
->      - blagh
->    default: pwm
-> or just made it mutually exclusive with pwm-cells (in which case my OCD
-> objects cos foo,pwm-mode then can't do the thing it is named after!)
-> 
+>  the IOMMU on timeout
 
-Thanks for the feedback. I think the design of the new v9 series [0]
-ended up aligning well with your suggestion: a single node per channel
-with "rockchip,pwm-mode" selecting the function, defaulting to pwm. I'd
-really appreciate any further comments.
+Hmmm. Broken subject...
 
-Best regards,
-Damon
+> 
+> On a job timeout the NPU AXI master can be left wedged with
+> outstanding transactions. rocket_reset() detached the IOMMU group
+> before resetting the hardware, so iommu_detach_group() ->
+> __iommu_group_set_core_domain() asked the rk_iommu to stall and wait
+> for the in-flight transactions to drain. They never did, the stall
+> request timed out (-ETIMEDOUT) and the IOMMU core WARNed:
+> 
+>   WARNING: drivers/iommu/iommu.c:157 __iommu_group_set_core_domain
+>     iommu_detach_group
+>     rocket_reset
+>     rocket_job_timedout
+> 
+> Assert the core reset first: it quiesces the AXI master so the
+> following IOMMU detach completes cleanly. Move the detach after
+> rocket_core_reset() and out of the job_lock (it does not touch
+> in_flight_job).
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/accel/rocket/rocket_job.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+> index 454d465a3..10ed89725 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -424,14 +424,20 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+>  	scoped_guard(mutex, &core->job_lock) {
+>  		put_job_ref = core->in_flight_job;
+>  
+> -		iommu_detach_group(NULL, core->iommu_group);
+> -
+>  		core->in_flight_job = NULL;
+>  	}
+>  
+> -	/* Proceed with reset now. */
+> +	/*
+> +	 * Reset the NPU hardware before detaching the IOMMU. A timed-out job
+> +	 * leaves the NPU AXI master wedged; detaching the IOMMU then issues a
+> +	 * stall request that never drains and times out (warning in the IOMMU
+> +	 * core). Asserting the core reset first quiesces the master so the
+> +	 * detach completes cleanly.
+> +	 */
+>  	rocket_core_reset(core);
+>  
+> +	iommu_detach_group(NULL, core->iommu_group);
+> +
 
-[0] 
-https://lore.kernel.org/all/20261215121235.3176738-2-damon.ding@rock-chips.com/
+This is correct, because the IOMMU may still be active, and it should
+not be detached in this case. I think you could further shorten the 
+comment here.
 
+And if you do that, feel free to add:
+
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+
+>  	if (put_job_ref)
+>  		pm_runtime_put_autosuspend(core->dev);
+>  
+
+-- 
+Best, 
+Chaoyi
 
 _______________________________________________
 Linux-rockchip mailing list
