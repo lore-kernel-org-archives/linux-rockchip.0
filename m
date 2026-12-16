@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77787606A31F
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 09:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995B9606A320
+	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 09:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hochWTM2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDyy3G9I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u0bxbGww;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I/KAXpO5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4BuV+RJvspBwxBDtzWQZBxal0e1Mom4f+cSshLdTlK4=; b=hochWTM2Cs3ccZ8xt2UJY91BiT
-	GnkomTWsAdpwX0GsPLlewuWqjGX27RFCUTpci2egQ9APcCtQnKz3s56KtFVyFJPSAg4fUApTYIM72
-	3e2hJYM7wDJwTT2BobJvF5ylkRs/V4Twra5l1jwGe+Nxb1l9/+EGT8ZsD+2V7I3CzVO+KIdMvplFu
-	ObOADeMIlXAflqh1UGinrpHnfMKAB6yq5c8UEeiRRPuR9ZMSQKSJW3xrHTgHWDVsqfg9S3jxIqShD
-	IvAHqw3Ja1jk2nueEtzVIoZGIN9jYJrhNUU1uSiQ0K2ZX19rNPuwU/DkQdyXXbucKjLnQq+YHbbh8
-	8w8SwRoQ==;
+	bh=M9Zu0IZL8HeS3rdIqENOPBOeWpVtLkh2lZU1OHOIUxY=; b=u0bxbGwwxmGU1FAIv3zew597WQ
+	0b0zx8TyILgLvGZLcVBbDXZDX06M1/HHZ8z1KdckNW9rzn/1WM0oP5ZmJRYNYFix1Q0bX5JyzdwqM
+	vdQplcn8kRA+QVH3ri05aTqG1DIetZr8fcdIFStHb5iaLToy0rEndtSSqrzgzAGqPyG23r2E8HQde
+	3KozyjfOhtf75gE9P2IvvnalwxjwUZd1f/Xsn2h+f3ngGjb6OMl6qrZk/gqDeWcVCFNXxyEomyK7x
+	8SARpIIxIRhkgK8W70Jj7NBBexVUqlAOIt4eeMuk7PaO6zTYffnhGTgsaVR23bQluPZixBSwsBApi
+	TbXNPcXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdliJ-0000000DDzp-0Yzn;
-	Wed, 16 Dec 2026 09:54:23 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xdlig-0000000DES8-1BMI;
+	Wed, 16 Dec 2026 09:54:46 +0000
+Received: from mail-wm1-f46.google.com ([209.85.128.46])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlhm-0000000DDPm-2Ngr
+	id 1xdlhp-0000000DDTb-2QcP
 	for linux-rockchip@lists.infradead.org;
-	Wed, 16 Dec 2026 09:53:56 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15188025e9.2
-        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 01:53:49 -0800 (PST)
+	Wed, 16 Dec 2026 09:53:58 +0000
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso15457845e9.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 01:53:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414829; x=1798019629; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797414832; x=1798019632; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l0/GlautAUJy3X/w4IBOr65+T+UWWq8jxtVwb3BemFc=;
-        b=tDyy3G9IaUhLi+BGWaa68jbInooUEr/pJPVa8oan6YQoSBO45BSoEhouW4Twv8VXQR
-         XuZVZu5ih6oDk8kcPJv41YfkUZIuyyhj5ChCgTUqHzZWK/MWQPC/bWpqQZ1wJPRqgywA
-         ndkCt4r4V9KSHZvH/pvzSM+S5ui/jvThZm81gNJoFkDIUnRjwZmJT3qxs3Cs2KTGaWSP
-         6ur175xQuvmeLvRAL1IqWOXj+D93+9M8G0NKVdl0WDxkxillABxwcYHJQt8i6OkxT2bK
-         shOegbttjGJfQsalyj8kGmSsZjSX13IMiOIiDlQSw61vfsbMcw/j8OtyFWM7nk51uGF+
-         Jr2A==
+        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
+        b=I/KAXpO51IRao0ocfYvH/9vVxLzHmyDhiaAR6sBWjkfydLiajkWdcxql80EtzFpihQ
+         w2FRe+iyFKHWroKT/fxCs2oGwauMdLwZMrTJBDaNu04tQVfl6VoAviRAA2We3xi5L7PV
+         3q0rzWAucOOpO2ZYKcD+kAvfUIKUfyq18aJVmQgOMZS/n+4lvW6uTKYUFVoU6PdYdJ8n
+         /B5omQCSIXaLoywlSZFmt/LNWCkLknQbXrcpxqDbg5EjMFi9nRu+bAyP0sEuZo6exwng
+         RCI8sfTXqTg8n4sZ/+4uNolqnMnfT2s0OU+vtfnS5ou5hjAWSTGVjFC+vmwd9F47SQzX
+         O4qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414829; x=1798019629;
+        d=1e100.net; s=20260707; t=1797414832; x=1798019632;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=l0/GlautAUJy3X/w4IBOr65+T+UWWq8jxtVwb3BemFc=;
-        b=Nsm7nCfvGmlr59llq/R0Up31GDI2K3bpyKYcCgJ00r6id3Dez24MPBrTRiA/X+Oha9
-         KrNOnsCom06Bol3wjU0DhlO2ommZ3K2EgoNJjh0r5ob/fIbGrzVza3d+QIqoQG9rE7H1
-         YsC/apLdN+q8+GDOFvZa4spriXrOhvlZq+iNdMLO5ngkrUCC5gtrqFtVRgf5dwmue6f7
-         GNKJy8gpmduKRQXB5gV+OE4W41HwuN/llYRsMsbL6BbGjeJ39z3ObWbO7L2573uDXR+H
-         9cxIIa1dNbn/q9ZBMFxHnZzUUNlPd5Muap3vymkiGd8RJ24qhTlRzHorc9ej5I3Ngbkp
-         924A==
-X-Forwarded-Encrypted: i=1; AL+hErHu8VuV629vLLg91MM4vopZvcAsmj/T8dmiJypfb+nuAVxG+ViSSyZXhWox1HNZSD1vri87vatJmfZ27S1guw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHfpHYy8PQHR29vuu20VLUy/liMoXgEpED7J2/iIgxTHY5kLfeY
-	QWGL/5pdD5atyoSk+W/eB9OP3A624jWFFGA/VPWvBqF5k3UNU6f8pplE
-X-Gm-Gg: AZFdTZdr68F7G+FJjaV+FKw9fobyvmKIGzwDQ3hECLwMV8xwEgdmELsudRwEeJFz3Yn
-	AuR3RNsT5lPmUMuc5c/TX4FYvUut4rmEINmNX4GvvYMX20sSdcMWqgsWJMSCIO/TPAw8OLJs1/7
-	tLbSEKSJ/VBiXmVZ1FAcAQ3RAnNrOznuSUQkojYI0ptHBnQA7tg0oqAZVSR3Zp8ceR0v0AVlZ2I
-	jeNrgnnMxjidVCVLs+yY6sSNp2SxnNXI8fpDmlJ5YUz/XyI0tlHkdPK2PPLDs9DdnvYuIFFWY5T
-	HJNfnVb2L30JJQI/+YCWF9sl5rHoNSpahfW3lALINYB9ZdJ0KG76x2yvkxktPqQ9qQJ6FJIFcto
-	MVwf5eV2OJaflEeA0Faw6WQrjCJmCr2DaoA422hvi11IJGoJvC9YSgGA0qrh16YXw8gOGx6DFef
-	jgYhTy2BiLn1ZDbYtDVY06CZQcAJrW3BfsZBnsHnIiIKL8nOgo62xb1hJF5sKyPt5eIMAPGyZgR
-	yCi+YcUhP4yNuOxHmxBaygTD1FoWM16su8i5ERXd6jfoyU0d/qahHv80nDUfXot6mPm9oAXzkWE
-	LkzMxEaAxHGN3pVpdfsgAd5/3A7Bc1+sc0cZkiCspcaKYfEIfZLDCKCuHN6Vu0+Pd0+UDMtOGhs
-	fXy676TRCqIVj081MpN1h3A==
-X-Received: by 2002:a05:600d:8401:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bd936cfba0mr26651075e9.34.1797414828630;
-        Wed, 16 Dec 2026 01:53:48 -0800 (PST)
+        bh=udRpzQlhpLNUJDq16NBl2IIiMBJznePpWHmLomm9V8Q=;
+        b=JY4AMUGTEBdaaLN4xNWXKaH0fmkOOg70bXP+hsn2KipV7l4CeQPuwTjdlMlryiN3L5
+         ycgtiDXvCZZNxXgzeI3em8gXxbSfAVHJtJH2udx2Vdw755RNBtd5NUsOHwYPbKCo3P00
+         s1GBWSt8P6rhNqGwyiVuOUuOoSD3ekBh71/7qmwYcnJTAtOvDOfKnx6Ntbg2nCd51jtJ
+         Z8kmHs248mgTs3uXlXlCMgVSo3ueyXoOcNaHABWtfTmJTIHGz33abjZbZ5gAz6NIU1xx
+         73Uig6Kp93m4FqqVOFHfFE3ZuXl8fPBm0+Zh3ZCuXXExqlpC93hEkGleLrnXS3dpraEK
+         gHZw==
+X-Forwarded-Encrypted: i=1; AL+hErEbNxAlV3evvf74YYsoqpSdenfQt2CzJQ4vEMipiCk19kRIGZbfyNaXT3tMDq2bICUycbtQHlat59sKXjcYGA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGKNecQb+wnoK2vigBW/t2GDqmPqNuKOezbDv+o4dDAb3oEzgdk
+	76kFP5NFX17el9vyS+YPxZ5AKiZrC90UMxF+KlCos1EglpUAAFljsM6H
+X-Gm-Gg: AZFdTZeXtOJvNBEhNwCtb5DQAcj71Iae8pX+Jh8JwNHQqbeSoKwVxmebjoJL2EntQ8a
+	2Y2c13By3le7PuBaQ9UUk4M5R6m0W2LbKYBZbyrd41iGJRE3QFmZt2rWYkvT9eJS+3uh4jZZKeO
+	LZiI9/WBpqWM9EPYn065zPVxKX/XLzonW8o+pZGgfEh9/xs6ydQ/7hD8jyFvxF//9/4DA/ZMeib
+	/D8M+sPbe9mThItKLx+bhiU5Em3dn/gHljQgftIV0y6fz9OW5OvxC4KuhYx/InaWWA8FyXP/zyG
+	UsDcuTHvPricJ/a4vec+jjnIvSCplvvPK7r7T+yZULmea8hbH7/Kc7aiqhc/GmP/QhVws7OakcB
+	XEOtK2kLkMIpCD0eUMfbEtqC3DXh6Mi2C59piy+sB0hmWM17qT+4/gfVxI0BWZ2gvOYHL8CHOM2
+	a8wrSbE/LPcwTqs9dQzGqU8V+g8pyFMZY0vGmyT0T3/5q0XfVtH5DGOhP0nDsobmceFi4JQZh2e
+	8rEYFKGnHo3+x8Z3vd6xhs0dO8+92I6CcNcHVweAhK8Io+0vsPgRPXgHfBxjXP8StBkUU/o3qwC
+	VIqkYmJVJw8YLZVnGfiyJ7UgLQclh7RzxmTiMAtBPlqRVeZ0lJoKqXK9k0vI7Dr53KwdTHAdytI
+	Y3WZ1Fg8Ui6kT2pCt+kwl
+X-Received: by 2002:a05:600c:83c9:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd936c9588mr32112925e9.29.1797414831492;
+        Wed, 16 Dec 2026 01:53:51 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:53:48 -0800 (PST)
+        Wed, 16 Dec 2026 01:53:51 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -90,16 +90,16 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Simon Xue <xxm@rock-chips.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 07/13] accel: rocket: Add RK3568 SoC support
-Date: Wed, 16 Dec 2026 10:53:37 +0100
-Message-Id: <20261216095343.2504526-8-midgy971@gmail.com>
+Subject: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+Date: Wed, 16 Dec 2026 10:53:41 +0100
+Message-Id: <20261216095343.2504526-12-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_015350_840942_83A02F8F 
-X-CRM114-Status: GOOD (  13.28  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261216_015356_090871_34DC7C4A 
+X-CRM114-Status: GOOD (  15.23  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,51 +120,77 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3568 has a single core of the same NVDLA-derived NPU IP as the
-RK3588, with a 32-bit AXI master.  Add rk3568_soc_data and its
-compatible.
+On RK3568 the NPU AXI master is 32-bit: physical addresses above 4 GiB
+are truncated when the NPU fetches a buffer through the IOMMU, which
+surfaces as DMA read errors and a wedged CNA on boards with more than
+4 GiB of RAM. Constrain the shmem page allocation to low memory when
+the SoC's dma_bits is 32.
 
-Unlike the RK3588, the RK3568 NPU's compute clock is a PVTPLL managed by
-TF-A via SCMI; leave its rate to the device tree (assigned-clocks) and
-later to devfreq with an OPP table, as on the other SoCs, instead of
-changing it at probe time.  The NPU works correctly at the 200 MHz
-assigned in the device tree, with the power domain doing the power-up
-and NoC de-idle, so no driver-side clock kick is needed.
+Read dma_bits from the soc_data cached in the DRM device rather than
+through the devm-allocated cores array: the latter is freed on unbind,
+and create_bo can still run on an open fd at that point (the driver
+uses drm_dev_unregister(), not drm_dev_unplug()), which would be a
+use-after-free.
 
-Powering on and de-idling the NPU NoC are left to the power domain
-(genpd), which performs them when the IOMMU supplier is resumed, so the
-driver does not poke the PMU directly.
+GFP_DMA32 requires CONFIG_ZONE_DMA32; without it the page allocator
+BUG_ONs, so fall back to GFP_DMA when only ZONE_DMA exists, and fail
+the ioctl with -ENOMEM when the kernel has no low-memory zone at all.
 
-Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_drv.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/accel/rocket/rocket_gem.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index c2de13f6f..ac38dcde7 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -253,12 +253,18 @@ static void rocket_remove(struct platform_device *pdev)
- 	}
- }
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index 7ce991771..09361f17d 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -6,7 +6,9 @@
+ #include <drm/drm_timeout.h>
+ #include <drm/rocket_accel.h>
+ #include <linux/dma-mapping.h>
++#include <linux/fs.h>
+ #include <linux/iommu.h>
++#include <linux/pagemap.h>
  
-+static const struct rocket_soc_data rk3568_soc_data = {
-+	.num_cores = 1,
-+	.dma_bits = 32,
-+};
+ #include "rocket_drv.h"
+ #include "rocket_gem.h"
+@@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	if (IS_ERR(shmem_obj))
+ 		return PTR_ERR(shmem_obj);
+ 
++	/*
++	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <= 32), the
++	 * physical pages backing a GEM buffer must stay below 4 GiB:
++	 * the NPU fetches them through the IOMMU and truncates addresses
++	 * above 4 GiB.  Constrain the shmem allocation before the pages
++	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
++	 * soc_data cached in the DRM device (refcounted, alive while any
++	 * fd is open) rather than the devm-allocated cores array, which is
++	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
++	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
++	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
++	 * low-memory zone at all.
++	 */
++	if (to_rocket_device(dev)->soc_data->dma_bits <= 32) {
++		struct address_space *mapping = shmem_obj->base.filp->f_mapping;
++		gfp_t mask = mapping_gfp_mask(mapping);
 +
- static const struct rocket_soc_data rk3588_soc_data = {
- 	.num_cores = 3,
- 	.dma_bits = 40,
- };
++		if (IS_ENABLED(CONFIG_ZONE_DMA32))
++			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA32;
++		else if (IS_ENABLED(CONFIG_ZONE_DMA))
++			mask = (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA;
++		else {
++			drm_gem_shmem_object_free(&shmem_obj->base);
++			return -ENOMEM;
++		}
++
++		mapping_set_gfp_mask(mapping, mask);
++	}
++
+ 	gem_obj = &shmem_obj->base;
+ 	rkt_obj = to_rocket_bo(gem_obj);
  
- static const struct of_device_id dt_match[] = {
-+	{ .compatible = "rockchip,rk3568-rknn-core", .data = &rk3568_soc_data },
- 	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
- 	{}
- };
 -- 
 2.39.5
 
