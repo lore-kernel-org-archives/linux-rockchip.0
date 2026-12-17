@@ -2,104 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33456606A321
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 04:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBB3606A320
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 04:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qh83PChM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OcAVZcrf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0fxLQgEo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=VTr6Tg1G;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=iqqWwN40
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-ID:Subject:Cc
+	:To:From:In-Reply-To:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R9KpHutX54BvbiW17kbjqBqWycz/XAKsYOqNFLIQEcE=; b=Qh83PChMtTOks2EL4t1h+STc5M
-	VrdH73t13eSN8kO5aiTbVq9fGdINuof3oqy1sytjc5MPSZH7RjyjQGG3lBdQ7AZY1qppmI6KtEQe+
-	EiA3gDQP+J1FYcFZIsKMHYBe91JT3tGMRfMaovJ2+avAvqS1g62JLROaV1Mp234tM4vNKGUP+Jopa
-	QI0XZAqgurK2ne+HD602sDGklI+6IMPVEt5veANgiVcidjE5Z6n8OjQ6ppSFHt7ggBULLo/cN4KlS
-	Ay23lNJHfNHp0IqqjZsjMX/GKR1PKu7Z1tKeWohflvOFn2oF9sv8tO+eQUMMGNFc9bfQzZRS4xM6y
-	Fk8LrbPw==;
+	bh=rYLGJRsL91FLN6Wf54Wzn3H6zrqOJw4OVymhFhrq2fc=; b=0fxLQgEoCK9BCaj7XtUYHSKBnk
+	pWpcb+qx5tAw5m4oE8izzKBYXINumyJctX0kQD9t+Ax3sY/N+YX0Br4mpFDPEVytGtsDZuFFxjpni
+	AeYAlkP0/fTqzcyNDadCfKSM32U47XsZRNdQpem+P1WGkPWb/k7H/8q0vPwTmVd9+z5LBYJin+YhX
+	BoRSq04DAC7nnkqx1qicmyzuXhmjOQiXS5gd7+WnJ36H0xqxXyJ0cWhr2ojBGa3bCCUEBHLxMNlOs
+	L2yG0TfiIvSkBrXsJ79P1bojIvjq/L2aWgTDga80PYSSHG4XGAWJH9TRIt5e/9+9sIaIrQIul2O2O
+	i6fk5t7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2tU-0000000FfFo-3Ofm;
-	Thu, 17 Dec 2026 04:15:04 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xe3WK-0000000FhXe-19GO;
+	Thu, 17 Dec 2026 04:55:12 +0000
+Received: from a11-136.smtp-out.amazonses.com ([54.240.11.136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2tP-0000000FfB9-2yEK
-	for linux-rockchip@lists.infradead.org;
-	Thu, 17 Dec 2026 04:15:01 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-389abda70cbso403926eec.0
-        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 20:14:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480899; x=1798085699; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=OcAVZcrfBwpSgfV2BUIhMp5gBPlDAxFGtyhl2EekS5Sma1ziS5zlH9cASjBRxwTDf7
-         LLkyt+nA8l327RxD/y9dnbMTwKrnoYZ7lIvXpSJo+UhWYwtN37Dr9bUJWsy7tztE4XVk
-         6uLXOMUI99PMRTNEltW2dvyNJaRMLzbVnaa/oTLhJbdiq8UCYACzXXsKmPZpfbzh9Kfi
-         sWwFNuJAK9GJjhzDJ7I3Ha/ukoUfQoB84a8V9lVRKXYdRBoemxUFkJ9TM2lc/u1AUCGP
-         72pmt1H4r3SsUS3MWMy4qUk6QK6283cd4UQpKEFNdVL6GC6HMz0rb/VKP2Qx03qvMBmt
-         tpPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480899; x=1798085699;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=TecsobVpHXFrrrLYBs5xHPgvsWq8UH/EmtokKOwWm+40a+T+aSFEOP6z9lsajq03wJ
-         Xgp7fKdWuXyHg3j+PCc48ZEyJ3XQEAcvkZfF4VTEoJ/1iKxPpeGYZ6fOGET6kWbyvp5/
-         VrpH7ME9vJfyzbCRCQwbvLjt40N+IPxpCsyy4YEtks8C8hIFezAnLkiSKlfmbUb4p1ve
-         rtMLtmSbUf7lrLtqP/HWe6k+g4SInsA/eXBfLFN94IOgp4uE32RGWj9FAGvpDsheT7gm
-         JUBqHAgPrb7QmgtmbPaKHS+mslEZIopBo/+cQi7NsqZY8Xh/4ia1t55M+db+7xLWbc1h
-         X30A==
-X-Forwarded-Encrypted: i=1; AL+hErFGFMpquhkDGKeYK0SQGgvULTONrZJAW0bPVA5AjhMH4ogp2unJytG+LN/EntTTGobFZx1U08oif0RATtQLoA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEYZB3dRQv4cD5cyDAfNZX4UI9tWhddBFPg6EBwWzU/VcQBQC/j
-	OLjcomYMOoR99P3C9P/NS1/DRsRwA7Hh7iVTbtjreW3GT1q9h8qgWVPR
-X-Gm-Gg: AZFdTZcL+MZy0cmzbWTOGM8AqS75H0jC0h7RTbJaHTzJDYQ/neII3Tsbs5JRRKYWfu8
-	8ZsflnE+gkfGyFbnlh8YJ1hTDQGLOK/HaVBYaTeHpQ8GZnxp5ifLqzCkV+6yvUnWTdpRGnw6HWu
-	Jayx7Q1ymAPlXoXVZPgp8aq04iOzb6vGRPRhnOANezxYfhy2XKc/0Y9PDeZUdSlnhMzswsKWfm+
-	XpitnCljdWv1qq6bFoz14XFhgWxljhSR6b+W1HJruYLkW6QvPRiSswWMDzIqKyRm2isEr6YARMF
-	lEINXYtKGhiVG+5FFugeHb0W+0IgyZxvIeU+2AmhJNMUPELfXl6zOWOrz4UJbWDC+cf8L1E4tLZ
-	gVd5axUoPuDgm5mdf0BG86cmMFBy4bRo39A7tRLge0RWrPH3zJmhyzDmc6oe5NlE/TYhmcetM4u
-	BAt8ao9oFhtp4UPRJ+5IAg5Z624C4D5deSkKYzZRe5br4bB2/qbIS5ooAdTIM2yYWrs8dVPgP9t
-	J5yNTihplnCR4DhbjgrQTXsUmzWBKISa9ZozBB6bHEcsRCvhzBNvXkGnEqJy9qvFJQNpxdiGbEg
-	mTReUPXsZs02gzD11ByN+fMLNHddp5v3bcXz9CNXQ2Tzn3DpvY+8XtXjut0LYBErBFLNtBbYSxB
-	BBA74HU9HEbZMzw==
-X-Received: by 2002:a05:7300:2306:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a725a51bamr545473eec.6.1797480898848;
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-From: Yaozhong Li <yaozhonguwl@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Chris Zhong <zyw@rock-chips.com>,
-	Zhang Qing <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-Date: Thu, 17 Dec 2026 12:14:26 +0800
-Message-ID: <20261217041427.926-4-yaozhonguwl@gmail.com>
-In-Reply-To: <20261217041427.926-1-yaozhonguwl@gmail.com>
-References: <20261217041427.926-1-yaozhonguwl@gmail.com>
+	id 1xe3WG-0000000FhWz-2uCL;
+	Thu, 17 Dec 2026 04:55:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797483306;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=6eMSGpEqWBSlwUYJRIMvYNEGeAr5o1FCwPHx+t18mzU=;
+	b=VTr6Tg1GnKWTw4VEQudljwAvPDnvBDPk+6twzjdn49cQjuKVl+4GHwuGrMFs4RZP
+	g65lCM8ui7xxdMyVdrCb3KG+POQeY3wfKUZh/R7IinujWZ+TBT5h68N5ifA6wax/dXm
+	casF/TGvgTWG3ftyLIskLXor3IOkFuk1iNSj+crg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797483306;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=6eMSGpEqWBSlwUYJRIMvYNEGeAr5o1FCwPHx+t18mzU=;
+	b=iqqWwN40he5QdJZtZYiumaT9K3AtQnrEHzqmmjrd4WC8WFRKnnfDgR/ONTBOStOk
+	ALfhPkYlkBnfvmTlfzQavG73smSvZN53IMTP170FYzaHkP+vV9e6QPG0aJ9ExHjqeXJ
+	LY1HFWlpl+8DIfwXf0tWaHIDCuRnbVGmN6j7GXLc=
+In-Reply-To: <20261216-unusual-revisit-2c76647bf789@spud>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Arthur Saylor <me@asailor.org>
+To: Conor Dooley <conor@kernel.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a2825a9be3-8760b29f-adc1-418d-9ef7-7b4785cb38da-000000@email.amazonses.com>
+Date: Thu, 17 Dec 2026 04:55:05 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.17-54.240.11.136
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_201459_802399_AAFA5489 
-X-CRM114-Status: GOOD (  12.91  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_205508_832028_10A2CBDE 
+X-CRM114-Status: UNSURE (   5.53  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,55 +75,42 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-poweroff on this board drops the rails and immediately brings them back
-up, so it reboots instead of staying off and U-Boot reports a power-on
-reset.
+On Wed, Dec 16, 2026 at 07:05:01PM +0000, Conor Dooley wrote:
+> Where does "NLnet" come from?
 
-Firefly's BSP drives GPIO1_D0 high while the system runs and low during
-shutdown, before writing the RK808's shutdown bit. Mainline does not
-describe GPIO1_D0 at all, so nothing drives it and the shutdown does not
-stick. Describe it in the PMIC node, with the settle time the vendor
-uses.
+Hi Conor,
 
-The BSP releases GPIO1_B5 in the same sequence, and in testing the board
-came back up when that pin was still high as the shutdown bit was
-written. Mainline describes GPIO1_B5 as the backlight enable GPIO.
-pwm-backlight drives its enable GPIO low whenever it turns the backlight
-off, including from its shutdown callback in device_shutdown(), which
-runs before the PMIC's power-off prepare handler. When pwm-backlight is
-not bound, nothing claims the pin; on this board it is then an input
-reading low, which also lets the shutdown stick, although that is not
-guaranteed on every board. The pin is therefore left to the backlight.
+I took "NLnet" from the board's existing firmware sources. The 2023
+XiGuaPi V3 announcement [1] describes it as a DIY board and links to
+the 6ang996/lede repository. The post is in Chinese, but the device
+definition [2] lists the vendor and model separately:
 
-Claude Code and OpenAI Codex assisted with this patch.
+    DEVICE_VENDOR := NLnet
+    DEVICE_MODEL := XiGuaPi
 
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Signed-off-by: Yaozhong Li <yaozhonguwl@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 ++
- 1 file changed, 2 insertions(+)
+The V3 DTS sets the model to "NLnet XiGuaPi Board V3" [3] and includes
+rk3568-xgp.dts, which already uses "nlnet,xgp" [4]. Both iStoreOS [5]
+and ImmortalWrt [6] also use "NLnet" for this board.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64..4de9adad 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -343,6 +343,8 @@ rk808: pmic@1b {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pmic_int_l>;
- 		system-power-controller;
-+		power-hold-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
-+		power-hold-delay-ms = <200>;
- 		wakeup-source;
- 
- 		vcc1-supply = <&vcc_sys>;
+I couldn't verify a connection between this board and the company
+you mentioned.
+
+Thanks,
+Arthur
+
+[1] https://www.right.com.cn/forum/thread-8302811-1-1.html
+[2] https://github.com/6ang996/lede/blob/b129f730b500f18ef590efc26e92b96cb2961edc/target/linux/rockchip/image/armv8.mk#L83-L96
+[3] https://github.com/6ang996/lede/blob/b129f730b500f18ef590efc26e92b96cb2961edc/target/linux/rockchip/files/arch/arm64/boot/dts/rockchip/rk3568-xgp-v3.dts#L5-L11
+[4] https://github.com/6ang996/lede/blob/b129f730b500f18ef590efc26e92b96cb2961edc/target/linux/rockchip/files/arch/arm64/boot/dts/rockchip/rk3568-xgp.dts#L8-L9
+[5] https://github.com/istoreos/istoreos/blob/9ffafdf989aeedbd96ee220a59c323bd66a452e3/target/linux/rockchip/dts/rk3568/rk3568-xgp-v3.dts#L11
+[6] https://github.com/immortalwrt/immortalwrt/blob/edf9154f6d2436da3af2d66606044c3ed8401639/target/linux/rockchip/image/armv8.mk#L296-L302
 
 _______________________________________________
 Linux-rockchip mailing list
