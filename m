@@ -2,89 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFF8606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 18:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A340606A683
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 18:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4Wwx+ga;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MPUUolQ+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Svb5tlmV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp2zxd73
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:Cc:Subject:
-	From:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0+xWfUUMKL+PzqgQDSrs/7Yi98yeT2ZfuRprZxDBUpo=; b=n4Wwx+gaLONlo8RXH1Xm2HFT9Z
-	8LmEVRQkTHO1+s9YaDjwfMB7LZlilN/1wi1XclGFR+VHSFGGvE5xpDu9xAC+gPfatFtWCj4L6/Sqf
-	XBQudoSiPKkzYdBl30+2T7ZRXL4A3JbRTv+53ZZRx6xYlaOLJ9cDk5MoS0RqPLqPhl5nk1giB/kG9
-	4C9Zno4AAx5+QHqyg1vf8MeTolyVc5Sej6WB+KHTb5E7IsJiaxOGrW9Xlpdi6Nb+dYVkMMQ7TzGQG
-	T9qrNz9qJpOeq5YnJjqb92UnnrVWCvEqeGUdLea3/LVw6MUdvLaZG5QGYGzMD7S6pVIUoF4oCyiaf
-	nJcU8YoA==;
+	bh=923ojcCuwBT6Ooa3QE8My4S949kbX8bIfdhysugFeOs=; b=Svb5tlmVvVS/Bwg1vhjR1eCQSa
+	RUrNAmYW0+2/YLnXJHJWmUCSTXcsr3DNQEsDsMz5nv4Rqkb5wxBmpPaMSl/zvzimXhLTROklPJF12
+	g4HLVStgmHMSwIUJXuP4kU0OKOWi3QDiClTPN81vJGU8J79BxAAaGbWCLjaxRabAD5DPriqX4leQX
+	u/p/bouqma4qo5OYejZWR/cMj+QMbrj5ffqkHsA9t3WeYhWK2g64XqcH+NHc3Zl1ZGLEgpzNQgBhP
+	muANw0LBlGN0kQn54PdjGmI9I/mxdsSnXfzdTGSUZyO4YkjNXl7TnSVkiPyIiPMo94MEQcu8gKPPR
+	o57i1lVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFrq-000000001xc-3GJP;
-	Thu, 17 Dec 2026 18:06:14 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xeG2B-000000003Yv-1nO8;
+	Thu, 17 Dec 2026 18:16:55 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFri-000000001tN-0hpO;
-	Thu, 17 Dec 2026 18:06:11 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id E927F1A1B08;
-	Thu, 17 Dec 2026 18:06:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AEA8A60439;
-	Thu, 17 Dec 2026 18:06:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6ECF7103C1126;
-	Thu, 17 Dec 2026 19:05:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797530757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=o72b6E3xTrzsyaG9uTV8y7YrEEu3WoS9VCew5j1QOiQ=;
-	b=MPUUolQ+efYs9d4RuwJMGWRFZXw2VG07Xto3gkD07HMMcBuIFy8dz/LoWIOa+2sWNTNvzk
-	SiZg/kw08cAymAyV1Q1izhJBTjs06BpwavSLug+0hDM1m4RJh8PWj2kCSpcjotzfmf368o
-	wd8c1q7Ns8+Xo7cvy8j7tTW+wv1HWCpZ5hZMFOXTOxP8lyFrnyoZIaI1WMDgTL7D6osDaE
-	wdDzckqKWQMF7ErKpw2+IzgHuhKPWLopOIMSx9JubIIyVS20euGvCzfG61xkWnl5shEhIW
-	+fdrDTsdwdcCA2aB0+0yHCUmtms7DycLKYjMX4LqjHnSAJlH1a6VBORJQZ34Pg==
+	id 1xeG29-000000003Xc-0kJw;
+	Thu, 17 Dec 2026 18:16:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4DC516129C;
+	Thu, 17 Dec 2026 18:16:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE7E1F000DE;
+	Thu, 17 Dec 2026 18:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531412;
+	bh=m0sZHzwWNbRzsSTXP8BSj9V8iPHZp2Q9tbJMiQ3WUkg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Hp2zxd738p5XmW2po4pUFqJJqdVdSUpR9eMYTDErc09xDUg3AdaUJjse8J1LkJecM
+	 w9O45i1PNRd6VDQYSLHzoKKjEE7GWKjMrZkg9qGcf98CvikmcAiBTkPy+tDyXlzZEw
+	 IIYXIikgrRRLCvJdnu2MUYoHj+vW9leKGmIxCLLZvKL3/Wob3w8R025f5EmcnBgb60
+	 0CeAboiAA7q0yxC5TJT6Af3s6zEzMtywbVPCnhI3cqLRe71QeVrxjO12xQmbr5mYsL
+	 YVX6//7Ug+lcRgDBrMPE5G8sk8QK/iBrnFvMSMSHWIO+l3aejrCKJeFz5o89WGxfxZ
+	 +N0hj25DUMj8w==
+Subject: Re: [PATCH RESEND net v10 05/10] can: rockchip_canfd: cancel bus-off
+ restart before closing the device
+From: netdev-bot+sashiko@kernel.org
+To: 1579567540@qq.com
+Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
+ heiko@sntech.de, socketcan@hartkopp.net, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ wg@grandegger.com, linux-can@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Thu, 17 Dec 2026 18:16:50 +0000
+Message-ID: <179753141057.3144.3651399345083771000@kernel.org>
+In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
+References: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
+X-sashiko-severity: Low
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Thu, 17 Dec 2026 19:05:45 +0100
-Message-Id: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-Cc: <kernel@collabora.com>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-sunxi@lists.linux.dev>, <linux-rockchip@lists.infradead.org>,
- <linux-fbdev@vger.kernel.org>, "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Dave Stevenson"
- <dave.stevenson@raspberrypi.com>, "Dmitry Baryshkov" <lumag@kernel.org>,
- "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Chen-Yu
- Tsai" <wens@kernel.org>, "Samuel Holland" <samuel@sholland.org>,
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, "Raspberry Pi Kernel
- Maintenance" <kernel-list@raspberrypi.com>, "Raphael Gallais-Pou"
- <rgallaispou@gmail.com>, "Sandy Huang" <hjc@rock-chips.com>,
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Andy Yan"
- <andy.yan@rock-chips.com>, "Algea Cao" <algea.cao@rock-chips.com>, "Daniel
- Stone" <daniels@collabora.com>, "Liu Ying" <victor.liu@nxp.com>, "Phong LE"
- <ple@baylibre.com>, "Helge Deller" <deller@gmx.de>
-X-Mailer: aerc 0.22.0
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
- <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-In-Reply-To: <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_100607_835317_15AE9E8C 
-X-CRM114-Status: GOOD (  21.21  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,81 +70,105 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cristian,
-
-On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
-> Hi Luca,
->
-> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
->> Hello Cristian,
->>
->> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->>> All callers have been converted to the new drmm_connector_hdmi_init()
->>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>>
->>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
->>
->> Any news about removing the old drmm_connector_hdmi_ini2()?
->>
->> As of current drm-misc-next it is used only by tests, so I guess the test
->> need to be converted to the new _init() API first. After all, testing a
->> function that is unused outside of testing is pretty useless, isn't it? :)
->>
->> So I was wondering whether you have a specific series to do that.
->
-> Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
-> happy with:
->
->   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
->
-> The remaining 5 patches are just tests that need R-b/A-b, and some of them have
-> a runtime dependency on a couple of commits from drm-misc-fixes that haven't
-> been merged back to drm-misc-next yet.
->
-> Now I'm wondering why b4 didn't pick you among the target email recipients. The
-> only bridge-related changes in that series are for
-> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
->
->   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
->   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
->   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
->   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
->   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
->   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
->   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
->   [...]
->
-> So you are not listed as maintainer, and b4 seems to trigger separate
-> invocations, and both exclude non-maintainers:
->
->   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
->   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
->
-> I added you manually to the recipients list in the cover letter so you won't
-> miss the next revision(s).
-
-And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+bW9yZSBzZXZlcmUKaXNzdWUocykgaW4gb3RoZXIgcGF0Y2hlcyBvZiB0aGlzIHNlcmllcy4gVGhp
+cyBtYWlsIGlzIG9ubHkgYW4gRllJLCBpbiBjYXNlCnlvdSB3YW50IHRvIGFkZHJlc3MgdGhlIG5p
+dCBwaWNrcyBiZWxvdyB3aGVuIHlvdSByZXNwaW4uCgpMb3cgcHJpb3JpdHkgLyBuaXQgcGlja3Mg
+Zm9yIHlvdXIgY29uc2lkZXJhdGlvbjoKCi0gW0xvd10gVGhlIGNvbW1pdCBtZXNzYWdlIHJlbGll
+cyBvbiBhIGd1YXJkIGZyb20gYW5vdGhlciBwYXRjaCBpbiB0aGUKICBzZXJpZXMgYnV0IG5ldmVy
+IHNheXMgc28uCgpQcmUtZXhpc3RpbmcgaXNzdWVzOgotIFtIaWdoXSBQcmUtZXhpc3RpbmcgYXQg
+dGhpcyByZXZpc2lvbjogb24gYnVzLW9mZiwKICBya2NhbmZkX2hhbmRsZV9zdGF0ZV9lcnJvcl9p
+bnQoKSBjYWxscyBya2NhbmZkX2NoaXBfc3RvcCgpIC0+4oCmCgotLQoKY2FuOiByb2NrY2hpcF9j
+YW5mZDogY2FuY2VsIGJ1cy1vZmYgcmVzdGFydCBiZWZvcmUgY2xvc2luZyB0aGUgZGV2aWNlCgpU
+aGlzIHBhdGNoIGFkZHMgYSBjbG9zZV9jYW5kZXZfY2FuY2VsX3Jlc3RhcnRfc3luYygpIGNhbGwg
+YXQgdGhlIHN0YXJ0IG9mCnJrY2FuZmRfc3RvcCgpLiBQZW5kaW5nIGJ1cy1vZmYgcmVzdGFydCB3
+b3JrIGlzIG5vdyBjYW5jZWxsZWQgYmVmb3JlIHRoZQpJUlEgaXMgZnJlZWQgYW5kIHRoZSBjb250
+cm9sbGVyIGlzIHN0b3BwZWQuIFRoZSBjYW5jZWxsYXRpb24gaW5zaWRlCmNsb3NlX2NhbmRldigp
+IHN0YXlzLCBhbmQgaXMgbWVhbnQgdG8gZHJhaW4gcmVzdGFydCB3b3JrIHF1ZXVlZCBsYXRlIGJ5
+IGEKcmFjaW5nIGJ1cy1vZmYgSVJRLgoKPiBBIGJ1cy1vZmYgSVJRIGNhbiBwYXNzIHRoZSBzY2hl
+ZHVsaW5nIGNoZWNrIGJlZm9yZSBjbG9zZSwgdGhlbiBxdWV1ZQo+IHJlc3RhcnQgd29yayBhZnRl
+ciB0aGUgZWFybHkgY2FuY2VsbGF0aW9uLiBUaGUgZmluYWwgY2FuY2VsbGF0aW9uIGFmdGVyCj4g
+ZnJlZV9pcnEoKSBkcmFpbnMgdGhhdCBsYXRlIHdvcmsgc28gaXQgY2Fubm90IHN1cnZpdmUgY2xv
+c2UuCgpbU2V2ZXJpdHk6IExvd10KSXMgdGhpcyBkZXNjcmlwdGlvbiBjb21wbGV0ZT8gVGhlIGZp
+bmFsIGNhbmNlbCBpbnNpZGUgY2xvc2VfY2FuZGV2KCkKb25seSB3YWl0cyBmb3IgdGhlIGxhdGUg
+d29yayB0byBmaW5pc2guIFRoZSB3b3JrIGNhbiBzdGlsbCBydW4gYW55d2hlcmUKYmV0d2VlbiB0
+aGUgbmV3IGVhcmx5IGNhbmNlbCBhbmQgdGhhdCBmaW5hbCBjYW5jZWwsIGZvciBleGFtcGxlIGFm
+dGVyCmZyZWVfaXJxKCkgYW5kIHJrY2FuZmRfY2hpcF9zdG9wX3N5bmMoKS4KClRoZSBsYXRlIHdv
+cmsgZG9lcyBub3RoaW5nIG9ubHkgYmVjYXVzZSBvZiB0aGUgbmV0aWZfcnVubmluZygpIGNoZWNr
+IGluCmNhbl9yZXN0YXJ0KCk6Cgpkcml2ZXJzL25ldC9jYW4vZGV2L2Rldi5jOmNhbl9yZXN0YXJ0
+KCkgewogICAgLi4uCglpZiAoIW5ldGlmX3J1bm5pbmcoZGV2KSkKCQlyZXR1cm4gLUVORVRET1dO
+OwogICAgLi4uCn0KCkl0IGFsc28gcmVsaWVzIG9uIHRoZSBnYXRlIGluIGNhbl9idXNfb2ZmKCk6
+CgoJcmVzdGFydCA9IHByaXYtPnJlc3RhcnRfbXMgJiYgbmV0aWZfcnVubmluZyhkZXYpOwoKQm90
+aCBjaGVja3MgY29tZSBmcm9tIHRoZSBlYXJsaWVyIHBhdGNoIGluIHRoaXMgc2VyaWVzLCAiY2Fu
+OiBkZXY6IGNoZWNrCm5ldGlmX3J1bm5pbmcoKSBiZWZvcmUgYnVzLW9mZiByZWNvdmVyeSIuCgpX
+aXRob3V0IHRob3NlIGNoZWNrcywgdGhlIGxhdGUgd29yayB3b3VsZCBjYWxsCmNhbl9yZXN0YXJ0
+KCktPnJrY2FuZmRfc2V0X21vZGUoQ0FOX01PREVfU1RBUlQpLT5ya2NhbmZkX2NoaXBfc3RhcnQo
+KSBhbmQKcmtjYW5mZF9jaGlwX2ludGVycnVwdHNfZW5hYmxlKCkuIFRoYXQgcmVzdGFydHMgdGhl
+IGNvbnRyb2xsZXIgYWZ0ZXIKZnJlZV9pcnEoKSBhbmQgcmUtYXJtcyB0aGUgdGltZXN0YW1wIHdv
+cmsuIHBtX3J1bnRpbWVfcHV0KCkgdGhlbiB0dXJucwpvZmYgdGhlIGNsb2NrcyB3aGlsZSB0aGF0
+IHdvcmsgc3RpbGwgcmVhZHMgcmVnaXN0ZXJzLCB3aGljaCBpcyB0aGUKZmFpbHVyZSB0aGlzIGNv
+bW1pdCBpcyBtZWFudCB0byBmaXguCgpDb3VsZCB0aGUgY29tbWl0IG1lc3NhZ2UgbmFtZSB0aGlz
+IGRlcGVuZGVuY3kgZXhwbGljaXRseSwgcmF0aGVyIHRoYW4Kb25seSByZWZlcnJpbmcgdG8gInRo
+ZSBzY2hlZHVsaW5nIGNoZWNrIj8gQ291bGQgdGhlIENjOiBzdGFibGUgdGFnIGFsc28KY2Fycnkg
+YSAiIyBkZXBlbmRzIG9uIiBub3RlIGZvciBpdD8gVGhlIGNsb3NlX2NhbmRldl9jYW5jZWxfcmVz
+dGFydF9zeW5jKCkKaGVscGVyIHBhdGNoIGlzIGFscmVhZHkgbWFya2VkIGFzIGEgcHJlcmVxdWlz
+aXRlLgoKVGhlIG5ldGlmX3J1bm5pbmcoKSBwYXRjaCBoYXMgaXRzIG93biBDYzogc3RhYmxlIHRh
+Zywgc28gaXQgd2lsbCBsaWtlbHkKYmUgcGlja2VkIHVwIGFueXdheS4gV2l0aG91dCBpdCwgYSBi
+YWNrcG9ydCBvZiB0aGlzIHBhdGNoIHdvdWxkIHN0aWxsCmJ1aWxkIGJ1dCB3b3VsZCBsZWF2ZSB0
+aGUgZml4IGluY29tcGxldGUuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9jYW4vcm9ja2No
+aXAvcm9ja2NoaXBfY2FuZmQtY29yZS5jIGIvZHJpdmVycy9uZXQvY2FuL3JvY2tjaGlwL3JvY2tj
+aGlwX2NhbmZkLWNvcmUuYwo+IGluZGV4IDFjYWU4Njk3M2RhNWEuLjU5YTc5ZmUwNTdlNjYgMTAw
+NjQ0Cj4gLS0tIGEvZHJpdmVycy9uZXQvY2FuL3JvY2tjaGlwL3JvY2tjaGlwX2NhbmZkLWNvcmUu
+Ywo+ICsrKyBiL2RyaXZlcnMvbmV0L2Nhbi9yb2NrY2hpcC9yb2NrY2hpcF9jYW5mZC1jb3JlLmMK
+PiBAQCAtNzU4LDYgKzc1OCw3IEBAIHN0YXRpYyBpbnQgcmtjYW5mZF9zdG9wKHN0cnVjdCBuZXRf
+ZGV2aWNlICpuZGV2KQo+ICB7Cj4gIAlzdHJ1Y3QgcmtjYW5mZF9wcml2ICpwcml2ID0gbmV0ZGV2
+X3ByaXYobmRldik7Cj4gIAo+ICsJY2xvc2VfY2FuZGV2X2NhbmNlbF9yZXN0YXJ0X3N5bmMobmRl
+dik7Cj4gIAluZXRpZl9zdG9wX3F1ZXVlKG5kZXYpOwo+ICAKPiAgCXJrY2FuZmRfY2hpcF9pbnRl
+cnJ1cHRzX2Rpc2FibGUocHJpdik7CgpbU2V2ZXJpdHk6IEhpZ2hdClRoaXMgaXMgYSBwcmUtZXhp
+c3RpbmcgaXNzdWUgYW5kIHdhcyBub3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLiBJdApzaG93
+ZWQgdXAgd2hpbGUgbG9va2luZyBhdCB0aGUgcmVzdGFydCBwYXRoLiBDYW4gdGhlIGJ1cy1vZmYg
+cmVzdGFydApyZS1pbml0aWFsaXNlIHRoZSB0aW1lc3RhbXAgZGVsYXllZF93b3JrIHdoaWxlIGl0
+IGlzIHN0aWxsIGFybWVkPwoKT24gYnVzLW9mZiwgcmtjYW5mZF9oYW5kbGVfc3RhdGVfZXJyb3Jf
+aW50KCkgcnVucyBpbiBJUlEgY29udGV4dCBhbmQKZG9lczoKCnJrY2FuZmRfaGFuZGxlX3N0YXRl
+X2Vycm9yX2ludCgpCiAgcmtjYW5mZF9jaGlwX3N0b3AocHJpdiwgQ0FOX1NUQVRFX0JVU19PRkYp
+CiAgICBya2NhbmZkX3RpbWVzdGFtcF9zdG9wKCkKICAgICAgY2FuY2VsX2RlbGF5ZWRfd29yaygm
+cHJpdi0+dGltZXN0YW1wKTsKClRoYXQgY2FuY2VsIGlzIG5vdCBzeW5jaHJvbm91cy4gSWYgcmtj
+YW5mZF90aW1lc3RhbXBfd29yaygpIGlzIHJ1bm5pbmcKb24gYW5vdGhlciBDUFUgYXQgdGhhdCBt
+b21lbnQsIGl0IHJlLWFybXMgaXRzZWxmOgoKCXRpbWVjb3VudGVyX3JlYWQoJnByaXYtPnRjKTsK
+CglzY2hlZHVsZV9kZWxheWVkX3dvcmsoJnByaXYtPnRpbWVzdGFtcCwgcHJpdi0+d29ya19kZWxh
+eV9qaWZmaWVzKTsKClRoZSBsYXRlciByZXN0YXJ0IHRoZW4gcnVuczoKCnJrY2FuZmRfY2hpcF9z
+dGFydCgpCiAgcmtjYW5mZF90aW1lc3RhbXBfaW5pdCgpCiAgICBJTklUX0RFTEFZRURfV09SSygm
+cHJpdi0+dGltZXN0YW1wLCBya2NhbmZkX3RpbWVzdGFtcF93b3JrKTsKICBya2NhbmZkX3RpbWVz
+dGFtcF9zdGFydCgpCiAgICB0aW1lY291bnRlcl9pbml0KCZwcml2LT50YywgJnByaXYtPmNjLCBr
+dGltZV9nZXRfcmVhbF9ucygpKTsKICAgIHNjaGVkdWxlX2RlbGF5ZWRfd29yaygmcHJpdi0+dGlt
+ZXN0YW1wLCBwcml2LT53b3JrX2RlbGF5X2ppZmZpZXMpOwoKSWYgSU5JVF9ERUxBWUVEX1dPUkso
+KSBydW5zIG9uIGEgdGltZXIgdGhhdCBpcyBzdGlsbCBwZW5kaW5nIGFuZApzY2hlZHVsZV9kZWxh
+eWVkX3dvcmsoKSBmb2xsb3dzLCBjYW4gdGhlIHNhbWUgdGltZXIgYmUgYWRkZWQgdG8gdGhlCnRp
+bWVyIHdoZWVsIHR3aWNlIGFuZCBjb3JydXB0IGl0cyBsaXN0PyB0aW1lY291bnRlcl9pbml0KCkg
+YWxzbyByYWNlcwp3aXRoIHRpbWVjb3VudGVyX3JlYWQoKSBpbiB0aGUgd29yayB0aGF0IGlzIHN0
+aWxsIHJ1bm5pbmcuCgpMYXRlciBwYXRjaGVzIGluIHRoaXMgc2VyaWVzIGFwcGVhciB0byBmaXgg
+dGhpczoKCi0gSU5JVF9ERUxBWUVEX1dPUksoKSBtb3ZlcyB0byBwcm9iZSB0aW1lIGluCiAgcmtj
+YW5mZF90aW1lc3RhbXBfd29ya19pbml0KCkuCi0gVGhlIGJ1cy1vZmYgcGF0aCBzd2l0Y2hlcyB0
+byBkaXNhYmxlX2RlbGF5ZWRfd29yaygpLCBwcm90ZWN0ZWQgYnkKICB0aW1lc3RhbXBfYWN0aXZl
+IGFuZCB0aW1lc3RhbXBfbG9jay4KLSBya2NhbmZkX3NldF9tb2RlKCkgY2FsbHMgc3luY2hyb25p
+emVfaXJxKCkgYW5kCiAgcmtjYW5mZF90aW1lc3RhbXBfc3RvcF9zeW5jKCkgYmVmb3JlIHJrY2Fu
+ZmRfY2hpcF9zdGFydCgpLgoKVGhlIHJlbGV2YW50IHBhdGNoZXMgYXJlICJjYW46IHJvY2tjaGlw
+X2NhbmZkOiBzZXJpYWxpemUgVFggd2l0aCBidXMtb2ZmCmFuZCByZXN0YXJ0IiwgImNhbjogcm9j
+a2NoaXBfY2FuZmQ6IHByZXZlbnQgdGltZXN0YW1wIHdvcmsgZnJvbSByZWFybWluZwphZnRlciBi
+dXMtb2ZmIiBhbmQgImNhbjogcm9ja2NoaXBfY2FuZmQ6IHNlcmlhbGl6ZSB0aW1lY291bnRlciB0
+aW1lc3RhbXAKY29udmVyc2lvbiIuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9u
+ZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjE2LXJvY2tj
+aGlwLWNhbmZkLXJlc3RhcnQtY2xvc2UtdjEwLTAtNTM0M2MxNjI0MWEyJTQwcXEuY29tCgpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hp
+cCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8v
+bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
