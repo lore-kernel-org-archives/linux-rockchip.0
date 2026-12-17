@@ -2,91 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50105606A31D
-	for <linux-rockchip@archiver.kernel.org>; Wed, 16 Dec 2026 22:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A6C606A6A1
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 00:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VyIMzbXp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mNwF9CUX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DccmtNRU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sFKmAggL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PxrZQ3wSxQCblHIp9Ma00ylM7KjIJvZX7/snIf7j9u8=; b=VyIMzbXpgqzHrs4fEdS8wJ6Gna
-	QaZVOWUxIpPaMTQxmVpkt9oGiCcrhnDghsSOFS1PSBSb53GxjM8W9LgMZxUik8xbk1/U05KNa1px4
-	slZNT8ObTKFqUWgHQuI1xtmhnIMXRtDwA9jc9F2RuRWxTrnAX0cLc9h7fnZEFjTIJYI9HQkLnlav4
-	0o8IWMjeil4V7dtwT5ShWwDXFc3hYaa5LqVxjESQvI7DI1Gxb6Htq6dEFQoFBdunIQUKBJt+CFERh
-	+YLnnYgRBn6thUDHgvYj925mwmbTguPiRs9gp+cOnftyC2AoXuiuZeqQWao76AfBKJLl49u9MwIXk
-	c5/PP+Dg==;
+	bh=k/chuWO8EO9S07+qVoXl7R7RRxUIHe97FbbdPtbvxis=; b=DccmtNRUjVBc2xAOViYEEA2Wkp
+	g9MAQ/oqKHQbqJ9hyxU9s11EzFyCVRgQIsWBzDBUeE9RzQlX7wKT/dH/mUmJA9vyR1MxXKTf6WOT+
+	S8TWrpPoW5nmIsPjVaP+Nh20KD0OhMIBM1W70Wu+igDiuKK6v6CQ3nG4WDtIjaZujUd4mAo0CM/ie
+	ONdg5zmRYaMzFH+jWzER8rNwSrHiTxBG1vMeWL8WqBO6cU0LLQFAE8g/g9ce+t1XLWN1/WZbus3o2
+	DQYw9xqZBTwR7i8WbkC+fX5mts/SuLyZdlaBT48v+/Mo3KYlpEGQPCApxrYXvPaBzUj6G57yEH16g
+	neH0TIIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdx8g-0000000FGli-3FR6;
-	Wed, 16 Dec 2026 22:06:22 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xdzBm-0000000FNMR-2rIY;
+	Thu, 17 Dec 2026 00:17:42 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdx8a-0000000FGki-0wOs;
-	Wed, 16 Dec 2026 22:06:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797458773;
-	bh=u9riq8K9qujqXRJc+ssyVIB3Qd+PSiKXHKO7keUqNEQ=;
-	h=From:Date:Subject:To:Cc:From;
-	b=mNwF9CUX5MjcjD4+Z+ZlC368OBQi6uW7ZBhJ1mxCiKciA+9hcGywSUuGSNf2sC9aG
-	 MFTzaeivKbw+oaDWQluw9h6K2CI5+X8GPxGcGAOLVw+m6DepjHWc9CqC1l6/OA5bd4
-	 hdU0JgY75zNLZML2E6laIieRQ/ii5i9ErilDyp15zK3QqR91gDDReEWSAgXd0RGn04
-	 V76mv5tXCeRn4YsUjhhtdEtagBLBsQxIszGkfL8hdMfVsGC3068iHYSklbouArfhZe
-	 ry26D1od3051SUIGngWWsLKSyr9IJ3NDBk92B7o41gwrvqH3dWqNBoBYewvbG1ZEfo
-	 4vB3I/WkKQYXw==
-Received: from jupiter.universe (unknown [100.64.1.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0B62D17E0634;
-	Wed, 16 Dec 2026 23:06:13 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id B64B548002C; Wed, 16 Dec 2026 23:06:12 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Wed, 16 Dec 2026 23:06:01 +0100
-Subject: [PATCH v2] usb: dwc3: rockchip: fix gadget mode connection post
- PHY reset
+	id 1xdzBj-0000000FNK7-3SJI
+	for linux-rockchip@lists.infradead.org;
+	Thu, 17 Dec 2026 00:17:41 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso96773f8f.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 16:17:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797466657; x=1798071457; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sJpAs21bYDGJgptHchTG/T8gRtnoAzLOX0R2gjo7wH4=;
+        b=sFKmAggLiipU8JbgFNeKIfFaoE+a8eHjT/v6VR5ydRcqcGe2jyMY56z8v23gYmvWfa
+         OZ0p2/ctPtYieRhyAg+xyfxVabWykhieaTH/BUBTPGqMy7qyuzPmJkiJ3od/+Tb69XFx
+         1MFErKkY0DS8Zd4FsVluBwlM3YoAnIFHUb2enhnRCrbuwvC4rsenAsXFtgfVj6Jqm7Wj
+         jXBsW2PyqxrSF01xHL0juEj9NQxyGHEaK9d78WiS5KZctTfgyWJhyrOFP9Dzal2rH6Nu
+         YPJgzZ7MAP9UXbAxP4gc7/zhEhQL5ks2Zy4tb3fxRlu3p+vI7opDgG+C4o0HZviNv9Pt
+         lDUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466657; x=1798071457;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sJpAs21bYDGJgptHchTG/T8gRtnoAzLOX0R2gjo7wH4=;
+        b=sMS81uiQ0W/7eC+sqysXmeKveSrqxiCuLA7p8JevWpJv9Y3YybtEZtWlO+KMPue3Ka
+         wfNGNxrZEiCNj3eNLQ/FFFiH+TUnA+ktdjUyaYXI7Sl4LHp8CCTW2xCbWKws2aob2Afq
+         zl9Ep+CChsTpweRVa2GYtkZ9aITfKa4psGgZB42A0Ax1oATUZOjEa1okurB9wMOws3du
+         ANIxE83K+/XzbhT4XHhW641lO6xkFb1MWlC+tz2Ic3paOKARQJD2AQ/cHt0FtPIqPm2n
+         Pkm+D0nPO6gGMj7JoMwMt+gnLXgmECSjwUGrbDkV1JEC9+BAKK0xZiTuhu4eTRmQAcuf
+         JgGA==
+X-Forwarded-Encrypted: i=1; AL+hErHIVSP2ERmWDPssrB3G8ivK6N6S2pHY6V8bylV6tMZ9MCU8/77MyeGxi2RwB5GoSFagzmvN9QbVgLsfmAZgow==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFjH4RAFoV0kx3G8vgCLGI6r0ljJeBJ/Dccqp0dLRcZ6LHkiYrB
+	YqRc2Toa+5dPj2wPkVPcATURgMCLHiB11bjcA8b5/d4qkMDR3T1+UMAM
+X-Gm-Gg: AZFdTZeIGs3UgYX8ERc4xbpQi+QYlmeiuPXI4BGWKyYfi+8zTVg7qVBoEV8wq+T0rTU
+	Jn1+H5pHJdxcoi4Wpalf1fiWwV4udDAvl/Xk2Y1I3k57JKebPbcvWOQNrjOvoKVxBOKex5QmQHc
+	G011BbGZrWpDKudanp/sg65djXdb7ILXB64u7UxbvqWDPgLdeia4+fC8TFVtcdk+CjuXseGms4l
+	8hptYBdCMngJcgywEVLTiq6mKxMNZis2pf8cvbtlQ10Om2HtsMGRNH6x8YP3N7e/1Evtpm5yIt6
+	ywgMmbIuyUWdCjiF2Cv39P+ZavzxIe5WMaZ5SYfptXAbMcpmMv9zaTv5as/AZ/uqxMAbB2jnvPI
+	vr5iMYtHRfRoh820KlnbugtAIttKfHp+vykir7CU9+PsTP1J/EgM9cbME/uLY0HF830f1e4a+mu
+	CKZyo8O9I2I3XyxVFCxRdy/cMpz0xrI8KF7PisdNLs3rzq0jU3Gz4JL1tS/juxD+BdKeFn8Ty7V
+	fMSAV2sQu4kZqUucqS8yxpg+m0qj27f+T7kGO+21Gp741hgM2rCemyp4gRYfLOSYntPrg0Q1OWD
+	7W0dxWO3AYZwIasA5uIPMRciC72pwxNNCXYNyECuST6Fyyaqy5nrGG5ltl3irGV75UxbPjYinXm
+	tAD65Adeeo3iUQCTCeOKgQPoGRb1tMsu2+hXscL/HC/VGJqQ=
+X-Received: by 2002:a05:6000:1a89:b0:4a6:a704:4b72 with SMTP id ffacd0b85a97d-4ec1f0b5d2dmr172312f8f.35.1797466657192;
+        Wed, 16 Dec 2026 16:17:37 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm9327172f8f.10.2026.12.16.16.17.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 16:17:36 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v8 00/13] RK3568 NPU support for the rocket accelerator (RFC v8)
+Date: Thu, 17 Dec 2026 01:17:22 +0100
+Message-Id: <20261217001735.3242899-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261216095343.2504526-1-midgy971@gmail.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261216-dwc3-rockchip-fix-gadget-after-reset-v2-1-42d7f8899739@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6CMBREr0K69htaChhX3sOwaH8/UEVK2ooaw
- t0teAJ385KXmVlYIG8psHO2ME+zDdaNCcQhY9irsSOwJjETuai44CWYFxbgHd6xtxO09g2dMh1
- FUG0kD55CyrWsDFcksdY5S1WTp2TuM9fmx+Gpb4Rx696M3obo/Gf/MfPN+3Ny5sBB5pL4qeSFV
- uKCbhiUdl4d0T1Ys67rF1BCOu/uAAAA
-X-Change-ID: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: Alexey Charkov <alchark@flipper.net>, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- kernel@collabora.com, Sebastian Reichel <sebastian.reichel@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6242;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=u9riq8K9qujqXRJc+ssyVIB3Qd+PSiKXHKO7keUqNEQ=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsjC1TEtbZtmWnL+2IJR4PqPsCMm5qErbUGH
- lL1261qixesd4kCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrIwtUAAoJENju1/PI
- O/qatDIP/35laagE1y2CcVOVsBbltoGUAxJI59TQ7YeIlJ44LPs8Dt4v4p7eVp3KAkr/Plh6T4V
- y6GW1gkxJJnVdfQFfThrDSNgQHdZ6mginHqSAcTXb2LDzyriofgF3z+mY00Z9Ipv6JF4CIR2Kp0
- hzePm8mTO+ZAF8H6mQO9+6yhc9zJQnPHDP9QdDkmA8JDQ6dq4hi4vlbzONWy/9YL57Gk1nAGFyJ
- KxXrsKCRrO+sGC3JmLJMb8PauG4GSA1D4PdtECvuEucAfuBxwc7PBG61qEAgHP1Vjq6+bRWvoIm
- A5rug/w0HZuS9dUaX3gAexDaGBmSHKQisDm/2bKXQSzjFdt+7J2hesbk04shN13oL4xSz+9omlN
- JcR7jVy8LjMqS8V2K2r+L2ENIEA3MBbvONWDvV1UyZDs9T75j3Kf484olccjlqq7KrKuXa19Y6+
- aSKdWIQ2xo09RS5BDiXG03LknL7P7rOlqT2AFPJoUgDSpxzgFAqLiXU9AHNKt5XKpO/cZaxxglE
- E2gHyBdgW/xN/vLXK8O87muL+21GyEG5qmdNV/mcalaS/f7FqvwSdee4UnZBodR5E1AbH2mp2SK
- SDc1M31LiXo7vMQCp1Kc4bMhHOhpUJjJ9pO5Q+DQauXW1TDw/dwrDFnabMcyl5HAicbnyojM66w
- rRqBVbrpdhypSJpFAjlksHw==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_140616_585186_E8DA94AA 
-X-CRM114-Status: GOOD (  22.55  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_161739_909179_0BD93063 
+X-CRM114-Status: GOOD (  12.59  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,163 +115,103 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gadget mode does not come back automatically when replugging the USB-C
-cable in swapped orientation due to the involved PHY reset.
+RFC v8 of the RK3568 NPU support for the mainline rocket accelerator,
+addressing the sashiko review of v7, same base (v7.4-rc4).
 
-The problem is that the port ends up in SS.Disabled during the reset and
-does not recover from that. A falling VBUS edge generates a disconnect
-event and dwc3's disconnect handler then moves it back to Rx.Detect.
-Such an edge can for example be generated by forcing the software
-controlled PHY VBUS signal.
+Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) so
+each maintainer can pick theirs; happy to split into separate series if
+preferred.
 
-But having to force VBUS on, then off and then back on again makes no
-sense when we can just bring the state machine into a good state
-manually. This also avoids the necessary wait times for the VBUS
-changes.
+Changes since v7 (series-id 20261216095343.2504526-1-midgy971@gmail.com):
 
-Add a new helper function to the dwc3 core for this, so that the glue
-code does not need to poke into dwc3 gadget internals and the
-requirements are documented.
+- 02: CRU CLK_NPU is now assigned BEFORE SCMI_CLK_NPU (assigned-clock-rates
+  are applied in order, and CLK_NPU is a writable mux, so writing it after
+  the SCMI clock could reparent it away from its PVTPLL parent and clobber
+  the firmware's configuration).
+- 03: dropped regulator-boot-on from vdd_npu (the RK809 supports state
+  readback; the rail is powered via pd_npu's domain-supply when the domain
+  powers up).
+- 08: the reset is now serialized against BO map/unmap with a new per-device
+  reset_lock (held by rocket_reset() around rocket_core_reset() and by
+  create_bo/gem_free around the pending check + iommu_map_sgtable()/
+  iommu_unmap()), closing the TOCTOU between the reset.pending check and
+  the IOMMU MMIO.
+- 09: core->attached_vm is now protected by a per-core vm_lock across job
+  run, reset, core fini and postclose (no more unsynchronized double-put);
+  postclose skips cores with an in-flight job so we never detach mid-DMA;
+  core_fini no longer disable_irq()s the shared line (unbalanced disable
+  count), uses synchronize_irq() only, checks the PM reference and puts it
+  synchronously.
+- 11: the cores array is drmm-allocated now, so it stays valid while any fd
+  is open (the reset-pending check and postclose loop were UAFs on unbind);
+  comment wording fixed (without ZONE_DMA32, GFP_DMA32 maps to ZONE_NORMAL
+  and the BUG_ON is drm_gem_get_pages()'s, not the allocator's).
+- 12: only -ERESTARTSYS is remapped to -EAGAIN (the syscall layer
+  auto-restarts it, replaying queued jobs); -EINTR is left as the standard
+  retry contract.  Comment/message corrected accordingly; two-phase
+  submit (panthor-style) noted as follow-up.
+- 13: dropped the unneeded forward declarations and a stray blank line;
+  of_match_device() picks the highest-specificity compatible (not the first
+  table entry) -- comment and commit message fixed.
 
-Fixes: 23223c5c41b0 ("usb: dwc3: rockchip: add USBDP PHY reset quirk")
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
----
-In v19 of the Rockchip glue driver I've dropped the gadget mode fix to
-speed up processing of the main problem fix. The gadget mode fix
-contained in [v18] was completely different from this fix, as I figured
-out the actual root cause in the meantime (see patch description).
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with this series (branch v8), at
+both the stock 200 MHz / 825 mV DT clock and a local 900 MHz / 1.0 V DT
+(overclock is downstream-only, NOT part of this series):
 
-[v18] https://lore.kernel.org/all/20261021-b4-rockchip-dwc3-rockchip-glue-v18-7-60000d03fca2@collabora.com/
+- stock 200 MHz / 825 mV: conv2d-cal int8 maxdiff=1 (computes),
+  MobileNetV1 int8 top1 match (class 550), maxdiff=1, exact=99.2% (122.6 ms
+  end-to-end incl. delegate setup vs 157.2 ms CPU; pure inference 17.2 ms);
+  20x open/close of /dev/accel/accel0 after submits: 0 WARNING/BUG in dmesg.
+- 900 MHz / 1.0 V : identical correctness results; pure inference 5.6 ms
+  (3.1x faster than at 200 MHz), 0 WARNING/BUG, ~46 C.
+- No BUS_ERROR, no job timeouts in either configuration.
 
-Considering the patch is different I started at PATCHv1 again. IMHO it
-is something for the 7.5 cycle (i.e. fixes branch)
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
 
-I will work on the other comments on v19 post-work separately, as these
-are fine for the normal (for-next branch) and independent of this fix.
-But the Sashiko feedback nicely shows it would be good to have the
-__must_hold annotations for some better locking analysis :)
 
-Changes in v2:
-- Link to v1: https://patch.msgid.link/20261215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com
-- Check DWC3_GSTS register instead of current_dr_role (Sashiko)
-- Check that state is DWC3_LINK_STATE_SS_DIS (Sashiko)
-- Create a dwc3 helper function for the state recovery (Sashiko)
-- No special handling for disabled/failed PHY (Sashiko), as the
-  SS.Disabled check limits this to links that are already stuck
-- Do not fix race condition reported by Sashiko, this is a pre-existing
-  issue in dwc3_gadget_run_stop(), that should be fixed separately
----
- drivers/usb/dwc3/core.h          |  3 +++
- drivers/usb/dwc3/dwc3-rockchip.c |  2 ++
- drivers/usb/dwc3/gadget.c        | 20 ++++++++++++++++++++
- drivers/usb/dwc3/glue.h          | 14 ++++++++++++++
- 4 files changed, 39 insertions(+)
+Midgy BALON (13):
+  dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
+  arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+  arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+  arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+    NPU MMU
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  accel: rocket: Return the error when a job of a submit fails
+  iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
 
-diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 75715b7e85cc..090a7879c6ee 100644
---- a/drivers/usb/dwc3/core.h
-+++ b/drivers/usb/dwc3/core.h
-@@ -1715,6 +1715,7 @@ void dwc3_gadget_exit(struct dwc3 *dwc);
- int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode);
- int dwc3_gadget_get_link_state(struct dwc3 *dwc);
- int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state);
-+void dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
- int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigned int cmd,
- 		struct dwc3_gadget_ep_cmd_params *params);
- int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned int cmd,
-@@ -1734,6 +1735,8 @@ static inline int dwc3_gadget_get_link_state(struct dwc3 *dwc)
- static inline int dwc3_gadget_set_link_state(struct dwc3 *dwc,
- 		enum dwc3_link_state state)
- { return 0; }
-+static inline void dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
-+{ }
- 
- static inline int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigned int cmd,
- 		struct dwc3_gadget_ep_cmd_params *params)
-diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-rockchip.c
-index 25bf2794c1fc..b0cc10d48c56 100644
---- a/drivers/usb/dwc3/dwc3-rockchip.c
-+++ b/drivers/usb/dwc3/dwc3-rockchip.c
-@@ -66,6 +66,8 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_rockchip *dwc_rk, int port)
- 			reg = dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
- 			reg &= ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
- 			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
-+
-+			dwc3_gadget_recover_ss_link(dwc);
- 		}
- 	}
- 
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 702cbc8475a8..0168fe3b8ff5 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -140,6 +140,26 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state)
- 	return -ETIMEDOUT;
- }
- 
-+void dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
-+{
-+	u32 reg;
-+
-+	lockdep_assert_held(&dwc->lock);
-+
-+	if (!dwc->pullups_connected)
-+		return;
-+
-+	reg = dwc3_readl(dwc, DWC3_GSTS);
-+	if (DWC3_GSTS_CURMOD(reg) != DWC3_GSTS_CURMOD_DEVICE)
-+		return;
-+
-+	if (dwc3_gadget_get_link_state(dwc) != DWC3_LINK_STATE_SS_DIS)
-+		return;
-+
-+	dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
-+}
-+EXPORT_SYMBOL_GPL(dwc3_gadget_recover_ss_link);
-+
- static void dwc3_ep0_reset_state(struct dwc3 *dwc)
- {
- 	unsigned int	dir;
-diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
-index 6c27cedadf66..c2809bce223a 100644
---- a/drivers/usb/dwc3/glue.h
-+++ b/drivers/usb/dwc3/glue.h
-@@ -151,6 +151,20 @@ int dwc3_gadget_init(struct dwc3 *dwc);
-  */
- void dwc3_gadget_exit(struct dwc3 *dwc);
- 
-+/**
-+ * dwc3_gadget_recover_ss_link - Restart SuperSpeed link detection
-+ * @dwc: Pointer to DWC3 controller context
-+ *
-+ * Moves the link from SS.Disabled back to Rx.Detect, if the controller
-+ * operates in device mode with the pull-ups connected. Otherwise this is
-+ * a no-op. Glue drivers can use this to recover the link after the USB3
-+ * PHY has been reset externally, which may leave the link in SS.Disabled
-+ * without the controller ever leaving that state on its own.
-+ *
-+ * Must be called with dwc->lock held.
-+ */
-+void dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
-+
- /**
-  * dwc3_enable_susphy - Control SUSPHY status for all USB ports
-  * @dwc: Pointer to DWC3 controller context
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 15 ++-
+ .../boot/dts/rockchip/rk3568-rock-3b.dts      | 16 +++-
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 39 ++++++++
+ drivers/accel/rocket/rocket_core.c            | 43 ++++++++-
+ drivers/accel/rocket/rocket_core.h            | 26 ++++++
+ drivers/accel/rocket/rocket_device.c          | 22 ++---
+ drivers/accel/rocket/rocket_device.h          |  5 +-
+ drivers/accel/rocket/rocket_drv.c             | 51 +++++++++-
+ drivers/accel/rocket/rocket_drv.h             |  6 ++
+ drivers/accel/rocket/rocket_gem.c             | 64 ++++++++++++-
+ drivers/accel/rocket/rocket_job.c             | 92 +++++++++++++++----
+ drivers/iommu/rockchip-iommu.c                | 28 +++++-
+ 12 files changed, 365 insertions(+), 42 deletions(-)
 
----
-base-commit: 6e5c10c060869eb99a041e35c669ad121e72ce54
-change-id: 20261215-dwc3-rockchip-fix-gadget-after-reset-746d1ae4c7b0
-
-Best regards,
---  
-Sebastian Reichel <sebastian.reichel@collabora.com>
+-- 
+2.39.5
 
 
 _______________________________________________
