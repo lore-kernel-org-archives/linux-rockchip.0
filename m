@@ -2,59 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58D0606A697
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 14:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A08606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 14:04:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TghRkvYb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RI/Nparb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsvvxtCW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7nkY5lEdeQctpLBb3QhpnGJLOmPFnQ9GUfRb5A3WJ/M=; b=TghRkvYbcjFk3Um9diYRTuEXGU
-	BGKQDEmf8JB+tUygOVE9swdmTmN4DEvZQ/NTrqllGQepzV4JAW8ppgvubqyKJAEfWomMtggEA0SDY
-	egq8uWOLMqY1euyS6IU/8CeLj9cP+juPDq0plPpVHljCMj50TqKAAFnDEimTQ1KQDxUr8FOrtcNLd
-	AGHUvj6EsiXVyQ2Xb3w4QUwxi/XfIg0xrAEyy9r4DIdxGBBo4cPhPu/MxsqdYECV9i56GcbHTUVDt
-	1Z24SROukGtnsdMdYDMDaMfUYayzHzcMoUDcwspDfcjeiOxqd6eZyjzlblpkeVMtcEsLKr9iCi/Ze
-	kPM4znEw==;
+	bh=iLl5r6kpjHssvt+MMHjJVUkUJvDGN+zsUMYidsRPTo4=; b=RI/Nparb0xLbjY2z6LaHZoLJaP
+	Gzsy6V8pletvXTZZNDK+BdU8/OXYcS1aTo9gkme3EuiJYDnYGiTdDO8y7jw2iXqzRGHm5urFxjN+3
+	JoIRWoD5vvTgkbFCA58oZaaPY41tAAt5RRTcbMDcjGwgyANKlXwW3GNAguirNM/BrU14Eqcqazy/v
+	CE1gO+SfSjnqyMIQ18NcfJ+gpDNA27NIbuUhpggfRQ0enWBCxV4V4ew/gG1tZ+L+X1IFU0Lee/+87
+	Qzvf7OG07h0klKa5k0wzEI7cFRRt1F80ueiBrFpQUP3pNVohPXbOU3IK4Ii3GJODb2veix+zemLru
+	2Bzlemag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC2f-0000000GyBJ-0LeL;
-	Thu, 17 Dec 2026 14:01:09 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeC6C-0000000Gz0c-3nrU;
+	Thu, 17 Dec 2026 14:04:48 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC2d-0000000GyAZ-2hOh;
-	Thu, 17 Dec 2026 14:01:07 +0000
+	id 1xeC6C-0000000Gz02-0Qd0;
+	Thu, 17 Dec 2026 14:04:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 24DC841724;
-	Thu, 17 Dec 2026 14:01:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398521F00936;
-	Thu, 17 Dec 2026 14:01:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8A49362635;
+	Thu, 17 Dec 2026 14:04:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360771F00936;
+	Thu, 17 Dec 2026 14:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797516287;
+	bh=fWnsZymX+qR4NnuZdaGfGGHefumMCspf6AyRJ6iBRo8=;
+	h=From:To:Cc:Subject:Date;
+	b=QsvvxtCW2qLDgcILub5Vdhe5BVE9cwj2yuKI5OG5VGm6LKptWPg0Wqm443KegiwMz
+	 Lm/eNTa53fjAOBJzzOzyrLdgyQDPeGkbJBjA5K9oiFbQdg+MtXUFHAqhS0qKKkUYFV
+	 AczqSMl29+V/tDILESkDCVFvzRr4q1J0uSnt71rnaHT4eKfjxeD8flpQSmfZCSrSq3
+	 bSr/yLHt3PS5DkOfTj7TeETxhOlS927XY7Z+UMvZgoqQ8KgiyNzqFr7hslA2lvnr0E
+	 kDwXbdDE7DTjj8eLLrclj6sYXCW8PBLR9PgiaxJjl1XYl4bKvtpnHPIJXbwVRtjFfE
+	 E8qe07VZn7Geg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v3 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Thu, 17 Dec 2026 14:03:24 +0000
+Message-ID: <20261217140440.2825660-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints
- in D0
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Igor Velkov <iav@iav.lv>
-In-Reply-To: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
-References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
-Date: Thu, 17 Dec 2026 19:30:58 +0530
-Message-Id: <179751605840.62896.434814466559273117.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5938;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=dEx4xBdsSpuhtRTKHX1XYBuX+jZIE6+Fwc6AScy2rc0=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI+sdt1yhj4W4TlrT/j6mMBzp68cJGMum7zbJu
- rv2hBRhUmaJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayPrHQAKCRBVnxHm/pHO
- 9ZyBCACA+SG9hEjqzWmbIWgEastfzBp3jEFmVQyCqhiswQ8P+iKyn+/vJZ+LhJPiXVKFTr5mIBy
- b8O5tWAC5xIJY+9r6cBWe9MDfcPNqKsencBSEooRBU2NRJKmWx4j56q1Qlc18SeL69Gn/3xB6hT
- 2Y+j+ouU05jkIzAv1Y6lZGkGzlaPKjCW9xZQZthNRx6znXje95qsA5IQvWqlkAAH5cPsLkDL2wb
- 1HI5U/6WKHKU1KRWjmtxk0SMp0GqKo53cKrvONFx0702rnf9Y7AuFFfgO4msVWDRcWqaE5bpC+k
- SCAHu1ChnThJnUUPLf/sM9wBR/dYwkOFnoxjkWbE5vnK/rj+
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,160 +86,100 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, Bjorn Helgaas <bhelgaas@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-arm-kernel@lists.infradead.org, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-11 03:51 +0000, Igor Velkov wrote:
-> The driver runs its suspend callback on every system sleep transition,
-> including hibernation freeze and the quiesce step of the kernel that
-> loads the image. The PCI core leaves the endpoints in D0 there, the
-> link does not enter L2 after PME_Turn_Off, and hibernation aborts:
-> 
->   rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
->   rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
-> 
-> Outside firmware suspend, broadcast PME_Turn_Off and power the port
-> down only if pci_host_common_d3cold_possible() allows D3cold for the
-> hierarchy, and skip resume if the port stayed up. This also keeps the
-> port up across suspend-to-idle with an endpoint in D0. Firmware suspend
-> powers the port down as before, because the firmware may cut its power.
-> On restore, power the port down and bring it up as on resume, because
-> the kernel that loaded the image may have left it in any state.
-> 
-> Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> Tested on pci/next of 7 Dec with this patch, before the firmware suspend
-> check was added (it is false on these paths), ROCK Pi 4A with a WD SN770
-> NVMe: 5 of 5 hibernation cycles restored; s2idle 10 of 10 with ASPM
-> disabled (NVMe in D3hot, port powered down) and 5 of 5 with ASPM L1
-> (NVMe left in D0, port left up), the NVMe readable after each. Deep
-> sleep does not resume on this board, so the firmware suspend path is
-> untested.
-> ---
-> Changes in v2:
-> - Broadcast PME_Turn_Off only if pci_host_common_d3cold_possible()
->   allows D3cold, instead of dropping the freeze and thaw callbacks (Mani)
-> - Keep powering the port down on firmware suspend
-> - Keep the callbacks listed one by one, now with freeze and thaw:
->   NOIRQ_SYSTEM_SLEEP_PM_OPS() followed by .restore_noirq trips
->   -Woverride-init with W=1
-> - Drop the comment above the pm_ops (Mani)
-> - Say "Fix" in the subject, add the Fixes tag (Mani)
-> - Rebase onto pci/next 403f34154288
-> - Link to v1: https://lore.kernel.org/r/20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv
-> ---
->  drivers/pci/controller/Kconfig              |  1 +
->  drivers/pci/controller/pcie-rockchip-host.c | 42 +++++++++++++++++++++++++++--
->  drivers/pci/controller/pcie-rockchip.h      |  1 +
->  3 files changed, 42 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
-> index d246bbe37948..5685b501358c 100644
-> --- a/drivers/pci/controller/Kconfig
-> +++ b/drivers/pci/controller/Kconfig
-> @@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
->  	depends on OF
->  	depends on PCI_MSI
->  	select MFD_SYSCON
-> +	select PCI_HOST_COMMON
->  	select PCIE_ROCKCHIP
->  	help
->  	  Say Y here if you want internal PCI support on Rockchip SoC.
-> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
-> index 1e1556e436b8..285429225efd 100644
-> --- a/drivers/pci/controller/pcie-rockchip-host.c
-> +++ b/drivers/pci/controller/pcie-rockchip-host.c
-> @@ -25,8 +25,10 @@
->  #include <linux/phy/phy.h>
->  #include <linux/platform_device.h>
->  #include <linux/regulator/consumer.h>
-> +#include <linux/suspend.h>
->  
->  #include "../pci.h"
-> +#include "pci-host-common.h"
->  #include "pcie-rockchip.h"
->  
->  static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
-> @@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
->  static int rockchip_pcie_suspend_noirq(struct device *dev)
->  {
->  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-> +	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
-> +	bool pme_capable;
->  	int ret;
->  
-> +	/* Keep the link up unless firmware suspend or D3cold may cut power */
-> +	if (!pm_suspend_via_firmware() &&
-> +	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
-> +		return 0;
-> +
+These issues were reported by Sashiko.
 
-Still, if the link fails to enter L2 state during s2mem or D3Cold allowed state,
-the driver should continue the power down procedure with a warning. Refer,
-dw_pcie_suspend_noirq().
+This v3 series incorporates the latest review feedback across can327,
+f81604, kvaser_pciefd, and ucan, rebased onto latest linux-next.
 
-And you are not handling wakeup from D3Cold. Which is fine, but you need to
-mention in explicitly in commit message and with a TODO comment.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): note -ENODATA error return accurately in the commit
+   message (no code change)
+ - f81604 (patch 6): align commit message with the teardown sequence and
+   still enter reset mode in f81604_close() unless the device was
+   disconnected (-ENODEV)
+ - kvaser_pciefd (patch 7): bound DMA reads using the Classical/FD frame
+   length while preserving the existing can_fd_dlc2len() word stride
+ - ucan (patch 8): replace non-existent netdev_warn_ratelimited() with
+   if (net_ratelimit()) netdev_warn()
 
->  	/* disable core and cli int since we don't need to ack PME_ACK */
->  	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
->  			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
-> @@ -863,6 +872,8 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
->  
->  	regulator_disable(rockchip->vpcie0v9);
->  
-> +	rockchip->powered_down = true;
-> +
->  	return ret;
->  }
->  
-> @@ -871,6 +882,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
->  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
->  	int err;
->  
-> +	if (!rockchip->powered_down)
-> +		return 0;
-> +
->  	err = regulator_enable(rockchip->vpcie0v9);
->  	if (err) {
->  		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
-> @@ -893,6 +907,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
->  	rockchip_pcie_update_txcredit_mui(rockchip);
->  	rockchip_pcie_enable_interrupts(rockchip);
->  
-> +	rockchip->powered_down = false;
-> +
->  	return 0;
->  
->  err_err_deinit_port:
-> @@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
->  	return err;
->  }
->  
-> +static int rockchip_pcie_restore_noirq(struct device *dev)
-> +{
-> +	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-> +
-> +	/*
-> +	 * The boot kernel may have left the port in any state. Drop the PHY,
-> +	 * clock and 0.9 V references held in the image so resume starts afresh.
-> +	 */
-> +	if (!rockchip->powered_down) {
-> +		rockchip_pcie_deinit_phys(rockchip);
+v1 => v2:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
 
-Don't you need to mask IRQs here? PCIE_CLIENT_INT_MASK/PCIE_CORE_INT_MASK?
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
 
-- Mani
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
 
+ drivers/net/can/can327.c                      | 17 ++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 +--
+ drivers/net/can/usb/ems_usb.c                 | 14 +++---
+ drivers/net/can/usb/f81604.c                  | 45 +++++++++++++------
+ drivers/net/can/usb/ucan.c                    | 38 +++++++++++-----
+ 9 files changed, 113 insertions(+), 44 deletions(-)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
 
 _______________________________________________
