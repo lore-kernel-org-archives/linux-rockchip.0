@@ -2,82 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CD2606A323
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE20606A32E
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tMOx+KM5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qn+yB5UI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cb3L8UtG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=A3jlRmKq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z8GDXuDt68NcYckwhEe3AhQs5LeSOlwYERy8lr9MVzQ=; b=tMOx+KM5lrngve9A6UypwIlxty
-	GCy7CkMRtAVzzzrd+8SKwUsySCTknFTws3WvIwQRH0eqficdR1L6l753PNa9LmBsoQBZOItmeS3wv
-	hr6yag7IhAhlRSrzAB9oEQJMG4aQV9eN1P0xEuO697F0fzsqaLFwatpmnaQXuToLCx6EWkzw3sBVt
-	gLZ305HK5HffN5OwQc9bTcpaLjM4i33vLMKIhsOcQK3luMV2TZgvSgp0UP5Pd8KGvIv6FTjb0MJPF
-	rIj9rsrOauW4Db+lAxw1WkzwdxSRNFB691hXypYpJ7q7VT/r2JmRoabYyJMQ8f2Yam3aqUcmn4o+u
-	vrAhL17w==;
+	bh=SUtwI9eNFJCYPswyXQjyQQDQ8O3lxoLaH3k9Dheidbo=; b=Cb3L8UtGrNbJ2c56F/84wX6Bmh
+	qTFaWXo62NlIqybCxkXCDIKOIrC7GoCN9IdNeqXFTsas1uzxKKFDqy9Fp3d/yfK7FkyAOB+lSDHEw
+	HUD5cf5JL+3DWWgXAQDrRtbScv+k/b1lxg5e1SA8AyGKhhlWJUZkNv8hwwuokaIATa5+82udbJWAJ
+	WK/4pDEjNtbvTXgkubRCDMWvssu4gQzLgv4AOF6R27VaRRU5kwAejbRnkXdVCElC06c/e92fmhi4e
+	+g0PiHiSph0zdbHjY6b775cYs6VhMQytXVpfTK8G6r9tbtU+8mOMg3jveKRPQvXeJiZ/+Em2BE4M5
+	ugaxKbfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJHH-00000000TMU-06T2;
-	Thu, 17 Dec 2026 21:44:43 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xeJOC-00000000TwV-27h6;
+	Thu, 17 Dec 2026 21:51:52 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJEV-00000000RgF-1ZAe;
-	Thu, 17 Dec 2026 21:41:56 +0000
-Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 010C12813;
-	Thu, 17 Dec 2026 22:38:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797543538;
-	bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qn+yB5UIqQbXW/wAUELuaY6bREACQZhBDXhwbztWtp6KTbcTngW4bGqorvpFI8cBF
-	 K0s6lav3ctXCg/y830UCsO/LXzz3yzPwgzwLKrYZNUtgZIqZhulB43Hzccsz6kBza0
-	 pJmH2f7GMEWWm3m5pwTHI+sgKj6yQ1RoVwt8Azek=
-From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:39 +0000
-Subject: [PATCH v2 15/16] media: rkisp1: Expose startup and shutdown
- functions
+	id 1xeJO9-00000000Tvv-1zTw;
+	Thu, 17 Dec 2026 21:51:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=A3jlRmKq78VYtVXoYOpuAosmR7
+	0dWPDcTjPM2WTDPeSQp2zGrH6i4NJDC1OH4oLgZ21IwMs7ZzgYOUQecNpo1LU2krKqPTeeCFjKNbl
+	wpCPSEvNUTPCrwPoVcA8pfMKww2BVmI4J2OO/eSBxpDZXXf+MF9KrB5iKZzyHM90Jo+YaN2CG3b3j
+	IvVzFRT44NMQ1TZmqcipjJ1lA45xL45r4bbFXfbfPkrJ8VUYifEbXcu65ZzMPYqGZb1JCqre8glYL
+	DjVXpHVduK8+Vv39SFyplri1HFyxl3dtJ7lPrXfOkR8N6I3L6ERnUTM/HckBbnGcmsKOIiAU3LVev
+	lHLBokPw==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+Date: Thu, 17 Dec 2026 22:51:40 +0100
+Message-ID: <iCFGN2_mQBaEzxSldAuyBg@sntech.de>
+In-Reply-To: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <877bh8t9qe.fsf@pengutronix.de>
+ <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-15-bcabd822c335@ideasonboard.com>
-References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
-In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
-To: Tomasz Figa <tfiga@chromium.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Dafna Hirschfeld <dafna@fastmail.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Daniel Scally <dan.scally@ideasonboard.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6563;
- i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcTtgI9maC3DT0mozi1IipTmPE3WLccxEqgf
- XeslTjwp8KJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEwAKCRDISVd6bEV1
- MtaEEACDkQVWDvrplZn3X7bghj6DiX6ENRuP31DMgZhpBLmvaxmsyNBjeZ9bWyBk07sJw2tqRlO
- aF9dsPTabJYyvcNuicssOr/cgNusCnvW4S0Q1ZP7YcSiWa8Pu1WRFnYDxgKdPlUV1DT3LBf6CAj
- 5KH1eyw6nqj/uiaJLFMD129/t7gCuwsB6C+BRCxWchEd+VHHTfBURwvLy/OrxMOl9zFX5X0UJXo
- HgEOmRpAaNidGpmwBNnDrMyR0o6UyIYkUU4DsJBuclQ++z9zVE8gUyxaW+G4t88GS2C/pW8KvWs
- zclvs5CDQdOoZVEbu/zWRngM/XiGd0PyXVebiYTCYLLwLPFCk0S/UcGBTuAbgQOaiYwiaS/oux7
- amk+DpPjA633eb/TFTHvwNAi0NRJAQIeEalXRdKcdJ0DoM9+cV7PnVOfxpX2K/qr0kK0ljd+QKD
- +vQwTi8B7zqO0Ko5hLSG85HdBKVasJsGJUNGBWZFwAS8yTnVNRiGSVkE9StT67yNWN+J2YpelgJ
- O2AC7idD3JvuTE2Dzf4sugK5h/P30c+1gY368Mz2kfYtV9wmB+U8sIbxAUnkoJZ1SC+aC766ZEz
- M/3GaGLCrRusCfrg27iv9S9oj+4aZVTnpauhHR5KsFvSIi2YTz89QreOxsyq1lWL1BCVaDvBs6h
- Dh4YPmci1ho3qWg==
-X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
- fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134151_995664_752A0CC9 
-X-CRM114-Status: GOOD (  14.81  )
+X-CRM114-CacheID: sfid-20261217_135149_633819_9344D285 
+X-CRM114-Status: GOOD (  24.25  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,174 +68,53 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose the startup and shutdown functions throughout the module so
-that they can be called from different source files to the one that
-they are defined in - this is in preparation for the runtime resume
-and suspend operations being updated to accommodate hibernation and
-suspension with an active stream.
-
-Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
----
-Changes in v2:
-
-        - None
----
- .../media/platform/rockchip/rkisp1/rkisp1-capture.c  | 14 ++++++++++----
- .../media/platform/rockchip/rkisp1/rkisp1-common.h   |  9 +++++++++
- .../media/platform/rockchip/rkisp1/rkisp1-params.c   |  9 +++++++--
- .../media/platform/rockchip/rkisp1/rkisp1-stats.c    | 20 +++++++++++---------
- 4 files changed, 37 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-index 3204f5afe3bbf1a5de88d57b50a120e716b1345b..3e199814a50f4042624393ee28bbf3b6485e5844 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-@@ -953,8 +953,8 @@ static int rkisp1_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
--				      enum vb2_buffer_state state)
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state)
- {
- 	struct rkisp1_buffer *buf;
- 
-@@ -1061,7 +1061,7 @@ static void rkisp1_cap_stream_disable(struct rkisp1_capture *cap)
-  * rkisp1_pipeline_stream_enable() and disable the DMA engine.
-  * Should be called before video_device_pipeline_stop()
-  */
--static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1077,7 +1077,7 @@ static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-  * Enable the DMA Engine and call s_stream(true) through the pipeline.
-  * Should be called after video_device_pipeline_start()
-  */
--static int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1173,6 +1173,12 @@ rkisp1_vb2_start_streaming(struct vb2_queue *queue, unsigned int count)
- 	return ret;
- }
- 
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap)
-+{
-+	return vb2_is_streaming(&cap->vnode.buf_queue) &&
-+	       vb2_start_streaming_called(&cap->vnode.buf_queue);
-+}
-+
- static const struct vb2_ops rkisp1_vb2_ops = {
- 	.queue_setup = rkisp1_vb2_queue_setup,
- 	.buf_init = rkisp1_vb2_buf_init,
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-index 90942b22df313d83d9722cc550f01758cda9fa27..8f379a783da1fa97a330a7ec547354eb936cfadd 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-@@ -691,6 +691,15 @@ void rkisp1_stats_unregister(struct rkisp1_device *rkisp1);
- int rkisp1_params_register(struct rkisp1_device *rkisp1);
- void rkisp1_params_unregister(struct rkisp1_device *rkisp1);
- 
-+/* suspend / resume handling helpers */
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap);
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats);
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params);
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state);
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap);
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap);
-+
- #if IS_ENABLED(CONFIG_DEBUG_FS)
- void rkisp1_debug_init(struct rkisp1_device *rkisp1);
- void rkisp1_debug_cleanup(struct rkisp1_device *rkisp1);
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-index cc42b5afbf65a9a992323c40cff1a6fe2d8b61e4..1f08b57e616159a389411e13f9217c4f4fcddd57 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-@@ -2761,9 +2761,8 @@ static int rkisp1_params_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params)
- {
--	struct rkisp1_params *params = vq->drv_priv;
- 	struct rkisp1_params_buffer *buf;
- 	LIST_HEAD(tmp_list);
- 
-@@ -2778,7 +2777,13 @@ static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
- 
- 	list_for_each_entry(buf, &tmp_list, queue)
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
-+}
-+
-+static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+{
-+	struct rkisp1_params *params = vq->drv_priv;
- 
-+	rkisp1_params_vb2_return_buffers(params);
- 	params->enabled_blocks = 0;
- }
- 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-index fba95a1786be0d6782829a5604d41893dda8e826..c476310b401b39c3bf1784fcc6b521421192877f 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-@@ -128,23 +128,25 @@ static int rkisp1_stats_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats)
- {
--	struct rkisp1_stats *stats = vq->drv_priv;
--	struct rkisp1_buffer *buf;
--	unsigned int i;
-+	struct rkisp1_buffer *buf, *tmp;
- 
- 	guard(spinlock_irq)(&stats->lock);
--	for (i = 0; i < RKISP1_ISP_STATS_REQ_BUFS_MAX; i++) {
--		if (list_empty(&stats->stat))
--			break;
--		buf = list_first_entry(&stats->stat,
--				       struct rkisp1_buffer, queue);
-+
-+	list_for_each_entry_safe(buf, tmp, &stats->stat, queue) {
- 		list_del(&buf->queue);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
- 	}
- }
- 
-+static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
-+{
-+	struct rkisp1_stats *stats = vq->drv_priv;
-+
-+	rkisp1_stats_vb2_return_all_buffers(stats);
-+}
-+
- static const struct vb2_ops rkisp1_stats_vb2_ops = {
- 	.queue_setup = rkisp1_stats_vb2_queue_setup,
- 	.buf_queue = rkisp1_stats_vb2_buf_queue,
-
--- 
-2.43.0
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+QW0gRG9ubmVyc3RhZywgMTcuIERlemVtYmVyIDIwMjYsIDEzOjMyOjQ0IE1pdHRlbGV1cm9ww6Rp
+c2NoZSBOb3JtYWx6ZWl0IHNjaHJpZWIgQ2hlbi1ZdSBUc2FpOgo+IE9uIFRodSwgRGVjIDE3LCAy
+MDI2IGF0IDc6NDHigK9QTSBGcmVpbXV0IERpZW5lciA8Zi5kaWVuZXJAcGVuZ3V0cm9uaXguZGU+
+IHdyb3RlOgo+ID4KPiA+IE9uIE1pLCBEZXogMTYsIDIwMjYgYXQgMDQ6MTk6MTAgKzA4MDAsIENo
+ZW4tWXUgVHNhaSB3cm90ZToKPiA+ID4gT24gV2VkLCBEZWMgMTYsIDIwMjYgYXQgNDowNOKAr1BN
+IEZyZWltdXQgRGllbmVyIDxmLmRpZW5lckBwZW5ndXRyb25peC5kZT4gd3JvdGU6Cj4gPiA+Pgo+
+ID4gPj4gV291bGQgaXQgbWFrZSBzZW5zZSB0byBkZW1vdGUgdGhlIGNvbnNvbGUgbWVzc2FnZSB0
+byBpbmZvIGxldmVsIHdoaWxlCj4gPiA+PiByZXRhaW5pbmcgdGhlIHdhcm5pbmcgZm9yIERNQSBj
+aGFubmVsIGFjcXVpc2l0aW9uIGZhaWx1cmVzPwo+ID4gPj4KPiA+ID4+IFsuLi5dCj4gPiA+Cj4g
+PiA+IEkgd291bGQgZ28gZnVydGhlciBhbmQgYWxzbyBkZW1vdGUgdGhlIERNQSBjaGFubmVsIGZh
+aWx1cmUgbWVzc2FnZSB0bwo+ID4gPiBpbmZvIGxldmVsLiBUaGVyZSBhcmUgcGxhdGZvcm1zIHdp
+dGggZHctYWJwLXVhcnQgdGhhdCBzaG91bGQgaGF2ZSBETUEKPiA+ID4gYnV0IGRvbid0IGhhdmUg
+aXQgd2lyZWQgdXAgZHVlIHRvIHJlYXNvbnMgKCpjb3VnaCogUkszMzk5KS4gSXQgZG9lc24ndAo+
+ID4gPiBpbXBhY3QgYWN0dWFsIHVzYWdlIHNvIGl0IHNob3VsZG4ndCBhbGFybSB0aGUgdXNlci4K
+PiA+Cj4gPiBSZWdhcmRpbmcgdGhlIHNlY29uZCB3YXJuaW5nLCBpZiB0aGUgUkszMzk5IGV4YW1w
+bGUgcmVmZXJzIHRvIHRoZQo+ID4gUEwzMzAgbGltaXRhdGlvbnMgZGlzY3Vzc2VkIGluIDIwMjEg
+WzFdLCBJIHdvbmRlciB3aGV0aGVyIGEgY2hhbmdlCj4gPiBhbG9uZyB0aGUgbGluZXMgb2YgbXkg
+ODI1MF9kdyBwYXRjaCBjb3VsZCBhZGRyZXNzIHRoaXMgY2FzZSBhcyB3ZWxsLgo+IAo+IEl0IGlz
+LCBidXQgSSB0aGluayBvcmRlcmluZyBpcyB0aGUgaXNzdWUuIElmIHRoZSBVQVJUcyBjYW1lIHVw
+IGFuZAo+IGhvZ2dlZCBhbGwgdGhlIERNQSBjaGFubmVscywgdGhlbiB0aGUgc291bmQgZHJpdmVy
+IHdvdWxkbid0IHByb2JlLgo+IAo+ID4gV2l0aCBhIGZpcm13YXJlLWluZGVwZW5kZW50IHdheSB0
+byBjaGVjayBmb3IgbmFtZWQgRE1BIG1hcHBpbmdzIHZpYQo+ID4gYSBETUFlbmdpbmUgQVBJIGV4
+dGVuc2lvbiwgYXMgZGlzY3Vzc2VkIHdpdGggQW5keSBbMl0sIHdlIGNvdWxkIGF2b2lkCj4gPiB0
+aGUgd2FybmluZyBvbiBzeXN0ZW1zIHdpdGhvdXQgRE1BIG1hcHBpbmdzIHdoaWxlIHJldGFpbmlu
+ZyBpdCBmb3IKPiA+IGZhaWx1cmVzIHRvIGFjcXVpcmUgZGVzY3JpYmVkIGNoYW5uZWxzLgo+IAo+
+IChDQy1pbmcgRE1BIGVuZ2luZSBmb2xrcykKPiAKPiBTZWVtcyBsaWtlIGEgZ29vZCBpZGVhIHRv
+IG1lLiBGb3IgbWFueSBwZXJpcGhlcmFscyBETUEgaGVscHMgbG93ZXIgQ1BVCj4gdXNhZ2UsIGJ1
+dCBpcyBvdGhlcndpc2Ugbm90IGNyaXRpY2FsLiBVQVJULCBJMkMsIFNQSSBhcmUgYW1vbmcgdGhl
+c2UuCj4gT24gdGhlIG90aGVyIGhhbmQgc291bmQgZHJpdmVycyBhbG1vc3QgbXVzdCBoYXZlIERN
+QSB0byBiZSBwcmFjdGljYWwuCgp0aGUgcGwwODAgKGFuZCB0aGUgbm93IHJlbW92ZWQpIHMzYzI0
+NDMgZG1hIGRyaXZlciBjYW4vY291bGQgbXVsdGlwbGV4Cml0cyBkbWEgY2hhbm5lbHMgaS5lLiBq
+dXN0IGdpdmUgYSBkbWEtcmVxdWVzdCBhIGZyZWUgb25lLgoKVGhpcyB0b3BpYyBvZiBub3QgZW5v
+dWdoIGRtYSBjaGFubmVscyBjYW1lIHVwIG11bHRpcGxlIHRpbWVzIGluIHRoZQpwYXN0IGFscmVh
+ZHksIGFuZCBJIHJlbWVtYmVyIHNvbWVvbmUgc2F5aW5nIHRoYXQgbm9ib2R5IHNvIGZhciBuZWVk
+ZWQKdGhhdCBtdWx0aXBsZXhpbmcgb24gdGhlIHBsMzMwLCBzbyBpdCB3YXNuJ3QgaW1wbGVtZW50
+ZWQgdGhlcmUuClNlZSB0aGUgY29tbWVudCBhdCB0aGUgdG9wIG9mIGFtYmEtcGwwOHguYwoKCkhl
+aWtvCgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxp
+bnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQu
+b3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9j
+a2NoaXAK
