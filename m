@@ -2,59 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DB606A32C
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 14:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D2D606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 16:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k8iVY+bk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lb1lO1tW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Br7HOsx+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDSP85lE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JbuTtszpE7MvJ3ZND7sG2ntLl0yR4kSGcUiim4QXQ6Q=; b=k8iVY+bkPzepfa33t69dvAKOB3
-	+r5KeXauKdY+u9yaFbcrTRJOA5H8/zG/5jHQM7v42lQEospDeFYoGR5280DSGr9qDrSjrytkvDEXN
-	B2mqRS97b6wXpht9PA3BIjmCWvHGTKo85UJ5lJiD6F+Tp3Zc0K+/oP/RokYbygdXuoK4T0q1mvdDq
-	aJSheP22q4IP9dJYvbGzyMAt1X34GV1KqV0cnzmodkK426q2/5DHQE89cH+jHUYXfkeWIleksR2kS
-	Ujuucm4cAmFKfOqDWt2POJOwoni3hvNWLnH4IL20VgL1AERPKuR0TeJke1tt8waEBwiZpreLMVXC8
-	WYh+JttA==;
+	bh=xsEz6bXmrkdhAVRQZfUsWqMH9S1CaT0/PgjAJyFZ9EY=; b=Br7HOsx+mIz273XueSWST7ts2A
+	EK0XmNbUZgzAzud1i0u0yPZMng5r/IdNauk/BesLYJbElaffLi3Ye7jfAsWHyyDZ6OaR+iaEyiddb
+	qdB2Vk5ZD3BdlEZmfKcSJKsD4vtdxjPXF1O7T+vJSojq78EQLxESay7KT3XQz2K6NT0c3qIo+a/q/
+	gfgmoUVUK4eZrFkxdwIUJX28+wxz9dTgeJgHf1Jk00T1n7jEVMEc0Du/TSOyjZ55kkwIhku6EIFXd
+	yxZHgZYtzncln5UjIZkcLpo6ZRx0VJZPNCS0ttarJjs4ukBsQJtuCNe5LUZVv8mNeeWcoQvsbJ9rw
+	bDn+k8RA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEz-0000000H0Cu-2ivc;
-	Thu, 17 Dec 2026 14:13:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeENB-0000000HNl3-3UzA;
+	Thu, 17 Dec 2026 16:30:29 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEy-0000000H0CG-3TIg;
-	Thu, 17 Dec 2026 14:13:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4BAA443833;
-	Thu, 17 Dec 2026 14:13:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4171F00936;
-	Thu, 17 Dec 2026 14:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516832;
-	bh=BeStqUpybOQEWf9m4iv5Wtm19YI7yDCCpdEivwl8u0k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lb1lO1tWctXop/9vcR3zcwB/ILfMjK6/R5Ex3K8S1YxJ5bTb67hVuSgbWSnFzYLy+
-	 FEDjooTBNMd7k1DQTEoVPLeicbEq+E+4pVaHc9NINS3zCO3arwWFGfgZsMGpjob/qe
-	 CiIJQjglAXIY55C2G2lGYkF8NVPBbqSrFF2L1eHZjsx4/kpiycPYGKNRJISpLomq8q
-	 kfSehZZgLIJ+oRT1ka5bqej/kzMtReQLtMpoxSs/i56gwvHRVLat1g+Jba7DaD2AHK
-	 gVxR8V4eHB7QzwgLAewH2MagP5GiNkkWnhQoWzB0E1U5RBZ553I4BSmlNXmTSpQnUE
-	 JArd0boCcaMVg==
-Date: Thu, 17 Dec 2026 08:13:50 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v9 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
-Message-ID: <179751683023.3790388.1160812709136640616.robh@kernel.org>
-References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
- <20261215121235.3176738-2-damon.ding@rock-chips.com>
+	id 1xeEN9-0000000HNkQ-0Ukp;
+	Thu, 17 Dec 2026 16:30:28 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0F5644E41A06;
+	Thu, 17 Dec 2026 16:30:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3A7460439;
+	Thu, 17 Dec 2026 16:30:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A5280103C1F4B;
+	Thu, 17 Dec 2026 17:30:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797525019; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=4CFWRKghRmD8QZUDF7nYoNssycKEivl/+vfVb1ipGKs=;
+	b=kDSP85lEI47YI0X1cLjo+KV6HMO+pxGaM0vq01t5kozMqkoMnDHDMEVONKtKuKmdLDalPh
+	4HpvB1+Mw50P4iM+O1qPnLqW7Y8W2YrUoSl8AezCvCS+moLAO8sgNeGL8ChMukCN5K6vPY
+	1N7q3k8//v1xqTLibTP3Fqs/0VR6fy5pdwmdWeVJkaTfGSB0v9JXFUt3Ook/bGr6bSd1sA
+	1Z36IrZQ+qKqEQ6kfyRByRWhtmL4Mk++heH5vPeuPQ8qMBPZ3Yy0+7OcwaTiFLihz5aYv/
+	NgpaMVtMJnyDJDaq3S8DYRUalYjga9oYLhOipQ/10dBPpEab+hC63ITOSY9RgQ==
+Message-ID: <5b81789a-1a8b-499b-8724-6d13bde986b6@bootlin.com>
+Date: Thu, 17 Dec 2026 17:30:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261215121235.3176738-2-damon.ding@rock-chips.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ stable@vger.kernel.org
+References: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_083027_472975_FD69248A 
+X-CRM114-Status: GOOD (  43.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,89 +79,218 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko Stuebner <heiko@sntech.de>, linux-pwm@vger.kernel.org, linux-iio@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>, Detlev Casanova <detlev.casanova@collabora.com>, Lee Jones <lee@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Amin Gattout <amin.gattout@gmail.com>, mfd@lists.linux.dev, Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Michael Riesch <michael.riesch@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, William Breathitt Gray <wbg@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
-On Tue, 15 Dec 2026 20:12:31 +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
+On 12/15/26 13:32, Alexey Charkov wrote:
+> Stop the DMA on shutdown, so that it no longer writes to memory once
+> kexec hands that memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in the stmmac core, behind a platform
+> wrapper, so that the other glue drivers can adopt it as they get tested.
 > 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
+> Don't rely on userspace taking the interface down first: "kexec -e" from
+> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
+> the reboot syscall itself since systemd v261, as do initramfs loaders.
+> On an RK3576 board with the link up and LAN traffic flowing, the next
+> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
+> corrupt") or oopses later, with frames sent after the handover found in
+> its memory.
 > 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
+> Stop only the queues, the DMA and the MAC, as suspend does, and leave
+> the PHY alone: closing the interface would detach the PHY and assert its
+> reset, cutting off Wake-on-LAN through the PHY on power-off.
 > 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
+> Cc: stable@vger.kernel.org
+> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+> Testing: on an RK3576 board. To make the problem visible, kexec with
+> --no-ifdown while another host sends frames to an unused unicast address
+> and the old kernel's interface is in promiscuous mode, then scan the new
+> kernel's RAM through /proc/kcore for frames sent after the old kernel
+> printed "Bye!". Without the fix, the next kernel failed to unpack its
+> initramfs, hung before mounting the root filesystem or oopsed, and the
+> scan found such frames in pages the old receive ring had posted. With
+> it, 5 of 5 kexecs booted with no such frames.
 > 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> As after stmmac_suspend(), the interface stays up with NAPI disabled, so
+> a dev_close() after shutdown would disable NAPI a second time and never
+> return. Nothing in the shutdown path closes it at that point.
+> 
+> The other platform glue drivers will follow through net-next, once this
+> reaches it.
+> ---
+> Changes in v4:
+> - Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
+>   leaving the PHY alone instead of closing the interface, which drops
+>   the Wake-on-LAN and adapter reset handling (Maxime)
+> - Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
+> 
+> Changes in v3:
+> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
+>   follow-up through net-next (Maxime)
+> - Point Fixes: back at the dwmac-rk driver
+> - Leave an interface alone on power-off when its PHY handles
+>   Wake-on-LAN too, and check for that under RTNL (Sashiko)
+> - Drop a pending adapter reset on shutdown (Sashiko)
+> - Mention "systemctl kexec" in the commit message, as systemd issues the
+>   reboot syscall itself since v261
+> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
+> 
+> Changes in v2:
+> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+>   it in every platform glue driver, calling it from the dwmac-sun8i
+>   shutdown callback too (Maxime)
+> - Leave an interface armed for Wake-on-LAN alone on power-off
+> - Point Fixes: at the original driver, which every platform glue
+>   inherits the problem from
+> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+>  drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+>  5 files changed, 41 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 051f338bb71f..dfe87c2461bc 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> @@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+>  
+>  static struct platform_driver rk_gmac_dwmac_driver = {
+>  	.probe  = rk_gmac_probe,
+> +	.shutdown = stmmac_pltfr_shutdown,
+>  	.driver = {
+>  		.name           = "rk_gmac-dwmac",
+>  		.pm		= &stmmac_simple_pm_ops,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> index db5d144adbc9..740aedf29fe2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
+>  int stmmac_get_phy_intf_sel(phy_interface_t interface);
+>  int stmmac_resume(struct device *dev);
+>  int stmmac_suspend(struct device *dev);
+> +void stmmac_shutdown(struct device *dev);
+>  void stmmac_dvr_remove(struct device *dev);
+>  int stmmac_dvr_probe(struct device *device,
+>  		     struct plat_stmmacenet_data *plat_dat,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 033e1a1bd3b6..f02f1c400306 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_suspend);
+>  
+> +/**
+> + * stmmac_shutdown - stop the DMA on shutdown
+> + * @dev: device pointer
+> + * Description: Stops the DMA, so that it no longer writes to memory once
+> + * kexec hands it to the next kernel. Leaves the PHY alone.
+> + */
+> +void stmmac_shutdown(struct device *dev)
+> +{
+> +	struct net_device *ndev = dev_get_drvdata(dev);
+> +	struct stmmac_priv *priv = netdev_priv(ndev);
+> +
+> +	rtnl_lock();
+> +	netif_device_detach(ndev);
+> +
+> +	if (netif_running(ndev)) {
+> +		mutex_lock(&priv->lock);
+> +		stmmac_disable_all_queues(priv);
+> +		stmmac_stop_all_dma(priv);
+> +		stmmac_mac_set(priv, priv->ioaddr, false);
+> +		mutex_unlock(&priv->lock);
+> +	}
+> +
+> +	rtnl_unlock();
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_shutdown);
+
+I tried to make sense out of what sashiko is saying. It suggests it
+hangs when shutting down while the iface is down, but that doesn't
+happen.
+
+It would if napi is disabled but the interface is running, a known
+problem that can happen if for example setting the MTU fails.
+
+There's been a few series for that, they were too big to go in as is,
+but I expect this'll eventually trickle down into net as well.
+
+So to me, it looks like this patch is correct but sashiko ain't happy
+because some other parts of stmmac are broken.
+
+I'd go with that, but I'm open to alternative approaches :)
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
+> +
+>  static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
+>  {
+>  	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> index fc5c62b77588..b5cc3121de0c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> @@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+>  
+> +/**
+> + * stmmac_pltfr_shutdown - stop the DMA on shutdown
+> + * @pdev: pointer to the platform device
+> + * Description: Stops the DMA, so that it no longer writes to memory once
+> + * kexec hands it to the next kernel.
+> + */
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
+> +{
+> +	stmmac_shutdown(&pdev->dev);
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
+> +
+>  static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
+>  {
+>  	struct plat_stmmacenet_data *plat_dat = priv->plat;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> index 6e6561e29d6e..6da0f0d403d8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> @@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
+>  			    struct plat_stmmacenet_data *plat,
+>  			    struct stmmac_resources *res);
+>  void stmmac_pltfr_remove(struct platform_device *pdev);
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev);
+>  extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
+>  
+>  static inline void *get_stmmac_bsp_priv(struct device *dev)
 > 
 > ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
 > 
-> Changes in v9:
-> - Align the "#pwm-cells" description with the schema: the property is
->   required for the PWM function but not forbidden for the other modes.
->   (Sashiko)
-> 
-> Changes in v8:
-> - Simplify the "#pwm-cells" constraint to require it only when the
->   "rockchip,pwm-mode" property is absent or "pwm", instead of
->   forbidding it for the other modes. (Rob)
-> - Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
->   (Sashiko)
-> 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 131 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> 
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Best regards,
+> --  
+> Alexey Charkov <alchark@flipper.net>
 
 
 _______________________________________________
