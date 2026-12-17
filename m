@@ -2,63 +2,131 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA117606A321
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 02:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72199606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 02:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oRSs8J8O;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ck9omjHx;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=W1qAKM2J;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=306WL/0K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:Cc:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oFSBW6J9XW3u2ouI8X87XravAS7hEpfo0q/vddK7nUY=; b=oRSs8J8OJcXhE3A33v/UfXCn5O
-	C8Ap9URyeaxF6SBQo9KdfLbMpZphhaD5teiL16wT5EgGChX12xudHiolCOXWv4EkPBOcuvpxboxKZ
-	/PQfc5dPzqEVLrz3S7xZX1MDglXVWdd1aRbuIq08+e+jiEhbWh4FWSgu486Kb2qCLiH50yr/1puOX
-	CGp5xaCFL2A82B9ilVqbaBsdsVb/7VKjmHNMsh1vR3ezkEUku6UoZQ6d+v7lclvJS1P/SvEK742k0
-	1RYJwJiP1vBR0KMaUf01skyL14DoilJrW2Td7gIq/7CmolhfOyq03f7Ax2uSfZ8PZrAmBcxH+g+Kg
-	aUqxrq/g==;
+	bh=hc2Dojs8KBj9yIcqcypQEOVB9iopN8gOpDa68mSs//o=; b=Ck9omjHxw7TllBDI1fCzLvHW/i
+	o7tKNBDdwv3sRq6d+ql6vB2hYFd+9j3omYvq8cvUvP7IZxr1WmgKpeL4jd9VtrwqUh3CXt21WcPMo
+	SBC8aRtajpoiZJJcD+s4p9vChMAEESZ1Ja/w0A/EfODCavZNeWrrlbu0NddmYnav+oHgg8hlpG07J
+	zMAfb+Af2feFIB+lkiYVl1ZWy3qG0imFFdxDHlccfxjgPX4y03c2rlMDt3V7Qwx9G2UlTU7BvVpbi
+	Z3PjRwE8/yfrReGT6+n4EZV5ZzadXKhNl6Tu9dM1ncZUhGEM65c9aaHF+9oygabGl0HzTuQJV7mPw
+	G48VEQtQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe0vs-0000000FXC0-1srC;
-	Thu, 17 Dec 2026 02:09:24 +0000
-Received: from mail-m128223.netease.com ([103.209.128.223])
+	id 1xe1SV-0000000FaMh-1p8d;
+	Thu, 17 Dec 2026 02:43:07 +0000
+Received: from fout-a1-smtp.messagingengine.com ([103.168.172.144])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe0vp-0000000FXBX-0GV3
+	id 1xe1SR-0000000FaLl-26Rg
 	for linux-rockchip@lists.infradead.org;
-	Thu, 17 Dec 2026 02:09:23 +0000
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 713962ff6;
-	Thu, 17 Dec 2026 10:09:10 +0800 (GMT+08:00)
-Message-ID: <a1886f88-1cba-48c2-923e-8576f7f9df6e@rock-chips.com>
-Date: Thu, 17 Dec 2026 10:09:09 +0800
+	Thu, 17 Dec 2026 02:43:05 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5B958EC029D
+	for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 21:42:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 21:42:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797475379; x=
+	1797561779; bh=ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=W
+	1qAKM2J259xCOOTjXBUPBEmrrAfvAwXTxHsxYatnKpzzFhxrX2y/eMDQT8V44ZDG
+	10bcCkIkmtQ3YiIsFyraWAcEGBV69u9/iqfE+wNZXxpjYyDjo8zgV6YJy8QkICsF
+	06QT14I+ArIjLMapiscTysy67q0+Lb0QSghGvuo9D0tug1z3LdBzJmZ59E5zmlzZ
+	C/BANO6RFAZYzOfhv07x93YSUtgCR0YjunHA0tZDkvE9NSdNFtvWPy731OHc6nv7
+	Tgi8GRdMe/MRORqbur4nIpEvzo/zSjWHcNKyuNsSJEV9YPJse4izG+22JmNddJMB
+	SDhwrcseQlfg9xNoc0dUg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797475379; x=1797561779; bh=n
+	tsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=306WL/0Kr6rJFh/po
+	TfMWNzYZvLNNoo01Pby2rLxFvCQoPlmGvgUOJfXr8QTRiDUyqAk+LZbahgNvwCX7
+	ScPSqEvwz8nRmQ9BLdOwntaQP4l9uGPRxxcDkBwCPctglhzihqPmnwri6L7k4WBy
+	Bc2wwcdhWNYV3BfRuSY6IGEkTK38utJPSYrDT5QJYP1vB8hq5Lq5Mgvlh3/FGaAw
+	cFITu++9RDu95REVte3h5zKSH9bb+NhP40quILWMoL2dXE6bnXzAr4W/OU+6rUF5
+	AeL+/zjvzzmSCPRsBi0kRCovTRZqavYYtD3OCkDfpsI651IUc4N4OwoP+TYF77KI
+	p+KyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797475379; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm2:rsa-sha256:Wb8cOjmjwlzScPdPRnwuHpd19ngwbK9xa3b8NozHajMFIFk
+	xuQZ8ffvaRUJLunxU9jvILxdQ+yaX1eCnGQDR4VIwHWZBzy1Rb7Ge4HxMV2D5Hii
+	kBwZIGyb28Z+q3kc4MF3b4C+REAkJQXebqllV0HmoXAfINqkM+4B/M/jxqZrH7e2
+	CRIMhxqB7u2dqpVq8MD+q0MBHWpD1UqATVREgRjFxBm/G0tdYVUBv4sHXHxiEYGe
+	mLHO6g8AMV6ZSOuNYC5o9HccPKGiMCDkW5dGsdQSLyLNE4rc2VRALaTKaVlkiYfl
+	nsWxFbt2xDcIxgtXKeIzpsWDDc7psn8Bcm3Ht7Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:KQHjNYNguDXczqKYGVygMAtOW3Gov4FsimhfRMbsWTc=:ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=;
+X-ME-Sender: <xms:MUwja_DjBSvIyp6k2ffAp_HJrP0scUy-bZlUfr4kRYbLAPesOrzmyg>
+    <xme:MUwja-748a5MV8QHHLCI0ju16VpnO20al9Ef7ffeaVVauBDNm3QRTRbg2VH2mJPB_
+    yRfPOZrbkwp7flvH_TnONKeCxW-5WnjDw2xP4CRTECNCP6gFmKvFt4>
+X-ME-Received: <xmr:MUwjazEPFJKvA5M8A7D7rNFW-k6Ct52uTvTx9chDmVWlHpuKSdr4zBvpqacuTDO7Xx9KczT7KIWp0ZKlwKiYE_1uE057OE0YvJG6H2FGWQ>
+X-ME-Proxy-Cause: dmFkZTFwBIBbTrXzj3xivXUhVMSdpliVCOnJFkNb6RnuTMBmCG6HowCIhuRkP/okTRtj7T
+    xAizMa62nHXb6OSRqmzQ2dL9Uv0OkXU2hTMAiCZS/eUsW5WDCnn2UXqi5LJ9wEziBS+IDZ
+    ZeW2PYNj6YYzaK6454jGEA54LB8PU1f4IQRrPHzBDPlqOptTNldd+a48+nbQ/A55raXgtU
+    fVGaGrg0TaEavGqYQRgXpIWtPEdISTrHzm/LSZWFl4oPwNVXBac/Q4kNXBjKC5mhqv3Uql
+    EHkPZkcDa6Hl2P5opLdEe7dgYKXZmn8eQ5X0TFQQ/d+Rzo9+xKsJA7K8edCLltMiMfMiQv
+    WEO5zAAy4B0DL17IMBQkJVnHCpg27LIddiBXXkFV89o5m0RD/Pj/gu1XKFpguf7JS3OZwk
+    szcidKRy9c1l9jrY+0JKmCRiXntnnCuCl9UNZrQR/80eOKbqfcwx1sjVUfc4VhjfZFKhLz
+    ABWn7oSAv6fzm4B8zSyTd8EF4IP8Qykf0sCu1IGVr/JSzi+9HXqyqKh78UuwYzGtdnWbHG
+    t8mAmdari4Mq+22yll9GUR30WArXd+Ind10TS1DHy0VFnefYscZ8srj4CMDJ0rmTJIsafI
+    Mjntx7TgdvaCkJn0vNSABj971Yxx6OLzD7YBHNwxYBumBB8wtevJvDUwRtFw
+X-ME-Proxy: <xmx:MUwjaxT8lPMClE6um71JZLKtaGQ25R1e-CR2dAuEA6djSAyEC1F2fA>
+    <xmx:MUwja1dSBioVehDI8qbNn2VCIrTz4RkeX5hvyQ2hRc8zMGvRsM5bow>
+    <xmx:MUwja_gCYZraZR0w-rALArg7nWVnRCOpdI9RnyAOxUQtdb2lNY8ckg>
+    <xmx:MUwjawK2jmr13M8lojah-GgovkbrUN0ktnrYk3M5kd4ElUSxKVyn7Q>
+    <xmx:M0wja6Jj0wZX2Rzrke2Jo3xLwyTiGdH0uo-m01kCqtbFqFn3cL4DiXIn>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 21:42:52 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v8 12/13] accel: rocket: Return the error when a job of a submit fails
+Date: Thu, 17 Dec 2026 15:42:30 +1300
+Message-ID: <20261217.reply-v8-12-sob-2@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217001735.3242899-13-midgy971@gmail.com>
+References: <20261217001735.3242899-1-midgy971@gmail.com> <20261217001735.3242899-13-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
- imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-To: Bjorn Helgaas <helgaas@kernel.org>
-References: <20261216220523.GA2712664@bhelgaas>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261216220523.GA2712664@bhelgaas>
-X-HM-Tid: 0aa281c2b19a03a4kunm9f13638d5c9d6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1IVhhCHk5NGUJKT0JKGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RihKh2FwJ3Dwkjg73nfDoaD1/SU3SXzUbMx/UYVSjWyoTT/GBvLkRdfh+2l17+SMs2xfCI+2tmjWAWXdmw9i1VuidzjP5XDOE4JkdrcGtv5zoF5K882mg0mtmuL9M3TnHXGifwgcgWHGqeYkWrlb7jvSx6YgNz53xKJtkzDxDAI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_180921_684179_483D8B92 
-X-CRM114-Status: GOOD (  11.62  )
+X-CRM114-CacheID: sfid-20261216_184303_878922_D60BEC73 
+X-CRM114-Status: UNSURE (   6.02  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -69,39 +137,39 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQmpvcm4KCuWcqCAyMDI2LzEyLzE3IOaYn+acn+WbmyA2OjA1LCBCam9ybiBIZWxnYWFzIOWG
-memBkzoKPiBPbiBXZWQsIE5vdiAxMSwgMjAyNiBhdCAxMjoxODoyMVBNICswODAwLCBTaGF3biBM
-aW4gd3JvdGU6Cj4+IGR3X3BjaWVfc3VzcGVuZF9ub2lycSgpIGludm9rZXMgdGhlIG9wdGlvbmFs
-IGhvc3QgLT5wbWVfdHVybl9vZmYoKQo+PiBjYWxsYmFjayBidXQgaWdub3JlcyBpdHMgcmVzdWx0
-LCBzbyBhIHBsYXRmb3JtIHRoYXQgZmFpbHMgdG8gc2VuZAo+PiBQTUVfVHVybl9PZmYgc3RpbGwg
-aGFzIHRoZSBsaW5rIGJyb3VnaHQgZG93biBhcyBpZiB0aGUgaGFuZHNoYWtlIGhhZAo+PiBjb21w
-bGV0ZWQuCj4+Cj4+IFR1cm4gdGhlIGNhbGxiYWNrIGludG8gYW4gaW50IHJldHVybmluZyBmdW5j
-dGlvbiBhbmQgcHJvcGFnYXRlIGl0cwo+PiBlcnJvciBmcm9tIGR3X3BjaWVfc3VzcGVuZF9ub2ly
-cSgpLCBtYXRjaGluZyBob3cgdGhlIGdlbmVyaWMKPj4gZHdfcGNpZV9wbWVfdHVybl9vZmYoKSBw
-YXRoIGlzIGFscmVhZHkgaGFuZGxlZC4KPj4gLi4uCj4gCj4gSSB0aGluayB0aGVzZSBjYW4gYmUg
-c2ltcGxpZmllZCBzbGlnaHRseToKPiAKClN1cmUsIHdpbGwgaW1wcm92ZSBpdCBsYXRlciBvbiB0
-b3AgYmFzZWQgb24geW91ciBzdWdnZXN0aW9uLgoKVGhhbmtzLgoKPj4gK3N0YXRpYyBpbnQgbHNf
-cGNpZV9zZW5kX3R1cm5vZmZfbXNnKHN0cnVjdCBkd19wY2llX3JwICpwcCkKPj4gLi4uCj4+IC0J
-aWYgKHJldCkKPj4gKwlpZiAocmV0KSB7Cj4+ICAgCQlkZXZfZXJyKHBjaWUtPnBjaS0+ZGV2LCAi
-UE1FX1R1cm5fb2ZmIHRpbWVvdXRcbiIpOwo+PiArCQlyZXR1cm4gcmV0Owo+PiArCX0KPj4gKwo+
-PiArCXJldHVybiAwOwo+PiAgIH0KPiAKPiAgICBpZiAocmV0KQo+ICAgICAgZGV2X2VycihwY2ll
-LT5wY2ktPmRldiwgIlBNRV9UdXJuX29mZiB0aW1lb3V0XG4iKTsKPiAKPiAgICByZXR1cm4gcmV0
-Owo+IAo+PiArc3RhdGljIGludCByb2NrY2hpcF9wY2llX3BtZV90dXJuX29mZihzdHJ1Y3QgZHdf
-cGNpZV9ycCAqcHApCj4+ICAgewo+PiAuLi4KPj4gLQlpZiAocmV0KQo+PiArCWlmIChyZXQpIHsK
-Pj4gICAJCWRldl9lcnIoZGV2LCAiRmFpbGVkIHRvIGdldCByZWFkeSB0byBlbnRlciBMMjMgbWVz
-c2FnZVxuIik7Cj4+ICsJCXJldCA9IDA7Cj4+ICsJfQo+PiArCj4+ICsJcmV0dXJuIHJldDsKPj4g
-ICB9Cj4gCj4gICAgaWYgKHJldCkKPiAgICAgIGRldl9lcnIocGNpZS0+cGNpLT5kZXYsICJQTUVf
-VHVybl9vZmYgdGltZW91dFxuIik7Cj4gCj4gICAgcmV0dXJuIHJldDsKPiAKCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWls
-aW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+Hi Midgy,
+
+12/13 in v8 went out with you as author and my Signed-off-by first,
+over the new -EAGAIN hunk I didn't write. If you rework my patch,
+please either keep me as author with a bracketed note before your SoB,
+or take authorship and change mine to Co-developed-by once I've seen
+the code. As is, I can't sign off on that hunk.
+
+It also doesn't fix the issue: Mesa rocket (rkt_ml.c) uses drmIoctl(),
+which loops on both EINTR and EAGAIN, so mapping -ERESTARTSYS to
+-EAGAIN still replays queued jobs. (My v6 wording was wrong too, since
+drm_gem_lock_reservations() can return -ERESTARTSYS.) The real fix is
+the two-phase submit you mentioned.
+
+For v9, I'd just send v6's patch 12 with the commit message fixed to
+note the -ERESTARTSYS replay risk, and save the two-phase rework for a
+follow-up. If you keep the -EAGAIN hunk, please drop my SoB.
+
+13/13 looks good now, thanks.
+
+Jiaxing
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
