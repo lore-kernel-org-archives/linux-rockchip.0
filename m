@@ -2,124 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4442606A31D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 00:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A3A606A321
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 02:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ocT7+LA8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=NCI4W3rA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZwuVJYi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xWyef09g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFLphTEy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fx7jp6L8MviY81SRJ+HkN8CU0hkIsl9Rppq69c44zHQ=; b=ocT7+LA88DmdNAmy42spXPVBHG
-	1LFhEFe0oBZl2l0HmI7tXSKSMW3LcaltfHqF3Zy8/nXmCE83GkkUOdSJICXkUliVG6xlBTUTn/Uev
-	tHaShYwWe1dLBKGSHG76YMg43pDyo5JfeodRzIIeBac9PAXCLuPTBGv6EjY6A2U1GHVM2i7DpLM81
-	YVoOuu3CsMnGzX9/YGrwYpl0YUJbQVrvPdu/jznkWFCLGSpDwLeVjJ+mIAgVjsbRgk99jBqQW2SSz
-	ax51I6ROOjStX/qrX4Ew7ldCzFwxvOG1TbfAv95gbKFKLuh3mtvqTJO2b+aKibf2vCE/kegXHTvtJ
-	pGC2DJxA==;
+	bh=455oevRXYD1KxlT9GXim5H5NM6cQjAcF2AJvNbGer74=; b=xWyef09gR/xkiC0EzjxzZ9WP9E
+	Lt5kjQDbGT9yrPvWJ62dWHoA3y+J1X0XpodL1oQ9kei5rTarWox+WLjjLY4d7pTAb+U0J8z4AYDT/
+	CGqjwUIgENHs3WzxzXqJraS34JsML/FSrjB1hUAeaJBqTzcW+IS62FSf3c5KPAhsZWXKOSGBHZyWs
+	oqdMUWxiVKhx324YctwTyZqgoZFf110WGaIdEW0rtFOMUEP5sAe6ofMvSU9QL6+De94zE5awTP27Q
+	kq3LGk0Hu+IDuLcopmYPdr4xECikH9NNTWVegxBA0kgXxKQunlPN3zfFZHxxlu0jOLCcuYvcH0KyG
+	S+YoS2LA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdzD2-0000000FOes-3Nei;
-	Thu, 17 Dec 2026 00:19:00 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xe0tA-0000000FWra-3Ud7;
+	Thu, 17 Dec 2026 02:06:36 +0000
+Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdzBy-0000000FNar-3svT
-	for linux-rockchip@bombadil.infradead.org;
-	Thu, 17 Dec 2026 00:17:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=pDrZS686AZYZkNYpqjeBNg5Rh88OUKu0c0jmnRoCA2g=; b=NCI4W3rA0TUufBTMYPtubvPqcr
-	zvo2Txr79yfyOivW3irzSa1rQa0eA8XTZQam0wvtZlJfVtddcTSYOd/F2H6tjrJFEsNZ1jH6UZJuu
-	QWFq9OsA2C7qxwVKZ72XYFZBQ3qnG+SGj5RoNccR2iNDsPAJXT32RjnpJflPXP/Ttk88BJRsg4SyP
-	pjXsW0OQ6rkKoO/H6YJjbDaWePm3+qjtvZyjDJGvMWTTlQ/0dI5cB1tG6gHemjAl5r0Zi9mvXBKJm
-	hSRel8ZbQKV+dSZ1/rnNJMhFwShr0vF05q0qPFThKxspZtZvqtkH7g9LvcwBmVLyP1uSf2fintkNN
-	t5HqyW0w==;
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdzBv-000000078OX-0IY7
+	id 1xe0t7-0000000FWqu-2CZ5
 	for linux-rockchip@lists.infradead.org;
-	Thu, 17 Dec 2026 00:17:53 +0000
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4a42b34e930so91426f8f.2
-        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 16:17:50 -0800 (PST)
+	Thu, 17 Dec 2026 02:06:34 +0000
+Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38a456f1491so539965eec.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 16 Dec 2026 18:06:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466669; x=1798071469; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797473192; x=1798077992; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pDrZS686AZYZkNYpqjeBNg5Rh88OUKu0c0jmnRoCA2g=;
-        b=vZwuVJYixw/otmrwo5HVh9C7w06n8O5RuVZJGb5W5BON6nxbVy1viJalE/GxkWQa0H
-         cf2fAthDhF0j7JcaNjoBb7bvxqIt8ZMlqNwfQyYJx65q7TC3xZja1MKRzNuph+HHzedR
-         0wwaQX6qjIKftKoqcZjALyJYNRHGZzVrKFCGfQEU3tuJmhfx+XA41Z0sTifZP3N0ouAA
-         9XBwyjZou8y8KdbTAnQhxoX5bZ9dcLPFmXpsW+bKp2JGXVwi1J+zbg+fY8zsTHobWSRF
-         LX3ciU1E4a4NxioAmn4H7xB8XwxFlpSwCSSGgCLlT4bVSvhLCmC31EAIh9BILstNtwbi
-         J1zw==
+        bh=sCPLYoE3Bc4kgDGFPL/7T2Q3SXohvwBEVftrPYD3ca4=;
+        b=DFLphTEyvaoCACtzZRt3JONvQ9erGlpagvJRQLzHrDhK6XNdWAxsJKtoOoqDiGPryN
+         liODtgoiGpNUc6loiuUovQN5aYbJNWLUI6Uu0pRSgvQsatl2EIXFDyUubdhMaxLOw/mM
+         8/Mb/wT90q5NTyEceWcplF7DAvzSDhoLrnfqtV5CyWWHUv8w9gSmbSjs+yw9SmxAQgZM
+         U/LHEvw+FFWIFVBtztMEWz0Ah4GYuQwZZXq74L2QDqFX2JhkcNx33RnoG3xGavbDxvJ+
+         D4L67T9cVUyDIIikdFdSatWgQDErZDE81WZTdE8cD1vmafP6vuRKIIBwcmJEcHtugCBs
+         lNpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466669; x=1798071469;
+        d=1e100.net; s=20260707; t=1797473192; x=1798077992;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pDrZS686AZYZkNYpqjeBNg5Rh88OUKu0c0jmnRoCA2g=;
-        b=En1aA9rKTcJmeqk4vDNimeetSOBHgJ4c0bo0FzAHUDX6fBIkkGgCSdNdrbjE6y0o+l
-         b/gr2HzGcE/JqVexwUGqWwjuxC7XJyZ60wN2cahHjEBFM1vRAEuuHbdeAfv6gZcP1uRi
-         y46mX3EAEqwe/Y6rl4MVTi7vgJgkYuyRWgV8AD8cqGLM9uCjkPtmI4SPLs+WFpIzeWvl
-         IvnquIaxWyQ67Scsksj0foTbDvhApZBfzWzUpJfcH9HPj0JbSNelGNST11G/4llzjH1i
-         eZC9cJGkXD/8vWOI4CeRPycPLOquV7AEDh3DXzeGN7uZrmIca1ZtT2eLYdC1vSCuqGTY
-         hAsg==
-X-Forwarded-Encrypted: i=1; AL+hErGQ4gL9gP7JVa/GYUwNNritgJImjV/Xww7ZWSj4JlptbTTgSQLCGCKFA+4hslI5YjBtOE5FP1k2LHx/EBjtBA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uF7KP8n8RdjRKg8MoZETVXbA7bQgleiW2kK1BKx1vzUJ8pLB2F9
-	B6b/YlUky/UKeqMdh4hyQty/ebSYlfXB5dWA4m9uEploes5VfVmGrmVx
-X-Gm-Gg: AZFdTZcPNryA5v2R191cMuabqIXVHM+YdCF8zdjC/SEPpzzvxwBoc5jOvdwZLXba2Sw
-	NVrzyI58HQQiajZq+OF5MjbFsLxFxwgV1/LTNFny4eF4Yt4YhE7FW8PhMZ535axkmiPZmQ2D5uy
-	kl5vhEYF4MhmrY0pBSkpj1oXW5EAf1DbcJgI7/AohivPjQ21xFI6QMiH1EWlwBkdL6hULlb40Ao
-	bO0/rZvMWFRrYxhAj6hr9NbXBOLXD8rIj7WJxz380qJxOm0WmbrDv1Kk4sAmhZ0tEnzo4rr8XmV
-	+tH48mz7OuHOuy56zbNmqb/7XK6K4TKRquvcSUjGCQC5l55OCoZLbr8cne08HUw4V3sbKFnB/ws
-	Sm2tpisFiJJodzaUiSTNCDr9z4CawIeMKEb1pgKF/LsOQ0ncIoL9kfkyFtZNFz1/Yz9dXnnH7fL
-	uLaH/IiGfoBquyxstQGH4WviOT+l1yxXksxjhzuH6vBaOlJEKP4j7bHakj/m/uoXbnamvlJbpm4
-	Bvs0QSf03V3xci9FpFytekdZ4DWpWZIVArlf3213kQVivLpgv0inxgtY2EoFMojoD/aLGquK/h/
-	Kak4BXzOIVlHeank3fLWsg9NokKyWv4FZJoNZJKYitklnf/2Pga8Khtp2uaOyra4RANQ7CqTss+
-	1AhiZ6iUJBU5VC9sGcOcGntDyQIc6kiIjk97Zr/nENbu8TlY=
-X-Received: by 2002:a05:6000:25c3:b0:4e0:f861:2ac0 with SMTP id ffacd0b85a97d-4ec1e7ff8acmr221501f8f.41.1797466669339;
-        Wed, 16 Dec 2026 16:17:49 -0800 (PST)
-Received: from debian.tailb81abf.ts.net ([2a01:e0a:104a:4d80:14c0:9448:1c38:77df])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm9327172f8f.10.2026.12.16.16.17.48
+        bh=sCPLYoE3Bc4kgDGFPL/7T2Q3SXohvwBEVftrPYD3ca4=;
+        b=PLxwGG3VNLlVneCE0X7VP58j53WfqZ2BY3B2J/tDLu7je8PBupgY2FvBzUZPYER4dK
+         S4gutE4crQlr0p7rtSamxhH9Gc2hB5ImBvQRGgXJoDn/6osYEyH6azMt3wOuQmAfZjVZ
+         /UEJl9/jNCKIUvYY1gZsfr7LEaQuWuA/in7fFqid20Qw2Mm5joSKaO65g+dADAt2Fxu3
+         ovNSAw2dKSQ8kTH5opLqn9/NORzDGZMrnTMghF3W7TfCQqSPlk0zCz48Idc0yk58KgEH
+         xu1z7S3crGLiOF4zxDhIiqOl6e7BjHjDh5AY0DjbASmbrmJ7CMBCVwMov4vsKR2X/tHJ
+         2nYA==
+X-Forwarded-Encrypted: i=1; AL+hErG4kUxZkAiU2kDOnIKeR/F22/jdCPFhF+XcK/EBWRFHfzgGVqvlGdnVTdirGquI009IckDdI8tr8wGNUQDQXA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uER9KVsB5UPLRfgxn6myDQRd3lP3CMl7RAyYyZDgkj7/MC6MKh0
+	l/kCFHaujOsJ5ztQDrV5xqQxvw4yFDuUzVSNJE+iePILJ7cFtUVnWXMf
+X-Gm-Gg: AZFdTZeCOXalt8B0F9Xh3ZlSLx4/U353uE1c2cRxfKxIkkm0F2OBeAbE4FameQ7Q3ly
+	ckMHhipMIVZe4e2aaMMMoLUSgRWpqbqrSMHNLTox6yfmyQ7OCB91vum2jzR3JHxSsSfhlmIuNpr
+	ADNwaDxyys9nMPFcj/AAKrbEg60BSOkh66vRmvE3OOheuKgbSaCbrt3OwhHR3kxN3gfOzPszel0
+	NRGB8bVgBpPZ89790PIf1IbDoENa/wfZRIA6m0jgzq1CTSNNUWSzpdN94lBtVp0IwtcCA3D0uNE
+	lGnmV8K8KWuWiXR+ZJY78W/TRzEfK3AvYd1c6hjlTu88GrkcoHM1tMY/iOr8oBkb5Koy6zhUjkA
+	7CUJ1ncBFttRFEkk1EHm4Eo5XuzbenJGjZwbcrlGg0ifcp8cKbSSSla2cTZj/QnJoxfLIh+dBis
+	dNEn3bVGoNf0sCDE/lDj0KpfIV58yJqxqlJvYrQx8mFEYEU8z5OUWTKDUcI/9112BbbPki4gJK4
+	E30tXxmX6IHY5YuBhgRJrDCcb+nWy5AJVTvAw/HGzPKewh7ZPDvtzyxgAqpOE082sGYeqrKiK5H
+	n31Q4ZH/lgkYNbP2ostOgVqE8pDDUcE13aWh8BoZXNPs+WZFzTBrTHQ4NheOBmZNeIdiiFMv104
+	vcWb2kbHAUJVKLx7RUYad
+X-Received: by 2002:a05:7300:4347:b0:386:8d2:929b with SMTP id 5a478bee46e88-38a72620864mr291733eec.23.1797473191935;
+        Wed, 16 Dec 2026 18:06:31 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm15762476eec.12.2026.12.16.18.06.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:17:48 -0800 (PST)
-From: Midgy BALON <midgy971@gmail.com>
-To: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+        Wed, 16 Dec 2026 18:06:30 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v8 12/13] accel: rocket: Return the error when a job of a submit fails
-Date: Thu, 17 Dec 2026 01:17:34 +0100
-Message-Id: <20261217001735.3242899-13-midgy971@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261217001735.3242899-1-midgy971@gmail.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
+Date: Thu, 17 Dec 2026 02:06:06 +0000
+Message-ID: <20261217020610.2225085-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216-scotch-richness-b5003fe6564e@spud>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com> <20261216135757.2179563-2-weihong.guan@gmail.com> <20261216-scotch-richness-b5003fe6564e@spud>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_001751_156985_0ADCC3C2 
-X-CRM114-Status: GOOD (  16.06  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261216_180633_569079_0F2C2590 
+X-CRM114-Status: UNSURE (   9.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,70 +116,36 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
-so a job that could not be set up (a bad BO handle, a BO on both the in
-and the out list, an allocation failure) was dropped while the ioctl
-reported success, and userspace read back buffers the NPU never wrote.
-Stop at the first job that fails and return its error.
+On Wed, Dec 16, 2026 at 06:44:43PM +0000, Conor Dooley wrote:
+> Compatibles should be for the company, not the brand.
+> Company appears to be called "Gedu Information Technology (Shanghai)"
+> not GEDU Tech.
+> We typically use the website url for compatibles in these kinds of
+> situations, so this would become "nanoland,.*"
 
-Jobs before it have been queued already, so the returned error must not
-be -ERESTARTSYS: the syscall layer restarts the ioctl with unchanged
-parameters in that case, which would replay the already-queued jobs on
-the NPU and can corrupt in-place buffers.  rocket_job_push() ->
-drm_gem_lock_reservations() can return -ERESTARTSYS on a pending
-signal, so map it to -EAGAIN before returning.  -EINTR is left as-is:
-it reaches userspace, which retries per the usual DRM UAPI contract.
-(Fully avoiding the replay would need two-phase submit -- prepare and
-lock the whole batch before pushing any job, as panthor does; noted
-here as follow-up.)
+Thanks, that makes sense. The website is nanocode.cn, so I take it you
+mean "nanocode,.*"? Then v2 would have:
 
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Signed-off-by: Midgy BALON <midgy971@gmail.com>
----
- drivers/accel/rocket/rocket_job.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+  "^nanocode,.*":
+    description: <registered English name> (YourLand)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 570e536f8..5128efe9a 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -733,8 +733,22 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
- 	}
- 
- 
--	for (i = 0; i < args->job_count; i++)
--		rocket_ioctl_submit_job(dev, file, &jobs[i]);
-+	for (i = 0; i < args->job_count; i++) {
-+		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
-+		if (ret)
-+			break;
-+	}
-+
-+	/*
-+	 * drm_gem_lock_reservations() inside rocket_job_push() can fail with
-+	 * -ERESTARTSYS on a pending signal; the syscall layer then restarts
-+	 * the ioctl with unchanged parameters, which would replay the jobs
-+	 * already queued in this batch.  Report -EAGAIN instead so the error
-+	 * reaches userspace.  -EINTR is left as-is: it is the standard
-+	 * "retry me" contract and is not auto-restarted by the kernel.
-+	 */
-+	if (ret == -ERESTARTSYS)
-+		ret = -EAGAIN;
- 
- exit:
- 	kvfree(jobs);
--- 
-2.39.5
+with the company's exact registered name, which I'm checking with them.
+2/4 and 4/4 change accordingly: "nanocode,codebook" as the board
+compatible and rk3588-nanocode-codebook.dts; the model string stays
+"YourLand CodeBook", as that is the product's name.
 
+I'll wait for the rest of the review before sending v2.
+
+Thanks,
+Weihong
 
 _______________________________________________
 Linux-rockchip mailing list
