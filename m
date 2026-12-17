@@ -2,91 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF640606A332
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 13:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58D0606A697
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 14:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l95oCBdo;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TghRkvYb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Hi4pJuVNGqDfHAlNAtDgkXgZhOFN3SY7+Gjiko7aros=; b=l95oCBdoGODQMZmnm5Bp7DcRzt
-	hDGcgO/8Qmgx7Qqjf7cijTy/IeU6sW4bKv9PWVwnmTRY5FhNCS7J4GTtr+CiRz8UXuUv9KqV3m+C4
-	WpsqGAuRZ3FBquy8SIkLv6qzkP4qHZG0HYkPB9XBTmUhd0LjEYvWoZoEF+AAylcrVtQJgHjh3a/rg
-	Vl4FQB/l6aw78ish/m0vSBy05PlKtldG+AK/oIUInABgI1scv6KRgUKzxue9DBcGqUk014CNxC0VQ
-	/PHg2i6GSk2oNTfyEAcsH3Td/DvGanO6ZPTk1Fk0LyaxSMYzxgfKALedA3hYku2uLP+POdDJdeEJ6
-	1zikyt1g==;
+	bh=7nkY5lEdeQctpLBb3QhpnGJLOmPFnQ9GUfRb5A3WJ/M=; b=TghRkvYbcjFk3Um9diYRTuEXGU
+	BGKQDEmf8JB+tUygOVE9swdmTmN4DEvZQ/NTrqllGQepzV4JAW8ppgvubqyKJAEfWomMtggEA0SDY
+	egq8uWOLMqY1euyS6IU/8CeLj9cP+juPDq0plPpVHljCMj50TqKAAFnDEimTQ1KQDxUr8FOrtcNLd
+	AGHUvj6EsiXVyQ2Xb3w4QUwxi/XfIg0xrAEyy9r4DIdxGBBo4cPhPu/MxsqdYECV9i56GcbHTUVDt
+	1Z24SROukGtnsdMdYDMDaMfUYayzHzcMoUDcwspDfcjeiOxqd6eZyjzlblpkeVMtcEsLKr9iCi/Ze
+	kPM4znEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC05-0000000GxOu-1DPv;
-	Thu, 17 Dec 2026 13:58:29 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeC2f-0000000GyBJ-0LeL;
+	Thu, 17 Dec 2026 14:01:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC02-0000000GxMa-2azE;
-	Thu, 17 Dec 2026 13:58:27 +0000
+	id 1xeC2d-0000000GyAZ-2hOh;
+	Thu, 17 Dec 2026 14:01:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E88F86252C;
-	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
-	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515905;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
-	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
-	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
-	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
-	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
-	 ZvbLufgHh8cxw==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
- Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
- Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
- Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
- Frank Li <Frank.Li@kernel.org>, 
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, 
- Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
- Jake Oshins <jakeo@microsoft.com>, 
- Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
- Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
- Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
- Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
- Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
- Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
- Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
- Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
- Sunil Muthuswamy <sunilmut@microsoft.com>, 
- Szymon Durawa <szymon.durawa@linux.intel.com>, 
- Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
- Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
- bounds issues
-Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
-Date: Thu, 17 Dec 2026 19:28:08 +0530
+	by sea.source.kernel.org (Postfix) with ESMTP id 24DC841724;
+	Thu, 17 Dec 2026 14:01:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398521F00936;
+	Thu, 17 Dec 2026 14:01:01 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints
+ in D0
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Igor Velkov <iav@iav.lv>
+In-Reply-To: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+Date: Thu, 17 Dec 2026 19:30:58 +0530
+Message-Id: <179751605840.62896.434814466559273117.b4-reply@b4>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5938;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=dEx4xBdsSpuhtRTKHX1XYBuX+jZIE6+Fwc6AScy2rc0=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI+sdt1yhj4W4TlrT/j6mMBzp68cJGMum7zbJu
+ rv2hBRhUmaJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayPrHQAKCRBVnxHm/pHO
+ 9ZyBCACA+SG9hEjqzWmbIWgEastfzBp3jEFmVQyCqhiswQ8P+iKyn+/vJZ+LhJPiXVKFTr5mIBy
+ b8O5tWAC5xIJY+9r6cBWe9MDfcPNqKsencBSEooRBU2NRJKmWx4j56q1Qlc18SeL69Gn/3xB6hT
+ 2Y+j+ouU05jkIzAv1Y6lZGkGzlaPKjCW9xZQZthNRx6znXje95qsA5IQvWqlkAAH5cPsLkDL2wb
+ 1HI5U/6WKHKU1KRWjmtxk0SMp0GqKo53cKrvONFx0702rnf9Y7AuFFfgO4msVWDRcWqaE5bpC+k
+ SCAHu1ChnThJnUUPLf/sM9wBR/dYwkOFnoxjkWbE5vnK/rj+
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,80 +64,163 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, Bjorn Helgaas <bhelgaas@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-arm-kernel@lists.infradead.org, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ck9uIEZyaSwgMTEgRGVjIDIwMjYgMTY6MjY6MDkgKzAwMDAsIExlZSBKb25lcyB3cm90ZToKPiBU
-aGVzZSBpc3N1ZXMgd2VyZSByZXBvcnRlZCBieSBTYXNoaWtvLgo+IAo+IFRoaXMgc2VyaWVzIGZp
-eGVzIHR3ZWx2ZSBlbmRwb2ludCBOVEIvdk5UQiwgY2hhaW5lZC1JUlEgYW5kIGRvbWFpbgo+IHRl
-YXJkb3duLCBNU0ktWCBTUkNVIG9yZGVyaW5nLCBhbmQgYm91bmRzIGJ1Z3MgYWNyb3NzIFBDSSBj
-b3JlIGFuZAo+IGNvbnRyb2xsZXIgZHJpdmVycy4KPiAKPiBDYzogIktyenlzenRvZiBXaWxjennF
-hHNraSIgPGt3aWxjenluc2tpQGtlcm5lbC5vcmc+Cj4gQ2M6IEFqaXQgS2hhcGFyZGUgPGFqaXQu
-a2hhcGFyZGVAYnJvYWRjb20uY29tPgo+IENjOiBBbGxlbiBIdWJiZSA8YWxsZW5iaEBnbWFpbC5j
-b20+Cj4gQ2M6IEFseXNzYSBSb3Nlbnp3ZWlnIDxhbHlzc2FAcm9zZW56d2VpZy5pbz4KPiBDYzog
-QW5keSBHb3Nwb2RhcmVrIDxhbmRyZXcuZ29zcG9kYXJla0Bicm9hZGNvbS5jb20+Cj4gQ2M6IEFu
-Z2Vsb0dpb2FjY2hpbm8gRGVsIFJlZ25vIDxhbmdlbG9naW9hY2NoaW5vLmRlbHJlZ25vQGNvbGxh
-Ym9yYS5jb20+Cj4gQ2M6IEFybmQgQmVyZ21hbm4gPGFybmRAYXJuZGIuZGU+Cj4gQ2M6IEJqb3Ju
-IEhlbGdhYXMgPGJoZWxnYWFzQGdvb2dsZS5jb20+Cj4gQ2M6IERhdmUgSmlhbmcgPGRhdmUuamlh
-bmdAaW50ZWwuY29tPgo+IENjOiBEZXh1YW4gQ3VpIDxkZWN1aUBtaWNyb3NvZnQuY29tPgo+IENj
-OiBGcmFuayBMaSA8RnJhbmsuTGlAa2VybmVsLm9yZz4KPiBDYzogR3VzdGF2byBQaW1lbnRlbCA8
-Z3VzdGF2by5waW1lbnRlbEBzeW5vcHN5cy5jb20+Cj4gQ2M6IEhhaXlhbmcgWmhhbmcgPGhhaXlh
-bmd6QG1pY3Jvc29mdC5jb20+Cj4gQ2M6IEhlaWtvIFN0dWVibmVyIDxoZWlrb0BzbnRlY2guZGU+
-Cj4gQ2M6IEhvbmdodWkgWmhhbmcgPGhvbmdodWkuemhhbmdAbWVkaWF0ZWsuY29tPgo+IENjOiBp
-bXhAbGlzdHMubGludXguZGV2Cj4gQ2M6IEpha2UgT3NoaW5zIDxqYWtlb0BtaWNyb3NvZnQuY29t
-Pgo+IENjOiBKZWZmIEJhcm5lcyA8amVmZmJhcm5lc0BsaW51eC5taWNyb3NvZnQuY29tPgo+IENj
-OiBKaW5nb28gSGFuIDxqaW5nb29oYW4xQGdtYWlsLmNvbT4KPiBDYzogSm9uIERlcnJpY2sgPGpv
-bmF0aGFuLmRlcnJpY2tAaW50ZWwuY29tPgo+IENjOiBKb24gTWFzb24gPGpkbWFzb25Aa3VkenUu
-dXM+Cj4gQ2M6IEpvbmF0aGFuIERlcnJpY2sgPGpvbmF0aGFuLmRlcnJpY2tAbGludXguZGV2Pgo+
-IENjOiBLZWl0aCBCdXNjaCA8a2J1c2NoQGtlcm5lbC5vcmc+Cj4gQ2M6IEtpc2hvbiBWaWpheSBB
-YnJhaGFtIEkgPGtpc2hvbkBrZXJuZWwub3JnPgo+IENjOiBLb2ljaGlybyBEZW4gPGRlbkB2YWxp
-bnV4LmNvLmpwPgo+IENjOiBLcnp5c3p0b2YgS296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+Cj4g
-Q2M6IGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZwo+IENjOiBsaW51eC1oeXBl
-cnZAdmdlci5rZXJuZWwub3JnCj4gQ2M6IGxpbnV4LW1lZGlhdGVrQGxpc3RzLmluZnJhZGVhZC5v
-cmcKPiBDYzogbGludXgtcGNpQHZnZXIua2VybmVsLm9yZwo+IENjOiBsaW51eC1yb2NrY2hpcEBs
-aXN0cy5pbmZyYWRlYWQub3JnCj4gQ2M6IGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnCj4g
-Q2M6IExvcmVuem8gUGllcmFsaXNpIDxscGllcmFsaXNpQGtlcm5lbC5vcmc+Cj4gQ2M6IE1hbml2
-YW5uYW4gU2FkaGFzaXZhbSA8bWFuaUBrZXJuZWwub3JnPgo+IENjOiBNYXJjIFp5bmdpZXIgPG1h
-ekBrZXJuZWwub3JnPgo+IENjOiBNYXJrIEtldHRlbmlzIDxrZXR0ZW5pc0BvcGVuYnNkLm9yZz4K
-PiBDYzogTWF0dGhpYXMgQnJ1Z2dlciA8bWF0dGhpYXMuYmdnQGdtYWlsLmNvbT4KPiBDYzogTWlj
-aGFlbCBLZWxsZXkgPG1oa2xpbnV4QG91dGxvb2suY29tPgo+IENjOiBNaW5naHVhbiBMaWFuIDxt
-aW5naHVhbi5MaWFuQG54cC5jb20+Cj4gQ2M6IE1pbmdrYWkgSHUgPG1pbmdrYWkuaHVAbnhwLmNv
-bT4KPiBDYzogTmlybWFsIFBhdGVsIDxuaXJtYWwucGF0ZWxAbGludXguaW50ZWwuY29tPgo+IENj
-OiBudGJAbGlzdHMubGludXguZGV2Cj4gQ2M6IFBldGVyIEdlaXMgPHBnd2lwZW91dEBnbWFpbC5j
-b20+Cj4gQ2M6IFJvYiBIZXJyaW5nIDxyb2JoQGtlcm5lbC5vcmc+Cj4gQ2M6IFJveSBaYW5nIDxy
-b3kuemFuZ0BueHAuY29tPgo+IENjOiBSeWRlciBMZWUgPHJ5ZGVyLmxlZUBtZWRpYXRlay5jb20+
-Cj4gQ2M6IFNhc2NoYSBIYXVlciA8cy5oYXVlckBwZW5ndXRyb25peC5kZT4KPiBDYzogU2ltb24g
-WHVlIDx4eG1Acm9jay1jaGlwcy5jb20+Cj4gQ2M6IFN1bmlsIE11dGh1c3dhbXkgPHN1bmlsbXV0
-QG1pY3Jvc29mdC5jb20+Cj4gQ2M6IFN6eW1vbiBEdXJhd2EgPHN6eW1vbi5kdXJhd2FAbGludXgu
-aW50ZWwuY29tPgo+IENjOiBWYW4gVGFzc2VsbCA8RXJpYy5WYW5UYXNzZWxsQGFtZC5jb20+Cj4g
-Q2M6IFdlaSBIdWFuZyA8d2VpLmh1YW5nMkBhbWQuY29tPgo+IENjOiBXZWkgTGl1IDx3ZWkubGl1
-QGtlcm5lbC5vcmc+Cj4gQ2M6IFllIEJpbiA8eWViaW4xMEBodWF3ZWkuY29tPgo+IAo+IFsuLi5d
-CgpBcHBsaWVkLCB0aGFua3MhCgpbMDIvMTJdIFBDSTogZW5kcG9pbnQ6IHBjaS1lcGYtdm50Yjog
-UHJldmVudCBpbnRlZ2VyIG92ZXJmbG93IGluIHNjcmF0Y2hwYWQgQkFSIGFsbG9jYXRpb24KICAg
-ICAgICBjb21taXQ6IDUzODlkNWFjYTNhNDBkMjc4ZTEwMWI4NGVhOWY1OWY4NmRkZmM2MjkKWzA0
-LzEyXSBQQ0k6IGVuZHBvaW50OiBwY2ktZXBmLW50YjogR3VhcmQgZXBmX250Yl91bmJpbmQoKSBh
-Z2FpbnN0IHBhcnRpYWwgb3IgZHVwbGljYXRlIHVuYmluZHMKICAgICAgICBjb21taXQ6IDFmNDY4
-NTRhMzVhOTNmMDcyMmM3Zjg5MzdhNGU5MmYwMDMwYjg1MzkKWzA1LzEyXSBQQ0k6IGh2OiBQYXNz
-IGh3aXJxIHRvIGh2X3BjaV92ZWNfaXJxX2ZyZWUoKSBhbmQgdW53aW5kIHBhcmVudCBJUlEgb24g
-ZXJyb3IKICAgICAgICBjb21taXQ6IGU2ZDFmMzQ0OTQyM2VjZjlkMmU4NmY5MDk3NTRmZjhiZDM1
-YjEzMzQKWzA4LzEyXSBQQ0k6IGR3YzogU3luY2hyb25pc2UgaW4tZmxpZ2h0IE1TSSBoYW5kbGVy
-cyBhZnRlciBjbGVhcmluZyBjaGFpbmVkIGhhbmRsZXJzCiAgICAgICAgY29tbWl0OiBlYTE1MjNi
-OTVhZWY4NDA3NmZjZDY3NGE2MjU0Y2ZhMjYyNmJhMWZlClsxMC8xMl0gUENJOiBhcHBsZTogUmVt
-b3ZlIE1TSSBwYXJlbnQgSVJRIGRvbWFpbiBvbiBwcm9iZSBmYWlsdXJlIG9yIHJlbW92YWwKICAg
-ICAgICBjb21taXQ6IDBjYTVkYzUxNWM3N2Q3MWIxN2M4ZTAyY2NhOGM0NzQ0ZTk2ZWM0NDQKWzEx
-LzEyXSBQQ0k6IG1lZGlhdGVrOiBUZWFyIGRvd24gcG9ydCBJUlFzIGFuZCBkb21haW5zIG9uIHBy
-b2JlIGZhaWx1cmUKICAgICAgICBjb21taXQ6IDA1MWY0MTg5MjRmNDcyZmY4MDA0MjU4Mjk4ODlm
-NjNhZDRmZWM2OTQKWzEyLzEyXSBQQ0k6IHZtZDogRnJlZSBNU0ktWCBJUlFzIGJlZm9yZSBjbGVh
-bmluZyB1cCBTUkNVIGluIHZtZF9yZW1vdmUoKQogICAgICAgIGNvbW1pdDogNzMzMzdmMjUxODE0
-M2FkZTI1Zjk0YzYzYjQzMjlmZTJmMWYzMWQ0NQoKQmVzdCByZWdhcmRzLAotLSAK4K6u4K6j4K6/
-4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCuvuCumuCuv+CuteCuruCvjQoKCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWls
-aW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+On 2026-12-11 03:51 +0000, Igor Velkov wrote:
+> The driver runs its suspend callback on every system sleep transition,
+> including hibernation freeze and the quiesce step of the kernel that
+> loads the image. The PCI core leaves the endpoints in D0 there, the
+> link does not enter L2 after PME_Turn_Off, and hibernation aborts:
+> 
+>   rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
+>   rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
+> 
+> Outside firmware suspend, broadcast PME_Turn_Off and power the port
+> down only if pci_host_common_d3cold_possible() allows D3cold for the
+> hierarchy, and skip resume if the port stayed up. This also keeps the
+> port up across suspend-to-idle with an endpoint in D0. Firmware suspend
+> powers the port down as before, because the firmware may cut its power.
+> On restore, power the port down and bring it up as on resume, because
+> the kernel that loaded the image may have left it in any state.
+> 
+> Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+> Tested on pci/next of 7 Dec with this patch, before the firmware suspend
+> check was added (it is false on these paths), ROCK Pi 4A with a WD SN770
+> NVMe: 5 of 5 hibernation cycles restored; s2idle 10 of 10 with ASPM
+> disabled (NVMe in D3hot, port powered down) and 5 of 5 with ASPM L1
+> (NVMe left in D0, port left up), the NVMe readable after each. Deep
+> sleep does not resume on this board, so the firmware suspend path is
+> untested.
+> ---
+> Changes in v2:
+> - Broadcast PME_Turn_Off only if pci_host_common_d3cold_possible()
+>   allows D3cold, instead of dropping the freeze and thaw callbacks (Mani)
+> - Keep powering the port down on firmware suspend
+> - Keep the callbacks listed one by one, now with freeze and thaw:
+>   NOIRQ_SYSTEM_SLEEP_PM_OPS() followed by .restore_noirq trips
+>   -Woverride-init with W=1
+> - Drop the comment above the pm_ops (Mani)
+> - Say "Fix" in the subject, add the Fixes tag (Mani)
+> - Rebase onto pci/next 403f34154288
+> - Link to v1: https://lore.kernel.org/r/20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv
+> ---
+>  drivers/pci/controller/Kconfig              |  1 +
+>  drivers/pci/controller/pcie-rockchip-host.c | 42 +++++++++++++++++++++++++++--
+>  drivers/pci/controller/pcie-rockchip.h      |  1 +
+>  3 files changed, 42 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
+> index d246bbe37948..5685b501358c 100644
+> --- a/drivers/pci/controller/Kconfig
+> +++ b/drivers/pci/controller/Kconfig
+> @@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
+>  	depends on OF
+>  	depends on PCI_MSI
+>  	select MFD_SYSCON
+> +	select PCI_HOST_COMMON
+>  	select PCIE_ROCKCHIP
+>  	help
+>  	  Say Y here if you want internal PCI support on Rockchip SoC.
+> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+> index 1e1556e436b8..285429225efd 100644
+> --- a/drivers/pci/controller/pcie-rockchip-host.c
+> +++ b/drivers/pci/controller/pcie-rockchip-host.c
+> @@ -25,8 +25,10 @@
+>  #include <linux/phy/phy.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/regulator/consumer.h>
+> +#include <linux/suspend.h>
+>  
+>  #include "../pci.h"
+> +#include "pci-host-common.h"
+>  #include "pcie-rockchip.h"
+>  
+>  static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
+> @@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+>  static int rockchip_pcie_suspend_noirq(struct device *dev)
+>  {
+>  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+> +	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
+> +	bool pme_capable;
+>  	int ret;
+>  
+> +	/* Keep the link up unless firmware suspend or D3cold may cut power */
+> +	if (!pm_suspend_via_firmware() &&
+> +	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
+> +		return 0;
+> +
+
+Still, if the link fails to enter L2 state during s2mem or D3Cold allowed state,
+the driver should continue the power down procedure with a warning. Refer,
+dw_pcie_suspend_noirq().
+
+And you are not handling wakeup from D3Cold. Which is fine, but you need to
+mention in explicitly in commit message and with a TODO comment.
+
+>  	/* disable core and cli int since we don't need to ack PME_ACK */
+>  	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
+>  			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+> @@ -863,6 +872,8 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+>  
+>  	regulator_disable(rockchip->vpcie0v9);
+>  
+> +	rockchip->powered_down = true;
+> +
+>  	return ret;
+>  }
+>  
+> @@ -871,6 +882,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+>  	int err;
+>  
+> +	if (!rockchip->powered_down)
+> +		return 0;
+> +
+>  	err = regulator_enable(rockchip->vpcie0v9);
+>  	if (err) {
+>  		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
+> @@ -893,6 +907,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	rockchip_pcie_update_txcredit_mui(rockchip);
+>  	rockchip_pcie_enable_interrupts(rockchip);
+>  
+> +	rockchip->powered_down = false;
+> +
+>  	return 0;
+>  
+>  err_err_deinit_port:
+> @@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	return err;
+>  }
+>  
+> +static int rockchip_pcie_restore_noirq(struct device *dev)
+> +{
+> +	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+> +
+> +	/*
+> +	 * The boot kernel may have left the port in any state. Drop the PHY,
+> +	 * clock and 0.9 V references held in the image so resume starts afresh.
+> +	 */
+> +	if (!rockchip->powered_down) {
+> +		rockchip_pcie_deinit_phys(rockchip);
+
+Don't you need to mask IRQs here? PCIE_CLIENT_INT_MASK/PCIE_CORE_INT_MASK?
+
+- Mani
+
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
