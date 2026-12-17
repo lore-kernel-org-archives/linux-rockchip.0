@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CCC606A31D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6B6606A31D
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GNZk0VsK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=gt5DwbM2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UVcz2AZk;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oui4HS4e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5UaykTdr5RuDvVAWf+zhdVB5NgHQ6hRi0WWaaHxTUB8=; b=GNZk0VsKrkJfnAAL05TQkpwxaw
-	8u+VN8WDTxrdm7yneo+8g/tsMZ03sdJrWUqrjPiI5Kmdih4vM7mF1LnB+5znTFmlJ57GiFVVjunij
-	xk7OIrvJn04gHn930JYxWfkpcaA+p/cxuP72/I42+woNmiZqT9S/cXLDXCWuygOHITi2NRvs9weXq
-	8exgbrIVQqs0r6Ooxn4Qqz6LkkPuqnsnM32zT7lLHoWTgd1++Dux/uVcxEFgwbsJARHn3kDsVhWp7
-	xTnwhnSmOyWtGWPQCAe9nq23RWoxao1j5tC61AR4c0Vd085Y0BiT7sjaaZPH4Hu7PyrN+YurmlJEb
-	XloHklhA==;
+	bh=z+W+fRYaiH8Uwe2ppOPd4ka69lEB1sP/Kj6kBndXWjI=; b=UVcz2AZkd7RLjdYc2UpxaFsaDj
+	B+Bq7aAbIf/a3ZGWag6qMI6pLISlmoQNNoUL0cnSrzqMSRfa/gOvKScSSESxgIIbwEjLhoeGqWtrk
+	F8FZnyonDbYvVaRcdDkjf0aUb3R2cvOO19OJtkosg2gVbH/eSlnEWFBJtN/q7ZAmkT7Hkt43h5RUj
+	Zt15HRBVmSeIXKIznnpjhLuwHbrH7Cdx505iC+Y2bGr4VBSykZIRGhKmDhMkISqQ0dbGcIihFjny2
+	du6Oq72R5DY4/GJinfw5SmH4JlttVx5n+CRZh6ThMNfltDbZ6Kyob09RpCtPZX4iWJiNAGuzOwvgu
+	r+rBHhMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJGQ-00000000T3h-1OEC;
-	Thu, 17 Dec 2026 21:43:50 +0000
+	id 1xeJGj-00000000TB9-28rJ;
+	Thu, 17 Dec 2026 21:44:09 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJET-00000000Rc9-31Ne;
-	Thu, 17 Dec 2026 21:41:55 +0000
+	id 1xeJET-00000000RcC-3l75;
+	Thu, 17 Dec 2026 21:41:56 +0000
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D478DC59;
-	Thu, 17 Dec 2026 22:38:56 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 70DEE2E9;
+	Thu, 17 Dec 2026 22:38:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
 	s=mail; t=1797543537;
-	bh=cIJuGhFzE+C1p7jdzvoKuwo94G7eoa4L5+ZWltPxFXY=;
+	bh=Dv8ZxbU2sndoHqlu8cgPaZKJsh16pUN1m8nj8N8t2yY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=gt5DwbM2GJm0S26EsylhgTvBowgKQu6e2SNZm115L8EvomgzoTqGpt8imsLe5ONJU
-	 bxa8opeOM+NY1xEO6uJFnSJnUQVM1NxlfiXjJNJC04GOhoyVCH31U2SJyjwtDOSqdF
-	 /WYyed9QH0Y2nUCy3UqkgR/MThzsRg/GsIyJiQSE=
+	b=oui4HS4efnxKrYjjbBiH5H/na/f79UAwv8qhIL1NqZQfeo+Gl/xjmsGSNgHya+2nG
+	 z/bpQsYQECTiUGZcfkyijWsMmForaVg+nauHnBU5scGS6uvn+Z5YfZ0tlvt1MxzWu4
+	 DgAeWouUJyU5sUzYWJMnbQUCEQsOh2f8rOWZ0XJI=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:37 +0000
-Subject: [PATCH v2 13/16] media: rkisp1: Control ISP streams from resizer
- ops
+Date: Thu, 17 Dec 2026 21:41:38 +0000
+Subject: [PATCH v2 14/16] media: rkisp1: Disable resizer stream before
+ capture device
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-13-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-14-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -58,26 +58,26 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3744;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1340;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=cIJuGhFzE+C1p7jdzvoKuwo94G7eoa4L5+ZWltPxFXY=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcSRCWDEs6Zjxa9ArXkACrTtPbW8/cyK00Y2
- ddfXuRX/OuJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEgAKCRDISVd6bEV1
- MlNAD/9l7Cixf1GvXYQI6ZzXmLbQInbKBWlqPHXhcI1FZZ5gBJXuCrMPYr3n+i0k241ODIpCZ8c
- XskkbpGifloSUoUFJZjaqbKS2McBfFw1oBf7mKU7/JdKrzGJY2vcivXzDSwREhrhu5V5QZzsf1E
- VS7vB+WMNCqC438DCtiLmDrkrYY47qFYsw9TJGBe3+RAD7H2dWwa4bVTb4+F/FOKQ4knQXMg21E
- q9Y5seLwvj7G+QVCojkZjFA4LEPi5/l0fA0IMj+K39yPjdKxToKPy7zY2Hl07pKDU/JE38I956B
- gDA2HCEBdea3MIiVwGZNRt/87wgbc8Rvh1y5/vVrUU69aZoXfavNd0joOekYSi2oIUE6GthIYIb
- 0JFFgJNUX4cv2jePUG7vG90ooA2QIlKtm66sCRLOEjQM8x6QG/h4g4Mp/4A7bsiSHnu0BCmbH4N
- zQZOhQfdxcfIRwutg8y0QWHsD2f9mKSihMJnbbAiudEHDpa43S+wKrLfQbr4IykWuEnTfCM62cg
- mh62EgG/INuA6FtuGEJrnTrf9tNCJ8FUlCP3q6F2aOrjd/tWfOA95+BGO1BPyCyGXItXAG9q7H+
- aegb4+ocm7Ykp+huo8qgh3dkPeU0TqMfKBTTv0N9ED6MTkXRcyBJZXk6s5arcQ4Y3KL9JIPOliR
- 3u9IVLq++B5G/HQ==
+ bh=Dv8ZxbU2sndoHqlu8cgPaZKJsh16pUN1m8nj8N8t2yY=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcSmb4NcpMygc2yh+9trr3zhfgaRzY6a+We8
+ vlN4jeYPu2JAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEgAKCRDISVd6bEV1
+ MrugD/4pkFEXS45BmR2O+NatwPS52BD73rdNbi/mNZ3rM6Uq+4EK72JObmiRA78hrmAAhDISNpg
+ D4GKiJoewrLyo3JPh82Mnv2peSWPTe1LwxyYHscJF4TCqNL1hyBewfNLFNuMMlQ7wonLB6qsFir
+ vKq3e89e4HhjfwX+B5rL0vfHj0BdnztZD48HD0jsQx8herqqjT2V31Pn/bpLwbrpQfVf24z18cb
+ F3FZeueJSUZxRyw4Jm4Bu9ikbERlFidAa0uvVKoN9xPSwH6oSpjrAjw++Jzh0t0t682iVwTx5ty
+ dWsCGPsYcwvBlGd2nQ0gklKMSLQG1p03mrQ6dWl+JM9ZL4TIQyFUolGuLt177mrbWQImPixiqV9
+ oNhpbyg9rF8XcvSQ5iWzbieMKfxWoiSiOawZ0aK2RZPwfohh0VZL/mJJCoUN6Ni8FeYfIZHpbC8
+ v4FIOHjemQ9iWjWwC5qojY3ehN9XYETZn/rq6BIjK8cOCYwbtNtE0Qh6g67yuC3XfOTQY1XQhoB
+ OeO3lN1nIgBXSuVzuCXaBPX3tNx0gBOCgsLNzp/3KsE4OAsTURqNcvhrVaVW5dG+y9RN4jkQSBB
+ o8eRrmCXOKi7ACISNHE01GLQeEQ5pzWWGu0Xqp957DOcjVM4svImH1NvYUPJq6XTURwAEvRgiIr
+ UtINwzYGN7NmiKA==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134149_977640_FA33E7A9 
-X-CRM114-Status: GOOD (  14.55  )
+X-CRM114-CacheID: sfid-20261217_134150_162107_FC56AE7E 
+X-CRM114-Status: GOOD (  12.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,12 +98,13 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently the rkisp1 driver enables or disables streams for both the
-ISP and resizer subdevices in the call-chain of its VB2 queue start
-and stop streaming operations. We generally want to start only the
-direct provider's streams, so keep control of the resizer streams in
-the VB2 queue operations but move handling of the ISP's streams to
-the resizer's .enable_streams() and .disable_streams() operations.
+In rkisp1_pipeline_stream_disable() the current implementation
+calls rkisp1_cap_stream_disable() before sending the stream off
+signal to the resizer subdevice, which will make its way down the
+chain of subdevices to the sensor. This means that much of the stop
+operation happens whilst data is still being sent to the ISP. Switch
+the ordering so that the stream-off call to the resizer subdevice is
+made first.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
@@ -111,90 +112,24 @@ Changes in v2:
 
         - None
 ---
- .../platform/rockchip/rkisp1/rkisp1-capture.c      | 24 ----------------------
- .../platform/rockchip/rkisp1/rkisp1-resizer.c      | 18 +++++++++++++++-
- 2 files changed, 17 insertions(+), 25 deletions(-)
+ drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-index fcc6f06437e182c0510fab7df5a50dfe7d0cb48a..84d66da484df7cbc29700efc433b1271d594ff78 100644
+index 84d66da484df7cbc29700efc433b1271d594ff78..3204f5afe3bbf1a5de88d57b50a120e716b1345b 100644
 --- a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
 +++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-@@ -1067,15 +1067,6 @@ static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
+@@ -1066,9 +1066,9 @@ static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
+ {
  	struct rkisp1_device *rkisp1 = cap->rkisp1;
  
- 	rkisp1_cap_stream_disable(cap);
--
--	/*
--	 * If the other capture is streaming, isp and sensor nodes shouldn't
--	 * be disabled, skip them.
--	 */
--	if (rkisp1->pipe.start_count < 2)
--		v4l2_subdev_disable_streams(&rkisp1->isp.sd,
--					    RKISP1_ISP_PAD_SOURCE_VIDEO, BIT(0));
--
+-	rkisp1_cap_stream_disable(cap);
  	v4l2_subdev_disable_streams(&rkisp1->resizer_devs[cap->id].sd,
  				    RKISP1_RSZ_PAD_SRC, BIT(0));
- }
-@@ -1099,23 +1090,8 @@ static int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
- 	if (ret)
- 		goto err_disable_cap;
- 
--	/*
--	 * If the other capture is streaming, isp and sensor nodes are already
--	 * enabled, skip them.
--	 */
--	if (rkisp1->pipe.start_count > 1)
--		return 0;
--
--	ret = v4l2_subdev_enable_streams(&rkisp1->isp.sd,
--					 RKISP1_ISP_PAD_SOURCE_VIDEO, BIT(0));
--	if (ret)
--		goto err_disable_rsz;
--
- 	return 0;
- 
--err_disable_rsz:
--	v4l2_subdev_disable_streams(&rkisp1->resizer_devs[cap->id].sd,
--				    RKISP1_RSZ_PAD_SRC, BIT(0));
- err_disable_cap:
- 	rkisp1_cap_stream_disable(cap);
- 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-index ce0b2c68cf826992ed07c453a611a7cab7dfb96a..cc7695c1267fc75b6e9a9518786e79c82daaa435 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c
-@@ -633,7 +633,15 @@ static int rkisp1_rsz_enable_streams(struct v4l2_subdev *sd,
- 	if (rkisp1_has_feature(rkisp1, DUAL_CROP))
- 		rkisp1_dcrop_config(rsz, state);
- 
--	return 0;
-+	/*
-+	 * If the other capture is streaming, isp and sensor nodes are already
-+	 * enabled, skip them.
-+	 */
-+	if (rkisp1->pipe.start_count > 1)
-+		return 0;
-+
-+	return v4l2_subdev_enable_streams(&rkisp1->isp.sd,
-+					  RKISP1_ISP_PAD_SOURCE_VIDEO, BIT(0));
++	rkisp1_cap_stream_disable(cap);
  }
  
- static int rkisp1_rsz_disable_streams(struct v4l2_subdev *sd,
-@@ -644,6 +652,14 @@ static int rkisp1_rsz_disable_streams(struct v4l2_subdev *sd,
- 		container_of(sd, struct rkisp1_resizer, sd);
- 	struct rkisp1_device *rkisp1 = rsz->rkisp1;
- 
-+	/*
-+	 * If the other capture is streaming, isp and sensor nodes shouldn't
-+	 * be disabled, skip them.
-+	 */
-+	if (rkisp1->pipe.start_count < 2)
-+		v4l2_subdev_disable_streams(&rkisp1->isp.sd,
-+					    RKISP1_ISP_PAD_SOURCE_VIDEO, BIT(0));
-+
- 	if (rkisp1_has_feature(rkisp1, DUAL_CROP))
- 		rkisp1_dcrop_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
- 	rkisp1_rsz_disable(rsz, RKISP1_SHADOW_REGS_ASYNC);
+ /*
 
 -- 
 2.43.0
