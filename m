@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3797C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297FF606A334
 	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQP3Qc6s;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=bhR3ucb9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KA/H7pb6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DjmvvVpf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7xBkN1ssOifjl9emKoLlPoRaML8kZxaq6PSDvlu5bMw=; b=uQP3Qc6sxHKUAp05azJbmPocXZ
-	B0IO3SsL8H+wjDC/uhTiVlhWEJ9tOptXxqlGEu+tkSleH5sJClB4a2xbI1/5e4THfl7As6tDTRNk4
-	gLg/zfU/CCj4TJr/l+0PVUIngaXCpO/rDi7wg005QmhbXarv7DcnM/ElnfLLkVzSNB2euEPDOMmvx
-	QzDphZseUtS5IOBwyS/OJt1/E5AfC2Ur7Ezbw7pA4IONfWAz+qz0X+M/KzrxTIs6GD6yXk7xnh46t
-	Ud7QSOTlHghq7dn9J5me0Cznn3PIG/MhB/O0lGCqym9fEGU8AZQu/3s/r4yOd8wXtxmWDWAHa3L7p
-	OFwpkWWA==;
+	bh=FQMpL/6+6XbcXQfBvmhNTGLOhU2yQQ3abw7MUW0YV7Y=; b=KA/H7pb60Uiowp46zOfezR4Miu
+	qMs3j4DFkLBfZxzJqbW4BW8oU93iLF52iHbtmfyBcfQTctRSXX03KEf+CFmLtFiayBwI0eNP43N/s
+	vN1s1efVWANs48WAonepoov7pVJS8FDnxmEJLuS3/HPxJioO2vrNPlJY6yvdElAGm1WfCVD9XM8Mj
+	5aPWcngASo8h4aLcaGQ7f9tcTwQchvAejUDVGLIxjmRgIsfVAxnIi9el/KHtiFHAsYb/eHBM7YW/X
+	efowcH3jrbYwbgoqI0f1ewqINbmqTI5zsUtCuW5v5HiU0kYD7P4dpyMdOkZdw3mIFIjUdEBUIKKhD
+	3usTSRPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJET-00000000Rdm-1EVU;
+	id 1xeJET-00000000Rdg-0gyW;
 	Thu, 17 Dec 2026 21:41:49 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJEP-00000000Ra6-3jDT;
+	id 1xeJEP-00000000Ra4-00iq;
 	Thu, 17 Dec 2026 21:41:47 +0000
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DD3BC1716;
-	Thu, 17 Dec 2026 22:38:51 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C7523C6A;
+	Thu, 17 Dec 2026 22:38:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797543532;
-	bh=63/4yS4PY5c7NTt9sWRHuP1iZN3hmIz1RZjwQKEMH9w=;
+	s=mail; t=1797543531;
+	bh=WOTINRgi6XrR0Z3G9tjQybLmopgajlyys80Hnv0ryrc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=bhR3ucb9/3zmUsodbxm7IubZyCvR9vYhHfj9sbkEqinGSafzeKz6VEBaxgqNLbCDs
-	 XCKWhAHhzEM+9jQrvXrIOg46Yh//fdYZgSLHIRbz0LPujUgRCogsLWUVwrMIr/MLF5
-	 sb5AYADqjj3cmqv1f8ucrj2BEiwd36NE6lMkyCp8=
+	b=DjmvvVpfTefLUAMJCF75LdAOutDGvdJ5P/PpsQldec38mvfyVzvr0uvDRM7EfYbRu
+	 e/S/s+rgQ5oBJE8SZ0T6WHNdjzSadvTAtTZGRt0q2geNIkLs/ZUpQ2Z9LX0d9tq+Gg
+	 K2fgAWeX3T16D2j49xTcZ2NqKQY46WarJ59bxMpE=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:28 +0000
-Subject: [PATCH v2 04/16] media: rkisp1: Drop an unnecessary variable
+Date: Thu, 17 Dec 2026 21:41:26 +0000
+Subject: [PATCH v2 02/16] media: v4l2-device: Add struct v4l2_device.flags
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-4-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-2-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -57,26 +57,26 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1827;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1698;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=63/4yS4PY5c7NTt9sWRHuP1iZN3hmIz1RZjwQKEMH9w=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcQ0Uvle3pmx6de7M9zF3tZpstMJoQYr7cmo
- 53Yb4wNAMKJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEAAKCRDISVd6bEV1
- MvPlD/4yZuZl+5NSMhD5gP84ZQk4R080m/ypIMvQH+ojfSXaABw9btCMXWMwyP7VK0LzSPeGeio
- PUD0kptKXUKI6h8imrYdqjIcoaw3l5kb1rbILffKFMFxRYNOJ/MKRumaDsGOt3nyvViUT+WKobE
- 6SbhFNoRnM0GdTiZZZJYwX5jnQSVWyE1S4UUVVIyK4vhv36B8yGq3DuH6pb7QBolQXo6FCsqEEq
- 0W1JjyoV4UC/qsN6NPnWjmpQZD6VrXeiuvwwQ04rFSOW0rwbavB09kVzQcnjjPazxbyRUFfsL89
- zUg0AVWOVXfaQ/HnpucVV+YjLgqP+U8NVaioej1upVwVkecU710zmWAglspy0S6L34+8mUt6oR3
- 9uWSdI3urhCisSSHT3t1bm425Mt38iTbvJj46Xk+EkJAj8r0V1yqrxENlVaqFRp96dEC/tG7OLx
- OyV/k+evtS4QK5woL9cYgOoaOiqY+QA81osYag9ATjMnm1IEcjBKPBJLrcbtjqW6YgbdfJdewVN
- DWZKHNGUTFaa3PR+GQ5/SqCxWLixaOQprLewCTyWU3c92x/dbnsu+r+eXMFbz+MhcXiw4Ka3qTB
- 7cQHomJoYz6EqigM7oMjdQRtoqVXpmiYbt0kLPJuTFI/c/HAC3CYRMFLjQ4iz+4a1D2SZ/GKUEZ
- uIlA5u4uhlOkrFg==
+ bh=WOTINRgi6XrR0Z3G9tjQybLmopgajlyys80Hnv0ryrc=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcQZbNcCm1YR7v1wVRNuMNqnYlrQ1c1atXtK
+ 32v1J7Oq8KJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEAAKCRDISVd6bEV1
+ MmGYD/99FMa613txR94anJaD0aRhT5l+kVL7M8MFH2QBqh+ruSeiFU0wrRSryOnuIGbbRKbvN7b
+ n2NZSIL4z4aDyW9U7F0f3YoGGIFHA6vRo4aacMyDmry8LXR+QCJ8o0V2ZOvIDPx+5GjH3Gv8n8Z
+ /BCEq2YnAqb0VPlH7+sFwnWe9xjsqTxkFz6962XEr94+Fcp8cvXH2wdcfsEs77W1ThxSP2NzwW/
+ Oh3LzSejA39c/0R2b0qYU/I+9ODlW2jNrqTADmmB/moEzpYtpA9v3lUX1TlizHx3Wb0Hz5Io2Td
+ NA/ZxrgBppA6owETGx41hd1Ioo9ry0NiWtWA/UzN/p1n2RUtAVT7z6UPEJJeBfwtRl7DKHaE5ha
+ CQ2okHJBTaAQbMk7uVn2vJAp/hZ0BLjflNtaN/Mn0XPTJ41Bg7ouO/QUZFkmhHr0IgO9fshHtwa
+ ic7nE/rzBVo7/QDhkpJ+pAb24IFz7diJdJdpKIr5IpVUVD5HeBqlr8zq8Nd6OVg3+/p1y90G5Dx
+ tTQGGZwsX2O20rcbVfgZyLLkWAebrsNCZy/3yDMJmrAhcBnILli3BaDDi38kVPoLBYUpQg6p6KI
+ 5/9DW6N091GfTyrxkBh0MrKRqvbo72I/hnoKpnJkLCV4TM09a1kOPff3CV/yFAS3YXxw+4U3c8A
+ FK0OYB7l+3i51sw==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134146_098455_98759F97 
-X-CRM114-Status: GOOD (  12.01  )
+X-CRM114-CacheID: sfid-20261217_134145_195824_B6967D3F 
+X-CRM114-Status: GOOD (  13.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,53 +97,56 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The source_pad variable in rkisp1_subdev_notifier_bound() is not
-needed, and dropping it will make an upcoming change involving error
-handling in this function more simple; drop it.
+Add a flags field to struct v4l2_device, along with a single flag
+value that is designed to tell v4l2-async in which direction data
+flows for this v4l2 device so that it knows how to set up device
+links between subdevices connected using the async APIs.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
 Changes in v2:
 
-	- None
+	- Substituted "OUTPUT" for "PRODUCER" and "INPUT" for
+	  "CONSUMER"
 ---
- drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ include/media/v4l2-device.h | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
-index e619a949dbc973e61014b26066d74f02b1c90010..e31be143d6db5397c2b19dd8a91f409b0c3ed531 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c
-@@ -132,23 +132,22 @@ static int rkisp1_subdev_notifier_bound(struct v4l2_async_notifier *notifier,
- 		container_of(notifier, struct rkisp1_device, notifier);
- 	struct rkisp1_sensor_async *s_asd =
- 		container_of(asc, struct rkisp1_sensor_async, asd);
--	int source_pad;
- 	int ret;
+diff --git a/include/media/v4l2-device.h b/include/media/v4l2-device.h
+index 25f69b1b8db03d077f7570471d5c6910fcafe110..a8873ecd90ad5ddc1134fcfedee543d6b19f4698 100644
+--- a/include/media/v4l2-device.h
++++ b/include/media/v4l2-device.h
+@@ -15,6 +15,12 @@
  
- 	s_asd->sd = sd;
+ struct v4l2_ctrl_handler;
  
--	source_pad = media_entity_get_fwnode_pad(&sd->entity, s_asd->source_ep,
--						 MEDIA_PAD_FL_SOURCE);
--	if (source_pad < 0) {
-+	ret = media_entity_get_fwnode_pad(&sd->entity, s_asd->source_ep,
-+					  MEDIA_PAD_FL_SOURCE);
-+	if (ret < 0) {
- 		dev_err(rkisp1->dev, "failed to find source pad for %s\n",
- 			sd->name);
--		return source_pad;
-+		return ret;
- 	}
++/*
++ * Set this flag if this V4L2 device is primarily a consumer rather than a
++ * producer of data.
++ */
++#define V4L2_DEVICE_FL_IS_CONSUMER			BIT(0)
++
+ /**
+  * struct v4l2_device - main struct to for V4L2 device drivers
+  *
+@@ -30,6 +36,9 @@ struct v4l2_ctrl_handler;
+  * @ref: Keep track of the references to this struct.
+  * @release: Release function that is called when the ref count
+  *	goes to 0.
++ * @flags: device flags. Can be:
++ *   %V4L2_DEVICE_FL_IS_CONSUMER - Set this flag if this V4L2 device is mainly
++ *   a consumer rather than producer of data.
+  *
+  * Each instance of a V4L2 device should create the v4l2_device struct,
+  * either stand-alone or embedded in a larger struct.
+@@ -54,6 +63,7 @@ struct v4l2_device {
+ 	struct v4l2_prio_state prio;
+ 	struct kref ref;
+ 	void (*release)(struct v4l2_device *v4l2_dev);
++	u32 flags;
+ };
  
- 	if (s_asd->port == 0)
--		return rkisp1_csi_link_sensor(rkisp1, sd, s_asd, source_pad);
-+		return rkisp1_csi_link_sensor(rkisp1, sd, s_asd, ret);
- 
--	ret = media_create_pad_link(&sd->entity, source_pad,
-+	ret = media_create_pad_link(&sd->entity, ret,
- 				    &rkisp1->isp.sd.entity,
- 				    RKISP1_ISP_PAD_SINK_VIDEO,
- 				    !s_asd->index ? MEDIA_LNK_FL_ENABLED : 0);
+ /**
 
 -- 
 2.43.0
