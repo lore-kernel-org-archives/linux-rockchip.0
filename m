@@ -2,90 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F44E606A323
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 18:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE99606A6A5
+	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 19:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q3SKsfJB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGZY6pVd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A1ABrRm/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiiHgPZX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lKfC7vvCtqVXrcAjALV5X0VDjU/mKpsmvIqFf3l2JEk=; b=q3SKsfJBgk7ZPtOFXAbH4aHoQt
-	4+kksVYKaieJ9dB3aGLLV5jhazhaikQLlhLL2EwGVXokP63j8Oe91tcMOFGr8nAB+XOO6vqhkh8uy
-	DkrcBOIkzTogAH0luPU4WrfAw6r155Mqqr3HXKv5YM9d00Ie7Qbn9Q31K8JohiUCcGygN9K+RTN2b
-	h44NH1noBrAlRT/2XwLeW3kQIalbjoMMzv3j+zMMG6gauDRuoWh3tR6YH9WzELJSevvQtVd+T9yGn
-	C1CZ3SNyIAEjL9mgGJLOTme3stQoM+OSz6KYSGTxnvjkTOPsgiblInNxo3Cma0Zjp6aKMKOYsD22a
-	n463hXCg==;
+	bh=O6v0AwKUGXETKhUqzUR0hQydnKH1n6z87B1/ltVOk0c=; b=A1ABrRm/+zb6UsouZJ7UrjDyFA
+	o1tI6ZFABgZbGclUjQROrlrUsXOwjrVp4qyjINUNpTKP3wiQFaJ2RbqIiL2Fuftc6JCWh/fjBeexs
+	l6nG8YqNDa46zyHTV/8PJaTFQ7nfMzdH6U+Ru7jzwhttgEWgu2Q9LHUagHMztF2GRDoxdZkPPcbtO
+	M704RlHPTZq+jE2ZR8LSkvLqZT19m8U0NvPS4CmVp6my8ig2bOYf4/YhfM9smQPgXxKnLWTkjxKk0
+	MrJUWc2aEB111Y0AXsS1zeufuqli8AfLY95M8+1G8YqgEliQLUuVsG06QYd+J6KqW+58SvOCNJH70
+	1SVwLnSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGIe-000000007kH-3PAr;
-	Thu, 17 Dec 2026 18:33:56 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xeHAG-00000000FWX-3yGb;
+	Thu, 17 Dec 2026 19:29:20 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGIY-000000007j1-3ifd;
-	Thu, 17 Dec 2026 18:33:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797532427;
-	bh=DuJz13r90PpQj6co2et72iliMpaxRe5nelrNQg7YEeg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IGZY6pVd2TfzjO+a4nHiMh0TQgGTcKgrtmwm0P3NmZhyQ0cz3ZRI/1sIVH4pdrs6T
-	 gjwb86QkOwdtHK8Bx8qDvr5InShuctF6AQtOCgRsyAkoOjDN/wcrplO21KsH8oo1tn
-	 EFAC1OKz38MMVSl+0mpLH5sMP0lMJ2Pg8mgDgjXcAYqUVmjF6+SPfgzPDX+w1dzAI5
-	 2Y5OS8rwgF3BX3f2zokxAGMKgTY7nNfxUSvIN5xgGTGoNLNUTPnEJihZ9oXvxXtLlt
-	 w5lRf9vrvXnSS2rbQuPbGUk6us7ribiX9fr/iWXz15WTXDcHENrFAneyahwLWFSfIE
-	 /js4sQRxiK7+A==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3BCD617E0183;
-	Thu, 17 Dec 2026 19:33:45 +0100 (CET)
-Message-ID: <fa65db7a-1752-4ef7-8618-97f7b88b11d9@collabora.com>
-Date: Thu, 17 Dec 2026 20:33:44 +0200
+	id 1xeHAF-00000000FW6-2qpS;
+	Thu, 17 Dec 2026 19:29:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BB78960D68;
+	Thu, 17 Dec 2026 19:29:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1BF1F000D9;
+	Thu, 17 Dec 2026 19:29:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535758;
+	bh=j1Jt/xrZrSYtPW6mHDupgXNHQXpI/FuIbwu+voxdHzM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QiiHgPZXuCdh1VvZymBg+aHKsufkxves6jfQ6CswHm+X5wGG6Qkp9Wg7vEgKYYUIA
+	 xHrq70THmw5vXv6m0ymUl4fTprY+Rhj5qFD/6JUQag+S/mvHMKEuRwrCbFSNTnkjDk
+	 74BifL9xFggTEOHXj1nUFdUlsy3kPrUT4WTfRN7cpRpJzx7uBEw0on3s6TcnA9tIZn
+	 qPfIONNiUFTgOn/YEzC+vdYmXGOQf8WFts9zLYIwHztSGD8wsDVFic1FERguSCgiIg
+	 YeekhOlhtnpw2MdItUSWqL7S62SD23jLshNonqCerSwsvo8qIOz7bAkivVEQjSiECz
+	 gFkMTWL95rJyA==
+Date: Thu, 17 Dec 2026 19:29:13 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: vendor-prefixes: Add YourLand
+Message-ID: <20261217-moisten-provable-1ba66fd90543@spud>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-2-weihong.guan@gmail.com>
+ <20261216-scotch-richness-b5003fe6564e@spud>
+ <20261217020610.2225085-1-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 68/74] drm/connector: Remove
- drmm_connector_hdmi_ini2()
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Raphael Gallais-Pou <rgallaispou@gmail.com>, Sandy Huang
- <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Algea Cao <algea.cao@rock-chips.com>,
- Daniel Stone <daniels@collabora.com>, Liu Ying <victor.liu@nxp.com>,
- Phong LE <ple@baylibre.com>, Helge Deller <deller@gmx.de>
-Cc: kernel@collabora.com, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org,
- linux-fbdev@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>
-References: <20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com>
- <20260901-dw-hdmi-qp-scramb-v11-68-bc12954a0688@collabora.com>
- <DNHZ55MGHEJT.63GMUGXRKY9H@bootlin.com>
- <61fd4422-0cd1-4bbc-9ad2-a30d773ccae5@collabora.com>
- <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <DNN7GWGWVQ9U.2RVJH0YD8D4TH@bootlin.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_103351_094127_D6F3E90A 
-X-CRM114-Status: GOOD (  19.49  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261217020610.2225085-1-weihong.guan@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,86 +75,76 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============8294709035977788479=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
+--===============8294709035977788479==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="C2LdtsnqN2NNNVL5"
+Content-Disposition: inline
 
-On 12/17/26 8:05 PM, Luca Ceresoli wrote:
-> Hi Cristian,
-> 
-> On Fri Dec 11, 2026 at 6:43 PM CET, Cristian Ciocaltea wrote:
->> Hi Luca,
->>
->> On 12/11/26 4:30 PM, Luca Ceresoli wrote:
->>> Hello Cristian,
->>>
->>> On Tue Sep 1, 2026 at 8:51 PM CEST, Cristian Ciocaltea wrote:
->>>> All callers have been converted to the new drmm_connector_hdmi_init()
->>>> signature.  Remove the transitional drmm_connector_hdmi_ini2() function,
->>>> its declaration, its EXPORT_SYMBOL() and its kernel-doc.
->>>>
->>>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, Rock 5B
->>>> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
->>>
->>> Any news about removing the old drmm_connector_hdmi_ini2()?
->>>
->>> As of current drm-misc-next it is used only by tests, so I guess the test
->>> need to be converted to the new _init() API first. After all, testing a
->>> function that is unused outside of testing is pretty useless, isn't it? :)
->>>
->>> So I was wondering whether you have a specific series to do that.
->>
->> Yes, this is handled in [1].  We could merge the first 20 patches if Maxime is
->> happy with:
->>
->>   [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject connectors lacking HDMI funcs
->>
->> The remaining 5 patches are just tests that need R-b/A-b, and some of them have
->> a runtime dependency on a couple of commits from drm-misc-fixes that haven't
->> been merged back to drm-misc-next yet.
->>
->> Now I'm wondering why b4 didn't pick you among the target email recipients. The
->> only bridge-related changes in that series are for
->> drivers/gpu/drm/tests/drm_bridge_test.c, so I've just done a quick test:
->>
->>   $ scripts/get_maintainer.pl --file drivers/gpu/drm/tests/drm_bridge_test.c
->>   Maarten Lankhorst <maarten.lankhorst@linux.intel.com> (maintainer:DRM DRIVERS AND MISC GPU PATCHES)
->>   Maxime Ripard <mripard@kernel.org> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:7/10=70%,authored:4/10=40%,removed_lines:114/120=95%)
->>   Thomas Zimmermann <tzimmermann@suse.de> (maintainer:DRM DRIVERS AND MISC GPU PATCHES,commit_signer:3/10=30%)
->>   David Airlie <airlied@gmail.com> (maintainer:DRM DRIVERS)
->>   Simona Vetter <simona@ffwll.ch> (maintainer:DRM DRIVERS)
->>   Luca Ceresoli <luca.ceresoli@bootlin.com> (commit_signer:5/10=50%,authored:2/10=20%)
->>   [...]
->>
->> So you are not listed as maintainer, and b4 seems to trigger separate
->> invocations, and both exclude non-maintainers:
->>
->>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nol
->>   scripts/get_maintainer.pl --nogit --nogit-fallback --nogit-chief-penguins --norolestats --nom
->>
->> I added you manually to the recipients list in the cover letter so you won't
->> miss the next revision(s).
-> 
-> And indeed I got the v3 in my inbox, and reviewed it. Thanks! :)
+--C2LdtsnqN2NNNVL5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for your quick review!
+On Thu, Dec 17, 2026 at 02:06:06AM +0000, Weihong Guan wrote:
+> On Wed, Dec 16, 2026 at 06:44:43PM +0000, Conor Dooley wrote:
+> > Compatibles should be for the company, not the brand.
+> > Company appears to be called "Gedu Information Technology (Shanghai)"
+> > not GEDU Tech.
+> > We typically use the website url for compatibles in these kinds of
+> > situations, so this would become "nanoland,.*"
+>=20
+> Thanks, that makes sense. The website is nanocode.cn, so I take it you
+> mean "nanocode,.*"? Then v2 would have:
 
-I'm preparing v4 addressing some (minor) findings from Sashiko, and if there are
-no objections I'm going to merge the first 19 patches (the one mentioned above
-has been dropped).
+Yup, I meant nanocode of course.. Sorry.
 
-Regards,
-Cristian
+>=20
+>   "^nanocode,.*":
+>     description: <registered English name> (YourLand)
+>=20
+> with the company's exact registered name, which I'm checking with them.
+> 2/4 and 4/4 change accordingly: "nanocode,codebook" as the board
+> compatible and rk3588-nanocode-codebook.dts; the model string stays
+> "YourLand CodeBook", as that is the product's name.
+>=20
+> I'll wait for the rest of the review before sending v2.
+>=20
+> Thanks,
+> Weihong
+
+--C2LdtsnqN2NNNVL5
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayQ4BgAKCRB4tDGHoIJi
+0mp4AQDT7aXGYIca54v+VqbBxKNyh81HQte0RHRUnrdklYLHygEAlcjE0knY/U9m
+BRUEpLOGbEm6VpDUSpxOxhd7PoN0hAU=
+=Opyy
+-----END PGP SIGNATURE-----
+
+--C2LdtsnqN2NNNVL5--
+
+
+--===============8294709035977788479==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============8294709035977788479==--
+
