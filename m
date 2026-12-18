@@ -2,73 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF8D60A261D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 10:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13E4606A32E
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uD7Al0HF;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QlTGzB/j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EC3NjMnh;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FXHsVwyC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3FQ3E4C+9clqkeR1gJeJ2nBv6a695Gbt/WwC3R8/ll4=; b=uD7Al0HFfiR3MtzgqQvxNnnLkp
-	Kb+ulwhqySMqsAofNsIgB939ehglZewRCtTD39Yx7Kg/4Dr9/woji9BnyZnQzVNQchdyK72IaPrQI
-	dHZJsO+jXP52+JwI9tfKyZlBg+bsRcT3jwg0+2IXBLLCo17Sct0XqX0CMC2FB774HBKWOPlpLwObQ
-	o0HNc//4QY5ee3esnjLypasPBjAyZ2IRikz9cdc0Bmki8NLuBUum04GzlPJIRG9SzcHt7kWjFj+R/
-	VXaf3PuTggccTTJ/WZkTQik+E/SxksPlTrVLcNkVlg8RKlZUPMLNR2haxPLjJhEq/3gFHTLU4RSPM
-	ZQsz8QYw==;
+	bh=4/Rrhn/ao87fO/K5K9jtMgzc4fiE40z/sw3uRZpkHjk=; b=EC3NjMnhydVLsgWvhJY6FfN+fa
+	hrTrbc0I0Tcx7XzI3rmyhBdwVqCqh2imxkpQApsMYEb5AaH8QGNpOvK3fFfH1dqlE5WQjOVWBRaEK
+	RhKY41DfYvPvrrHKtUNDRmayY+kwJvR5/exzAKKVZV9uWVbuImTsBcX1yUQMJRvYhzTdoeVYMVD/g
+	8OdsXFVPQCGnG/Opd7cJK8W1hcw56qYHJwwC7Ns2ijef5c5KF56DRzZX7w0t2gTyynwedQxIeCVrR
+	+996l2B866koz40e5FvaRGlf3QIvGWOh1qO8ItwhMtc8YqjUyhnsLOTSUsd6zFuoFV1vBggauUteF
+	d0IEFZvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeV7B-000000021Wx-3txW;
-	Fri, 18 Dec 2026 10:23:05 +0000
-Received: from mail-m128179.netease.com ([103.209.128.179])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeV77-000000021Ra-11nC;
-	Fri, 18 Dec 2026 10:23:03 +0000
-Received: from [172.16.12.90] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7170d08b6;
-	Fri, 18 Dec 2026 18:22:48 +0800 (GMT+08:00)
-Message-ID: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
-Date: Fri, 18 Dec 2026 18:22:47 +0800
+	id 1xeVdg-000000025jV-3scj;
+	Fri, 18 Dec 2026 10:56:40 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeVcm-000000025cO-3KFk;
+	Fri, 18 Dec 2026 10:55:55 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 913F31A00;
+	Fri, 18 Dec 2026 02:55:36 -0800 (PST)
+Received: from e123648.arm.com (unknown [10.57.1.203])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9D6BF3F86F;
+	Fri, 18 Dec 2026 02:55:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797591339; bh=homJk+ODD5Wa7PlJQzPDTXLCsefkZcoRFel1U4vrMAs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=FXHsVwyCZqFz0g/84qD6wWPcijzFPoi5EWh62+1nGt71npdapMzLqNqiJoLyxxFtN
+	 YR0rSj3+s1FhwmnbUj5kPt+AYKmEwpCkpqyt5nG+DcHZvUuLuAlb5+uGSchBrO1p5b
+	 2yMqsAdSQg//8X5FqDlbCALMuXn+Throsdg7N3PU=
+From: Lukasz Luba <lukasz.luba@arm.com>
+To: linux-kernel@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Lukasz Luba <lukasz.luba@arm.com>
+Subject: [PATCH 2/2] arm64: dts: rockchip: Update RK3588 CPU dynamic power coefficients
+Date: Fri, 18 Dec 2026 10:55:18 +0000
+Message-Id: <20261218105518.767161-2-lukasz.luba@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218105518.767161-1-lukasz.luba@arm.com>
+References: <20261218105518.767161-1-lukasz.luba@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-To: Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
- <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
- <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-X-HM-Tid: 0aa288acfde903a7kunm34b7a770ffe9c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkxOS1YdTkkaSEpMGk
-	wdTR5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=QlTGzB/jsFTWT1IZ3NPuHRJBWhPn5p6AYlvnFqoRRWaqozHMCYTyE+Ge7mzP8bu1YuO7lesiVJqnQ0W9m2W8abNbIbP/fr+RLKt3ojN7ChkiRzlw048EPIbEF5MtvrfSeIqcYs2jQAkjQ43zU47yfrOLgRSU4YBKCWJz/QgGHrg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=4sgIoULREDVXi2c8m0urAa+UMQ7ke3UK5xQJQigZ3hY=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_022301_979825_38319898 
-X-CRM114-Status: GOOD (  26.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_025544_980354_9508C225 
+X-CRM114-Status: GOOD (  12.56  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,141 +74,177 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jonas, Midgy,
+With the revised CPU capacities, the energy model assigns a lower
+cost to the lowest Cortex-A76 OPP than to the lowest Cortex-A55 OPP.
+As a result, even a light periodic task spends most of its runtime
+on the Cortex-A76 CPUs.
 
-On 12/18/2026 6:00 PM, Jonas Karlman wrote:
-> Hi again,
-> 
-> On 12/18/2026 10:26 AM, Jonas Karlman wrote:
->> Hi Midgy,
->>
->> On 12/17/2026 1:17 AM, Midgy BALON wrote:
->>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
->>> bus, so the page tables themselves must live below 4 GiB; with the
->>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
->>> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
->>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
->>> allocation and the DMA mask need constraining.
->>
->> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
->> revisions. One that does not have this limitation (i.e. VOP) and a
->> different revision that have this limitation (i.e. NPU).
->>
->> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
->> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
-> 
-> I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
-> does not seem to have the issue you describe here.
-> 
->   IOMMU			DMA addr	DTE reg
->   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
->   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
-> 
-> Fluster video decoding test suites all come back as expected, e.g.
-> JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
-> limitation.
-> 
-> A new compatible for the IOMMUs that have the 32-bit DTE limit should
-> likely be added, and current rockchip,rk3568-iommu should stay as-is.
-> 
+Estimate the coefficients from two sweeps of the 19 CPU OPPs across
+the three frequency domains. Pin one busy rt-app worker to one CPU
+per domain in turn. At each fixed OPP, subtract idle board input
+power from active input power. Fit P = C * V^2 * f by least squares
+through the origin, pooling the two Cortex-A76 domains.
 
-It appears that only the IOMMUs for the NPU and ISP are unique (i.e. version 1.0).
-The IOMMUs for the VOP/VPU and other components are the same[2].
+The fitted values are 150.2 for the Cortex-A55 and 576.2 for the
+Cortex-A76. Round these to 150 and 576 respectively. The input
+power measurements include shared platform and regulator losses,
+so the coefficients are estimates for this workload.
 
-So, yes, it is necessary to add a new compatible.
+Compare predicted power at the nominal OPP voltages and frequencies
+with measured power above idle. Average the two sweeps at each OPP
+and give each domain and frequency pair equal weight. This gives
+5 points for the Cortex-A55 and 14 for the two Cortex-A76 domains.
 
-[2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+The root mean square error (RMSE) is computed on the data used for
+the ordinary least squares (OLS) fit. NRMSE is RMSE divided by the
+mean measured power above idle for each CPU type, expressed as a
+percentage.
 
+  CPU type     Model       Coefficient   RMSE (mW)   NRMSE
+  Cortex-A55   original            228       79.84   57.42%
+  Cortex-A55   OLS              150.19        4.36    3.14%
+  Cortex-A55   proposed            150        4.37    3.14%
+  Cortex-A76   original            416      251.25   30.99%
+  Cortex-A76   OLS              576.20       39.65    4.89%
+  Cortex-A76   proposed            576       39.65    4.89%
 
-> Regards,
-> Jonas
-> 
->>
->> The rockchip,rk3568-iommu compatible is for the revision that support
->> 40-bit DTE/PT. What you likely want is to add a new compatible to
->> describe the iommu revision that has the limitation you describe here.
->>
->> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
->>
->> Regards,
->> Jonas
->>
->>>
->>> Select the ops through the match table instead of overriding them in
->>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
->>> fallback compatible, so an of_device_is_compatible() check in probe
->>> would downgrade those SoCs to the RK3568 ops as well.  List
->>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
->>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
->>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
->>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
->>> node's own compatible also covers RK3566 boards, which share the
->>> rk356x device tree nodes.
->>>
->>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
->>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
->>> ---
->>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->>>  1 file changed, 27 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
->>> index 1fa3110b1..53f74fbec 100644
->>> --- a/drivers/iommu/rockchip-iommu.c
->>> +++ b/drivers/iommu/rockchip-iommu.c
->>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->>>  	.gfp_flags = 0,
->>>  };
->>>  
->>> +/*
->>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
->>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
->>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
->>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
->>> + */
->>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
->>> +	.pt_address = &rk_dte_pt_address_v2,
->>> +	.mk_dtentries = &rk_mk_dte_v2,
->>> +	.mk_ptentries = &rk_mk_pte_v2,
->>> +	.dma_bit_mask = DMA_BIT_MASK(32),
->>> +	.gfp_flags = GFP_DMA32,
->>> +};
->>> +
->>>  static const struct of_device_id rk_iommu_dt_ids[] = {
->>>  	{	.compatible = "rockchip,iommu",
->>>  		.data = &iommu_data_ops_v1,
->>>  	},
->>> -	{	.compatible = "rockchip,rk3568-iommu",
->>> +	/*
->>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
->>> +	 * compatible.  of_match_device() picks the highest-specificity
->>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
->>> +	 * them on the plain v2 ops.
->>> +	 */
->>> +	{	.compatible = "rockchip,rk3576-iommu",
->>>  		.data = &iommu_data_ops_v2,
->>>  	},
->>> +	{	.compatible = "rockchip,rk3588-iommu",
->>> +		.data = &iommu_data_ops_v2,
->>> +	},
->>> +	{	.compatible = "rockchip,rk3568-iommu",
->>> +		.data = &iommu_data_ops_v2_rk3568,
->>> +	},
->>>  	{ /* sentinel */ }
->>>  };
->>>  
-> 
+Tests on a ROCK 5B+ used an power meter and a single unpinned
+SCHED_OTHER rt-app task with EAS enabled and the schedutil governor.
+Both configurations used CPU capacities of 298 for the Cortex-A55 and
+1024 for the Cortex-A76.
 
+The requested duty cycle is the configured run time divided by the period.
+Calibration was fixed at 137 ns.
+
+Each entry averages 10 six-second runs using the middle five
+seconds of each run. The order of duty cycles varied across rounds.
+Each configuration ran in a separate boot. The idle baseline was
+the median of ten idle windows after excluding the initial window
+on each boot.
+
+The table shows mean board power above idle for the original
+coefficients (228/416) and the proposed coefficients (150/576).
+
+  Duty cycle   Current (mW)    New (mW)     Saving
+         10%           26.1        10.0      61.7%
+         20%           46.8        19.0      59.4%
+         30%           67.7        41.7      38.4%
+         40%           89.5        89.9      -0.4%
+         50%          107.0       108.6      -1.5%
+         60%          121.9       122.7      -0.7%
+         80%          104.4       107.2      -2.7%
+
+At 10-30% requested duty cycle, mean power above idle falls from
+46.9 mW to 23.6 mW, a reduction of 49.7%.
+
+Use the following rt-app configuration for a 20% duty cycle.
+For the other duty cycles, set "run" to 1010 times the requested
+percentage in microseconds.
+
+  {
+    "global": {
+      "duration": 6, "calibration": 137,
+      "default_policy": "SCHED_OTHER",
+      "logdir": ".", "log_basename": "smoke"
+    },
+    "tasks": {
+      "worker": {
+        "loop": -1, "run": 20200,
+        "timer": { "ref": "unique", "period": 101000 }
+      }
+    }
+  }
+
+Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index bf43018c738e..a8eb28fabfaa 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -104,7 +104,7 @@ cpu_l0: cpu@0 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l0>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -123,7 +123,7 @@ cpu_l1: cpu@100 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l1>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -142,7 +142,7 @@ cpu_l2: cpu@200 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l2>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -161,7 +161,7 @@ cpu_l3: cpu@300 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l3>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -180,7 +180,7 @@ cpu_b0: cpu@400 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b0>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -199,7 +199,7 @@ cpu_b1: cpu@500 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b1>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -218,7 +218,7 @@ cpu_b2: cpu@600 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b2>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -237,7 +237,7 @@ cpu_b3: cpu@700 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b3>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
 -- 
-Best, 
-Chaoyi
+2.34.1
 
 
 _______________________________________________
