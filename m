@@ -2,105 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF72606A32E
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 09:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F80606A32F
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1hxZXAQB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hk9Vuniq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NXfST7Y5;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=eO/SBj10
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=whHh2V83IBPX9QV1WJi0DlHJSQPbj4cDOMl+3RFMBDQ=; b=1hxZXAQBAF6lTQAQDhoEQ/peBx
-	4rWdwNB8TuwIMRiiJfM866+XeAK29eOxz7j140a6ugJrF23ZJjRmW7LB33nfff579A6DwhNih3uRX
-	Pv9Bt45TwS530HGCU5bbtRCH5jvCmNRkc5EQtaHgk3ps8vWurG7jtEuoAvWxRccDBI0KlCv3hAOkR
-	GRBqPT/15DcrIoTimhsL87XHMd/rEylkDe3RsyYVupO1A0Te6eFbKagF9zdwLO5CCjpwTEqojSh/x
-	0wHFVowYbMUxKEKN5VxMLtX414ctfaYnkNiblIG9QTCOqWcmCDjZtySy85CpvhpPpwQUJVlGMZERP
-	5DIaYtmw==;
+	bh=wta6u0l2LyyLfiJ/3LPH1Q81JBpE9APSPoHbrrSly6E=; b=NXfST7Y5+ASXmixSEeTl8wuGEn
+	TM8hhH5IUD1DHMZe5LKDOG0IDviL2AS/bXoYD0E6vxSVf7SE8SQ0QbIbhnFBl9zWGqusr+Qx6pTNK
+	+OA6G93AsCvoNdO6WBExwPMdxhg1+yc0KDfMRrWwPyUnCkokUw3gyYLqllLAkzjmEGvzL7+4QtvCS
+	AXm0nCJOhqh/PYo3RuO+DM1IsZWhkc5coq1PhQ94TL0JSdpIs0/MBkUGHyTcH7LkHsasRKiE4uIa6
+	BC87FswYncrsWosCHdLOyJqx7urWDbwlo7qYfucE44IwG5sZfUIM+RYwlLebGMo0Hky5UbFhhLXSF
+	+LdjrzwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTu4-00000001jJj-3XOh;
-	Fri, 18 Dec 2026 09:05:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeUEz-00000001nVD-0ttW;
+	Fri, 18 Dec 2026 09:27:05 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTtf-00000001iyN-48t2;
-	Fri, 18 Dec 2026 09:05:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 57CA762105;
-	Fri, 18 Dec 2026 09:05:03 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797584703;
-	b=HOnPSnlQLVLNAIFi98HcAOysDiPNQKI0ZdrmxbShAIVZzQEISO2Zvd+an+VYiaikm8Wo
-	 4D+7OdxCAQ3MhmcQ7yK0SqLfYRReN1Qq87bYMdArVX3xFGbY5P2u63pQp7xAMW3WFEu59
-	 PY/RQWsn3v5H/qPZQrh/DTLxCE5Z6RAxfZuMpRqr8zW5sZn+dR3UDAyuSikaan8//Zijk
-	 ZvVPzt7EDIn5N5MRV2F+K1XeeTFsKDvgNzT0Cb2oHzcebyFMk2fb78cNOlnKDGbLOLhJ3
-	 za5nu2/7CSYpPV5tKsFfti6/1MRBxU3Uxx9o2VfJhZoTEg69QguEWxwCH5ZtSomdwpg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797584703;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/vm4ZxXouQ175yLtxFCqalWZEvSo01agfpSqfQzlh5I=;
-	b=kjM8KgFZKzZ4A4MpvE+CkBDqh3JBDG7auVOe1OXM/VuWlvu+DokZHQhC1sfLw4uSfXpd
-	 bdsPkk3BeIOVkw29+i1dp23/K1pRpE1dGaQiE0SV9kcj7e594xa8vxMShrp2EpZgL990A
-	 7VH99Z3tbieF2hyxi6d+judvUkqd+ObyjvrRrHa6by6g0e8C6eiJ4i2dscjSZtAWg5bZ0
-	 vUPH+ti3hJs2IPMGTkDmFWQ6Urb/U8rN4RtXXbFWjJfieZG7HwGkY0hQ1eMsILhie3AOK
-	 taDjfhPArE8iRzWJqxyRgSIkuYUpv/bZF9/E2Zvso5tM8yeJIHL9of4hYagBZcnuFew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D1F771F000DA;
-	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584703;
-	bh=/vm4ZxXouQ175yLtxFCqalWZEvSo01agfpSqfQzlh5I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hk9VuniqzVk0osJ1SiHABnitpKd+iF3Ij2kgtaDZS3srFEXeV87Rh7jbAzOZWANRP
-	 96D/XjCR8OYXJ9JTh6Cjqq5pO7EEsWZw+JxTgQT83wbbQK0DixfyQTKjpYNg5tG4zG
-	 elKHgeicv1eYhEx0kJOPN635bUZFGoeNsgtLHIhde5jh9Z6vxl06cCqEbwV18DAvDt
-	 UZH8fX1QCDh773PAkjPwqUiD0Vxc052MYSZDGedadRjv38s4d/CmLdNgcboX6caVvK
-	 u5B+c8UA/5zMJYrf9utG7EodQLBZvh/oLt0Sk1dGGfHGKhg0K/6dJEKV++WdYlx4se
-	 HWhyQvCDTaKIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59F9C528A7;
-	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Fri, 18 Dec 2026 09:04:30 +0000
-Subject: [PATCH v7 1/7] dt-bindings: power: rockchip: Add RK3572 power
- domains
+	id 1xeUEg-00000001nH8-1SCx;
+	Fri, 18 Dec 2026 09:26:53 +0000
+Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5179EB2D;
+	Fri, 18 Dec 2026 10:23:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797585833;
+	bh=kmPghVewtluew5Xu1LQdD939MnFHymI6LJoz8YgC+u8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=eO/SBj10SMzrF9CjzhYM/jMAonCqxczzZtyzzbwizQBiGdK+2rs88y29qBsRBALkj
+	 INtQ7Q+LTMmdyQ6auvUMeqfGQsDNXuQMRAXGSxTgthShKWdiAvxmqafKVt08DJES0j
+	 DGkSun6xHdUObda/+ouyrwQAQ7LXGU+Rn5iIePEs=
+From: Daniel Scally <dan.scally@ideasonboard.com>
+Date: Fri, 18 Dec 2026 09:26:18 +0000
+Subject: [PATCH v2 1/7] media: rppx1: Drop max_size param from
+ rppx1_params()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-1-716d4a7448d3@qq.com>
-References: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
-In-Reply-To: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
-To: Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Elaine Zhang <zhangqing@rock-chips.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org, 
+Message-Id: <20261218-v4l2-isp-resume-v2-1-f0b5fb6c22ca@ideasonboard.com>
+References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+In-Reply-To: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
+ Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
+ Dafna Hirschfeld <dafna@fastmail.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Cunhao Lu <1579567540@qq.com>, Finley Xiao <finley.xiao@rock-chips.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=2881;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=Yz8++0jJEyM6jpRaxaYzUUyKYLMJsbJ8sMwDcbfL7LA=;
- b=WEFComfIZOW8HHBDLtZdAgsyBqz+0iBNxWZ0VwGogPOj8bqbjm8UZys+MRk69LKoTI9WbwAV0
- qkLmsbVBSwXAiIbj3RRoXYmbOabds35UFLrIfZwAybzdRXjRZjdbhOZ
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
+ Daniel Scally <dan.scally@ideasonboard.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3282;
+ i=dan.scally@ideasonboard.com; h=from:subject:message-id;
+ bh=kmPghVewtluew5Xu1LQdD939MnFHymI6LJoz8YgC+u8=;
+ b=kA0DAAoByElXemxFdTIByyZiAGsk/FGiZGHIpbvguNK7knX7sXLkZXaEEbXu1oF6EK/NMZOpY
+ 4kCMwQAAQoAHRYhBCrK7DIOdl1v6bGab8hJV3psRXUyBQJrJPxRAAoJEMhJV3psRXUydfwP/3wG
+ vUkNRa/iIfTaILQ5tWXV/KiNb5JLjVhceZJYKS/8d0kgBTkmRVWJyHLgrs71qe9RHTuB/YslIP1
+ xH7+3f18zsMZpO+jHHRhEcchOdp4Owc9WgzNHNrKm125qNBSE+DuiCS9z/LujGPqzTuTkp78A7R
+ JDtzkuM9xmBNCaBC363IAu5au3qbhy2t+i5JGZQyHdd4goMJu8EeaWjtxdmjS1khyBE7trY8EJB
+ o3g81Kr4B7PBV3qU8g32hpBWyb7f302KpLeCrg8uhkNuWigvz5vowFevP8hpovK4gLp2BLhAk5M
+ wRe6kzyOG9QVpOOE3OnCD4T0nj3hzrLOY5Qdnrc3zGKZI2CdDrSaUVEe4FosyozJaAfHvGeOp0g
+ D5o/ptIaGhAxgWo6j977DTSScC7f46nLvO4leywSuTP3R2v6NnMI8UMsC8b4xwMC58nqSBXfpto
+ PJHnp4ZoKvDfUJ9D8/hLBTs4nkWB+GtXsP5Qj8gl8rIpDdh/nE68gE85so/oiMR3N7pX29IYS/4
+ D8yEVY05GHETJnXv4wu36omF3tCJyoKXI4Brd1r0wweWYcjuv8w3anCUOiLdHWc2vr5FpYaHLbx
+ mGN2S2KiIpyMyu3I7+d5y+3VSYoNps3cRdgJZDaBMrA8zy4OO9XHh6ozYeAh15uZZpUcfhoXr5r
+ 5mcvG
+X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
+ fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_012646_573749_1F0D2922 
+X-CRM114-Status: GOOD (  16.00  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,110 +91,101 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: 1579567540@qq.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Finley Xiao <finley.xiao@rock-chips.com>
+The maximum size of the buffer is currently passed in from the caller
+but is available in rppx1-config.h. Include the header and drop the
+parameter from the function.
 
-Describe the RK3572 power controller and define its 14 power-domain IDs.
-Require the system GRF phandle used to check firmware shift-ready status.
-
-Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
-Changes in v4:
-- Describe the system GRF register as firmware shift-ready status.
----
- .../bindings/power/rockchip,power-controller.yaml  | 17 ++++++++++++
- .../power/rockchip,rk3572-power-controller.h       | 30 ++++++++++++++++++++++
- 2 files changed, 47 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/power/rockchip,power-controller.yaml b/Documentation/devicetree/bindings/power/rockchip,power-controller.yaml
-index b41db576f95d..fbf3e0ab4cd9 100644
---- a/Documentation/devicetree/bindings/power/rockchip,power-controller.yaml
-+++ b/Documentation/devicetree/bindings/power/rockchip,power-controller.yaml
-@@ -43,6 +43,7 @@ properties:
-       - rockchip,rk3528-power-controller
-       - rockchip,rk3562-power-controller
-       - rockchip,rk3568-power-controller
-+      - rockchip,rk3572-power-controller
-       - rockchip,rk3576-power-controller
-       - rockchip,rk3588-power-controller
-       - rockchip,rv1126-power-controller
-@@ -57,6 +58,22 @@ properties:
-   "#size-cells":
-     const: 0
+I hope this change is ok; I'm not familiar with future plans for the
+library driver, but it looks like the parameters max size should be
+the same for any user of the library and that not parametising it is
+ok.
+
+---
+
+Changes in v2:
+
+	- None
+---
+ drivers/media/platform/dreamchip/rppx1/rpp_params.c | 7 +++++--
+ drivers/media/platform/renesas/rcar-isp/core-io.c   | 3 +--
+ include/media/rppx1.h                               | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+index 44b0c2e673b772771a7941ee594e4593251bf454..e8d27cef8832af247579b39aec15cbf2b67f09a4 100644
+--- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
++++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+@@ -5,6 +5,8 @@
+  * Copyright (C) 2026 Ragnatech AB
+  */
  
-+  rockchip,grf:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: System GRF with firmware shift-ready status.
++#include <linux/media/dreamchip/rppx1-config.h>
 +
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: rockchip,rk3572-power-controller
-+    then:
-+      required:
-+        - rockchip,grf
-+    else:
-+      properties:
-+        rockchip,grf: false
-+
- required:
-   - compatible
-   - "#power-domain-cells"
-diff --git a/include/dt-bindings/power/rockchip,rk3572-power-controller.h b/include/dt-bindings/power/rockchip,rk3572-power-controller.h
-new file mode 100644
-index 000000000000..c2316fa859df
---- /dev/null
-+++ b/include/dt-bindings/power/rockchip,rk3572-power-controller.h
-@@ -0,0 +1,30 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-+/*
-+ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
-+ * Author: Finley Xiao <finley.xiao@rock-chips.com>
-+ */
-+
-+#ifndef __DT_BINDINGS_POWER_RK3572_POWER_CONTROLLER_H__
-+#define __DT_BINDINGS_POWER_RK3572_POWER_CONTROLLER_H__
-+
-+/* VD_NPU */
-+#define RK3572_PD_NPU		0
-+
-+/* VD_GPU */
-+#define RK3572_PD_GPU		1
-+
-+/* VD_LOGIC */
-+#define RK3572_PD_NVM0		2
-+#define RK3572_PD_NVM1		3
-+#define RK3572_PD_DSMC		4
-+#define RK3572_PD_PHP		5
-+#define RK3572_PD_AUDIO		6
-+#define RK3572_PD_IMG		7
-+#define RK3572_PD_VDEC		8
-+#define RK3572_PD_VI		9
-+#define RK3572_PD_VENC		10
-+#define RK3572_PD_VO		11
-+#define RK3572_PD_VOP		12
-+#define RK3572_PD_VOP_PRE	13
-+
-+#endif
+ #include <media/v4l2-isp.h>
+ #include <media/videobuf2-v4l2.h>
+ 
+@@ -37,7 +39,7 @@ rppx1_ext_params_blocks_info[] = {
+ 	RPPX1_PARAMS_BLOCK_INFO(GA_MV, ga),
+ };
+ 
+-int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
++int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+ 		 rppx1_reg_write write, void *priv)
+ {
+ 	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
+@@ -45,7 +47,8 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+ 	size_t block_offset;
+ 	int ret;
+ 
+-	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb, max_size);
++	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb,
++				v4l2_isp_buffer_size(RPPX1_PARAMS_MAX_SIZE));
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+index b60b91f43d42deed16c8feb3526bbb77a43b5b96..5eea8c721a25a01cc6c01ab49fef001ae2065a6b 100644
+--- a/drivers/media/platform/renesas/rcar-isp/core-io.c
++++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+@@ -536,8 +536,7 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
+ 	desc.count = 0;
+ 
+ 	/* Fill params body. */
+-	ret = rppx1_params(io->core->rpp, vb, io->format.fmt.meta.buffersize,
+-			   risp_conf_dma_prepare, &desc);
++	ret = rppx1_params(io->core->rpp, vb, risp_conf_dma_prepare, &desc);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/include/media/rppx1.h b/include/media/rppx1.h
+index 2e761046db384a8dd17b1c66bb62c5ac14dec9a9..bb5f91f3174df5e29988a4ec3fb1d29f9db01ca6 100644
+--- a/include/media/rppx1.h
++++ b/include/media/rppx1.h
+@@ -28,7 +28,7 @@ int rppx1_stop(struct rppx1 *rpp);
+ bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
+ 
+ typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
+-int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
++int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+ 		 rppx1_reg_write write, void *priv);
+ 
+ void rppx1_stats_fill_isr(struct rppx1 *rpp, u32 isc, void *buf);
 
 -- 
-2.53.0
-
+2.43.0
 
 
 _______________________________________________
