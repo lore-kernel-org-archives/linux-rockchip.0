@@ -2,77 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706C606A33F
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 12:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5590E606A68E
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 13:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ad6EcWfK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=c0br7jAV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DGrj0T4h;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Zx7d6PHF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UilTdgHX+SIKzDT6VSfYO3wk7iCEIIq9EYdgGMstkLk=; b=ad6EcWfK8gRPnZSU6SpI/NUeyM
-	V8rfWXaSBCKqBaYSYHdIeODqc9ZJe0LNMC5b0VxeXqAG5uFp+WmxAHhv6DUI9U32pMK431SCOpBIH
-	i4RgfMzxGGh+MUU0Gx0JTdN/DfSjTgrudD+qJXMkewxfJxg2aeAcFHhsgtX94V9UcMvgURGopLZrm
-	8C17jdHq3rNh6ZuJMomZoa74nTB4RmsYyUpADbp1aIF4IXSTl/tI9gfz9baLraqgmmDcv7Q5xMCZ9
-	PFYetDQZElTAWgtSKf3o6VmgoTpUMXG3YPcd3ddnUumF54d/Oj6zb5IUcocnVYMGf6L0viqfLgvsc
-	S9cbPpAQ==;
+	bh=otjNOObhS64ofqgMkIZahjp9jHqNpXoOH7+AzPZSRoE=; b=DGrj0T4hM7ttK04u/LwH5/Ya5M
+	YY9bs2qKns3vUnVwcD8OOtdIhOIGrD7R9lKCy3BtpgX3J8acwGoQ5xY3hpPqgTAFzLeKN2KY5rmMF
+	Yb0NUtw8GBohFu2gyoWCrSwpQV2CHAZKkzrV5h2YRcOcW1/VEyJb55Vs1Qk4/ZkU1IXvxxni83++c
+	hHKX26sejRrpisTOP+IDoLOxd2xzYbKvuxDA4cSPDH94SGS9EEIhaXwZMx9EBOVvVIlzv0TH9ucrP
+	zgibdaU+vMvS+AbfXzt0PV4umvnuHg9gyisw8wzv2treDrSXRg4sacj5PodMS6jtxpyOzxFuIiCPP
+	gpHjTEOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXE5-00000002Qts-3pFL;
-	Fri, 18 Dec 2026 12:38:21 +0000
-Received: from smtpcmd12131.aruba.it ([62.149.156.131])
+	id 1xeXgQ-00000002WSZ-1YNx;
+	Fri, 18 Dec 2026 13:07:38 +0000
+Received: from mail-m83109.xmail.ntesmail.com ([156.224.83.109])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXDw-00000002Qsa-3Kz5
-	for linux-rockchip@lists.infradead.org;
-	Fri, 18 Dec 2026 12:38:20 +0000
-Received: from localhost.localdomain ([87.6.138.161])
-	by Aruba SMTP with ESMTPSA
-	id eXDrxiFkMV5J9eXDsxBBLI; Fri, 18 Dec 2026 13:38:08 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797597489; bh=9MRTB6A0sAoIpOw1FkqyXREzhghKFOuZtFVfHHtVzcI=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=c0br7jAVe8oB2YGmyGL/d+h2fFjoSSZAr/M2ntHfTF2UO7zCxzTCpNeLG78gZgAjk
-	 0TkNn7VyLuJYaYRy2lZoHo1oQVwe/YnTHKKQ3mfbZ+SxYT9mN8j39Osh602bfh/ehv
-	 jBrYh+naMkCACTcyz2txer8UZJopQ5ZNVshr4Ez9qNilc5W+hvfCs91dKnSN05sIUq
-	 /8GJbNjLiN/BvRz+yoBSWL4Igv9BSdRL0xXbEkHuyy9DMxDQsEfeipgzvyW/MA/mkW
-	 Ks+Y2T/9eHChzEoKAnZh6+3/XhBiIqnjVfq9EmFX9LroJnWCt4TrcQd66PH58YwiRa
-	 bhPHxu4X+Iujw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/panfrost: keep the GPU at its lowest OPP while runtime suspended on PX30
-Date: Fri, 18 Dec 2026 13:38:07 +0100
-Message-ID: <20261218123807.1359684-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	id 1xeXfp-00000002WEX-0tzx;
+	Fri, 18 Dec 2026 13:07:14 +0000
+Received: from [172.16.12.90] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 717493ef4;
+	Fri, 18 Dec 2026 21:06:55 +0800 (GMT+08:00)
+Message-ID: <1086c77a-b254-44e2-9564-f967c5cbc565@rock-chips.com>
+Date: Fri, 18 Dec 2026 21:06:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfAlIYFaSR9d2viwjhkk/++t8jjO6wHilGGfk8ylKxk4d8fSp/htQ7/KcKCivdQD//MCrCpDgdcmJ1rvsete7vOD6keXiHdfEdCFtc7NBMi0ds7KYGSWg
- 0Q6o1AeDNKfjVKag/mtujWtBiJQHUz+YkHzg0lDlcFArCgBMjyUFjtXJ+S/CK9a8AUX6P9a7SMyAeAPa28PISdMJB4rqkqydfPMXBmf4Z9RIJ1bFJwSRJneQ
- RH0f0JtL0O1yhXeiaZYn6yGzxSj0V/ZVcdYiS4ANYboyEYn3dLG/d61qIXiLt/kqnHPk6dMubnijKUep/jxx6a57KDpKLTU5X8d5TmmhT+nCK/XD0k1NE2zr
- DRMH0Rx1QzCn0KUyz9wSxJ5NNWNpe9iMwoG/mqhAfFQ/uXJ9ecD6TV9P+C0lwGhvsRcQwpDydpJLcmTIUFk4lKoNOTulGLF4jq6BH9jAFKLMFsj+RQVJQ8/u
- FmwerayTn+Oqobyllm6G0+6yWIPKlyqDis5PZ8rJkNUS94EhDhQwiY9sJ5VO9It1zkqRvFmriwjtoy3tMynbgt/H1QW/YbHMUN/bgalVbm7cgWn3ICqBEhqX
- c006t5WXF11uD/N+lwVsxEy586kKXnSy99FktceXkxKQ6VRxCegUTBSg1Vw5N9p1aqpQPCllH7mVF+Gc29k3PIbEC1W6b+TdTUiKXaurSWwxpaUJ3d6eSI79
- 8TGTW7DssSo=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+ <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
+ <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
+X-HM-Tid: 0aa289433e0403a7kunm7254680e12030e
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQx8YT1ZKHh1OHkJIGU
+	5OGEtWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Zx7d6PHFQe37lDms/sKxyJqrayYcqbVyUE7RNvUc7f1yg2o67gBpeELj66otjhClBL9tvsezNb/2dV0Y4oWR8wGN7cFy2Sk5HOCTZzWT5afZOB3zPf8m7EtqdkvyJD9zprmsmv25IOC03Sfw+ky2ck0/lDyCyFWjkAq+RgS5fK0=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=nCpFFXWCrsiZL6gqiSjdmGmlOUOcslPf+orAAhfUJfQ=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_043818_070684_B6AE925A 
-X-CRM114-Status: GOOD (  27.21  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261218_050709_816838_DF4EBF7F 
+X-CRM114-Status: GOOD (  29.14  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,299 +77,132 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The power domain of the GPU is switched off and on by the generic power
-domain core around the runtime PM callbacks of panfrost, with the GPU
-clock at its last rate. On the Rockchip PX30, when devfreq keeps the
-clock at the highest operating point (480 MHz, as with the userspace or
-performance governors), powering the domain up fails:
-
-  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
-
-and the next GPU register access ends with an SError and a kernel panic.
-At 200 MHz the domain powers up fine.
-
-So add a GPU_PM_RT_LOW_OPP power management feature, enabled for the
-PX30: put the GPU at its lowest operating point through the OPP core in
-runtime suspend, only record the rate devfreq asks for while the GPU is
-suspended, and set it at runtime resume, once the power domain is on and
-the clocks are enabled.
-
-Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
-GPU clock pinned at 480 MHz with the userspace governor: without this
-patch the board panics at the first runtime resume, with it glmark2
-runs repeatedly.
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-V1->V2, addressing the review by sashiko-bot and the kernel test robot
-reports on V1:
-https://lore.kernel.org/all/20261217215543.3502753-1-giulio.benetti@benettiengineering.com/
-
-* only for the PX30, through a new GPU_PM_RT_LOW_OPP pm_features flag
-  with its own compatible data, so other SoCs are not affected
-* use the OPP core (dev_pm_opp_set_opp()/dev_pm_opp_set_rate()) instead
-  of clk_set_rate(), so the OPP state and the regulator stay consistent
-  and the voltage is lowered too
-* don't read dev->power.runtime_status, that broke CONFIG_PM=n builds
-  (reported by the kernel test robot on s390 with clang and on alpha
-  with gcc) and was racy: track the runtime suspended state under a new
-  mutex, also taken by panfrost_devfreq_target(), that only records the
-  rate while suspended
-* propagate errors from runtime suspend and resume
-* set the rate at runtime resume after the GPU_PM_RT reset and clock
-  enable, and undo them if that fails
-* tested again on the PX30 EVB as described above
----
- drivers/gpu/drm/panfrost/panfrost_devfreq.c | 67 ++++++++++++++++++++-
- drivers/gpu/drm/panfrost/panfrost_devfreq.h | 11 ++++
- drivers/gpu/drm/panfrost/panfrost_device.c  | 19 ++++++
- drivers/gpu/drm/panfrost/panfrost_device.h  |  6 +-
- drivers/gpu/drm/panfrost/panfrost_drv.c     |  8 +++
- 5 files changed, 107 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-index 0fe81d259274..9b88b2243be2 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-@@ -32,17 +32,22 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 				   u32 flags)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	struct dev_pm_opp *opp;
--	int err;
-+	int err = 0;
- 
- 	opp = devfreq_recommended_opp(dev, freq, flags);
- 	if (IS_ERR(opp))
- 		return PTR_ERR(opp);
- 	dev_pm_opp_put(opp);
- 
--	err = dev_pm_opp_set_rate(dev, *freq);
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	/* At the lowest OPP while runtime suspended: set at runtime resume */
-+	if (!pfdevfreq->rt_low_opp)
-+		err = dev_pm_opp_set_rate(dev, *freq);
- 	if (!err)
--		pfdev->pfdevfreq.current_frequency = *freq;
-+		pfdevfreq->current_frequency = *freq;
-+	mutex_unlock(&pfdevfreq->rt_lock);
- 
- 	return err;
- }
-@@ -127,6 +132,10 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
- 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	unsigned long freq = ULONG_MAX;
- 
-+	ret = devm_mutex_init(dev, &pfdevfreq->rt_lock);
-+	if (ret)
-+		return ret;
-+
- 	if (pfdev->comp->num_supplies > 1) {
- 		/*
- 		 * GPUs with more than 1 supply require platform-specific handling:
-@@ -255,6 +264,58 @@ void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
- 	devfreq_suspend_device(pfdevfreq->devfreq);
- }
- 
-+/*
-+ * The power domain of the GPU is switched off and on around the runtime PM
-+ * callbacks, with the GPU clock at its current rate, and some SoCs fail to
-+ * power the domain up when that rate is high: the Rockchip PX30 reports
-+ * "failed to get ack on domain 'gpu'" and the next GPU register access ends
-+ * with an SError. On them, put the GPU at its lowest operating point while it
-+ * is runtime suspended.
-+ */
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	struct device *dev = pfdev->base.dev;
-+	unsigned long freq = 0;
-+	struct dev_pm_opp *opp;
-+	int ret;
-+
-+	if (!pfdevfreq->devfreq ||
-+	    !(pfdev->comp->pm_features & BIT(GPU_PM_RT_LOW_OPP)))
-+		return 0;
-+
-+	opp = dev_pm_opp_find_freq_ceil(dev, &freq);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	ret = dev_pm_opp_set_opp(dev, opp);
-+	if (!ret)
-+		pfdevfreq->rt_low_opp = true;
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	dev_pm_opp_put(opp);
-+
-+	return ret;
-+}
-+
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	int ret = 0;
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	if (pfdevfreq->rt_low_opp) {
-+		ret = dev_pm_opp_set_rate(pfdev->base.dev,
-+					  pfdevfreq->current_frequency);
-+		if (!ret)
-+			pfdevfreq->rt_low_opp = false;
-+	}
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	return ret;
-+}
-+
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
- {
- 	unsigned long irqflags;
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-index 48dbe185f206..a4ccb553657d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-@@ -5,6 +5,7 @@
- #define __PANFROST_DEVFREQ_H__
- 
- #include <linux/devfreq.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock.h>
- #include <linux/ktime.h>
- 
-@@ -22,6 +23,14 @@ struct panfrost_devfreq {
- 	unsigned long current_frequency;
- 	unsigned long fast_rate;
- 
-+	/*
-+	 * Protect current_frequency and rt_low_opp: while the GPU is runtime
-+	 * suspended at its lowest operating point (rt_low_opp), the rate
-+	 * requested by devfreq is only recorded, and set at runtime resume.
-+	 */
-+	struct mutex rt_lock;
-+	bool rt_low_opp;
-+
- 	ktime_t busy_time;
- 	ktime_t idle_time;
- 	ktime_t time_last_update;
-@@ -38,6 +47,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_resume(struct panfrost_device *pfdev);
- void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
- void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
-index 40eda3612f84..99906c8a4f49 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.c
-@@ -540,6 +540,16 @@ static int panfrost_device_runtime_resume(struct device *dev)
- 		}
- 	}
- 
-+	ret = panfrost_devfreq_runtime_resume(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to restore the GPU operating point: %d\n", ret);
-+		if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
-+			panfrost_clks_disable(pfdev, true);
-+			reset_control_assert(pfdev->rstc);
-+		}
-+		return ret;
-+	}
-+
- 	panfrost_device_reset(pfdev, true);
- 	panfrost_devfreq_resume(pfdev);
- 
-@@ -549,11 +559,20 @@ static int panfrost_device_runtime_resume(struct device *dev)
- static int panfrost_device_runtime_suspend(struct device *dev)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	int ret;
- 
- 	if (!panfrost_jm_is_idle(pfdev))
- 		return -EBUSY;
- 
- 	panfrost_devfreq_suspend(pfdev);
-+
-+	ret = panfrost_devfreq_runtime_suspend(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to set the GPU suspend operating point: %d\n", ret);
-+		panfrost_devfreq_resume(pfdev);
-+		return ret;
-+	}
-+
- 	panfrost_jm_suspend_irq(pfdev);
- 	panfrost_mmu_suspend_irq(pfdev);
- 	panfrost_gpu_suspend_irq(pfdev);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.h b/drivers/gpu/drm/panfrost/panfrost_device.h
-index 63452febb1cf..54209804241d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.h
-@@ -43,11 +43,15 @@ enum panfrost_drv_comp_bits {
-  * @GPU_PM_VREG_OFF: Allow turning off regulators during system suspend
-  * @GPU_PM_RT: Allow disabling clocks and asserting the reset control during
-  *  system runtime suspend
-+ * @GPU_PM_RT_LOW_OPP: Keep the GPU at its lowest operating point while it is
-+ *  runtime suspended, for SoCs that fail to power the GPU domain up when the
-+ *  GPU clock is at a higher one
-  */
- enum panfrost_gpu_pm {
- 	GPU_PM_CLK_DIS,
- 	GPU_PM_VREG_OFF,
--	GPU_PM_RT
-+	GPU_PM_RT,
-+	GPU_PM_RT_LOW_OPP
- };
- 
- /**
-diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
-index 91acfa13ef42..3a5dccab5c64 100644
---- a/drivers/gpu/drm/panfrost/panfrost_drv.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
-@@ -908,6 +908,13 @@ static const struct panfrost_compatible default_pm_rt_data = {
- 	.pm_features = BIT(GPU_PM_RT),
- };
- 
-+static const struct panfrost_compatible rockchip_px30_data = {
-+	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
-+	.supply_names = default_supplies,
-+	.num_pm_domains = 1,
-+	.pm_features = BIT(GPU_PM_RT_LOW_OPP),
-+};
-+
- static const struct panfrost_compatible amlogic_data = {
- 	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
- 	.supply_names = default_supplies,
-@@ -983,6 +990,7 @@ static const struct of_device_id dt_match[] = {
- 	  .data = &amlogic_data, },
- 	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
-+	{ .compatible = "rockchip,px30-mali", .data = &rockchip_px30_data },
- 	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "arm,mali-t604", .data = &default_data, },
- 	{ .compatible = "arm,mali-t624", .data = &default_data, },
-
-base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
--- 
-2.47.3
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+SGkgSGVpa28sCgpPbiAxMi8xOC8yMDI2IDc6MTggUE0sIEhlaWtvIFN0w7xibmVyIHdyb3RlOgo+
+IEFtIEZyZWl0YWcsIDE4LiBEZXplbWJlciAyMDI2LCAxMToyMjo0NyBNaXR0ZWxldXJvcMOkaXNj
+aGUgTm9ybWFsemVpdCBzY2hyaWViIENoYW95aSBDaGVuOgo+PiBIaSBKb25hcywgTWlkZ3ksCj4+
+Cj4+IE9uIDEyLzE4LzIwMjYgNjowMCBQTSwgSm9uYXMgS2FybG1hbiB3cm90ZToKPj4+IEhpIGFn
+YWluLAo+Pj4KPj4+IE9uIDEyLzE4LzIwMjYgMTA6MjYgQU0sIEpvbmFzIEthcmxtYW4gd3JvdGU6
+Cj4+Pj4gSGkgTWlkZ3ksCj4+Pj4KPj4+PiBPbiAxMi8xNy8yMDI2IDE6MTcgQU0sIE1pZGd5IEJB
+TE9OIHdyb3RlOgo+Pj4+PiBPbiBSSzM1NjggdGhlIHYyIElPTU1VIHBhZ2Ugd2Fsa2VycyBmZXRj
+aCB0aGUgRFRFL1BUIHRocm91Z2ggYSAzMi1iaXQKPj4+Pj4gYnVzLCBzbyB0aGUgcGFnZSB0YWJs
+ZXMgdGhlbXNlbHZlcyBtdXN0IGxpdmUgYmVsb3cgNCBHaUI7IHdpdGggdGhlCj4+Pj4+IGdlbmVy
+aWMgdjIgb3BzIChubyBHRlBfRE1BMzIpIHRoZXkgYXJlIGFsbG9jYXRlZCBhYm92ZSA0IEdpQiBv
+biBib2FyZHMKPj4+Pj4gd2l0aCBtb3JlIHRoYW4gNCBHaUIgb2YgUkFNIGFuZCB0aGUgZmlyc3Qg
+dHJhbnNsYXRpb24gZmF1bHRzIChCVVNfRVJST1IpLgo+Pj4+PiBUaGUgUFRFcyBjYW4gc3RpbGwg
+Y2FycnkgYSA0MC1iaXQgUEEgKHBlciBTaW1vbiBYdWUpLCBzbyBvbmx5IHRoZSB0YWJsZQo+Pj4+
+PiBhbGxvY2F0aW9uIGFuZCB0aGUgRE1BIG1hc2sgbmVlZCBjb25zdHJhaW5pbmcuCj4+Pj4KPj4+
+PiBJcyB0aGlzIGNvcnJlY3Q/LCBJIHJlY2FsbCBbMV0gdGhhdCByazM1NnggaW5jb3Jwb3JhdGUg
+dHdvIElPTU1VCj4+Pj4gcmV2aXNpb25zLiBPbmUgdGhhdCBkb2VzIG5vdCBoYXZlIHRoaXMgbGlt
+aXRhdGlvbiAoaS5lLiBWT1ApIGFuZCBhCj4+Pj4gZGlmZmVyZW50IHJldmlzaW9uIHRoYXQgaGF2
+ZSB0aGlzIGxpbWl0YXRpb24gKGkuZS4gTlBVKS4KPj4+Pgo+Pj4+IElmIEkgcmVjYWxsIGNvcnJl
+Y3RseSB0aGVyZSB3YXMgbm8gaXNzdWVzIHRvIHVzZSBEVEUvUFQgaW4gPjQgR2lCIGZvcgo+Pj4+
+IFZPUCwgYXJlIHlvdSBzZWVpbmcgdGhpcyBpc3N1ZSB3aXRoIHRoZSBWT1AgSU9NTVUgb3Igb25s
+eSBOUFUgSU9NTVU/Cj4+Pgo+Pj4gSSBqdXN0IHJ1biBhIHZpZGVvIGRlY29kaW5nIHRlc3Qgb24g
+bXkgOCBHaUIgUkszNTY4IGFuZCB0aGUgVlBVIElPTU1VCj4+PiBkb2VzIG5vdCBzZWVtIHRvIGhh
+dmUgdGhlIGlzc3VlIHlvdSBkZXNjcmliZSBoZXJlLgo+Pj4KPj4+ICAgSU9NTVUJCQlETUEgYWRk
+cglEVEUgcmVnCj4+PiAgIGZlMDQzZTAwIChWT1ApCTB4MV8wNWExXzYwMDAJMHgwNWExNjEwMQo+
+Pj4gICBmZGVhMDgwMCAoVlBVKQkweDFfMDU5Zl9kMDAwCTB4MDU5ZmQxMDEKPj4+Cj4+PiBGbHVz
+dGVyIHZpZGVvIGRlY29kaW5nIHRlc3Qgc3VpdGVzIGFsbCBjb21lIGJhY2sgYXMgZXhwZWN0ZWQs
+IGUuZy4KPj4+IEpWVC1BVkNfVjEgKDEyOS8xMzUpIHNvIGFsbCBJT01NVXMgZG9lcyBub3Qgc2Vl
+bSB0byBiZSBhZmZlY3RlZCBieSB0aGUKPj4+IGxpbWl0YXRpb24uCj4+Pgo+Pj4gQSBuZXcgY29t
+cGF0aWJsZSBmb3IgdGhlIElPTU1VcyB0aGF0IGhhdmUgdGhlIDMyLWJpdCBEVEUgbGltaXQgc2hv
+dWxkCj4+PiBsaWtlbHkgYmUgYWRkZWQsIGFuZCBjdXJyZW50IHJvY2tjaGlwLHJrMzU2OC1pb21t
+dSBzaG91bGQgc3RheSBhcy1pcy4KPj4+Cj4+Cj4+IEl0IGFwcGVhcnMgdGhhdCBvbmx5IHRoZSBJ
+T01NVXMgZm9yIHRoZSBOUFUgYW5kIElTUCBhcmUgdW5pcXVlIChpLmUuIHZlcnNpb24gMS4wKS4K
+Pj4gVGhlIElPTU1VcyBmb3IgdGhlIFZPUC9WUFUgYW5kIG90aGVyIGNvbXBvbmVudHMgYXJlIHRo
+ZSBzYW1lWzJdLgo+Pgo+PiBTbywgeWVzLCBpdCBpcyBuZWNlc3NhcnkgdG8gYWRkIGEgbmV3IGNv
+bXBhdGlibGUuCj4gCj4gQnV0IHRoZW4gSSBndWVzcyBpdCBpc24ndCBuZWNlc3NhcnkgdG8gbGlt
+aXQgYWxsIGlvbW11cyBvZiB0aGUgcmszNTY4Cj4gdG8gdGhhdD8gSS5lLiB0aGlzIHBhdGNoIHJp
+Z2h0IG5vdyBhc3NpZ25zIHRoaXMgY29uc3RyYWludCB0byBhbGwgcmszNTY4Cj4gaW9tbXVzLgo+
+IAo+IEkgZ3Vlc3MgdGhlICJtb3N0IGludGVyZXN0aW5nIiBwYXJ0IHdpbGwgYmUgdGhlIG5hbWlu
+ZyBoZXJlLCBhcyB3ZSdsbAo+IG5lZWQgdHdvIGlvbW11IHR5cGVzLgo+IAo+IEBDaGFveWkgaXMg
+dGhlICJ2MSIsIHYyIiBwYXJ0IG9mIHRoZSBSb2NrY2hpcC1uYW1pbmcgb2YgdGhlIGlvbW11IGJs
+b2NrPwo+IElmIHNvLCBJIGd1ZXNzIGFsbCB0aGUgYWxyZWFkeSB1c2VkIGlvbW11cyBvbiByazM1
+NjggYXJlIG9mIHRoZSA0MGJpdCB2Mgo+IHR5cGUsIHNvIHRoZSB3YXkgZm9yd2FyZCB3b3VsZCBi
+ZSB0byBpbnRyb2R1Y2UgYSBuZXcKPiAicm9ja2NoaXAscmszNTY4LWlvbW11LXYxIiBjb21wYXRp
+YmxlIGZvciB0aGUgIm9sZCIgb25lcy4KPiAKCkkndmUgc2VlbiB0aGF0IHRoZSBkb3duc3RyZWFt
+IGtlcm5lbCB0ZW5kcyB0byB1c2UgdjEsIHYyLCB2MyBmb3IgbmFtaW5nWzNdLgoKSW4gc2hvcnQs
+IEkgdGhpbmsgdGhlIGJpZ2dlc3QgZGlmZmVyZW5jZSBpcyB0aGF0IG1haW5saW5lIHVzZXMKInJv
+Y2tjaGlwLHJrMzU2OC1pb21tdSIgdG8gcmVmZXIgdG8gaW9tbXVfZGF0YV9vcF92Miwgd2hpbGUg
+CmRvd25zdHJlYW0gdGVuZHMgdG8gdXNlICJyb2NrY2hpcCxpb21tdS12MiIgdG8gcmVmZXIgdG8K
+aW9tbXVfZGF0YV9vcF92Mi4KCkJhc2VkIG9uIFNpbW9uJ3MgcmVwbHkgaW5bMl0sIHRoZSBOUFUg
+SU9NTVUgaGVyZSBzZWVtcyB0byBiZSBzb21lIGtpbmQgb2YgCnYxICsgdjIgaHlicmlkLiBGb3Ig
+Y29tcGF0aWJpbGl0eSByZWFzb25zLCBJIHRoaW5rIHVzZSAicm9ja2NoaXAtcmszNTY4LWlvbW11
+LXYxIgpmb3IgIm9sZCIgb25lcyBtYWtlcyBzZW5zZS4KClszXTogaHR0cHM6Ly9naXRodWIuY29t
+L3JvY2tjaGlwLWxpbnV4L2tlcm5lbC9ibG9iL2RldmVsb3AtNi4xMi9kcml2ZXJzL2lvbW11L3Jv
+Y2tjaGlwLWlvbW11LmMjTDE4NTMKCj4gQSByZWFzb25pbmcgdGhlbiBiZWluZzoKPiAiTW9zdCBJ
+T01NVXMgb24gdGhlIFJLMzU2OCB1c2UgdGhlIG5ld2VyIHYyLXR5cGUgb2YgdGhlIElPTU1VIGJs
+b2NrLAo+ICB3aGlsZSBhIGZldyBzdGlsbCB1c2UgdGhlIG9sZGVyIHYxIHR5cGUgd2l0aCAzMmJp
+dCBhZGRyZXNzIG1hc2siCj4gCj4gCj4gSGVpa28KPiAKPiAKPj4KPj4gWzJdOiBodHRwczovL2xv
+cmUua2VybmVsLm9yZy9hbGwvNTY2MzU5M2ItMmM1My00NjMyLWFkMmMtZGI5ZWZhOGU5YWIyQHJv
+Y2stY2hpcHMuY29tLwo+Pgo+Pgo+Pj4gUmVnYXJkcywKPj4+IEpvbmFzCj4+Pgo+Pj4+Cj4+Pj4g
+VGhlIHJvY2tjaGlwLHJrMzU2OC1pb21tdSBjb21wYXRpYmxlIGlzIGZvciB0aGUgcmV2aXNpb24g
+dGhhdCBzdXBwb3J0Cj4+Pj4gNDAtYml0IERURS9QVC4gV2hhdCB5b3UgbGlrZWx5IHdhbnQgaXMg
+dG8gYWRkIGEgbmV3IGNvbXBhdGlibGUgdG8KPj4+PiBkZXNjcmliZSB0aGUgaW9tbXUgcmV2aXNp
+b24gdGhhdCBoYXMgdGhlIGxpbWl0YXRpb24geW91IGRlc2NyaWJlIGhlcmUuCj4+Pj4KPj4+PiBb
+MV0gaHR0cDovL2xvcmUua2VybmVsLm9yZy9saW51eC1yb2NrY2hpcC81NjYzNTkzYi0yYzUzLTQ2
+MzItYWQyYy1kYjllZmE4ZTlhYjJAcm9jay1jaGlwcy5jb20vCj4+Pj4KPj4+PiBSZWdhcmRzLAo+
+Pj4+IEpvbmFzCj4+Pj4KPj4+Pj4KPj4+Pj4gU2VsZWN0IHRoZSBvcHMgdGhyb3VnaCB0aGUgbWF0
+Y2ggdGFibGUgaW5zdGVhZCBvZiBvdmVycmlkaW5nIHRoZW0gaW4KPj4+Pj4gcHJvYmU6IHRoZSBS
+SzM1NzYgYW5kIFJLMzU4OCBEVCBub2RlcyBsaXN0ICJyb2NrY2hpcCxyazM1NjgtaW9tbXUiIGFz
+IGEKPj4+Pj4gZmFsbGJhY2sgY29tcGF0aWJsZSwgc28gYW4gb2ZfZGV2aWNlX2lzX2NvbXBhdGli
+bGUoKSBjaGVjayBpbiBwcm9iZQo+Pj4+PiB3b3VsZCBkb3duZ3JhZGUgdGhvc2UgU29DcyB0byB0
+aGUgUkszNTY4IG9wcyBhcyB3ZWxsLiAgTGlzdAo+Pj4+PiAicm9ja2NoaXAscmszNTc2LWlvbW11
+IiBhbmQgInJvY2tjaGlwLHJrMzU4OC1pb21tdSIgZXhwbGljaXRseSAocGxhaW4KPj4+Pj4gdjIg
+b3BzKSBhbG9uZ3NpZGUgInJvY2tjaGlwLHJrMzU2OC1pb21tdSIgKFJLMzU2OCB2YXJpYW50OiBH
+RlBfRE1BMzIgYW5kCj4+Pj4+IGEgMzItYml0IERNQSBtYXNrKTogb2ZfbWF0Y2hfZGV2aWNlKCkg
+cGlja3MgdGhlIGhpZ2hlc3Qtc3BlY2lmaWNpdHkKPj4+Pj4gY29tcGF0aWJsZSwgc28gZWFjaCBT
+b0MgZ2V0cyB0aGUgcmlnaHQgb3BzLiAgTWF0Y2hpbmcgb24gdGhlIElPTU1VCj4+Pj4+IG5vZGUn
+cyBvd24gY29tcGF0aWJsZSBhbHNvIGNvdmVycyBSSzM1NjYgYm9hcmRzLCB3aGljaCBzaGFyZSB0
+aGUKPj4+Pj4gcmszNTZ4IGRldmljZSB0cmVlIG5vZGVzLgo+Pj4+Pgo+Pj4+PiBGaXhlczogMmE3
+ZTY0MDBmNzJiICgiaW9tbXU6IHJvY2tjaGlwOiBBbGxvY2F0ZSB0YWJsZXMgZnJvbSBhbGwgYXZh
+aWxhYmxlIG1lbW9yeSBmb3IgSU9NTVUgdjIiKQo+Pj4+PiBTaWduZWQtb2ZmLWJ5OiBNaWRneSBC
+QUxPTiA8bWlkZ3k5NzFAZ21haWwuY29tPgo+Pj4+PiAtLS0KPj4+Pj4gIGRyaXZlcnMvaW9tbXUv
+cm9ja2NoaXAtaW9tbXUuYyB8IDI4ICsrKysrKysrKysrKysrKysrKysrKysrKysrKy0KPj4+Pj4g
+IDEgZmlsZSBjaGFuZ2VkLCAyNyBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCj4+Pj4+Cj4+
+Pj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2lvbW11L3JvY2tjaGlwLWlvbW11LmMgYi9kcml2ZXJz
+L2lvbW11L3JvY2tjaGlwLWlvbW11LmMKPj4+Pj4gaW5kZXggMWZhMzExMGIxLi41M2Y3NGZiZWMg
+MTAwNjQ0Cj4+Pj4+IC0tLSBhL2RyaXZlcnMvaW9tbXUvcm9ja2NoaXAtaW9tbXUuYwo+Pj4+PiAr
+KysgYi9kcml2ZXJzL2lvbW11L3JvY2tjaGlwLWlvbW11LmMKPj4+Pj4gQEAgLTEzNzAsMTMgKzEz
+NzAsMzkgQEAgc3RhdGljIHN0cnVjdCBya19pb21tdV9vcHMgaW9tbXVfZGF0YV9vcHNfdjIgPSB7
+Cj4+Pj4+ICAJLmdmcF9mbGFncyA9IDAsCj4+Pj4+ICB9Owo+Pj4+PiAgCj4+Pj4+ICsvKgo+Pj4+
+PiArICogUkszNTY4IHZhcmlhbnQ6IHRoZSBwYWdlIHdhbGtlcnMgZmV0Y2ggdGhlIERURS9QVCB0
+aHJvdWdoIGEgMzItYml0Cj4+Pj4+ICsgKiBidXMsIHNvIHRoZSBwYWdlIHRhYmxlcyBtdXN0IGxp
+dmUgYmVsb3cgNCBHaUIgKEdGUF9ETUEzMikgYW5kIHRoZSBETUEKPj4+Pj4gKyAqIG1hc2sgaXMg
+a2VwdCBhdCAzMiBiaXRzIGZvciB0aGUgc2FtZSByZWFzb24uICBUaGUgUFRFcyB0aGVtc2VsdmVz
+IGNhbgo+Pj4+PiArICogc3RpbGwgY2FycnkgYSA0MC1iaXQgUEEgKHNlZSBya19ta19wdGVfdjIp
+Lgo+Pj4+PiArICovCj4+Pj4+ICtzdGF0aWMgc3RydWN0IHJrX2lvbW11X29wcyBpb21tdV9kYXRh
+X29wc192Ml9yazM1NjggPSB7Cj4+Pj4+ICsJLnB0X2FkZHJlc3MgPSAmcmtfZHRlX3B0X2FkZHJl
+c3NfdjIsCj4+Pj4+ICsJLm1rX2R0ZW50cmllcyA9ICZya19ta19kdGVfdjIsCj4+Pj4+ICsJLm1r
+X3B0ZW50cmllcyA9ICZya19ta19wdGVfdjIsCj4+Pj4+ICsJLmRtYV9iaXRfbWFzayA9IERNQV9C
+SVRfTUFTSygzMiksCj4+Pj4+ICsJLmdmcF9mbGFncyA9IEdGUF9ETUEzMiwKPj4+Pj4gK307Cj4+
+Pj4+ICsKPj4+Pj4gIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgb2ZfZGV2aWNlX2lkIHJrX2lvbW11X2R0
+X2lkc1tdID0gewo+Pj4+PiAgCXsJLmNvbXBhdGlibGUgPSAicm9ja2NoaXAsaW9tbXUiLAo+Pj4+
+PiAgCQkuZGF0YSA9ICZpb21tdV9kYXRhX29wc192MSwKPj4+Pj4gIAl9LAo+Pj4+PiAtCXsJLmNv
+bXBhdGlibGUgPSAicm9ja2NoaXAscmszNTY4LWlvbW11IiwKPj4+Pj4gKwkvKgo+Pj4+PiArCSAq
+IFRoZSBSSzM1NzYvUkszNTg4IG5vZGVzIGxpc3QgInJvY2tjaGlwLHJrMzU2OC1pb21tdSIgYXMg
+YSBmYWxsYmFjawo+Pj4+PiArCSAqIGNvbXBhdGlibGUuICBvZl9tYXRjaF9kZXZpY2UoKSBwaWNr
+cyB0aGUgaGlnaGVzdC1zcGVjaWZpY2l0eQo+Pj4+PiArCSAqIG1hdGNoLCBzbyBsaXN0aW5nIHRo
+ZSBTb0Mtc3BlY2lmaWMgY29tcGF0aWJsZXMgZXhwbGljaXRseSBrZWVwcwo+Pj4+PiArCSAqIHRo
+ZW0gb24gdGhlIHBsYWluIHYyIG9wcy4KPj4+Pj4gKwkgKi8KPj4+Pj4gKwl7CS5jb21wYXRpYmxl
+ID0gInJvY2tjaGlwLHJrMzU3Ni1pb21tdSIsCj4+Pj4+ICAJCS5kYXRhID0gJmlvbW11X2RhdGFf
+b3BzX3YyLAo+Pj4+PiAgCX0sCj4+Pj4+ICsJewkuY29tcGF0aWJsZSA9ICJyb2NrY2hpcCxyazM1
+ODgtaW9tbXUiLAo+Pj4+PiArCQkuZGF0YSA9ICZpb21tdV9kYXRhX29wc192MiwKPj4+Pj4gKwl9
+LAo+Pj4+PiArCXsJLmNvbXBhdGlibGUgPSAicm9ja2NoaXAscmszNTY4LWlvbW11IiwKPj4+Pj4g
+KwkJLmRhdGEgPSAmaW9tbXVfZGF0YV9vcHNfdjJfcmszNTY4LAo+Pj4+PiArCX0sCj4+Pj4+ICAJ
+eyAvKiBzZW50aW5lbCAqLyB9Cj4+Pj4+ICB9Owo+Pj4+PiAgCj4+Pgo+Pgo+Pgo+IAoKLS0gCkJl
+c3QsIApDaGFveWkKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZy
+YWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
+dXgtcm9ja2NoaXAK
