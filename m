@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0A6606A32D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 09:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEAA606A32D
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 09:05:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dtmcooik;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3dozKhQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FcJJ9kbr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtkEC5O0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cHbv6caas9Y4fAs0YgrQUGPnzn1nXU/djcHp1ulNb5k=; b=dtmcooik6beHpNWVkozlY7U9gJ
-	Y5FEpnHZlhVLk/tOimZMWAtmYhxJCBexYO1n+osLazQ0cbpn31F/1836872XVKE3mehUYK9T7GyOR
-	LyEuX33CwKhCk5zcQc4JeY+8o9n7em/G8E1ujczt8OKKyqkgqjs3Vkso6fBL5HdAB1s0QR92mRSlU
-	sWwKVcAzYJhYsi+JoFmgXA8/8XZixYpF/mHhD197cX9d2IVnlLDSyNemvn/cuyUvCpiQzepeIprl3
-	TE0GnSJT0TYSj9yWngB3riDj+2Ru6pW/KKMw1kdCnzq1k4BmkrK2UnlWN3KfBgZP5diOffB31YK/R
-	v/oYt1Hg==;
+	bh=ntz23jwgr8O5dX2HLR4IUCgtAp4AYJlHxbrt9lvr1iM=; b=FcJJ9kbrIhXDCZa0LwtEKqHcsx
+	gep5kOWHQRCq261zd4mpCgbXbvCOBrjjReuqZyuVbZHWpATCsN/fPg1BTzZ+6UDrD/mwi7Ufop/cQ
+	eHgwtyQRjimUU8dFaCuPJnreiiTZUC/PINk0jiFTkM4353IfAoJWQgDg/MdWDnvZUrJaleFF1aLHh
+	lEAXVJ+tXpnwYfcOcPv/7SwbbDbhogeyPGumtWFfFvz/T62WmJNZD/eVuRX/tarkv1hh1TTUwPrp0
+	g1teEJspuebPtjmBS08l2D0bcUdgTzVooKlornTLW5kB+Kesdxx1y8XxiLwFcN3hGg6Tk7HiYMcOk
+	NEQSo1yA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTtq-00000001jAH-0Heu;
-	Fri, 18 Dec 2026 09:05:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeTu5-00000001jQF-1Rst;
+	Fri, 18 Dec 2026 09:05:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTtg-00000001iyZ-3em1;
+	id 1xeTth-00000001iyO-2amx;
 	Fri, 18 Dec 2026 09:05:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5A4B845970;
-	Fri, 18 Dec 2026 09:05:04 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8319745592;
+	Fri, 18 Dec 2026 09:05:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797584704;
-	b=PLu+UqHkVvIT9bmoFAaobakpSUOtuN92CQUTMPoboWo5aNGXU2cpTxzlNCeFT6JAMbSn
-	 BW3xJLa8vsq+mitJmVGbre2wAiqWU9dJiVoUXTd654yez8QGPjl91kbu4ixqpFcElPGaM
-	 Lngb0GwQy+9Gtu9rDklkkxGv7lfDvUi0BAlsZqsFRHvRXM7ToxPUm3LJfCXlG1K91K1+/
-	 lsQYrprDtCP81wsmWkpPZZPgKB6+pvx6Y8SfZKeAG0jLzyGSAdc9LrFocgQqOcEhDdW12
-	 cjoPrZimAQkZwDGOhsyJjyWOMCwlfjcyDqxg4uijf7fqEv61+nN+gAnsuuJ99AHKLyA==
+	t=1797584703;
+	b=f4M05W6Fe7AX1ey+YH4zZei0umFxSkq05vM0Aou3yxsGA9EAPXWRY/mWx6WLDYPjVIrt
+	 WmGc18nDRFaw/E5r+js/o5XRz0YGSFgkF9rz0MpAUTpL5d75U7+IQg/9JlCR78YsfTtr5
+	 gsU+nO8EtuD+3B7WdnXg/tUqDFFCZzBKi3LqIyGvSpHhzFs/EaNj7/Hw4Apz5MAZA5tec
+	 zVBVrmeMpMmfVa/qvZCXyr2f6xQQz2BWhjJS4lF/CNcCMZxxbac63XeSTUx0enbKGvw2c
+	 1YeU3rRqEasG2IpYAPEg/VIoEEcVj5a253uKhX/mCLPPlCWYd6Ci5q8Fp9VWmU+Zlxw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797584704;
+	c=relaxed/relaxed; t=1797584703;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDDYAY4/U9IuiEdD4mCoj0Q9abKYAuWmMZW9cHKcLP8=;
-	b=fohyYaNv6Zhqzq6N7cZtYfFs/C20BIjhddO1k1Mes1DVza6RP5w1ES2Pv/yUfcDXulqw
-	 neHe2uiZMwniYgrdsw6IlDxfIsAdraENXLjBENUxlS1zrlrWed4GYXTiu+mz821Y+SQ1O
-	 iOYUGzH0axvVv9uP/dvgKjG8eJ6117cHJtlThea3zR5he3kDMhwjkV9nI3CCPW4rO/3i2
-	 rdLK2d/bxcI3jt0doAFKUFMGLLblM4xafEQAdcTnwRgAeRH1RiMqFbyl/S44pyHRyI+/G
-	 yl9s9E44sR1E72mQRQWpF8uILTVQ03dgB5EMu+lA6YDxoauKKvOJzzqmkVUldLSi9eg==
+	bh=OV1NNZEEi4stBpKxOC2w/z/v7d1VAdLg4ddU45nFKtg=;
+	b=X9x+DnF5VvjnEi4KBxuSENjMa307pMjtE3s6oq82CNs98g6aT6wMwd4MZS+jiaf9BGQb
+	 W6m0Tsy2iQ1LemvKiRaqOXtFfXz5St9tr/foJ4OgMu3FHHPFs7K0S1icB7cH9s2J/oovn
+	 8PEZPGvPyzVsdXmKIYXypI//CszIE8O46GquYoSW4B/9JxWcT8OBNZK+JLZXk/zx5XmTo
+	 4YU8KjzRvjSw5lEXEdLMyxQ6X0ONCXoLPoE+bgDmHblMN+x4rsGGy1sRiDSGhlLqtgCHb
+	 i7ffcESQkz+LFxIL6duAHwa/QHVYiZakpbqFAVpHAQIjV7qHze7Oa7b+EuSWpyr8MZA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 481421F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D9F31F008B0;
 	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584704;
-	bh=CDDYAY4/U9IuiEdD4mCoj0Q9abKYAuWmMZW9cHKcLP8=;
+	s=k20260515; t=1797584703;
+	bh=OV1NNZEEi4stBpKxOC2w/z/v7d1VAdLg4ddU45nFKtg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G3dozKhQlO6gN8vOrWlQsTXcON5XiM0f6X4YTQ1Kcfa/rFwTObI7m8WEz0X5l6eHd
-	 01TgUMoz7A/IsLnTcEE/7qhewYRX8x72rhU3hYi3qRoU9n4eycnDRYVtx9oqnv2gZ5
-	 xJxM84Vz9j5VjbSxS3p5zMJ+ndqpFd7sqBCkt3v94Fa02juVbmA1CuXptsRIRDnz+o
-	 hig+LCR/Fwyo/ArjkiKF/B9BwJuORFMdHQQyfkJRxU1EZGMaqVXfNv47B9WhcHghLG
-	 osIc1f9osrOyh8AnA91T9npN2zV/Rs7gQnu4es8BaP+bY/Oh0BiUJ1Cwamkf2D8sB9
-	 wAZ5w+rN1wLXw==
+	b=MtkEC5O0hG07sch9arNyxc7y0VKwhM3TFtgkKckrolrvwEPK9GM81rqJrieajp5B4
+	 htrCReb0ZLLpvHmYRyHK8lXROgKCTM89aoV066OOqLsXBnVlXrwVkMGR51MdyxSVzk
+	 Z34FnYbsUYVmMJDCmdQ/Vp/J2i/YuBucLDlJBFISo202rv8XL9in9RtmVJgbmtvdaJ
+	 XSI2CAzKI4SzGauJ5hsXJOvaxFQLYQ8ZpZkRUHz0iTRhDoarnrdX6yc0iAPJDRu77x
+	 PeLZmVa2YvcbUirBO/9hfPjKERerJmT3ZBg7zePHP3bwmuGKHWKngbYz8LWReTmM/x
+	 42EVDdkMDpmkA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4CDA528B1;
-	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 04AF3528B5;
+	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Fri, 18 Dec 2026 09:04:32 +0000
-Subject: [PATCH v7 3/7] pmdomain: rockchip: Allow per-domain idle and ACK
- status offsets
+Date: Fri, 18 Dec 2026 09:04:33 +0000
+Subject: [PATCH v7 4/7] pmdomain: rockchip: Allow a per-domain clock-ungate
+ bank
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-3-716d4a7448d3@qq.com>
+Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-4-716d4a7448d3@qq.com>
 References: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 In-Reply-To: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 To: Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
@@ -91,11 +91,11 @@ Cc: Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=1944;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=1165;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=BB/bRMuxa38Xkwui59/KKOflsC5L4AH0f7G7EIwlJgY=;
- b=CT1f4hmEiN18pCEQZzT4S9RBYAkSbfazboS+pqpoQM613Mzqg/LaBAXpjmyPowU6Kb2QjErpn
- fxiMQS2HBMkC7R/ebyD7Uk6L0n3EhMuvoP6xHGGjPtUb+Pf6+UEyVcx
+ bh=um3Hm4o9Bz13RA++/4bQLOlhkpdsXpXyORrBwkCC2oA=;
+ b=YQP7w0ZnnDl3+C9nNe6jCVCoHZf5w+pAOammi3GwVzDhsqEkn29irehuZcufSCbHp11xbjEJ2
+ 92VzQJpxi3iAFhXhuBcH1InwSXY+0skjmyltmrGYz+/go/v1HB0wDgQ
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
@@ -124,61 +124,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cunhao Lu <1579567540@qq.com>
 
-On RK3572 the NVM0, NPU and GPU idle ACK bits are in the
-second register bank. Poll the idle status and ACK registers
-selected by each domain. The zero offset selects the first bank on
-existing SoCs.
+RK3572 ungates the NVM0, NPU and GPU clocks through the register at
+0x154. Other domains use the register at 0x150. Add the domain offset
+when writing the high-word mask so each transition ungates its clocks.
 
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
 ---
- drivers/pmdomain/rockchip/pm-domains.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/pmdomain/rockchip/pm-domains.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
-index 730c15cd77d3..a5c7f4d6a06a 100644
+index a5c7f4d6a06a..2bab09f782a3 100644
 --- a/drivers/pmdomain/rockchip/pm-domains.c
 +++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -60,6 +60,7 @@ struct rockchip_domain_info {
- 	u32 pwr_offset;
+@@ -61,6 +61,7 @@ struct rockchip_domain_info {
  	u32 mem_offset;
  	u32 req_offset;
-+	u32 status_offset;
+ 	u32 status_offset;
++	u32 clk_ungate_offset;
  	u32 delay_us;
  };
  
-@@ -381,15 +382,18 @@ static bool rockchip_pmu_domain_is_idle(struct rockchip_pm_domain *pd)
- 	const struct rockchip_domain_info *pd_info = pd->info;
- 	unsigned int val;
+@@ -412,7 +413,10 @@ static int rockchip_pmu_ungate_clk(struct rockchip_pm_domain *pd, bool ungate)
  
--	regmap_read(pmu->regmap, pmu->info->idle_offset, &val);
-+	regmap_read(pmu->regmap,
-+		    pmu->info->idle_offset + pd_info->status_offset, &val);
- 	return (val & pd_info->idle_mask) == pd_info->idle_mask;
+ 	val = ungate ? (pd_info->clk_ungate_mask | clk_ungate_w_mask) :
+ 			clk_ungate_w_mask;
+-	regmap_write(pmu->regmap, pmu->info->clk_ungate_offset, val);
++
++	regmap_write(pmu->regmap,
++		     pmu->info->clk_ungate_offset + pd_info->clk_ungate_offset,
++		     val);
+ 
+ 	return 0;
  }
- 
--static unsigned int rockchip_pmu_read_ack(struct rockchip_pmu *pmu)
-+static unsigned int rockchip_pmu_read_ack(struct rockchip_pm_domain *pd)
- {
-+	struct rockchip_pmu *pmu = pd->pmu;
- 	unsigned int val;
- 
--	regmap_read(pmu->regmap, pmu->info->ack_offset, &val);
-+	regmap_read(pmu->regmap,
-+		    pmu->info->ack_offset + pd->info->status_offset, &val);
- 	return val;
- }
- 
-@@ -437,9 +441,8 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
- 
- 	wmb();
- 
--	/* Wait util idle_ack = 1 */
- 	target_ack = idle ? pd_info->ack_mask : 0;
--	ret = readx_poll_timeout_atomic(rockchip_pmu_read_ack, pmu, val,
-+	ret = readx_poll_timeout_atomic(rockchip_pmu_read_ack, pd, val,
- 					(val & pd_info->ack_mask) == target_ack,
- 					0, 10000);
- 	if (ret) {
 
 -- 
 2.53.0
