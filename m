@@ -2,112 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DD7606A32E
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 14:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0903D606A336
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 14:09:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIKACaAN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CnLKwjF9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=StKVLo84
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=09xFH/vE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SwPuMxGP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GlcSvSlH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kr/i0f6YxmKFTRmLVt7lkZenW5wjMe8L9CagJYDcKp8=; b=ZIKACaANJrLbgR+G18aWntzKSA
-	Rr3G0Y9hgTvS3ch360d9ojxF4PN8J0RA/nxKGZ2NdK4va4z8yyby9BfObfYVuNuYvslzB0uW3jTBU
-	4qPr+F39GPNaJWcmqoSPM6pRROza3kiX3q1yZx5r9vuoC78nQOu33gl4YC83GX/LWgivCuST9PFNk
-	+tIXW2gTJ9VzlqEQFkRuLLjwjiA1sU9/trsUin14ONmJqpyRcR82TbHJM+KzmIAt9wZ9wx6WxwgJe
-	Jsse6hmrY7H5E9GNPXeGMqBa/XHz9V99k5MguX5wFHYcl7hJyhFElBGahiTiLvvSVnqbmYDsDQtL4
-	526RLsIA==;
+	bh=dWXciPS8mM88Kt5IL7bRBtffgj7uNYtYbrS+p0OyE+Y=; b=09xFH/vEwMzyWkWpAp0R1R3RxX
+	qQrGo8aAT9cIZAfzhzNgNIMwjcRvk2EGmnewqC67U0PbjDMlTbrBKRFAZNWEI87ZEzV2kidlFLWnI
+	h9CxupClKQDJsVjM5on/RLHbIfw046ia3u0kqG/CuvwAuvN7qkFvfn1PQB5FADw9wjcHnKAyEP6Dc
+	SUlFHC4wkJcNH4hVa9tSv7wmQuqohWhEfsxPP+QotMdDKK965Mm5bImdXHxdDuBZKt3IEw4MQpRLT
+	69wHlBGgilcuk2v5/DQYOXBLTapjZYaYuOkn2olGT3jOkwk16ppWYGlgpV0aGwKO5yLezi+pU0n7t
+	zAvXLwug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYbV-00000002jVw-3w9Z;
-	Fri, 18 Dec 2026 14:06:37 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeYdp-00000002kAg-0rFB;
+	Fri, 18 Dec 2026 14:09:01 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYaZ-00000002ikC-0T75
+	id 1xeYdm-00000002k9c-0D61
 	for linux-rockchip@lists.infradead.org;
-	Fri, 18 Dec 2026 14:05:55 +0000
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg3PT3235880
-	for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 14:05:38 GMT
+	Fri, 18 Dec 2026 14:08:59 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfjB73727253
+	for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 14:08:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hiA+lMBj5Nh9lQy3EU4PXmhGf/507/DBZjgYxm/b1bw=; b=CnLKwjF9/TvMDazU
-	yBOD6oVlPW26umdfLiIjgyBBjwd6AXgXJNZEWIiPd1MU6ZMJa0svWZK+S6wGJIbv
-	XkeB24GsNKmhQjFF4gZydG4UlRESEZHzPr9w9mTLNDaGSEli0ZX84jvWBlWOBu8Q
-	AfvDJGiTSCkMQpODYK7Xv86gku3SDMNCAUnlR4F8fY4ThRq7Y1PQS/Vi8dCU0EZw
-	e3s63gqQ8mjnDtajo0LwLm5+WXRnFDF5svU1daQsWfAO6shltkWmlYVkl8UqYeOX
-	Tz+M3nstHszqRWrG4xSgu2tG1fsm1G1nLle4doGdSCLX5fTffMd/2/y5GzSu6Pyc
-	R/i0zQ==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2rygwpw-1
+	GKxy9OkyYlCXNZmRY4gC2thUpSHHZ+AIItbT4nsOJzQ=; b=SwPuMxGPRkB5OXZX
+	NDul2gQM7nCDcZIjXY2kYo3hupGFzn12283Bw1NVfL1UxRsuX8hBRLG55WDEUNiK
+	VYpnSZSrdAkXrbZ6RQUH2YjALBVL28YIpV8ZefuSsARXdDgm0l+6RV6uPUIkGmMb
+	SFAvoiaWAls29ger5ovN6sXY/R5gwkVKmF/0xn91UuSR0EooAk4FfhQQavJMjw7d
+	ok9KztDQfcynR0N3LGBpQB7Bo1LFhLefNcoG+xrOn4etlUjawVXOX4FvYsLqpFym
+	RBY9OoRpwUK56vcbpZREXu047VNvWl1pBAkcu6tkj7GX+xcaFaUVUMemU0BkY/5E
+	dnW4bw==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea9t3t-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 14:05:37 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7dd80a5917aso118046137.0
-        for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 06:05:37 -0800 (PST)
+	for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 14:08:57 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f1d4045c27so840e0c.1
+        for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 06:08:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797602737; x=1798207537; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hiA+lMBj5Nh9lQy3EU4PXmhGf/507/DBZjgYxm/b1bw=;
-        b=StKVLo84z7k8oAzywZmgfbiwdh/q+TTu7cu+MCl5IGcyuI4o737fnAgPi33puW1FR4
-         2i2o+d81GI7+LQaSpllTi+XEbR1o61/S9lpcr18g/aBdVrKpjyDdZzGvgNNgAgRLgKVN
-         bQBN+sjHHIj1ShVWzz/4bEfD8HDT7GxB+27c4GZxbCjufybyr2LhHuhNSgEChp2gs7p7
-         zzyGVR49dj5PjDRkdbImp9V0Hbyk9+wwyn/bjP7J3iWNoT1reVW4U9TvArkvQVJnsWYN
-         6sflxXyf5hhaowOWvjdXzypMSpHRenpOyJRaiugwPxfB8XHBBVDcDoBJLHBlzWQLIYxA
-         PJgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602737; x=1798207537;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797602937; x=1798207737; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hiA+lMBj5Nh9lQy3EU4PXmhGf/507/DBZjgYxm/b1bw=;
-        b=GgTGaEmz7/BBKjiDlyS7LYvdCnPgnteDUFUc+f8KekVq6GX33pZtp9S5a8bV56Kwvu
-         CiA8dpCj9shPXNXhdixrNvw0mZYcWhud+Rpniy25Te1T2NyIbn0LWasv/A/nF89XJ8+4
-         VQMj+3BtE2fOjIfE3IOdmxcA2nAEXYZaOo55u6KMy16d+BgrbNXZfVBvrtamh4JcFgqO
-         4jqMhZ8eICh5bM40Ke4sbFNorhGW3mSKYKnzXbITKJ6x8mh4knaROq9T2Vwr4N8rE1OM
-         084q7Ci9hx1odf0NZpztN4/pepKX/5jrIgZAUMp2cpNPU1D6o8Joxoke5k/iNpCF+3UB
-         t7XA==
-X-Forwarded-Encrypted: i=1; AL+hErEWsdPpcc3aqLnIfRXFVuRIQonxov15RJnwv9pr5ZY+I/OI96LcHRVw+op2uHtCJ6ny3nl2+dQxMKiUFGAKTQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHSIM+r2HsO1RXPWpfwphqvSQOYFqcBK4bCKoLW3eWijYhUj72A
-	gn2l8GQEpkXlUP5QK7dcuu+lrQ6j/fy42fl2zvu4XhGeeRAjCUjrlHa7o6zccHSUTQ+oX3G5+0O
-	aBC1xtR0+SdpaMT6qmNwGAaYZ4WVL3RLO2TRHY6F6ElmcDRVHzpNO3kVK8R713YpE0w/RohDCy6
-	A=
-X-Gm-Gg: AZFdTZeV2sFkldqOFWXEetn2rEebvFVHW4HcuPvkWMEEg1KrQJ6QMSiG+A/9i27yAg+
-	LCNdIaAkzplGv027pKgUWnaaeDa13RQRpntt9yv9WjCp+cpGUmYAnm6WqdU1WRHsgEBdYBIrMmn
-	wGa2jpGEsYGrxwhr+/QZDi5AOWHGM0SFk85DfXGixKs41scwXmlHkF4U4yQ5K7bxkHiIgP7NZ5Y
-	X5rGV/vw95LyWIoYm0mT4qT7UfAe3SIqAI0CT63x+/poXvuNaEFNYwpIprM6UgEa5NGxIoYhGm7
-	EAy4wXAUuuWFO642GBf6Y/gDytvo/z6B39kEpTq/MXYuT1zjNGerW9mvx7yeiYA0+goqGrUMoqF
-	qEgJ86BOzLn9TUHhdAEi9apRwENoDWnuCU4pRfs1+nExR/ECubsimAU0Ooz7b1ZCel/qB+FoBU5
-	r0Epxb8/hHR3GSadgk6yMZEAiwHROnW5lBXkpk2qISHDurDwdUnp1kUA7z+rSH9ElpgxdehKr4
-X-Received: by 2002:a05:6102:370c:b0:7d2:7c63:5a08 with SMTP id ada2fe7eead31-7dd6c311dcbmr2441949137.32.1797602735773;
-        Fri, 18 Dec 2026 06:05:35 -0800 (PST)
-X-Received: by 2002:a05:6102:370c:b0:7d2:7c63:5a08 with SMTP id ada2fe7eead31-7dd6c311dcbmr2441748137.32.1797602734406;
-        Fri, 18 Dec 2026 06:05:34 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20403041fa.20.2026.12.18.06.05.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:05:33 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:04:55 +0200
-Subject: [PATCH 8/8] media: ci: test venus on sc7180
+        bh=GKxy9OkyYlCXNZmRY4gC2thUpSHHZ+AIItbT4nsOJzQ=;
+        b=GlcSvSlHz5S1N7bWDbogvlQveTCBLZ7g2Hnr0vIatGALAiq6UClZBED8CrKBJJO/16
+         gh3CG08I7JKbm8P6sgPQjjWcYyc8o2Yv2OX4Lnqw9qIk4I68WFcXWgnG+9oax+kt9by1
+         MB7Hh6D5KcQJVyDKBoK3Jk4VrFA81ETDL46xIbS2/JFjLwworreJXZghGIraiQW/I8TD
+         M8EgTDm81b76RjwyJwsrvoWqXkchTmOxKif7wfNQrYbDSIcpopL1ydJvRjMsyZHr8civ
+         HUmWuLLNyhltHrRlh04GaYOSE55mFaNBSkhe9KHKOFfxMi7FDf2bdRm6G5xYUl8LTIyv
+         u0XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602937; x=1798207737;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GKxy9OkyYlCXNZmRY4gC2thUpSHHZ+AIItbT4nsOJzQ=;
+        b=n5fQe7UJ1ygJwxIcUtD/0+BZL6QAs0tXBcmbezeiLHFiHDpf16EPwZFBQ8cTn70Hrr
+         GKg8GptSFrgbE0lrO5o5DK0TVIR6GDENmzcwyZu7iqAe6vzFrSSE76sstw6xXYZkCRTy
+         ocqeRDr9B2C5SQkHm3HY6ERXvEh9CdwxBv36jIkt6E7AfOw44D6Ve+W/VJQlE37LE1Og
+         yYnkdCwqswLWIWgRBjpXQIodGo2nM2lSimgn1RIVx8YW7MmxCGydGhsBPxqyB4BhfXE6
+         LwcKWosgLUy8ejORKQDoWSecoH1SgbBaqUH3yRU2pGH3b8Cbkv6bh5uYW9HTy7dfqkKL
+         Kz7g==
+X-Forwarded-Encrypted: i=1; AL+hErEAJtAJ9iA7i+VNRm6nnIOluJs5bz4Vti6moEYafFHqLmAFQwK0qanTmJaRqpRgl/HBOFepcaxZuIer1hfxyQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEhbvGDbO+8848wliqwndvj0sy2KVH40IA3urXGkhytvu7A2igC
+	f1b4V6kM/aKmqIVN0GAbDKqyjR+SvVKbhU/2uen3uIrQGvBYCfUZhP+D47ZJX5jI0ITpchlwL6n
+	z/ZKRskculYJ31c+AlgXADen9Q4GyvuhRMB4xJs8/e+1HafLPpIALf6AdPKedvVA+VTg3q7V7rF
+	I=
+X-Gm-Gg: AZFdTZdb/U7g361ldh1hHxTB92uRjLQKrHmjzQ/dVUKVqUxAa/xe7cjoytWDPAQKjwQ
+	ttoELt1wZD021ANRTOZ4B2dsHkIPYQUxPRyEiqUQgjL4kUQRObj8iCVSnCCRei5MG31us+0V7j9
+	XnxvaQrmQE+1lGdV/eWEX2yHZ4QWUNXHvHnoKdxxnxoCEkEyn8eRLdQw/ZxF48HADyYws+/E4UG
+	XYjBYNh8t8lb4W1txqQKT0fQb2llqpyxtcIV4hvSFwoEHFbj2MAFsmUN3Kx8so3T/n1NEujqCMo
+	QKbj8q9rzjkbELJ2LsByT3NIUOP+oEA4kYTSr6RNyJmyshBR0RN4YzLzOaYV/7vlblkb6VhAw2/
+	QSu7xlYmEIG8E0bppSY5v/dTBK/v+IUJxIs1uGgAUtpvplnaycKbHvCxhAUqwQvwizgYO8uvWgM
+	cp7V9uVQ==
+X-Received: by 2002:a05:6122:4a1c:20b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f1bf8f8afamr2936508e0c.0.1797602936558;
+        Fri, 18 Dec 2026 06:08:56 -0800 (PST)
+X-Received: by 2002:a05:6122:4a1c:20b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f1bf8f8afamr2936432e0c.0.1797602936006;
+        Fri, 18 Dec 2026 06:08:56 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c598ad56247sm18159766b.37.2026.12.18.06.08.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:08:55 -0800 (PST)
+Message-ID: <4dff9af9-9066-4c49-8303-fbb9a7e5584b@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 15:08:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-media-ci-base-v1-8-61d2f4bc3964@oss.qualcomm.com>
-References: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
-In-Reply-To: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/8] media: add CI for V4L2 M2M decoders
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Nicolas Dufresne <nicolas.dufresne@collabora.com>,
         Valentine Burley <valentine.burley@collabora.com>,
         Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
         Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
         Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Mauro Carvalho Chehab
+ <mchehab@kernel.org>,
         Hans Verkuil <hverkuil@kernel.org>,
         Stanimir Varbanov <stanimir.varbanov@linaro.org>,
         Heiko Stuebner <heiko@sntech.de>
@@ -115,49 +116,41 @@ Cc: Daniel Stone <daniels@collabora.com>, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org,
         linux-rockchip@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=49454;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=nbLbVVZgplGxTAg9KozbadzJMtMSdU6BICbgaVJaKW4=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJT2YOJqcrDhxdLyfQnumltExSWhJ1oqoQ+LGJ
- CPe5u8/7GuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayU9mAAKCRCLPIo+Aiko
- 1WAVB/0XB/hMqmEOvRljXlKcugftT8enkrlkcVYma9e16cElizogTQusEPL1G6SY5YvXczhKjB4
- XvUUjahOD85bKQ/vWxfzXxfSV2eEh8q4eqTRAcAWaMGS38YInvgHY5cMjBiOs0WVpn8PB6GFZUp
- Q+EimhQbG5f56oEqfFqme2D5K3jkwfNS+pOQS82SPOGv0Pk9i3Z1t45BZRFd7pyEnYCky0zxnhI
- WNOpVeNdDvGyoA2rlSLj2la92Tig1tQgOE5YChM1iLIN001KQxlLODt+4g6aI3i5LERFZx3qCjv
- VCuJNuQ/3W13zXkU/W4p0++gF963Z1eEeY0i0aQbZ59ns7X7
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: jjMTNKU4UL3qdsu8rNyLiwSfN5SJQWjh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX3Vs91YMkV4P9
- toNiC/CZBrExrA3bA4hOgAMCklcVdJOVO1hofPl+n5xft6QJlydm5BTnyY4rf1f/G6nnY0L9fGM
- NalraaeuoEFV0wxpj2jAW3yU1qQfRaL3SgDmLpNFvH/PjpVMlT6LB7Ac3YFZliimYaeRw3FfixV
- 20TXib09Y2zbtAtgxe9iMO9SJ4o2cBZA4s0y5hJeZgzJyZzVnn/93OXJZg9O9aRnH+IlNY1319B
- BjbaUIGNAUP+OLZ4lYc9CGt9z4FWgpXjReiyodwyca8nLm1JUZEK5xt0J9Uz8AmtKE3nAL1+zYl
- 3NnGHsyMWhCCObAInVkIzRBgqfcTHAEyQNw1fmn+vTiaKGrW5BJIPPWO4f1EVD34ZqjAPxH/x4u
- b52nQnCVbRPIGD1cuy5rz9T/fTAFXLIUuAgrzIB/6/P81VyMe8hc1lWMWvbwQHMa61sXMN6Mmry
- /hguo7lpTy6dYVb54xg==
-X-Proofpoint-ORIG-GUID: jjMTNKU4UL3qdsu8rNyLiwSfN5SJQWjh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX5J15PvjIRA0+
- +QlrTqSUCCiGUMSUGx1Ah70CKAmFPMVfOM+eex0GGZ3PetVAVwErHVNBJ7c78LZCYoY2WfBx6/V
- it1ZGENgtKM9D3rshZjJjX4u1na0/VM=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b253db2 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=Q_u1x0ReAAAA:8
- a=EUspDBNiAAAA:8 a=zyHdYXlXxn7m0qo36-cA:9 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22 a=XNJhX_fGXC-CSv008sx5:22
+References: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfXzGmGVrFPGeN9
+ DGzarEqR/2C6SWGqUR/+kkUXsfYwDDITKSfazU8NfgHjk38P8ZSKN0yCkJP/Z6HcEoOftsgTEUt
+ uShm3q6fF3+dQni6gdh/ZL/TBOPjn1SikmQvrleL5uc0Bhv2hpfGUJG2nL2HxSOJyHwa+jken48
+ lE4pRPN+fcXHHsdb0I3+ALxqo7DDNgoQF3YZgTTKydCc9/xmal5ME6AD7ovWqnSTBK0kxRHxXiH
+ x0Xlzq2/gq62mrK9svOKD3+cLmIKphGFzyOwnp58MdLRxU6yhkLvHG6gIDFzU4DC0Zf1XlYMTym
+ DNTmD60dEO8mpPx57A9NNMtKXnzIJ2IIQ6U61tJbxYsoM6ujrx/GKe6LiaYWRUvduQ5+5yEcM8+
+ 5pXWWX2AXIXKkIqCJv6cda2u9k2LmHXYFq7zpSs1XO8sp2k8bgmiYH2NaYxYi0Ml8qmSazmKtfm
+ 5TlEn0LOguySDrVasyw==
+X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b253e79 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=e5mUnYsNAAAA:8 a=e54U24X_J-Gu5ZCBGYAA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: P0mI6ALgbh82egmiS_L9YNBQK02nWajU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX4pCxzQjd4TDV
+ mBGOhv6MWqT9pJm612iGa31jOi/Jh11r0lZrOUKKUTcnrMD8JYy+hbMH6MyB01Zeh3wMGZ8bYwc
+ NvxE6l4X9LHokCHv6Jk/LJ7tSBYMNVA=
+X-Proofpoint-GUID: P0mI6ALgbh82egmiS_L9YNBQK02nWajU
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180056
+ suspectscore=0 malwarescore=0 spamscore=0 clxscore=1011 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180056
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_060541_605148_0006B645 
-X-CRM114-Status: GOOD (  16.03  )
+X-CRM114-CacheID: sfid-20261218_060858_124164_E824F9F8 
+X-CRM114-Status: GOOD (  15.12  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -171,1035 +164,32 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-venus drives the SC7180 video core, and the trogdor Chromebooks in
-Collabora's LAVA lab, already used by drm/ci and Mesa, have one. Run
-fluster on them: H.264, HEVC, VP8, VP9 and MPEG-2. The FFmpeg job cannot
-fail the pipeline, as too many results change from run to run.
+On 12/18/26 3:04 PM, Dmitry Baryshkov wrote:
+> V4L2 M2M decoder drivers have no automated testing on real hardware, so
+> their regressions are found by hand, if at all. DRM has been running IGT
+> on boards in the freedesktop.org farms for a while through
+> drivers/gpu/drm/ci. This series does the same for the media decoders: it
+> adds drivers/media/ci, which builds the kernel, boots it on boards in the
+> Collabora, Qualcomm and CI-tron farms and runs the fluster conformance
+> suites through GStreamer and FFmpeg, with deqp-runner comparing the
+> results against expectations kept in the tree.
+> 
+> Each stateful decoder has two jobs, one for GStreamer and one for FFmpeg.
+> Both fail the pipeline on an unexpected result, a firmware crash or an
+> IOMMU fault, except for FFmpeg on db410c, db820c and sc7180: there the
+> firmware crashes at random or too many results still change from run to
+> run. Stateless decoders only run through GStreamer.
 
-The qcom-lava firmware bundle only carries the GPU firmware, so the job
-uses the full qcom one for qcom/venus-5.4.
+This is amazing, thanks for pursuing it!
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/media/ci/arm64.config                      |   3 +
- drivers/media/ci/build.sh                          |   1 +
- drivers/media/ci/suites/fluster-sc7180-venus.toml  |  17 +
- drivers/media/ci/test.yml                          |  26 +
- .../ci/xfails/qcom-venus-v5.4-sc7180-fails.txt     | 587 +++++++++++++++++++++
- .../ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt    | 315 +++++++++++
- 6 files changed, 949 insertions(+)
-
-diff --git a/drivers/media/ci/arm64.config b/drivers/media/ci/arm64.config
-index 82991d05ac5e..763b882c642d 100644
---- a/drivers/media/ci/arm64.config
-+++ b/drivers/media/ci/arm64.config
-@@ -59,6 +59,9 @@ CONFIG_PHY_QCOM_QMP_PCIE=y
- CONFIG_PHY_QCOM_QMP_PCIE_8996=y
- CONFIG_ATL1C=y
- 
-+# sc7180-trogdor
-+CONFIG_SC_VIDEOCC_7180=y
-+
- # sm8650-hdk
- CONFIG_SM_VIDEOCC_8550=y
- CONFIG_USB_CDC_COMPOSITE=y
-diff --git a/drivers/media/ci/build.sh b/drivers/media/ci/build.sh
-index b852fd8fc9e9..c66bf774dadf 100755
---- a/drivers/media/ci/build.sh
-+++ b/drivers/media/ci/build.sh
-@@ -21,6 +21,7 @@ arm64)
-     DEVICE_TREES="arch/arm64/boot/dts/qcom/sm8350-hdk.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/qcom/qrb2210-rb1.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/qcom/sm8650-hdk.dtb"
-+    DEVICE_TREES+=" arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/qcom/apq8016-sbc-usb-host.dtb"
-     DEVICE_TREES+=" arch/arm64/boot/dts/qcom/apq8096sg-db820c.dtb"
-     ;;
-diff --git a/drivers/media/ci/suites/fluster-sc7180-venus.toml b/drivers/media/ci/suites/fluster-sc7180-venus.toml
-new file mode 100644
-index 000000000000..c1ee34c9e5cd
---- /dev/null
-+++ b/drivers/media/ci/suites/fluster-sc7180-venus.toml
-@@ -0,0 +1,17 @@
-+# deqp-runner fluster suite for venus on sc7180.
-+
-+[[fluster]]
-+bin = "/fluster/fluster.py"
-+test_suites_dir = "/fluster/test_suites_ci"
-+decoders = [
-+    "GStreamer-H.264-V4L2",
-+    "GStreamer-H.265-V4L2",
-+    "FFmpeg-H.264-v4l2m2m",
-+    "FFmpeg-H.265-v4l2m2m",
-+    "GStreamer-VP8-V4L2",
-+    "GStreamer-VP9-V4L2",
-+    "FFmpeg-VP8-v4l2m2m",
-+    "FFmpeg-VP9-v4l2m2m",
-+    "GStreamer-MPEG2_VIDEO-V4L2",
-+    "FFmpeg-MPEG2_VIDEO-v4l2m2m",
-+]
-diff --git a/drivers/media/ci/test.yml b/drivers/media/ci/test.yml
-index 678e9bee5add..d7806f10aaaf 100644
---- a/drivers/media/ci/test.yml
-+++ b/drivers/media/ci/test.yml
-@@ -193,6 +193,32 @@ venus:v4.2-msm8996-ffmpeg:
-   # Too many results change from run to run.
-   allow_failure: true
- 
-+# Status: https://lava.collabora.dev/scheduler/device_type/sc7180-trogdor-kingoftown
-+venus:v5.4-sc7180:
-+  extends:
-+    - .lava-fluster:arm64
-+  stage: venus
-+  variables:
-+    BOOT_METHOD: depthcharge
-+    DEVICE_TYPE: sc7180-trogdor-kingoftown
-+    DRIVER_NAME: qcom-venus
-+    DTB: ${DEVICE_TYPE}
-+    GPU_VERSION: v5.4-sc7180
-+    FLUSTER_SUITE: sc7180-venus
-+    FLUSTER_BACKEND: GStreamer
-+    FDO_CI_CONCURRENT: 1
-+    KERNEL_IMAGE_NAME: "Image"
-+    KERNEL_IMAGE_TYPE: ""
-+    RUNNER_TAG: mesa-ci-x86-64-lava-sc7180-trogdor-kingoftown
-+    LAVA_FIRMWARE: qcom
-+
-+venus:v5.4-sc7180-ffmpeg:
-+  extends:
-+    - venus:v5.4-sc7180
-+    - .ffmpeg
-+  # Too many results change from run to run.
-+  allow_failure: true
-+
- iris:vpu33-p4-sm8650:
-   extends:
-     - .use-debian/arm64_test-video
-diff --git a/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-fails.txt b/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-fails.txt
-new file mode 100644
-index 000000000000..1b723f6f4f58
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-fails.txt
-@@ -0,0 +1,587 @@
-+FFmpeg-H.264-v4l2m2m@BASQP1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CABREF3_Sand_D,Timeout
-+FFmpeg-H.264-v4l2m2m@CAMA1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CAMA1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CAMACI3_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CAMANL1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CAMANL2_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CAMANL3_Sand_E,Timeout
-+FFmpeg-H.264-v4l2m2m@CAMASL3_Sony_B,Fail
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L30,Fail
-+FFmpeg-H.264-v4l2m2m@CAMP_MOT_MBAFF_L31,Fail
-+FFmpeg-H.264-v4l2m2m@CANLMA2_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CANLMA3_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CAPA1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CVCANLMA2_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFC1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI1_SVA_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI1_Sony_D,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI2_SVA_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVFI2_Sony_H,Fail
-+FFmpeg-H.264-v4l2m2m@CVMA1_Sony_D,Fail
-+FFmpeg-H.264-v4l2m2m@CVMA1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CVMANL1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CVMANL2_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CVMAPAQP3_Sony_E,Fail
-+FFmpeg-H.264-v4l2m2m@CVMAQP2_Sony_G,Fail
-+FFmpeg-H.264-v4l2m2m@CVMAQP3_Sony_D,Fail
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FLD_L30_B,Fail
-+FFmpeg-H.264-v4l2m2m@CVMP_MOT_FRM_L31_B,Fail
-+FFmpeg-H.264-v4l2m2m@CVNLFI1_Sony_C,Fail
-+FFmpeg-H.264-v4l2m2m@CVNLFI2_Sony_H,Fail
-+FFmpeg-H.264-v4l2m2m@CVPA1_TOSHIBA_B,Timeout
-+FFmpeg-H.264-v4l2m2m@CVPCMNL2_SVA_C,Fail
-+FFmpeg-H.264-v4l2m2m@FI1_Sony_E,Fail
-+FFmpeg-H.264-v4l2m2m@FM1_BT_B,Fail
-+FFmpeg-H.264-v4l2m2m@FM1_FT_E,Fail
-+FFmpeg-H.264-v4l2m2m@FM2_SVA_C,Crash
-+FFmpeg-H.264-v4l2m2m@MR6_BT_B,Fail
-+FFmpeg-H.264-v4l2m2m@MR8_BT_B,Fail
-+FFmpeg-H.264-v4l2m2m@MR9_BT_B,Fail
-+FFmpeg-H.264-v4l2m2m@SP1_BT_A,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_1_B,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_2_B,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_Field_3_B,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_1r2,Fail
-+FFmpeg-H.264-v4l2m2m@Sharp_MP_PAFF_2r,Fail
-+FFmpeg-H.264-v4l2m2m@cabac_mot_fld0_full,Fail
-+FFmpeg-H.264-v4l2m2m@cabac_mot_mbaff0_full,Fail
-+FFmpeg-H.264-v4l2m2m@cabac_mot_picaff0_full,Fail
-+FFmpeg-H.264-v4l2m2m@cama1_vtc_c,Fail
-+FFmpeg-H.264-v4l2m2m@cama2_vtc_b,Fail
-+FFmpeg-H.264-v4l2m2m@cama3_vtc_b,Fail
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_fld0_full_B,Fail
-+FFmpeg-H.264-v4l2m2m@cavlc_mot_picaff0_full_B,Fail
-+FFmpeg-H.264-v4l2m2m@sp2_bt_b,Fail
-+FFmpeg-H.265-v4l2m2m@CIP_A_Panasonic_3,Fail
-+FFmpeg-H.265-v4l2m2m@CIP_C_Panasonic_2,Fail
-+FFmpeg-H.265-v4l2m2m@CONFWIN_A_Sony_1,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_A_MAIN10_VIXS_4,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_D_VIXS_2,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_E_VIXS_2,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_F_VIXS_2,Fail
-+FFmpeg-H.265-v4l2m2m@DBLK_G_VIXS_2,Fail
-+FFmpeg-H.265-v4l2m2m@EXT_A_ericsson_4,Fail
-+FFmpeg-H.265-v4l2m2m@INITQP_B_Main10_Sony_1,Crash
-+FFmpeg-H.265-v4l2m2m@IPRED_B_Nokia_3,Fail
-+FFmpeg-H.265-v4l2m2m@IPRED_C_Mitsubishi_3,Fail
-+FFmpeg-H.265-v4l2m2m@MAXBINS_A_TI_5,Fail
-+FFmpeg-H.265-v4l2m2m@MAXBINS_B_TI_5,Fail
-+FFmpeg-H.265-v4l2m2m@MAXBINS_C_TI_5,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_A_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_B_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_C_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_D_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_E_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@MERGE_G_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@MVCLIP_A_qualcomm_3,Fail
-+FFmpeg-H.265-v4l2m2m@OPFLAG_B_Qualcomm_1,Fail
-+FFmpeg-H.265-v4l2m2m@OPFLAG_C_Qualcomm_1,Fail
-+FFmpeg-H.265-v4l2m2m@PICSIZE_B_Bossen_1,Fail
-+FFmpeg-H.265-v4l2m2m@PICSIZE_C_Bossen_1,Fail
-+FFmpeg-H.265-v4l2m2m@PICSIZE_D_Bossen_1,Fail
-+FFmpeg-H.265-v4l2m2m@PMERGE_A_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@PMERGE_B_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@PMERGE_C_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@PMERGE_D_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@PMERGE_E_TI_3,Fail
-+FFmpeg-H.265-v4l2m2m@POC_A_Bossen_3,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_A_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_B_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_C_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_D_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_E_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_F_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@RQT_G_HHI_4,Fail
-+FFmpeg-H.265-v4l2m2m@SAO_C_Samsung_5,Fail
-+FFmpeg-H.265-v4l2m2m@SAO_D_Samsung_5,Fail
-+FFmpeg-H.265-v4l2m2m@SAO_H_Parabola_1,Fail
-+FFmpeg-H.265-v4l2m2m@SDH_A_Orange_4,Fail
-+FFmpeg-H.265-v4l2m2m@SLICES_A_Rovi_3,Fail
-+FFmpeg-H.265-v4l2m2m@TSUNEQBD_A_MAIN10_Technicolor_2,Crash
-+FFmpeg-H.265-v4l2m2m@VPSSPSPPS_A_MainConcept_1,Fail
-+FFmpeg-H.265-v4l2m2m@WP_A_MAIN10_Toshiba_3,Crash
-+FFmpeg-H.265-v4l2m2m@WP_MAIN10_B_Toshiba_3,Crash
-+FFmpeg-H.265-v4l2m2m@cip_B_NEC_3,Fail
-+FFmpeg-H.265-v4l2m2m@ipcm_A_NEC_3,Fail
-+FFmpeg-H.265-v4l2m2m@ipcm_B_NEC_3,Fail
-+FFmpeg-H.265-v4l2m2m@ipcm_C_NEC_3,Fail
-+FFmpeg-H.265-v4l2m2m@ipcm_D_NEC_3,Fail
-+FFmpeg-H.265-v4l2m2m@ipcm_E_NEC_2,Fail
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@MEI,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@MEI.stream16,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@TI_c1_2,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@Tek-5-long_conf4,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@Tek-5.2_conf4,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@bits_conf_lep_11,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@ccm1,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@conf2,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@gi6_bit_stream,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@gi7_bit_stream,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@gi_9_bit_stream,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@gi_stream,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@hhi_burst_long,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@hhi_burst_short,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@ibm-bw,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@mcp10ccett,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@mei_2stream,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@mei_2stream.60f,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@nokia6_dual,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@nokia6_dual_60,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@nokia7_dual,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@ntr_skipped_v3,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@sony-ct1,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@sony-ct2,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@sony-ct3,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@sony-ct4,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-10,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-14,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-14.short,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-15,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-16,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-17,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-18,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-19,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-6,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-7,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-8,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@tcela-9,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@teracom_vlc4,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@test,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@toshiba_DPall-0,Crash
-+FFmpeg-MPEG2_VIDEO-v4l2m2m@video,Crash
-+FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-008,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-018,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-01-intra-1416,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-01-intra-1417,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-01,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-02,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-03,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-04,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1436,Fail
-+FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1439,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-00.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-01.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-02.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-03.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-04.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-05.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-06.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-07.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-09.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-11.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-12.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-13.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-14.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-15.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-17.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-19.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-20.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-21.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-22.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-23.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-24.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-25.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-26.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-27.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-28.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-29.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-30.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-31.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-33.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-35.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-36.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-37.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-38.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-39.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-40.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-41.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-42.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-43.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-44.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-45.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-46.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-47.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-48.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-49.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-50.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-51.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-52.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-53.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-54.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-55.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-56.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-57.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-58.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-59.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-60.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-61.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-62.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-00-quantizer-63.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-08x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-10x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-16x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-18x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-32x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-34x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-64x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x08.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x10.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x16.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x18.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x32.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x34.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x64.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-66x66.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-02-size-lf-1920x1080.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-03-deltaq.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-03-size-352x288.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-07-frame_parallel.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x2_frame_parallel.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x4_frame_parallel.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-09-aq2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-09-lf_deltas.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-10-show-existing-frame.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-10-show-existing-frame2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-11-size-351x287.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-11-size-351x288.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-11-size-352x287.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-8.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+FFmpeg-VP9-v4l2m2m@vp90-2-15-segkey.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-15-segkey_adpq.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-16-intra-only.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-18-resize.ivf,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-20-big_superframe-01.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-20-big_superframe-02.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_1-2.webm,Timeout
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_1-2.webm,Timeout
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_1-2.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_3-4.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv422.webm,Fail
-+FFmpeg-VP9-v4l2m2m@vp91-2-04-yuv444.webm,Fail
-+GStreamer-H.264-V4L2@BA3_SVA_C,Crash
-+GStreamer-H.264-V4L2@CABREF3_Sand_D,Crash
-+GStreamer-H.264-V4L2@CAFI1_SVA_C,Fail
-+GStreamer-H.264-V4L2@CAMA1_Sony_C,Fail
-+GStreamer-H.264-V4L2@CAMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMA3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMACI3_Sony_C,Fail
-+GStreamer-H.264-V4L2@CAMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAMANL3_Sand_E,Crash
-+GStreamer-H.264-V4L2@CAMASL3_Sony_B,Fail
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L30,Fail
-+GStreamer-H.264-V4L2@CAMP_MOT_MBAFF_L31,Fail
-+GStreamer-H.264-V4L2@CANLMA2_Sony_C,Fail
-+GStreamer-H.264-V4L2@CANLMA3_Sony_C,Fail
-+GStreamer-H.264-V4L2@CAPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CAPAMA3_Sand_F,Crash
-+GStreamer-H.264-V4L2@CVCANLMA2_Sony_C,Fail
-+GStreamer-H.264-V4L2@CVFI1_SVA_C,Fail
-+GStreamer-H.264-V4L2@CVFI1_Sony_D,Fail
-+GStreamer-H.264-V4L2@CVFI2_SVA_C,Fail
-+GStreamer-H.264-V4L2@CVFI2_Sony_H,Fail
-+GStreamer-H.264-V4L2@CVMA1_Sony_D,Fail
-+GStreamer-H.264-V4L2@CVMA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMANL2_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@CVMAPAQP3_Sony_E,Fail
-+GStreamer-H.264-V4L2@CVMAQP2_Sony_G,Fail
-+GStreamer-H.264-V4L2@CVMAQP3_Sony_D,Fail
-+GStreamer-H.264-V4L2@CVMP_MOT_FLD_L30_B,Fail
-+GStreamer-H.264-V4L2@CVMP_MOT_FRM_L31_B,Fail
-+GStreamer-H.264-V4L2@CVNLFI1_Sony_C,Fail
-+GStreamer-H.264-V4L2@CVNLFI2_Sony_H,Fail
-+GStreamer-H.264-V4L2@CVPA1_TOSHIBA_B,Crash
-+GStreamer-H.264-V4L2@FI1_Sony_E,Fail
-+GStreamer-H.264-V4L2@FM1_BT_B,Fail
-+GStreamer-H.264-V4L2@FM1_FT_E,Fail
-+GStreamer-H.264-V4L2@FM2_SVA_C,Timeout
-+GStreamer-H.264-V4L2@MR6_BT_B,Crash
-+GStreamer-H.264-V4L2@MR7_BT_B,Crash
-+GStreamer-H.264-V4L2@MR8_BT_B,Crash
-+GStreamer-H.264-V4L2@MR9_BT_B,Fail
-+GStreamer-H.264-V4L2@SP1_BT_A,Crash
-+GStreamer-H.264-V4L2@Sharp_MP_Field_1_B,Fail
-+GStreamer-H.264-V4L2@Sharp_MP_Field_2_B,Fail
-+GStreamer-H.264-V4L2@Sharp_MP_Field_3_B,Fail
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_1r2,Fail
-+GStreamer-H.264-V4L2@Sharp_MP_PAFF_2r,Fail
-+GStreamer-H.264-V4L2@cabac_mot_fld0_full,Fail
-+GStreamer-H.264-V4L2@cabac_mot_mbaff0_full,Fail
-+GStreamer-H.264-V4L2@cabac_mot_picaff0_full,Fail
-+GStreamer-H.264-V4L2@cama1_vtc_c,Fail
-+GStreamer-H.264-V4L2@cama2_vtc_b,Fail
-+GStreamer-H.264-V4L2@cama3_vtc_b,Fail
-+GStreamer-H.264-V4L2@cavlc_mot_fld0_full_B,Fail
-+GStreamer-H.264-V4L2@cavlc_mot_mbaff0_full_B,Fail
-+GStreamer-H.264-V4L2@cavlc_mot_picaff0_full_B,Fail
-+GStreamer-H.264-V4L2@sp2_bt_b,Crash
-+GStreamer-H.265-V4L2@IPRED_B_Nokia_3,Timeout
-+GStreamer-H.265-V4L2@PICSIZE_A_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_B_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_C_Bossen_1,Crash
-+GStreamer-H.265-V4L2@PICSIZE_D_Bossen_1,Crash
-+GStreamer-H.265-V4L2@TSUNEQBD_A_MAIN10_Technicolor_2,Fail
-+GStreamer-H.265-V4L2@VPSSPSPPS_A_MainConcept_1,Crash
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN10_2,Crash
-+GStreamer-H.265-V4L2@WPP_D_ericsson_MAIN_2,Crash
-+GStreamer-H.265-V4L2@ipcm_A_NEC_3,Timeout
-+GStreamer-H.265-V4L2@ipcm_B_NEC_3,Timeout
-+GStreamer-H.265-V4L2@ipcm_C_NEC_3,Timeout
-+GStreamer-H.265-V4L2@ipcm_D_NEC_3,Timeout
-+GStreamer-H.265-V4L2@ipcm_E_NEC_2,Timeout
-+GStreamer-MPEG2_VIDEO-V4L2@MEI,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@MEI.stream16,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@TI_c1_2,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@Tek-5-long_conf4,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@Tek-5.2_conf4,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@att,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@bits_conf_lep_11,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@ccm1,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@conf2,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@gi6_bit_stream,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@gi7_bit_stream,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@gi_9_bit_stream,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@gi_stream,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@hhi_burst_long,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@hhi_burst_short,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@ibm-bw,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@mcp10ccett,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@mei_2stream,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@mei_2stream.60f,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@nokia6_dual,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@nokia6_dual_60,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@nokia7_dual,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@ntr_skipped_v3,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@sony-ct1,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@sony-ct2,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@sony-ct3,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@sony-ct4,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-10,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-14,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-14.short,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-15,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-16,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-17,Timeout
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-18,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-19,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-6,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-7,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-8,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@tcela-9,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@teracom_vlc4,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@test,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@toshiba_DPall-0,Crash
-+GStreamer-MPEG2_VIDEO-V4L2@video,Crash
-+GStreamer-VP8-V4L2@vp80-01-intra-1417,Timeout
-+GStreamer-VP8-V4L2@vp80-03-segmentation-01,Timeout
-+GStreamer-VP8-V4L2@vp80-03-segmentation-03,Timeout
-+GStreamer-VP8-V4L2@vp80-03-segmentation-04,Timeout
-+GStreamer-VP8-V4L2@vp80-03-segmentation-1436,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-08x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-10x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-16x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-18x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-32x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-34x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-64x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x08.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x10.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x18.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x32.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x34.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x64.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-02-size-66x66.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-05-resize.ivf,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-2-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-10frames-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-2-4-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-1-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8-4-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-16-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-2-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-4-8.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-1.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-16.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-14-resize-fp-tiles-8-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-16-intra-only.webm,Fail
-+GStreamer-VP9-V4L2@vp90-2-18-resize.ivf,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_5_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_7_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1280x720_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_5_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_7_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_1920x1080_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_5_1-2.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_7_1-2.webm,Timeout
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x180_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_5_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_7_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_320x240_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_5_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_7_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x360_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_5_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_5_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_7_1-2.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-21-resize_inter_640x480_7_3-4.webm,Crash
-+GStreamer-VP9-V4L2@vp90-2-22-svc_1280x720_3.ivf,Crash
-+GStreamer-VP9-V4L2@vp91-2-04-yuv422.webm,Crash
-+GStreamer-VP9-V4L2@vp91-2-04-yuv444.webm,Timeout
-diff --git a/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt b/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt
-new file mode 100644
-index 000000000000..928f546acc80
---- /dev/null
-+++ b/drivers/media/ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt
-@@ -0,0 +1,315 @@
-+# Known-flaky tests on qcom-venus-v5.4-sc7180. One POSIX-extended regex per line,
-+# matched against the full "<decoder>@<vector>" test name. '#' starts a comment.
-+
-+# Results change from run to run in CI; not investigated yet.
-+^FFmpeg-H\.264-v4l2m2m@AUD_MW_E$
-+^FFmpeg-H\.264-v4l2m2m@BA1_Sony_D$
-+^FFmpeg-H\.264-v4l2m2m@BA2_Sony_F$
-+^FFmpeg-H\.264-v4l2m2m@BA3_SVA_C$
-+^FFmpeg-H\.264-v4l2m2m@BAMQ1_JVC_C$
-+^FFmpeg-H\.264-v4l2m2m@BAMQ2_JVC_C$
-+^FFmpeg-H\.264-v4l2m2m@BANM_MW_D$
-+^FFmpeg-H\.264-v4l2m2m@BA_MW_D$
-+^FFmpeg-H\.264-v4l2m2m@CABA1_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CABA1_Sony_D$
-+^FFmpeg-H\.264-v4l2m2m@CABA2_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CABA3_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CABA3_Sony_C$
-+^FFmpeg-H\.264-v4l2m2m@CABA3_TOSHIBA_E$
-+^FFmpeg-H\.264-v4l2m2m@CABACI3_Sony_B$
-+^FFmpeg-H\.264-v4l2m2m@CABAST3_Sony_E$
-+^FFmpeg-H\.264-v4l2m2m@CABASTBR3_Sony_B$
-+^FFmpeg-H\.264-v4l2m2m@CACQP3_Sony_D$
-+^FFmpeg-H\.264-v4l2m2m@CAFI1_SVA_C$
-+^FFmpeg-H\.264-v4l2m2m@CAMA3_Sand_E$
-+^FFmpeg-H\.264-v4l2m2m@CANL1_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CANL1_Sony_E$
-+^FFmpeg-H\.264-v4l2m2m@CANL1_TOSHIBA_G$
-+^FFmpeg-H\.264-v4l2m2m@CANL2_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CANL3_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@CANL3_Sony_C$
-+^FFmpeg-H\.264-v4l2m2m@CAPAMA3_Sand_F$
-+^FFmpeg-H\.264-v4l2m2m@CAPCM1_Sand_E$
-+^FFmpeg-H\.264-v4l2m2m@CAPM3_Sony_D$
-+^FFmpeg-H\.264-v4l2m2m@CAQP1_Sony_B$
-+^FFmpeg-H\.264-v4l2m2m@CAWP5_TOSHIBA_E$
-+^FFmpeg-H\.264-v4l2m2m@CI1_FT_B$
-+^FFmpeg-H\.264-v4l2m2m@CI_MW_D$
-+^FFmpeg-H\.264-v4l2m2m@CVBS3_Sony_C$
-+^FFmpeg-H\.264-v4l2m2m@CVSE2_Sony_B$
-+^FFmpeg-H\.264-v4l2m2m@CVSEFDFT3_Sony_E$
-+^FFmpeg-H\.264-v4l2m2m@CVWP3_TOSHIBA_E$
-+^FFmpeg-H\.264-v4l2m2m@HCBP1_HHI_A$
-+^FFmpeg-H\.264-v4l2m2m@HCBP2_HHI_A$
-+^FFmpeg-H\.264-v4l2m2m@HCMP1_HHI_A$
-+^FFmpeg-H\.264-v4l2m2m@LS_SVA_D$
-+^FFmpeg-H\.264-v4l2m2m@MIDR_MW_D$
-+^FFmpeg-H\.264-v4l2m2m@MPS_MW_A$
-+^FFmpeg-H\.264-v4l2m2m@MR1_BT_A$
-+^FFmpeg-H\.264-v4l2m2m@MR1_MW_A$
-+^FFmpeg-H\.264-v4l2m2m@MR2_MW_A$
-+^FFmpeg-H\.264-v4l2m2m@MR2_TANDBERG_E$
-+^FFmpeg-H\.264-v4l2m2m@MR3_TANDBERG_B$
-+^FFmpeg-H\.264-v4l2m2m@MR4_TANDBERG_C$
-+^FFmpeg-H\.264-v4l2m2m@MR5_TANDBERG_C$
-+^FFmpeg-H\.264-v4l2m2m@MR7_BT_B$
-+^FFmpeg-H\.264-v4l2m2m@MV1_BRCM_D$
-+^FFmpeg-H\.264-v4l2m2m@NL2_Sony_H$
-+^FFmpeg-H\.264-v4l2m2m@NL3_SVA_E$
-+^FFmpeg-H\.264-v4l2m2m@NLMQ1_JVC_C$
-+^FFmpeg-H\.264-v4l2m2m@NRF_MW_E$
-+^FFmpeg-H\.264-v4l2m2m@SL1_SVA_B$
-+^FFmpeg-H\.264-v4l2m2m@SVA_BA2_D$
-+^FFmpeg-H\.264-v4l2m2m@SVA_Base_B$
-+^FFmpeg-H\.264-v4l2m2m@SVA_CL1_E$
-+^FFmpeg-H\.264-v4l2m2m@SVA_FM1_E$
-+^FFmpeg-H\.264-v4l2m2m@SVA_NL1_B$
-+^FFmpeg-H\.264-v4l2m2m@SVA_NL2_E$
-+^FFmpeg-H\.264-v4l2m2m@cabac_mot_frm0_full$
-+^FFmpeg-H\.264-v4l2m2m@cavlc_mot_frm0_full_B$
-+^FFmpeg-H\.264-v4l2m2m@cavlc_mot_mbaff0_full_B$
-+^FFmpeg-H\.265-v4l2m2m@AMP_A_Samsung_7$
-+^FFmpeg-H\.265-v4l2m2m@AMP_B_Samsung_7$
-+^FFmpeg-H\.265-v4l2m2m@AMP_D_Hisilicon_3$
-+^FFmpeg-H\.265-v4l2m2m@AMP_E_Hisilicon_3$
-+^FFmpeg-H\.265-v4l2m2m@AMP_F_Hisilicon_3$
-+^FFmpeg-H\.265-v4l2m2m@AMVP_B_MTK_4$
-+^FFmpeg-H\.265-v4l2m2m@AMVP_C_Samsung_7$
-+^FFmpeg-H\.265-v4l2m2m@BUMPING_A_ericsson_1$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_A_SHARP_4$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_B_SHARP_4$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_C_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_D_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_E_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_F_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_G_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@CAINIT_H_SHARP_3$
-+^FFmpeg-H\.265-v4l2m2m@DBLK_A_SONY_3$
-+^FFmpeg-H\.265-v4l2m2m@DBLK_B_SONY_3$
-+^FFmpeg-H\.265-v4l2m2m@DBLK_C_SONY_3$
-+^FFmpeg-H\.265-v4l2m2m@DELTAQP_B_SONY_3$
-+^FFmpeg-H\.265-v4l2m2m@DELTAQP_C_SONY_3$
-+^FFmpeg-H\.265-v4l2m2m@DSLICE_B_HHI_5$
-+^FFmpeg-H\.265-v4l2m2m@DSLICE_C_HHI_5$
-+^FFmpeg-H\.265-v4l2m2m@ENTP_A_QUALCOMM_1$
-+^FFmpeg-H\.265-v4l2m2m@ENTP_B_Qualcomm_1$
-+^FFmpeg-H\.265-v4l2m2m@FILLER_A_Sony_1$
-+^FFmpeg-H\.265-v4l2m2m@HRD_A_Fujitsu_3$
-+^FFmpeg-H\.265-v4l2m2m@INITQP_A_Sony_1$
-+^FFmpeg-H\.265-v4l2m2m@IPRED_A_docomo_2$
-+^FFmpeg-H\.265-v4l2m2m@LS_A_Orange_2$
-+^FFmpeg-H\.265-v4l2m2m@LS_B_Orange_4$
-+^FFmpeg-H\.265-v4l2m2m@LTRPSPS_A_Qualcomm_1$
-+^FFmpeg-H\.265-v4l2m2m@MERGE_F_MTK_4$
-+^FFmpeg-H\.265-v4l2m2m@MVDL1ZERO_A_docomo_4$
-+^FFmpeg-H\.265-v4l2m2m@MVEDGE_A_qualcomm_3$
-+^FFmpeg-H\.265-v4l2m2m@NUT_A_ericsson_5$
-+^FFmpeg-H\.265-v4l2m2m@NoOutPrior_A_Qualcomm_1$
-+^FFmpeg-H\.265-v4l2m2m@NoOutPrior_B_Qualcomm_1$
-+^FFmpeg-H\.265-v4l2m2m@OPFLAG_A_Qualcomm_1$
-+^FFmpeg-H\.265-v4l2m2m@PICSIZE_A_Bossen_1$
-+^FFmpeg-H\.265-v4l2m2m@PPS_A_qualcomm_7$
-+^FFmpeg-H\.265-v4l2m2m@PS_B_VIDYO_3$
-+^FFmpeg-H\.265-v4l2m2m@RAP_A_docomo_6$
-+^FFmpeg-H\.265-v4l2m2m@RAP_B_Bossen_2$
-+^FFmpeg-H\.265-v4l2m2m@RPLM_A_qualcomm_4$
-+^FFmpeg-H\.265-v4l2m2m@RPLM_B_qualcomm_4$
-+^FFmpeg-H\.265-v4l2m2m@RPS_A_docomo_5$
-+^FFmpeg-H\.265-v4l2m2m@RPS_B_qualcomm_5$
-+^FFmpeg-H\.265-v4l2m2m@RPS_C_ericsson_5$
-+^FFmpeg-H\.265-v4l2m2m@RPS_D_ericsson_6$
-+^FFmpeg-H\.265-v4l2m2m@RPS_E_qualcomm_5$
-+^FFmpeg-H\.265-v4l2m2m@RPS_F_docomo_2$
-+^FFmpeg-H\.265-v4l2m2m@SAODBLK_A_MainConcept_4$
-+^FFmpeg-H\.265-v4l2m2m@SAODBLK_B_MainConcept_4$
-+^FFmpeg-H\.265-v4l2m2m@SAO_A_MediaTek_4$
-+^FFmpeg-H\.265-v4l2m2m@SAO_B_MediaTek_5$
-+^FFmpeg-H\.265-v4l2m2m@SAO_E_Canon_4$
-+^FFmpeg-H\.265-v4l2m2m@SAO_F_Canon_3$
-+^FFmpeg-H\.265-v4l2m2m@SAO_G_Canon_3$
-+^FFmpeg-H\.265-v4l2m2m@SLIST_A_Sony_5$
-+^FFmpeg-H\.265-v4l2m2m@SLIST_B_Sony_9$
-+^FFmpeg-H\.265-v4l2m2m@SLIST_C_Sony_4$
-+^FFmpeg-H\.265-v4l2m2m@SLIST_D_Sony_9$
-+^FFmpeg-H\.265-v4l2m2m@SLPPLP_A_VIDYO_2$
-+^FFmpeg-H\.265-v4l2m2m@STRUCT_A_Samsung_7$
-+^FFmpeg-H\.265-v4l2m2m@STRUCT_B_Samsung_7$
-+^FFmpeg-H\.265-v4l2m2m@TILES_A_Cisco_2$
-+^FFmpeg-H\.265-v4l2m2m@TMVP_A_MS_3$
-+^FFmpeg-H\.265-v4l2m2m@TSCL_A_VIDYO_5$
-+^FFmpeg-H\.265-v4l2m2m@TSCL_B_VIDYO_4$
-+^FFmpeg-H\.265-v4l2m2m@TSKIP_A_MS_3$
-+^FFmpeg-H\.265-v4l2m2m@TUSIZE_A_Samsung_1$
-+^FFmpeg-H\.265-v4l2m2m@VPSID_A_VIDYO_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_A_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_A_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_B_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_B_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_C_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_C_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_D_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_D_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_E_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_E_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_F_ericsson_MAIN10_2$
-+^FFmpeg-H\.265-v4l2m2m@WPP_F_ericsson_MAIN_2$
-+^FFmpeg-H\.265-v4l2m2m@WP_A_Toshiba_3$
-+^FFmpeg-H\.265-v4l2m2m@WP_B_Toshiba_3$
-+^FFmpeg-MPEG2_VIDEO-v4l2m2m@att$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-002$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-004$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-005$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-006$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-007$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-009$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-010$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-011$
-+^FFmpeg-VP8-v4l2m2m@vp80-00-comprehensive-014$
-+^FFmpeg-VP8-v4l2m2m@vp80-01-intra-1400$
-+^FFmpeg-VP8-v4l2m2m@vp80-01-intra-1411$
-+^FFmpeg-VP8-v4l2m2m@vp80-02-inter-1402$
-+^FFmpeg-VP8-v4l2m2m@vp80-02-inter-1418$
-+^FFmpeg-VP8-v4l2m2m@vp80-02-inter-1424$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1403$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1410$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1413$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1414$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1425$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1426$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1427$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1432$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1435$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1437$
-+^FFmpeg-VP8-v4l2m2m@vp80-03-segmentation-1442$
-+^FFmpeg-VP8-v4l2m2m@vp80-04-partitions-1404$
-+^FFmpeg-VP8-v4l2m2m@vp80-04-partitions-1405$
-+^FFmpeg-VP8-v4l2m2m@vp80-04-partitions-1406$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1428$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1429$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1430$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1434$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1440$
-+^FFmpeg-VP8-v4l2m2m@vp80-05-sharpness-1443$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-3\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-6\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-01-sharpness-7\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-130x132\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-132x130\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-132x132\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-178x180\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-180x178\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-02-size-180x180\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-196x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-198x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-200x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-202x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-208x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-210x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-224x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x196\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x198\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x200\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x202\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x208\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x210\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x224\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-03-size-226x226\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-05-resize\.ivf$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-06-bilinear\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-08-tile-4x1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-08-tile-4x4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-08-tile_1x8_frame_parallel\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-12-droppable_1\.ivf$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-12-droppable_2\.ivf$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2-4-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-1-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-2-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-10frames-fp-tiles-8-4-2-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-16\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2-4-8-16\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-1-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8-4-2-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-16-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-2-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-16\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-4-8\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-16\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-14-resize-fp-tiles-8-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-19-skip-01\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-19-skip\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_5_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1280x720_7_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_1920x1080_5_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x180_7_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_320x240_7_3-4\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x360_7_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_5_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-21-resize_inter_640x480_7_1-2\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_1\.webm$
-+^FFmpeg-VP9-v4l2m2m@vp90-2-22-svc_1280x720_3\.ivf$
-+^GStreamer-VP8-V4L2@vp80-01-intra-1416$
-+^GStreamer-VP8-V4L2@vp80-03-segmentation-02$
-+^GStreamer-VP9-V4L2@vp90-2-15-segkey\.webm$
-
--- 
-2.47.3
-
+Konrad
 
 _______________________________________________
 Linux-rockchip mailing list
