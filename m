@@ -2,135 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2B2606A32D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 19:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61AE606A32D
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 22:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B41/nsab;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Cmqp37Cl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kNI033/1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zpHMFjqz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mO2eLA57
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1ggEXKatPqOwOeGi0zoE4sjmZ/fe9ucMB9KTJ2c2D6E=; b=B41/nsabfU4oC7cuoLj0dmbuO7
-	vauhE1/UM7UmSwZZzw2dbjT/7H41DHt/1boKqiLOGJs/7m0qHejZ7CnofipvqSuvJy4jrGZPZ72TW
-	FSDFu+l5gvSRsr6RPQAyOYBv4KuLBMJfxEP/A8ZljRClko4ADroy64Tv5zLuRgNWlHBeC+ReYJZoy
-	ZQ22x2ZBU9P4dKveh85y/joNX4NWkCJ96DUXCFp9K7LQJmjpMTOjHUrurgxv//lEP2Zbad2/Jr24X
-	zJvRb0C/NvZHmOozDOJri//R/w8E84MInaHDrlbSszQGtmPGPiEgAmo/5dA4ryYDd5Bc7p86sXSdp
-	uCx5O3UA==;
+	bh=LXgMyikYnroo0GA1lrjvBcNTqftOzNF54pQb2/Y3z7w=; b=zpHMFjqzIdGPcJ78PKL4C1wDz5
+	JeuJCoIgkns8YLOte4LiK6tVRah4lYUqpUYw2t/SHV1KRZ3uS6S7kGYME9bBbCH8P55Bg6hax3b+H
+	hh6RHz3/rRbIsZNWoEDQJ1HHTtkJt/93ZvLHJmAgwNXDoPt0TR7BrJWJA+9kyq7IK9zdz3xo7JMp1
+	N6p4v3mI/kTv7tydHtuz3O0+zczg+yuxs64TkwmMqHzucK3CS0Rz65AmgCZ4z+c3ASjJiyXOvxqFo
+	RVg0oDYznvn2VuCyCPx4nxSeKSU6I5UpNoUb5bHmraH54y0dJicpL9l5qPge9E3tZsSG6yrFK4EGt
+	tnLQZ36A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedI3-00000003UG9-0gxF;
-	Fri, 18 Dec 2026 19:06:51 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xegq9-00000003kqb-2vCN;
+	Fri, 18 Dec 2026 22:54:17 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedGp-00000003TID-2tX7
-	for linux-rockchip@bombadil.infradead.org;
-	Fri, 18 Dec 2026 19:05:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=koSoUMK1wiKWsGuIwe2zpP6419G06gE6pRHdrok9UkQ=; b=Cmqp37Clg8IJgg3mR57/hSPdUq
-	xhrTUiJv3X09Rpnxa7aIeETKLv3HrjYRwN0vsSYe1Z9i7gI8ou+7G74Xkcy8Xot52ehxDJzIWNEMv
-	SyqowHQw/UYopuhL4xP7vtnLSqRnru2WrVG7xdPba5UVvRdhI2897lRGp5xtoTyQMcek1ImE4lD5h
-	qhOKrJ03I6YY3FZLY+hnMaHvlZNCl9Qas4WiiwHWCsKyjhR43dTfXTHduT6g4Ua6OdXNj1ZSVu4pP
-	oI2RcOSgJ/g/1+DvBSgyLpoafdZoS5ZHtrOZ4VOyGVQdOfh6fk9b+4OTsuaTSTaNT7EvoRNKn9Ox/
-	7ylqdVZg==;
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedGm-00000009Fux-2EJx
+	id 1xegq5-00000003kpT-2WUN
 	for linux-rockchip@lists.infradead.org;
-	Fri, 18 Dec 2026 19:05:34 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so16341575e9.2
-        for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 11:05:31 -0800 (PST)
+	Fri, 18 Dec 2026 22:54:15 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bd81927addso19780315e9.2
+        for <linux-rockchip@lists.infradead.org>; Fri, 18 Dec 2026 14:54:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797620730; x=1798225530; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=koSoUMK1wiKWsGuIwe2zpP6419G06gE6pRHdrok9UkQ=;
-        b=kNI033/1Rd0C6qqz+FWA8pFoqzSCbOEeWmr7kZwgTlRl7fHHIEhsI7cVCbp/U62Eag
-         6QrCZePiDS1dXxUaYYNe+JNFyN+iPv4o7LNHMwzl9QGmx++E+aSkuxfi76sMxl2Z3i73
-         2ZOL6qs77jcA4jWEoSFB94XzMRxPJu3b5k5U/kFNzStajiwdFaBVz7Gli5r7PJGW/uxM
-         znKK9poL7otuUrAcf9G+l1q5aR6IRTgyYejUy8OmPR628iSA6ZPjkd9HEX6A95gujE1G
-         5+bGzqFtH+LwDg0u8WIimaVy4fWR9Fzg8xdDfqzjrIbq5efkf/vr17x3SxGpBnvlz4Cc
-         VtDQ==
+        d=gmail.com; s=20260707; t=1797634451; x=1798239251; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VKlkcZPVlX3Xk155OckgBRPZOzL8nlAy7Rs4DF/RGhw=;
+        b=mO2eLA57+uSZSGwJO7eecFUh2geJLf6ECCrmkrqb0QG8qXLWrXnHpS6DXVRLkrzy9F
+         L/5Vz9OVwGQFrEZfrPNh4+irxtnS96O7+bvODnsGTbYbexubyei9ZPs32urtD5vh5sqd
+         kJlxj8bYG/ygYiinUsDZ+Pm60DGU9rLNh83qQidpLvJP/NMWBMqQeJiuVaYQ3paj6Jfw
+         Lvv+hOEJG5V4LUEfVC2oSaa2kMO5gXEdIM8DnEausTA2+ikvXZ0HAXhnoZY2SXA+n6yj
+         D6j0M5Sdd7Uoue25h6WbJES8nzBGjllFCeEpNiXWTLQ8bNpbHHiqMv4uWr7TZAzS6RXC
+         XjAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620730; x=1798225530;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=koSoUMK1wiKWsGuIwe2zpP6419G06gE6pRHdrok9UkQ=;
-        b=UTQeEQ1lEghQg5F+ixf6tSF06gQ3ymqyaWnDwCPQxRiCgSyuDprbwJqNY66DIfMkPK
-         PT0p9P+w2SbmfPpP9F8aXA1jEyNBrIjWTK5MXrtZE/ek7jsuiR909qKAy9rCWEk0V5Ad
-         ZAn7nK+8d02D3q2L0qNtd2gu6dc+T1a1z4PdXO6OCWo8Gc5sFsrKra6Yavu+UJZcD+Jo
-         D0zN4loONVvDrhym5pRx4TodqNdNuUCqs69V0xaFq+4VvUGEfq/HcJNFrCroKhF7OuVn
-         tFv635AwEA6lJhm6iUqEyoWTlf5QkFcbwGU42ZiG/H8Fjwr9nYrGNXw8DRkYghF1ocPZ
-         iFsg==
-X-Forwarded-Encrypted: i=1; AL+hErGAtRq2cyBv6zZqdzTO49IgUjO2YWbdSGcVdvkdVcv8o7LgMez8mKe2ww8C3VOxQS7PkWqYQIQfQZzLqZktUg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFz4rKf4WBGoVKmAgZxP2WXmrO7bCgw3BFlg84dfyDFwV2ixjld
-	v0enXmybMTSqTVw+N84GeLWT9wnHSpYrwn7FRYuVhdPVMBEiGCSnU+gKYWVASnyQ+fc=
-X-Gm-Gg: AZFdTZd9u0Ev46VLoPVarDX9vTQDU6JHxYZQXOnBgIMqIT+96PIRi4q8++QfWD1j0+6
-	DGqAqUzhY68vLTjGLTZkvVfyC20pJLJlOl5g7MOqlJPNdXs+q0tu3GJi4iwSzOvlOZTwuQxHgoB
-	W04kwL/bhWq+iJeV7Z6CfKjOLLRbBHdGr2xtPHkCR1+aFmUdpXK6UPxQhpnUcOkqpy9L7CpysOk
-	den8Lg2rSreRlqbwxHZ+w4Czo23s8CZe6uYxfZgglHHjE57MbFF+1Vg4ky/6Vx2xho23eJdR7Cy
-	5jR97WROe5joe+Q6VK8jtuLgnlv41Pc8VdT8+5wv4pWsuBFTtkOQ/VcbzFiCdx8zRkDt4m275KQ
-	QMY2jLevFYBiRw4GQ8AJQ6yZVAPm65aFTghnuFswW48kFUfNbQ5rsSUp8MR5htFwICNXxJgv5H8
-	kPPKe9GX4stmETTk3VmimMmTZOTyJBmjaQGCKHt7ULAN/2saRAMsESBJWqkAV3/xioHcKDbOkau
-	O/jrJVrIih9JDKqNxzZhrSo3sKQAPYz5KnWRsCFxbzBD2GDpk6zKblfMHCD04Np43z9o7aIM/UF
-	pQgcUUWI21vfMcq/l86bkEFTc1WYulwUjbfjmZ3ceX6C2vUIC899iODa9ZntU0sW9p7JeuXQL0g
-	1JRMsGuTEnyuEhGw=
-X-Received: by 2002:a05:600c:8b27:b0:4bd:a3dd:189c with SMTP id 5b1f17b1804b1-4bda3dd1b21mr69419685e9.7.1797620729965;
-        Fri, 18 Dec 2026 11:05:29 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ae2b32sm63535735e9.4.2026.12.18.11.05.29
+        d=1e100.net; s=20260707; t=1797634451; x=1798239251;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VKlkcZPVlX3Xk155OckgBRPZOzL8nlAy7Rs4DF/RGhw=;
+        b=FoNSTmO6HM+/ROAE6Sx4xicXDA2lXPZ029p5p5UOSwyMX6K4DXVj68Hn/4V4fTPaT8
+         NrQVCXo0hUFZQQmUzHG0gDyDQy58peMMtBHRn9L32FK1pb/GfIv4j4lQO4GBipwod803
+         jVPGAvfAm2SdMcUegvw7CuD1ivD++u67U3+Os3WdkTzxSwwx1DwaKhDWuJbVqMj2ppbE
+         XmSCwcum1MU7UevpMUiEnLGBn48gOD1yAKpPDaP2mtMglULWwOvCKjLnagp5icfXg2P8
+         Ijsdln2VGQGpQu6wcDoF9puOmTkEnxmOUgMQGb1i4sULi/bRHSc3Gd/tgQBhtj1Sxank
+         XoTQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbdGs73MQsT+3RIVgtqW4psKK4Q2xN+jmEpywLFdSrTjTxtJ94S0KPvXm3awD60PBnVwUi/GTzuLZgx0jjGg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uE+rtWqAN39CSE057BWfllI5BaFDTDmnePNfHmglz9vpAqkW+KY
+	vVoC53UUA2rkOyu9mkxGWx0BbAsF8GuFmWo5MAi4woxXfYfUnVyrhujo
+X-Gm-Gg: AZFdTZdzq9xLkffX8owfltrMePRhCYLExVaQ5kbXJLaZUh0Nc6MIfetCMrAjxPaYOBo
+	Vq69IYBs1p7icUCuN5Xrhv/lqTzssPFxFFBY5KkK6KwhGgG7HZhHgc242ovvvNWXlfeVh1zYBE5
+	ty/1WJDtvtm0fOX2s7Zb8Izxz1eHOF/poZXUo8D0+vFI15D9eBcSH442Ik6wSg8Jxq7+GBLTUqq
+	0k0q3Fk18byssOZ7Q07E+qOS17Os1SxdoubUu6ns/goHx4jx8c251lqK5SuScNdWAsCTSo3GFwF
+	vePZDqRf3wU97ntYwSV/LduYGiFth6XwgTWE512KH63HXeu3KM+bx+PL+BE1UWSnCEeMPABfMv8
+	cgPs8ZPV3HqCkD6Aypk7+sdKHVh1QNGZGEqBTOc6w0ZmC24q374/ruaAqOiHuof1qGg1/qzz3J4
+	+EEnfEJwPkd4tyqVMe2DO3rxFwa47Rl9fHmRqDj8/fYybdS6S0+YYm3zZyD9bpB+j9w9Brv0TJe
+	zhMeKSUzI6QMu8fpizcJi6K6UiTcqmTtgcs+vdLtfoKcjfDGMfSM00NrIIc1fNGdoD111JLuyFs
+	gb3EbyMaRct0n5btw7W1cr0d5HXx2OD9n0p8FB0TN9ipUAQNNV6mRQGQVPARXl2V9voN
+X-Received: by 2002:a05:600c:3e12:b0:4bc:9068:fc5b with SMTP id 5b1f17b1804b1-4bda5f4fe9amr71467095e9.17.1797634450854;
+        Fri, 18 Dec 2026 14:54:10 -0800 (PST)
+Received: from A-WG-LC.cubic.kz (cubic.kz. [92.38.30.210])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm21356291f8f.41.2026.12.18.14.54.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:05:29 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Fri, 18 Dec 2026 20:05:14 +0100
-Subject: [PATCH 8/9] clk: meson: drop CLK_SET_RATE_PARENT from the
- read-only vid_pll_div
+        Fri, 18 Dec 2026 14:54:10 -0800 (PST)
+From: ALEXANDR USTINOV <alexandr.v.ustinov@gmail.com>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: rockchip: rkcif: set dummy buffer UV address for single-plane formats
+Date: Sat, 19 Dec 2026 03:52:37 +0500
+Message-ID: <20261218225356.592164-1-alexandr.v.ustinov@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-clk-ccf-range-fixups-v1-8-3c515a04a7f4@baylibre.com>
-References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>, 
- Mike Turquette <mturquette@linaro.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Stephen Boyd <sboyd@codeaurora.org>, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-doc@vger.kernel.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2015; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=JhB78+Q9XUcJvHvlny1WWVGvocWQW2Pkt8XZWmpEfFk=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmqza8SbNY8+7l1z8azr3/3PolTqe18t222hkmbSmn7O
- u8eg3VlHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhIfCAjQ1vGgRmtjAmy0/9m
- r33csnrWua0CVctXPrNheVaqOm/9Mh5GhsMqJyY+z3r/T8Pn8oZbV85pOnz77fLoafumr3rFqzf
- szGcAAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_190532_568377_46379D50 
-X-CRM114-Status: GOOD (  11.22  )
+X-CRM114-CacheID: sfid-20261218_145413_661089_45D60360 
+X-CRM114-Status: GOOD (  13.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,74 +103,78 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GXBB, GXL, G12A and S4, vid_pll_div uses the read-only ops and has
-CLK_SET_RATE_PARENT. These ops have recalc_rate() and no
-determine_rate(). The framework handles such a clock as a pass-through
-clock and sends rate requests to hdmi_pll without change, but this clock
-divides the rate of its parent.
+rkcif_stream_init_buffers() derives the addresses of the additional
+planes of the dummy buffer by looping over pix->num_planes. For
+single-plane formats (NV12, NV16, NV21, NV61: num_planes == 1, but
+cplanes == 2) the loop body never runs, so
+dummy.buffer.buff_addr[RKCIF_PLANE_UV] is not written.
+rkcif_stream_prepare_buffer() handles this case for regular buffers by
+deriving the extra planes from fmt->cplanes; the dummy buffer does not.
 
-Remove the flag. A rate request no longer goes to hdmi_pll through this
-divider.
+struct rkcif_stream lives as long as the device, so the stale value is
+whatever an earlier session left there. After a session with a
+multi-planar format (e.g. NV12M) it is the UV address of that session's
+dummy buffer, which was freed in rkcif_stream_return_all_buffers().
+When a later single-plane session runs out of buffers and queues the
+dummy buffer, the hardware writes the chroma plane of the frame into
+that freed memory. Before any multi-planar session the value is 0 and
+chroma goes to DMA address 0.
 
-When read-write ops are added for this divider, they will need
-determine_rate() to use CLK_SET_RATE_PARENT.
+Seen on RK3188 (DVP, out-of-tree SoC support on top of this driver,
+mainline stream code unchanged): one NV12M session followed by an NV16
+1920x1080 capture with v4l2-ctl overwrote ~1.2 MiB of page cache with
+chroma data (a contiguous physical range inside CMA), resulting in
+segfaults of unrelated binaries and a crash of PID 1. Reproduced three
+times out of three; with this patch the same sequence is clean.
 
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+Compute the plane count like rkcif_stream_prepare_buffer() does and
+clear the dummy addresses before deriving them.
+
+Fixes: 501802e2ad51 ("media: rockchip: rkcif: add abstraction for dma blocks")
+Cc: stable@vger.kernel.org
+Signed-off-by: ALEXANDR USTINOV <alexandr.v.ustinov@gmail.com>
 ---
- drivers/clk/meson/g12a.c           | 2 +-
- drivers/clk/meson/gxbb.c           | 2 +-
- drivers/clk/meson/s4-peripherals.c | 1 -
- 3 files changed, 2 insertions(+), 3 deletions(-)
+ drivers/media/platform/rockchip/rkcif/rkcif-stream.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-index beed610e4a82..9f872f5ce392 100644
---- a/drivers/clk/meson/g12a.c
-+++ b/drivers/clk/meson/g12a.c
-@@ -2760,7 +2760,7 @@ static struct clk_regmap g12a_vid_pll_div = {
- 		.ops = &meson_vid_pll_div_ro_ops,
- 		.parent_hws = (const struct clk_hw *[]) { &g12a_hdmi_pll.hw },
- 		.num_parents = 1,
--		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-+		.flags = CLK_GET_RATE_NOCACHE,
- 	},
- };
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-stream.c
+@@ -105,6 +105,17 @@
+ static int rkcif_stream_init_buffers(struct rkcif_stream *stream)
+ {
+ 	struct v4l2_pix_format_mplane *pix = &stream->pix;
++	const struct rkcif_output_fmt *fmt;
++	unsigned int planes;
++
++	/*
++	 * Single-plane formats still use separate Y and UV planes in hardware:
++	 * derive the UV address as rkcif_stream_prepare_buffer() does.
++	 */
++	fmt = rkcif_stream_find_output_fmt(stream, true, pix->pixelformat);
++	planes = pix->num_planes == 1 ? fmt->cplanes : pix->num_planes;
++	memset(stream->dummy.buffer.buff_addr, 0,
++	       sizeof(stream->dummy.buffer.buff_addr));
  
-diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-index 2d5128c0bf9e..fb172afdb122 100644
---- a/drivers/clk/meson/gxbb.c
-+++ b/drivers/clk/meson/gxbb.c
-@@ -1902,7 +1902,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
- 			.index = -1,
- 		},
- 		.num_parents = 1,
--		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-+		.flags = CLK_GET_RATE_NOCACHE,
- 	},
- };
+ 	stream->dummy.size = pix->num_planes * pix->plane_fmt[0].sizeimage;
+ 	stream->dummy.vaddr =
+@@ -114,7 +125,7 @@
+ 	if (!stream->dummy.vaddr)
+ 		return -ENOMEM;
  
-diff --git a/drivers/clk/meson/s4-peripherals.c b/drivers/clk/meson/s4-peripherals.c
-index 0d275628e78f..be0a5b368938 100644
---- a/drivers/clk/meson/s4-peripherals.c
-+++ b/drivers/clk/meson/s4-peripherals.c
-@@ -659,7 +659,6 @@ static struct clk_regmap s4_vid_pll_div = {
- 			{ .fw_name = "hdmi_pll", }
- 		},
- 		.num_parents = 1,
--		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-
--- 
-2.53.0
-
+-	for (unsigned int i = 1; i < pix->num_planes; i++)
++	for (unsigned int i = 1; i < planes; i++)
+ 		stream->dummy.buffer.buff_addr[i] =
+ 			stream->dummy.buffer.buff_addr[i - 1] +
+ 			pix->plane_fmt[i - 1].bytesperline * pix->height;
 
 _______________________________________________
 Linux-rockchip mailing list
