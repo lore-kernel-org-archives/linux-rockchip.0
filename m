@@ -2,65 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB810606A32D
-	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 11:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706C606A33F
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 12:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wi1xeR8J;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ad6EcWfK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=c0br7jAV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xkq2NcPt54WZUaHDMDj8PmitROTbSL7TAJpYWohM9qM=; b=Wi1xeR8JFyuBsftf87va3jmcV9
-	/rRHzZ8l70njKZWbRfUUxdaqXpJS7AIa2oM6LyyDmTx783f9Y82sZOS72071UEOKp0v0z+votfqHD
-	IxpMVwZrKWf8TzGw2qSjicJsV22bvP1JFHD3hroSwEJmL4Ex+q5ujyFsgH6GQBmdvJTOVPXWoSPfW
-	Dc0v5ZV2qmaeha4mk2m3hVw6W9RFpWEPOQsP2UfC+almeFUQN8GaF1+maMPbzFrbkc0lDzVt++CI6
-	EK3Tjs+ZDREhigBQFF/O6dFNC5ONV2HKOscMgaPScZ2NVdtbuG+DUyS2s6ZERD5SscwJgzHHhTz8r
-	Y7+ObNVg==;
+	bh=UilTdgHX+SIKzDT6VSfYO3wk7iCEIIq9EYdgGMstkLk=; b=ad6EcWfK8gRPnZSU6SpI/NUeyM
+	V8rfWXaSBCKqBaYSYHdIeODqc9ZJe0LNMC5b0VxeXqAG5uFp+WmxAHhv6DUI9U32pMK431SCOpBIH
+	i4RgfMzxGGh+MUU0Gx0JTdN/DfSjTgrudD+qJXMkewxfJxg2aeAcFHhsgtX94V9UcMvgURGopLZrm
+	8C17jdHq3rNh6ZuJMomZoa74nTB4RmsYyUpADbp1aIF4IXSTl/tI9gfz9baLraqgmmDcv7Q5xMCZ9
+	PFYetDQZElTAWgtSKf3o6VmgoTpUMXG3YPcd3ddnUumF54d/Oj6zb5IUcocnVYMGf6L0viqfLgvsc
+	S9cbPpAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW8q-00000002AI4-33A6;
-	Fri, 18 Dec 2026 11:28:52 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW8k-00000002AFp-1q12;
-	Fri, 18 Dec 2026 11:28:50 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1000143D;
-	Fri, 18 Dec 2026 03:28:40 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43A1C3F632;
-	Fri, 18 Dec 2026 03:28:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797593323; bh=RocN15QCzx66f9wPpZJJEXoR7/r1a3J2QWH96Lngclc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N81mHxbQdQJ4bmnKYRZ0/9zX0PPaU8STw47FcYDcFNRUA5iyAPZyn2mNpMol6Z27y
-	 7YuLKYzGktLcCCrraiGP8GYzBxjgkytlWOlysK+puo26GAMn/wXaBGp97QxxBZoGUX
-	 oWLUVi/QZE6+gUvz8E8FI9NZANAXuC6CDkX0A0pM=
-Date: Fri, 18 Dec 2026 11:28:35 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Lucas Tanure <tanure@linux.com>,
-	arm-scmi@vger.kernel.org, linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and
- RK3568 since next-20261126
-Message-ID: <ayUY49nfszyvFZlX@pluto>
-References: <20261213173925.1577264-1-sashal@kernel.org>
+	id 1xeXE5-00000002Qts-3pFL;
+	Fri, 18 Dec 2026 12:38:21 +0000
+Received: from smtpcmd12131.aruba.it ([62.149.156.131])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeXDw-00000002Qsa-3Kz5
+	for linux-rockchip@lists.infradead.org;
+	Fri, 18 Dec 2026 12:38:20 +0000
+Received: from localhost.localdomain ([87.6.138.161])
+	by Aruba SMTP with ESMTPSA
+	id eXDrxiFkMV5J9eXDsxBBLI; Fri, 18 Dec 2026 13:38:08 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1797597489; bh=9MRTB6A0sAoIpOw1FkqyXREzhghKFOuZtFVfHHtVzcI=;
+	h=From:To:Subject:Date:MIME-Version;
+	b=c0br7jAVe8oB2YGmyGL/d+h2fFjoSSZAr/M2ntHfTF2UO7zCxzTCpNeLG78gZgAjk
+	 0TkNn7VyLuJYaYRy2lZoHo1oQVwe/YnTHKKQ3mfbZ+SxYT9mN8j39Osh602bfh/ehv
+	 jBrYh+naMkCACTcyz2txer8UZJopQ5ZNVshr4Ez9qNilc5W+hvfCs91dKnSN05sIUq
+	 /8GJbNjLiN/BvRz+yoBSWL4Igv9BSdRL0xXbEkHuyy9DMxDQsEfeipgzvyW/MA/mkW
+	 Ks+Y2T/9eHChzEoKAnZh6+3/XhBiIqnjVfq9EmFX9LroJnWCt4TrcQd66PH58YwiRa
+	 bhPHxu4X+Iujw==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Rob Herring <robh@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Heiko Stuebner <heiko@sntech.de>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/panfrost: keep the GPU at its lowest OPP while runtime suspended on PX30
+Date: Fri, 18 Dec 2026 13:38:07 +0100
+Message-ID: <20261218123807.1359684-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261213173925.1577264-1-sashal@kernel.org>
+X-CMAE-Envelope: MS4xfAlIYFaSR9d2viwjhkk/++t8jjO6wHilGGfk8ylKxk4d8fSp/htQ7/KcKCivdQD//MCrCpDgdcmJ1rvsete7vOD6keXiHdfEdCFtc7NBMi0ds7KYGSWg
+ 0Q6o1AeDNKfjVKag/mtujWtBiJQHUz+YkHzg0lDlcFArCgBMjyUFjtXJ+S/CK9a8AUX6P9a7SMyAeAPa28PISdMJB4rqkqydfPMXBmf4Z9RIJ1bFJwSRJneQ
+ RH0f0JtL0O1yhXeiaZYn6yGzxSj0V/ZVcdYiS4ANYboyEYn3dLG/d61qIXiLt/kqnHPk6dMubnijKUep/jxx6a57KDpKLTU5X8d5TmmhT+nCK/XD0k1NE2zr
+ DRMH0Rx1QzCn0KUyz9wSxJ5NNWNpe9iMwoG/mqhAfFQ/uXJ9ecD6TV9P+C0lwGhvsRcQwpDydpJLcmTIUFk4lKoNOTulGLF4jq6BH9jAFKLMFsj+RQVJQ8/u
+ FmwerayTn+Oqobyllm6G0+6yWIPKlyqDis5PZ8rJkNUS94EhDhQwiY9sJ5VO9It1zkqRvFmriwjtoy3tMynbgt/H1QW/YbHMUN/bgalVbm7cgWn3ICqBEhqX
+ c006t5WXF11uD/N+lwVsxEy586kKXnSy99FktceXkxKQ6VRxCegUTBSg1Vw5N9p1aqpQPCllH7mVF+Gc29k3PIbEC1W6b+TdTUiKXaurSWwxpaUJ3d6eSI79
+ 8TGTW7DssSo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_032846_568518_2ECCB831 
-X-CRM114-Status: GOOD (  21.78  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_043818_070684_B6AE925A 
+X-CRM114-Status: GOOD (  27.21  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,94 +85,294 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 12:39:25PM -0500, Sasha Levin wrote:
-> Hi Cristian, Sudeep,
+The power domain of the GPU is switched off and on by the generic power
+domain core around the runtime PM callbacks of panfrost, with the GPU
+clock at its last rate. On the Rockchip PX30, when devfreq keeps the
+clock at the highest operating point (480 MHz, as with the userspace or
+performance governors), powering the domain up fails:
 
-Hi Sasha,
+  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
 
-just spotted this mail of yours now somehow...
+and the next GPU register access ends with an SError and a kernel panic.
+At 200 MHz the domain powers up fine.
 
-> 
-> Since next-20261126 cpufreq does not register on two of the Rockchip
-> boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
-> 
->   cpufreq: cpufreq_policy_online: ->get() failed
->   [once per CPU]
->   cpufreq-dt cpufreq-dt: failed register driver: -19
-> 
-> On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
-> it was 594000000. next-20261125 and mainline are fine on both boards,
-> and so is rk3588-rock-5b, which runs BL31 v2.15.0.
-> 
-> This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
-> reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
-> has no clock_enable_latency:
-> 
->   #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
-> 
->   struct scmi_clock_attributes_p2a {
->   	int32_t status;
->   	uint32_t attributes;
->   	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
->   };
-> 
-> v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
-> scmi: Add centralized detection of truncated replies") a 20 byte reply
-> to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
-> clock, clk-scmi registers none of them and the consumers get a NULL clk.
-> 37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
-> missing latency") only matches "AMLOGIC", and the vendor here is:
-> 
->   arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+So add a GPU_PM_RT_LOW_OPP power management feature, enabled for the
+PX30: put the GPU at its lowest operating point through the OPP core in
+runtime suspend, only record the rate devfreq asks for while the GPU is
+suspended, and set it at runtime resume, once the power domain is on and
+the clocks are enabled.
 
-Yes that was the fear a bunch of vendors using a buggy and unversioned
-FW (0x0) notr only AMLOGIC...
+Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
+GPU clock pinned at 480 MHz with the userspace governor: without this
+patch the board panics at the first runtime resume, with it glmark2
+runs repeatedly.
 
-> 
-> I don't have the boards, so I have not seen the "Truncated reply" line
-> itself, and I can't tell what the rk3568 firmware is built from. This is
-> from the KernelCI logs and the TF-A source.
-> 
-> Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
-> the first module probes.
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+V1->V2, addressing the review by sashiko-bot and the kernel test robot
+reports on V1:
+https://lore.kernel.org/all/20261217215543.3502753-1-giulio.benetti@benettiengineering.com/
 
-I may have some rockchip to try, I'll give it a try next days...
+* only for the PX30, through a new GPU_PM_RT_LOW_OPP pm_features flag
+  with its own compatible data, so other SoCs are not affected
+* use the OPP core (dev_pm_opp_set_opp()/dev_pm_opp_set_rate()) instead
+  of clk_set_rate(), so the OPP state and the regulator stay consistent
+  and the voltage is lowered too
+* don't read dev->power.runtime_status, that broke CONFIG_PM=n builds
+  (reported by the kernel test robot on s390 with clang and on alpha
+  with gcc) and was racy: track the runtime suspended state under a new
+  mutex, also taken by panfrost_devfreq_target(), that only records the
+  rate while suspended
+* propagate errors from runtime suspend and resume
+* set the rate at runtime resume after the GPU_PM_RT reset and clock
+  enable, and undo them if that fails
+* tested again on the PX30 EVB as described above
+---
+ drivers/gpu/drm/panfrost/panfrost_devfreq.c | 67 ++++++++++++++++++++-
+ drivers/gpu/drm/panfrost/panfrost_devfreq.h | 11 ++++
+ drivers/gpu/drm/panfrost/panfrost_device.c  | 19 ++++++
+ drivers/gpu/drm/panfrost/panfrost_device.h  |  6 +-
+ drivers/gpu/drm/panfrost/panfrost_drv.c     |  8 +++
+ 5 files changed, 107 insertions(+), 4 deletions(-)
 
-> 
-> As this is the upstream scmi-msg code, other firmware built on TF-A
-> v2.13 or older should reply the same way, whatever vendor string it has.
-> 
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+index 0fe81d259274..9b88b2243be2 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
+@@ -32,17 +32,22 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
+ 				   u32 flags)
+ {
+ 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
+ 	struct dev_pm_opp *opp;
+-	int err;
++	int err = 0;
+ 
+ 	opp = devfreq_recommended_opp(dev, freq, flags);
+ 	if (IS_ERR(opp))
+ 		return PTR_ERR(opp);
+ 	dev_pm_opp_put(opp);
+ 
+-	err = dev_pm_opp_set_rate(dev, *freq);
++	mutex_lock(&pfdevfreq->rt_lock);
++	/* At the lowest OPP while runtime suspended: set at runtime resume */
++	if (!pfdevfreq->rt_low_opp)
++		err = dev_pm_opp_set_rate(dev, *freq);
+ 	if (!err)
+-		pfdev->pfdevfreq.current_frequency = *freq;
++		pfdevfreq->current_frequency = *freq;
++	mutex_unlock(&pfdevfreq->rt_lock);
+ 
+ 	return err;
+ }
+@@ -127,6 +132,10 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
+ 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
+ 	unsigned long freq = ULONG_MAX;
+ 
++	ret = devm_mutex_init(dev, &pfdevfreq->rt_lock);
++	if (ret)
++		return ret;
++
+ 	if (pfdev->comp->num_supplies > 1) {
+ 		/*
+ 		 * GPUs with more than 1 supply require platform-specific handling:
+@@ -255,6 +264,58 @@ void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
+ 	devfreq_suspend_device(pfdevfreq->devfreq);
+ }
+ 
++/*
++ * The power domain of the GPU is switched off and on around the runtime PM
++ * callbacks, with the GPU clock at its current rate, and some SoCs fail to
++ * power the domain up when that rate is high: the Rockchip PX30 reports
++ * "failed to get ack on domain 'gpu'" and the next GPU register access ends
++ * with an SError. On them, put the GPU at its lowest operating point while it
++ * is runtime suspended.
++ */
++int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	struct device *dev = pfdev->base.dev;
++	unsigned long freq = 0;
++	struct dev_pm_opp *opp;
++	int ret;
++
++	if (!pfdevfreq->devfreq ||
++	    !(pfdev->comp->pm_features & BIT(GPU_PM_RT_LOW_OPP)))
++		return 0;
++
++	opp = dev_pm_opp_find_freq_ceil(dev, &freq);
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	mutex_lock(&pfdevfreq->rt_lock);
++	ret = dev_pm_opp_set_opp(dev, opp);
++	if (!ret)
++		pfdevfreq->rt_low_opp = true;
++	mutex_unlock(&pfdevfreq->rt_lock);
++
++	dev_pm_opp_put(opp);
++
++	return ret;
++}
++
++int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev)
++{
++	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
++	int ret = 0;
++
++	mutex_lock(&pfdevfreq->rt_lock);
++	if (pfdevfreq->rt_low_opp) {
++		ret = dev_pm_opp_set_rate(pfdev->base.dev,
++					  pfdevfreq->current_frequency);
++		if (!ret)
++			pfdevfreq->rt_low_opp = false;
++	}
++	mutex_unlock(&pfdevfreq->rt_lock);
++
++	return ret;
++}
++
+ void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
+ {
+ 	unsigned long irqflags;
+diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+index 48dbe185f206..a4ccb553657d 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
++++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
+@@ -5,6 +5,7 @@
+ #define __PANFROST_DEVFREQ_H__
+ 
+ #include <linux/devfreq.h>
++#include <linux/mutex.h>
+ #include <linux/spinlock.h>
+ #include <linux/ktime.h>
+ 
+@@ -22,6 +23,14 @@ struct panfrost_devfreq {
+ 	unsigned long current_frequency;
+ 	unsigned long fast_rate;
+ 
++	/*
++	 * Protect current_frequency and rt_low_opp: while the GPU is runtime
++	 * suspended at its lowest operating point (rt_low_opp), the rate
++	 * requested by devfreq is only recorded, and set at runtime resume.
++	 */
++	struct mutex rt_lock;
++	bool rt_low_opp;
++
+ 	ktime_t busy_time;
+ 	ktime_t idle_time;
+ 	ktime_t time_last_update;
+@@ -38,6 +47,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_resume(struct panfrost_device *pfdev);
+ void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
++int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev);
++int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev);
+ 
+ void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
+ void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
+index 40eda3612f84..99906c8a4f49 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -540,6 +540,16 @@ static int panfrost_device_runtime_resume(struct device *dev)
+ 		}
+ 	}
+ 
++	ret = panfrost_devfreq_runtime_resume(pfdev);
++	if (ret) {
++		dev_err(dev, "Failed to restore the GPU operating point: %d\n", ret);
++		if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
++			panfrost_clks_disable(pfdev, true);
++			reset_control_assert(pfdev->rstc);
++		}
++		return ret;
++	}
++
+ 	panfrost_device_reset(pfdev, true);
+ 	panfrost_devfreq_resume(pfdev);
+ 
+@@ -549,11 +559,20 @@ static int panfrost_device_runtime_resume(struct device *dev)
+ static int panfrost_device_runtime_suspend(struct device *dev)
+ {
+ 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
++	int ret;
+ 
+ 	if (!panfrost_jm_is_idle(pfdev))
+ 		return -EBUSY;
+ 
+ 	panfrost_devfreq_suspend(pfdev);
++
++	ret = panfrost_devfreq_runtime_suspend(pfdev);
++	if (ret) {
++		dev_err(dev, "Failed to set the GPU suspend operating point: %d\n", ret);
++		panfrost_devfreq_resume(pfdev);
++		return ret;
++	}
++
+ 	panfrost_jm_suspend_irq(pfdev);
+ 	panfrost_mmu_suspend_irq(pfdev);
+ 	panfrost_gpu_suspend_irq(pfdev);
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.h b/drivers/gpu/drm/panfrost/panfrost_device.h
+index 63452febb1cf..54209804241d 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.h
++++ b/drivers/gpu/drm/panfrost/panfrost_device.h
+@@ -43,11 +43,15 @@ enum panfrost_drv_comp_bits {
+  * @GPU_PM_VREG_OFF: Allow turning off regulators during system suspend
+  * @GPU_PM_RT: Allow disabling clocks and asserting the reset control during
+  *  system runtime suspend
++ * @GPU_PM_RT_LOW_OPP: Keep the GPU at its lowest operating point while it is
++ *  runtime suspended, for SoCs that fail to power the GPU domain up when the
++ *  GPU clock is at a higher one
+  */
+ enum panfrost_gpu_pm {
+ 	GPU_PM_CLK_DIS,
+ 	GPU_PM_VREG_OFF,
+-	GPU_PM_RT
++	GPU_PM_RT,
++	GPU_PM_RT_LOW_OPP
+ };
+ 
+ /**
+diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
+index 91acfa13ef42..3a5dccab5c64 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_drv.c
++++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
+@@ -908,6 +908,13 @@ static const struct panfrost_compatible default_pm_rt_data = {
+ 	.pm_features = BIT(GPU_PM_RT),
+ };
+ 
++static const struct panfrost_compatible rockchip_px30_data = {
++	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
++	.supply_names = default_supplies,
++	.num_pm_domains = 1,
++	.pm_features = BIT(GPU_PM_RT_LOW_OPP),
++};
++
+ static const struct panfrost_compatible amlogic_data = {
+ 	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
+ 	.supply_names = default_supplies,
+@@ -983,6 +990,7 @@ static const struct of_device_id dt_match[] = {
+ 	  .data = &amlogic_data, },
+ 	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
+ 	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
++	{ .compatible = "rockchip,px30-mali", .data = &rockchip_px30_data },
+ 	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
+ 	{ .compatible = "arm,mali-t604", .data = &default_data, },
+ 	{ .compatible = "arm,mali-t624", .data = &default_data, },
 
-The problem in all of this is that the FW is NOT versioned in a way that
-is visible to the SCMI stack, so we can only apply Quirks by Vendor string...
-...or just use a catch all NULL vendor string for anybody, that would mean,
-though that the quirk itself is meaningless and we allow any current and
-future FW to just be out of spec...(unless we consider now 0x0 the buggy
-version for these vendors and believe future FW release will fix the bug and
-the versioning...based on experience I am not so much of a believer regarding
-FW matters :P)
+base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
+-- 
+2.47.3
 
-> next-20261211, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
-> mainline, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
-> next-20261211, rk3568-rock3a:
-> https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
-> next-20261211, rk3588-rock-5b:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
-> 
-> [1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> 
-
-Thanks for the report,
-Cristian
 
 _______________________________________________
 Linux-rockchip mailing list
