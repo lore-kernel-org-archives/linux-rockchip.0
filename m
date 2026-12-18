@@ -2,75 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1C2606A31D
-	for <linux-rockchip@archiver.kernel.org>; Thu, 17 Dec 2026 21:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4911A60A5BDA
+	for <linux-rockchip@archiver.kernel.org>; Fri, 18 Dec 2026 01:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QpSapO57;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Aynz+ICO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HXwsalpr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOE/kBQy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Cc:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YgsJ2BXbswM8HT6xi2lJCZJOJttUoBbyxUBV1hCASbc=; b=QpSapO57SedzEtTXvBm+xr6/tH
-	VMqtf3Bv9iyC+/6Ch/2lAH5SGSKQWFxSnT8x6PkpL1zoh+NS5gA9Bl/K7byXd/SWXQHpZEcsMlxOB
-	11rAHZN1aPFq4uSFYQWpbBJMzHPmg1M7s6yc6fvAn8CX2eqivPjOBBS6FQnA3Nnh+zOPANIi/KVj0
-	K9OdCV/YyLlbrGFyoppEopzD9Mk4OrnUci1HYt3VKQ7NdKl6p3fztw8Zz9pchINoZVDqVVLP9Zdzu
-	EnikAnn42lblkRn5e4juaj0CFpn0JgWdxlxi34ibrH4izUkYn2hCBQFy5YQET39EnDWL7QPLc+EKp
-	OPSJbBgQ==;
+	bh=IH1e8i38Awr0+ktx/MdKrHJ+13C04ZOoaEtjOXMFCeQ=; b=HXwsalprf/AWNADHi0HEhi5aQZ
+	DSr4qwtN1a0vyor5UTVLvaJexS2FRR5aTiTtqauHdFBXvzBJaBDu/OxYlkq/XfLuhf1pEtktQc30d
+	1TuqmDL77upi9JL9T8GknE48YX+hU6CvzBaOZJSO34IPW5Bfx9YY/FUL9xZq6tmHYSfyUIGIBzpm+
+	5qHlxQDK+y766K1hMRO6E7kcT7GNdiTWuux3on9OTOFCKvLHCLQG7DdLOwYVlV+kRbK0utL2xpIna
+	yMGfpBVcjjUYrmxvZ8kA1SIRkcX7f5DoRJj8EbRNo8K5+WCl7BaZ2nzgAdjOPzI68DAlxQ0UUHGMN
+	i6XWjtZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJSE-00000000UlI-0x7h;
-	Thu, 17 Dec 2026 21:56:02 +0000
-Received: from smtpdh18-1.aruba.it ([62.149.155.132])
+	id 1xeMSa-00000000uOA-2msS;
+	Fri, 18 Dec 2026 01:08:36 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJS4-00000000Ujp-3deX
-	for linux-rockchip@lists.infradead.org;
-	Thu, 17 Dec 2026 21:56:00 +0000
-Received: from localhost.localdomain ([87.6.138.161])
-	by Aruba SMTP with ESMTPSA
-	id eJRvxYAUsFYYXeJRvxjmoB; Thu, 17 Dec 2026 22:55:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797544544; bh=mvdoYKtZ5OtjZvru8cnM8xkB8ulyBi5Xb/m74nOJaRg=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=Aynz+ICOPS8Hxz0RCcQ42CGC0s7h3j9T0239qM3tTVkhLfae3jF3qQTUwZFI/hiWf
-	 DA24jEDy7OHku2kM0zxg0fzIMWq/0Dah2B6GifWzmv3nrG0x49w505tIAqCWtGgOyD
-	 BRQ89xlnI9vJvF99cdo5En2Bd+b0RKjXBgsjJEWe7JjvCW3MeuIHmYieoiDkU+f57l
-	 y4ymx5U3UzSUVDN0OimTHr+ElkFclE/MgP2HQ+QweCvCQLEPzBHWQKimhXbgrjUO+F
-	 ONHXOALDpn++KCcdIxGExQBR+QbcGKWOSiiN8G3tcEUQot6Sm7WoxHQjk425DAjHq/
-	 LwMeoPdcipbFA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/panfrost: keep the GPU clock low while runtime suspended
-Date: Thu, 17 Dec 2026 22:55:43 +0100
-Message-ID: <20261217215543.3502753-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	id 1xeMSZ-00000000uNE-23Ph;
+	Fri, 18 Dec 2026 01:08:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EDC5E452C9;
+	Fri, 18 Dec 2026 01:08:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797556114;
+	b=bFZRtvH9LBP98aMS+q75BlrO3O4J0+QNC+zuqrbeUNCCoG3Oq3NHyC6e5rw8vWhLV5+N
+	 neMVFBlYPThhmFj/urOLadv7Vn/Je3Ne4lthwOkk45+Q4ANaK5YLQup1CYwtchNlAOSYG
+	 JxiOrXGzMiuP/vwWs9f5ME/mdR+WQHjVRhUCe5lCylfwxS/v6EcdS8Zy+bFm05XbDzbb4
+	 ovl8W/lJEbnylwoqZuYLuXtQdvmXxwARR5/3yunGlamJwFTZca2fo+dGFQr9AOQWhNmKi
+	 rno+h49b0ondgtmVxNeHXqvOzyNJ4mDewOp57BCd/6fOQtEUagEK0bxgrx906adyn0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797556114;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HoMrzAGjz8lnH7TYuYbXYhWK65llpnAVHoiouqtt3Ic=;
+	b=Xu/IVL51OkDJfvhmEhvbHT9/OGVRGEbGogkxznatSsvaSe9x3fHTINlqH8bTVqxjiqNc
+	 ZcV54QyNAX5FcjEt2AFVrDpO4JHO/26Cj4FQ6KlHNEWj38b/cfTeZpHPoDlGx8l4OlA4N
+	 jc1/NKDnnjeXY3FpxVhl1WcVr7NDqel38xfyZPc5mk/hLy7ggzSKQKlJEmlJg3hy10PYC
+	 U3PlR9oMNJTsLEiiZgmvyhS55x414me5VPWBoLTQlsYK6vdRYLrbf1h89BLFEAHe4iYVd
+	 A5d5H0RUuU3iuNmEiqhiUHXBGk9Lsylm4KYBLTf/kHBw9rznrmEAJXlgKXRSkqrGNlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 82F6A1F000DB;
+	Fri, 18 Dec 2026 01:08:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797556114;
+	bh=HoMrzAGjz8lnH7TYuYbXYhWK65llpnAVHoiouqtt3Ic=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hOE/kBQy7T0P35lC0V1lYEJhFeEfxcjOGRhX0uOjyTtl1YN9Hhq5qHxfos0MI7vp0
+	 VR+k4djW5T3OLRm3g3oUkGh5zvMB+viambKw2lQG7Wz1GMekrKyiMSsm5gI25xX1Sn
+	 OHbXGmyPqxQD79J3+2GPGGYSN7ICuaVZ/HstjAZ0dGlvTKVdO/vx0NH22fzJCe541P
+	 qev84udwgDAALV2brc4roRjz3lqWLW8okghtpHS2o8vW/9O0/ays+tP/ptiFTpUaG6
+	 zytlG3w1ZeHaFhXMUbnKMIUaLu+Zi19S3aIjNLShyVqlrlUBVEz6eqrj8qrsUD8gXz
+	 GSdvecF2t4b0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0176F42251;
+	Fri, 18 Dec 2026 01:08:33 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Fri, 18 Dec 2026 01:08:27 +0000
+Subject: [PATCH v3 2/2] PCI: rockchip-host: Power the port down even if the
+ link does not enter L2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfJos3KzNi/TQ8FoU8fgx3gerlXbqPxa7NrRPuEOf0a2Up1bvZxKnTJ7LTkrg2Mvu2VbLf5TINcarvZj2yzBVuSLtJfS7C42DIPlyP0g5va9COTig/UYk
- GcwDqOYsfL1eb0JhypcvjwCAcnWqfGvOPmf+a931Jc0CnaRR1DPU8GiRk/RN/MYcSOO4frRjwn0Y9TED496GID94BLpnBNUcUAsOTvr8hvmPQThTSanQ0Zhb
- 0j+wo/NFXy05ThVTFTTwqYHym/wsY1m+49e1V6tCCrWJiuFFGgtdtsZVMrQXOCE1TzdPlXcOwz2gyo4CKosTob7wygRzKhI3G8aYj4SbApBsHe9tR9MxllCc
- oTRgwtqu0obOIMfOXUf1Q+BTZLD+oBe8hpCFL7BPWdYu6skr6r2FJKYiqbd5ht2qjCota+fhmeJyZoaM89QTf1c6l6oD05FbPqcoeV+CEk2qi4fOsCx+Fqly
- 5ou1+lelKb5GzhHY7NKPzJY+mhUdDuPsS+ajNjAvkDLEF7YYCYDOU1QJIUio8KD635ESCzNUEoOO6iBKrWgteLjerandQxZUxmcGMwg0ugN+1B0IIS3X2Xe0
- 7JMGqt4rK0/2yA/Civ+RMWhEOxfJxkVY4xayQCoKK7Zz3z+NSpU2tUE+yaONZdO9D3k=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_135553_375453_55EA2A76 
-X-CRM114-Status: GOOD (  18.72  )
-X-Spam-Score: -1.9 (-)
+Message-Id: <20261218-b4-rockchip-pcie-hib-v3-2-07d30efb6636@iav.lv>
+References: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
+In-Reply-To: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
+To: Shawn Lin <shawn.lin@rock-chips.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2340; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=CII433FdCcK0RgSUH0Ha61XFR3eGKsa5Q7lM9FPmq+c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkq7X07ZNRW7k04yBqapWE1pztPYOP860dZQh7pmW+0j
+ V+x8ltkRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZjI/fMM/ysFr/p9sPgQcfso
+ h7yf3ubAFs1/ipo3fhc+nsbinBTNGcLI8NCJTTH6KQdr//Opj9yYrKv/pLMVb7gZepn70Ub3A02
+ sTAA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,6 +107,8 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
+Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, linux-pci@vger.kernel.org, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -90,146 +119,75 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The power domain of the GPU is switched off and on by the generic power
-domain core around the runtime PM callbacks of panfrost, with the GPU
-clock at its last rate. On the Rockchip PX30, when devfreq keeps the
-clock at the highest operating point (480 MHz, as with the userspace or
-performance governors), powering the domain up fails:
+From: Igor Velkov <iav@iav.lv>
 
-  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
+rockchip_pcie_suspend_noirq() aborts the sleep if the link does not
+enter L2 within 5 s of PME_Turn_Off. PCIe r7.0, sec 5.3.3.2.1 recommends
+going on with the power-down even if a device does not answer, and
+dw_pcie_suspend_noirq() does so.
 
-and the next GPU register access ends with an SError and a kernel panic.
-At 200 MHz the domain powers up fine.
+Warn and power the port down anyway.
 
-So let's put the clock at the lowest operating point once the GPU is
-powered off in runtime suspend, and also when devfreq changes the rate
-while the GPU is suspended, then restore the devfreq rate at runtime
-resume, when the power domain is on again.
-
-Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
-GPU clock pinned at 480 MHz with the userspace governor: without this
-patch the board panics at the first runtime resume, with it glmark2
-runs repeatedly.
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- drivers/gpu/drm/panfrost/panfrost_devfreq.c | 49 +++++++++++++++++++++
- drivers/gpu/drm/panfrost/panfrost_devfreq.h |  2 +
- drivers/gpu/drm/panfrost/panfrost_device.c  |  4 ++
- 3 files changed, 55 insertions(+)
+ drivers/pci/controller/pcie-rockchip-host.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-index 0fe81d259274..3de05179deb2 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-@@ -7,6 +7,7 @@
- #include <linux/nvmem-consumer.h>
- #include <linux/platform_device.h>
- #include <linux/pm_opp.h>
-+#include <linux/pm_runtime.h>
- 
- #include <drm/drm_print.h>
- 
-@@ -28,6 +29,46 @@ static void panfrost_devfreq_update_utilization(struct panfrost_devfreq *pfdevfr
- 	pfdevfreq->time_last_update = now;
- }
- 
-+/*
-+ * The power domain of the GPU is switched on and off with the GPU clock at
-+ * its current rate, and the Rockchip PX30 fails to power the domain up
-+ * ("failed to get ack on domain 'gpu'") when that is the highest operating
-+ * point, which happens when devfreq keeps the clock there (userspace or
-+ * performance governor). So keep the clock at the lowest operating point
-+ * while the GPU is runtime suspended.
-+ */
-+void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	unsigned long freq = 0;
-+	struct dev_pm_opp *opp;
-+
-+	if (!pfdevfreq->devfreq || !pfdev->clock)
-+		return;
-+
-+	opp = dev_pm_opp_find_freq_ceil(pfdev->base.dev, &freq);
-+	if (IS_ERR(opp))
-+		return;
-+	dev_pm_opp_put(opp);
-+
-+	if (clk_get_rate(pfdev->clock) > freq &&
-+	    clk_set_rate(pfdev->clock, freq))
-+		dev_err(pfdev->base.dev, "Failed to set the suspend clock rate\n");
-+}
-+
-+void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+
-+	if (!pfdevfreq->devfreq || !pfdev->clock ||
-+	    !pfdevfreq->current_frequency)
-+		return;
-+
-+	if (clk_get_rate(pfdev->clock) != pfdevfreq->current_frequency &&
-+	    clk_set_rate(pfdev->clock, pfdevfreq->current_frequency))
-+		dev_err(pfdev->base.dev, "Failed to restore the clock rate\n");
-+}
-+
- static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 				   u32 flags)
- {
-@@ -44,6 +85,14 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 	if (!err)
- 		pfdev->pfdevfreq.current_frequency = *freq;
- 
-+	/*
-+	 * The rate is restored when the GPU is resumed, after its power domain
-+	 * is switched on.
-+	 */
-+	if (!err && (READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDED ||
-+		     READ_ONCE(dev->power.runtime_status) == RPM_SUSPENDING))
-+		panfrost_devfreq_set_suspend_rate(pfdev);
-+
+diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+index bc55c50dc381..fe757b102778 100644
+--- a/drivers/pci/controller/pcie-rockchip-host.c
++++ b/drivers/pci/controller/pcie-rockchip-host.c
+@@ -826,7 +826,7 @@ static int rockchip_pcie_cfg_atu(struct rockchip_pcie *rockchip)
  	return err;
  }
  
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-index 48dbe185f206..86df87f19031 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-@@ -38,6 +38,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
+-static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
++static void rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+ {
+ 	u32 value;
+ 	int err;
+@@ -838,12 +838,9 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+ 	err = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_DEBUG_OUT_0,
+ 				 value, PCIE_LINK_IS_L2(value), 20,
+ 				 jiffies_to_usecs(5 * HZ));
+-	if (err) {
+-		dev_err(rockchip->dev, "PCIe link enter L2 timeout!\n");
+-		return err;
+-	}
+-
+-	return 0;
++	/* PCIe r7.0, sec 5.3.3.2.1: power down even without PME_TO_Ack */
++	if (err)
++		dev_warn(rockchip->dev, "PCIe link enter L2 timeout!\n");
+ }
  
- void panfrost_devfreq_resume(struct panfrost_device *pfdev);
- void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
-+void panfrost_devfreq_set_suspend_rate(struct panfrost_device *pfdev);
-+void panfrost_devfreq_restore_rate(struct panfrost_device *pfdev);
+ static void rockchip_pcie_power_down(struct rockchip_pcie *rockchip)
+@@ -868,7 +865,6 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+ 	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
+ 	bool pme_capable = false;
+-	int ret;
  
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
- void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
-index 40eda3612f84..16b294fcf95f 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.c
-@@ -528,6 +528,9 @@ static int panfrost_device_runtime_resume(struct device *dev)
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
- 	int ret;
+ 	if (rockchip->powered_down)
+ 		return 0;
+@@ -888,11 +884,7 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+ 			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+ 	rockchip_pcie_write(rockchip, (u32)PCIE_CORE_INT, PCIE_CORE_INT_MASK);
  
-+	/* The power domain is on: go back to the devfreq rate */
-+	panfrost_devfreq_restore_rate(pfdev);
-+
- 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
- 		ret = reset_control_deassert(pfdev->rstc);
- 		if (ret)
-@@ -558,6 +561,7 @@ static int panfrost_device_runtime_suspend(struct device *dev)
- 	panfrost_mmu_suspend_irq(pfdev);
- 	panfrost_gpu_suspend_irq(pfdev);
- 	panfrost_gpu_power_off(pfdev);
-+	panfrost_devfreq_set_suspend_rate(pfdev);
+-	ret = rockchip_pcie_wait_l2(rockchip);
+-	if (ret) {
+-		rockchip_pcie_enable_interrupts(rockchip);
+-		return ret;
+-	}
++	rockchip_pcie_wait_l2(rockchip);
  
- 	if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
- 		panfrost_clks_disable(pfdev, true);
+ 	rockchip_pcie_power_down(rockchip);
+ 
+
 -- 
-2.47.3
+2.53.0
+
 
 
 _______________________________________________
