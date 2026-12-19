@@ -2,60 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591CA606A336
-	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 06:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B0F606A32F
+	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 07:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j7kB+Hb8;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=SJ+zzeKN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BF4W+K5s;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=VcNXDOHP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2S8ZQSvw3BtFhEdVUjcEZrXf7wvx4kiV6jb1xDHsj8M=; b=j7kB+Hb8ykhXqT9XO51urxrvN1
-	sBKStrK3rfnRIJwNgSlD+D2w+vY+BArTVV9LsXt8MSTP5EJzRfRQrLjsKTVQ71wzePwNGDbjD0ucY
-	Lq9NNZ9tVfyYoqWQWwZlMfnvN8Lc6Rog170kfX0zLu9QrUJWRtBBYEH4y55zScopVVtNZvBYVRoDx
-	fOXR+PXyt1qD569JznVJgUzN1zI/g0SNs3WAzpI4zKtxVV18WPvh0eMNKLDQudmFyYhbIuJBS/xqT
-	qeJ5cPtDMaU46pi9GCa74G2x65jdC5fATr4gOGKGbLlMpDyP6S3S6Y8ihuhKt5xeHrhuc6CJGYn+n
-	b2JjDKyQ==;
+	bh=xRoJ4nnbWiHCjSx1+uGPutbShUpRBLNnOFnjZaQILT0=; b=BF4W+K5s4zpA3vy+sQKQ8wW526
+	2et4QPncvla9cZvKX+TmWG/AqebH8tUU7Q1PB8qpVWKgpf4wMq0+x76cak+ReNiEJJTvnPM47UpgF
+	EukTPmE/QoVnsalAeVahdKK8D8bWhgncJ7vRd5aOdLMrzNrnuTsGXdHoV7wFUSdfb0uRG1lv0gI3x
+	psfw500YBqf2NShM/eKafrdwcrfDzKUB79a5iHWcxYUbaYgrSOLmpUQcXJMLzA+fbw+DUwgFe4fRO
+	ialyULpQzAdGYV5EJlhD90NRSxvw8KJnjdHjpefUCBN36qQ4Ngaxn4L/lYEogYM2/O0tigScPBk4Z
+	tDcHHncQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeoFZ-00000004FMx-3wGG;
-	Sat, 19 Dec 2026 06:49:01 +0000
-Received: from mail-m158195.netease.com ([47.251.158.195])
+	id 1xeoxh-00000004IUM-0CJT;
+	Sat, 19 Dec 2026 07:34:37 +0000
+Received: from smtpbguseast3.qq.com ([54.243.244.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeoFV-00000004FLB-2xxA
-	for linux-rockchip@lists.infradead.org;
-	Sat, 19 Dec 2026 06:49:00 +0000
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71834c2ac;
-	Sat, 19 Dec 2026 14:48:41 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [PATCH] arm64: dts: rockchip: rk3568: specify PCIe3 PHY firmware
-Date: Sat, 19 Dec 2026 14:48:35 +0800
-Message-Id: <20261219064835.907584-1-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xeoxa-00000004IRP-0DFX;
+	Sat, 19 Dec 2026 07:34:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+	s=altu2504; t=1797665611;
+	bh=WhN7siZwibFeHpF2j4c+lN+FSvS2c5VvkPauekrAJcg=;
+	h=From:Subject:Date:Message-Id:MIME-Version:To;
+	b=VcNXDOHPXInnmrlJaaChTToPmPx0zn8pRLJnCy4uZ6ZcDI+S9MU4oXEogQhRYDYMZ
+	 KP32KQnJ4/qc1XM2xFUN6sUeZqK+vrN1bx50h3FNpJaxJyNllHnrLCy80TiCtffQuL
+	 IhUAMPfpm8wFDnTWGCc6fygTHKmSmjpRlXTi5kAI=
+X-QQ-mid: esmtpgz14t1797665609t6c0f0dee
+X-QQ-Originating-IP: kdUO7vrEnnSE7PQcE7msGVtx9YGRIRAzB8Zn2EH2Qmo=
+Received: from [127.0.1.1] ( [61.154.14.86])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 19 Dec 2026 15:33:25 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 8076764135765386460
+From: Chaoyi Chen <kernel@airkyi.com>
+Subject: [PATCH v2 0/3] drm/rockchip: vop2: Check dclk rate in
+ vop2_crtc_atomic_check()
+Date: Sat, 19 Dec 2026 15:33:18 +0800
+Message-Id: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa28d0f517b03a4kunmbc0c4b8b127984
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSB0fVk9DTkNJGhkdHkodHVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=SJ+zzeKNQxe41flyfGl1KdXQfjl/qjfMXGHEk4jyAQNCkD+OAqScN/0hW6QsH5l4edBG1c8P5VHNhic/TUx6WkxBzNq6l5AlzZRkhMsJXwK3BFke9AdJEn9fkCnI8q2YkQOs1FfPzePJ+XDbHx3r/sRELLYBFkFFuVKVp+pzWf0=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=0pNwpJ/ElL5CRp/u73etAFuS3wTweUaAkTzOA4omZgA=;
-	h=date:mime-version:subject:message-id:from;
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4XM2hpaBYIr/sOwkOnUjg/atNhoC
+ P9uwbWbSU7uvWdmiBSYIpyKGQIljuzGDGpXANrLeCXBOjOoUtVSyUok55VAS3gXGh/5mGNlhqH
+ BsiXIKx/I8Hsznvsfx9dwI5xWzdqwHCcXPtvLJNfef3uSQgo0NbaNlgfdqi64nKFlH/fontAvy
+ /IFQ2NbgMUAAAA=
+X-Change-ID: 20261215-vop2-check-dclk-df45fbb7c09e
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: Of7gKfsrYI5Af9XFP8TUhZUVgYA5PvULWIVLPqrNL+JFklnU64Ng+yVV
+	lonE3fbe/e1K9HMpJzj5sVO5klZNgZLiDuKD8NjZezWUisEh2XxgUZw4UhF0n8+LxFqFdMN
+	gD/WJzrouNhsaejScIS65q5oa3Ifd7066wUxV2P0qqhLlBW85903pgEgiOHoxqTJUQMnGgR
+	I8Oyg5IQUWLpT5j9b5fNdndrRrCR0PSKeGhcC0G2LmCJ3iyf/M+JwbG5ZgS00VZ9aX8ZTi6
+	nBG09Q0ddo09btRsWTiPv9kFwlOaFZdV0iOJa9+8mfZkx4r6/Gj9xQZJGTntDStFyzbzigE
+	aXyUPNG3Aq2FjOlM+cUmMhDLTqygH9heqW3Qv8gbmeKkLZMinsojyAbQ1kzU07f1pu6Ph75
+	oXNRoy4+v2UwdTlX7P56XfD6Y7KaRQPqrGSK/TWWB/zetIUBBz+zLoGmZCf5GjqvaM4Tno2
+	JVGSIapnt+2wDHwnAzjoNxb5PoxJMLAPbLxvbrKtM26haIbQVM2Rnv9/ahMyxaoPq/AC6WS
+	pjbMajP0Iw2Ho8To66qfRoCd8PyEBWuP5IMNTcbfuXxQZTCcsxUKN8vg76sTXfKiYyprqo7
+	H14IedD33n2GZB5vnhRhlDBuPR068xzJu5hxUZjM+/0RZucsobtzmO2g6DfyoJWP9pv8ncs
+	frh2dgqPdQC7ojcDsfZR+yINIExcI/57d+zVlhltssydb6exojBu4LewgxOFiVJVJWP5xtg
+	jODJe7iFLw4PoOl9LVGEJNmV5Dxfq6A5LlqX8deFHG3+xpNMOM8j3wlEETH8A+oSDieAY/D
+	95DBXpdq7cc3nR/EIdw3INCwZzVnCEh3DHvVoS05++EwpgqgqNTNHs/4l50kd4/yNB9wb+c
+	ptHnVGUtfz2kCF5mb+nwM1pYixScDNaXUqHjAY3ohBzCliShBq2Fk8AqSVjAxxlsbYAKEsP
+	Lebo7gmwG1HPzUoCCZDsTbm6QqjJFy4Xz8QM5kKUzwqs6deN40MMBYzIlns706eHn807AMp
+	OOVbtOOZIq2Kk+O2YqcpCwIA5sl7cy5w80R7kz9OeV4m1eXV/U
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_224858_353384_9346E16B 
-X-CRM114-Status: UNSURE (   8.25  )
+X-CRM114-CacheID: sfid-20261218_233430_716490_63F55C1C 
+X-CRM114-Status: UNSURE (   5.50  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -77,34 +109,36 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3568 PCIe3 PHY can load an updated firmware into its internal
-SRAM during initialization.  Without it the PHY may come up with a stale
-microcode and fail to establish a stable link.
+HDMI and DP generally require an accurate pixel clock, otherwise it
+may cause display glitches.
 
-The firmware file is available in the linux-firmware repository as
-rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw.  Set firmware-name so the PHY
-driver loads it during init.
+Let's check it in vop2_crtc_atomic_check().
 
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 ---
+Changes in v2:
+- Relax the frequency tolerance to 0.5%(Alexey).
+- Try to get real frequency of dclk(sashiko).
+- Use drm_dbg() instead of drm_warn()(sashiko).
+- Link to v1: https://patch.msgid.link/20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com
 
- arch/arm64/boot/dts/rockchip/rk3568.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+---
+Chaoyi Chen (3):
+      drm/rockchip: vop2: Add get_dclk_rate callback
+      drm/rockchip: vop2: Extract HDMI PHY PLL parent selection helper
+      drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-index c8f846e5ad9b..7a526c83d6f1 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-@@ -151,6 +151,7 @@ pcie30phy: phy@fe8c0000 {
- 		clocks = <&pmucru CLK_PCIE30PHY_REF_M>, <&pmucru CLK_PCIE30PHY_REF_N>,
- 			 <&cru PCLK_PCIE30PHY>;
- 		clock-names = "refclk_m", "refclk_n", "pclk";
-+		firmware-name = "rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw";
- 		resets = <&cru SRST_PCIE30PHY>;
- 		reset-names = "phy";
- 		rockchip,phy-grf = <&pcie30_phy_grf>;
--- 
-2.25.1
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 103 ++++++++++++++++++++++-----
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |   2 +
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c |  44 ++++++++++--
+ 3 files changed, 128 insertions(+), 21 deletions(-)
+---
+base-commit: a9083f011185065cf8a5118ee16750175cf130a3
+change-id: 20261215-vop2-check-dclk-df45fbb7c09e
+
+Best regards,
+--  
+Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
 
 _______________________________________________
