@@ -2,67 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B2B606A68D
-	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 16:40:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DCF2606A32F
+	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 17:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ek42CMv6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNMESWTD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4a79uxm7;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=M9wjI14t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Date:
-	Message-Id:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yYhMJ+SPXbGYRTq2HBRXh6LLoAo0VfSALcMMwS8Pe3A=; b=Ek42CMv683FVDrww7whDaLmpS6
-	sVlUWWWzY0Q3HYALhdxROhCX1Q+Xvnuo7zBilc63xBbAewjzK6gii+BfwsbvsJ9dlHvUsJQgX20na
-	Hf+fkkeKV5Gj3ooznvEnIUHuHSfzGkIbWjueZ8hkQ9MfY9z4Ze+2py3VL2ETLLAmLQUKODb3rAWLu
-	qQhJU/M7BSutgZCfrBKeJlnMeUje2go5uskHRNE2AZRi03DDmXrXcHYycXI3meoQSUJk65/n5Rbcm
-	aiDuvHkfom7ECjOrn6kun1UkFvNsOA4LHe0b58jbuazIGmgsRNALG78zcTBIXXttl5Oaw69O7LMVM
-	j/XX78AA==;
+	bh=nXJelGfA6D9LiqPoV0FLxgdMHID8g/UgSwjAAu5pqIU=; b=4a79uxm7O5SMumawkCUTSA4Ajv
+	N/Lf/NW6aXdsmHkTLrD3ANZTSM7GT3bBVlfZqSphpSFqmdHWtsp/eOxlhQKdx+Klzrmj+pBW6DcqX
+	Un5lEyaJf0R8pLkfQs2Bka+gsmehWVVxa2FjVbB9LrAJL4S/it+gnnIMnsBVOb/+YP2RVrst0g4bl
+	sq+J7urUW64CnteAdKybx/yKFt3OL/tHGJUgJBWc/7xeBvWDuOCxq1oknLZGLNi+jJfyl3lHTEeqr
+	Jv/pqwM7+T9+Kp2LEBBtb4NK7FqIZtciwzRHngJ2jC8iDnffTucPdm5LOIrzaSVHeRtJymAStUyGj
+	bxM3zapg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexUA-000000058p6-3by1;
-	Sat, 19 Dec 2026 16:40:42 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeyXo-00000005CZD-3zZn;
+	Sat, 19 Dec 2026 17:48:32 +0000
+Received: from vps0.lunn.ch ([156.67.10.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexU9-000000058oR-25rv;
-	Sat, 19 Dec 2026 16:40:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D669244910;
-	Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76EC1F000DA;
-	Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698440;
-	bh=lBCbFyCU0ITdQrYG5KjWVT/R/FK5i55aVqDph99l6D8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XNMESWTDVvHp4TwpVY6i55YlT98h5EVxiKN/mLwy2HnzeSIFORb5Bz048Lfclh871
-	 O6QZbhuaGCan4/eWIABjqHXG1OnHwnUobz/DAgHGmixCFsG2ulWTRQh83S8/WEPty4
-	 bozovKIrasWmtchfppmKf1gUfP7qC5LXWPMF6fyYRQuPJNOqrSPwGo+/WvF2yTGMpS
-	 ywwRuVWD/K431+QtpBJP7uhyqooYvW/IRRoJZgSBK2iojaHE6OKAcLbovmZM3Rf+83
-	 aO5BRKZN8bMfvfWQcxOnEMtktsze3yLyljf9wAGGUR2HraPlUL7fsoG+SRyDhtp4mw
-	 EcAWEFX/TuM9A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC7F39D0C2D;
-	Sat, 19 Dec 2026 16:40:40 +0000 (UTC)
+	id 1xeyXm-00000005CYf-0zlT;
+	Sat, 19 Dec 2026 17:48:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=yFi2T8KQ1fhGHvDGrzbMHQYGLVktuDSjLCSVPs94LL4=; b=M9wjI14tJmoCeOmbVAUIXDkaEE
+	yGw/Pk3cXLaKnJZ3mdLHOOOdtUas/isWp1HxgqJrlKBiwNbVaXI2TDx3QdZKu+j2I2wEujrA3QxYk
+	DPa3+w8TnfjTheeXMQTdqej6glpzhRDgjihxLWTfEabaVdNwrF0JWO0Vk8CBxapyUcZY=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeyXj-0066aj-2L; Sat, 19 Dec 2026 18:48:27 +0100
+Date: Sat, 19 Dec 2026 18:48:27 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/3] arm64: dts: rockchip: rk3328: Add Meibeike
+ BeikeYun P1
+Message-ID: <960cf106-46b5-46a0-9be2-92dbdaff4bcf@lunn.ch>
+References: <20261212082629.81478-1-jerrysteve1101@gmail.com>
+ <20261212082629.81478-4-jerrysteve1101@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH net-next] net: stmmac: rk: Fix PHY reset control leak on
- probe
- failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179769843916.2390732.9571158835522432486.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 16:40:39 +0000
-References: <20261213033229.799892-1-fuwh1120@163.com>
-In-Reply-To: <20261213033229.799892-1-fuwh1120@163.com>
-To: Wanhui Fu <fuwh1120@163.com>
-Cc: maxime.chevallier@bootlin.com, heiko@sntech.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- p.zabel@pengutronix.de, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com
+Content-Disposition: inline
+In-Reply-To: <20261212082629.81478-4-jerrysteve1101@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_094830_358689_DB291FD2 
+X-CRM114-Status: UNSURE (   6.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,38 +73,33 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+> +&gmac2io {
+> +	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
+> +	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
+> +	clock_in_out = "input";
+> +	phy-handle = <&rtl8211f>;
+> +	phy-supply = <&vccio_3v3>;
+> +	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
+> +	phy-mode = "rgmii";
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Sun, 13 Dec 2026 11:32:29 +0800 you wrote:
-> rk_gmac_setup() acquires a reset control from the PHY node. If
-> rk_gmac_clk_init() or rk_gmac_init() fails, probe returns without
-> calling rk_gmac_exit(), causing a leak.
-> 
-> Fix this by using devm_add_action_or_reset() to release the reset
-> control and removing the explicit reset_control_put() calls.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next] net: stmmac: rk: Fix PHY reset control leak on probe failure
-    https://git.kernel.org/netdev/net-next/c/f11559f43206
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
 
 
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&rgmiim1_pins>;
+> +	tx_delay = <0x26>;
+> +	rx_delay = <0x11>;
+
+Try removing these two properties and use rgmii-id.
+
+	Andrew
 
 _______________________________________________
 Linux-rockchip mailing list
