@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E055D606A336
-	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 16:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC6A606A32F
+	for <linux-rockchip@archiver.kernel.org>; Sat, 19 Dec 2026 16:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VFRhyU4A;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDk9qlvI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j65jIkR7;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vyem5oBG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cnHPNU6obg8t9ZTp5Wxy5ILZ4C8T4jkaW2rt1B5PedM=; b=VFRhyU4AW2N7lVEA5m6u/kL/s1
-	+kWxYSKbr1HCUgxwvHWXRSRD2zmWX41DMMkG6stxfCP036+ECehWdMQonjPZiZIPqgAyZ71Wt/GrD
-	dG4yT3u4Cc1xGHP8mAdwWDn/T5uEY1sqoBvcEGctKHwmp8rwpjqr68Ef93J8lVuV+YizLMwuJpFbh
-	XAXQF+rgxO7p7k1d3PIJsLq6jXt2icXJM27nRMq8EHJUQzFiClSWCeeBwb1ZnYS0p7WjhJWB3OHQ1
-	OjLRESlMXVrqdjXCYPtMGbbjB8MX2Yo7fYuVx4eiPNTS/ZS/q4+q8ejnOTym9z+idEf+oYTzhReXQ
-	GN5liw2Q==;
+	bh=LpJwAqonJuTIABVI0SWYnxahi+CwjTMTe3svsU76Ohw=; b=j65jIkR7jbqvKRFjo1yHNORzQb
+	FmPJ5UDIZ91bbxyNI4M0SPQDVmduZtZjKJkHEVkQjjc3Pn+PKy9uzgIt/5erCzj4zTZvgnos7ySIk
+	5vc8/fz3O6tcl3xCtbPalV6JkDPm8WN+nHIgkkwFvS8O1SZGLdobDdkAXOcAFYlCnHgCErOq+8Dt8
+	LQ5opLvlj6jYzaD6/rXw84Fx6ZLPnkh67ypX0UpnVw5B1eJpBgiOwdbmsZXjwYgmzw46/medbpLI4
+	EgcsIyeHhkbp382FepqQy3fFddNjX6hIdGtw4q8C5y+uATRd3KiOTIa8/R1QoJtzUsnMXdgFWvs0B
+	xzI/fSHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewwv-000000056Kt-0gA9;
-	Sat, 19 Dec 2026 16:06:21 +0000
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+	id 1xewx1-000000056N4-0VDe;
+	Sat, 19 Dec 2026 16:06:27 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewws-000000056JI-2clb
+	id 1xewws-000000056JK-2cjm
 	for linux-rockchip@lists.infradead.org;
-	Sat, 19 Dec 2026 16:06:19 +0000
-Received: by mail-dy1-x1333.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso325283eec.1
-        for <linux-rockchip@lists.infradead.org>; Sat, 19 Dec 2026 08:06:16 -0800 (PST)
+	Sat, 19 Dec 2026 16:06:21 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso4421032eec.1
+        for <linux-rockchip@lists.infradead.org>; Sat, 19 Dec 2026 08:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797696376; x=1798301176; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797696377; x=1798301177; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yn5gR3sGwgD9o/lI0PR6QDzvdR+4gVooCstomEdzWdI=;
-        b=qDk9qlvIa02DpH/1T64VIiqHvRcIjwowymILUdTa9h/LUvjICjSL4BBuO/m3zt99Oy
-         wGzgkBUxBzMLxjj7ELGc/4J1Qz10lWMIA1PbetrYo9oCa95Mc5sfHb6a2qTx0KPWHxoi
-         FR8MVpEonw7eJNUO4XkpHLGAI3yeUo1vl7JWXViNRFcFHLOGieZ++HHM0AToAZ6R+dQd
-         NlQLOEZeoUm2Vi92mRDFGSDp/CEy6TzgGiMOEPLptZ4M0EhOy1UPJKlT1uASyXXpp3+I
-         LmbnsYoF6mpNwwWN/v+Lmubr+6C8PXmxlBu1k4lFBz1HhuuDf5Mty2hsbq/4Nt6XrDRk
-         bU4g==
+        bh=yyM3G5mlkKLTzX0t64IaDraUemAEfeOPX6eewPgo25U=;
+        b=Vyem5oBGoYlbN1s7UVW/nebpRe2W8JMheRI3Kk25Dlcm8nnigAmRiaNXh3LUxbi/LE
+         sjBhKEcG4Ao+KecW7Zjd9S64CHOTJLxAC6er6gza0ejR7BysuLTZ3a7kXgsi7+7oYVIl
+         fg+otvzvXtJ9z2/bY0PM3vineRMVT6tbKwiXjYysgjvKiTJpjvkcHx2LwFhbBuavJuE9
+         YDr8uUjKqIIRT7ETV2HZoTjraJfNimzuVT8XFdPkjOZDy5i60TUyCvT33d+kAljNUMHq
+         QIzAu+IfOYlgQBkDwBj+3P1Xq29Z7aeXA0md6PEfPl8x1CcSuRUJleB3eaZxM/1EJHs3
+         +dqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797696376; x=1798301176;
+        d=1e100.net; s=20260707; t=1797696377; x=1798301177;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yn5gR3sGwgD9o/lI0PR6QDzvdR+4gVooCstomEdzWdI=;
-        b=SPVeuV0M8TZBxYFyWV981t/xITPIFtkmg7ec75kW876pScbpZKcsNJw5K3UBEQTTNd
-         K6Q6l6AyLf5asykKjxnk6SnwS5aGD6jPD8y3pz6B4dQIu5llmLov7HgkdUQQCXgt2930
-         irD5XaYjcawVyyPlwJguihT5a1rlQC7h/GcObNbxgiPfBOUL6D8kEO+6zrrvTPqAI0ae
-         NEQJxlvwsBx0HXFAFs3cacP4s7aixItvpKnwFMWgzAnZyxEEVPO25QWglzoeXCkoYLpq
-         1fslInNdhHq0UqKkMiarNCRQAqcxyFnLlT+586j6lTfAVDXMVvGvSOp3GU5zJa/C1ZoI
-         /r6w==
-X-Forwarded-Encrypted: i=1; AL+hErFIRved0ezUE3dVTIhTCgng1XKpsnIqKLGwbHCjcEALFhZUM2D52NkMJ328IiUNJUI1LMLV4sFpS+m4ts2CDw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHJAJA+FVL8vlhooOrSlp+ohGGB9W3/pYIiQfrWuAOrzl5Spm5O
-	ISuDnEzbdFdzQETcEt6wF9L7w69zktm68xOVLOnkgDpNGYvC3Y5dBhVV
-X-Gm-Gg: AZFdTZcGCY8VT6/loYngb/tXr5BBFAgOO5mssN3qbpy7fucJdFTsE1FIf2tJd5BM/Nk
-	Zc6T8ygz8zPHHeXyLnuhAX1EKBKKSmWT08fBaGrXiFCEbHcpP5IpAPpD4I37yuxZIPPyHQAdmiy
-	P1btniRFvFwm2GxCu9tulq1k55b0x4J1dcikgFztYYWBOoir5vGrlKqAWdU+n6kIuGqpUxPNaGH
-	/CSBB+45IMZMQ/vis39MjpbtZWNyJlBGqM0WA9dTdfqo5hS+HmCM5TZIqU/J4MM9E2+C1/RxeA5
-	ZTAFWREpoMRHv0kBo+Czka16j70qlWL1oddI/9kPtIBfrHnDk2XhYHroaQ6jOYHJUJ00MeY32xZ
-	GBPs/jJIUset+dhVtF4qkkIgY6mQGmDrzrUQiiNJ9Ol10gnhqryiYDSanHVI5RVi4LJhuyz2aMh
-	ekdtM+uPjLAGGILyM4F9jgujnzRuj3ITKW3ty/uv4RaPuWuS/+xqRW6ElXXb5onBtlCDeDSGKVf
-	oVFQIHhd7rZEslrj2Ky95WBcUTclvtBZJf1lEb9FrKFAtgDqxuSV4WsvsNKwHh9rQuZs6hfDBjI
-	Eo4ZOhwNwhT1Ecr856zFxjyaXZR8Hi3/T+uKqxW8JpgTRU6pjejDfiFztxXc8Q5IAE8MskpE/bJ
-	djZXyPl/QzH/9hEm678ww
-X-Received: by 2002:a05:7300:1495:b0:36c:a42d:9bc9 with SMTP id 5a478bee46e88-38a9a516990mr2840175eec.25.1797696375889;
-        Sat, 19 Dec 2026 08:06:15 -0800 (PST)
+        bh=yyM3G5mlkKLTzX0t64IaDraUemAEfeOPX6eewPgo25U=;
+        b=OeGmNFBgQJR4EdrW+dh3HBxnChHxe4VM/kWAt3ROOuuuLprCB5ROIfq8gF91O4WE2H
+         LuB6xtyi69JXlIpvW5FC9iz3dUl6pxNkE6GE0wT1JZKqA/mBYGjnolw9OCCsyNj94+E+
+         iwrRWmwI7J859mTPKjx65I3tzLZypg5lCu29kQ/UbQUL+uXd3rjjSbf+DhNxnA6Y66tw
+         WCPvsS4a+A+FuzTUYzZChAvNHn+OH6nRhG0ttJLnKjOAm7N9NSlcrNliwpzPlKVe+QvT
+         stlt4e1dBgWqElLetqjTvTbxWCbo75M/IPColWHkXNqhAGT37NfK5NX08qAxK8gJ+Vpx
+         H0xA==
+X-Forwarded-Encrypted: i=1; AL+hErHFGLT5RlgLzg/Y2zZLv2shL7bNtx6iSTvwWdjh9No7W9QnHdIdq9aZgaze2WfhM7rml/fn+k/JZVpJTKcFYQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHutmQjwBj7de2/TrmyutZK9KA8124vZV+hjgg9/bxqDhMdvzmE
+	IUc+BQcGIxKPb/fGviwzTkmPvTIgBUOXDNx5mps9PXyB7oZDh8UgTPQu
+X-Gm-Gg: AZFdTZc5aJvJSvYuNHNuL7ehqZRPBOdNWlvUtVURuTf/JmFOFDEoqlGCXxqj65ALMWB
+	S2MHj9zd5TE7V1T7/t34MLFScfYNABYdQcR2Cb+E814VYHbCkEJfxUl/GVHSB9UNZJagPq41Tzw
+	BTM8/MIABhUFO8ezses54qeMKY7W2L5ewIn7ZiRqKa/Hgp/Vim8mC4pDXObVqOPYFlFbW3T6GOs
+	XkoBCerBzTXNUC22x6xR3UjqOg+qpu8ag558FAouGY0ndteSS4SzCTj3RaXMzsqfeb3s1cYJsbz
+	DWkJ4fqjBru9Hd6m1pzzkEj8Dcdq91Xw6k73TqcnW3rl0r3IsxciwWA0mqbNnNQyItF+YTiWtNF
+	nBzBJJ+Crp9DY14hc9P2a+cbpXipFQjIh0H/Ni7u9Ozz5wvkjdKyS/aaYBt0C55kt3mA9fLJIOA
+	anWhgcD+NkPOixQXpLB4Xq/KprsegJeomDz94gVyr6FmIIhxz3czSuAduSZNQD5KQqaHDbsl6jN
+	mZAQU3MVlZSyvSUHaLBp62yVIpxAVAlR7iko2fACemr8PulJCs9BJzDZ/ngIPMNTdiRb3WZKQXJ
+	JFZIpDJs259R8OnfqAhqIw5HWljARifCJk9pHWNwT8nbnn2Vx2s/kjifMlD4wfLAzFuS1/JCAE3
+	2tahKT/zbbP6Ga0ica8D6
+X-Received: by 2002:a05:693c:890d:20b0:389:aca9:1cb8 with SMTP id 5a478bee46e88-38a9d091e05mr1747139eec.28.1797696377073;
+        Sat, 19 Dec 2026 08:06:17 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm7640315eec.26.2026.12.19.08.06.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm7640315eec.26.2026.12.19.08.06.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:06:15 -0800 (PST)
+        Sat, 19 Dec 2026 08:06:16 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
 Cc: Quentin Schulz <quentin.schulz@cherry.de>,
@@ -91,17 +91,17 @@ Cc: Quentin Schulz <quentin.schulz@cherry.de>,
 	linux-input@vger.kernel.org,
 	mfd@lists.linux.dev,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH 2/4] mfd: rk8xx-core: keep the PMIC interrupt disabled during system suspend
-Date: Sat, 19 Dec 2026 16:05:46 +0000
-Message-ID: <20261219160550.2496966-1-weihong.guan@gmail.com>
+Subject: Re: [PATCH 3/4] mfd: rk8xx-spi: add system sleep PM ops
+Date: Sat, 19 Dec 2026 16:05:47 +0000
+Message-ID: <20261219160550.2496966-2-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-2-cb12621c1fb4@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de> <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-2-cb12621c1fb4@cherry.de>
+In-Reply-To: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-3-cb12621c1fb4@cherry.de>
+References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de> <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-3-cb12621c1fb4@cherry.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_080618_733035_F181495D 
-X-CRM114-Status: UNSURE (   8.06  )
+X-CRM114-CacheID: sfid-20261219_080618_737276_517F8743 
+X-CRM114-Status: UNSURE (   6.47  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -125,8 +125,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 29 Oct 2026, Jakob Unterwurzacher wrote:
-> Disable the interrupt at the end of rk8xx_suspend() and re-enable it at
-> the start of rk8xx_resume().
+> Add the same PM ops as rk8xx-i2c.
 
 Tested on an RK3588 laptop (YourLand CodeBook, two RK806s on SPI),
 v7.4-rc6 with patches 1-3, upstream TF-A v2.16.0: 5 of 5
