@@ -2,63 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256DA606A333
-	for <linux-rockchip@archiver.kernel.org>; Sun, 20 Dec 2026 00:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA79F606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sun, 20 Dec 2026 03:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GXPopsFH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OOxSZSE1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+KQUgzu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nuYIdhB+7AIDo98HIDXxGCcDubmxrHWdxCWNRxGWYLY=; b=GXPopsFH+KxTKw/+5DKcOusII6
-	yBzmuysORuhA0b5iQnEk6aAPn/KkAISThRgSEwcmCW2je92DT/BXHsphPl2Bf5siH6KwvS/cfdR6L
-	OnneCV85Y2k+nyyz/3Wsyy4kf1PRBUkiY3vkpbZ4wtYAJ9UnWIz6Ao8YFWGbCdN4ffVs06c/fnuk3
-	ii9lwC31tAZujkiefe4I7HOeFfIB0JVCZy4Ayc6EhFy2W40CMGpLFa1MbVFhJ7zP/7ZN50AWN0Qox
-	x34X34xyQ6bKxNebPvWMtczfWZ4TRc2bSsm8Anbaw46crXQ9+UPeO49ArbtfklKGcIdW26jfEtK3f
-	Q5G+WCCA==;
+	bh=For/+/EZygPukZ81pF8l2ZwBROS1Ju/gYUEiX60CgAU=; b=OOxSZSE1TN221SI1wo+TBnm2wi
+	Oq6IWFffbMuXNossQh+yi9mHFxrJR45HadnoQJy509PLX6x0NQ/z0Ji68P0ymJDSDftkXueMLgbdP
+	rLaKltN/ncBBrnD0ZnePgaDw24SeVMMgMlQDVqD9ifWinTNJ44hEMDkKRe/glsVR6Ysw9cJlvlfcm
+	HPnAF0g1jnZBLHzLKGZ7hcxAim4JodQTGu8rzC1zNBR4V/6H0nAN0w3O3B8+Z0okumvMYbmCS2x20
+	jkmkvXf8j2eoFyH63zk8orIYEnqyqbGKY2K+hfsmxriHTJ7BiVKV6BXEGG0BTfLxObumCAqjvL9+P
+	ir2mjJSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Bk-00000005VPa-1DvF;
-	Sun, 20 Dec 2026 00:54:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xf7sq-00000005fbh-3FQu;
+	Sun, 20 Dec 2026 03:46:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Bi-00000005VPN-3NP1;
-	Sun, 20 Dec 2026 00:54:11 +0000
+	id 1xf7so-00000005fb8-1RLg;
+	Sun, 20 Dec 2026 03:46:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 267166144F;
-	Sun, 20 Dec 2026 00:54:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E5C1F000D9;
-	Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 50D1241687;
+	Sun, 20 Dec 2026 03:46:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797738409;
+	b=CVF7lQ5ZLYJyEmQF3+TAZ64Z11yhPRpWTqGMvydiYPX+lcbvZXUwSi/HK6U1Sw1ZySeY
+	 EPH1AXhANWCYEjbafCko7vSbLn/J4/Ce7bRR19Fd7829t1cp5wYmMBoD9xiVxAlft+G+o
+	 vVy+gQr/sJhStxAt0xXEvJH6qKTFOGWuaDrpmeTo7YEB6ynFLS/S27mI0LP/vv+mqMMhT
+	 8ZFH/yDNhGanSKPhYRrMBUITyMX23BXiW6+rEQAv0y6WxoswV70NhcNwmzsSv+TTM15PW
+	 zf3B/RB1O1dz/Kn7OvV57GGpK07V5cKDX+3lBn3IJPB6kQkkoe8Njsq2zwJenzJDd0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797738409;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2ZWmwVh2Yjt3kPyy1LW2MRF616FzUz1XSEeNLtfYcfk=;
+	b=G1GHLE6N8UnPbjrpsoxO71L5IjQngejPZXil1sBne/wJWegkE9IQEn/syULpkbf+t/xg
+	 JY8IGRMmkPW/913d/jg+QHPYGR1orZw+FoyZg3hTs2s2R5dswUwTHq/w3Q86S6a+3C4ol
+	 7Uvf8Ne8faIoIjFZltxTytchnKRvdeOgiVYDiUxMaUt+EO4zE2c3X7PlEBsi83wM5kyqa
+	 rZrA+2qFfuhKMqexVMOfI8d17rDWYD4lTFbze+KOexuE5vLRgN/xbAIxOCqnZxEBXwIH0
+	 Xg7awQdUdpvLiAxmxMoE4EjKM8CSsjb7hLuV1Wy7vuJI/Aa0tlK8XNCHNWr8FEuymLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A6B5D1F000D9;
+	Sun, 20 Dec 2026 03:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728049;
-	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GyCzFOx2majTkVX96WT1BXS5m8AW3QJPFX1zPAuUxE77reBCuXrBFnCjpXdyTRSNe
-	 bkI5Fs2sp6mZF/+USEg8EtprhWWLsz/4V9mm67vra5kqnHZmRfHhe3WBqfb2klWSV+
-	 pfjsL43F0ywpI8yAReLz2WKTB2BZ3B7ziMQL7Ze1YRMXwZ6w3w8Sybdd8QuRKhHVGl
-	 36IOJZh8TtbKhw4jC9Bag/uOLw6yVub7klqour4BEak6cfB8H1aVlnG01Zdn/yGI2j
-	 szQY8EgLSljUFODnSWo5zX2hvoy9YkwPoNIXlb1CguwiqZ4kPznIm1Vp2bVcrr4H9o
-	 CetH3gP58c81w==
-Date: Sun, 20 Dec 2026 00:54:05 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261220-impose-yam-f3a8ffb9b3d7@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
- <20261218-elephant-scribing-a7eee8b9452a@spud>
- <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
+	s=k20260515; t=1797738409;
+	bh=2ZWmwVh2Yjt3kPyy1LW2MRF616FzUz1XSEeNLtfYcfk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=S+KQUgzuhlDEtRNBc4bWlBTB3dDlXHmtTAAaITDjx5bWLJxYovhRvek6jrc5s8Hba
+	 up35MmqfgJ6zonF1r32qyaWibMCdOUDiV+SqrtSrpHBNKonvbJmQQBUB3Fm+OHSwYU
+	 jcNbclzp1YQ7bPN9ZV6pEuOPw2sIFipdLKAWnIOeoFyZ9B6uixeJ8/CakdVhfL4Ujf
+	 lqz3aUDTDAIqRI8yjen0zLOiklXxFBi99IoWH5u8CtHGBiWZ5Esgq046Yxv9zEF5QB
+	 3b16f3pkyGZk4/rZgKfjL/Ukm5pdDWKoun/IwXanlKb75rPWOwxBwsyK2BOkOLmdtr
+	 K4arbULDCtppg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0387F55ADE;
+	Sun, 20 Dec 2026 03:46:48 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Subject: [PATCH v2 0/2] gpio: rockchip: Add RK3572 support
+Date: Sun, 20 Dec 2026 03:45:09 +0000
+Message-Id: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrB0wozXFq0gX+Rl1LBhJ2iKId
+ zfa5bd4b4fEUThBV+wQ+SdJwpJBZQFuMsvIKD4bqKJWkXqi8R5tMNFjeNcPTehwXCUgYWPJDrr
+ WShuC3K+RB9nud//6O33tzO5zDeE4TiXb2599AAAA
+X-Change-ID: 20261218-add-board-ok3572-c-gpio-2-4b2bf73717a2
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Ye Zhang <ye.zhang@rock-chips.com>, linux-gpio@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797738406; l=1931;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=6DMv3Mkkv8s+pzN3yUCw7bl4W0SlPZi3RemDkhAVM2Q=;
+ b=pLb/3MNG1hfzdJsL6IfOyp2lhtsh320FkWAR14ncvanMNE2xtSglpHSEHSF47O3/vwmczyU0L
+ MMx/Y3AGQxyDbNPNDdyGGBFuC7deqsJ68n/a/vW4J6jO9ng4CcEQViO
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,107 +107,76 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============8659617606059734084=="
+Reply-To: 1579567540@qq.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8659617606059734084==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rt3eQNL5gGPzpsWM"
-Content-Disposition: inline
+This is one of the subsystem submissions for RK3572 support.
 
---rt3eQNL5gGPzpsWM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This series adds support for the GPIO V2.7 controller on RK3572.
+It uses the hardware version ID to select the debounce divider
+calculation and supports interrupts routed to the primary IRQ
+(group 0).
 
-On Sat, Dec 19, 2026 at 12:23:06PM +0000, Arthur Saylor wrote:
-> On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
-> > Maybe just use "nuli"?
->=20
-> Hi Conor,
->=20
-> Thanks for looking into this and discussing it with Geert. I really
-> appreciate it.
->=20
-> As a Chinese developer, I'm fairly confident that the "NL" in "NLnet"
-> comes from the Pinyin initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the=
- Pinyin
-> initials of an online handle is quite common in Chinese online
-> communities, although I haven't been able to confirm the origin of this
-> particular name directly.
->=20
-> My only hesitation about using "nuli" is that I haven't come across it
-> being used as a name for the project itself.
->=20
-> "NLnet" may well have started as an informal name chosen by the project
-> organizer based on their online handle. It has, however, been in use
-> since 2023, across multiple generations of the hardware [1].
->=20
-> Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
-> large user bases in China, have also adopted the name. ImmortalWrt
-> already uses "nlnet,xiguapi-v3" for board-specific network
-> configuration [2].
->=20
-> Given the existing downstream usage, would it make sense to keep the
-> "nlnet" prefix and clarify the description in vendor-prefixes.yaml
-> along these lines?
->=20
->   "^nlnet,.*":
->     description: NLnet (XiGuaPi hardware project)
+The GPIO binding [1] is in gpio/for-next. The RK3572 pinctrl
+driver [2] is in the pinctrl tree.
 
-Uh, you know what, sure. Go for it.
+GPIO testing was performed on the OK3572-C with Linux 7.4-rc7.
 
-Please note this stuff in the commit message though about where the name
-comes from.
+Passed functionality:
 
-Cheers Arthur,
-Conor.
+- All five GPIO banks probe successfully.
+- GPIO0_B4 generates interrupts on both edges through the primary IRQ.
 
->=20
-> We could also include the Chinese name in the description if that's
-> what Geert had in mind.
->=20
-> I'm open to other suggestions, of course.
->=20
-> Thanks,
-> Arthur
->=20
-> [1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
-9aabd02922
-> [2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef3f48676=
-a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board.d/02_n=
-etwork#L114-L118
+Parts of this series are derived from the Forlinx OK3572-C BSP Alpha1.
+Thanks to Forlinx for their support.
 
---rt3eQNL5gGPzpsWM
-Content-Type: application/pgp-signature; name=signature.asc
+Thanks also to Rockchip's David Wu, Elaine Zhang, Finley Xiao, Frank
+Wang, William Wu, and Ye Zhang for providing the driver source files.
 
------BEGIN PGP SIGNATURE-----
+[1] https://lore.kernel.org/all/20261203-add-board-ok3572-c-gpio-v2-1-8198accf4fe8@qq.com/
+[2] https://lore.kernel.org/all/20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com/
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaycnKgAKCRB4tDGHoIJi
-0sETAQDPlW/aXkMijZWC1nqBpcMRa4uQDKDdsMtssB1c9+A0DwEAxQV7rJgclhoi
-msDQM7nSCI5GQW02uRDEsq8M/2RPLwM=
-=MAld
------END PGP SIGNATURE-----
+---
+Changes in v2:
+- Split GPIO support out of the original RK3572 series and move
+  the shared bank structure change to a separate patch.
+- Drop firmware queries and multiple parent IRQ support.
+- Select the debounce calculation by hardware version ID and use
+  64-bit division for the maximum interval.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
 
---rt3eQNL5gGPzpsWM--
+---
+Raw dmesg: see the v1 cover letter.
+
+---
+Cunhao Lu (2):
+      pinctrl: rockchip: Add GPIO version ID to bank data
+      gpio: rockchip: Add RK3572 support
+
+ drivers/gpio/gpio-rockchip.c       | 24 +++++++++++++++++-------
+ drivers/pinctrl/pinctrl-rockchip.h |  2 ++
+ 2 files changed, 19 insertions(+), 7 deletions(-)
+---
+base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
+change-id: 20261218-add-board-ok3572-c-gpio-2-4b2bf73717a2
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
 
 
---===============8659617606059734084==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============8659617606059734084==--
-
