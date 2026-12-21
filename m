@@ -2,111 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9693E606A31A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 07:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FBD606A31A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 09:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BwyWsJTi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lykYQgYq;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=O2dH+aGP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3c4RpIJTgiy/T6h3qvKdmiwb4Dw6DbpwPpeLERctCJc=; b=BwyWsJTipBtsspo1reQI2yS656
-	w2dy0Tuc7tqZFkJFziGiBurM50RYlhDm7zU+LeHbmCKOen8xeb6+k6w4IK+lMqLrTCZqVeMSImj1a
-	p9pAh6AbL31Ykl0lzHOJktqY6P5h6mIqA2HL2OH14T1mynEut7nU6GhI0R/dEDsa/oC5AXmXinZlS
-	IdYUk6Pg5bfOjHy0RKqjhpNyj5yH4TXB1Krhds/vSc/ovl5Vl2+eom5LYU/I9bv/LfPSexrwxZTy4
-	UnxM/Jry5KO7X+OKs67gDzhoqKzRwQxDykpdzlpFWOU79X0YqZQ5u2lKKVbztyy5WJKFwDmoG5YbQ
-	wYJ+DUng==;
+	bh=4QhHONWE+/CgueFoT2Z0uCRuYRHivJVg67qlr2hZBIs=; b=lykYQgYqo3IYlMZXky/I4nST6j
+	cvEXpKYD/RXhcaI2wUuCv5cL4zb5lNqicKdszyvkgYoY7tzfD9l5okc734L0A2GKcUBFQ4x1JSGpl
+	BNSgrcDN3I5e5aHhnIN788tCk0AVfdDKSxlLYlTa9XoYJjYGHMeQe4fpjU8BQh38WHNZhcAhh1W4X
+	L0Jm6d6gf7coFUh2BDhTUocla4hrPyjI6XlQW2wvqGowgrXqgTAX6uSIZSo158uuwJZmrq8fLLUuA
+	L//gVu1+sBy9Cj3NcuYSc6FS/yMXB6N5B7yi1tQ2obRFRq0zh44LkKRFF6F86jXR2z4EJfAgq1aP3
+	8Pd1EcOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYFO-00000007P2t-2FbX;
-	Mon, 21 Dec 2026 07:55:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfZPz-00000007YE8-0SBh;
+	Mon, 21 Dec 2026 09:10:55 +0000
+Received: from mail-m82135.xmail.ntesmail.com ([156.224.82.135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYFM-00000007P1g-2iC9;
-	Mon, 21 Dec 2026 07:55:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE48B41469;
-	Mon, 21 Dec 2026 07:55:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E96E1F000D9;
-	Mon, 21 Dec 2026 07:55:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839751;
-	bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FSWxK0Eu521Kx5369motr3wjQONRpEFEMptnRH8XQDF/1qy/aSclkio+vMuahCXyr
-	 c6hSVh3TJwTpYuYptmpH948asCAnyJGTh/aOjp7zZsda0fK7TQOUQOWnHgH3yUZ4Kr
-	 2uGS0YLDBBKHziceqd8gf/k3TOjn7x6oe+JwRx/pyej7WW+revbBlPeXqMxXhkHxnH
-	 0HiQBgO8AqCsExPm+BmjE9JaSuGvAs6VN8RlpJ/eHKU070kdyxhc4/xckCT19eGTHo
-	 uSMHqB/yQIfakIgDFss5Mqqn4ooXKv2sR1DmukEGYK6jwVeE91dvxanTDbrhdMauA5
-	 KgE+uLzpX6rxg==
-Message-ID: <2dd67c35-befa-4407-947d-b30aea686fee@kernel.org>
-Date: Mon, 21 Dec 2026 08:55:44 +0100
+	id 1xfZPu-00000007YCy-3i4I
+	for linux-rockchip@lists.infradead.org;
+	Mon, 21 Dec 2026 09:10:53 +0000
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71ac8376c;
+	Mon, 21 Dec 2026 17:10:38 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>
+Cc: linux-mmc <linux-mmc@vger.kernel.org>,
+	linux-rockchip@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH v2] mmc: sdhci-of-dwcmshc: Move Rockchip CIT setup to CQHCI core
+Date: Mon, 21 Dec 2026 17:10:28 +0800
+Message-Id: <20261221091029.3939905-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/13] accel: rocket: Introduce per-SoC rocket_soc_data
-To: Midgy BALON <midgy971@gmail.com>, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
- Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chaoyi Chen
- <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261217001735.3242899-1-midgy971@gmail.com>
- <20261220231308.40951-1-midgy971@gmail.com>
- <20261220231308.40951-6-midgy971@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261220231308.40951-6-midgy971@gmail.com>
+X-HM-Tid: 0aa297ddfe4d03a4kunm79d6ebf528be44
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR8YVkpOGU0YQ0pJSh1LGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=O2dH+aGP7pAT7vgjqE+/Av8nscDxmfLOlYhid/sPPLC7iEANfefT75ZHexbVcUUGC+QJ0SDsJJa5IB4qfN7jeIAfBRFB5ukVNgcHOFk4ZkHV2H7epXlu6QyAqwNCuya4/7KvBDwjFOHKviAJnJCIueuI5ZVY85AYaf3i3vS5j9A=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=v8lgP2egZzyjlki/wdL6Pt2Mo03U8E5bMA/YIj5LXaY=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_011052_318832_BE2B9AAE 
+X-CRM114-Status: GOOD (  13.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,35 +70,88 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 21/12/2026 00:13, Midgy BALON wrote:
-> Add a per-SoC data structure carried in the OF match table, currently
-> holding only the NPU AXI address width, and use it for the per-core DMA
-> mask instead of a hardcoded 40-bit value.  No functional change: the
-> RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
-> address width.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/accel/rocket/rocket_core.c | 7 ++++++-
->  drivers/accel/rocket/rocket_core.h | 9 +++++++++
->  drivers/accel/rocket/rocket_drv.c  | 6 +++++-
->  3 files changed, 20 insertions(+), 2 deletions(-)
+The Rockchip CQE implementation programs CQHCI_SSC1.CIT in
+->pre_enable(), but that callback is only invoked from cqhci_request()
+when !mmc->cqe_on.  It is not called when CQE is enabled during card
+initialization, on the first request after resume (after
+cqhci_deactivate()), or after SDHCI_RESET_ALL.  The reduced CIT is
+therefore only applied after the first cqe_off()/cqe_on() transition.
 
+Use the generic cqhci_host::cit field instead, which the CQHCI core
+programs every time CQE is enabled in __cqhci_enable().  Provide the
+value in nanoseconds through cqhci_cit_ns in the Rockchip platform data
+(10666 ns is 256 timer cycles at 24 MHz), so cqhci_init() converts it
+to cit, and drop the SSC1 write from ->pre_enable().
 
-I do not understand why drivers depend on DTS. They cannot. Please read
-submitting patches in DT to understand how this should be organized. DTS
-CANNOT go via accel subsystem.
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
 
-Best regards,
-Krzysztof
+Changes in v2:
+- Use cqhci_cit_ns directly(Adrian)
+
+ drivers/mmc/host/sdhci-of-dwcmshc.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
+index 5ec02b250de5..022dd14a3e98 100644
+--- a/drivers/mmc/host/sdhci-of-dwcmshc.c
++++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
+@@ -288,6 +288,9 @@
+ /* CIT_NS for the JHB100 SoC */
+ #define JHB100_CQHCI_CIT_NS		320
+ 
++/* CIT for Rockchip SoCs: 256 timer cycles at 24 MHz = ~10.66 us */
++#define RK35XX_CQHCI_CIT_NS		10666
++
+ struct rk35xx_priv {
+ 	struct reset_control *reset;
+ 	u8 txclk_tapnum;
+@@ -705,11 +708,6 @@ static void rk35xx_sdhci_cqe_pre_enable(struct mmc_host *mmc)
+ 	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
+ 	u32 reg;
+ 
+-	/* Set Send Status Command Idle Timer to 10.66us (256 * 1 / 24) */
+-	reg = sdhci_readl(host, dwc_priv->vendor_specific_area2 + CQHCI_SSC1);
+-	reg = (reg & ~CQHCI_SSC1_CIT_MASK) | 0x0100;
+-	sdhci_writel(host, reg, dwc_priv->vendor_specific_area2 + CQHCI_SSC1);
+-
+ 	reg = sdhci_readl(host, dwc_priv->vendor_specific_area2 + CQHCI_CFG);
+ 	reg |= CQHCI_ENABLE;
+ 	sdhci_writel(host, reg, dwc_priv->vendor_specific_area2 + CQHCI_CFG);
+@@ -2160,6 +2158,7 @@ static const struct rockchip_pltfm_data sdhci_dwcmshc_rk3568_pdata = {
+ 				   SDHCI_QUIRK2_CLOCK_DIV_ZERO_BROKEN,
+ 		},
+ 		.cqhci_host_ops = &rk35xx_cqhci_ops,
++		.cqhci_cit_ns = RK35XX_CQHCI_CIT_NS,
+ 		.init = dwcmshc_rk35xx_init,
+ 		.postinit = dwcmshc_rk35xx_postinit,
+ 	},
+@@ -2176,6 +2175,7 @@ static const struct rockchip_pltfm_data sdhci_dwcmshc_rk3576_pdata = {
+ 				   SDHCI_QUIRK2_CLOCK_DIV_ZERO_BROKEN,
+ 		},
+ 		.cqhci_host_ops = &rk35xx_cqhci_ops,
++		.cqhci_cit_ns = RK35XX_CQHCI_CIT_NS,
+ 		.init = dwcmshc_rk35xx_init,
+ 		.postinit = dwcmshc_rk3576_postinit,
+ 	},
+@@ -2192,6 +2192,7 @@ static const struct rockchip_pltfm_data sdhci_dwcmshc_rk3588_pdata = {
+ 				   SDHCI_QUIRK2_CLOCK_DIV_ZERO_BROKEN,
+ 		},
+ 		.cqhci_host_ops = &rk35xx_cqhci_ops,
++		.cqhci_cit_ns = RK35XX_CQHCI_CIT_NS,
+ 		.init = dwcmshc_rk35xx_init,
+ 		.postinit = dwcmshc_rk35xx_postinit,
+ 	},
+-- 
+2.25.1
+
 
 _______________________________________________
 Linux-rockchip mailing list
