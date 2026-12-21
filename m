@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50635606A330
-	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 16:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC911606A31A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 16:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ty0cQGgi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZI2hWsRV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SJf9xOv5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qN3tzvPO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=B70dUc+ywOnpvv9yaXTdR3S/CpJLQ0nSLeFnEFNjaKo=; b=ty0cQGgiNqSBoQZ3UVZpwB5fg7
-	BAIQzTshaO5EeY6D/be8lGVmLBLHespTb5I0IIegXJueMt2hdRsGLYQ9ZcSfu/2lqf1QeLLhH0he0
-	0FNHiXaO7AMtiJSWg5uhkYqAPI2y1Qev2c62gw43mcHV6tPH4Avr2h50fCdnka+KbrFYJI7CE8Kpi
-	ICdBio0bugCqqIKmpbInGPQr8O5UFAQWc3bqaqLdWV1hnIptR6Dpa6izV3yYCb3nuPiGIH8QdGkvu
-	tISxVSVRc0z0ilG9PZcH2MM+++CIJMgn9GFsRm2qhB1lfkGiSDcC5AML6o2Z+j7SwBrHUkJTDER9S
-	MIjNwTzg==;
+	bh=63rp9utbXr5EJNkgadFxDtK8/ZsbPN/XEhLAz5HTxbk=; b=SJf9xOv5Go0Dy0lyzIbGaDKJUI
+	kQL7BUfZG8fuwUqHL1UUhqdsCKxOgJ7y08sdAFjjdVSu5yf6mG/R0nsFQVQQm+PuERIPnUkRk2cI7
+	6CWySB+B44u8LJms0BbuQmEEgkLuku6EOCzErcPLoqBU1IeaIPBexED9fwOtkVx6X1UlY8pbqsHpQ
+	29GQpCidaGDh8nvTpr9not0rTMlpUysYMzCjy0HWVWFEF609qP+TWKo3P149Nro1fCY3WfKaGNfVP
+	+faL47jlzh0Wb33RrhHWlAxL0j490zq6VTMBNIrfq6XhdJ44wljlfFg+WDIH5vyD7wph5TSPn0d+v
+	9CSTrB4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgK4-00000008Ys4-0Wcl;
-	Mon, 21 Dec 2026 16:33:16 +0000
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+	id 1xfgYb-00000008avj-3eNI;
+	Mon, 21 Dec 2026 16:48:17 +0000
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgK1-00000008YrM-3Jcx
+	id 1xfgYZ-00000008auP-2KNM
 	for linux-rockchip@lists.infradead.org;
-	Mon, 21 Dec 2026 16:33:14 +0000
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so93305a91.2
-        for <linux-rockchip@lists.infradead.org>; Mon, 21 Dec 2026 08:33:13 -0800 (PST)
+	Mon, 21 Dec 2026 16:48:17 +0000
+Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so2564916a12.1
+        for <linux-rockchip@lists.infradead.org>; Mon, 21 Dec 2026 08:48:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797870793; x=1798475593; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797871694; x=1798476494; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=32jQBDfWlkwW5jPSU+h8iRzRa0X1hr2hOIDoXyL1xNA=;
-        b=ZI2hWsRVKfJ20+hJtf4oq/PIQzNeVGYt/I+aCe9kOYbMlv6QQ6mXz6xJaHt0+nUD8k
-         usk+YS0MvFXmUSYvYh6/El8kOrwi6Occ8w+hduQzGtjnLknxMtq6erFCzRKbGljk26d+
-         z6CRLg5DwNkHn7fBUmM+2Nzpp4geWryDtfP5CACM1rsOoOaQvGVBrgC3RBJ/QYLkQKqX
-         MczEQruFDap9IeXlNHrBD1kh04Dg6IJTBzerg1XzhMaxKutzuhSDSYEhK1L812YdzO1S
-         1SPCZioeom8U8tfEZU5li4oRMv/aMBgnGQvVkPKqiTbinC80t9JEslt/n0YwdYOTFMYy
-         JNpQ==
+        bh=ou+by95Pv+rO+11SHq5c9WREcdFHOlFLtB8L0fMSePw=;
+        b=qN3tzvPOdFfukfEyGeDcIO0mwNcNuE7+vmmQ5y7YXTwEhkkvSvnBn+vC6a87U0X6bm
+         mlxKQs9Hsy22tjBoIQ4k/AjHHoVTOK8xHeQ9ouKwwFVlNGKJoPXSqukGquB+ptd3oQYC
+         L3+fDRmc2CL+0Xh/G0tvWB1xqKl65RnptASTeniZxh00YZOO9nbh4GfKborN3HQr1NgP
+         Vc4bh1JmbRjazGlZX5LVoBNFbEOFAaB5U7ZjcU2dLE68fSYUDblCmcYp6EJs2/qN3y9i
+         MDibqh5Kef62mZHsbR4bFYXqONsyd1jMLXCC45m16KxAjNSeh8LViGUgYwmMXVyRTL2b
+         u34g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797870793; x=1798475593;
+        d=1e100.net; s=20260707; t=1797871694; x=1798476494;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=32jQBDfWlkwW5jPSU+h8iRzRa0X1hr2hOIDoXyL1xNA=;
-        b=vCyczMLbNzLEDpZHvdDMKl+mRxmU8vuLdYH6Lr9JD0/rra+B8vs77qmdkdWnd5nDyl
-         i4JS4bk7CPCbcEKCatMhWBidu4D0gYtN0CBq/oX7Zv0kkSLJsS2pspCsFJ+kt9yGRjr4
-         7x8DfbSKPUNjwZUPNVJZtNqJmtIlzPdfXVRucPk0NVCpwgBCWZb5EEWXxdcbrKBM+6+/
-         ONZpz8vKzJvyNuWNlkdDaYFs+kI8A1Dm8hRmXXmylPKgbGvQe2ySeZapBdezt3hpSqKf
-         YDPYhMexgplW3+o5jaJF4adHe8RSnCkgVP5yW7KPgofE2+x4jKoaZBwGn5OIdkS74u4x
-         Oeww==
-X-Forwarded-Encrypted: i=1; AL+hErF5vSALCxGjexYSurxydb+HRPJAz+cv16f08sjNQnjis82l/jLK/Qsh7AgK2ewWJa85FzYkFjjg0j0Dyg1+HA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEcP0xgvwyWv8kX++xXe23boHsr6JCN6PyQerHu0z4tY4Fa2b1W
-	gbytj7hs8ND/ymX4+YjtSi3Wxe1IQS8RWjKDXr+z3vniAmgzfANvh8jX
-X-Gm-Gg: AZFdTZd1JaEOgduA86oVzmywu9sI5hoC2Ga7S5/wb0xaD61YxlGW3EKnw6LXmfKj6IR
-	kHillGd8uKznW9WD+1RyKtjb2xAUCBH0wH9JZgjptUp8Du9LGVECSzoykuJZopb4GHI9eN6pq66
-	QXyvl3x5tXdk5v7v/t0kiE+aCXIuKS1B9T5p8ka2ntb2BzM8U/pu2l4g0axELEnTMQLVjXCyNz+
-	oy6SVg9+WK39LuqV0Zl67jp7wSNQ4GTv4E85G1ZT3v+vViEZc2VN+0VRXJuVemsA7R2OQ1AY2vM
-	4ONtJ58TqWHCPvCuBLtyoQfTGBVmSzPp7eoUMbG4R6fDnj5BpJrbP9AQLzEZdKaP9VwTRuxNV/U
-	E0I7wLcaSG2smSUL+cAY6mNRuzBGGAJsWY8AMj/sSVztHNw2QGAfbFCZVA/rSWTr1bDqZEFnfbB
-	WeiTMxPM5TpU/IcRRWXR5YNNupsChddFfNLw7KMw7pUuFYPxiAyANDrZwyd48Z8Uc/WyUPm+aLz
-	OvCaIAZd+Wu45NE3qwVaFY6xf8E8Mt8tmR/EnhXpkSZrm4BhEU9zmWif/Gw9ZejjSeqfB3mCrMS
-	4k6jvEsZIjusjTgsN/rslSrH+88UdKeyHiGnXLvFT9T2stBvgC0ji0VnpqzIBu6VUCe3
-X-Received: by 2002:a17:90b:2ec7:b0:3bb:ab70:928f with SMTP id 98e67ed59e1d1-3bbab709300mr746010a91.20.1797870792515;
-        Mon, 21 Dec 2026 08:33:12 -0800 (PST)
-Received: from fedora ([103.176.18.219])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm10471159a91.10.2026.12.21.08.33.08
+        bh=ou+by95Pv+rO+11SHq5c9WREcdFHOlFLtB8L0fMSePw=;
+        b=1X5v5Dk8OBEQO3D2l2wYL+n2aAN7MrzI01CpVWkm5QRzxJToFb8X8/z/XC0yDzPhgv
+         w9lZDoSRyL5ADFmjFTCk+PSzD91mdJZYzXT6AF/f0BKD1BtF/Vde9UBPlF58vzwBoUSj
+         vhmnY48rIxxmqzRUsAxISYXrrHJXm/AtBQ3nhHVj5P8KTQT8RKcUsS6P1RVcTbUBST/I
+         NGknUUJMVertxnCCBzeGUN7uDsQOZ2Fex5RrIIxZmf7TAjLlkG7TSrp+pGLpCMWdnMRt
+         yl4RLmtVTLdJ4NefyBygHm6A4I8kDy3SohYtuCD5QRzEXbwy+c2ZEq/3X0M8N6LBExGQ
+         R9/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFLaMHqnMHhYYPGCcH0QcHLF5II9pSMiZsw95Svqm38p26E+7+UjKRZONiVaDCqUMpj83wTimlryvRXRPYKlQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGmgrIgtCzzxZVnO7axpGCksl+w6y14keOCOGgxaKzfoXVeuYD9
+	ig/uBQ1IVSZS24w8UxKdpUkY0sC2P9iHV0ACR0fwuMO6njw7Tsg1dMBC
+X-Gm-Gg: AZFdTZdxniBez+8pIpDaMGmkxhBfZ1TVB0aNMiFhJ5zWMgVGfR/OnN22DolrN18mUQv
+	o5MdlsOJzL/JCCwFDVv2FYqVNqiNA1B5t6DLzgLe+rstbXFh5F7kuvpis4k5GikJL+VEkTU7xR+
+	g3z9Wfi9ILBbew6PL0zzAsbqa/AZTb24sy9F10oKE5PLZ3u/vtzloZH9NF5RjWS4bcUoNIdz2XY
+	UM4Wp9oGE2u5NLBOwqvCH7fAE1nf7YeYV4bV1PwqHVJ1za+vKhgkE2zrz4MErLDVAGiQ/lr3vyM
+	Q5cOTNXZxaoN6Qr7RegsHKFBVyJphAkp37SyXHd4O3Klb1qrjn0Fp1DLF+7xPz7UNjO7P7lhmgV
+	48CwiffABNF9ukURRbkor2bpvNFk5cUr+Tflu+/0+JheDJejEpuoKzZcap83cMW+O7uTPEaCCMP
+	kiEecCEo8Uvy1Zt5o0XMP6wdCUGMItv/LFox0OGE+vhjZ4cyld0lniWegYLCHP/aDFAtrlqDcB4
+	1TJ8X0k3tpvjlqITu8OLFMjraySI1q+84N06NdL+HXC1M37N88ogby/cDEtUO0EC0PnkDCAKDqd
+	pMM3Zi1FgDqjBJzbB9RH9tH3kgVi6xg3u3xMliQc+eHIh40=
+X-Received: by 2002:a05:6a20:a111:b0:3e2:8f4:ce69 with SMTP id adf61e73a8af0-42cb399a637mr6770441637.5.1797871694465;
+        Mon, 21 Dec 2026 08:48:14 -0800 (PST)
+Received: from fedora ([103.176.18.217])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm6567652a12.0.2026.12.21.08.48.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:33:12 -0800 (PST)
+        Mon, 21 Dec 2026 08:48:14 -0800 (PST)
 From: Samir Alam <imlunex2011@gmail.com>
 To: hjc@rock-chips.com,
 	heiko@sntech.de
@@ -84,15 +84,15 @@ Cc: andyshrk@163.com,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	Samir Alam <imlunex2011@gmail.com>
-Subject: [PATCH v3] drm/rockchip: rgb: switch to of_drm_get_bridge_by_endpoint()
-Date: Mon, 21 Dec 2026 22:32:51 +0600
-Message-ID: <20261221163253.60472-1-imlunex2011@gmail.com>
+Subject: [PATCH v4] drm/rockchip: rgb: switch to of_drm_get_bridge_by_endpoint()
+Date: Mon, 21 Dec 2026 22:47:55 +0600
+Message-ID: <20261221164757.62669-1-imlunex2011@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_083313_823863_6AA360DE 
-X-CRM114-Status: GOOD (  11.59  )
+X-CRM114-CacheID: sfid-20261221_084815_629678_B35DBB78 
+X-CRM114-Status: GOOD (  11.84  )
 X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,6 +126,9 @@ Compile-tested only
 
 Signed-off-by: Samir Alam <imlunex2011@gmail.com>
 ---
+v4: fix teardown ordering, drm_bridge_put() now runs after  
+    drm_encoder_cleanup() so the bridge isn't freed while the  
+    encoder still references it (potential use-after-free) 
 v3: rebase over the (linux-next) conversion to avoid conflicts;
     remove dead NULL checks since of_drm_get_bridge_by_endpoint()
     never returns NULL, it returns a valid bridge pointer or an
@@ -138,7 +141,7 @@ v2: use of_drm_get_bridge_by_endpoint() instead of the also-
  1 file changed, 9 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/gpu/drm/rockchip/rockchip_rgb.c b/drivers/gpu/drm/rockchip/rockchip_rgb.c
-index 4cb12eb67a..cb37927869 100644
+index 4cb12eb67a..a7ac4da317 100644
 --- a/drivers/gpu/drm/rockchip/rockchip_rgb.c
 +++ b/drivers/gpu/drm/rockchip/rockchip_rgb.c
 @@ -14,7 +14,6 @@
@@ -206,23 +209,23 @@ index 4cb12eb67a..cb37927869 100644
  	rgb->bridge = bridge;
  
  	ret = drm_bridge_attach(encoder, rgb->bridge, NULL,
-@@ -171,6 +163,7 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
- 	return rgb;
+@@ -172,14 +164,15 @@ struct rockchip_rgb *rockchip_rgb_init(struct device *dev,
  
  err_free_encoder:
-+	drm_bridge_put(bridge);
  	drm_encoder_cleanup(encoder);
++	drm_bridge_put(bridge);
  	return ERR_PTR(ret);
  }
-@@ -178,7 +171,7 @@ EXPORT_SYMBOL_GPL(rockchip_rgb_init);
+ EXPORT_SYMBOL_GPL(rockchip_rgb_init);
  
  void rockchip_rgb_fini(struct rockchip_rgb *rgb)
  {
 -	drm_panel_bridge_remove(rgb->bridge);
-+	drm_bridge_put(rgb->bridge);
  	drm_connector_cleanup(&rgb->connector);
  	drm_encoder_cleanup(&rgb->encoder.encoder);
++	drm_bridge_put(rgb->bridge);
  }
+ EXPORT_SYMBOL_GPL(rockchip_rgb_fini);
 -- 
 2.56.1
 
