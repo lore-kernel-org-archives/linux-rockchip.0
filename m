@@ -2,70 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C641606A31A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 19:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E42B606A31A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 19:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TQeNbKSi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1YGendT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEN9LDIV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czf/xcUn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CLzHnHV/RvdHSyE+7vjGWCwwbBrynV1aDcLcpBYoqZo=; b=TQeNbKSiZ0v31h44Ku/jbBEByE
-	tLjrBoSVkG5fQb3kmaqOaXC/Gz2sV/PosP/SVxVIzXikNzuqDf0gJbD/vTElwnQfDr1pZre3VAB6v
-	nQh6JTDQJhc6S3MeyS2Lb5gPehRlUlyguZvWHbdxWJdAPZ2zrl1ytrejgn4kNY4Z67RhfeTUvYfjg
-	+u9XlSPmDOA56XhUFem1rhgKJpirDP8TvnhN1lSjPFn2Y2Un64oQuuizNbid4yqklNvbRWdAvnaW0
-	9Qpayo7OrNwTIydOAdv9cHu2DcTwvvP9aSNoI3TpysJYvKztXQ5mOqNLQSiXJXc3RufDMRghRPKA+
-	12tLuRXw==;
+	bh=YJiGEikL6vJvB3azlQmf9l0eVticWGGxQLw+Sdg0Uhc=; b=gEN9LDIVvSoWm/E7r5rOJaON45
+	6VDCynfAkuus/P3FNqLG73Q2x54yNSy6+DXKWLLTWpYquMdq1I+PFY97mkx2IDKnZgTCSwpg9f1XW
+	1UDmny2hSF3zdHQpZtrxvYioqTjb7OsQK0sK3RcIxEQgexYbk7FmNtRuqo9ewLaJKuYLE7/u1wldd
+	Dttz3dqpKOk48Dp4HP4Q+yqkMEU7w0UJtj2t5zqA1/zPSHYYc7klDQSMdRwdO58bd5jYmv23phx4H
+	0k0W+7xxYwxuywYIlTtDk2kas1R4b1Czdd+UhWynTTq4/C0idNYKeNYewLjgY5D6rHks/3HOaV5F1
+	H0gxYUQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfj3X-000000096ZS-3GQD;
-	Mon, 21 Dec 2026 19:28:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfjEg-000000097rM-0XZn;
+	Mon, 21 Dec 2026 19:39:54 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfj3W-000000096Z6-0pD3;
-	Mon, 21 Dec 2026 19:28:22 +0000
+	id 1xfjEe-000000097qx-3hXc;
+	Mon, 21 Dec 2026 19:39:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7FFDA42445;
-	Mon, 21 Dec 2026 19:28:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D041F000D9;
-	Mon, 21 Dec 2026 19:28:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9BEC440B50;
+	Mon, 21 Dec 2026 19:39:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9E1F000D9;
+	Mon, 21 Dec 2026 19:39:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881301;
-	bh=ugZ/bk1zh4L5aFJQeDv4Iu3HvV53+Cm7EvKy2zi0p2Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e1YGendTGeiPxcg43uUVTkjgOz+3+696rzrBGZL0gOOdA2sMl7Ibe/C9awYfZ9cyV
-	 fFatxPqxAr5tEOIbPvmp7Bt1rCGJ41AOGcyn+f3wsb9CqufVNVQGkvhOOM37CtTV/Z
-	 7y6zD0/i25HIuxVWK/rZK30tLxDHirZmlgYeIXz4VH4VGGfinjuofVEv2YJSA75XKj
-	 uRvDj4ePMzlny0CwmmDf3iYdx2ReqJTDpHOmoK9AwHHAKuM0+wiueHoRL/ZXdaiiBH
-	 0ICgPhucgj/qI6fmMFFJEuwMPDhK9p0xZQkrF5jR5C/r4Wy/2jGBO9z2Oz14Bp4Xtn
-	 upyW4lcsllsnQ==
-Date: Mon, 21 Dec 2026 19:28:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
- Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>, Jessica
- Zhang <jesszhan0024@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
- and MXC6655
-Message-ID: <20261221192808.0eafbe56@jic23-hlaptop>
-In-Reply-To: <20261220223720.483103-6-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
-	<20261220223720.483103-6-dieselnutjob@tuxtab.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797881992;
+	bh=4SjAiR53mQaBQ3nJEfLw3mJcE8Z8//rVOCeDAqPsoys=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=czf/xcUnlb3o240pRhrARXRncN1MNNH01aMDJtCsYPJyYLS+QKdgyHALW+cYj23av
+	 M0MAh0IqzzTe+x7shdta1PozAriueDF6t5gGvPlK+omrkyOpFP4d32EvzQ0G/w2Aj0
+	 M6BOAhIqOc+0Ve9K1H/WunLUf3+qi1RppMZpz71z3QYuYOe+29XV3TBJ6uFFVpq0R7
+	 fWN4ZbYuQCRmagt46B3zBaAFF/hxEQdu4cTfhrhlT2U5sQJngjmGSWCzlCKCmQSHs6
+	 BWhCtpndXxPWcuH3yMTrxY5Z+P4mZz11mZrmudi8UGr0CcuN7UjMx+MAmIta3TQ2wW
+	 BHeDKPxOfDh+w==
+Date: Mon, 21 Dec 2026 19:39:48 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Jonas Karlman <jonas@kwiboo.se>
+Subject: Re: [PATCH v11 04/05] dt-bindings: iommu: rockchip: Add the
+ rockchip,rk3568-npu-iommu compatible
+Message-ID: <20261221-channel-subway-90c4901a5767@spud>
+References: <20261221115714.99826-1-midgy971@gmail.com>
+ <20261221115714.99826-5-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <20261221115714.99826-5-midgy971@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,139 +71,94 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============6570729046350822849=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026 22:37:18 +0000
-Philip <dieselnutjob@tuxtab.com> wrote:
+--===============6570729046350822849==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MWAVVGjLeaTrp27/"
+Content-Disposition: inline
 
-> The MXC4005 and MXC6655 are listed as trivial devices, which rules out
-> the mount-matrix property that the mxc4005 driver already reads and that
-> boards need to describe how the sensor is mounted. Move them to a
-> binding of their own that allows it, together with the optional
-> data-ready interrupt and the supply.
-> 
-> Both parts have a single supply pin, VDD; the I2C bus level (VIO) is
-> set externally by the pull-ups. The supply is optional so that existing
-> device trees without it stay valid.
-> 
-> Written with the help of an AI assistant (Claude); reviewed and tested
-> on the hardware by the submitter.
-This AI tool use section now belongs under the --- 
-> 
-> Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+--MWAVVGjLeaTrp27/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Sign off needs be a recognisable name. Whilst it doesn't have to be a ful
-legal name, there are a lot of Philip's in the world. 
-It does seem that with your email adddress / dieselnutjob is easy to
-associate with you. So maybe that's enough.
-
+On Mon, Dec 21, 2026 at 12:57:13PM +0100, Midgy BALON wrote:
+> The NPU's MMU is not the same revision as the other RK356x MMUs: per
+> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
+>=20
+> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
+> add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
+> untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
+> must keep the plain v2 behavior.  (The ISP MMU has the same limitation
+> and can use the new compatible when its DT node is added.)
+>=20
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->  .../bindings/iio/accel/memsic,mxc4005.yaml    | 56 +++++++++++++++++++
->  .../devicetree/bindings/trivial-devices.yaml  |  4 --
->  2 files changed, 56 insertions(+), 4 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> new file mode 100644
-> index 000000000..d652fa534
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
-> @@ -0,0 +1,56 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/accel/memsic,mxc4005.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: MEMSIC MXC4005 and MXC6655 3-axis accelerometers
-> +
-> +maintainers:
-> +  - Philip <dieselnutjob@tuxtab.com>
-> +
-> +description:
-> +  3-axis I2C accelerometers with selectable +-2G, +-4G and +-8G ranges and
-> +  an optional data-ready interrupt.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - memsic,mxc4005
-> +      - memsic,mxc6655
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  vdd-supply: true
-> +
-> +  mount-matrix:
-> +    description: an optional 3x3 mounting rotation matrix.
-> +
-> +required:
-> +  - compatible
-> +  - reg
+>  Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml =
+b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> index 6ce41d11f..2c275d59d 100644
+> --- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> +++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+> @@ -23,6 +23,9 @@ properties:
+>        - enum:
+>            - rockchip,iommu
+>            - rockchip,rk3568-iommu
+> +          # NPU/ISP MMUs are an earlier revision whose page walkers fetch
+> +          # DTE/PT through a 32-bit bus (see rk3568-npu-iommu in the dri=
+ver)
 
-We'd normally require vdd-supply whether or not the driver
-actually turns it on, or fallbacks can be used.
+Not really sure why this comment is required, but not askin for a
+removal.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Otherwise this looks fine to me.
+> +          - rockchip,rk3568-npu-iommu
+>        - items:
+>            - enum:
+>                - rockchip,rk3576-iommu
+> --=20
+> 2.39.5
+>=20
 
-Jonathan
+--MWAVVGjLeaTrp27/
+Content-Type: application/pgp-signature; name=signature.asc
 
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        accelerometer@15 {
-> +            compatible = "memsic,mxc6655";
-> +            reg = <0x15>;
-> +            interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
-> +            mount-matrix = "-1", "0", "0",
-> +                           "0", "1", "0",
-> +                           "0", "0", "1";
-> +        };
-> +    };
-> +...
-> diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
-> index a8b2b9dea..49de805f5 100644
-> --- a/Documentation/devicetree/bindings/trivial-devices.yaml
-> +++ b/Documentation/devicetree/bindings/trivial-devices.yaml
-> @@ -265,14 +265,10 @@ properties:
->            - memsic,mmc5603
->              # MEMSIC 3-axis magnetometer (Support I3C HDR)
->            - memsic,mmc5633
-> -            # MEMSIC 3-axis accelerometer
-> -          - memsic,mxc4005
->              # MEMSIC 2-axis 8-bit digital accelerometer
->            - memsic,mxc6225
->              # MEMSIC 2-axis 8-bit digital accelerometer
->            - memsic,mxc6255
-> -            # MEMSIC 3-axis accelerometer
-> -          - memsic,mxc6655
->              # Menlo on-board CPLD trivial SPI device
->            - menlo,m53cpld
->              # Microchip differential I2C ADC, 1 Channel, 18 bit
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymAhAAKCRB4tDGHoIJi
+0sRdAQCUFJ8m/9YntkHuPAj+vDphej/7hiEnqgr0IUPLAR4hhgD/QIZQx77Vmp0m
+8z8kpzHjZniX8O8OtMMAby6InXbszg4=
+=m2hg
+-----END PGP SIGNATURE-----
+
+--MWAVVGjLeaTrp27/--
+
+
+--===============6570729046350822849==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============6570729046350822849==--
+
