@@ -2,64 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8E0606A31A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 12:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A337606A31A
+	for <linux-rockchip@archiver.kernel.org>; Mon, 21 Dec 2026 12:53:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NiFS4M0C;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=gCHgTQ+i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bFV0sdnL;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=CskIItit
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Mime-Version:To:
-	From:Subject:Cc:Message-Id:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Subject:Cc:To:
+	From:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mWlTY2Uk4F5VTmXmW32S3CdtJztw2BXm+SHYdX3hBcc=; b=NiFS4M0C3CmpUIY4sd06TjZNzB
-	r2JxIWB+gNeQoBsWQUtzqc+sviVIO+VZwIpppdhi5iAk/J5JlhQIIkps77d5rPYR6TVGv37xhj3w1
-	5GzoL9Ewe5KmXkNA6a8iG31QM6wWhiRi8dNAlSg9yn1np/vIvt1BFYbl2P3Wwcwcx5fUeHPNTS+/U
-	5bVhaRDiUM+9K9tEGS+4eANmNUsurV921lN1NSbE8vEg0mIHWW0l3qp5s3MHhag14YPzqJcxY1k4l
-	L3bxNNvLO52YLvbyz9kJdNvjPK8B+uc0lUaCdlos+nU87GkCSM9hwQmZqMUPeJ4uQGD3r+yxFMkFm
-	oxJQ4iJg==;
+	bh=StI78RFf68BNT3H94CNDzlYva1e1MtveqxRp0VpgC2Q=; b=bFV0sdnLM2ZMwtPdLdX0GVyGvN
+	3I1rAs28ha4K8VztEmo4MMw/rtRBFKCm8HBFpSnzGUXe0HAxn0qwkDOln77cVxtM5RYUiA/YteuXy
+	oegPab0qTfT/TI48rvoJd/Zu2I9sOdFOOEtU9uRRLLQJV4oQPWJ/x2c9R+oj9Xgkl6y4kAu/uB2/r
+	ORlsXfwxLj7etVjkbsSkSLyHze9/wXD7kMAiqO+DlqNEev/2AM5FK235aNjbQD1gFq6c3e93q6wmJ
+	PxzGplbO+hSkE8a+0u8EaNMWzAnbgmG0n4sWC009+LP8Fa9OqXjshV/pwiinwYJr/14FCSWP1XikN
+	PfqBIWpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcfs-000000080SV-3m9r;
-	Mon, 21 Dec 2026 12:39:32 +0000
-Received: from out-124.mta0.migadu.com ([2001:41d0:1004:224b::7c] helo=mta0.migadu.com)
+	id 1xfctT-000000081uk-0h0D;
+	Mon, 21 Dec 2026 12:53:35 +0000
+Received: from out-14.mta0.migadu.com ([2001:41d0:1004:224b::e] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcfp-000000080RW-3Hj5
+	id 1xfctP-000000081tU-0jlW
 	for linux-rockchip@lists.infradead.org;
-	Mon, 21 Dec 2026 12:39:32 +0000
+	Mon, 21 Dec 2026 12:53:34 +0000
 X-Envelope-To: linux-rockchip@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=cq4iAQDrHhJIV7Q8Y7lzxWZV+4CBy488Eq+6oHZK6yM=;
+DKIM-Signature: a=rsa-sha256; bh=D1JY8joYQAN2tCYgJeqcByKstlNYCiMa2bfhjEfXWeo=;
  c=simple/simple; d=cknow-tech.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797856765; v=1; x=1798461565;
- b=gCHgTQ+iIs7zdjQsuoSetu99/Gv/T0EjupRk1hTVos6banv+DYRC+MiGDUcG3tuaF8qbVETR
- yd+a2DTXNTb247RkSvtyjW/9BS+URZiA7mQv9kvokphDsu5aFeEFIjizmWmJXaNezPzmGYoLU7p
- A5WcI7rOmbBV/I4mdOKmIDWW2xljtIoon+Ls+0oGBBxu0K0fZqQBpaHI9KHW15GYUKA+Vvol2Up
- ViAvUhQIFeBTd+9+e23abTeoYhzp5Dqe2h3hBH+uuby6Qr8ZltpxW+7ZM2t+6KxXB5CJyC3x//A
- GnJAXGAHLwQQvIOAKw6aIz6UZv5aBGrw7Pstt3+s535jg==
+ t=1797857609; v=1; x=1798462409;
+ b=CskIItitiPVqImAa+D0M792voixXLcN1ruilqjc6ytYJCX0r6R3vVh7uoMbCTlXOFeyH1GLF
+ hntrCdPFhZOqYzARs2QJgGUIEWhm3OijT00robu5PjYQ2GwBVay6+Xu533qfJtkYUcJUM1ZloxH
+ UnaTHmJ9Ighs1b0bD8g+bE/1w1iMsVyO2ddnxQjfPRZik5YNaUVB5nk3K8Q95sTMNHNzsANo52m
+ Tn+OuE7uTbiGBk1wXtQ86XqpDWLaWw5bbMo5obMjueljj/YIWBFR5wtG5dKckhFmAD7SoO2TkFi
+ p8nikIzof+ZE73Uf6wMKaBQv7keUiBT0soRKo5NSQa3qA==
 X-Envelope-To: linux-rockchip@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 079f320808a4a6e7;
-	Mon, 21 Dec 2026 12:39:25 +0000
-X-Mizu-Trace-ID: 079f320808a4a6e7
+Received: by smtp.migadu.com with ESMTPS id 8d1d5c89011f36d4;
+	Mon, 21 Dec 2026 12:53:29 +0000
+X-Mizu-Trace-ID: 8d1d5c89011f36d4
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 13:39:23 +0100
-Message-Id: <DNQF1713AMH4.2E6D97ZJDBGXY@cknow-tech.com>
-Cc: <linux-rockchip@lists.infradead.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH] arm64: dts: rockchip: rk3568: specify PCIe3 PHY
- firmware
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Shawn Lin" <shawn.lin@rock-chips.com>, "Heiko Stuebner"
- <heiko@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+Date: Mon, 21 Dec 2026 13:53:23 +0100
+Message-Id: <DNQFBWVX3GZF.2GZAL4CF43TBD@cknow-tech.com>
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Midgy BALON" <midgy971@gmail.com>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>
+Cc: "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, "Chaoyi Chen" <chaoyi.chen@rock-chips.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>
+Subject: Re: [PATCH v11 05/05] arm64: dts: rockchip: rk3568: Use the
+ NPU-specific IOMMU compatible for the NPU MMU
 X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261219064835.907584-1-shawn.lin@rock-chips.com>
-In-Reply-To: <20261219064835.907584-1-shawn.lin@rock-chips.com>
+References: <20261221115714.99826-1-midgy971@gmail.com>
+ <20261221115714.99826-6-midgy971@gmail.com>
+In-Reply-To: <20261221115714.99826-6-midgy971@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_043930_469631_E5CB5FA3 
-X-CRM114-Status: GOOD (  15.81  )
+X-CRM114-CacheID: sfid-20261221_045331_422608_5433348E 
+X-CRM114-Status: GOOD (  14.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,67 +85,48 @@ X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat Dec 19, 2026 at 7:48 AM CET, Shawn Lin wrote:
-> The RK3568 PCIe3 PHY can load an updated firmware into its internal
-> SRAM during initialization.  Without it the PHY may come up with a stale
-> microcode and fail to establish a stable link.
+On Mon Dec 21, 2026 at 12:57 PM CET, Midgy BALON wrote:
+> The NPU's MMU is not the same revision as the other RK356x MMUs: per
+> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
 >
-> The firmware file is available in the linux-firmware repository as
-> rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw. 
+> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu
+> (binding added in the previous patch), so the rockchip IOMMU driver
+> maps it to the constrained (GFP_DMA32 page tables, 32-bit DMA mask)
+> ops.  Leave rockchip,rk3568-iommu untouched: RK3576/RK3588 DT nodes
+> list it as a fallback compatible and must keep the plain v2 behavior.
 
-Available in Debian in the ``firmware-misc-nonfree`` package since
-version 20261019-1.
+If a new version is made, add the following line/link?
 
-> Set firmware-name so the PHY driver loads it during init.
+Link: https://lore.kernel.org/r/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
 
-I booted a kernel with this patch and the 2 related PHY patches and with
-the above mentioned firmware package installed on my NanoPi-R5S (RK3568).
-I 'still' got this warning:
-
-[    5.771034] rockchip-snps-pcie3-phy fe8c0000.phy: Direct firmware load for rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw failed with error -2
-
-``lsinitramfs /boot/initrd.img-<version> | grep "firmware/rockchip"``
-showed me the firmware file was NOT included in initramfs.
-
-So I created ``/etc/initramfs-tools/hooks/include-pcie3-fw.sh`` with the
-'Header' as described in ``man 7 initramfs-tools`` and then added:
-``add_firmware 'rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw'``
-to it and made the file executable.
-
-When I then ran ``update-initramfs -u -k 7.4-rc7+unreleased-arm64-cknow``,
-``lsinitramfs`` showed it was then included.
-
-When I then rebooted, I no longer saw the kernel warning mentioned above.
-
-Adding ``dyndbg="func fw_log_firmware_info +p"`` to cmdline resulted in:
-
-[    5.555212] rockchip-snps-pcie3-phy fe8c0000.phy: Loaded FW: rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw, sha256: fe7b716cd30a9cd30012614a5df704916e25e4c6615b9705d861c891c1c3ecff
-
-So feel free to include
-
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+(or to https://lore.kernel.org/r/fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com/)
+so that the commit documents where the reason is coming from.
 
 Cheers,
   Diederik
 
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->
->  arch/arm64/boot/dts/rockchip/rk3568.dtsi | 1 +
->  1 file changed, 1 insertion(+)
+>  arch/arm64/boot/dts/rockchip/rk3568.dtsi | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
 > diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> index c8f846e5ad9b..7a526c83d6f1 100644
+> index 7d16dbb27..2117ce4b7 100644
 > --- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
 > +++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> @@ -151,6 +151,7 @@ pcie30phy: phy@fe8c0000 {
->  		clocks = <&pmucru CLK_PCIE30PHY_REF_M>, <&pmucru CLK_PCIE30PHY_REF_N>,
->  			 <&cru PCLK_PCIE30PHY>;
->  		clock-names = "refclk_m", "refclk_n", "pclk";
-> +		firmware-name = "rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw";
->  		resets = <&cru SRST_PCIE30PHY>;
->  		reset-names = "phy";
->  		rockchip,phy-grf = <&pcie30_phy_grf>;
+> @@ -29,7 +29,7 @@ rknn_core_0: npu@fde40000 {
+>  	};
+>  
+>  	rknn_mmu_0: iommu@fde4b000 {
+> -		compatible = "rockchip,iommu";
+> +		compatible = "rockchip,rk3568-npu-iommu";
+>  		reg = <0x0 0xfde4b000 0x0 0x40>;
+>  		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
+>  		clock-names = "aclk", "iface";
 
 
 
