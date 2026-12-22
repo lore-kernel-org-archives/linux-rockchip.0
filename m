@@ -2,68 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D3B606A685
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 11:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D05D606A69F
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 12:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SxUF0BX0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPPvnOA/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XnCHUQKw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bQSMhRI9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ip6iOA5U6xkHWgOtPkflFKvHT+WEeFD+bQw0fEiMmj4=; b=SxUF0BX0fdmPbyT4/lEq66+UXN
-	6C2CDmODWu08Jt+PxFTFmBq1wbkDuohHaSb2uWgDokqyNZmLBi5smXwtNVMAH5KiYu7xYKGuY9X6t
-	vjkHhKJ/e/FV0RgKdx8YI1OfBKY00XE5WfHI60MSefDwhg1wLvAetHCwgTdM4ZnXs6zatFUcALXHr
-	7uW+d5w8VZXuJKNTJBnYPPwHh775TH8lUp8xwFMWr6CKMcdeWpkFsANrBm0/8BS5gXVpXSD4GYDbG
-	G2ehG0eNOSORNn9RriduQs7wjaVH5MhoRrdVLNBzfhyaLS6o0ft1dcXzCXq/Eof+a6yH70njGTy7t
-	T+ejnedw==;
+	bh=Lq2Xpm2WIbTWe4lw9c1BUnAg8ORMRm+Zg+FE+BtbrCw=; b=XnCHUQKwFv3DOH+GlGXK0el0aO
+	7dIOOaaeBB+AVL8SUUrRPhJsBLZerJ5sOtfdaznkwTiYGEt8mN//U5FkRNmxtKEvJac6tOS33AV/q
+	djyLlS3hoDqswM0Y7agRUV95fViYMP6k0pjkrum6TZWhzsBvkwdb0zKa0TZh0DXKOGsEa/GABFTCQ
+	C5mwxeALsDEZ/nmuOw+YymEWZVABjg/u1Sv7SbyJLrbuBc9RXJFdpvDHhA8H8MnzH6aV6H8YJHqVl
+	7N0RBM/fhkx0osOt4x7fD5gDTwj7RhFJUq3rVESj/rm1O7PVlHb2BlO0zr0FBpOA36jETYe0HQqo3
+	eDzPkICw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyCm-0000000AZ8M-11ru;
-	Tue, 22 Dec 2026 11:38:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfz3q-0000000AdFW-4Bnt;
+	Tue, 22 Dec 2026 12:33:47 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyCl-0000000AZ7z-0tN5;
-	Tue, 22 Dec 2026 11:38:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DCA0A436B0;
-	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42FDC1F000D9;
-	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939534;
-	bh=AolmSorCBzOhV9hiAWyMMjtDOU36fu5Q8p33c2iuQrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CPPvnOA/p//UbZtQJg2Y2vKRkIi36IewNWNNsx3uenCBhR8tL7NuooODJKWD/9tZe
-	 fJ9Dfp1G+7Xy0NnOa5Lmi3PIwg4wEPGldRi8M7lJ3WaZefmw34qqGScxKFvKgCR2Pf
-	 6VvfCjYNK2otSSGqPeHERs3oZVhRbqgtpnmFSC8+3ROUUoFa7/46r/vrzdpuHHS0vk
-	 7dadH8td+WQz5YgZ94yHtLseI0QOHz17cRM6k415HQCp0drEN5nGlcgLz+I2KXRdcw
-	 9llu/+ncnhIMICUzxIW8O9olwutO1aeWDjddnkWx3LM0nHBecbAXVco8ofQxdxSdap
-	 6ov9l2HRVn+7g==
-Date: Tue, 22 Dec 2026 12:38:52 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	id 1xfz3p-0000000AdDs-0WaG
+	for linux-rockchip@lists.infradead.org;
+	Tue, 22 Dec 2026 12:33:46 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so342011f8f.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 04:33:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797942823; x=1798547623; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g3l5HPFAhlS6ldq/Og8NkGvVSy06/UATJd8X6XDhD58=;
+        b=bQSMhRI9YlaI708+FHN1Baj8hG23GNlHrRzpBZqYi4oe0tKwkcgd/7Tm1tD5JAwLHs
+         SbZw9yg7JOAHu49xUrtY4+9vukzGWth9iXUcQmHFaEglQj9EofwCifHIeCDb/wTXmWy4
+         exrK5BTKNwiPj8R3yoeJjW23LoTyeuso01ZWMr5ArMX0DDnJLMEJu0HLj5XGduWChpsB
+         XJmKeP1Oi1dIn1bA1G7iJTIrhs+xvJInVnxgVx7jbUMGFyXs82y95IU0DxBS3qSeMwXd
+         NoKXsvAQoVup321QM/nSe7kAfD9dY3/19pudxchaKggl1IVioOnGSB0JAcJFQI5Y7iFv
+         Z7Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797942823; x=1798547623;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g3l5HPFAhlS6ldq/Og8NkGvVSy06/UATJd8X6XDhD58=;
+        b=qaPKxIG02/zBKDKbctnNQukIwAR8Wr6LUpE2rUD0icryt6Orx+pWo8cCPElQAYJyjW
+         eRY7jFeFInIaXm+dVQzMXJ5CiKw4BRTnCUhGPkH32SdISVY8sJyqQWlEUcMNXIfAyBv0
+         PNB+sX3R1G8DYabfU0c9kKSQ/0/Ml7dOFTzQqKRFpAxMFNC+rrv6ErUhqUvNcP7AeirH
+         DS6AD23fI9C8wJqdgZMQ0h7gL7fcBuwgp2aGtV7BuonPdJ4h1eWMOwbJQcqX8HnK0pMw
+         Qf1IZzIj8hDjIIcDduTLOxoE2yMrGNfxTn67QR1LpWIvCjtvqJvbTFh26zN8kXDoKAi1
+         wbDw==
+X-Forwarded-Encrypted: i=1; AL+hErEVMS1tpr5YUTH4uI0bCOBffR5DLbOohqcpgy6Q25dVe1X/M7qG5qv36JSer+2ET5dkqTjQhLI5LZISIDbWdw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uF0nZ5Wcxh3mq5oToq9yLwCTlWfeBJ5MvuRBYdkEO1mV5E3Yt4v
+	NbTT0foisTg+Ez8/B+aN/AG35A/S401RAfqbeLuajlQdehglJhtyogjx
+X-Gm-Gg: AZFdTZf5Ej5qDT7Uo6pbq9z4mBxJZYo4avPM0tTRY5Tw+yh7yupEeQA7tdKUOBvelQl
+	n6DuOipzpZR2+XsjZTgLNJdSkhDNFHMA0OO/AQ7q+IT3A0sB6Yj9pg8eNbTaPfDQJIUNzDEACG1
+	n9eSXRp480OoU6ktAacUu72MJ3Fl0LDLRoTWHnqYw5E3WlqUoS1QNnkemqaFsFbuI/g5x8SXxT4
+	fxvvTI3JdaoGL0YQ2T7pLJv1zyiNSitAvUAZbwsFNQjwjMxtXhx4PL3+ldC/sIp6u3/LVmosNXC
+	b2euq3QqH3LR+x2I2PuXUiKM45qjjipPvC8gMm0eFNgd2ZhadGdCJhNvk0sbmZ+qsi+djk0eXh+
+	fQG2SMV1NkFi59pumVVpA20ZErNq9WIaneCWlSmnTKZsvvMR8hnfGZlusNEIM7TDZ6Gbno4ufCn
+	uTJtl+JckHZmCUWWAPIRF4aPQZyEc3Wu7qtdI253ngWjqY9TnPEvEFHGbDZ6HEjfQ69yYhAbus8
+	7Pe3W1edm+WG3cQJRkCNy6DFwbUMFvFA5koUshpkEfydhrLw1MC++Dx9+CS5U2xFlEu3yrAzLwV
+	tNh6OG0RVznunhcWZaI0MtThLeGV/tOe/hoNcQdOmf4ydEvLiv3u7hVx8VwarakuAfUIg9EeUPT
+	wpMdFCI29pfcK2aoHVxU3
+X-Received: by 2002:a05:600d:650f:10b0:4bd:46dd:e66e with SMTP id 5b1f17b1804b1-4bdcf85c5f1mr23763785e9.1.1797942822718;
+        Tue, 22 Dec 2026 04:33:42 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm18859168f8f.12.2026.12.22.04.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:33:42 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 6/7] dt-bindings: arm: rockchip: Add Higole F8R
-Message-ID: <20261222-speedy-bird-from-atlantis-8fe366@quoll>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-7-dieselnutjob@tuxtab.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v12 00/09] RK3568 NPU support for the rocket accelerator
+Date: Tue, 22 Dec 2026 13:33:32 +0100
+Message-Id: <20261222123341.89205-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261220223720.483103-7-dieselnutjob@tuxtab.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_043345_198668_AE4E6762 
+X-CRM114-Status: GOOD (  14.47  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,30 +109,93 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 10:37:19PM +0000, Philip wrote:
-> Add the Higole F8R, an 8" RK3566 tablet.
-> 
-> Written with the help of an AI assistant (Claude); reviewed and tested
-> on the hardware by the submitter.
+v12 of the RK3568 NPU support for the mainline rocket accelerator.
 
-This does not belong to commit msg, but changelog.
+This series contains ONLY driver code (drivers/accel/rocket +
+drivers/iommu); drivers do not depend on DTS. The dt-bindings and DTS
+changes are split into a separate DT series ("[PATCH v12 00/05]
+RK3568 NPU device tree support"), which this series does not depend
+on: the driver matches rockchip,rk3568-rknn-core from its own OF
+match table and simply does not probe until the DT nodes land.
 
-Also, you cannot test it on hardware.
+Changes since v11 (sashiko review of v11, 2026-12-21):
 
-> 
-> Signed-off-by: Philip <dieselnutjob@tuxtab.com>
+- 03/09 now wires pc_data_amount_scale into the command-stream
+  accounting together with the new rk3568 compatible, so the scale is
+  always set before the compatible can be matched (bisectability);
+  06/09 keeps only the RK3588 scale value.
+- 04/09: rocket_device.c now includes <drm/drm_managed.h> itself and
+  allocates the core array with drmm_kzalloc() (moved up from 07/09),
+  so the drmm_mutex_init() calls introduced here are properly declared.
+- 04/09: the hardirq handler does no MMIO while the core is off or
+  resetting (a pending interrupt can fire from idle while the core is
+  runtime-suspended; reading INTERRUPT_RAW_STATUS then aborts).  It
+  returns IRQ_NONE when reset.pending or !pm_runtime_active(), and
+  otherwise only reads INTERRUPT_RAW_STATUS; the INTERRUPT_MASK write
+  lives in the threaded handler's job_lock section.  Found by on-board
+  testing: without the pm_runtime_active() guard the first inference
+  after autosuspend panicked with a synchronous external abort in
+  rocket_job_irq_handler.
+- 05/09: per-core vm_lock is now actually initialized
+  (mutex_init() loop in rocket_device_init()); the array is zeroed by
+  drmm_kzalloc() but a zeroed mutex is not an initialized one.
+- 07/09 no longer touches rocket_device.c.
+- 08/09: commit message corrected per Jiaxing Hu (2026-12-22):
+  drm_gem_lock_reservations() returns -EINTR (not -ERESTARTSYS) on a
+  pending signal, and the replay comes from drmIoctl() in libdrm, not
+  the syscall layer. Code unchanged.
 
-Please use full name.
+checkpatch: the whole series was run through scripts/checkpatch.pl
+and scripts/checkpatch.pl --strict with 0 errors / 0 warnings (the
+remaining "Unknown commit id" notes on Fixes: tags refer to commits
+not in every tree and are ignorable).
 
-Best regards,
-Krzysztof
+Same base as v11 (v7.4-rc4; also applies cleanly on v7.4 final).
+
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with this exact series:
+conv2d-cal int8 maxdiff=1 (computes),
+MobileNetV1 int8 top1 match, 20x open/close of /dev/accel/accel0
+after submits: 0 WARNING/BUG, no job timeouts, no BUS_ERROR.
+
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
+
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
+
+Midgy BALON (8):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
+
+ drivers/accel/rocket/rocket_core.c   |  68 ++++++++++++++++-
+ drivers/accel/rocket/rocket_core.h   |  26 +++++++
+ drivers/accel/rocket/rocket_device.c |  33 ++++++---
+ drivers/accel/rocket/rocket_device.h |   5 +-
+ drivers/accel/rocket/rocket_drv.c    |  73 ++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h    |   6 ++
+ drivers/accel/rocket/rocket_gem.c    | 139 +++++++++++++++++++++++++++--------
+ drivers/accel/rocket/rocket_job.c    | 106 ++++++++++++++++++++------
+ drivers/iommu/rockchip-iommu.c       |  34 +++++++++
+ 9 files changed, 415 insertions(+), 75 deletions(-)
+
+-- 
+2.39.5
 
 
 _______________________________________________
