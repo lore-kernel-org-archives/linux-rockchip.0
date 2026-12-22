@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E94C606A338
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 17:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F374C606A689
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 20:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2mVZBzXY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VwoUtC+U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t3Fi08Nl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OSAbQFzx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,58 +14,100 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xHv9gbQQ7718ZqTs95nwJlIoSWjke8NXrcr1w5P+5Fs=; b=2mVZBzXYS54iGRFt0QFmidOgmM
-	wXtkejFBnqCB8fZ+1x7GpKYA6K5tCaHM/BfF2aqo9H7i7RRqeJ9ScWsSt4iR9YXh+0O2FK82Z3TSw
-	oZwmJx8N3/EeDPhHZZENi8RCpuXbgMDZcN1+W1ul3RcWANxxNSOZc5efIbep7klS8/2KYIEXQWGfB
-	+j9XrPd4vyj5J5Q+s/zadqPPxMrZP7SP4iLaC2fMyDe1590C8lcW3qonI+m1rrkc3VyKNKnKBh/cX
-	KCH7XfmtVgn/RQPKc5FUHj2ccDdoDIfBuA3mh9V3ChuupM6E2yXR8Qnmea9YgPGIiofNRg9HlPs8J
-	EUs0InLg==;
+	bh=vpIrCweq3yvO3sILxUF8dxEzEor8Mh2UHhVvhM/jcTI=; b=t3Fi08NlszSKhQ7trp65TkRxD7
+	XyWdQc7UkFWH/FFdatvvd6tQNXO33KWXo0jEpJ4eR/tTPFGoCUB+wEImgpR79efuuz7p5VRzRPEL1
+	7cvA75MRh4Y5SO4aLVsctbRy2Swe66ZA71NVtGya/+xYlt77dgfZ3sOnfUgiv3bNzBsmXPDdxEWn7
+	SH5EE6KliSh9YB8R3S3QA6+rAfbFc+QlM+9WvKP87+MDmjRb1/XVi3Dm3u+rxDU8C6hfRzhhlbjnO
+	3R1a3q1K1otEPH4/gARUK8NXQE6i6HULHgWu0iESZeyb/9TNWgvzKhZjs3eRfX66tHlqwqKNOmOXj
+	OwFexNpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3n5-0000000BF1z-0sqO;
-	Tue, 22 Dec 2026 17:36:47 +0000
-Received: from sender5-op-o13.zoho.com ([165.173.182.13])
+	id 1xg6oj-0000000BXhb-1ngE;
+	Tue, 22 Dec 2026 20:50:41 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3n2-0000000BF1R-15iH;
-	Tue, 22 Dec 2026 17:36:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797960977; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=n9j48TcDv54HXhtxdkTS9kcPGrEi5xTAa2IZyHW2+fG0Fhu3tfnQwPWBgdRR73F0BDhYqNitFiPOoF0StNBfLrYM+PL3RhtXSOMW9IZIdz/JjkPm3uJpd1J91z6KbCdK5Wttwz6tBIIqROfw+TWjxnYt9pasvThKtl1eANM1WZk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797960977; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=NnhwvJHZvmZh2uwT0RjZRfgLf1/OHCX4ZTzj6LzOmHs=; 
-	b=jfc074mdSxmME2DdpnEWnQPmADyBG+7C6bb2by5YJ2FBMN4bPUl4NOMw8BX28xw3Z8GXVG3N3HcPbVyzvcQ9x1giEGNJv3G165+xosKfxrKixy8Y0gWzWubI/EAoLUSGZ4Y2s6SMnxGiFGfOUr9Oc4U+duqrHfTgdJ92pyHmKMQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=VwoUtC+UGzgTVYoidTTqJ/WzrgTkJS7TRaLUT/1JSvRjaglaD0/l40zK7yDjDvhLWKUgJXUQDedQpGF66pnebnd33/FrXlGtzGz0vc2ybvu9U2w7gosbkJZXmrNUYMJ5apVzNiAMAdtly5VnGbe2whw4wesSISj9kMwUe7wF+OU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NnhwvJHZvmZh2uwT0RjZRfgLf1/OHCX4ZTzj6LzOmHs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797960973213834.5436803982795;
-	Tue, 22 Dec 2026 09:36:13 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 778D1DBA333; Tue, 22 Dec 2026 18:36:09 +0100 (CET)
-Date: Tue, 22 Dec 2026 18:36:09 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Alexey Charkov <alchark@flipper.net>, 
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, 
-	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, "kernel@collabora.com" <kernel@collabora.com>
-Subject: Re: [PATCH v3] usb: dwc3: rockchip: fix gadget mode connection post
- PHY reset
-Message-ID: <ayqqEzK0U6Ftz3If@saturn>
-References: <20261217-dwc3-rockchip-fix-gadget-after-reset-v3-1-c1384d38420e@collabora.com>
- <aynUmXnMipAkncqC@vbox>
+	id 1xg6og-0000000BXex-1kR8
+	for linux-rockchip@lists.infradead.org;
+	Tue, 22 Dec 2026 20:50:39 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ef97ca265dso681105f8f.3
+        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=OSAbQFzxX9HGIXpiCg4vA40ke0B6TZNYUCrNzmAozi54N3LNndenFdv8EDIrNl3FGq
+         f9XjWbjPKalAcKSnwbVuLph0NuaVx80flx3L1TBJY6mSHENOheayaJn0h/XGyOEcpD4/
+         7NXpQ02I9NP/HaoA9xeeW+ul/LJUL07lGvS+xUDBt8HPrsFTiXQSBnrG7cE8daZ/RO2h
+         ePimf2tRbkpptg9AMUe0MUhEAwZP0urqpymT99hT78fcEyUcC+a2sCgZSr0XJvYN09+C
+         KsryR39H4ue+xtS8pGGlKqczY2oSR0rb7HV6KRVWR9jkORjV0MQk0tvOey27WlPzBRgh
+         owfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=wJim6q2m30VJ5uTz7d5AIFUK7anEnoB9JfM28tj+1c7FjEVqmlGML9KQTM/ZTEHAjT
+         AXXGDuj07J++c6BqYSwJe8iwEo3RR+9S7d1/eFrf21EKrNrQVtDnqRZsEhao0OrOAVRl
+         YbRI1Wer9x2hivC75cvgdN56V2HxdSrRfBtwb2Lr62vGI+lTXnpP9TTbQ+0egJo+hwkn
+         rn1J8Vnn7VkoU3wAnPz3poffRSJ0UKq6CWxplqU3ZoKX5znva/l4pQwxYp57apyVlZ8k
+         N1xq7wfddDK+FdTX2HYCfhdT0nTyKzCkbccmShIjcT4z16Oxcpk5qfL5r6KmfONB9B6R
+         wWyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvRkk4SCdyiEwphahMs7uRrs5Lwir5jt4DIuCLmlVtnA81mZ16cNMgUbY7oKL1ouWf5n52oYdK+vdBOpWn9Q==@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlO9CaLWaWdjiiMloobuPOHBiPo8hJqvpxLQVqK4TYOISWfVpp
+	OdhUibQcqpbLuFBYCQfPdwz7BptH8W4W3ftlmxMPtqbokLEYgcu6TNIiluV5wV4tuE8=
+X-Gm-Gg: AZFdTZfEML1GV8EZfprxMTZDHtpp7d7ys2SUplP+KzGVKwl5REreM/5hwSIURYbHe9y
+	PWf9TxvjmrH1RzGiiq28C3DbZbS8jOtaxXcSKjAwmVQKwp+7zpGk8aFSI0nWbcDgSprDxPmNDyf
+	g/szIcx2tT5a7ZMxGKNNkTD61Q9JDqFlXr1PP+TdFkayDH6OsfqWpJj+N8KfiwTPNOfh9+KD02G
+	sn2Wr5HP342wf72CiccjXwtQ1TPzf2UgL+K2dvHsE4USmH2iaSh9rFG1zu+FGq8kBVZb4TpedW2
+	KlJYKiWfJyludskF5Eaz4H5WEoxeMkICrVRofyFH3mRfG2wAHXGOH5dcUGA0/9UTpXx1Jj8HGjO
+	l2bSoA3Z2cVGH0+rkjWJNKQillDsTJs6z/HVH1oZxCItmwrCEjVdSbK+C+h1YjIIptOyETQApk8
+	OtD8pZ3vNUfUXJPkwA2+2imJkQCAk6fn9CkqInRAmQqqoxJm7TV1uOc6SZcS0EnE1PWENLrTfYU
+	LutXc8C0j6JpCza/8Y7lwxqoQlSij8s/zmoyVjPEeyDuw+FEIdmD2TC5NGkfqnT7tdP1w+FluJT
+	U91B/QhTgnDAk0FVd1wlX/jvx4ijohSKKDQN9tRHECXOqfb6Ad2VlDw=
+X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
+        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:50:33 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
+	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
+	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
+	echanude@redhat.com
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
+Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <aynUmXnMipAkncqC@vbox>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.951.36
-X-ZohoMailClient: External
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_093644_375498_89C7E2F6 
-X-CRM114-Status: GOOD (  64.99  )
+X-CRM114-CacheID: sfid-20261222_125038_472084_8D07D1AF 
+X-CRM114-Status: GOOD (  14.83  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,331 +118,84 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2839798079607684155=="
+Content-Type: multipart/mixed; boundary="===============5773855149874844281=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---===============2839798079607684155==
+--===============5773855149874844281==
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lwogedm556t5nt2h"
+	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
 Content-Disposition: inline
 
 
---lwogedm556t5nt2h
+--26wtxk5j2ktwlu6c
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3] usb: dwc3: rockchip: fix gadget mode connection post
- PHY reset
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
 MIME-Version: 1.0
 
-Hello Thinh,
+Hello,
 
-On Tue, Dec 22, 2026 at 02:00:47AM +0000, Thinh Nguyen wrote:
-> On Thu, Dec 17, 2026, Sebastian Reichel wrote:
-> > Gadget mode does not come back automatically when replugging the USB-C
-> > cable in swapped orientation due to the involved PHY reset.
-> >=20
-> > The problem is that the port ends up in SS.Disabled during the reset and
-> > does not recover from that. A falling VBUS edge generates a disconnect
-> > event and dwc3's disconnect handler then moves it back to Rx.Detect.
-> > Such an edge can for example be generated by forcing the software
-> > controlled PHY VBUS signal.
-> >=20
-> > But having to force VBUS on, then off and then back on again makes no
-> > sense when we can just bring the state machine into a good state
-> > manually. This also avoids the necessary wait times for the VBUS
-> > changes.
->=20
-> This description sounds like an optimization to avoid VBUS toggle
-> delay rather than a fix, but the first part sounds like real bug.
+On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
+> +#include <linux/mod_devicetable.h>
+> +[...]
+> +#include <linux/platform_device.h>
 
-Let me try to describe in different words, starting with a
-reproducible step-by-step bug report:
+Please don't include <linux/mod_devicetable.h>. You can just drop it as
+<linux/platform_device.h> already gives you of_device_id. That way your
+driver gets less unneeded dependencies and working on removing
+<linux/mod_devicetable.h> I have to handle one driver less.
 
-1. USB-C cable is plugged into Sige5 (Rockchip RK3576)
-2. Other end is plugged into USB-A port of a USB3 hub
-3. Sige5 is configured for USB gadget ethernet
-4. USB network Everything works
-5. USB-C cable is unplugged and plugged back in reverse orientation
-6. PHY needs a reset, which triggers the reset in the DWC3 Rockchip
-   glue
-7. USB network does not recover, but can be brought back by dropping
-   the USB gadget device and bring it up again from userspace
+> [...]
+> +static struct platform_driver ufs_s32n7_driver = {
+> +	.probe = ufs_s32n7_probe,
+> +	.remove = ufshcd_pltfrm_remove,
+> +	.driver	= {
+> +		.name	= "ufs-s32n7",
+> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
+> +		.of_match_table	= ufs_s32n7_match,
 
-My understanding is, that the reset results in DWC3 getting into
-SS.Disabled and then getting stuck in that state. To leave that
-state there are two possible paths:
+Don't bother trying to align the = if you don't do it consistently. Just
+use a single space before a = and not the tab and space mix you chose
+here.
 
-1. The PHY can force VBUS off and back on. The falling VBUS edge
-   will result in the dwc3 state machine moving from SS.Disabled
-   to SS.RxDetecting. The advantage is, that the workaround is
-   fully contained within the PHY driver. The disadvantage is,
-   that it is slow because we need to wait after each VBUS update
-   to take effect. Also it does not seem very elegant as the VBUS
-   update would just be done for its side-effects.
+> +	},
+> +};
+> +
+> +module_platform_driver(ufs_s32n7_driver);
 
-2. Just update the state directly from the dwc3 glue driver in the
-   reset handler as done by this patch.
+Typically no empty line between the driver struct and the module_driver
+macro.
 
-> So what actually fails? No enumeration at all? Speed fallback?
+Best regards
+Uwe
 
-The usb network gadget does not come up at all at any USB speed
-without manually restarting it from userspace.
-
-> Why doesn't the Rx.Detect request from the disconnect handler take care
-> of this on unplug? Does the phy reset happen after the disconnect was
-> already handled (ie. when replug)?
-
-PHY reset happens after the plug-in. TCPM handles the USB-PD
-communication, which includes cable orientation and mux
-configuration. If that changes the PHY needs to reset. TCPM needs
-some time to exchange USB-PD messages to figure out the
-orientation/mux. So the PHY reset usually happens a bit delayed
-after the actual plug event.
-
-Greetings,
-
--- Sebastian
-
-> > Add a new helper function to the dwc3 core for this, so that the glue
-> > code does not need to poke into dwc3 gadget internals and the
-> > requirements are documented.
-> >=20
-> > Fixes: 23223c5c41b0 ("usb: dwc3: rockchip: add USBDP PHY reset quirk")
-> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > ---
-> > In v19 of the Rockchip glue driver I've dropped the gadget mode fix to
-> > speed up processing of the main problem fix. The gadget mode fix
-> > contained in [v18] was completely different from this fix, as I figured
-> > out the actual root cause in the meantime (see patch description).
-> >=20
-> > [v18] https://urldefense.com/v3/__https://lore.kernel.org/all/20261021-=
-b4-rockchip-dwc3-rockchip-glue-v18-7-60000d03fca2@collabora.com/__;!!A4F2R9=
-G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFiaR6z9ah6SQ=
-8bpdSw_c_xs7foFppqRCEcu0APEA$=20
-> >=20
-> > Considering the patch is different I started at PATCHv1 again. IMHO it
-> > is something for the 7.5 cycle (i.e. fixes branch)
-> >=20
-> > I will work on the other comments on v19 post-work separately, as these
-> > are fine for the normal (for-next branch) and independent of this fix.
-> > But the Sashiko feedback nicely shows it would be good to have the
-> > __must_hold annotations for some better locking analysis :)
-> >=20
-> > Testing was done on ArmSom Sige 5 with USB gadget network exposed. I've
-> > tried USB3 cable in both directions, USB2 cables in both directions,
-> > back to USB3 and all work at the expected speed. I also tested adding
-> > with 'maximum-speed =3D "high-speed";' added in DT and that also works.
-> >=20
-> > Changes in v3:
-> > - Link to v2: https://urldefense.com/v3/__https://patch.msgid.link/2026=
-1216-dwc3-rockchip-fix-gadget-after-reset-v2-1-42d7f8899739@collabora.com__=
-;!!A4F2R9G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFia=
-R6z9ah6SQ8bpdSw_c_xs7foFppqRCHzr14bqw$=20
-> > - Check DCFG for SuperSpeed, as link state 4 means Disconnected in
-> >   HS/FS (Sashiko)
-> > - Return set_link_state() error and warn in the glue driver (Sashiko)
-> > - Move glue.h declaration out of the skip_core_init_mode section
-> >   (Sashiko)
-> > - For the Sashiko race condition, see last point from v2 changes
-> >=20
-> > Changes in v2:
-> > - Link to v1: https://urldefense.com/v3/__https://patch.msgid.link/2026=
-1215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com__=
-;!!A4F2R9G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFia=
-R6z9ah6SQ8bpdSw_c_xs7foFppqRCGUQ9VMsA$=20
-> > - Check DWC3_GSTS register instead of current_dr_role (Sashiko)
-> > - Check that state is DWC3_LINK_STATE_SS_DIS (Sashiko)
-> > - Create a dwc3 helper function for the state recovery (Sashiko)
-> > - No special handling for disabled/failed PHY (Sashiko), as the
-> >   SS.Disabled check limits this to links that are already stuck
-> > - Do not fix race condition reported by Sashiko, this is a pre-existing
-> >   issue in dwc3_gadget_run_stop(), that should be fixed separately
-> > ---
-> >  drivers/usb/dwc3/core.h          |  3 +++
-> >  drivers/usb/dwc3/dwc3-rockchip.c |  5 +++++
-> >  drivers/usb/dwc3/gadget.c        | 24 ++++++++++++++++++++++++
-> >  drivers/usb/dwc3/glue.h          | 17 +++++++++++++++++
-> >  4 files changed, 49 insertions(+)
-> >=20
-> > diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-> > index 75715b7e85cc..c600e27024e3 100644
-> > --- a/drivers/usb/dwc3/core.h
-> > +++ b/drivers/usb/dwc3/core.h
-> > @@ -1715,6 +1715,7 @@ void dwc3_gadget_exit(struct dwc3 *dwc);
-> >  int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode);
-> >  int dwc3_gadget_get_link_state(struct dwc3 *dwc);
-> >  int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state =
-state);
-> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
->=20
-> This is also in glue.h. Can we remove this duplicate?
-
-Ack.
-
-> >  int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigned int cmd,
-> >  		struct dwc3_gadget_ep_cmd_params *params);
-> >  int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned int cm=
-d,
-> > @@ -1734,6 +1735,8 @@ static inline int dwc3_gadget_get_link_state(stru=
-ct dwc3 *dwc)
-> >  static inline int dwc3_gadget_set_link_state(struct dwc3 *dwc,
-> >  		enum dwc3_link_state state)
-> >  { return 0; }
-> > +static inline int dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
-> > +{ return 0; }
-> > =20
-> >  static inline int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigne=
-d int cmd,
-> >  		struct dwc3_gadget_ep_cmd_params *params)
-> > diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-r=
-ockchip.c
-> > index 25bf2794c1fc..e7776dfedebd 100644
-> > --- a/drivers/usb/dwc3/dwc3-rockchip.c
-> > +++ b/drivers/usb/dwc3/dwc3-rockchip.c
-> > @@ -58,6 +58,7 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_=
-rockchip *dwc_rk, int port)
-> >  {
-> >  	struct dwc3 *dwc =3D &dwc_rk->dwc;
-> >  	u32 reg;
-> > +	int ret;
-> > =20
-> >  	scoped_guard(spinlock_irqsave, &dwc->lock) {
-> >  		dwc_rk->phy_reset_active &=3D ~BIT(port);
-> > @@ -66,6 +67,10 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3=
-_rockchip *dwc_rk, int port)
-> >  			reg =3D dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
-> >  			reg &=3D ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
-> >  			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
-> > +
-> > +			ret =3D dwc3_gadget_recover_ss_link(dwc);
-> > +			if (ret)
-> > +				dev_warn(dwc->dev, "failed to recover SS link: %d\n", ret);
-> >  		}
-> >  	}
-> > =20
-> > diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-> > index 702cbc8475a8..88188f4d29ff 100644
-> > --- a/drivers/usb/dwc3/gadget.c
-> > +++ b/drivers/usb/dwc3/gadget.c
-> > @@ -140,6 +140,30 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, e=
-num dwc3_link_state state)
-> >  	return -ETIMEDOUT;
-> >  }
-> > =20
-> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
-> > +{
-> > +	u32 reg;
-> > +
-> > +	lockdep_assert_held(&dwc->lock);
-> > +
-> > +	if (!dwc->pullups_connected)
-> > +		return 0;
-> > +
-> > +	reg =3D dwc3_readl(dwc, DWC3_GSTS);
-> > +	if (DWC3_GSTS_CURMOD(reg) !=3D DWC3_GSTS_CURMOD_DEVICE)
-> > +		return 0;
-> > +
-> > +	reg =3D dwc3_readl(dwc, DWC3_DCFG);
-> > +	if ((reg & DWC3_DCFG_SPEED_MASK) < DWC3_DCFG_SUPERSPEED)
-> > +		return 0;
-> > +
-> > +	if (dwc3_gadget_get_link_state(dwc) !=3D DWC3_LINK_STATE_SS_DIS)
-> > +		return 0;
->=20
-> Can you address Sashiko's comment regarding this:
->=20
-> "rk_udphy_power_on() runs rk_udphy_run_reset_handler(udphy, false) both
-> on rk_udphy_setup()/rk_udphy_init() error unwinds (with PHY resets
-> asserted) and on 4-lane DisplayPort reinits where the U3 port stays
-> disabled because rk_udphy_run_reset_handler() checks udphy->sw_mode
-> instead of udphy->mode."
->=20
-> ie. SS.Disabled is also the expected state when the phy isn't in usb
-> mode.
-
-I would expect it to just fall back to disabled after not detecting
-anything. I have a USB-C to 4 lanes DP adapter and will do an explicit
-test before sending v4.
-
-> > +
-> > +	return dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
-> > +}
-> > +EXPORT_SYMBOL_GPL(dwc3_gadget_recover_ss_link);
-> > +
-> >  static void dwc3_ep0_reset_state(struct dwc3 *dwc)
-> >  {
-> >  	unsigned int	dir;
-> > diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
-> > index 6c27cedadf66..c7767a73d8c7 100644
-> > --- a/drivers/usb/dwc3/glue.h
-> > +++ b/drivers/usb/dwc3/glue.h
-> > @@ -69,6 +69,23 @@ int dwc3_pm_resume(struct dwc3 *dwc);
-> >  void dwc3_pm_complete(struct dwc3 *dwc);
-> >  int dwc3_pm_prepare(struct dwc3 *dwc);
-> > =20
-> > +/**
-> > + * dwc3_gadget_recover_ss_link - Restart SuperSpeed link detection
-> > + * @dwc: Pointer to DWC3 controller context
-> > + *
-> > + * Moves the link from SS.Disabled back to Rx.Detect, if the controller
-> > + * operates in device mode configured for SuperSpeed (or faster) with =
-the
-> > + * pull-ups connected. Otherwise this is a no-op. Glue drivers can use=
- this
-> > + * to recover the link after the USB3 PHY has been reset externally, w=
-hich
-> > + * may leave the link in SS.Disabled without the controller ever leavi=
-ng
-> > + * that state on its own.
-> > + *
-> > + * Must be called with dwc->lock held.
-> > + *
-> > + * Return: 0 on success or if nothing had to be done, -ETIMEDOUT if the
-> > + * controller did not become ready for the link state change request.
-> > + */
-> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
->=20
-> Please rename this to something like dwc3_gadget_request_rxdetect(). We
-> have Recovery link state request, and we don't want to mix the 2 up.
-
-Ack.
-
-Greetings,
-
--- Sebastian
-
---lwogedm556t5nt2h
+--26wtxk5j2ktwlu6c
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsqtQYACgkQ2O7X88g7
-+ppZTxAAjDi/IrpvvvZOBM7xuuQMp1Afhev3zOea0h9sUpFxDelrMMv9dKqQa+mR
-OVUhcyQRf7dGuDozKpYZZ4H0GXuId+BFCPbkjH26icbn2Txe1a1YYek7juuhX1Dj
-kLem+IH9T1/HsQ6BshOtVGgOCOhPMF9lZ30R9GZbn1RokdLVu3bqC3XzN9kMKIXs
-VRdKqx+gjilZTUNOoxWtBb+JslXtNpJq7zV1osJoCqfjVEsxsnVR633JEOwH7GJV
-XKdo3+HSJI7oT5i+2hzJr9Sx1YLmE1IinWMa1+zh68Jm260NSIvpqfPDw7Xa8cwC
-2sLoXA9XtHmRrbq62+AVPuJrN3zH1pqVFHFYWdMKSGNEmDJpy2XdC1yJVHqTR4LJ
-k5VwBWSlex+MaQ7Hp1rZMVMeaNnrvN6yZ32d7hsOrJxeJieEc3UZKV5A0nYLVQ8J
-pMw93p3ewGG5oFmGdPXE0V8MamG4DmqHKKlwMwIqXDIDiTXhzjpXkX/RKrqSrA7W
-ikli288nTG7Ihtdpb9eGfK076v6wmPmaqURyjjziidrONs/zn9lTNj2Qv2seC67x
-JqLGE/qMNzsM9Is701rp0x0EQ6yRd8eU+BixNEUmSftyvcR65an+VarCELRC/ESQ
-XUXlIHwBry6/b8NVY5CkxWC38JpqcwH8J/8q4yvQErX2j+e+SkI=
-=Jnod
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
+/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
+aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
+jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
+og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
+lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
+JUgcN8efHATco0BAflaH83kGBABl4g==
+=L+bF
 -----END PGP SIGNATURE-----
 
---lwogedm556t5nt2h--
+--26wtxk5j2ktwlu6c--
 
 
---===============2839798079607684155==
+--===============5773855149874844281==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -411,5 +206,5 @@ Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
---===============2839798079607684155==--
+--===============5773855149874844281==--
 
