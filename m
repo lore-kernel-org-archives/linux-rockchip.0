@@ -2,113 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A5D606A33B
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 05:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72598606A31A
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 05:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZQL41Fp3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A0gvi2sp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZ5zzlw/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ubLSNsYAwXe6OICelpuzZDhEZB0mRFdiDMMjLEHFwGk=; b=ZQL41Fp328i4+3WqjFV6H/ahRY
-	lAQCWdemvjGV/ol8D3pUcwSPwOBFvl2uckMg7drCxUmc388apYeDAOXbxeY/itwdHvv6X9jBdRY1R
-	/4Oy16LC5c4HYBpnABMLPF/PFnNiimM5juRxsciN3HeFqgw8qGWcgXo2RWolDRFdtsha3v4qDLgvR
-	2ok3TsfeIEH0k+vnK2UreIMcFux4Lx+QXXveDNQW0JeyZs/6CeHkjwNG1oD5bvaVBAqq5Z4TH2e9/
-	Sq7iiV07C7hyyrUW6RAdnat+EgdtDZnCYe4ckLTXNZ1X7xHjkrzmh1HQCvoFr6bbH0lNsiZaQY//m
-	QzzNiVeA==;
+	bh=4SdBYsFGkuZzOY25fa0/XMkr7c23l0lt3LYLbKa1/J0=; b=A0gvi2sp/7LWboEF5pkv09H9OC
+	E01y4Lu6reqahyoeks0xxYeKMp05i5W1mZ7W4qXJPnZwvflClkyHvMqiVBtj3toDqEj0HCElpYQw2
+	Dn0UimYnyWXszQy03vH3gqU735Yur7jRv9GjT2Z4A11o/e1UywU83JAbAKwIVJdzfsjIgJkh8dQXb
+	dE6reAxx+VJdSp3KjR7G9Jl4wEmTHixWOANVgnuzEcnNrpl1j8s89ocCOccOV+35vd90CsXDqJeZF
+	Un3gZuNppMjB7i31oebLtXcQ6FbArGf8Uy1X/LD2vhGPhs9P1loRlFYYNorSB+ZUBF72RTIsRHgsu
+	HNwIejYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs2s-00000009iO7-2vdF;
-	Tue, 22 Dec 2026 05:04:18 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfs6h-00000009jAR-1IYO;
+	Tue, 22 Dec 2026 05:08:15 +0000
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs2r-00000009iMy-2PU3;
-	Tue, 22 Dec 2026 05:04:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3762E43556;
-	Tue, 22 Dec 2026 05:04:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797915857;
-	b=yhwy14c7byEBEmSH8V3PWjH6tkse/saYV7jSD9Mq8zaJaooRMbvFoKPsvuVloy30JkWx
-	 4VND19Q4whe/desUJIxncdacHs9lWxagdaZp3NMkbSp2AwQ7qxLpuUzeLlT0qoisx9/+w
-	 a7gKQvjFSK9YskFkaIfjGkD5T94nyUOxKUohCW9y/E5Sic4RXuerpP6hyAlmkPBC64GdB
-	 xL/Qjb2092Jd+0whP8qU/wWsxYmtkPG7xXCUvRp+buihOZ0GDzChdMXB/sRZgl87pS1dY
-	 qHtB2KYWfMfZ+nV0irhgKTi8/MoKT07K9wTHyYGsKos3VFCy3+xuWAbaEn92Fbq4ziA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797915857;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=Hdb7fpBl/jOMBb0LTObldfblTuQ43UDefhKvzm8eUepRvT+U3tatNB7fOSJIOco3aRt9
-	 SAzkqVZMSZNYD4lnsel6C/Na4u6jcGaJNsSYJ3rmDEZ8dk0BQ0t924/AZu8ZvWTVYLRpL
-	 JbSuVmiX0YI/hXJcx/ln7A70y5HaudUrvadUxL6bl4OTT+TaL2/tfvT0JxrpE3obxgc3I
-	 sIgQOo4G7Ls0hCv5CsFksYTcvqsLOt1dxeS1+JjHzK9rMmFsMU6s1b3f81X+EkXxCGk1S
-	 eu63loDduzdR9AOJIgDQHhxciBQPQtmgP7sMZNvGhlxz98URgjDUQwPB9JXmjV+6B0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E6211F000DB;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915857;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P+K5y2cDTjqBysT64aap6TZ54YLXtUAPQ+UzP4H9gaNVVRnEjf+CVvwAG/0S+iyLh
-	 j7vhOPgFFRX4+Dt1o3GdAKRb8pg8jUWjTsbmNMtIYCQGwEyvXSfDWeZ85o4eD/arso
-	 3fcNfsiOOvXJ2Plo8iK5dQ+cxXr8edbX/UTQVuFQbTCoinx/1qzMJwNHZ58Z/Q7Ka0
-	 4f2D823NAps3MH35rdO9CNheUNL3xBh8u21Z8X/rluRPlu4RFEryxFfLiXYCvgaedg
-	 qz5fllATN1c0opSiqQ2FK45cyPhUYNvR0ri5zWWH5Eec5PuOrUGJrl4K0VnCbwst+9
-	 BF53OYupj1+FA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F97D56626;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 22 Dec 2026 05:04:10 +0000
-Subject: [PATCH v3 2/2] PCI: meson: Raise N_FTS and advertise the matching
- L0s exit latency
+	id 1xfs6f-00000009j9l-0Btz
+	for linux-rockchip@lists.infradead.org;
+	Tue, 22 Dec 2026 05:08:14 +0000
+Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f7763c26e0so696925ad.0
+        for <linux-rockchip@lists.infradead.org>; Mon, 21 Dec 2026 21:08:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797916092; x=1798520892; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=jZ5zzlw/BXxlzR4hJZJ3TPr/yOiN+4JQkjZwotYXifnVOlaUL6KLbKJPHBQsg2Cym1
+         +yY0Zq3kn8CPgZoX+tQD0K+e+sXQL1CoQ0d6IFzoeAQBLrVBbShlDRmpIHgCJRBNLncB
+         0QZ1CYQYyqahqsOMDVTfG9R88jtFd8bwO4Zlw5hPPbDCOEj1Fm/3mM6O7eBeK0qosBSp
+         TTs8b6nEzHJAVtO/npWBxorDJj+8qGiklu75OgxYp6L2GPyjif7Jn3MFeon+WCV4WjdF
+         ed3XOYlX0cC7qe2OhvH1RXzx2kOV/DyoUtk3yLtO2iTJ5UIJJoC+ZRqcVlDfQ93iDsYU
+         Vs2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797916092; x=1798520892;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=tltcqD+Ygp0wfaOY/5f9yJsemlM0y5PW1wFPcrzetahXAKeBQ0HKXPz7Fko0OEir1D
+         swIYYamdXDru4qAeo/lL3/hd+CTuT5hAOaRCRYOKU4+QEItzdp+Vez9qSgmMLSJsmD/E
+         7auMnk3jqtXG9vshBpizVqPbjJXszycUrHYOpzCHdv4m3MYsFqjYWJK0eKpfO2dbo4ci
+         qubqsWe1C/ixWN4ue33WM/Jp19gFkay7U4Oh10opQIR+ygPvTf7Q1Afw1v7JV0N+ccgO
+         2enslFxDWw4cbkcr3EToh1b7QWy1ZNCG+jj91a/IaUVEbiRUSzrxXu0YWxez09Tn6Dlp
+         /ZtQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxCd6ApSbZdu6se/S6dYE3gpUXwdajXz4nM2ocKvIiKAtSmcKurTvywR50kI8r79HduwT9Yhs3gcKUOr5Yow==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGdvspbvYqV8FL3PXFFVdafv83g4hZPI+7u3ICccjkZpwAyH9q0
+	DvSTfuguunAlU40VJDhDYuKaAcYFywVhe4xizB8882u9CP/2jJpg4fUx
+X-Gm-Gg: AZFdTZdkWhjgwgWJLqYyciffET9kiSRhsF5fyfTBxkD9JFWh3ApuTQycYG8ElA8fo+e
+	Liu32iDWwaoia95NfsAN/dahz7xs6oXK2Ooi+W7rvHNbqFVHG52CWVB4BXf+MFNb9HFWe6sYN+Y
+	NSc1iMIjE6GO/e3A5emLhvgC/6EpKkgYv7/QbUwV16QDExsleHmPU6wXxwVYRETK+3XohxF82lM
+	B780EmgLosrajTKZwnUz+ri1ZACfmkl8HfPHowLQGKSAe4p8raeHlEwaOeWVgYAH391ivjhgcok
+	UalOYAYBJ2XWx9KPEunvdHFzGsQUXp8TMa9+5tHwkJXKWXwUkxZFS9GZKvnH8jvHk/OhMBKovBx
+	oUrme79LS7f+NQl8i4jiPzIRpwW9XfYsKV7lFz/T0sdvhvIx+anwBpiOIrDcX/Q1vogAOwIhRNJ
+	NZ7beSirSDZllrgBVznNT3QnJrITtU7V4GPlRPJBde2VT0oCtMo4zxLcAnZNHFKPsKRnuJC0Vhy
+	yZw4dVNfTcLYPvgejiT+Ex8QPsiZvIaxPI4rCrn00m+sbo9hT5XL7q6rI346KRrw2xz2HkZKSyU
+	ShnPxSoHKEABM7gBOXuZIARQ00q139MHQae8kNt/oyjzfM25XHvKhU18AszGrfQE7eLtvPYSYDW
+	fu0Z66c+Vfeg5uwEgQbZHO8kj9JJZ3K7KHA67G8A/FPpKKjCiPRUkK5wf71Btz43r1zGMmzmFRn
+	xDpMWVrDp8g8w=
+X-Received: by 2002:a17:902:fda3:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f772334770mr7575115ad.37.1797916091665;
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm27892765ad.35.2026.12.21.21.08.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH] ASoC: rockchip: rockchip_pdm: Gate hclk while runtime suspended
+Date: Tue, 22 Dec 2026 12:07:55 +0700
+Message-ID: <20261222050755.42282-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-b4-pci-meson-n-fts-v3-2-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>, 
- Jingoo Han <jingoohan1@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3497; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=tSHGwHpFPgbDoh/UKMinpTWc8kGwBkG2M848fGaEmzo=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLOd+hy6u9JuV9mKnn7i/A9u/wq/vdYNszGKXXww7E
- FtwOrOyo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEzkfxHD/5wZ+6t2l4kccI7d
- J6n0Pmh1tHkF84OguSf2PVszv06kQIrhf0Ht/9VLs85obHiZ0rxcePIb7aqI6qAPn7Rvc3/j6Fb
- /xwoA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_210813_076407_DFD98ECF 
+X-CRM114-Status: GOOD (  10.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,125 +103,64 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-until PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
+hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
+the driver is unbound, even while the device is runtime suspended. This
+wastes power.
 
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
+Use devm_regmap_init_mmio_clk() to enable hclk only during register
+accesses, allowing runtime PM to disable it while the device is idle.
 
-255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-only.
-
-Keep both values in match data, so that a controller that needs other
-ones can have them.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- drivers/pci/controller/dwc/pci-meson.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..a7c9bc31a0e5 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
- 	struct reset_control *apb;
- };
- 
-+struct meson_pcie_of_data {
-+	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-+	u8 l0s_exit_latency;	/* LNKCAP L0SEL that covers n_fts */
-+};
-+
- struct meson_pcie {
- 	struct dw_pcie pci;
- 	void __iomem *cfg_base;
-@@ -361,11 +367,16 @@ static const struct dw_pcie_ops dw_pcie_ops = {
- 
- static int meson_pcie_probe(struct platform_device *pdev)
- {
-+	const struct meson_pcie_of_data *data;
- 	struct device *dev = &pdev->dev;
- 	struct dw_pcie *pci;
- 	struct meson_pcie *mp;
- 	int ret;
- 
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
- 	mp = devm_kzalloc(dev, sizeof(*mp), GFP_KERNEL);
- 	if (!mp)
- 		return -ENOMEM;
-@@ -373,6 +384,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	pci->n_fts[0] = data->n_fts; /* Gen1 */
-+	pci->n_fts[1] = data->n_fts; /* Gen2 */
-+	pci->l0s_exit_latency = data->l0s_exit_latency;
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-@@ -441,12 +455,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	meson_pcie_power_off(mp);
- }
- 
-+/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+static const struct meson_pcie_of_data meson_pcie_data = {
-+	.n_fts = 255,
-+	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-+	.l0s_exit_latency = 0x7,
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{
- 		.compatible = "amlogic,g12a-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{},
- };
+Compile-tested only.
 
+I also considered managing hclk entirely through runtime PM, with the
+regmap in cache-only mode while suspended. That is a larger change which
+I can't validate without a board, so I went with the smaller one here.
+
+ sound/soc/rockchip/rockchip_pdm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index e60cd99a7905..ad9fd2fa5ac6 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -601,8 +601,8 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	pdm->regmap = devm_regmap_init_mmio(&pdev->dev, regs,
+-					    &rockchip_pdm_regmap_config);
++	pdm->regmap = devm_regmap_init_mmio_clk(&pdev->dev, "pdm_hclk", regs,
++						&rockchip_pdm_regmap_config);
+ 	if (IS_ERR(pdm->regmap))
+ 		return PTR_ERR(pdm->regmap);
+ 
+@@ -617,7 +617,7 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(pdm->clk))
+ 		return PTR_ERR(pdm->clk);
+ 
+-	pdm->hclk = devm_clk_get_enabled(&pdev->dev, "pdm_hclk");
++	pdm->hclk = devm_clk_get(&pdev->dev, "pdm_hclk");
+ 	if (IS_ERR(pdm->hclk))
+ 		return PTR_ERR(pdm->hclk);
+ 
 -- 
-2.53.0
-
+2.43.0
 
 
 _______________________________________________
