@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72598606A31A
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 05:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE13606A33F
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 05:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A0gvi2sp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZ5zzlw/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gkgWOcLh;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=IUSHdaS8;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iqNlW+Nc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,85 +15,129 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4SdBYsFGkuZzOY25fa0/XMkr7c23l0lt3LYLbKa1/J0=; b=A0gvi2sp/7LWboEF5pkv09H9OC
-	E01y4Lu6reqahyoeks0xxYeKMp05i5W1mZ7W4qXJPnZwvflClkyHvMqiVBtj3toDqEj0HCElpYQw2
-	Dn0UimYnyWXszQy03vH3gqU735Yur7jRv9GjT2Z4A11o/e1UywU83JAbAKwIVJdzfsjIgJkh8dQXb
-	dE6reAxx+VJdSp3KjR7G9Jl4wEmTHixWOANVgnuzEcnNrpl1j8s89ocCOccOV+35vd90CsXDqJeZF
-	Un3gZuNppMjB7i31oebLtXcQ6FbArGf8Uy1X/LD2vhGPhs9P1loRlFYYNorSB+ZUBF72RTIsRHgsu
-	HNwIejYw==;
+	bh=HZmZa07fb22kDiBrGQkKNzK+sUN7jiM0s8MvfuvIhYQ=; b=gkgWOcLhl0WXICtGdYOo5OHD9o
+	B0pRz4oA0YvArdbyKEnkwJ9CfSevIuj/ccpu5ZqwFCISnClXMqkCo58h8vXRIHxgNkx03JpBrmKSl
+	qHvdsaSCL98ucFYWnsWRjnvijGU44SKtTb/hPOTqElESlPgCqj1Ej4z1g7k7X6wzjFXDhSDzTh2HD
+	VLvgDzBzM0wnYNgjJqSINN5sjsU5dq6T3MrFHAGXJY9Bfgo/UsFR0CXg3+jL2Sw5EcyCG81yqxlAr
+	umbILAp91+XDW2B5+PZvP6vgSVR7K0tywYesV1pvOLAglg7PIsZ1cnO9gWAl8FyrMMn4EInXVYqpk
+	oO27Q1Dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs6h-00000009jAR-1IYO;
-	Tue, 22 Dec 2026 05:08:15 +0000
-Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
+	id 1xfsSD-00000009kiC-1b0U;
+	Tue, 22 Dec 2026 05:30:29 +0000
+Received: from fout-a2-smtp.messagingengine.com ([103.168.172.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs6f-00000009j9l-0Btz
+	id 1xfsS8-00000009kgT-3y0C
 	for linux-rockchip@lists.infradead.org;
-	Tue, 22 Dec 2026 05:08:14 +0000
-Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f7763c26e0so696925ad.0
-        for <linux-rockchip@lists.infradead.org>; Mon, 21 Dec 2026 21:08:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797916092; x=1798520892; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
-        b=jZ5zzlw/BXxlzR4hJZJ3TPr/yOiN+4JQkjZwotYXifnVOlaUL6KLbKJPHBQsg2Cym1
-         +yY0Zq3kn8CPgZoX+tQD0K+e+sXQL1CoQ0d6IFzoeAQBLrVBbShlDRmpIHgCJRBNLncB
-         0QZ1CYQYyqahqsOMDVTfG9R88jtFd8bwO4Zlw5hPPbDCOEj1Fm/3mM6O7eBeK0qosBSp
-         TTs8b6nEzHJAVtO/npWBxorDJj+8qGiklu75OgxYp6L2GPyjif7Jn3MFeon+WCV4WjdF
-         ed3XOYlX0cC7qe2OhvH1RXzx2kOV/DyoUtk3yLtO2iTJ5UIJJoC+ZRqcVlDfQ93iDsYU
-         Vs2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797916092; x=1798520892;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
-        b=tltcqD+Ygp0wfaOY/5f9yJsemlM0y5PW1wFPcrzetahXAKeBQ0HKXPz7Fko0OEir1D
-         swIYYamdXDru4qAeo/lL3/hd+CTuT5hAOaRCRYOKU4+QEItzdp+Vez9qSgmMLSJsmD/E
-         7auMnk3jqtXG9vshBpizVqPbjJXszycUrHYOpzCHdv4m3MYsFqjYWJK0eKpfO2dbo4ci
-         qubqsWe1C/ixWN4ue33WM/Jp19gFkay7U4Oh10opQIR+ygPvTf7Q1Afw1v7JV0N+ccgO
-         2enslFxDWw4cbkcr3EToh1b7QWy1ZNCG+jj91a/IaUVEbiRUSzrxXu0YWxez09Tn6Dlp
-         /ZtQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxCd6ApSbZdu6se/S6dYE3gpUXwdajXz4nM2ocKvIiKAtSmcKurTvywR50kI8r79HduwT9Yhs3gcKUOr5Yow==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGdvspbvYqV8FL3PXFFVdafv83g4hZPI+7u3ICccjkZpwAyH9q0
-	DvSTfuguunAlU40VJDhDYuKaAcYFywVhe4xizB8882u9CP/2jJpg4fUx
-X-Gm-Gg: AZFdTZdkWhjgwgWJLqYyciffET9kiSRhsF5fyfTBxkD9JFWh3ApuTQycYG8ElA8fo+e
-	Liu32iDWwaoia95NfsAN/dahz7xs6oXK2Ooi+W7rvHNbqFVHG52CWVB4BXf+MFNb9HFWe6sYN+Y
-	NSc1iMIjE6GO/e3A5emLhvgC/6EpKkgYv7/QbUwV16QDExsleHmPU6wXxwVYRETK+3XohxF82lM
-	B780EmgLosrajTKZwnUz+ri1ZACfmkl8HfPHowLQGKSAe4p8raeHlEwaOeWVgYAH391ivjhgcok
-	UalOYAYBJ2XWx9KPEunvdHFzGsQUXp8TMa9+5tHwkJXKWXwUkxZFS9GZKvnH8jvHk/OhMBKovBx
-	oUrme79LS7f+NQl8i4jiPzIRpwW9XfYsKV7lFz/T0sdvhvIx+anwBpiOIrDcX/Q1vogAOwIhRNJ
-	NZ7beSirSDZllrgBVznNT3QnJrITtU7V4GPlRPJBde2VT0oCtMo4zxLcAnZNHFKPsKRnuJC0Vhy
-	yZw4dVNfTcLYPvgejiT+Ex8QPsiZvIaxPI4rCrn00m+sbo9hT5XL7q6rI346KRrw2xz2HkZKSyU
-	ShnPxSoHKEABM7gBOXuZIARQ00q139MHQae8kNt/oyjzfM25XHvKhU18AszGrfQE7eLtvPYSYDW
-	fu0Z66c+Vfeg5uwEgQbZHO8kj9JJZ3K7KHA67G8A/FPpKKjCiPRUkK5wf71Btz43r1zGMmzmFRn
-	xDpMWVrDp8g8w=
-X-Received: by 2002:a17:902:fda3:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f772334770mr7575115ad.37.1797916091665;
-        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm27892765ad.35.2026.12.21.21.08.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
+	Tue, 22 Dec 2026 05:30:28 +0000
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 34CB4EC02CA
+	for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 00:30:22 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 00:30:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1797917422; x=1798003822; bh=q59AxKHxCf
+	TPJ+BeohcYF+zE/uMQJ/u6SGutsNMXDcw=; b=IUSHdaS8FAzqMyH6uyaIz534k/
+	MBJojbL8DF1RaRlvO+lVjFEI0yMCWUcItkNt6WQ89UkR+Epj/p3wwWSYl4x6ew1Z
+	W0o0z5iLaGifZfsGoYpnavDAlatLxDLEK36FNUdsLMFvysyYYh3gz0pnsh64RYZV
+	XS+un1p8kpdC/f498qO2c7XczfCbalGod1i/5y9LpF9JRwTLuYQZ03LxYijnWLNZ
+	IPGcO7NgbOTj/2SmLgya4Zan/fXCl1BYoc1mBAQW7n9In245z8HMtiOBztPeIaiH
+	08wgARQrU2nFpg175eGf5zwcGbSury+7bZwwYwq/yw7lSkANZqMyexB2UUYg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797917422; x=1798003822; bh=q59AxKHxCfTPJ+BeohcYF+zE/uMQJ/u6SGu
+	tsNMXDcw=; b=iqNlW+NcWzBdW0lSqify4jnN2sys4NIyic1XpbL+KmXDBdOoDav
+	zqj0sYrCIcj5qXfM+3oj8ejPwfAlfAlEk8OcpBASKLBgip+rORn0iYqecHvsNjiW
+	2dG42lW1LLDpfY238k9ksC2tjEuI3LEUrTEtvWoRDXZQN6w6BG5xQrHN/Y/fxx44
+	0wXP7riE46TmIjJbRfxrzfr7u6XqbUWibKbhR6zsdUGgXFQ7B9VJkxfEXXyYnuEj
+	irROUbdQoo9xL1g7GPFe+C2spD6arPGHr8VezMbrotBl0eS25IHO9m3YDLGzS871
+	d7lWdgO1oji3bJgfmRGJ+BAazx0i0+rRrkg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797917422; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm3:rsa-sha256:UFKnRvDtrBkQ5GVUTbqHUw5succLHicvNE0ObUjW4FGttNq
+	uxibxDg5aPKhAT9rah6t66zITg/1ed3S8bI2ZkZPPhKlpyjjNVuDkXTofj6UngKT
+	+qXavptME3YnfLdXrw9ddiudaGd6oSI+/gcb8vnHRrWcdHI0BxkbtIK70xPTbGAt
+	7oHbSwXJo0mLYH1otARfGODPxTelc+HwIY8FLfggjkZB8LT22rGnV8xGSdA1EKen
+	FtMyr+q5BmxG9Sgr06BHgnaDzQRS7IaMEQRt/8TumU61pXfCqhIJ/I5rW952znnK
+	ZCz8B2hGSlYGXGia0IeNBAZUJhemlzcn/+EPJgQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:9JHj21jEUikECyNvWRNWw51MPdjxM/g28GB2L8fGPwg=:bCiWG8LWG3JlGk/pTew1toVUY+M7l2icz6/htBgErw0=;
+X-ME-Sender: <xms:6woqa7DX9Ple4MskZ0yiidT5cc7-blf9c8Hj5GCEg2QIXeAu-Zr_FA>
+    <xme:6woqa77duHuD7EMCrxyd0QKpA1oGF8Gyiw4adOXrvmQr8F5Ej0Kw1x09PdNwOEa-o
+    Z2YTOtmHDZZsdMeNw4c3xK_DTovFepvr8rqq1EVIrLaqxODdcC34zXL>
+X-ME-Received: <xmr:6woqayKf8I935FQAwUIGQzKNQk6BE5-ozCmVJNl3izQ3o11seRJigXIBtC2Z2PjMfYapI_na9htzHjib_aTSV-vcRvF1hIYbHodIYdFFSw>
+X-ME-Proxy-Cause: dmFkZTF5RW8PzTUkhGWSEuDSrfSefKB9W8euKILZDndRB6X6F+3cdvX2qGlvb3u8YljfEC
+    I337uClvH93wlvx5PYKt/dzyIIyISVK/fw3sawBm1lg3quLSHtMK8eYNkNWOle8RcPZaH0
+    G7xyE1QMBezPLzY+ZY4Jk1bjdYBCAlqA8sLFMDizFtgAPCjNZQQI/eVw1P/acc/a3Y8AN8
+    gKAlNZBqo0kwS8mspWbox8U0BSOmuTOjjZRNjbqvMifyH663KjOhSCdygpBGVqzIqVWDug
+    lEYa1G646LcUzY40pilurwmiOD71mlWJqAqdN+Ct5Q56nBZxnKOBSUwe3A05EzfEU/TSBp
+    2dSZzURHMw6G9G7oVtXmoPYheYJBsZih17Nqa2Bc5nMUuRoZXNzXPti4XiLsZa2+P7XbK+
+    jhyDD5jKp+zCfuqGHyj3RWyX2eRD0wgQcXvAnexKeLnZUS0E1IJ4eRnyW99zfwK56kOAhn
+    9guSHoUeSU0pD2qxJXiSC/8j75QpZbZ0zGGreP1MZfST7HMCkPTLNd1dAOumGvbgg8AaTY
+    PP9PhHIRH0YGMV/zzNc1YOUFwWNy8JUJHeU54OHGYS7amoND0gjqq1eAbhevSt0V8jGlMA
+    ZgTfWdtuh4Wpb1A7isydBdyxNO2ZkEFcEpvam+qG9Oz/IzRnKoYsiS1ZiSMw
+X-ME-Proxy: <xmx:6woqa3wIZPVzNZ-bs3GvLW8-fdzYld6uOEr-4HUBpi5NTY_qPFofcA>
+    <xmx:6woqa6GWv4SLp2hLWweeDckXFXyks5LzVM7Lkz-U4f4FWMNxDl6q5w>
+    <xmx:6woqa_mUe_OBJSdOPObEba0dNNQo6WDC2_7roDmq5ZOPB3bShGsBqQ>
+    <xmx:6woqaxHc6QDarSjjBRLVXcQ4M95X8C3HUkb13Jj3X0iaVTOdJsIlqg>
+    <xmx:7goqa8s-AStg4G_YquapXBHdJ_SjTqC8ckVJwNEh0i8OvsWmtp_Z9XX->
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 00:30:12 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	p.zabel@pengutronix.de,
+	ogabbay@kernel.org,
+	zhangqing@rock-chips.com
+Cc: ddrake@baylibre.com,
+	royalnet026@gmail.com,
+	sidong.yang@furiosa.ai,
+	ulf.hansson@oss.qualcomm.com,
+	abel.vesa@oss.qualcomm.com,
+	sebastian.reichel@collabora.com,
+	chaoyi.chen@rock-chips.com,
+	shawn.lin@rock-chips.com,
+	finley.xiao@rock-chips.com,
+	diederik@cknow-tech.com,
+	alchark@flipper.net,
+	leonard@lausen.nl,
+	vlwwwwww@gmail.com,
+	jeff.hugo@oss.qualcomm.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH] ASoC: rockchip: rockchip_pdm: Gate hclk while runtime suspended
-Date: Tue, 22 Dec 2026 12:07:55 +0700
-Message-ID: <20261222050755.42282-1-phucduc.bui@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v19 0/7] accel/rocket: RK3576 NPU (RKNN) enablement
+Date: Tue, 22 Dec 2026 18:29:39 +1300
+Message-ID: <cover.1797916149.git.gahing@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_210813_076407_DFD98ECF 
-X-CRM114-Status: GOOD (  10.35  )
+X-CRM114-CacheID: sfid-20261221_213025_320503_C483428A 
+X-CRM114-Status: GOOD (  16.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,59 +151,106 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+This series adds RK3576 NPU (RKNN) support to the mainline rocket
+driver.
 
-hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
-the driver is unbound, even while the device is runtime suspended. This
-wastes power.
+Changes in v19
 
-Use devm_regmap_init_mmio_clk() to enable hclk only during register
-accesses, allowing runtime PM to disable it while the device is idle.
+v18: https://lore.kernel.org/all/cover.1795478392.git.gahing@gahingwoo.com/
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
+- Rebased onto next-20261221, no conflicts.
 
-Compile-tested only.
+- The IOMMU binding (3/8 in v18) is now sent on its own, as Heiko
+  suggested:
+  https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
 
-I also considered managing hclk entirely through runtime PM, with the
-regmap in cache-only mode while suspended. That is a larger change which
-I can't validate without a board, so I went with the smaller one here.
+- 4/7: dropped the check that all cores have the same hardware version,
+  as Daniel suggested. A devicetree that mixes the two kinds of core is
+  wrong in itself, so the driver does not need to guard against it.
 
- sound/soc/rockchip/rockchip_pdm.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- 6/7: rewrote the explanation of the 594 MHz clock along the lines
+  Daniel gave.
 
-diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
-index e60cd99a7905..ad9fd2fa5ac6 100644
---- a/sound/soc/rockchip/rockchip_pdm.c
-+++ b/sound/soc/rockchip/rockchip_pdm.c
-@@ -601,8 +601,8 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
--	pdm->regmap = devm_regmap_init_mmio(&pdev->dev, regs,
--					    &rockchip_pdm_regmap_config);
-+	pdm->regmap = devm_regmap_init_mmio_clk(&pdev->dev, "pdm_hclk", regs,
-+						&rockchip_pdm_regmap_config);
- 	if (IS_ERR(pdm->regmap))
- 		return PTR_ERR(pdm->regmap);
- 
-@@ -617,7 +617,7 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
- 	if (IS_ERR(pdm->clk))
- 		return PTR_ERR(pdm->clk);
- 
--	pdm->hclk = devm_clk_get_enabled(&pdev->dev, "pdm_hclk");
-+	pdm->hclk = devm_clk_get(&pdev->dev, "pdm_hclk");
- 	if (IS_ERR(pdm->hclk))
- 		return PTR_ERR(pdm->hclk);
- 
+- 7/7: dropped the paragraph on the domain-supply dependency; it is now
+  under Dependencies below.
+
+- Added Reviewed-by from Daniel (3, 4, 6) and Tested-by from Sidong
+  (3, 4, 5).
+
+Dependencies
+
+- 6/7 uses the compatible added by the IOMMU binding patch above.
+
+- 7/7 needs 18cf7c17d7eb ("pmdomain: rockchip: manage the RK3576 NPU
+  domain supply"), which is already in mainline and will be in v7.5-rc1.
+
+Testing
+
+I tested this series on a TaishanPi 3M (RK3576), on top of
+next-20261218, with two extra patches for that board only: one enables
+the NPU in its dts, the other adds its Ethernet PHY driver from Armbian.
+Both cores probe, GET_PARAM returns RK3576, and invalid requests return
+-EINVAL. MobileNet V1/V2 and two Qwen3 models give the same results as
+on the Armbian 7.3.8 kernel the board normally runs, and the kernel log
+has no NPU or IOMMU errors.
+
+I did not test recovery after a job timeout again for v19; Sidong tested
+it with v18 on the RK3588. The ROCK 4D was last tested with v18.
+
+Known issue
+
+The reset after a job timeout can leave paging enabled in bank 0 of the
+IOMMU, and the NPU then does not recover. The fix has been sent
+separately and is waiting for review:
+https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+
+Notes
+
+- Register definitions (Tomeu, v18 6/8): agreed. This series keeps the
+  single TASK_CON_RK3576 addition, and the header can be synced once
+  Mesa has a better way to handle variants.
+
+- npu-supply (Daniel, v18 8/8): the binding has required it since it
+  was added for the RK3588. The driver does not use it yet, but it
+  describes the rail that feeds the cores, which voltage scaling will
+  need.
+
+- Midgy's RK3568 series also changes the rocket driver. Which one goes
+  in first is up to Tomeu; I will rebase if Midgy's goes in first.
+
+LLM-assisted.
+
+Jiaxing Hu (7):
+  accel/rocket: factor the completion tail out of the IRQ handler
+  dt-bindings: npu: rockchip: add rockchip,rk3576-rknn-core
+  accel/rocket: take the core clocks and resets from the devicetree
+  accel/rocket: add a GET_PARAM ioctl for the hardware version
+  accel/rocket: add RK3576 NPU (RKNN) support
+  arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576
+  arm64: dts: rockchip: enable the NPU on rk3576-rock-4d
+
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 40 ++++++++++-
+ .../boot/dts/rockchip/rk3576-rock-4d.dts      | 22 ++++++
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 70 ++++++++++++++++++-
+ drivers/accel/rocket/rocket_core.c            | 25 +++----
+ drivers/accel/rocket/rocket_core.h            | 13 +---
+ drivers/accel/rocket/rocket_device.c          | 11 +--
+ drivers/accel/rocket/rocket_device.h          |  6 +-
+ drivers/accel/rocket/rocket_drv.c             | 49 +++++++++++--
+ drivers/accel/rocket/rocket_job.c             | 45 ++++++++----
+ drivers/accel/rocket/rocket_registers.h       | 32 +++++++++
+ include/uapi/drm/rocket_accel.h               | 43 ++++++++++++
+ 11 files changed, 300 insertions(+), 56 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
 2.43.0
 
