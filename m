@@ -2,125 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5700606A699
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 04:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC1D606A334
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 05:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AWEPbIF6;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dzSJaaRn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJwYzHdm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vxU7nMZzI9fflRWZj0DrIB0ngjRED4/lDIM1OTCnzYM=; b=AWEPbIF6NiONKA/n9bnGJ16do3
-	bAY07QuFpQtck1H+MblgWyIR1BdyJKBXmoawRvXtrmKt/wp8pOqVZ1ZdqLyleUvTJHH0RgIT01sGW
-	RbxyOPoJZunMzKDCdmcMd7HQb6LhVXorb1+3HwiJI7g51791sRfs7VQd3M5am6GQ4ABCaKJueuaaM
-	vrZo1abpNIsBO2wBjgbSgYaqZijMhpd5epXQJiOkuB8NqAbMaTtf8vnLabqL+p2fPogM04agttPKD
-	8V4n30gWhu52zdcvWdt44+ZhOG2Eech/uHGaVG03bFDQE/0xqwks15/Pli7vi4epEMksSFxxSH89G
-	y7e0M/Uw==;
+	bh=uqX9JErLiZHqujIHAEx9WZW6iPV1OKvksJnVZBfwYvg=; b=dzSJaaRnkZdEelFx8+qH+yeLON
+	ReHlH62VGiqX4IFcqTAL1mdT8syJohw/gnxqDkFR/vJvItnEZHMOgk+od+67zE/gZNgu+K0dAur5p
+	AfE6AVSkdBXXrdXsXec/Vz1mZRnlJRDUI0ltMfHJmyDb0Jq+/nLDOqv76KNzsp1hrZfw6NcH5wTKF
+	eNUDQcRjkEEMQbjwrnp8r3LwarC+gUiP39dhl0Yy6u8azb3MO+3MftB1LmRtsA3fbVv+6vQWCMu9w
+	5BfvKW91iS9n/wHnCr331qmOBMdkJrf9W7DIshbZLINpCcJ2kqA0yggwoPaSNGXXXxHDg9hjFUmt4
+	eAjT0vqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfrKG-00000009eIJ-1GBy;
-	Tue, 22 Dec 2026 04:18:12 +0000
-Received: from fout-a4-smtp.messagingengine.com ([103.168.172.147])
+	id 1xfs2s-00000009iNZ-1B0u;
+	Tue, 22 Dec 2026 05:04:18 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfrKC-00000009eGx-0zVo
-	for linux-rockchip@lists.infradead.org;
-	Tue, 22 Dec 2026 04:18:10 +0000
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 42BF1EC03A1
-	for <linux-rockchip@lists.infradead.org>; Mon, 21 Dec 2026 23:18:04 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 23:18:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1797913084; x=1797999484; bh=mRL85mc4ov
-	piAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=; b=Q9BlCe9npOpHfdVrOkppQxJi6F
-	YnyrabtplzSfTGEakj9QMvoSafsrXOmfhgxOCQtYJLcAqITaorKfXg/QOwcglgjU
-	Y50mA9Whqw7p3qizra9mDn5prhjB61KpfUZIsmk02qSc8j8skJFB+WYD8A485pIs
-	wLcX0hPbrW+ZieVmAIgSZm1VndfKQFQY4uybAH/zpgD2XAlOJKWmACZYmNYaxY0K
-	bnVVuBd0z0LayY+0prwXQIVm/cQqTgGQvfVYOEAbZE0S3EuBw1z+NOhHoZMNZeGZ
-	sZOH/47cRk9fRbalhnmoDRDOdRYZUuX38QTzc/5MCL9OKccDkOuiYdVjM4Dg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797913084; x=1797999484; bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVU
-	nwuIcCJw=; b=Qeof859sXsF7lZ45NASgDBK2Aw3roY/9jLgyHFaG4QMk0Uaoop2
-	hXDE+WneXFXm1JnIGmCbBHU8KE2hEJmwjzj0QFvzkpmC2SUjr7UBApEzbgYLHPuG
-	fF63get49VTUYR6CD+4u42H0fYURUPyaM4+fsVgw5KhFBVtRzqbVglWgbzKg+lK5
-	PSRnOx4ztFsrWUsy/UdFv1l41/MfK6s9yqtrTreeLj25Lw6CYnewOFer+qSXz5Ho
-	7oDFeVfhcN7OkzcGHDjEJexJ03VKhoYWghrQkHoxC/hTKqDaacr0JvzL684Etq73
-	wsXUpsVIU/veHCsc3B16Wa/8PzpzhEqu9Pg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797913084; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm3:rsa-sha256:G3H7SCplksE4g5GVkt5rHjmwU/gVXdHv6dwgLQABzMH5+g/
-	ktGR9M/XZKNM+yJMMfTfLi6zL8oZWCivoa36KyoF2nv4subHyzJkQq8n/VfOrRcz
-	3gHDS57R8PvJI167AIucAvSv7oApjEC4HQvMl62Ea1Miax9LTMJt3PiVkKTBq9uQ
-	iZq9LRZrAtbd77yEiB9ulkvsyJCCId+eFiGw49hXpMzYCXnYMNTt2AMktYgM1sGT
-	zRD/BeLj/79j+CRkAFbpa1x1Lr7+dsmajFf6kho99KmSWJxCWf5fSFjDhs6nIdlf
-	wvwwLhlCVOtFClfryGvyDK6IqCEWso4X4MXl9zA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:nhm3b5wbItr9y/aALWpIEwxfsKWJZtl2y4yjJXaTPUU=:2db+Ma2jtiUrFA34GkYnWg0xKsmqgrtm97V4kn7KG9E=;
-X-ME-Sender: <xms:-_kpa4KyZOXhQ5mguwH-NX8uR1lg14Q1vZw0Hi6KtGSIBGnRJmfLig>
-    <xme:-_kpa9UUmaDMb71TK4nj0rDH9PhKFMIMJOO1rCkpWEQvJSplgIw_RziAyEz6RGEAq
-    chBXvnjet-c7zd4Zo7pzsi8e7cXWmJ8-wvHdCj86unHFxAnOY4J5o1E>
-X-ME-Received: <xmr:-_kpa8HEq_PV8e7JPpID58IcM4aodguaLligv0FMGEoR4pE_NTyXvXfeNqOyxWLuJo3b7QakYuZCPzX8Pp1UwqH85fdM1hR7udymy41L7A>
-X-ME-Proxy-Cause: dmFkZTGLYLrQBEcRnL97q0J8DNyaDEsRX0EFgMWcCs7yCcjgTNzRBFjPQ5923wrk4hrhux
-    LQ/trBoaJSr1i0LYzP9r8VlQfKswax0WynQvGJKNB3aKfv3lfLITXxA3/B6LT5H5Zq5zgH
-    Oef/+ZVEhkF+vQWDL4q33DvMbq+z7SSA2rwY6xWLz3CGXsoaq0yMuiDqdU1RmmDlKGiWzr
-    2fl/LmC8tLyMtmV+/flvkBJ9naGTCpA3EedOXrRh8iYpswg2LXPngbHjuL8MfkB/QLoayv
-    i8xgSclIXAGkNU5/ETnPylRXMCmbEYnqEYLmXcYmqMaCyxiv5sZAoZ8fo+MmOHNePw4+j2
-    vKD4Ur+hLf+liVF+p7enhZ7YvFiNbvOOtpDVLX91+PpADUHxTAKRtQiW8Wt2nmE1muBr0F
-    5u6OjwB5v2bt9ULA7Yoyy/U9GNZwsGwx6oI+vx1pt3W1rUwOZnjkdEw/fPyFolPyDOseTM
-    1vIHq4xtE2ozq2LbJosQ2lCZyq20CoExm55D7zEpvRf6NaRKx5xuKeWBcOrj8R/hrN9+6C
-    1MEp/hp8s+3X7pPqgzTN5+z81GZrNm3OYjE4g3k7ll35B4lSDDAvY5O/FHMfHwrybmJk9D
-    w/snJuLR5t+uCwTxKxO/dhfb+dLztTuOGdpWFtTepFJCABRpQ5ONIU+297BQ
-X-ME-Proxy: <xmx:-_kpa05r8nCxW8mopYzFfW4j3YXozPH_ljTbdZuGff6Z51sAoESS0Q>
-    <xmx:-_kpa6dXA1bzjyXr-v9SR_589ZRoebl0vsDovPvYnuEgmHyH9FzadQ>
-    <xmx:-_kpawncAIG4rfOQNQZlYnRjY1kmlJ8lbQBN6AYzHdieIO4sTKBKAA>
-    <xmx:-_kpa_9WFZy7UOPNh2x2vKaZuMt1ttBsHhTEmNQWnPfoCAAGYiGpvQ>
-    <xmx:_Pkpa9gezGx7CMQDP2SUIqQtuBvTcBPWJjnQk2Hf3Le_0gI9lFzyd3m7>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 23:17:59 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: joro@8bytes.org,
-	will@kernel.org,
-	heiko@sntech.de
-Cc: robin.murphy@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
-Date: Tue, 22 Dec 2026 17:17:31 +1300
-Message-ID: <20261222041731.2543354-1-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xfs2r-00000009iMj-045e;
+	Tue, 22 Dec 2026 05:04:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BD5D341934;
+	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797915856;
+	b=AZxnw/CmDsIwqCfdEpfadbiWLMVmOA6XzLfHcEXYCG1NM6KO1DUU+Ii4eyc10Z5PNZoo
+	 qv6vu0K4euXRdzjiCjXlXitjsGHGJ3GKB1WU86WgY9vSDmvDUc3CbMYwKw5lt38Szs7ss
+	 XhDnCgnnNStNIJELhF8tpu5ukNBc4uiOau9e8X6eDux7CbPXMXpJHOlNFXiadn6ZyQLQP
+	 MQjYaJbHSQSttxXj9iyxslwbQ++FasCyTnsRH1hYgHZYz6zbFOEX+2vQHVzCkCNOKoDwV
+	 qOIfOC+dWrIgk9Yr+S8+28DO+UqvtixQPovob0+JQ3a8awVJG+YNAL2sfovf487FSxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797915856;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=q5H1b0UQanB/sV6LLC2xjV6pBNgSjz/Furwad6Q9SbM=;
+	b=JqFFkNfY1ufrIThZnXfYrZgW5jcp5YephOQk3CX1tAsGy5ZchBPwlUZ4o26mG/rSxjd/
+	 wiCYlx9fSk/xci5y9GSi7plm996xIwbBZO5NKuxQ23R0dlLr3qtbkMqfFVe1xXu/GhWNG
+	 hLq5ptGYRlSxQe8JMZiPaNMxMakHJBXnFmtsvu7pqrVYTBeN4SZmEdEyf0HzmUbg54+6Q
+	 3wdBCuOcMs6xDVZYAZB8iNIUMEym5/behTQw7rGsaCfjuHmTvJC2QPY07cg0oc7v/k8RI
+	 A7o9M3s9L8J2Exg7EruIQC4FDsWJVzfveRPgubEAHZ38Wy8dMlvnJOVYiFJ49pHbb6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E8C71F000D9;
+	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797915856;
+	bh=q5H1b0UQanB/sV6LLC2xjV6pBNgSjz/Furwad6Q9SbM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TJwYzHdmCWBTyawNWVnmfI9LmypnQl6m3q4np8Pz/5HCZasxihArfShtE7TwqBjVo
+	 trZHvU5PH3Cl8hwgi7yQOmDDlFZ59dB+iLU+2yomHILtI2duz3xKQVjC4oTMIQkYkA
+	 n1duCCJzxLZwZET76nS2C8/YEiq+nD8JksryB/+aAb2ks5WaKyBJAvR59bXMaj9zJA
+	 7QmJxEcA8PggqeoncHa868QqxIbT2u1xmwm5EzQVg8SKMo+0GozPbrKDlWkTVziYAu
+	 opraqSDH/K3MCbDctP2bjI4rkHm3RTsXb8NP4sGTRNOSwgpuhITF6D7g0kWcGqBq1C
+	 eajDpVvCkwgMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 67EFC56622;
+	Tue, 22 Dec 2026 05:04:15 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH v3 0/2] PCI: dwc: meson: Raise N_FTS and advertise the
+ matching L0s exit latency
+Date: Tue, 22 Dec 2026 05:04:08 +0000
+Message-Id: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_201808_598793_07CCBD62 
-X-CRM114-Status: UNSURE (   6.60  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0K6dozT0kpdeQ/jAsogk2ghLWk0h
+ LtbWBgXxuX7yXt/FpECUxSnYhaBEkcefAa1K4Tra38j4DazkAdpUKKFpoTRMTwoDh48dFOExlK
+ tzJEqbazI4hio4+cWvVwz9xynIby2j4Tr+jeXEBCMtpWmrkJ06sx12t+TWFtJfvkSf/oy+1q3V
+ pdGO+Xsx1+W5Q3b+IK28QAAAA==
+X-Change-ID: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+To: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>, 
+ Jingoo Han <jingoohan1@gmail.com>
+Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Lucas Tanure <tanure@linux.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2550; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=qCQuyZDBX6IPS8TP8AW0Lj/yv3Rl8Rfvf+DP3J/+iu4=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLGdjrPK9+RY93BE5L2fr+z15v1W2uwisK22eJm29f
+ 9+DYLnHHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi78IYGRraZ3etbHApKtnz
+ 8+PZi4bSblP3NCrOi341IWjmty6HP5cZGQ5JHJ2dW75jo7ufrtjDmkNrtzFGZedUKp1e0xsS+sH
+ hPgsA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,93 +121,77 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
-clocks: aclk, iface and the two CBUF clocks. Without any one of them the
-IOMMU reset fails and the NPU does not probe.
+On ODROID-HC4 the SATA controller drops off the PCIe link with ASPM L0s
+and L1 on, because the Amlogic Root Port asks for too few FTS.  Patch 2
+raises N_FTS and advertises an L0s exit latency that covers it; patch 1
+lets a DWC driver set that latency next to N_FTS.
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+This is the N_FTS change that the cover letter of the meson PCIe suspend
+series v3 mentions; it does not depend on that series.
+
+The 1700 rounds with 255 in patch 2 were run with L0s on and the old
+latency.  With v3, L0s stays off on ODROID-HC4: 200 rebinds, then 3
+s2idle, 5 suspend-to-RAM and 3 hibernation cycles (on top of the suspend
+series), no loss and no error in AER.  The Root Port reads back L0SEL 7
+after each part.
+
+On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
+reads 44 after the write; the other two N_FTS fields read 255.
+
+The 6.18 backport of patch 1 needs dw_pcie_find_capability() instead of
+dw_pcie_get_pcie_cap(); I will send it.
+
+With L0s on, the Root Port logged a Replay Timer Timeout in every round I
+checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
+number rollover too; with L1 alone there was none.  I do not know which
+end of the link is at fault.
+
+Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+G12B or AXG board to try it on.  If you have one and see a device drop
+off the link with ASPM on, please try this series.
+
+Yue, which N_FTS does Amlogic recommend for this controller?
+
 ---
-This was patch 3/8 of v18 of the RK3576 NPU series. Heiko suggested
-sending it on its own. It is unchanged since v18:
-https://lore.kernel.org/all/f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com/
+Changes in v3:
+- Program the L0s exit latency in dw_pcie_setup() instead of in the meson
+  driver: new patch 1 (Shawn)
+- Link to v2: https://lore.kernel.org/r/20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv
 
- .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Changes in v2:
+- Keep N_FTS and the L0s exit latency in match data (Krishna)
+- Advertise an L0s exit latency of more than 4 us instead of 2 us to
+  4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
 
-diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-index 6ce41d11ff5e..e40c9ac2b463 100644
---- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-+++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
-@@ -26,6 +26,7 @@ properties:
-       - items:
-           - enum:
-               - rockchip,rk3576-iommu
-+              - rockchip,rk3576-npu-iommu
-               - rockchip,rk3588-iommu
-           - const: rockchip,rk3568-iommu
- 
-@@ -42,14 +43,20 @@ properties:
-     minItems: 1
- 
-   clocks:
-+    minItems: 2
-     items:
-       - description: Core clock
-       - description: Interface clock
-+      - description: Convolution buffer core clock
-+      - description: Convolution buffer interface clock
- 
-   clock-names:
-+    minItems: 2
-     items:
-       - const: aclk
-       - const: iface
-+      - const: aclk_cbuf
-+      - const: hclk_cbuf
- 
-   "#iommu-cells":
-     const: 0
-@@ -72,6 +79,25 @@ required:
-   - clock-names
-   - "#iommu-cells"
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: rockchip,rk3576-npu-iommu
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+        clock-names:
-+          minItems: 4
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+
- additionalProperties: false
- 
- examples:
+---
+Igor Velkov (2):
+      PCI: dwc: Let drivers set the advertised L0s exit latency
+      PCI: meson: Raise N_FTS and advertise the matching L0s exit latency
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+ drivers/pci/controller/dwc/pci-meson.c       | 23 +++++++++++++++++++++++
+ drivers/pci/controller/dwc/pcie-designware.c |  9 +++++++++
+ drivers/pci/controller/dwc/pcie-designware.h |  1 +
+ 3 files changed, 33 insertions(+)
+---
+base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+
+Best regards,
 -- 
-2.43.0
+Igor Velkov <iav@iav.lv>
+
 
 
 _______________________________________________
