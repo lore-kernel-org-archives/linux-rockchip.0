@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610E5606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A42606A337
 	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 13:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=snyWXq3d;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrg5VPKF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2MU5BIVr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dvXZskMZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qtGWBpqaRqBG/pbjc0qu4ab92XkavirImWmONrGFIog=; b=snyWXq3dmpGMA3HmjzAJ0Rg8JY
-	cZ4/3/OtgI4KK7t4mwyF1wEC9NDwWLDLlKu2WUJNcRjnN/8rMjD/X/Oz9evmAgZ+daXfYLHWPrq/M
-	o034ZCsgAf1G1eMdjZsBePfN3QHj3p3D/ocVatQh3bh85GUizm71gKSkydHzXQS35ANh+6XH0TMB1
-	ZT8uB1mjgR8yfI8V5xNc2Hjdf1ion1yYFHxBUR0YstrCbd2kICeUzQMrtF49DosWIwTonaEUow5Nr
-	q4xIqLcGopO8i0p7yQH/87xTy7B+TiK3eTGwCE9Z1MQAcr3r0xYM2UJVSZucByH4gXKKZON03fU6f
-	L2pYuzlA==;
+	bh=AmV84VpcmL1FzjlsFVRwhtL8ARpzMJppo9gA6efgzI0=; b=2MU5BIVrjuQl0dILxds/Bo5l8z
+	yaOq34wxif4/GGkb6cGzUZDTrKPJOjRJNwMv30letR66AD6jGQgM1bDNR+W26sNBovYtBXHjUKxrk
+	omDCJmG59SZtPrAdUm6SGgMIMXJKxmlfIHODYmM094VmT8M2XtouULuCrZxvjuLAx/TTZLu5ed5Nm
+	JH8LwoPo6C4+ie7lq+d1C3YJXMRzYfB38LC/Jh3B7KewIGuyUy+rytaLgSa+37ErcWHMF6OPK5vPp
+	zG1h8JhpT4EXYF2Znk8CmzTOwBg0mCUYaqxwhJbrB8N6iR/kzJU67LFb8MZV4GyQ7mD0z/15lwzIL
+	KeW0puhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0B1-0000000AnIG-14Ic;
-	Tue, 22 Dec 2026 13:45:15 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xg0B2-0000000AnMT-1up2;
+	Tue, 22 Dec 2026 13:45:16 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0Aa-0000000AmgL-0YnO
+	id 1xg0Aa-0000000Amh3-30D4
 	for linux-rockchip@lists.infradead.org;
 	Tue, 22 Dec 2026 13:44:49 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so416342f8f.2
-        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 05:44:47 -0800 (PST)
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4ef23c94113so821942f8f.1
+        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 05:44:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797947086; x=1798551886; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797947087; x=1798551887; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ozZ4NlSJBisZL2z/sFsbl8E1bocVKj5D4dgRrM5nUvw=;
-        b=xrg5VPKFsUSzgNjfPtxFExMhM88ex4MyrK9aLW587Pr4XKHH8ZMPkTw9BDxSUbqGil
-         CaPfZXusLTcZCv1pvImC/2rRwaVbQdf7eOrbmDtZ65GFLR9GnQNKrAmCg8Xi8SUsypq1
-         kiHSjSArBklJmkIgDklcUY2BWkkB0gGGyntDy5GzzpxNUO3fqE94xCCe5Edgg2EOoExN
-         Bc5xGgMkQzeg9Fcuf9zf0exGRms+ANNKgr4ILrf/QipO4hx3KPOa+/jHw0P2W7RB3IO0
-         EMD2pK68ADVxMA6pp2Qum+vA32i7XkZvRa5ENicc64e6SbwXGeyT1+T2ZQNOcDJfcRxJ
-         zTjQ==
+        bh=8BddDEVScljHnaq1PxE6BSd7avirLr8ELUySiAUvrVg=;
+        b=dvXZskMZLFiRv71OuQXllbtHxknCl9vT2gRhKYA0trjLNWBEC17c6PLA9e3mAewMfs
+         GH0Tenih4jQCEtkcXagUpIQ2R/1cEWbkfjKbFEWdkD6PkKOtzcsTtn49vKGxjkpLasHX
+         IHJdZ7O+afenojkeAEEYaqL4GufoKVqV6mD8bPrcFEhxyNBSJA9lEN9pzVlXG6l5zo0G
+         c8n1IxossJT69J1ykinjNBLnWOcqaFbaWU5rNlbBEeC6K6ln+rgZc43WcX32n5hjSj3k
+         OGBq7DES7uNovPKLtv5U2UjV7bfhEAe/U8KtKS026pZG6L/A53cozC5Y+Mtqvk7a1kay
+         Mq+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797947086; x=1798551886;
+        d=1e100.net; s=20260707; t=1797947087; x=1798551887;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ozZ4NlSJBisZL2z/sFsbl8E1bocVKj5D4dgRrM5nUvw=;
-        b=v1II0OLz+IiHusmgHY985VgO/kh/wtIQoA6NG1pyICLVYyJK6Ydb9JmSe0UHN0CIES
-         dykKn+P6umPMQIVk/TDSfnSabZjYQXeFmEWEiVhW9oMdt+7uflyBCoeoUX1Y97u8+eS2
-         880GTFpZBn1e4j4So/VO79+pUaB0kgLRCPXgnXpaeMrxHS6qUuubfPLLuA9hI6MF4eA3
-         Zit6DTC7+EC5oRew6DhSN0M8ZAIt85MzssE5aEdTRIYNVVwNG5yq7VkBdsp99UkDB3VE
-         6Nh3ecehFNg8Vta7XjgOKL/yFIbqnhRjmClJmNLOp6q1hMnCCRW7lF1dlp8MlUvlErHi
-         BG/A==
-X-Forwarded-Encrypted: i=1; AL+hErHbXokiTRnWsvJBVuL2b7Qi3+WrF7IwBDvQ0dM0Ywyk7UQy+f3LZZa/aQ8tfZYayVa8JpqVw2e2W40tff0d5Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGDhOy0R6OKPxrBPFxv3rqPcgZ1jkLXg5xcsAw6YTHZUeFMgZJu
-	mfRtTLsVcrd9SRtpUjUsAAB6XZCaM0t4ANn3jmQGFuwIa9lZd2oiG7G0
-X-Gm-Gg: AZFdTZchcWL96xAWjWXHjCId1nLT+EqORKJS3gv6F5FU5Zg4k2V+XWQONCI6kLjMPWt
-	4irdsib6sj8j3OSwdGwWmAApIhffKatqPnVM8HNuIYQAHLxjQ/viNFegktIvmulUbMMFUCbX1Z5
-	pMBeO0+B0mqlNDLhf2Pl3C9TPnZ2HOGgqfk6U4zNAbhMCgF6mAbBIyk4BQRcnO0gsjNj60k1EQ6
-	sjH6ZtnpsMsfzB87lKM7scm4RhKN0oVmzHD+n1482ySsW2GIhBykbLbs21zvQY6rapK2e8YqDc/
-	AJl0SdqK98AR5GKhW2M9X0/nshHNphX7zgVlV10osvXUOmeHUTJYBjrPFwNuuf7ZWjuA8UUay19
-	BSrhkyu/SVWYD0PwbSnD/44UJ7wrSrx0Y+YGRpQ9PMFxtdcZj/i1AVpi7iQeePwLiVaxnhswpzt
-	5V3nUeKnGchWji6J2ULDBg/QETi2tBLpEb/RtvYaxrMg1qERz4Scg0zldch/eW06n3CJNeDTlwG
-	yhhiJ3nwFZsr3pNwjZo8ra6pwOQD45hG8Ab4iM+l7YmQO4MN+/liqMe2OylBRJiuwcM8QNu4J9d
-	owJL0JTkRH/eEaeRkJ83oRFqFWZruu5LBZtvjtASNhBu+7CRovoUzqYhNQ2ffJ9S00ZoDCUDVZv
-	sLl6fHzDCwjk00wa6kz2ijynVkshmb6u/TZPo9El2Lg==
-X-Received: by 2002:a05:6000:29da:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4effbcc91b6mr3009608f8f.18.1797947086376;
+        bh=8BddDEVScljHnaq1PxE6BSd7avirLr8ELUySiAUvrVg=;
+        b=NHtLxbMLMwSBfdskvCUB0FqiwqG2acKDA4paZujqDnReeMoBeVUGnDDDkTIBCBw4ss
+         AeO4ohrzT1BkVH/mTQxX+xPDzxbXO9FWMCjHH4h/88Yl/0uQDta1nxSeHmLmK5Gz+VYp
+         SZgy2puyo/7TctR+eJriTfO7Ee4JzEklHFEMH0VEz2sos2g509dGC1yM3knQ/4kEoS1+
+         /SusRPM0xivaHe2mB5sAaxQcvJJHFcbBi6BF0v63LjSRHBdrHkiElBcNNe6P0DUKBx8P
+         /wI9NR0yyl28a8/5deklmxWrt4ks+KSL4aZzm/HtycEXQkjb/EdU7D7lMxsQDuvU6c12
+         Ji0A==
+X-Forwarded-Encrypted: i=1; AL+hErGj/kwLPnnA0g/NREApFg8a+BPCXEJpLOMVsboE5x3MOKTRg/6u8aZa651pdGKzje2Yvl3FRX03oSEL4Nm/ow==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEa5nZyWfr0LFdQe94H2CuWU606DcQm9CinkpoiauCa1VUTcPgo
+	uUr2gFLhG2uNxUi8Bq84LnpW2+I8xD34Dy7C2BPcVArWQ86aOLUmnasY
+X-Gm-Gg: AZFdTZcmUSTpIz1NNpMzupCq8zyD4i1Xk/ZlluXVIEk5ITtSSBOOZ7WXqabGkL+FFBw
+	REuMuOWuigY9fIYjG2bF/VqrhI/1nRlKGYajBa7WlsYh8Cz0gcIkPXs/Uswn3kP63cWo7VPGjhm
+	UE4AWqcKR97ARkYc60xHc3U12jkgH/94thGsTMJGxzCftmhyynM6slGVllAC42tCkXXP6n85Dpu
+	kkYopUDmaild6yy4fCemRkcTtTYx5eyzp5htdoZQn8cFmgKqrZinvZ0c2x3CAMFw91Hdkg7/IY4
+	WCWRJBlPLUUlQ0ZFvCMGj2k/4vzs/ga4GgfZCuTuc7HMqbNfqJOPygDT9xunn0C5kSR/MtKAnEs
+	QByRdRuPAEIN//dey3HqmacNsv6WTxFAGXYi4U5QkkwZCYR6csnRmWy8XfVY3QfIFrxYFe4ZTtz
+	vv/BMn0UgNkHP1y1arLfzIuxlEI6QJ3twwP7rfefyFXB1f7RxPXGVcUQaFLJoU5Xokx+j5am//P
+	jJB8tAxWrXeAl0zfiEiAWuLZ8MEGN3XVf4vKxBrSBrJx1MaDVuWhfYnNMiaf91t6U3GSBdco1lB
+	z8LGflvSp/o7+3NQcjV71kWoLBCcgbjLsSCRH5kcfV8Xk4tzc4EsDwY0b/f2pOiJNdfVuqYrRpg
+	QtZgY1rpFIbljJju4c+8E
+X-Received: by 2002:a05:600c:4c29:b0:4bd:5d98:ad68 with SMTP id 5b1f17b1804b1-4bdccf5d1e3mr47084905e9.14.1797947086920;
         Tue, 22 Dec 2026 05:44:46 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm19280295f8f.58.2026.12.22.05.44.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm19280295f8f.58.2026.12.22.05.44.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 22 Dec 2026 05:44:46 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
@@ -86,17 +86,17 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
 	Jonas Karlman <jonas@kwiboo.se>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v13 03/05] arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
-Date: Tue, 22 Dec 2026 14:44:41 +0100
-Message-Id: <20261222134443.120120-4-midgy971@gmail.com>
+Subject: [PATCH v13 04/05] dt-bindings: iommu: rockchip: Add the rockchip,rk3568-npu-iommu compatible
+Date: Tue, 22 Dec 2026 14:44:42 +0100
+Message-Id: <20261222134443.120120-5-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261222134443.120120-1-midgy971@gmail.com>
 References: <20261222134443.120120-1-midgy971@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_054448_189545_0A6DA57A 
-X-CRM114-Status: GOOD (  12.54  )
+X-CRM114-CacheID: sfid-20261222_054448_767623_6FE2057F 
+X-CRM114-Status: GOOD (  10.21  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,73 +118,48 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the NPU and its IOMMU on ROCK 3B and wire vdd_npu as the NPU
-power domain's domain-supply, so genpd brings the rail up and down with
-the domain (the domain is marked need_regulator). The PVTPLL compute
-clock is brought up later by the device tree's assigned-clocks.
+The NPU's MMU is not the same revision as the other RK356x MMUs: per
+Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
+an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
+a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
+rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
+work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
 
-vdd_npu's minimum is raised from 500 mV to 825 mV, the NPU's operating
-floor: the bootloader can leave the rail at the 500 mV default, and
-PD_NPU must be able to power the domain up from that state.  No
-regulator-boot-on is needed: the RK809 supports state readback, and the
-domain powers the rail via domain-supply when it powers up.
-regulator-enable-ramp-delay is an enable time in microseconds, unlike
-regulator-ramp-delay which is a slew rate in uV/us, so set it to 500 us
-(the RK809 enable ramp time) instead of copying the 6001 uV/us slew
-rate, which would add ~6 ms of synchronous latency on every PD_NPU
-power-on.
-
-The RK3568 NPU has no dedicated SRAM rail, so no sram-supply is added.
-Keep the new phandle overrides in alphabetical order.
+So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
+add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
+untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
+must keep the plain v2 behavior.  (The ISP MMU has the same limitation
+and can use the new compatible when its DT node is added.)
 
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/iommu/rockchip,iommu.yaml         | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
-index b9f09087b..bb3ca4cb6 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
-@@ -384,9 +384,10 @@ regulator-state-mem {
- 			vdd_npu: DCDC_REG4 {
- 				regulator-name = "vdd_npu";
- 				regulator-initial-mode = <0x2>;
--				regulator-min-microvolt = <500000>;
-+				regulator-min-microvolt = <825000>;
- 				regulator-max-microvolt = <1350000>;
- 				regulator-ramp-delay = <6001>;
-+				regulator-enable-ramp-delay = <500>;
+diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+index 6ce41d11f..9fd818928 100644
+--- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
++++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+@@ -23,11 +23,19 @@ properties:
+       - enum:
+           - rockchip,iommu
+           - rockchip,rk3568-iommu
++          # NPU/ISP MMUs are an earlier revision whose page walkers fetch
++          # DTE/PT through a 32-bit bus
++          - rockchip,rk3568-npu-iommu
+       - items:
+           - enum:
+               - rockchip,rk3576-iommu
+               - rockchip,rk3588-iommu
+           - const: rockchip,rk3568-iommu
++      # NPU MMU with the generic v1 fallback so the node stays bound
++      # even without the rockchip,rk3568-npu-iommu driver entry
++      - items:
++          - const: rockchip,rk3568-npu-iommu
++          - const: rockchip,iommu
  
- 				regulator-state-mem {
- 					regulator-off-in-suspend;
-@@ -620,6 +621,10 @@ &pcie3x2 {
- 	status = "okay";
- };
- 
-+&pd_npu {
-+	domain-supply = <&vdd_npu>;
-+};
-+
- &pinctrl {
- 	bluetooth {
- 		bt_reg_on_h: bt-reg-on-h {
-@@ -721,6 +726,15 @@ &pwm8 {
- 	status = "okay";
- };
- 
-+&rknn_core_0 {
-+	npu-supply = <&vdd_npu>;
-+	status = "okay";
-+};
-+
-+&rknn_mmu_0 {
-+	status = "okay";
-+};
-+
- &saradc {
- 	vref-supply = <&vcca_1v8>;
- 	status = "okay";
+   reg:
+     items:
 -- 
 2.39.5
 
