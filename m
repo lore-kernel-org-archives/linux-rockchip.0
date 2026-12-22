@@ -2,121 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7790606A31A
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 06:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50650606A69B
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 08:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PYJBoaic;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=RhB+BszO;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=G1rKgfit
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qr7jcm49;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L/5g1cW3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lsnAQZ+VCL+KiUeN+8RP7x8t+w4OtP5vAqMEmlFX06o=; b=PYJBoaicXavcCUotwe1N4z7XVN
-	k1mKIPGHM/vmVZqoHtcSsbrn5QZMYHF5I+pfOAyfI5fYAiiWxQr2E0bKNRNLj0WCYZOD2+B4QyNN9
-	ihzEK/nbrgT1bx8evsf6TGD3GqSxH5LQoLQDxZeVmf8kh0o6DNxYNpvBpUauUji84ll9Adfb9H8bk
-	i2/4t2D6cuT2iICnM2clbFRtzN1ASxwkplP5zI79ZsH0HoQwfVXWpacDOIoQypSvuftwT4gTfdvst
-	jaOXkfkh4+yNF7UC9Rr0dZKKWcRLLoLIWK4zhFOC60UyYCfLaZ7Gq/DDsi3kEJnMNS7T19lJ5f1k3
-	M5mOz3Rg==;
+	bh=0rgqva0XS0+Omn6PnkXNOWISo6hgtPuUZW+qJW7UeFo=; b=qr7jcm49+jJjCIzMDZpg1B6yo0
+	Uc8nSqT9dE67NJnJDCHy/aqycKS2fuTHH5jQgNuK364rFrFH7sndlFpPE/USd4iS11fHojj/cAHoG
+	I88HFgC0b19dY00K/ULYTI9cSrXTASwq7HSOkG0p70Ju1b+/92TKXvlH8urH0lnwd8/I+adRfpOuX
+	x8Vd1unVFtBa7j3GWvCZhEa/J1OuWVqjv1mz7CqRuTMKe0AFyuLl7I2B2Gte2hZVmm++UdMBIaGJo
+	pDXCqqJjnvC9ZL0ZSstHzUM+u33xZ1WI0CjLRNb+7QI9hly8OS+UJBg0ywoFU1+NOfGJgcaVGLguq
+	jv/hbtbA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xftZz-00000009qlF-0e6Z;
-	Tue, 22 Dec 2026 06:42:35 +0000
-Received: from fout-b8-smtp.messagingengine.com ([202.12.124.151])
+	id 1xfv1F-0000000A26F-38Zg;
+	Tue, 22 Dec 2026 08:14:49 +0000
+Received: from fout-b3-smtp.messagingengine.com ([202.12.124.146])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xftZv-00000009qkS-31TQ
+	id 1xfv1D-0000000A25G-2DHz
 	for linux-rockchip@lists.infradead.org;
-	Tue, 22 Dec 2026 06:42:33 +0000
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id D0D9A1D00155
-	for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 01:42:29 -0500 (EST)
+	Tue, 22 Dec 2026 08:14:48 +0000
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.stl.internal (Postfix) with ESMTP id 76E611D0012B
+	for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 03:14:46 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 01:42:29 -0500
+  by phl-compute-08.internal (MEProxy); Tue, 22 Dec 2026 03:14:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1797921748; x=1798008148; bh=swVvURXuRh
-	xIYryucrA3cRCbKLUD2WRCH3Dw1swEOHE=; b=RhB+BszOjZTrsGVJfV8N8+SCHv
-	BzRx8ss9dBlAVBinO3+Uhl4s61K9CUY78Rx+2icc2MwRjw+U/WHAu7FXyB2f7+pn
-	N8YiZnzKG2yUwrRGR4TjQR9zORBldylScfwGU7DQzDI2nW/kb2O7P8Rrlpr5kOJy
-	c8fD2oE9VbPYxIkjeXRPSrukNLBC+iW3cM7PQfzqP1oPej9iBjICuNlGw88xvw90
-	SGCM/PQDkM4hcBlvsnv0aSZpQHGyxsP5MJDV8rzZln9C3+5s21Dy7QSW83Jyl+yJ
-	mPw4FuH+IjlPdN9Ia9G/ZDvXjg5uE9n2cYVck7DQfQjBlktI2C/b/V6VjfTg==
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1797927284; x=
+	1798013684; bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=N
+	MJuz1aGER7YvaeYrEHa03wuRth4TUWwaYbXn8ZRr45f49UdY80UOnWJ/OlqRklDc
+	qA0aMChMufvoZ2GUWtmZxJQUSXLWegDe5lgxtOBYvsbnml1vYrqWjlipqXsjey04
+	rs3arlXxqOFPCo21Te+3erazpGvjsG8UimMmyFtX+WZt7kMcWImSd0Zqb+R95UrH
+	Y9e8+DN0bRunozxZo+mVLfnD/tVWAJvwkA07wVLJv48VZFqv5sdMNxXDejmQNWe3
+	iJKMSYPzj6O/L1O2FpZ3/HAYMbbOkUI4kZrqqYTAtCjk0UacZW1AfA4bJjEKqnO6
+	oaskLx9uSbpleJ/eCu8sA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797921748; x=1798008148; bh=swVvURXuRhxIYryucrA3cRCbKLUD2WRCH3D
-	w1swEOHE=; b=G1rKgfitG1pgOnPJyvUJkpqBGlO8CCdSfPShwUai+dTpF67bpNT
-	WECxTIytL7pXN2LbRzR491D57oUzQ8Tn//uqiVAX2NpxGetJDXpgbWGpP1ZxpjK1
-	P5s+uXzB4sTgOxRKPU80hXdY0h92dQUvEfcGI/Ivzy1bVx0kfwNl4YhQ/O7fgudv
-	SPpCsFwdb8rFWRh/hLUPaBQWuM9jBpVkgsJ304IeAbSNgPoea6zQvQcwGxDLi0wL
-	jByI/n9gVPjYYXcB541KFPMBpl/36f8YQMGh3e0oV1XeiVrkeShqYvm4eWb+J55W
-	eALKHthzIK+8sStUQGgIOe0eabm1+6b9Now==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797927284; x=1798013684; bh=b
+	XLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=L/5g1cW33db9d/cCu
+	cnywxkjF6Qb2ppPmnSRVN79Be8B73tAvqLESMCq53JM8mKMXkETv7TyNzcAAn7Vv
+	kbMXU77EEoc89zn70fc6sRjGdOSNlTbngU9VSOsUJ3+oDtc8+9ulNnqVmFnTbylQ
+	px34u8EZXKTcNBF0i7ikCeaN0r3wATT+ixTQ4OgCDlKvmfVeMasAHhNla4R/jUyL
+	ut/szB+2QoiuoLPvtt9hSyq19jmB5W54vsiTMQhFQ8FK3ZSnU86VWSVc8zjKVs2W
+	s+HWSKIsf9A2dgS2mAmCzq8oiACWZmHgrhlJkPKeY04sQcClFc04EMWpupjdRUm2
+	dNYlg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797921748; d=gahingwoo.com;
+DKIM2-Signature: i=1; m=1; t=1797927284; d=gahingwoo.com;
 	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
 	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm3:rsa-sha256:VDBzMzYKfbBWQVp6gt0kqekX2NX23huxoE6/FBWTULMnYlx
-	o1dZGg8XR0ElSZw8gUhig96ybgZ2VOwf8MWN0RpyrGX+FWZdRf5stk1Df8BCFVD6
-	dlF7u7G9TuJbsuY6iHYMnsrNRrwcLmrzhDFRwukGN4ToM/Ac6Rn1PG3juoSSTKL7
-	o63AF/V7xQ7FNgYFxpySDpyeVH4W+MpnkxW0fVfd6I7nRlSAsid55b0VpbSNHAeg
-	2a9Bklxio6K6K0J/8ginpesoZbU1gAl6DLtI1jVbu7T8fiQyl6IZGgzO5BIYwoFT
-	t9EWB7jYMumtQvAdf0L1AWIP+agEgqxBAEQWuQQ==;
+	s=fm3:rsa-sha256:APkOb0mxkM3XmCdqv0m3CRcleKNjqk8ou4OxmNv/S1/NBgG
+	834YxZRXZ3iybkRV57zZkyroe3A4etpl6hMougP0WWDweYKcudXhu8bzLg/L/7YM
+	YB8j89KJ/dotCxmdIHzz6gbWTwCSXylv1l0loCM8mfHojsn2cRxDZNDZI2Nu2xRf
+	wTUcb1sJ+JaXMVObtGAC15QVOFTMzy26XS3p8+QIrs/yL3ZZO/yVL1tEnx1POpGk
+	ejYu0tE0IM9mFaVka1MmS44xzXs2B7bqm/cl2XV9BZcqZCW9TUpGBQ5H2oiQMXU1
+	Jtb3twPN/cPYtDpJ+NafrHdN7b2drm3OmOcDU6A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:HaRGVwfPxD1LXUaOvlLVSKX6wL3GAJikT6tldqWlCk8=:OinzkNyaJjTZgc/SjRprGZzRwZ8STd5RhJzrYoAy1H8=;
-X-ME-Sender: <xms:0xsqa2VHyW2PGIe2yexSZQOGGU1q4Mn0wx4GFyy8ncA6lQ6-KaL2ng>
-    <xme:0xsqa-aOJbkjA7UXzChThIB7F3wS-NdvZDsrSRCT_pUGXrzDvWA6e3uk40sYdGq3d
-    Ckjn3NdA2n_pCLbANEPfqXAF7Hs07GqyzRIhic6743o-9XoCFQbNwVQ>
-X-ME-Received: <xmr:0xsqa1y1uYtQwYVz3Cejvf2yTKSsQwdfMzxuZ5a8LjV7iaJ3wpU3GeT8Va_GJqVvsyX3CCWiWC6XOzVsBsz08rgfQwIAJWPEOm2CCVhYsg>
-X-ME-Proxy-Cause: dmFkZTFy25pPsOCw56xmkTA4yQ/mw5AdwsM0XkUrjAB1PVbDc9kUXKsVRJgHeUWDEe/WwR
-    FAD0R6S/ZvcrZtPLg5McNWeLN808FY8vXaOQCzHe3a19sGCxDQQWdugvLux+IwtAyOq4FJ
-    7BcHLe6gdQNX/eb11o5mQTQOsCb9FFPjxGooOO4I2suWmL/nYenBZxZJuPcqg+xa8kv9J3
-    37aJWFpazQlpnlseC+WrT/ZiNZM/cTGZAba7NduB8GKmXNzauzLuzTtriCdoH+rNQ029DO
-    svM2If9S5fUI87n01ziTb00mo/l9/zBeOLE6N34220rA6fnSJ8eWevB0HrMR4VVdaQ6mSG
-    XbytOo2aDG1eBivadEZpbfX2SqFE56ZA7090uSIJjHXq4/jJywtPDaVV6eLkTm5E5ncp5W
-    Y7nQ7Zdnmo/so4s2BSeQu+bzwlO6nx/v8UAA/eqmv9xCfXPeNTawe0TqjjQT+7VJyy6dIU
-    3GEEBFwttb68/O33G0KJaEZyybE+oAbM947jhzq5w9239dGcF8+P5RrNIwbaiCmAKMteQj
-    KC8h3WKK/uxXMzSF4vBfm2e/G/HiOXpyesa4aH+GfBp1TUP0mtb9WRYp284eEVjET769GR
-    zFosqFOfo6CndVjPdaMR5RilZieVcRgQIgLOlymp1nwhNzu20qsOkMqlKjnQ
-X-ME-Proxy: <xmx:0xsqa20dgYJEx9WfADg3PIXx6QHPdrUkmm5m4Sf7FcRmK86_uekbrg>
-    <xmx:0xsqa-kLcH4ZvvWJvMZPaWXjxvJn4R-8DwJPKvReckr6n0gv01S6YA>
-    <xmx:0xsqa985M7Q74H-Lb45Gv1Nkez-9tNhGPaTb_XfnqW87xVi7E3HBmA>
-    <xmx:0xsqa8IL-0S7RA2fIfHlK9w9OY0PlbPEwJZebw14o8mTS3FplWRz8Q>
-    <xmx:1BsqayaTGEG3mAzTjagZ4m2ngO_AmzmAHFxSG12kAwkirDmIToHuwwnn>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jVwNXhUOUXqN7rTs4JdPI+D1UvegbsIJ0f8+oVDkNUc=:bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+X-ME-Sender: <xms:dDEqayzmde3JAul8G71_uBiPJKCBtGMX5WehTt5MzGiyuYE27549yg>
+    <xme:dDEqa6NH06lUl-A1xrpR3PnFrAH-rdsBs4N9OcMHPgo4da-8RnlYUKSbP0TquJiNW
+    zrBfcEPikfX6fHtANRVqHByvwk6dXng0A33RBB47iEWQZByvMiIN54D>
+X-ME-Received: <xmr:dDEqa6eOd0jVDqHh99IxsIfjJmu4tP5NIaEUEHs7aMgDbLO9hxx-dwrEB6T4hnw2R8jrqMX2Q0fjaYPsQJ6uNrVl9LLn-vn2HMyZP9VEGg>
+X-ME-Proxy-Cause: dmFkZTGwaOaG4lHHJA/R+s8y6MG04C41uJEq2r/BJ6xMAn8qaBwULHgNBsZ4bEuy1qgrsl
+    wwnUUeNnLDwWKGiTax+GTaHQzcAYW4DQOKdICLehOCLof5X6g7D43iWKGdDYqfombVf3ae
+    3DnCPjGRzIDD7q4vhPHiyil5Iirll3yXP1iTW6HuGwTvVdRdnLyyxxtd7F3C8G/BGmN7zc
+    /AkwWjb7cktyGCk5ISh50UlINlp9anI7rdzBAhqAlpVUKphsGTtmNvcqifjbYOmiTWgBln
+    dGN9AkRrzo1llGFDs4hTTjCfSeZeS2tfRlIWFJjGn6qTH2M+jlFw09rUGIcc5zd1Dy/0IY
+    cB9+Oi2GT9c+oAdC8qjnFEq9q8rGg59XnEvOFrSQa2zPStcxrte7ai6MFDcdwiiXzOIXPZ
+    1YlYMqVgWW0hcsz74OH+YUgcKB8q6/tbdIyMPKdYPF86eDagBv9IBNDynGuQSGJLNcWNvL
+    74HurXoLaWNV2/qVL+d2sxe1CMv1bIss0uLT5TWkYIKNxXY4xFjmwVTkvG+/x5AI+wI7jz
+    xEx8smkueMYrLRJihbAGzBUlDeP01aW1z2ckrGkPO/zw+9088uYhBtSTxmeRO9DvJGjVVY
+    p1MZgPYsxpItQreMUiJvuwVAKAgm5qTFEY8AttS9pGKH1KfRrlHL4Po+YLYw
+X-ME-Proxy: <xmx:dDEqa-6fq7uL9tLKvNJYW48m6R0k7XuauDBmVhzFq6thdlwVbfhheA>
+    <xmx:dDEqayKf6vnh6b02gHQpmzRSmodstsXiwbEEvDVgnS-7V0G1jiz5sA>
+    <xmx:dDEqay7pXgChot4iD_gurub_42lrIK6qFzLqi_C2FmbwoG9ysuVJ2g>
+    <xmx:dDEqaxa875KfQ6upe5AOy1H-A-qrK_UhCZdl8pmKZ1eCORD0RB4ZtA>
+    <xmx:dDEqa7T2eK0NvS9owyeOAmwxN7vQIcdqo6UmGnDTgLKt1iu5n1JpZlTu>
 Feedback-ID: i7a5e4b5f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 01:42:24 -0500 (EST)
+ 22 Dec 2026 03:14:39 -0500 (EST)
 From: Jiaxing Hu <gahing@gahingwoo.com>
-To: ulfh@kernel.org,
-	heiko@sntech.de
-Cc: sebastian.reichel@collabora.com,
-	shawn.lin@rock-chips.com,
-	finley.xiao@rock-chips.com,
-	zhangqing@rock-chips.com,
-	linux-pm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+To: Dragan Simic <dsimic@manjaro.org>,
+	Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] pmdomain: rockchip: do not restore QoS that was never saved
-Date: Tue, 22 Dec 2026 19:42:01 +1300
-Message-ID: <20261222064201.2832725-1-gahing@gahingwoo.com>
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v11 02/05] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+Date: Tue, 22 Dec 2026 21:14:18 +1300
+Message-ID: <20261222.reply-v11-dt02-rk3566@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+References: <20261221115714.99826-1-midgy971@gmail.com> <20261221115714.99826-3-midgy971@gmail.com> <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_224232_058416_E9BAEE5C 
-X-CRM114-Status: GOOD (  15.02  )
+X-CRM114-CacheID: sfid-20261222_001447_732408_5DF9251F 
+X-CRM114-Status: UNSURE (   6.54  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,79 +141,30 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rockchip_pmu_restore_qos() writes back what rockchip_pmu_save_qos() read
-on the last power-off. A domain that was off when it was registered has
-not been powered off by the driver yet, so on its first power-on the
-restore writes the zeroed save array over the QoS reset values.
+Hi Dragan, Midgy,
 
-On RK3576 this is the GPU on every boot. Read back after the restore, its
-QoS is all zeros; with this patch it keeps the values it powers up with,
-priority 0x101, mode 3, bandwidth 0x80 and saturation 8.
+On Monday, December 21, 2026, Dragan Simic wrote:
+> The RK3566 also has an NPU
 
-Only restore after a save, with an is_qos_saved flag as in Rockchip's
-own driver.
+Yes, and it works with this driver. On a TaishanPi 1M (RK3566) with
+Armbian's 7.3.9 kernel, which carries an earlier version of this series,
+int8 MobileNetV1 gives the same top-5 as the CPU. The compatible,
+registers, interrupt, clocks, resets and power domain are the same as in
+this patch. The IOMMU there uses rockchip,rk3568-iommu; I have not tried
+rockchip,rk3568-npu-iommu on it.
 
-Fixes: 074c6a422d86 ("soc: rockchip: power-domain: support qos save and restore")
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
-Reviewed-by: Finley Xiao <finley.xiao@rock-chips.com>
----
-Changes in v2:
-- Rename the flag to is_qos_saved, as in Rockchip's own driver (Finley).
-- Rebased on next-20261218; add the Reviewed-by tags.
+Midgy, could the nodes go back to rk356x-base.dtsi, as in v8? They are
+disabled by default. The commit message also needs fixing: the RK3566 has
+an NPU, and rk3562.dtsi does not include rk356x-base.dtsi.
 
-v1: https://lore.kernel.org/all/20261101055633.101309-1-gahing@gahingwoo.com/
-
- drivers/pmdomain/rockchip/pm-domains.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
-index 44ad85baba05..85d5a6fbafb6 100644
---- a/drivers/pmdomain/rockchip/pm-domains.c
-+++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -99,6 +99,7 @@ struct rockchip_pm_domain {
- 	int num_qos;
- 	struct regmap **qos_regmap;
- 	u32 *qos_save_regs[MAX_QOS_REGS_NUM];
-+	bool is_qos_saved;
- 	int num_clks;
- 	struct clk_bulk_data *clks;
- 	struct device_node *node;
-@@ -482,6 +483,7 @@ static int rockchip_pmu_save_qos(struct rockchip_pm_domain *pd)
- 			    QOS_EXTCONTROL,
- 			    &pd->qos_save_regs[4][i]);
- 	}
-+	pd->is_qos_saved = true;
- 	return 0;
- }
- 
-@@ -489,6 +491,14 @@ static int rockchip_pmu_restore_qos(struct rockchip_pm_domain *pd)
- {
- 	int i;
- 
-+	/*
-+	 * A domain that was off when it was registered has nothing saved yet,
-+	 * and writing the zeroed array would replace the reset values the QoS
-+	 * registers came up with.
-+	 */
-+	if (!pd->is_qos_saved)
-+		return 0;
-+
- 	for (i = 0; i < pd->num_qos; i++) {
- 		regmap_write(pd->qos_regmap[i],
- 			     QOS_PRIORITY,
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
--- 
-2.43.0
-
+Jiaxing
 
 _______________________________________________
 Linux-rockchip mailing list
