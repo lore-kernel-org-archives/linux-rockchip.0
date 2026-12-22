@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3542D606A684
-	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 11:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2F1606A68F
+	for <linux-rockchip@archiver.kernel.org>; Tue, 22 Dec 2026 11:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqDGmq33;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUwRf43T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MsrvmwET;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1gdIZRw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vFI6NdnEsc7bgacuh5lXcbJVlLiALZXo1MSPQXIH1GE=; b=tqDGmq33OgbRKoX/Sy6GUg3/V1
-	pGe+J/vIKSSM69h78vKsqM0pR1VGiwJVZ9xKeZ2N34141DhUGDsbfCtI2zNkQkuB/Pk/hMwQWYg6G
-	4l+lLLEuttUGIt0jpibyBp5roH/02X+VWecgRN5jNB8j64QYHWEzStMLcMavwz9tsP9c7NcRcYkmL
-	irF2Jm1sW8Vo7lAugS/syqU/l0/faVKpWDogKZ/b620jypygW/qFW+AfbQi1V+6aOYynrnV13F9a/
-	Uxjl+Xf66+8snCR/Ew95LZWsKFaC4//lutUBOp+JhhnW/DkIyp/Bi/xAsP9/qsrccTI/Cw1BDgX5p
-	WdFSDN3w==;
+	bh=aiVQgfpq+omGZcfVvlul8zeRJ73kNIw1IJOji48hyzE=; b=MsrvmwET0fMr5JrvOdCqW4odd2
+	seAqzmUdR2seG87n+CWndF07VKQdHDDCK9FT37JImcEteRA3oikiHVDV+Z36e/rhoV5XEi9POln4p
+	XnuClb55ZdsAXC+OkJqsj7Nnd8CM7nGZGiylIOgx3r31FdYGJsobAh/TOT4JztVybD8KwPpigBqCa
+	Bht0Y18TGn997EJvZwgZdfqH9/iAMLqFl2VP6Poa8D/jJf0BMIsOb71XfbBjFR/97iG3p3vluEH5M
+	PhibXhYUH2Z8HkMrHevuPhXQHQkee1uPdMtW74SjL570FfUNrVYPnXxBdxUekPpVBjeYau30WLDEe
+	umn4vbGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyBO-0000000AYZZ-1kfO;
-	Tue, 22 Dec 2026 11:37:30 +0000
+	id 1xfyBi-0000000AYpu-47VT;
+	Tue, 22 Dec 2026 11:37:50 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfyBK-0000000AYWZ-3rEK;
-	Tue, 22 Dec 2026 11:37:26 +0000
+	id 1xfyBf-0000000AYne-3ZsV;
+	Tue, 22 Dec 2026 11:37:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A97CE40BF5;
-	Tue, 22 Dec 2026 11:37:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D49A1F000D9;
-	Tue, 22 Dec 2026 11:37:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9044D4343C;
+	Tue, 22 Dec 2026 11:37:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7051F000D9;
+	Tue, 22 Dec 2026 11:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939446;
-	bh=uwZAuE3xMazfsLyKq18gZp7PBgLIBuEYAMmHRxoUURM=;
+	s=k20260515; t=1797939467;
+	bh=P0jQdnJVJCzCQ+A1biiCCyGjANm2EpKZzyiNyj8SD7k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aUwRf43T/swmmYDDvY3wdCnHMbBFK3vSnlkALJcjYbpWEour5AaaJuRk+YHIP/c3Q
-	 m4icnXsnlFyUSCial737Y/IVabglq8jVN7RLObGAiK0ZlupPGPeUes5frXgHM4nxwQ
-	 86zk8puvTbgoK+upAIP/CmzoAiyf36xkmP5roshZkRLrwN9q3vSrXNRJ00chuq/CWF
-	 HcBac7HBLQJCHI3k9XpF6nTlYGQFZ3aCjoPW4tikO8iU2KBr8q1FoMax/Su02Fr3tk
-	 lDRAdJSh1FeCodEl58+Vv4Pr780O3E9rKAPwuUErtN2GwJ4Qqvrt98f7l7PqaUl0RX
-	 vP7P5qeUQxKQA==
-Date: Tue, 22 Dec 2026 12:37:23 +0100
+	b=e1gdIZRwPkVoeOowOWqTop8gwCjbcDiSxXWNe8TRlfAIuyzDUQTdBrFv5TUIrSihM
+	 snZn/Ltghq15/0+7qEUtEm+SjXKH+xzTXPUahPZKhRgyZAktPi+O2u9cC/Y/QAwFTK
+	 oXj1wbP9Px4fchLwEVh7iskz1tYA/v9yu8XZDMu7vNq0QiSh4Q6CX9YeQj+DAHSP8A
+	 03IhoETRXu+UU/A15FRGoh0tK3MhX0t/OJ5KMtxawVjnRqWRvGSxcyR+o3Upf23813
+	 wcDr45D1JnyXGbSzIH1j3cbhZu2aePsakXDVwidYMAd/YhWST9cjUNwqllo35ZN4hp
+	 uDkwklxaJr6Tw==
+Date: Tue, 22 Dec 2026 12:37:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Philip <dieselnutjob@tuxtab.com>
 Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -56,14 +56,15 @@ Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
 	linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 1/7] dt-bindings: vendor-prefixes: Add Higole
-Message-ID: <20261222-notorious-handsome-monkey-1dad22@quoll>
+Subject: Re: [PATCH RESEND 2/7] dt-bindings: display: panel:
+ jadard,jd9365da-h3: Add Higole F8R panel
+Message-ID: <20261222-meticulous-junglefowl-of-effort-2792eb@quoll>
 References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-2-dieselnutjob@tuxtab.com>
+ <20261220223720.483103-3-dieselnutjob@tuxtab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261220223720.483103-2-dieselnutjob@tuxtab.com>
+In-Reply-To: <20261220223720.483103-3-dieselnutjob@tuxtab.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,16 +84,19 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 10:37:14PM +0000, Philip wrote:
-> Add the vendor prefix for Higole, maker of the F8R tablet.
+On Sun, Dec 20, 2026 at 10:37:15PM +0000, Philip wrote:
+> Add the 8" 800x1280 MIPI-DSI panel of the Higole F8R tablet. It is
+> built around a Jadard JD9365 (it reads back ID 0x93 0x65 0x04). The
+> module maker and part number are unknown: the F8R is a sealed,
+> waterproof rugged tablet, and opening it to read the panel markings
+> might compromise its sealing.
 > 
 > Written with the help of an AI assistant (Claude); reviewed and tested
 > on the hardware by the submitter.
 > 
 > Signed-off-by: Philip <dieselnutjob@tuxtab.com>
 
-We cannot take anonymous patches.  We need known identity. Please use
-full name or get your identity known, e.g. signed key.
+Same problem.
 
 Best regards,
 Krzysztof
