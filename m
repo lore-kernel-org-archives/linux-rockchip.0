@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4713606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 01:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16348606A333
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MP22gqR1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQUmDT5k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CL/a6vWI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=U2hk4Sq6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZpBMNxa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,64 +15,79 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Zga9zTDwWFAYNW3RNpMENOZHSMHi7WHejyGFVQkE1NA=; b=MP22gqR1MmY/aWKkNZt5ABjJ6e
-	Q/26g9QfPRJ3AKz1vqScut5UQwn8cT4LjhbmBd1EAtXWjCzN9EpkraoiGiKFUGmtSf6wOJFRN0z/L
-	uxuk4ojaBwqm078RoWePuNVLBFEYfADUKj6ayJDMDA4HK1sZ95jh3x02vDJQGZE8Tp+VKuO/bKYQc
-	/FwMmJdcY/k4B7QD7KHjjewPOjP5DsepFVmRyxet/fg54rlvAsXZqbn6JAhyXA+MVQ/dqy08j3SlL
-	l0erpNoMPJ/v0vPlLPs50zLW6L2PNXBS/cEn4YIV/P165VUJyW5zMmMRu04yts5cMx/JHwJNi+Vcc
-	WmFEWKxQ==;
+	bh=VnV3ESioW3UpKS6aGwPyjB4UBNXhRIUTEpAx4rDyvao=; b=CL/a6vWImqbgfKyGx8Zw3szVnr
+	EI7AhAoP2m+CmsnyZSxsebm13srWjGjn0Yp09+lOdor+nNKgSo6i5gP5lSBFPnhqBPAoI5EMCGKHL
+	75rMl2ceN+0VjqH5CFypdujELmryM70vRZus8T9eJEsU4Bgnaz0Ca7YKg367Tx0H/hxFmo30CWonF
+	83uFiaTrJxUAEuebtSe+pxg/IimV3cPBq7MVO55m1gIlGjo5JqZwCrSlusu1HFOiRLYn04uziOKRJ
+	jo+eNQSqIqGk04XvrlbnO638Cy+5B2qldVIJbANbdX6+x24wGLnyO9O4oAEvWgRwmz6neVcZgdUhw
+	GrG8gGlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAry-0000000BuUL-2R5j;
-	Wed, 23 Dec 2026 01:10:18 +0000
-Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
+	id 1xgCbr-0000000C1HA-19fu;
+	Wed, 23 Dec 2026 03:01:47 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgArv-0000000BuTJ-47FT
+	id 1xgCbp-0000000C1B9-31Fs
+	for linux-rockchip@bombadil.infradead.org;
+	Wed, 23 Dec 2026 03:01:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=; b=U2hk4Sq6uPtIxyLFJrMkXRaL17
+	6rZmt7e1+s4tohI6G3caSis0Kr6+WIn1Y5OzmD6D2Hgibamb08XlmMU4S543xY2Eb3ZWFcKvgGzzO
+	RzNoSBmz4xz4MkSGrG2AQEFhjZVxE8mfA3ZJLf9cXbLtj8486PoqY2HjFE2KcgDLmmQ294p7f0a50
+	nwxrvCFCgKQ8w3QLULW6Vpar75HmppdMn5+Z2+fM2np18yo8qbQpvsX40JANV0rNw7FdmBy0zWets
+	o/nhVwuekVVu99TmzlKJekjSR4bY6QMAdXqi/ZVw6EWLQRTGjlMLqGaBZ7RY+jEFuoQnAkTlRkhnc
+	ZuggD8Lw==;
+Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgCbM-0000000Bq5L-0ux8
 	for linux-rockchip@lists.infradead.org;
-	Wed, 23 Dec 2026 01:10:17 +0000
-Received: by mail-ot1-x32c.google.com with SMTP id 46e09a7af769-865d82bfaecso835183a34.1
-        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+	Wed, 23 Dec 2026 03:01:34 +0000
+Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-865e37abe77so939777a34.2
+        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 19:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797988214; x=1798593014; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797994873; x=1798599673; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
-        b=GQUmDT5k2OB21wyuvIXmicFjZMO7zA4cud5ek8mVgHUOHw9o7+5WtNYW3PnPinVemw
-         REkJesvwCjp+/PA4Y8z9Jqph9uqalYQjxJZ4PsXtX1krHTumnaRZsXNzhWHdgAr7Jy02
-         kqbD9VxZCO5n4iRu3li4hP48vyuup2jbC6/sVzwdYGk0/cBZ41RNC8Rnhn3PVPKyb5kI
-         kxlbgEWCUUpyusUse5F1h2J7ZONws2jNjB4Iu0UAtx5cFKRvkv9XS8yKmukXfDiPRQ8K
-         OQcSq/ILkSJ6GL+iFf9nqbbequsDbnWpmECgPGVrsjJ0YXFFw+w4/6n6F1EWHoOwjr4Q
-         eqLw==
+        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
+        b=HZpBMNxaV1MHkJITqZiWNtRekIAFNYGwH7omeZUHn7H1z+bTYfpCYCjdZ9DB0zwV5U
+         cxvB7ozAqmo0PgV1pSI9EQv44qOO0OPxC1+//ZDFcV8VoGJUrUyL5AfXMOXJt17cpSf1
+         fjhrfkc1dF56+6O6bo+OR2+26vQQfEmOZLDgw9NFG+RxdxEUXuZo0Y/PYU9+6ZOLN0wZ
+         JAMSjqFLujd0AVrNVcc4GbRZoEID/NIjn2Zp+G8AOyMsqqIoMirQ0PJiFGNW/oG8GaaM
+         m8l+vpgqY/znzMt/6EPgoyQ53I5Bj9iGNpc70mkwSPT+XQUnYxXxG3QCzFo2xeBatu6x
+         E+Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797988214; x=1798593014;
+        d=1e100.net; s=20260707; t=1797994873; x=1798599673;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
-        b=kZsXq4kAWmnj6NRB/rKdjzpvF+/6Xys9DEFYFKYjmblSR9LDlAXaEtvAtMABGBwxt+
-         S32WY6OFBRotzLDux91IsGb/Mp8HswiKEZCcOz/mv1tGMzWZXvJTClKFW8H3T0XjLyZk
-         NYimAnv9dy4V5eEzRQsWkFW2x8OE/2Qf0HSborgZwnCc6owCmG9GMoMHxgaHJgCRDlJn
-         vn2BESC9KHASCH1BOzoVy9VCJ9TIsn35kAnlr0jO9SbL+llt9ZCrxHWydiVUTC8xNwQm
-         RNOJfe7DUV3p1ks5dknBQpHaCjG7R0qilbjmsk+anzxTE7FPeep7VhK7kY6q5jHnMKZ7
-         iPsQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEOyAeO+APXW6vqa5FQQHcchTUS0CF8i3slQbVpNc+qrAc5VBRTJWtsm3yGJ3Vpw+SvapxMpVjM0TpFcTAMQ==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHAoRZoS/rvUDxU+O8bL1vHF17rWlmaN4EYleYj4AcRWsxckIXM
-	x8FLemrx6RtCkCyjptu1Fq5n0Y5fOO+6Jc0k5pjhT7EQffY1aiSG5aho
-X-Gm-Gg: AZFdTZf9OOP3mUDfaju+28RFU3L0V1EvWTHmPOuyG1wCz5TrkJw1ejeC02pbVcwlGFh
-	wjSlgemIz8q1Vh8ohCeR4fDYQib5NkeXvAj5rE9j4w3DKUwFfuQuR3BzjUNbE/P7GeaEuILcSy/
-	MfNpRL84QSzpHLo9pJZ+1W5T7Zswps0CADHaBS9pYtLwH519k7b40K2YkDSjU0F5B0od9wBS00C
-	CI5Oslw0u2rDAkK7I4Kp+O+g5hkS40B+Jp1lLvroVn7u5OgKlizVsS+sNZQ0RmChIwZlNyEFJdB
-	VYkn8Nq6+jyBKbYdvV+ZsDCYKSEdpMfxC7SNTGZzyqnE+++rWiY7YF234kCWi+8Iyf0AxVIe5WC
-	TkkPTP+IewQoB8f6Wcg4m+brJIPCdRlBtoZKV7POG1MztGqgRjISHjwWo0/dhGQhiir1H5RwvhU
-	qb2MKY0KTh6bXhKxMExCo1Lb1Dm0KyDhI0ghXsmLt56PfYOV14rGtnBiWHY+2mJoJ3/i06VVh5v
-	o5W2dQfSsDmME5QFYbCuQcBPn9Q1d3EotkxANAXcCBgll8mpXVomvSHiEkcsufJN/Wtqj9B+hAR
-	Zskbdc5/Jkjhtbd1UQjoCclYjEFsWmUFsrOKO5zqyEkevpyeyAqsRA6gy9LJ8HOD9vk6lujo
-X-Received: by 2002:a05:6830:4407:b0:866:67be:e167 with SMTP id 46e09a7af769-86683ff3995mr3185510a34.8.1797988214088;
-        Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
+        b=m/zUqViQ61jClmeh7jyy0N9ztwB5ZmbSbZ74sKjBivEoY9pcE4QkmDsUInVkESlAXY
+         s+IYdTmjMSoKwzB5AohwXPDhQgg5kd0OXh5MJbjD/xdB16edQVJJYx0exGZjId9qCWnu
+         U/hiZXBUDAklhvgAmXp13n+HfeYiMxVT+MpnUuRThtQwW/R63nKsHT7knS9pmY7ybmaN
+         S+kv5WBlHoaoS2nRjd0RsTib246G3UthyCMGtQj65nUjbE7W3FQzGRcW/bOMHDbhcTsH
+         Xgrzacwln4qQEZCed21UCE9biXmjcVwWBtyqQapi58wWCatsnwQYrO4NRH8Fb1/AEoRi
+         C7Jg==
+X-Forwarded-Encrypted: i=1; AL+hErH/gJmx2E1cFHh3dn76i0RgkWGvlFIKWF2DLBpYEL7bHDbelmeetFGsjHtG3+MfB5E6VEy1lZoEvXYnLwZyhw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEFL/rRHkmZC0mHTUIi0e8SxnF8ylvvwU8trJx5naqrpzjLg9OC
+	91cKyQEjx3cHXkm9x4GP0Rqus1ISWsrfco6gy8aUE/d/dZbyTnDOGNsD
+X-Gm-Gg: AZFdTZdMyOfaeI9p/33nIXkZjI/PONOCspLJP9oGYlp8WXUjIoNgUVqmq3vag8NumkN
+	Xf8sXbsMgx98jboMgUTDxVV8rs6mk5w5vsH9r6Saj0R/EmKnW4TY85K5ZQ4aZtiX33nh5MIgT9w
+	2eIty8hL0U4EePVNRYGfMPSqcNt164LG+3DPwP0o+EAxtfS7IZkRYiPAvAhnnXsGD4D8Zi8rR18
+	RaZZ2PkIwS9lj1AU/+Nf7BoB3iKpScKC103G/b4nZkz/+xooKO9OFQyeK9kgknk0/eB2SocgfLe
+	jHBNEpZ9MNE5EPatf9/Xc52SgLyLoz9o2OEv2Rsn53S7LCnK8HUaDnOgEmhDcyATwl+G7WOuH5Q
+	sdM5ObcAOJY0XcRZe1GKxFPz/4qPqjABAuPpPyCOlmdlLd4G66SXmBiosOHetuwbXVM6tKpTf7w
+	hT7N8maQmm8YLnW/4yHWUCDZaoJnPX4dM5N3/6rFb7QNfB6nV61TcC6TwSSzM0SSzrAH7FmGIbw
+	S5TY04K1iUvDwAohMvGdVHdsltnpZz348wT5uLOZYknL+tpwxPuzXF9qjVtJ9wP/E1UbGerwEiH
+	pfKLjsOjXPN7tudzPjRjMQ7whM1gbaASXTs2Xq6Y9aAcfo+4PPFyFANwv9cHI3+Y6Qbrfvep
+X-Received: by 2002:a05:6830:4c0d:b0:866:13c6:1fb4 with SMTP id 46e09a7af769-86683d6fd93mr3576674a34.0.1797994872663;
+        Tue, 22 Dec 2026 19:01:12 -0800 (PST)
 Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm10299853a34.9.2026.12.22.17.10.12
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665745946fsm11020201a34.14.2026.12.22.19.01.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 17:10:13 -0800 (PST)
+        Tue, 22 Dec 2026 19:01:12 -0800 (PST)
 From: Michael Peterson <madmathmike@gmail.com>
 X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>,
@@ -83,16 +99,16 @@ Cc: Michael Peterson <MadMathMike@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
-Date: Tue, 22 Dec 2026 17:52:21 -0700
-Message-ID: <20261223010925.312258-1-MadMathMike@gmail.com>
+Subject: [PATCH v2] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
+Date: Tue, 22 Dec 2026 20:00:53 -0700
+Message-ID: <20261223030054.604314-1-MadMathMike@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_171016_029248_24B16367 
-X-CRM114-Status: GOOD (  10.92  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_030119_807005_58983FDB 
+X-CRM114-Status: GOOD (  14.99  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,12 +159,23 @@ display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
 equal to the pixel clock). The 10-bit entries were calculated with the
 same method but not tested on hardware.
 
-If this is accepted, can this be marked for stable? I'd love to see 
-this in 6.18 and 7.3, if possible.
-
-Assisted-by: LLM
 Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
 ---
+
+Notes:
+    Changes in v2:
+    - Drop the Assisted-by line in the commit message (per review comment)
+    - Move request for stable out of the commit message (per review comment)
+    
+    Please consider this patch for stable (6.18.y, 7.3.y). I was able to
+    test both 6.18 and 7.3 using patched versions of Armbian on my v1 Renegade.
+    I was only able to test the 8-bit rows though, so I'm happy to drop the
+    entries for 10-bit if that is more appropriate for stable.
+    
+    Thanks for looking at this!
+    
+    v1: https://lore.kernel.org/linux-phy/20261223010925.312258-1-MadMathMike@gmail.com/
+
  drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
  1 file changed, 4 insertions(+)
 
