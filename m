@@ -2,91 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BC4606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08596606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jayjZiCt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=J4bKmGlp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TukCXw5m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o4hWuXaY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DwpbIF/C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yWglPuYIXT8PLuXl/gmO9/rfrPEDbqrd1IniKCrmRz0=; b=jayjZiCtZL+fx2Q6nyVwvqdtP2
-	N1jI32Ca1/qk3Q22v9/GlX8YyMDsflNmRH7KwojbZJ0a8vUJ6cihay27BLP2cjX1A/DPmWrPw3uro
-	Fze/Ut0uxZkhI+cA4yVKXC26UTZr45hyFhfy1PF8VrFdRNmOJ/I0QL1I89sbTlYVV1B6qn/5y5y4u
-	caT4c7brdG6ZPzateFjS+XRw3PClS2R3e4YdG66ZnAkRJ4rW8bDNkAmed9HzSBvgcAW+ur/nZW5lh
-	dim1zMm+QFDHextCg3IlJZee3RJpUIPAIzIvZX+ltuqqYpHNqt8xMMaXW4BEs38cDwawz/CvAcg/7
-	+npeQDQw==;
+	bh=ZrGwgHoLV9gcQML/+7a+TBJkcR/f66qriGOFAkx3III=; b=o4hWuXaY4NwebnqMZgHdD8xqGd
+	PAKSOUW3FX4j6F+1Cy5uL+2YdGiR7GK14C69PXSOjpF4rS+da2p56ixwzziH9ozDWoU4gQD6DDCu2
+	/8jz+vBEoBKtbh2YFX1v1uKInq3hSciiTObnQXPle3fTX1MHUh+6bbvadcQCDT2rMMqXIc9KwsejR
+	i7CuvS1jjUHIMEa2oZj9ePzi50P1LQ1TPQEzOBLMJvRwu6XU2GSBtgUroqJ0ac/w0Vm5C4nZF8VjI
+	0ZVpN8CSoCrjbbiMQ43AVJrlCcsnnMnkN7rQODhokeBwVDTiFBBNgseMfkrRCGO1kJCKWiM9YmK1k
+	MaWTxDSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLe8-0000000DKtL-1wsd;
-	Wed, 23 Dec 2026 12:40:44 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgLoh-0000000DN8J-07Ki;
+	Wed, 23 Dec 2026 12:51:39 +0000
+Received: from mail-dy1-x1331.google.com ([2607:f8b0:4864:20::1331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLca-0000000DIZr-0ND1;
-	Wed, 23 Dec 2026 12:39:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=u0H1Uur6hS88Q6pyoyandkUJ8l+zwTffpIwz0Vn1DkM=; b=J4bKmGlpGWXGZsUS0lhkPgfWfy
-	3Rj0yRdagG7Ry5tX3VkEn/WJBPpab3syKoTMg9/A+emDYJ/y8JPBkGIFKtVs7rSaUxbaLNtG3oDuf
-	+ukRGFLOd5MzhZY+aba4MPf9oFzqiar043wBl71NdaWVhREXFnmW/fQ61lyl4uZ/cLb5OTQhLRnPP
-	iJWrxTaEuQiGsEJq4GLXyDjFfFgd+6LpZm/Nb+cY+LDS504bFuj/6dLb7DvmIwA26Q1Qki6WVLF8n
-	+ptZheNQu5ewr3tJrC7/RWSxGYzikZmGS3h2yZd6Qwl/EGkxWNXcFsMomyNLOpnQ7BP0NX5IuV72V
-	wbdaLSog==;
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcV-00000008Fu7-1zlA;
-	Wed, 23 Dec 2026 12:39:07 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029542;
-	bh=qg453s5AVI7pfv/iJjVtxYtLO6uc01FG+3d0df8qg/0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=TukCXw5m6qCtZKjnVxv3/ag/H5jsidWcRJ65xH7r4yOu5vyH9nqK68BVNGxp6A6r0
-	 4sx95tUjlEi3apburljINEM4H2R62/RkY1Gp4jFpE5FSQwmPYpSbBbUMAcQKY+TzL7
-	 4K99Hump3RpFfQzv8X36/BHCdPRE+hGhi0hUZFup4C+D1VHuxeqF1IqRaBp8fjP/MO
-	 xpRyui9451tIPtWqr5A/7EgfVWwwiLRIUCeq9p8i37TzKWsoGGO/rTdJmWlpHksjLU
-	 arzL5eoslKLZ2GXyneqfboTQ9KiGukdxm5nAUSoR6cFYz+7uXRyhxiwpPc1OdQH1hv
-	 YdIaES/cjX6Ig==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1C6D117E3CD1;
-	Wed, 23 Dec 2026 13:39:02 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:55 +0200
-Subject: [PATCH 27/27] drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL
- rate negotiation
+	id 1xgLod-0000000DN7m-0LuF
+	for linux-rockchip@lists.infradead.org;
+	Wed, 23 Dec 2026 12:51:36 +0000
+Received: by mail-dy1-x1331.google.com with SMTP id 5a478bee46e88-38d01d7e090so1144647eec.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 23 Dec 2026 04:51:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798030294; x=1798635094; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cTZeUUQRrJEeM44cRRB4jG1mmCz8vFRQR4DtBAGGNiE=;
+        b=DwpbIF/C1Ir4Su6I9TDu+bSLcKHhaPaQ0y+a9KHY569geq836FPn5pKqcEZ47tLMx9
+         nmk4JJgljw0Om3/nUTMxRF6D2iIJRDbqIZ21eD6BhduHzAfHbMB5FHAeqgNkxKdJYYeL
+         KpI0UP3aqL8N9sQAftx/18C7kMegmVY+sEr0eRJEbWadbAw3bxHdefve/Q+dXYiJtPt+
+         H17yrRF4EjsMrnco1OxckWTdFLDTYbur9xvzVQ5yq281ojcNJWdb5QnW0eiRY+Gej1Dn
+         D9DVHvI9EjzDkHlSCDMotPaFu55cEm118WT6bSyJwPHspMaHG7ULuoeSUPtYdHCQJmon
+         BaFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030294; x=1798635094;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cTZeUUQRrJEeM44cRRB4jG1mmCz8vFRQR4DtBAGGNiE=;
+        b=XUjDCqho/6rmhE9NnhQ1KwYGUylTS8f12zPbafQgTUob1YIb38hLWdhgpsv5/1NlyM
+         e7Y/LSb0uVM86WBcKupTyK1OF1SvSUA5yJKqXOhVq+PL60SIK+FPbB39yiF3LCwZVhz9
+         k+9KFut92FUc/aQhbTzGtN1gJ8XMJNNO4nVYizmQG4ZrzBd+kv80ki9XPCaPm+NP4svd
+         DR4fvC151PqCFqYYtRYWEqn3hjRQgws4+f+jsyyCoJZa8xkDvjhrt54++NMxbTLPCcQz
+         g7S4LSWwHvuf/Hmm2jaKajTvQDlEkKDZ2gMAkKPoOkNQtylkr3tTYGzY1NyYhJpsQoGK
+         AXww==
+X-Forwarded-Encrypted: i=1; AL+hErEnss+qyOntlLuA/rkGkvmsjKa5cbWfpH3oKvQ4rk+8GlUIl66sKH61JuBqVAYecluiwU7Savr1CP0u6AedJg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGkTZ+8h1C5SqZXGEnVmGwpGJ1HN73BOC8De+0jGC5aKLje3XFh
+	/pxHDt0Ne2D6cENgMqAPzp68cZdjQcXWtrN1kNf7inyaOe0sJi0BqOw+FVQpzA==
+X-Gm-Gg: AZFdTZcepUCQxtW0dPkCoSvtuUJdPw7kzpTWCA9wo5z6SMKGTCL8sjZMPAk3WWfxaaH
+	aNBX6BSWKd41p4Or0n7Xic/utJQZryEgSRf92UTy9cO1ahRxIEisXqiIrzNvamizBjeNUDf6pqG
+	dsm/iBFYbGPKJJbLiHaPqPFxkVAVMzp7ejI/QFXgB27IZlEjXrPQScddBqwGM5nk3HuRpIVGBnc
+	+bkvADdGaCsdF0Jm8FKd/goTEkJOBPIn6Ax3IvLYPwDzT/uMrjfrVJuEyOgvDCI3k5IKv3ECGHO
+	FtLvZWABlIUb8hStulxUHNakM0YLnUh68wRxPt0POreMf1tqS4xmN+pi08S+Z1h/00vLlDheVJW
+	w60TWLgSu7q14mB86RMhWrrYGz1E3bL2AvtpjDlsnvJXgywge5pUA7ctRas6iHrQN3+AEku/tCu
+	LOW2UpWY4r9hjUGlQkiKXfLEcdxH82KPfvwwXKrMCdBZgj9xA2YA3KPPM7dMPVH8ilbgRwwu7R6
+	cjdmo8M3GCkN/ZjNvFHjSYaQPzljzbfE27uLMla9bs5cl0FZjhf4gZvXyFBPG9PlhQv8HLTpHnj
+	Qcjue2clBanrm0DEkMeN3w6cgDwK/OMrvIi9xXPGytOrG7svk223kSXcRD/RGEQCqam8fAlcdux
+	Dt7aHRByi14Vx8ZtzSydHl0HE6sPWgrJqK3YxqPaADGh1ddKwBqexcbSnqNi1HA+aJYExCGiVh8
+	RkOyDfoA1a353r+nF5crI8kS57NA==
+X-Received: by 2002:a05:693c:2253:20b0:38a:c691:1a37 with SMTP id 5a478bee46e88-38ad4ac9421mr6629318eec.11.1798030294115;
+        Wed, 23 Dec 2026 04:51:34 -0800 (PST)
+Received: from localhost.localdomain ([2001:ee0:8204:a678:9405:1f05:96b:3d8d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm40318833c88.15.2026.12.23.04.51.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 04:51:33 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Sugar Zhang <sugar.zhang@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	cassiogabrielcontato@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v2 1/3] ASoC: rockchip: rockchip_i2s: Restore regcache cache-only mode on sync failure
+Date: Wed, 23 Dec 2026 19:51:03 +0700
+Message-Id: <20261223125105.4862-2-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
+In-Reply-To: <20261223125105.4862-1-phucduc.bui@gmail.com>
+References: <20261223125105.4862-1-phucduc.bui@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261223-hdmi21-frl-v1-27-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
-To: Helge Deller <deller@gmx.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_123903_766157_1D903BC7 
-X-CRM114-Status: GOOD (  19.98  )
+X-CRM114-CacheID: sfid-20261223_045135_138084_7EEC2A08 
+X-CRM114-Status: GOOD (  10.93  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,462 +112,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The existing FRL tests only exercise the case where both ends are
-capable and the driver either accepts or rejects the bandwidth.  Cover
-the remaining ways hdmi_clock_valid() can decide against FRL, all of
-which have to end up driving the mode over plain TMDS at a lower bpc:
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-- the sink does not advertise any FRL capability
-- the source does not implement the FRL callbacks
-- the source FRL capability window tops out below what the mode
-  requires
+If regcache_sync() fails during runtime resume, the driver disables mclk
+and returns an error. However, regmap cache-only mode is not re-enabled.
 
-Add a further test where the source window is capped just above the
-mode requirement, to check that the negotiated rate follows the source
-limits rather than the higher rate the sink could take.
+Re-enable cache-only mode in the error path so subsequent register
+accesses use the cache instead of accessing hardware while mclk are
+disabled.
 
-Since the source side limits are set up by the driver prior to
-drmm_connector_hdmi_init(), let the test connectors provide them.
-
-Also check how the preferred rate returned by the driver is handled: a
-valid FRL configuration picked outside the offered range, either above
-or below it, is clamped back into it, so that the link is neither driven
-beyond what both ends support, nor unable to carry the mode, while a
-rate not matching any FRL configuration is ignored in favor of the
-highest one in the range.
-
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Fixes: f0447f6cbb20 ("ASoC: rockchip: i2s: restore register during runtime_suspend/resume cycle")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 392 +++++++++++++++++++++
- 1 file changed, 392 insertions(+)
+ sound/soc/rockchip/rockchip_i2s.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index ef7dcafa900c..79ca9b4e9f40 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -364,6 +364,51 @@ accept_48gbps_connector_frl_rate_valid(const struct drm_connector *connector,
- 	return MODE_OK;
- }
+diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
+index 32f10b1d0d22..d518362905ef 100644
+--- a/sound/soc/rockchip/rockchip_i2s.c
++++ b/sound/soc/rockchip/rockchip_i2s.c
+@@ -111,8 +111,10 @@ static int i2s_runtime_resume(struct device *dev)
+ 	regcache_mark_dirty(i2s->regmap);
  
-+/*
-+ * Drivers are expected to keep their preferred rate within the range they
-+ * are offered.  The first two deliberately pick a valid FRL configuration
-+ * outside of it, to exercise the clamping performed by the helper, while
-+ * the last one picks a rate not matching any FRL configuration, which is
-+ * expected to be ignored.
-+ */
-+static enum drm_mode_status
-+above_range_connector_frl_rate_valid(const struct drm_connector *connector,
-+				     const struct drm_display_mode *mode,
-+				     unsigned int min_frl_gbps,
-+				     unsigned int max_frl_gbps,
-+				     unsigned int *pref_frl_gbps)
-+{
-+	*pref_frl_gbps = HDMI_2_1_FRL_LANE_RATE_MAX_GBPS *
-+			 HDMI_2_1_FRL_LANE_COUNT_MAX;
-+
-+	return MODE_OK;
-+}
-+
-+static enum drm_mode_status
-+below_range_connector_frl_rate_valid(const struct drm_connector *connector,
-+				     const struct drm_display_mode *mode,
-+				     unsigned int min_frl_gbps,
-+				     unsigned int max_frl_gbps,
-+				     unsigned int *pref_frl_gbps)
-+{
-+	*pref_frl_gbps = HDMI_2_1_FRL_LANE_RATE_MIN_GBPS *
-+			 HDMI_2_1_FRL_LANE_COUNT_MIN;
-+
-+	return MODE_OK;
-+}
-+
-+static enum drm_mode_status
-+invalid_connector_frl_rate_valid(const struct drm_connector *connector,
-+				 const struct drm_display_mode *mode,
-+				 unsigned int min_frl_gbps,
-+				 unsigned int max_frl_gbps,
-+				 unsigned int *pref_frl_gbps)
-+{
-+	*pref_frl_gbps = min_frl_gbps - 1;
-+
-+	return MODE_OK;
-+}
-+
- static const struct drm_connector_hdmi_funcs accept_frl_connector_hdmi_funcs = {
- 	.vendor = "Vendor",
- 	.product = "Product",
-@@ -3158,6 +3203,347 @@ static void drm_test_check_frl_reject_rate(struct kunit *test)
- 	drm_modeset_acquire_fini(&ctx);
- }
+ 	ret = regcache_sync(i2s->regmap);
+-	if (ret)
++	if (ret) {
++		regcache_cache_only(i2s->regmap, true);
+ 		clk_disable_unprepare(i2s->mclk);
++	}
  
-+/*
-+ * Helper for the tests below, which all drive a 4K@60Hz mode that only fits
-+ * into the TMDS limits at 8 bpc, on a connector allowing up to 12 bpc.  The
-+ * FRL path is therefore attempted first, and the outcome tells whether it
-+ * was taken or not.
-+ */
-+static void check_frl_fallback_to_tmds(struct kunit *test,
-+				       struct drm_atomic_helper_connector_hdmi_priv *priv)
-+{
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_info *info;
-+	struct drm_display_mode *preferred;
-+	unsigned long long rate;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+	info = &conn->display_info;
-+	KUNIT_ASSERT_TRUE(test, info->is_hdmi);
-+	KUNIT_ASSERT_GT(test, info->max_tmds_clock, 0);
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+	KUNIT_ASSERT_FALSE(test, preferred->flags & DRM_MODE_FLAG_DBLCLK);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 12, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_GT(test, rate, info->max_tmds_clock * 1000);
-+
-+	rate = drm_hdmi_compute_mode_clock(preferred, 8, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_ASSERT_LT(test, rate, info->max_tmds_clock * 1000);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 8);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_format, DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane, 0);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, 0);
-+	KUNIT_EXPECT_TRUE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display does NOT advertise any HDMI 2.1 FRL capability
-+ *
-+ * Then the FRL path is not taken and the mode falls back to RGB/8bpc over
-+ * plain TMDS.
-+ */
-+static void drm_test_check_frl_sink_unsupported(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.display_info.hdmi.max_frl_rate_per_lane, 0);
-+
-+	check_frl_fallback_to_tmds(test, priv);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The source does NOT implement the FRL callbacks
-+ *
-+ * Then the FRL path is not taken and the mode falls back to RGB/8bpc over
-+ * plain TMDS.
-+ */
-+static void drm_test_check_frl_source_unsupported(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_hdmi_ver = HDMI_VERSION_2_0;
-+	hdmi_funcs.frl_configure = NULL;
-+	hdmi_funcs.frl_set_ltp = NULL;
-+	hdmi_funcs.frl_tx_start = NULL;
-+	hdmi_funcs.frl_tx_stop = NULL;
-+	hdmi_funcs.frl_fallback_tmds = NULL;
-+	hdmi_funcs.frl_rate_valid = NULL;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_FALSE(test, drm_connector_hdmi_frl_supported(&priv->connector));
-+	KUNIT_ASSERT_GT(test, priv->connector.display_info.hdmi.max_frl_rate_per_lane, 0);
-+
-+	check_frl_fallback_to_tmds(test, priv);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The source FRL capability window tops out below what the mode requires
-+ *
-+ * Then no FRL configuration can carry the mode and it falls back to
-+ * RGB/8bpc over plain TMDS.
-+ */
-+static void drm_test_check_frl_source_rate_too_low(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_frl_rate_per_lane = 6;
-+	hdmi_funcs.supported_frl_lanes = 3;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_frl_rate_per_lane, 6);
-+	KUNIT_ASSERT_EQ(test, priv->connector.hdmi.max_frl_lanes, 3);
-+
-+	check_frl_fallback_to_tmds(test, priv);
-+}
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The source FRL capability window is capped just above what the mode
-+ *   requires
-+ *
-+ * Then the mode is accepted at RGB/12bpc over the capped FRL rate, rather
-+ * than the highest one the sink could take.
-+ */
-+static void drm_test_check_frl_source_rate_capped(struct kunit *test)
-+{
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_frl_rate_per_lane = 8;
-+	hdmi_funcs.supported_frl_lanes = 4;
-+	hdmi_funcs.frl_rate_valid = NULL;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane, 8);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, 4);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+struct drm_hdmi_frl_clamp_case {
-+	const char *desc;
-+	enum drm_mode_status (*frl_rate_valid)(const struct drm_connector *connector,
-+					       const struct drm_display_mode *mode,
-+					       unsigned int min_frl_gbps,
-+					       unsigned int max_frl_gbps,
-+					       unsigned int *pref_frl_gbps);
-+	u8 max_rate_per_lane;
-+	u8 max_lanes;
-+	u8 expected_rate_per_lane;
-+	u8 expected_lanes;
-+};
-+
-+/*
-+ * Test that if:
-+ * - We have an HDMI connector supporting RGB only and up to 12 bpc
-+ * - The chosen mode has a TMDS character rate higher than the display
-+ *   supports in RGB/12bpc
-+ * - The display supports HDMI 2.1 FRL with enough bandwidth
-+ * - The driver provides a .frl_rate_valid callback picking a rate outside
-+ *   the range it has been offered
-+ *
-+ * Then a valid FRL configuration is clamped back into that range, so that
-+ * the link is neither under-provisioned for the mode, nor driven beyond
-+ * what the source and the sink support, while an invalid one is ignored in
-+ * favor of the highest rate in the range.
-+ */
-+static void drm_test_check_frl_rate_clamped(struct kunit *test)
-+{
-+	const struct drm_hdmi_frl_clamp_case *params = test->param_value;
-+	struct drm_connector_hdmi_funcs hdmi_funcs = accept_frl_connector_hdmi_funcs;
-+	struct drm_atomic_helper_connector_hdmi_priv *priv;
-+	struct drm_modeset_acquire_ctx ctx;
-+	struct drm_connector_state *conn_state;
-+	struct drm_display_mode *preferred;
-+	struct drm_connector *conn;
-+	struct drm_device *drm;
-+	struct drm_crtc *crtc;
-+	int ret;
-+
-+	hdmi_funcs.max_bpc = 12;
-+	hdmi_funcs.supported_frl_rate_per_lane = params->max_rate_per_lane;
-+	hdmi_funcs.supported_frl_lanes = params->max_lanes;
-+	hdmi_funcs.frl_rate_valid = params->frl_rate_valid;
-+
-+	priv = drm_kunit_helper_connector_hdmi_init_with_edid_funcs(test,
-+				&hdmi_funcs,
-+				test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
-+	KUNIT_ASSERT_NOT_NULL(test, priv);
-+
-+	drm = &priv->drm;
-+	crtc = priv->crtc;
-+	conn = &priv->connector;
-+
-+	preferred = find_preferred_mode(conn);
-+	KUNIT_ASSERT_NOT_NULL(test, preferred);
-+
-+	drm_modeset_acquire_init(&ctx, 0);
-+
-+retry_conn_enable:
-+	ret = drm_kunit_helper_enable_crtc_connector(test, drm,
-+						     crtc, conn,
-+						     preferred,
-+						     &ctx);
-+	if (ret == -EDEADLK) {
-+		ret = drm_modeset_backoff(&ctx);
-+		if (!ret)
-+			goto retry_conn_enable;
-+	}
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	conn_state = conn->state;
-+	KUNIT_ASSERT_NOT_NULL(test, conn_state);
-+
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.output_bpc, 12);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_rate_per_lane,
-+			params->expected_rate_per_lane);
-+	KUNIT_EXPECT_EQ(test, conn_state->hdmi.frl_lanes, params->expected_lanes);
-+	KUNIT_EXPECT_FALSE(test, conn_state->hdmi.scrambler_needed);
-+
-+	drm_modeset_drop_locks(&ctx);
-+	drm_modeset_acquire_fini(&ctx);
-+}
-+
-+static const struct drm_hdmi_frl_clamp_case drm_hdmi_frl_clamp_tests[] = {
-+	{
-+		.desc = "above-max",
-+		.frl_rate_valid = above_range_connector_frl_rate_valid,
-+		.max_rate_per_lane = 10,
-+		.max_lanes = 4,
-+		.expected_rate_per_lane = 10,
-+		.expected_lanes = 4,
-+	},
-+	{
-+		.desc = "below-min",
-+		.frl_rate_valid = below_range_connector_frl_rate_valid,
-+		.max_rate_per_lane = 12,
-+		.max_lanes = 4,
-+		.expected_rate_per_lane = 8,
-+		.expected_lanes = 4,
-+	},
-+	{
-+		.desc = "invalid-ignored",
-+		.frl_rate_valid = invalid_connector_frl_rate_valid,
-+		.max_rate_per_lane = 12,
-+		.max_lanes = 4,
-+		.expected_rate_per_lane = 12,
-+		.expected_lanes = 4,
-+	},
-+};
-+
-+static void drm_hdmi_frl_clamp_desc(const struct drm_hdmi_frl_clamp_case *t, char *desc)
-+{
-+	strscpy(desc, t->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(drm_hdmi_frl_clamp, drm_hdmi_frl_clamp_tests, drm_hdmi_frl_clamp_desc);
-+
- struct color_format_test_param {
- 	enum drm_connector_color_format fmt;
- 	enum drm_output_color_format expected;
-@@ -3435,6 +3821,12 @@ static struct kunit_case drm_atomic_helper_connector_hdmi_check_tests[] = {
- 	KUNIT_CASE(drm_test_check_scrambler_needed_cleared),
- 	KUNIT_CASE(drm_test_check_frl_rate_rgb_12bpc),
- 	KUNIT_CASE(drm_test_check_frl_no_rate_valid_func),
-+	KUNIT_CASE(drm_test_check_frl_sink_unsupported),
-+	KUNIT_CASE(drm_test_check_frl_source_unsupported),
-+	KUNIT_CASE(drm_test_check_frl_source_rate_too_low),
-+	KUNIT_CASE(drm_test_check_frl_source_rate_capped),
-+	KUNIT_CASE_PARAM(drm_test_check_frl_rate_clamped,
-+			 drm_hdmi_frl_clamp_gen_params),
- 	KUNIT_CASE(drm_test_check_frl_reject_rate),
- 	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format,
- 			 check_hdmi_color_format_gen_params),
-
+ 	return ret;
+ }
 -- 
-2.56.0
+2.43.0
 
 
 _______________________________________________
