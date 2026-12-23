@@ -2,88 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A766606A687
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 00:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4713606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 01:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hPPYZpaj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MP22gqR1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQUmDT5k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:Cc:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EBoXoxhg+0jWmlansyAckCKgd2YZJ8vEihqMxognfsc=; b=hPPYZpajMR4WfTcoLnPABYQ81Q
-	xvtY8hyNTzOs6A2qhs1JHJr20LjK4LBc3N04QEahKym6HD7Dp7RmBL0pb6c/oist4gsy6rYEBhfUq
-	SfFuFSgjhmAtihYqySNqKH00uxhXMN4/LU69YZs9fbTK1akY+8sx73eXQZ1PaHx+UbEAAkOu6TosW
-	5i+Y10+VjRV1tlMru9TljM7Cj+56TSxY/7C5PKyY7h8YsEfZGwKY0jtXQikIfKdyNmqEXHOfzyQTS
-	r6Yk7Sr5qr3BSHi9tmzeAOiVjkNMRD1VDrULN23gFHFgeZJPIsZkGxE+RZtbj4WVlI3UVjPMj+gI7
-	Prs58Y0w==;
+	bh=Zga9zTDwWFAYNW3RNpMENOZHSMHi7WHejyGFVQkE1NA=; b=MP22gqR1MmY/aWKkNZt5ABjJ6e
+	Q/26g9QfPRJ3AKz1vqScut5UQwn8cT4LjhbmBd1EAtXWjCzN9EpkraoiGiKFUGmtSf6wOJFRN0z/L
+	uxuk4ojaBwqm078RoWePuNVLBFEYfADUKj6ayJDMDA4HK1sZ95jh3x02vDJQGZE8Tp+VKuO/bKYQc
+	/FwMmJdcY/k4B7QD7KHjjewPOjP5DsepFVmRyxet/fg54rlvAsXZqbn6JAhyXA+MVQ/dqy08j3SlL
+	l0erpNoMPJ/v0vPlLPs50zLW6L2PNXBS/cEn4YIV/P165VUJyW5zMmMRu04yts5cMx/JHwJNi+Vcc
+	WmFEWKxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAXR-0000000BtTH-1lab;
-	Wed, 23 Dec 2026 00:49:05 +0000
-Received: from mail-m128162.netease.com ([103.209.128.162])
+	id 1xgAry-0000000BuUL-2R5j;
+	Wed, 23 Dec 2026 01:10:18 +0000
+Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAXO-0000000BtSk-0CMn;
-	Wed, 23 Dec 2026 00:49:03 +0000
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
-	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
-Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
-Date: Wed, 23 Dec 2026 08:48:53 +0800
+	id 1xgArv-0000000BuTJ-47FT
+	for linux-rockchip@lists.infradead.org;
+	Wed, 23 Dec 2026 01:10:17 +0000
+Received: by mail-ot1-x32c.google.com with SMTP id 46e09a7af769-865d82bfaecso835183a34.1
+        for <linux-rockchip@lists.infradead.org>; Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797988214; x=1798593014; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=GQUmDT5k2OB21wyuvIXmicFjZMO7zA4cud5ek8mVgHUOHw9o7+5WtNYW3PnPinVemw
+         REkJesvwCjp+/PA4Y8z9Jqph9uqalYQjxJZ4PsXtX1krHTumnaRZsXNzhWHdgAr7Jy02
+         kqbD9VxZCO5n4iRu3li4hP48vyuup2jbC6/sVzwdYGk0/cBZ41RNC8Rnhn3PVPKyb5kI
+         kxlbgEWCUUpyusUse5F1h2J7ZONws2jNjB4Iu0UAtx5cFKRvkv9XS8yKmukXfDiPRQ8K
+         OQcSq/ILkSJ6GL+iFf9nqbbequsDbnWpmECgPGVrsjJ0YXFFw+w4/6n6F1EWHoOwjr4Q
+         eqLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988214; x=1798593014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=kZsXq4kAWmnj6NRB/rKdjzpvF+/6Xys9DEFYFKYjmblSR9LDlAXaEtvAtMABGBwxt+
+         S32WY6OFBRotzLDux91IsGb/Mp8HswiKEZCcOz/mv1tGMzWZXvJTClKFW8H3T0XjLyZk
+         NYimAnv9dy4V5eEzRQsWkFW2x8OE/2Qf0HSborgZwnCc6owCmG9GMoMHxgaHJgCRDlJn
+         vn2BESC9KHASCH1BOzoVy9VCJ9TIsn35kAnlr0jO9SbL+llt9ZCrxHWydiVUTC8xNwQm
+         RNOJfe7DUV3p1ks5dknBQpHaCjG7R0qilbjmsk+anzxTE7FPeep7VhK7kY6q5jHnMKZ7
+         iPsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEOyAeO+APXW6vqa5FQQHcchTUS0CF8i3slQbVpNc+qrAc5VBRTJWtsm3yGJ3Vpw+SvapxMpVjM0TpFcTAMQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHAoRZoS/rvUDxU+O8bL1vHF17rWlmaN4EYleYj4AcRWsxckIXM
+	x8FLemrx6RtCkCyjptu1Fq5n0Y5fOO+6Jc0k5pjhT7EQffY1aiSG5aho
+X-Gm-Gg: AZFdTZf9OOP3mUDfaju+28RFU3L0V1EvWTHmPOuyG1wCz5TrkJw1ejeC02pbVcwlGFh
+	wjSlgemIz8q1Vh8ohCeR4fDYQib5NkeXvAj5rE9j4w3DKUwFfuQuR3BzjUNbE/P7GeaEuILcSy/
+	MfNpRL84QSzpHLo9pJZ+1W5T7Zswps0CADHaBS9pYtLwH519k7b40K2YkDSjU0F5B0od9wBS00C
+	CI5Oslw0u2rDAkK7I4Kp+O+g5hkS40B+Jp1lLvroVn7u5OgKlizVsS+sNZQ0RmChIwZlNyEFJdB
+	VYkn8Nq6+jyBKbYdvV+ZsDCYKSEdpMfxC7SNTGZzyqnE+++rWiY7YF234kCWi+8Iyf0AxVIe5WC
+	TkkPTP+IewQoB8f6Wcg4m+brJIPCdRlBtoZKV7POG1MztGqgRjISHjwWo0/dhGQhiir1H5RwvhU
+	qb2MKY0KTh6bXhKxMExCo1Lb1Dm0KyDhI0ghXsmLt56PfYOV14rGtnBiWHY+2mJoJ3/i06VVh5v
+	o5W2dQfSsDmME5QFYbCuQcBPn9Q1d3EotkxANAXcCBgll8mpXVomvSHiEkcsufJN/Wtqj9B+hAR
+	Zskbdc5/Jkjhtbd1UQjoCclYjEFsWmUFsrOKO5zqyEkevpyeyAqsRA6gy9LJ8HOD9vk6lujo
+X-Received: by 2002:a05:6830:4407:b0:866:67be:e167 with SMTP id 46e09a7af769-86683ff3995mr3185510a34.8.1797988214088;
+        Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm10299853a34.9.2026.12.22.17.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:10:13 -0800 (PST)
+From: Michael Peterson <madmathmike@gmail.com>
+X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Michael Peterson <MadMathMike@gmail.com>,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
+Date: Tue, 22 Dec 2026 17:52:21 -0700
+Message-ID: <20261223010925.312258-1-MadMathMike@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com, echanude@redhat.com
-Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
- ufshcd_pltfrm_init()
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_164902_368693_C7E640B2 
-X-CRM114-Status: GOOD (  18.50  )
+X-CRM114-CacheID: sfid-20261222_171016_029248_24B16367 
+X-CRM114-Status: GOOD (  10.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,160 +102,83 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-5ZyoIDIwMjYvMTIvMjIg5pif5pyf5LqMIDE5OjM0LCBMYXJpc2EgR3JpZ29yZSDlhpnpgZM6Cj4g
-QWRkIGEgZmxhZ3MgYXJndW1lbnQgdG8gdWZzaGNkX3BsdGZybV9pbml0KCkgc28gdGhhdCBnbHVl
-IGRyaXZlcnMgY2FuCj4gcmVxdWVzdCBvcHRpb25hbCBiZWhhdmlvciBmcm9tIHRoZSBjb21tb24g
-cGxhdGZvcm0gY29kZSB3aXRob3V0Cj4gYWZmZWN0aW5nIHRoZSBvdGhlciB1c2VycyBvZiB0aGUg
-aGVscGVyLgo+IAo+IE5vIGZsYWdzIGFyZSBkZWZpbmVkIHlldCwgc28gYWxsIGNhbGxlcnMgcGFz
-cyAwLiBObyBmdW5jdGlvbmFsIGNoYW5nZS4KPiAKPiBTaWduZWQtb2ZmLWJ5OiBMYXJpc2EgR3Jp
-Z29yZSA8bGFyaXNhLmdyaWdvcmVAb3NzLm54cC5jb20+Cj4gLS0tCj4gICBkcml2ZXJzL3Vmcy9o
-b3N0L2NkbnMtcGx0ZnJtLmMgICAgICAgIHwgMiArLQo+ICAgZHJpdmVycy91ZnMvaG9zdC90Yy1k
-d2MtZzIxMC1wbHRmcm0uYyB8IDIgKy0KPiAgIGRyaXZlcnMvdWZzL2hvc3QvdWZzLWFtZC12ZXJz
-YWwyLmMgICAgfCAyICstCj4gICBkcml2ZXJzL3Vmcy9ob3N0L3Vmcy1leHlub3MuYyAgICAgICAg
-IHwgMiArLQo+ICAgZHJpdmVycy91ZnMvaG9zdC91ZnMtaGlzaS5jICAgICAgICAgICB8IDIgKy0K
-PiAgIGRyaXZlcnMvdWZzL2hvc3QvdWZzLW1lZGlhdGVrLmMgICAgICAgfCAyICstCj4gICBkcml2
-ZXJzL3Vmcy9ob3N0L3Vmcy1xY29tLmMgICAgICAgICAgIHwgMiArLQo+ICAgZHJpdmVycy91ZnMv
-aG9zdC91ZnMtcmVuZXNhcy5jICAgICAgICB8IDIgKy0KPiAgIGRyaXZlcnMvdWZzL2hvc3QvdWZz
-LXJvY2tjaGlwLmMgICAgICAgfCAyICstCgpBY2tlZC1ieTogU2hhd24gTGluIDxzaGF3bi5saW5A
-cm9jay1jaGlwcy5jb20+ICMgcm9ja2NoaXAKCj4gICBkcml2ZXJzL3Vmcy9ob3N0L3Vmcy1zcHJk
-LmMgICAgICAgICAgIHwgMiArLQo+ICAgZHJpdmVycy91ZnMvaG9zdC91ZnNoY2QtcGx0ZnJtLmMg
-ICAgICB8IDQgKysrLQo+ICAgZHJpdmVycy91ZnMvaG9zdC91ZnNoY2QtcGx0ZnJtLmggICAgICB8
-IDMgKystCj4gICAxMiBmaWxlcyBjaGFuZ2VkLCAxNSBpbnNlcnRpb25zKCspLCAxMiBkZWxldGlv
-bnMoLSkKPiAKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy91ZnMvaG9zdC9jZG5zLXBsdGZybS5jIGIv
-ZHJpdmVycy91ZnMvaG9zdC9jZG5zLXBsdGZybS5jCj4gaW5kZXggM2VmNjJhY2IwNGZhLi5mNmEx
-OWE1ZDdmMTQgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy91ZnMvaG9zdC9jZG5zLXBsdGZybS5jCj4g
-KysrIGIvZHJpdmVycy91ZnMvaG9zdC9jZG5zLXBsdGZybS5jCj4gQEAgLTI5Miw3ICsyOTIsNyBA
-QCBzdGF0aWMgaW50IGNkbnNfdWZzX3BsdGZybV9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNl
-ICpwZGV2KQo+ICAgCXZvcHMgPSAoc3RydWN0IHVmc19oYmFfdmFyaWFudF9vcHMgKilvZl9pZC0+
-ZGF0YTsKPiAgIAo+ICAgCS8qIFBlcmZvcm0gZ2VuZXJpYyBwcm9iZSAqLwo+IC0JZXJyID0gdWZz
-aGNkX3BsdGZybV9pbml0KHBkZXYsIHZvcHMpOwo+ICsJZXJyID0gdWZzaGNkX3BsdGZybV9pbml0
-KHBkZXYsIHZvcHMsIDApOwo+ICAgCWlmIChlcnIpCj4gICAJCWRldl9lcnIoZGV2LCAidWZzaGNk
-X3BsdGZybV9pbml0KCkgZmFpbGVkICVkXG4iLCBlcnIpOwo+ICAgCj4gZGlmZiAtLWdpdCBhL2Ry
-aXZlcnMvdWZzL2hvc3QvdGMtZHdjLWcyMTAtcGx0ZnJtLmMgYi9kcml2ZXJzL3Vmcy9ob3N0L3Rj
-LWR3Yy1nMjEwLXBsdGZybS5jCj4gaW5kZXggNDU0YWM4OGMzNTdkLi41YWMxYmM4ZWU3Y2UgMTAw
-NjQ0Cj4gLS0tIGEvZHJpdmVycy91ZnMvaG9zdC90Yy1kd2MtZzIxMC1wbHRmcm0uYwo+ICsrKyBi
-L2RyaXZlcnMvdWZzL2hvc3QvdGMtZHdjLWcyMTAtcGx0ZnJtLmMKPiBAQCAtNjIsNyArNjIsNyBA
-QCBzdGF0aWMgaW50IHRjX2R3Y19nMjEwX3BsdGZtX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZp
-Y2UgKnBkZXYpCj4gICAJdm9wcyA9IChzdHJ1Y3QgdWZzX2hiYV92YXJpYW50X29wcyAqKW9mX2lk
-LT5kYXRhOwo+ICAgCj4gICAJLyogUGVyZm9ybSBnZW5lcmljIHByb2JlICovCj4gLQllcnIgPSB1
-ZnNoY2RfcGx0ZnJtX2luaXQocGRldiwgdm9wcyk7Cj4gKwllcnIgPSB1ZnNoY2RfcGx0ZnJtX2lu
-aXQocGRldiwgdm9wcywgMCk7Cj4gICAJaWYgKGVycikKPiAgIAkJZGV2X2VycihkZXYsICJ1ZnNo
-Y2RfcGx0ZnJtX2luaXQoKSBmYWlsZWQgJWRcbiIsIGVycik7Cj4gICAKPiBkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy91ZnMvaG9zdC91ZnMtYW1kLXZlcnNhbDIuYyBiL2RyaXZlcnMvdWZzL2hvc3QvdWZz
-LWFtZC12ZXJzYWwyLmMKPiBpbmRleCBkOWRjNjcxNjI1N2QuLjAzZjVkZWQ2MGQzZSAxMDA2NDQK
-PiAtLS0gYS9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1hbWQtdmVyc2FsMi5jCj4gKysrIGIvZHJpdmVy
-cy91ZnMvaG9zdC91ZnMtYW1kLXZlcnNhbDIuYwo+IEBAIC0zODUsNyArMzg1LDcgQEAgc3RhdGlj
-IGludCB1ZnNfdmVyc2FsMl9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQo+ICAg
-CWludCByZXQ7Cj4gICAKPiAgIAkvKiBQZXJmb3JtIGdlbmVyaWMgcHJvYmUgKi8KPiAtCXJldCA9
-IHVmc2hjZF9wbHRmcm1faW5pdChwZGV2LCAmdWZzX3ZlcnNhbDJfaGJhX3ZvcHMpOwo+ICsJcmV0
-ID0gdWZzaGNkX3BsdGZybV9pbml0KHBkZXYsICZ1ZnNfdmVyc2FsMl9oYmFfdm9wcywgMCk7Cj4g
-ICAJaWYgKHJldCkKPiAgIAkJZGV2X2VycihkZXYsICJ1ZnNoY2RfcGx0ZnJtX2luaXQoKSBmYWls
-ZWQgJWRcbiIsIHJldCk7Cj4gICAKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy91ZnMvaG9zdC91ZnMt
-ZXh5bm9zLmMgYi9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1leHlub3MuYwo+IGluZGV4IDI2NWUwMTQ2
-N2E5Yi4uYzk2ZWJmMTJjMjE4IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvdWZzL2hvc3QvdWZzLWV4
-eW5vcy5jCj4gKysrIGIvZHJpdmVycy91ZnMvaG9zdC91ZnMtZXh5bm9zLmMKPiBAQCAtMjEzNyw3
-ICsyMTM3LDcgQEAgc3RhdGljIGludCBleHlub3NfdWZzX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9k
-ZXZpY2UgKnBkZXYpCj4gICAJaWYgKGRydl9kYXRhICYmIGRydl9kYXRhLT52b3BzKQo+ICAgCQl2
-b3BzID0gZHJ2X2RhdGEtPnZvcHM7Cj4gICAKPiAtCWVyciA9IHVmc2hjZF9wbHRmcm1faW5pdChw
-ZGV2LCB2b3BzKTsKPiArCWVyciA9IHVmc2hjZF9wbHRmcm1faW5pdChwZGV2LCB2b3BzLCAwKTsK
-PiAgIAlpZiAoZXJyKQo+ICAgCQlkZXZfZXJyKGRldiwgInVmc2hjZF9wbHRmcm1faW5pdCgpIGZh
-aWxlZCAlZFxuIiwgZXJyKTsKPiAgIAo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3Vmcy9ob3N0L3Vm
-cy1oaXNpLmMgYi9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1oaXNpLmMKPiBpbmRleCA1MjE3ZTJlMjk0
-ZjguLjg1Mzc2MDJhNTk0YSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1oaXNp
-LmMKPiArKysgYi9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1oaXNpLmMKPiBAQCAtNTI4LDcgKzUyOCw3
-IEBAIHN0YXRpYyBpbnQgdWZzX2hpc2lfcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRl
-dikKPiAgIAo+ICAgCW9mX2lkID0gb2ZfbWF0Y2hfbm9kZSh1ZnNfaGlzaV9vZl9tYXRjaCwgcGRl
-di0+ZGV2Lm9mX25vZGUpOwo+ICAgCj4gLQlyZXR1cm4gdWZzaGNkX3BsdGZybV9pbml0KHBkZXYs
-IG9mX2lkLT5kYXRhKTsKPiArCXJldHVybiB1ZnNoY2RfcGx0ZnJtX2luaXQocGRldiwgb2ZfaWQt
-PmRhdGEsIDApOwo+ICAgfQo+ICAgCj4gICBzdGF0aWMgdm9pZCB1ZnNfaGlzaV9yZW1vdmUoc3Ry
-dWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy91ZnMvaG9z
-dC91ZnMtbWVkaWF0ZWsuYyBiL2RyaXZlcnMvdWZzL2hvc3QvdWZzLW1lZGlhdGVrLmMKPiBpbmRl
-eCAxYTI1ZmEwODE0ZDEuLmFmM2Q2MWFlODU4ZCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3Vmcy9o
-b3N0L3Vmcy1tZWRpYXRlay5jCj4gKysrIGIvZHJpdmVycy91ZnMvaG9zdC91ZnMtbWVkaWF0ZWsu
-Ywo+IEBAIC0yNDU3LDcgKzI0NTcsNyBAQCBzdGF0aWMgaW50IHVmc19tdGtfcHJvYmUoc3RydWN0
-IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiAgIAo+ICAgc2tpcF9waHk6Cj4gICAJLyogcGVyZm9y
-bSBnZW5lcmljIHByb2JlICovCj4gLQllcnIgPSB1ZnNoY2RfcGx0ZnJtX2luaXQocGRldiwgJnVm
-c19oYmFfbXRrX3ZvcHMpOwo+ICsJZXJyID0gdWZzaGNkX3BsdGZybV9pbml0KHBkZXYsICZ1ZnNf
-aGJhX210a192b3BzLCAwKTsKPiAgIAlpZiAoZXJyKSB7Cj4gICAJCWRldl9lcnIoZGV2LCAicHJv
-YmUgZmFpbGVkICVkXG4iLCBlcnIpOwo+ICAgCQlnb3RvIG91dDsKPiBkaWZmIC0tZ2l0IGEvZHJp
-dmVycy91ZnMvaG9zdC91ZnMtcWNvbS5jIGIvZHJpdmVycy91ZnMvaG9zdC91ZnMtcWNvbS5jCj4g
-aW5kZXggMDU5YmUyOWYzMmM2Li45ZTc3ODVjZmZiNzYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy91
-ZnMvaG9zdC91ZnMtcWNvbS5jCj4gKysrIGIvZHJpdmVycy91ZnMvaG9zdC91ZnMtcWNvbS5jCj4g
-QEAgLTI5ODAsNyArMjk4MCw3IEBAIHN0YXRpYyBpbnQgdWZzX3Fjb21fcHJvYmUoc3RydWN0IHBs
-YXRmb3JtX2RldmljZSAqcGRldikKPiAgIAkJdm9wcyA9ICZ1ZnNfaGJhX3Fjb21fdm9wczsKPiAg
-IAo+ICAgCS8qIFBlcmZvcm0gZ2VuZXJpYyBwcm9iZSAqLwo+IC0JZXJyID0gdWZzaGNkX3BsdGZy
-bV9pbml0KHBkZXYsIHZvcHMpOwo+ICsJZXJyID0gdWZzaGNkX3BsdGZybV9pbml0KHBkZXYsIHZv
-cHMsIDApOwo+ICAgCWlmIChlcnIpCj4gICAJCXJldHVybiBkZXZfZXJyX3Byb2JlKGRldiwgZXJy
-LCAidWZzaGNkX3BsdGZybV9pbml0KCkgZmFpbGVkXG4iKTsKPiAgIAo+IGRpZmYgLS1naXQgYS9k
-cml2ZXJzL3Vmcy9ob3N0L3Vmcy1yZW5lc2FzLmMgYi9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1yZW5l
-c2FzLmMKPiBpbmRleCBlNDE4YzU4NzgwMzguLjQyNjcyMDIxODVkOCAxMDA2NDQKPiAtLS0gYS9k
-cml2ZXJzL3Vmcy9ob3N0L3Vmcy1yZW5lc2FzLmMKPiArKysgYi9kcml2ZXJzL3Vmcy9ob3N0L3Vm
-cy1yZW5lc2FzLmMKPiBAQCAtNTM1LDcgKzUzNSw3IEBAIE1PRFVMRV9ERVZJQ0VfVEFCTEUob2Ys
-IHVmc19yZW5lc2FzX29mX21hdGNoKTsKPiAgIAo+ICAgc3RhdGljIGludCB1ZnNfcmVuZXNhc19w
-cm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQo+ICAgewo+IC0JcmV0dXJuIHVmc2hj
-ZF9wbHRmcm1faW5pdChwZGV2LCAmdWZzX3JlbmVzYXNfdm9wcyk7Cj4gKwlyZXR1cm4gdWZzaGNk
-X3BsdGZybV9pbml0KHBkZXYsICZ1ZnNfcmVuZXNhc192b3BzLCAwKTsKPiAgIH0KPiAgIAo+ICAg
-c3RhdGljIHZvaWQgdWZzX3JlbmVzYXNfcmVtb3ZlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBk
-ZXYpCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdWZzL2hvc3QvdWZzLXJvY2tjaGlwLmMgYi9kcml2
-ZXJzL3Vmcy9ob3N0L3Vmcy1yb2NrY2hpcC5jCj4gaW5kZXggYTk3ZDE1MjNmMDE2Li4yMDMzNmQ5
-YThkMWYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy91ZnMvaG9zdC91ZnMtcm9ja2NoaXAuYwo+ICsr
-KyBiL2RyaXZlcnMvdWZzL2hvc3QvdWZzLXJvY2tjaGlwLmMKPiBAQCAtMjU0LDcgKzI1NCw3IEBA
-IHN0YXRpYyBpbnQgdWZzX3JvY2tjaGlwX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBk
-ZXYpCj4gICAJaWYgKCF2b3BzKQo+ICAgCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIC1FTk9E
-QVRBLCAidWZzX2hiYV92YXJpYW50X29wcyBub3QgZGVmaW5lZC5cbiIpOwo+ICAgCj4gLQllcnIg
-PSB1ZnNoY2RfcGx0ZnJtX2luaXQocGRldiwgdm9wcyk7Cj4gKwllcnIgPSB1ZnNoY2RfcGx0ZnJt
-X2luaXQocGRldiwgdm9wcywgMCk7Cj4gICAJaWYgKGVycikKPiAgIAkJcmV0dXJuIGRldl9lcnJf
-cHJvYmUoZGV2LCBlcnIsICJ1ZnNoY2RfcGx0ZnJtX2luaXQgZmFpbGVkXG4iKTsKPiAgIAo+IGRp
-ZmYgLS1naXQgYS9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1zcHJkLmMgYi9kcml2ZXJzL3Vmcy9ob3N0
-L3Vmcy1zcHJkLmMKPiBpbmRleCBjODEyZWIzZTZiMTEuLjRjY2JhMjE2ZmIwMyAxMDA2NDQKPiAt
-LS0gYS9kcml2ZXJzL3Vmcy9ob3N0L3Vmcy1zcHJkLmMKPiArKysgYi9kcml2ZXJzL3Vmcy9ob3N0
-L3Vmcy1zcHJkLmMKPiBAQCAtNDIzLDcgKzQyMyw3IEBAIHN0YXRpYyBpbnQgdWZzX3NwcmRfcHJv
-YmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiAgIAljb25zdCBzdHJ1Y3Qgb2ZfZGV2
-aWNlX2lkICpvZl9pZDsKPiAgIAo+ICAgCW9mX2lkID0gb2ZfbWF0Y2hfbm9kZSh1ZnNfc3ByZF9v
-Zl9tYXRjaCwgZGV2LT5vZl9ub2RlKTsKPiAtCWVyciA9IHVmc2hjZF9wbHRmcm1faW5pdChwZGV2
-LCBvZl9pZC0+ZGF0YSk7Cj4gKwllcnIgPSB1ZnNoY2RfcGx0ZnJtX2luaXQocGRldiwgb2ZfaWQt
-PmRhdGEsIDApOwo+ICAgCWlmIChlcnIpCj4gICAJCWRldl9lcnIoZGV2LCAidWZzaGNkX3BsdGZy
-bV9pbml0KCkgZmFpbGVkICVkXG4iLCBlcnIpOwo+ICAgCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
-dWZzL2hvc3QvdWZzaGNkLXBsdGZybS5jIGIvZHJpdmVycy91ZnMvaG9zdC91ZnNoY2QtcGx0ZnJt
-LmMKPiBpbmRleCBjMjM4ZjYwNzNhZDAuLmY4YjJkNjRiNmI0YiAxMDA2NDQKPiAtLS0gYS9kcml2
-ZXJzL3Vmcy9ob3N0L3Vmc2hjZC1wbHRmcm0uYwo+ICsrKyBiL2RyaXZlcnMvdWZzL2hvc3QvdWZz
-aGNkLXBsdGZybS5jCj4gQEAgLTY0MSwxMSArNjQxLDEzIEBAIEVYUE9SVF9TWU1CT0xfR1BMKHVm
-c2hjZF9pbml0X2hvc3RfcGFyYW1zKTsKPiAgICAqIHVmc2hjZF9wbHRmcm1faW5pdCAtIHByb2Jl
-IHJvdXRpbmUgb2YgdGhlIGRyaXZlcgo+ICAgICogQHBkZXY6IHBvaW50ZXIgdG8gUGxhdGZvcm0g
-ZGV2aWNlIGhhbmRsZQo+ICAgICogQHZvcHM6IHBvaW50ZXIgdG8gdmFyaWFudCBvcHMKPiArICog
-QGZsYWdzOiBiaXRtYXNrIG9mIFVGU0hDRF9QTFRGUk1fKiBmbGFncwo+ICAgICoKPiAgICAqIFJl
-dHVybjogMCBvbiBzdWNjZXNzLCBub24temVybyB2YWx1ZSBvbiBmYWlsdXJlLgo+ICAgICovCj4g
-ICBpbnQgdWZzaGNkX3BsdGZybV9pbml0KHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYsCj4g
-LQkJICAgICAgIGNvbnN0IHN0cnVjdCB1ZnNfaGJhX3ZhcmlhbnRfb3BzICp2b3BzKQo+ICsJCSAg
-ICAgICBjb25zdCBzdHJ1Y3QgdWZzX2hiYV92YXJpYW50X29wcyAqdm9wcywKPiArCQkgICAgICAg
-dW5zaWduZWQgaW50IGZsYWdzKQo+ICAgewo+ICAgCXN0cnVjdCB1ZnNfaGJhICpoYmE7Cj4gICAJ
-dm9pZCBfX2lvbWVtICptbWlvX2Jhc2U7Cj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdWZzL2hvc3Qv
-dWZzaGNkLXBsdGZybS5oIGIvZHJpdmVycy91ZnMvaG9zdC91ZnNoY2QtcGx0ZnJtLmgKPiBpbmRl
-eCAwYTE4YThhZWQ5NGQuLjBkYzQ4YzhkODlkNSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3Vmcy9o
-b3N0L3Vmc2hjZC1wbHRmcm0uaAo+ICsrKyBiL2RyaXZlcnMvdWZzL2hvc3QvdWZzaGNkLXBsdGZy
-bS5oCj4gQEAgLTMxLDcgKzMxLDggQEAgaW50IHVmc2hjZF9uZWdvdGlhdGVfcHdyX3BhcmFtcyhj
-b25zdCBzdHJ1Y3QgdWZzX2hvc3RfcGFyYW1zICpob3N0X3BhcmFtcywKPiAgIHZvaWQgdWZzaGNk
-X2luaXRfaG9zdF9wYXJhbXMoc3RydWN0IHVmc19ob3N0X3BhcmFtcyAqaG9zdF9wYXJhbXMpOwo+
-ICAgdm9pZCB1ZnNoY2RfcGFyc2VfZ2Vhcl9saW1pdHMoc3RydWN0IHVmc19oYmEgKmhiYSwgc3Ry
-dWN0IHVmc19ob3N0X3BhcmFtcyAqaG9zdF9wYXJhbXMpOwo+ICAgaW50IHVmc2hjZF9wbHRmcm1f
-aW5pdChzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2LAo+IC0JCSAgICAgICBjb25zdCBzdHJ1
-Y3QgdWZzX2hiYV92YXJpYW50X29wcyAqdm9wcyk7Cj4gKwkJICAgICAgIGNvbnN0IHN0cnVjdCB1
-ZnNfaGJhX3ZhcmlhbnRfb3BzICp2b3BzLAo+ICsJCSAgICAgICB1bnNpZ25lZCBpbnQgZmxhZ3Mp
-Owo+ICAgdm9pZCB1ZnNoY2RfcGx0ZnJtX3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpw
-ZGV2KTsKPiAgIGludCB1ZnNoY2RfcG9wdWxhdGVfdnJlZyhzdHJ1Y3QgZGV2aWNlICpkZXYsIGNv
-bnN0IGNoYXIgKm5hbWUsCj4gICAJCQkgc3RydWN0IHVmc192cmVnICoqb3V0X3ZyZWcsIGJvb2wg
-c2tpcF9jdXJyZW50KTsKPiAKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlz
-dHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2xpbnV4LXJvY2tjaGlwCg==
+Some 12.3" 1920x720 bar displays advertise these preferred timings in
+their EDID:
+
+  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
+  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
+
+The RK3328 pre-pll only accepts pixel clocks listed in
+pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
+with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
+
+Add 8-bit and 10-bit entries for both clocks. They reuse the divider
+settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
+entries and use the fractional divider to reach the exact rate. That
+puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
+range the existing entries already use. The resulting pixel and TMDS
+clocks are within 0.1 Hz of the requested rates.
+
+The RK3228 skips fractional entries, so it is not affected.
+
+The table entries were derived with the help of an AI coding assistant:
+it inferred the divider formula from
+inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
+existing table rows, and calculated the new fbdiv/fracdiv values. The
+rows and resulting clocks were reviewed and tested by me.
+
+Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
+display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
+equal to the pixel clock). The 10-bit entries were calculated with the
+same method but not tested on hardware.
+
+If this is accepted, can this be marked for stable? I'd love to see 
+this in 6.18 and 7.3, if possible.
+
+Assisted-by: LLM
+Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
+---
+ drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+index c3d257a0f..9d51694a7 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
++	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
++	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
+ 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+ 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
+ 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
+ 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
+ 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
++	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
++	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
+ 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+-- 
+2.56.1
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
