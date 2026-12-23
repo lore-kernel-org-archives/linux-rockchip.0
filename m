@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B694F606A337
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF1D606A31F
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CvLrXEQP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=oOwaXXZz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Px2lj0BV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s075wVQe;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=n9Eb+aDr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,57 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W1iP6ylPb8bmZQuGGKU1r9I7IP/cJHMthlcCD6UbM+c=; b=CvLrXEQPkaKhR9ObssenzK7Fsu
-	U9RTZRMKTVcGWV8yrzaFmi8WobgNxcFo/ILkuGFEFFF2dCUVeRS4ZfGYPPaU/+mmdcW3lCAqCzruR
-	QsvLVF1FnamvDDf36vMV9fWY/ExUXPPKjQZGUdGq606G9jAcSFV8Xr1UCh5SZIAzNLMId/GYKuKDi
-	rcI4j/sqZJ3ti4qtN4DKU8+j61GU4z6VcYvpNWCg0KVUzwcc+BLXQqyHBl+EBzkMkVtJbO0klvj3w
-	iOOndhvBbA4870ge4CivQE3orFSBl2Vqrfj9H03Pb4I8CoyXtmk7z2xeCad3d8g4K3804AMULrD5V
-	lZ+3Ve5g==;
+	bh=tjkscVP8+0TTms1TbSlXfWE1nvbF9sgro31g3ActWNA=; b=s075wVQeBh0k/pH1Dik3SmKMYI
+	fq6xbi3GgIY/TU+AU6zOlsEM7L/RgLALEk0PyBiMv+wwJhoC1STGI4idNax2+4i0Ow0mBgalJb2WF
+	FsPoup5MYlbNRpcpSmp2UbnJa/lBUB4+AOznm2fispjs9yGuv2NovCHXNf2zQ8oXg4rSCiPTfHu+j
+	ZE8oa+J/JxigZUsxb3Bfn1M2PyDav4bgcbOy2DQ7rr5uCBFtsETXbUvzmg/+NMW4xji1vH7k2TxlV
+	S5Nha2qAea1gOibY9ZsI66xM8O8DEXYTEgO6akLtYTQKmmJr7RRSuNyVJoBIRtHNJP93Y5Ry3u5OJ
+	/3nTxvWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLdG-0000000DJLu-38vQ;
-	Wed, 23 Dec 2026 12:39:50 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcR-0000000DIQk-1Ae4;
-	Wed, 23 Dec 2026 12:38:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=yVRCH/5b4PkRDHecfjqRgE/9MW7pXyJ7bN/ulp4F8gM=; b=oOwaXXZz00+DJQF0M090/iP5TP
-	0TJnGgKZuasdLsw4GNinMLt2M4o4TLRdKAvi3Pd+RzIVvW8CW4v/DDKYdMYTSDC7UrF6uAyNxVtsg
-	n3a1cGhQ7NoAMQruudaCVe114JU6Ll+9wjsCoIuf+P8K7g2aVQP/I972aLUrdanwWdSZEOsiGJXKC
-	hdbE5pJg0GZETQNYcEXhZhqz73HAymL0U/V4ZDQyMPQSqiinQ6AUlk+X8o7qLlmxHC6bwR3hQBWAr
-	05DWMcU2ra3dwujqOw9SeD7Jm37iVseMEKvW+GjRd2PsiUeDzbsS41tJnZEBJKn6Zn5jWWkKG/KwP
-	KA80IyQA==;
+	id 1xgLdL-0000000DJWz-3eCo;
+	Wed, 23 Dec 2026 12:39:55 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcN-00000008FrP-20tE;
-	Wed, 23 Dec 2026 12:38:58 +0000
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgLcQ-0000000DIPf-2V9E;
+	Wed, 23 Dec 2026 12:39:00 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029534;
-	bh=bfyQPc5SDI6J4AnauFhmsTog57mVhjBsBTD4vAbZpFw=;
+	s=mail; t=1798029536;
+	bh=n3F0mqUWwjj8i8Z4Is49skbD7kcNkV/01orxgoNA17c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Px2lj0BVxYWhQR/EIweTXOGvPSQXGrz6QNvsfLs8EgACD/15UnpmlLY5kUlgPA9c0
-	 /bDvwMJUv9iIW5xnRSIk0J8Whblk9gR1nTQZMWe2ThtYIqoZJpe5Y54wMDIvgzf+xS
-	 uJYvKMqVUXWLJ1twNTo1/4wFxu0ElZUWoQ5pdosUQ/zlVw8kpgZH1gXjKT+rRbw4+k
-	 ADqTCuwpbNHnUC5xzW0cTwDDBhatVvhfjR6Zeqj/P96O0AR0gaNyZy8tEb6en+9pc0
-	 AgpUEngmPk7mhvNys0UC3PLWjxvziCbxVECTldP9iHCy1VmmzPGPFz+UZIt8Pa6d1V
-	 fmdBsgmDgk0Dg==
+	b=n9Eb+aDrYQ8jIwxXuHq6RyODPBih6+VEIH4gtjuWiQkLtB4cvAeCmQKSZ6PC4xoFB
+	 A+Bo3ngPM5uwPikYNzM5E96xE02Gx19JfDmLJNGr+86wcAgSBRhsBphFW6vOcEyWMH
+	 kvs+9TaMEvOHoZXmutr97jt8fcfxoRqNEs3rmXWxsx7ICbrfi6i22LcMXSHe3CDHzA
+	 k3CewC7ubnBq1MeZJfmZgfmyOOT/vD32OyZY1YA/1DaWDSrD7mlJWCjF9X6JosYZHg
+	 gJGyVbAWcg0hK0Jecun7vPtHZZoFOEg8Xe7qfOOMPoQpz1Tj4R7lTRU2dKBJA+XMQK
+	 ltPMjV/mJNpNA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E8FF117E3CBB;
-	Wed, 23 Dec 2026 13:38:53 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2EF4E17E3CC1;
+	Wed, 23 Dec 2026 13:38:56 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:44 +0200
-Subject: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+Date: Wed, 23 Dec 2026 14:38:47 +0200
+Subject: [PATCH 19/27] drm/display: bridge-connector: Wire up HDMI 2.1
+ TxFFE level control
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-19-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -84,8 +70,8 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_123855_790651_05AAF35D 
-X-CRM114-Status: GOOD (  18.00  )
+X-CRM114-CacheID: sfid-20261223_043858_898392_7EC5346E 
+X-CRM114-Status: GOOD (  13.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,243 +92,119 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable HDMI 2.1 FRL mode in the Rockchip platform glue driver for the
-DesignWare HDMI QP controller:
+Add the optional hdmi_frl_set_ffe_level() bridge op and the
+max_ffe_level field to struct drm_bridge, allowing HDMI 2.1 bridges to
+support TxFFE (Transmitter Feed-Forward Equalization) level control
+during FRL link training.
 
-- Switch PHY mode selection to use phy_set_mode_ext() with
-  PHY_HDMI_MODE_FRL or PHY_HDMI_MODE_TMDS depending on the active link
-  operation mode, tracked via the frl_enabled flag in the CRTC state.
-
-- Drive the frl_enable GPIO and set the HDMI 2.1 mode bit in the
-  relevant GRF SoC control registers to reflect the active link mode.
-
-- Implement .set_frl_rate() to allow the bridge's FLT state machine to
-  reconfigure the PHY to a lower FRL rate during training fallback.
-
-- Provide the FRL rate limits at bind time, capping RK3588 at 10 Gbps
-  per lane due to a known flicker issue at higher rates.
+Wire them up to the frl_set_ffe_level() callback and supported_ffe_level
+field of the HDMI connector, while ensuring the op is provided whenever
+max_ffe_level is non-zero.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 101 +++++++++++++++++++++----
- 1 file changed, 86 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/display/drm_bridge_connector.c | 24 +++++++++++++++++++++++-
+ include/drm/drm_bridge.h                       | 24 ++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-index 166cb1b2f845..bee257d89a7a 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0-or-later
- /*
-  * Copyright (c) 2021-2022 Rockchip Electronics Co., Ltd.
-- * Copyright (c) 2024 Collabora Ltd.
-+ * Copyright (c) 2024-2026 Collabora Ltd.
-  *
-  * Author: Algea Cao <algea.cao@rock-chips.com>
-  * Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-@@ -60,6 +60,7 @@
- #define RK3588_HDMI0_HPD_INT_CLR	BIT(12)
- #define RK3588_HDMI1_HPD_INT_MSK	BIT(15)
- #define RK3588_HDMI1_HPD_INT_CLR	BIT(14)
-+
- #define RK3588_GRF_SOC_CON7		0x031c
- #define RK3588_HPD_HDMI0_IO_EN_MASK	BIT(12)
- #define RK3588_HPD_HDMI1_IO_EN_MASK	BIT(13)
-@@ -68,7 +69,11 @@
- #define RK3588_HDMI0_OHPD_INT		BIT(17)
- #define RK3588_HDMI1_LEVEL_INT		BIT(24)
- #define RK3588_HDMI1_OHPD_INT		BIT(25)
-+
- #define RK3588_GRF_VO1_CON3		0x000c
-+#define RK3588_GRF_VO1_CON4		0x0010
-+#define RK3588_HDMI21_MASK		BIT(0)
-+
- #define RK3588_GRF_VO1_CON6		0x0018
- #define RK3588_COLOR_DEPTH_MASK		GENMASK(7, 4)
- #define RK3588_8BPC			0x0
-@@ -78,6 +83,8 @@
- #define RK3588_SDAIN_MASK		BIT(10)
- #define RK3588_MODE_MASK		BIT(11)
- #define RK3588_I2S_SEL_MASK		BIT(13)
-+
-+#define RK3588_GRF_VO1_CON7		0x001c
- #define RK3588_GRF_VO1_CON9		0x0024
- #define RK3588_HDMI0_GRANT_SEL		BIT(10)
- #define RK3588_HDMI1_GRANT_SEL		BIT(12)
-@@ -152,10 +159,18 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
- {
- 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
- 	struct drm_crtc *crtc = encoder->crtc;
-+	struct drm_connector_state *conn_state;
- 	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
-+	struct rockchip_crtc_state *rks;
- 
--	/* Unconditionally switch to TMDS as FRL is not yet supported */
--	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, 0);
-+	connector = drm_atomic_get_new_connector_for_encoder(state, encoder);
-+	if (WARN_ON(!connector))
-+		return;
-+
-+	conn_state = drm_atomic_get_new_connector_state(state, connector);
-+	if (WARN_ON(!conn_state))
-+		return;
- 
- 	if (!crtc)
- 		return;
-@@ -164,8 +179,17 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
- 	if (!crtc_state)
- 		return;
- 
-+	rks = to_rockchip_crtc_state(crtc_state);
-+
-+	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, rks->frl_enabled);
-+
- 	if (hdmi->ctrl_ops->enc_init)
--		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
-+		hdmi->ctrl_ops->enc_init(hdmi, rks);
-+
-+	dev_dbg(hdmi->dev, "%s port=%d tmds=%llu frl=%ux%u bpc=%u\n",
-+		__func__, hdmi->port_id, conn_state->hdmi.tmds_char_rate,
-+		conn_state->hdmi.frl_rate_per_lane, conn_state->hdmi.frl_lanes,
-+		conn_state->hdmi.output_bpc);
+diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
+index 1421a254a136..a750d8c331a0 100644
+--- a/drivers/gpu/drm/display/drm_bridge_connector.c
++++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+@@ -700,6 +700,20 @@ static int drm_bridge_connector_frl_fallback_tmds(struct drm_connector *connecto
+ 	return bridge->funcs->hdmi_frl_fallback_tmds(bridge);
  }
  
- /**
-@@ -225,6 +249,7 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
- 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
- 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
- 	union phy_configure_opts phy_cfg = {};
-+	enum phy_hdmi_mode mode;
- 	int ingest_fmt;
- 	int ret;
- 
-@@ -256,20 +281,37 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
- 		return -EINVAL;
- 	}
- 
--	phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
--	phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
--
--	ret = phy_configure(hdmi->phy, &phy_cfg);
--	if (!ret) {
--		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
--		s->output_type = DRM_MODE_CONNECTOR_HDMIA;
--		s->output_bpc = conn_state->hdmi.output_bpc;
--		s->bus_format = ingest_fmt;
-+	if (conn_state->hdmi.frl_rate_per_lane) {
-+		s->frl_enabled = true;
-+		mode = PHY_HDMI_MODE_FRL;
-+		phy_cfg.hdmi.frl.rate_per_lane = conn_state->hdmi.frl_rate_per_lane;
-+		phy_cfg.hdmi.frl.lanes = conn_state->hdmi.frl_lanes;
- 	} else {
--		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
-+		s->frl_enabled = false;
-+		mode = PHY_HDMI_MODE_TMDS;
-+		phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+		phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
- 	}
- 
--	return ret;
-+	ret = phy_set_mode_ext(hdmi->phy, PHY_MODE_HDMI, mode);
-+	if (ret) {
-+		dev_err(hdmi->dev, "Failed to switch phy mode: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = phy_configure(hdmi->phy, &phy_cfg);
-+	if (ret) {
-+		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
-+		return ret;
-+	}
-+
-+	hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+
-+	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
-+	s->output_bpc = conn_state->hdmi.output_bpc;
-+	s->bus_format = ingest_fmt;
-+
-+	return 0;
- }
- 
- static const struct
-@@ -355,12 +397,28 @@ static void dw_hdmi_qp_rk3588_disable_hpd(struct dw_hdmi_qp *dw_hdmi, void *data
- 	cancel_delayed_work(&hdmi->hpd_work);
- }
- 
-+static int dw_hdmi_qp_rk3588_set_frl_rate(struct dw_hdmi_qp *dw_hdmi, void *data,
-+					  u8 rate_per_lane, u8 lanes)
++static int drm_bridge_connector_frl_set_ffe_level(struct drm_connector *connector,
++						  u8 ffe_level)
 +{
-+	struct rockchip_hdmi_qp *hdmi = (struct rockchip_hdmi_qp *)data;
-+	union phy_configure_opts phy_cfg = {};
++	struct drm_bridge_connector *bridge_connector =
++		to_drm_bridge_connector(connector);
++	struct drm_bridge *bridge;
 +
-+	if (!rate_per_lane || !lanes)
++	bridge = bridge_connector->bridge_hdmi;
++	if (!bridge)
 +		return -EINVAL;
 +
-+	phy_cfg.hdmi.frl.rate_per_lane = rate_per_lane;
-+	phy_cfg.hdmi.frl.lanes = lanes;
-+
-+	return phy_configure(hdmi->phy, &phy_cfg);
++	return bridge->funcs->hdmi_frl_set_ffe_level(bridge, ffe_level);
 +}
 +
- static const struct dw_hdmi_qp_phy_ops rk3588_hdmi_phy_ops = {
- 	.init		= dw_hdmi_qp_rk3588_phy_init,
- 	.disable	= dw_hdmi_qp_rk3588_phy_disable,
- 	.read_hpd	= dw_hdmi_qp_rk3588_read_hpd,
- 	.enable_hpd	= dw_hdmi_qp_rk3588_enable_hpd,
- 	.disable_hpd	= dw_hdmi_qp_rk3588_disable_hpd,
-+	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
- };
+ static const struct drm_edid *
+ drm_bridge_connector_read_edid(struct drm_connector *connector)
+ {
+@@ -1042,7 +1056,8 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			     !bridge->funcs->hdmi_frl_set_ltp ||
+ 			     !bridge->funcs->hdmi_frl_tx_start ||
+ 			     !bridge->funcs->hdmi_frl_tx_stop ||
+-			     !bridge->funcs->hdmi_frl_fallback_tmds))
++			     !bridge->funcs->hdmi_frl_fallback_tmds ||
++			     (!bridge->funcs->hdmi_frl_set_ffe_level && bridge->max_ffe_level)))
+ 				return ERR_PTR(-EINVAL);
  
- static enum drm_connector_status
-@@ -418,6 +476,7 @@ static const struct dw_hdmi_qp_phy_ops rk3576_hdmi_phy_ops = {
- 	.read_hpd	= dw_hdmi_qp_rk3576_read_hpd,
- 	.enable_hpd	= dw_hdmi_qp_rk3576_enable_hpd,
- 	.disable_hpd	= dw_hdmi_qp_rk3576_disable_hpd,
-+	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
- };
+ 			bridge_connector->bridge_hdmi = drm_bridge_get(bridge);
+@@ -1156,6 +1171,10 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 			bridge_connector->hdmi_funcs.supported_frl_lanes =
+ 				bridge_connector->bridge_hdmi->max_frl_lanes;
  
- static void dw_hdmi_qp_rk3588_hpd_work(struct work_struct *work)
-@@ -531,6 +590,9 @@ static void dw_hdmi_qp_rk3576_enc_init(struct rockchip_hdmi_qp *hdmi,
- 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
- 	u32 val;
- 
-+	val = FIELD_PREP_WM16(RK3576_HDMI_FRL_MOD, state->frl_enabled);
-+	regmap_write(hdmi->vo_regmap, RK3576_VO0_GRF_SOC_CON1, val);
++		if (bridge_connector->bridge_hdmi->max_ffe_level)
++			bridge_connector->hdmi_funcs.supported_ffe_level =
++				bridge_connector->bridge_hdmi->max_ffe_level;
 +
- 	if (state->output_bpc == 10)
- 		val = FIELD_PREP_WM16(RK3576_COLOR_DEPTH_MASK, RK3576_10BPC);
- 	else
-@@ -548,6 +610,11 @@ static void dw_hdmi_qp_rk3588_enc_init(struct rockchip_hdmi_qp *hdmi,
- 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
- 	u32 val;
+ 		if (bridge_connector->bridge_hdmi->max_bpc)
+ 			bridge_connector->hdmi_funcs.max_bpc =
+ 				bridge_connector->bridge_hdmi->max_bpc;
+@@ -1190,6 +1209,9 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
+ 				drm_bridge_connector_frl_tx_stop;
+ 			bridge_connector->hdmi_funcs.frl_fallback_tmds =
+ 				drm_bridge_connector_frl_fallback_tmds;
++			if (bridge_connector->bridge_hdmi->max_ffe_level)
++				bridge_connector->hdmi_funcs.frl_set_ffe_level =
++					drm_bridge_connector_frl_set_ffe_level;
+ 		}
  
-+	val = FIELD_PREP_WM16(RK3588_HDMI21_MASK, state->frl_enabled);
-+	regmap_write(hdmi->vo_regmap,
-+		     hdmi->port_id ? RK3588_GRF_VO1_CON7 : RK3588_GRF_VO1_CON4,
-+		     val);
+ 		ret = drmm_connector_hdmi_init(drm, connector,
+diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
+index 915f2cc1f566..df39fb1727e4 100644
+--- a/include/drm/drm_bridge.h
++++ b/include/drm/drm_bridge.h
+@@ -688,6 +688,22 @@ struct drm_bridge_funcs {
+ 	 */
+ 	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
+ 
++	/**
++	 * @hdmi_frl_set_ffe_level:
++	 *
++	 * Set the TxFFE (Transmitter Feed-Forward Equalization) level during
++	 * FRL link training, i.e. reset it to 0 when training starts at a
++	 * given FRL rate and raise it, up to &drm_bridge->max_ffe_level, when
++	 * the sink requests stronger equalization during LTS:3.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure, when
++	 * &drm_bridge->max_ffe_level is non-zero; unused otherwise.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_set_ffe_level)(struct drm_bridge *bridge, u8 ffe_level);
 +
- 	if (state->output_bpc == 10)
- 		val = FIELD_PREP_WM16(RK3588_COLOR_DEPTH_MASK, RK3588_10BPC);
- 	else
-@@ -580,6 +647,8 @@ struct rockchip_hdmi_qp_cfg {
- 	unsigned int port_ids[MAX_HDMI_PORT_NUM];
- 	const struct rockchip_hdmi_qp_ctrl_ops *ctrl_ops;
- 	const struct dw_hdmi_qp_phy_ops *phy_ops;
-+	u8 max_frl_rate_per_lane;
-+	u8 max_frl_lanes;
- };
+ 	/**
+ 	 * @hdmi_frl_rate_valid:
+ 	 *
+@@ -1274,6 +1290,14 @@ struct drm_bridge {
+ 	 */
+ 	u8 max_frl_lanes;
  
- static const struct rockchip_hdmi_qp_cfg rk3576_hdmi_cfg = {
-@@ -665,6 +734,8 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
- 	plat_data.phy_ops = cfg->phy_ops;
- 	plat_data.phy_data = hdmi;
- 	plat_data.max_bpc = 10;
-+	plat_data.max_frl_rate_per_lane = cfg->max_frl_rate_per_lane;
-+	plat_data.max_frl_lanes = cfg->max_frl_lanes;
- 
- 	plat_data.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
- 				      BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
++	/**
++	 * @max_ffe_level: Maximum TxFFE (Transmitter Feed-Forward Equalization)
++	 * level the HDMI bridge supports, in the 0..3 range defined by the
++	 * HDMI 2.1 specification, or 0 if TxFFE control is not supported.
++	 * Only allowed for bridges advertising HDMI 2.1.
++	 */
++	u8 max_ffe_level;
++
+ 	/**
+ 	 * @max_bpc: Maximum bits per char the HDMI bridge supports. Allowed
+ 	 * values are 8, 10 and 12. This is only relevant if
 
 -- 
 2.56.0
