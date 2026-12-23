@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7FB606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D2F606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JKtNMC/B;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=kHQO1K60;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eR4/wjsx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=llNPEJrx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Q49nDkmv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,58 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dXNB4otzLwaSps7Q1s/FhsY7G3kgwtYIdIhQVXs9Ui4=; b=JKtNMC/B1NRJ3dqxu9KuXqRLIE
-	wnSacmsaVMd054dSEMySWU/qvfTX9Fak5GeC8ODQwj/TdddaklR8J4FCVrHFD0T6q9yGXt5iMVpmT
-	UH0ixb6w+sSv6MCO2C3sIrrGuELZiKPrMfKP3JYnF7ZVSgyfjijCy7jtocqj/6vYPtPX4u/xekAnf
-	/6/feo8Ytbe57q3uYE+LnLj34LanPuRX8VShahrJVvKAUJevpUw/97ove+g08+JTU78rgg4nT3Eof
-	l866sc9323PWT6quedgUEYfW97BlMlVKpUPKP9jFmNMOl3yIUnfc3LWSo7KiF3fkJE+6fWDPIXCCX
-	6eHycjNg==;
+	bh=wj4dzUrDbwI6OyMLWi9KIVC9DoVz0AcyQwFTDfHUMwk=; b=llNPEJrxjD2nGrpnT/ow8UmMZ+
+	uYyokgCKF9U6R25D505xKMAhf3qGTBmfuEudNHj25WGg3g1n4H9y5PteiSe8xn5Q6pphii0RXBWtA
+	UCb873kqDO2NC3PhtLGCEaXeIhx2WpY9PubsAtbUGI5cxGp/QRn8waJUQQv7W3w5Cx2uRWDjB4SQ/
+	NfVilPTyJMxcpW8Vu3y7UpZiuFz1Nt14o7XARKdhqt1mIMqMo8knb8qKwXe6vA9sQJ43CG4ztOjhR
+	piMTnA3LmJ+MBQBYh9eTfIhXHMUWDOCzxt3U9c7fKDs2/cRZM57EKljrvrNBQMfFZ+v4to6t8XyQA
+	rmmpi40Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLdO-0000000DJdk-1J4q;
-	Wed, 23 Dec 2026 12:39:58 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgLdQ-0000000DJiS-0Kko;
+	Wed, 23 Dec 2026 12:40:00 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcS-0000000DISM-2Igt;
-	Wed, 23 Dec 2026 12:39:00 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=XP5OW6WmdSD0LqhuDjVgrx09zc+cc7/gaTS0emozpbM=; b=kHQO1K60Sl58T8q4EduGhRQReM
-	RZJ6bS3UO3ueZT3pl4LpBgE+ydoqE+cf1dw3l51bDq0HEkhqiORVQI1jAXygTxpSppeo/8az2Fktk
-	3S9+6umgh000Qv3hYk3x4K0AZaqGAx9GpSLa3tky8ZbqWlpvBPf/n9Qc2UtHt0snI4YD9M2USlfSW
-	GgXDv5SPEafrEH27rP9qjrhCr5wljTqdGVJN12ABzaiN11KAsC0du1ItDhsIELtPRFbKw8Dk1Uy5Q
-	rHZuXmsFj9XcIezvz6LViOTOb17WZO0WAOWoh3dBjmzAFs4bj3i/t3oFykcKHQzgcGczMKrfsokT+
-	D/D317KA==;
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcO-00000008Frv-3BoK;
-	Wed, 23 Dec 2026 12:38:59 +0000
+	id 1xgLcR-0000000DIQb-28qQ;
+	Wed, 23 Dec 2026 12:39:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029535;
-	bh=2EnoXlbgx/j4XoPgHDMYg5W5XGfHWLxGZPqqBQRriTs=;
+	s=mail; t=1798029537;
+	bh=A5htFML6OGG/O3Ua3AEeo+98PV6wErftCejEFnJXgT4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=eR4/wjsx/ckgmTRmpHsWOWrB0pF5t4ERd5g4SttuXKjVxXVXHivpLsrITETzASKYg
-	 gHYNn14D7byd/MF+nEp8gN+C/bULy6bLPAaIazntMRTF6rWchogPY+NzB3sYOYhaRW
-	 GuA71t34cy+K/ytJEZUy9dyVDEIWIzPiQa+E9ox3zc6aJWysQC2M6hrizFZvreCn8y
-	 +gCRgYHg/QZJ01hT1Upz8d73m3QW9JLkGW9Z+OKvS5aW7+xVv08Q9bTvmV4zXT17po
-	 fLJ9n2Qgks1P5Q/YGLgwxIvQJBDOHae+AKGz9rc0FwQ/w3xDJotqTLjsaKERLoiCt6
-	 h9kn8NIFU+S+w==
+	b=Q49nDkmvZIVx9xqJkZjHjn9YZjnjiqkOPjq45YUViwAX/m1ylwpV7za7jFCqFkeET
+	 pMn8UHGiBHK6NEAirPIr030QC0e9IIsSEqgFedeZmxDoYRwMl3kokohEHFA0MRg5Os
+	 fIUplkhp/NoG8OXBT5ytwca19/rR81JgZL6itEHje455gWSG6ES1sceQkJm2hXPHBF
+	 aft5mrtBkxMWvA8z+9YiVB/t47i3tI+/xDYDqHx/JUMy4n/ktiCd5nUGuc/iGqPGAL
+	 xxMDfh7590zbgcpGsmN44VnjBmNPVne1zhvQMb+qpL5d1AD6LCFlzh4wJpWpQYeHVC
+	 QJdpXVUKh8JQQ==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6B82717E3CBF;
-	Wed, 23 Dec 2026 13:38:55 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A1B4C17E3CC5;
+	Wed, 23 Dec 2026 13:38:57 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:46 +0200
-Subject: [PATCH 18/27] drm/connector: Add optional HDMI 2.1 TxFFE level
- control
+Date: Wed, 23 Dec 2026 14:38:49 +0200
+Subject: [PATCH 21/27] drm/bridge: dw-hdmi-qp: Add TxFFE level control
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261223-hdmi21-frl-v1-18-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-21-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -85,8 +70,8 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_123856_916613_7C97C99A 
-X-CRM114-Status: GOOD (  13.90  )
+X-CRM114-CacheID: sfid-20261223_043859_716670_844AB1F5 
+X-CRM114-Status: GOOD (  13.43  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,104 +92,83 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Provide infrastructure to support TxFFE (Transmitter Feed-Forward
-Equalization) level control during HDMI 2.1 FRL link training.
+Extend the QP bridge configuration with a .hdmi_frl_set_ffe_level()
+callback that forwards to a new optional .set_ffe_level() PHY op,
+allowing platform drivers to adjust the source TxFFE level during FRL
+link training.
 
-Add the supported_ffe_level field to struct drm_connector_hdmi_funcs,
-indicating the maximum TxFFE level supported by the source for all FRL
-rates (0..3, per HDMI 2.1 spec), along with the optional
-frl_set_ffe_level() callback to be invoked by the FRL link training
-helper when the sink requests a TxFFE level increase.
-
-The callback is mandatory when supported_ffe_level is non-zero, which
-in turn is only allowed for HDMI 2.1+ capable connectors.
+Also add a max_ffe_level field so platform drivers can advertise the
+maximum supported TxFFE level, allowing the common FRL link training
+helper to incrementally increase the level on sink TxFFE update requests
+during LTS:3, instead of dropping straight back to legacy TMDS.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/drm_connector.c | 12 ++++++++++--
- include/drm/drm_connector.h     | 29 +++++++++++++++++++++++++++++
- 2 files changed, 39 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 14 ++++++++++++++
+ include/drm/bridge/dw_hdmi_qp.h              |  4 ++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index a853cbeeb015..887d68b6696e 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -614,18 +614,26 @@ int drmm_connector_hdmi_init(struct drm_device *dev,
- 	     !hdmi_funcs->frl_set_ltp ||
- 	     !hdmi_funcs->frl_tx_start ||
- 	     !hdmi_funcs->frl_tx_stop ||
--	     !hdmi_funcs->frl_fallback_tmds)) {
-+	     !hdmi_funcs->frl_fallback_tmds ||
-+	     (!hdmi_funcs->frl_set_ffe_level && hdmi_funcs->supported_ffe_level))) {
- 		drm_err(dev, "FRL callbacks missing for HDMI 2.1+\n");
- 		return -EINVAL;
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index a45f8f067ab6..77cfc30661fc 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -799,6 +799,17 @@ static int dw_hdmi_qp_bridge_frl_fallback_tmds(struct drm_bridge *bridge)
+ 	return 0;
+ }
+ 
++static int dw_hdmi_qp_bridge_frl_set_ffe_level(struct drm_bridge *bridge,
++					       u8 ffe_level)
++{
++	struct dw_hdmi_qp *hdmi = bridge->driver_private;
++
++	if (!hdmi->phy.ops->set_ffe_level)
++		return -EOPNOTSUPP;
++
++	return hdmi->phy.ops->set_ffe_level(hdmi, hdmi->phy.data, ffe_level);
++}
++
+ static int dw_hdmi_qp_bridge_scrambler_enable(struct drm_bridge *bridge)
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+@@ -1209,6 +1220,7 @@ static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
+ 	.hdmi_frl_tx_start = dw_hdmi_qp_bridge_frl_tx_start,
+ 	.hdmi_frl_tx_stop = dw_hdmi_qp_bridge_frl_tx_stop,
+ 	.hdmi_frl_fallback_tmds = dw_hdmi_qp_bridge_frl_fallback_tmds,
++	.hdmi_frl_set_ffe_level = dw_hdmi_qp_bridge_frl_set_ffe_level,
+ 	.hdmi_scrambler_enable = dw_hdmi_qp_bridge_scrambler_enable,
+ 	.hdmi_scrambler_disable = dw_hdmi_qp_bridge_scrambler_disable,
+ 	.hdmi_clear_avi_infoframe = dw_hdmi_qp_bridge_clear_avi_infoframe,
+@@ -1355,6 +1367,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+ 			hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_2_1;
+ 			hdmi->bridge.max_frl_rate_per_lane = plat_data->max_frl_rate_per_lane;
+ 			hdmi->bridge.max_frl_lanes = plat_data->max_frl_lanes;
++			if (plat_data->phy_ops->set_ffe_level)
++				hdmi->bridge.max_ffe_level = plat_data->max_ffe_level;
+ 		}
  	}
  
- 	if (hdmi_funcs->supported_hdmi_ver < HDMI_VERSION_2_1 &&
- 	    (hdmi_funcs->supported_frl_rate_per_lane ||
--	     hdmi_funcs->supported_frl_lanes)) {
-+	     hdmi_funcs->supported_frl_lanes ||
-+	     hdmi_funcs->supported_ffe_level)) {
- 		drm_err(dev, "FRL limits not allowed for HDMI < 2.1\n");
- 		return -EINVAL;
- 	}
+diff --git a/include/drm/bridge/dw_hdmi_qp.h b/include/drm/bridge/dw_hdmi_qp.h
+index a8173257f9c0..dc301e00a964 100644
+--- a/include/drm/bridge/dw_hdmi_qp.h
++++ b/include/drm/bridge/dw_hdmi_qp.h
+@@ -21,6 +21,8 @@ struct dw_hdmi_qp_phy_ops {
+ 	void (*enable_hpd)(struct dw_hdmi_qp *hdmi, void *data);
+ 	void (*disable_hpd)(struct dw_hdmi_qp *hdmi, void *data);
+ 	int (*set_frl_rate)(struct dw_hdmi_qp *hdmi, void *data, u8 rate_per_lane, u8 lanes);
++	/* Optional, required for TxFFE level control during FRL training */
++	int (*set_ffe_level)(struct dw_hdmi_qp *hdmi, void *data, u8 ffe_level);
+ };
  
-+	if (hdmi_funcs->supported_ffe_level > HDMI_2_1_FRL_FFE_LEVEL_MAX) {
-+		drm_err(dev, "FFE level exceeds %u spec limit\n",
-+			HDMI_2_1_FRL_FFE_LEVEL_MAX);
-+		return -EINVAL;
-+	}
-+
- 	if (!(connector_type == DRM_MODE_CONNECTOR_HDMIA ||
- 	      connector_type == DRM_MODE_CONNECTOR_HDMIB))
- 		return -EINVAL;
-diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index f19bae9701e3..1b0df6b3a8b0 100644
---- a/include/drm/drm_connector.h
-+++ b/include/drm/drm_connector.h
-@@ -1551,6 +1551,17 @@ struct drm_connector_hdmi_funcs {
- 	 */
- 	u8 supported_frl_lanes;
+ struct dw_hdmi_qp_plat_data {
+@@ -36,6 +38,8 @@ struct dw_hdmi_qp_plat_data {
+ 	/* FRL limits */
+ 	u8 max_frl_rate_per_lane;
+ 	u8 max_frl_lanes;
++	/* Max TxFFE level (0..3), requires phy_ops->set_ffe_level() */
++	u8 max_ffe_level;
+ };
  
-+	/**
-+	 * @supported_ffe_level: Maximum TxFFE (Transmitter Feed-Forward
-+	 * Equalization) level supported by the source, applied to all FRL
-+	 * rates.
-+	 *
-+	 * Valid range is 0..3, as defined by the HDMI 2.1 specification. A
-+	 * non-zero value requires @frl_set_ffe_level and is only allowed for
-+	 * HDMI 2.1+ sources.
-+	 */
-+	u8 supported_ffe_level;
-+
- 	/**
- 	 * @supported_formats:
- 	 *
-@@ -1734,6 +1745,24 @@ struct drm_connector_hdmi_funcs {
- 	 */
- 	int (*frl_fallback_tmds)(struct drm_connector *connector);
- 
-+	/**
-+	 * @frl_set_ffe_level:
-+	 *
-+	 * Callback invoked by the FRL link training helper to set the TxFFE
-+	 * (Transmitter Feed-Forward Equalization) level. The level is reset
-+	 * to 0 whenever training starts at a given FRL rate, then raised one
-+	 * step at a time, up to @supported_ffe_level, each time the sink
-+	 * requests a TxFFE level increase during LTS:3.
-+	 *
-+	 * This is mandatory if @supported_ffe_level is non-zero, and ignored
-+	 * otherwise. In the latter case, any TxFFE level update request from
-+	 * the sink makes the helper fall back to LTS:L (legacy TMDS).
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*frl_set_ffe_level)(struct drm_connector *connector, u8 ffe_level);
-+
- 	/**
- 	 * @avi:
- 	 *
+ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
 
 -- 
 2.56.0
