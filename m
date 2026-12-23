@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4EE606A337
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B79606A31A
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u6RDUjhh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=nfE3vG8C;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GecHe1Dr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z53CjvkN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZCp+3XW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,58 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b+/Brj5a9HIhtyZRQx7u7aWqoyEglps0DuX2p0YElNE=; b=u6RDUjhhHMrWS9H1wj57E+M9ZT
-	ufElSUhCVTd7N+wsDfXaEyEVsfTI0PjUccGcshKXIsaLuXKxdh18wLZaXkmmmUx9L4iIr6rKF9znq
-	t5goq1E1zS3fj37ljwlqaFs3dy4VERg1hJS2LFxTR4vO7diPj9/0hFDkZvnZPSMPeO+uH+9dcx1wl
-	MWdde01Tg/IObfXmGClKVhogX8lGV1KUfTqRzT0bg+W3b/RnfChGUPZJhhs2E83Q0zwLPQBmD44+V
-	/87kZvHktSN07KVl1E5eIb2lHpz7Zs3njdZ3grAe1QZ/ZeDTAw/6fCu8k614ptjySRECjc5kXrKBJ
-	DgE01tOA==;
+	bh=GSzQeSkK0aDDGNaFxlgLe7WGX6BIfABc6edYhaGvCsA=; b=z53CjvkNQVRpdkrLgjaZTykk7p
+	aevNHvjyyBUMWeoGlfGYzAJqdQnD4v6uOxawRv64JzmEUupkl7rWQCguh1CErInX122Q2lpIMxvPB
+	GxmnsNtK+mynk/eo2G1sr/TLxiWm//rqUp+Q/QvrtLAsiyXtFnisTHWSFyQoSGHybQ7JJj7GprsEF
+	KiArEjRz9KqNq1kpFcmnLLZmjOz6tAdwz4NbGlx8qXa1l/l3aWBRy3aCx+Fu+5/lza2XGp++YmRNj
+	hvY4Wu5MsbT5i+M0kzrxAFYjz7RHmI8Nk96nDesoiPmaDvBkRxdfNEahlXpC9vYOrosNuMPziNL+v
+	XccnTo+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLdB-0000000DJ97-1XsB;
-	Wed, 23 Dec 2026 12:39:45 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcN-0000000DIOb-3lwx;
-	Wed, 23 Dec 2026 12:38:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=FJjcg46UpmGyOPq85eskkL+jFLsaMiHwc/7yeohfAhY=; b=nfE3vG8CtPGIoTQjjBeDM/ODif
-	xCsSFM5b85fZcOOXxOhl3FvqwP+MfzaNVp6HGSBrpI9SZfEuLp4ZfvnULOQ8A3MGwBUs+trmB/MGZ
-	ujzMxerkKZnfwPKKA30X6r7m38dr6mNrzjgNjflkmsS5PUV0ta6RCLRg60mhw8MCkyg5RQN9comN7
-	zTPb0YxlAtHFhY3m8dsu4pQqCzI1DQ+BiRuBXflKubAJpfbMkIx4uxxWjvx/AyrAL3sJR+0142+NN
-	YaObrsCuaHGFqDd9UdaK+QT1Gjzr8ZHq9LRfaxoMROrB38uyYo6p5CM6PuKtnCT8lDhxYN0+ZP+U2
-	HvLI0gWQ==;
+	id 1xgLdC-0000000DJBF-1hoL;
+	Wed, 23 Dec 2026 12:39:46 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcI-00000008FqD-3q68;
-	Wed, 23 Dec 2026 12:38:54 +0000
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgLcM-0000000DIMV-2oOT;
+	Wed, 23 Dec 2026 12:38:57 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029529;
-	bh=AeCmfC7cGW4tHsL428CgiCfFXSorckwXnYLlljMgeQU=;
+	s=mail; t=1798029532;
+	bh=uvyCSE8bt1c2dJRM1B5JP+n20edqtV5Wy1qg6cxHbxU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=GecHe1Drj92W1woKlLpe6sXooTrcrnUWk6/sfXiJK2Lk8tte685p9W+7lH78+vMg4
-	 v97p4vSYsstQ3i8fNiERgspcpuI+6rGqeF1yr0g7SxNDrNfK8KprJmROxVVdTB2OTn
-	 HxD7CBB8xnaX4lDEvrwWHZjkR7aBE0VY/rvDMssKdhB4Crti5A+gnELGiQrzTRQTsH
-	 DhLANcw2MMesNHU0QOXxtc9CYAeejYlx++mn2FcrPnTWM9JqFTTW5EjoCacoYQiLHA
-	 3ul5I3o4HRvZNfQwFCRz7W6UNK04Ok9cQskLgHPQ58GdM6KQFIE/V20KMUYAudwXPa
-	 qkyb/cm+JiqjA==
+	b=VZCp+3XWAglY/21C2KFkAea7af0j7HgcNbZOdaoGIPs9jEFTjDwF6r6Zna+8yXReb
+	 aDHj3UsviTRNIZqdMKZHOvp3j1To+SGkOG88GWQXEZjH6jTyf1xZomBo4ExtMpcPSt
+	 BFPXzMnkzaqDx/pFh32OqozbaaMNn9TKekX37wa52ZeRoNotLgkzDuu2b8GsL5okKW
+	 SiycUB8msvC5e4Wy6dz/b7oq12Dg14ooyaKZ8kexLFUMKEJA625Qw5SmkAIw3s+8sZ
+	 phIUgNTmoBn6zc+XwPxZEI64ycJzEasL2wg92j19UM7Vqbq20GOrw0BfNYbdxkghpN
+	 OPxnhtMCCxRhw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7E09F17E3C8C;
-	Wed, 23 Dec 2026 13:38:49 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 79A8517E3CB4;
+	Wed, 23 Dec 2026 13:38:52 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:38 +0200
-Subject: [PATCH 10/27] drm/bridge: Add bridge ops for source-side HDMI 2.1
- FRL
+Date: Wed, 23 Dec 2026 14:38:42 +0200
+Subject: [PATCH 14/27] drm/rockchip: vop2: Scale ACLK rate up for RK3588
+ FRL display modes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261223-hdmi21-frl-v1-10-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-14-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -85,8 +70,8 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_123850_995059_C9E5D216 
-X-CRM114-Status: GOOD (  14.04  )
+X-CRM114-CacheID: sfid-20261223_043854_891037_F62828D2 
+X-CRM114-Status: GOOD (  16.33  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,151 +92,150 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow HDMI bridges advertising HDMI 2.1 to support Fixed Rate Link (FRL)
-by introducing the max_frl_{rate_per_lane,lanes} capability fields and
-the following callbacks, covering the source-side programming only, as
-the sink-side SCDC handshake is handled by the HDMI connector helpers:
+At the default 500 MHz ACLK_VOP rate, the VOP2 AXI bus on RK3588 cannot
+sustain the memory bandwidth required by high-resolution FRL modes (e.g.
+4K@120Hz), leading to rendering artifacts and POST_BUF_EMPTY interrupt
+errors.
 
-- hdmi_frl_configure() to switch the PHY to a given FRL rate and lane
-  count, when starting the link training and on each rate fallback
-- hdmi_frl_set_ltp() to apply the per-lane Link Training Patterns
-  requested by the sink
-- hdmi_frl_tx_{start,stop}() to resume and quiesce the video
-  transmission around the link training
-- hdmi_frl_fallback_tmds() to switch the link to TMDS mode when FRL is
-  not required or the link training failed
+Increase the ACLK_VOP rate to 750 MHz when any video port enters HDMI
+2.1 FRL mode, and restore the default rate when the last FRL video port
+is disabled.
+
+In order for the FRL link state to be propagated from the HDMI encoder
+into rockchip_crtc_state, introduce a new frl_enabled flag, to be set by
+the encoder in a subsequent patch, and use a reference counter
+(frl_vp_count) in struct vop2 to track how many video ports are driving
+FRL outputs, so the rate boost is applied for the first FRL VP and
+removed only after the last one goes idle.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- include/drm/drm_bridge.h | 108 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h  |  1 +
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 47 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  3 ++
+ 3 files changed, 51 insertions(+)
 
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index a22a0bdf3251..4cd4d61843a7 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -596,6 +596,98 @@ struct drm_bridge_funcs {
- 	 */
- 	int (*hdmi_scrambler_disable)(struct drm_bridge *bridge);
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+index 4705dc6b8bd7..49fb5064cd5c 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+@@ -57,6 +57,7 @@ struct rockchip_crtc_state {
+ 	u32 bus_format;
+ 	u32 bus_flags;
+ 	int color_space;
++	bool frl_enabled;
+ };
+ #define to_rockchip_crtc_state(s) \
+ 		container_of(s, struct rockchip_crtc_state, base)
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..d9dd3a1885ed 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -104,6 +104,8 @@ enum vop2_afbc_format {
+ 	VOP2_AFBC_FMT_INVALID = -1,
+ };
  
-+	/**
-+	 * @hdmi_frl_configure:
-+	 *
-+	 * Configure the bridge / source PHY for the given HDMI 2.1 Fixed
-+	 * Rate Link (FRL) operating point, i.e. the per-lane rate in Gbps
-+	 * and the number of lanes (3 or 4).
-+	 *
-+	 * Called by the FRL helpers when starting the link training and on
-+	 * every rate fallback requested by the sink.
-+	 *
-+	 * Note that all the FRL callbacks are invoked from the FRL link
-+	 * training work item, asynchronously to the atomic enable/disable
-+	 * paths, hence implementations must serialize against those.
-+	 *
-+	 * Mandatory for bridges that set the DRM_BRIDGE_OP_HDMI flag in their
-+	 * &drm_bridge->ops and advertise HDMI_VERSION_2_1 or later via
-+	 * &drm_bridge->supported_hdmi_ver; unused otherwise.
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*hdmi_frl_configure)(struct drm_bridge *bridge,
-+				  u8 rate_per_lane, u8 lanes);
++#define VOP2_ACLK_RATE_FRL		750000000UL
 +
-+	/**
-+	 * @hdmi_frl_set_ltp:
-+	 *
-+	 * Apply the per-lane Link Training Pattern (LTP) requested by the sink.
-+	 *
-+	 * The four arguments are the raw request values read from SCDC, with
-+	 * @ln3 only being meaningful in 4-lane mode. The bridge is expected to
-+	 * translate them into the IP-specific lane training register format
-+	 * and write them to hardware.
-+	 *
-+	 * Mandatory under the same conditions as @hdmi_frl_configure.
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*hdmi_frl_set_ltp)(struct drm_bridge *bridge,
-+				u8 ln0, u8 ln1, u8 ln2, u8 ln3);
-+
-+	/**
-+	 * @hdmi_frl_tx_start:
-+	 *
-+	 * Resume the video pipeline once the sink signals FRL_START, i.e.
-+	 * when FRL link training completes in LTS:P.
-+	 *
-+	 * Implementations are expected to unmute AV and start the control
-+	 * packets transmission.
-+	 *
-+	 * Mandatory under the same conditions as @hdmi_frl_configure.
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*hdmi_frl_tx_start)(struct drm_bridge *bridge);
-+
-+	/**
-+	 * @hdmi_frl_tx_stop:
-+	 *
-+	 * Quiesce the bridge video pipeline during FRL link training.
-+	 *
-+	 * Implementations are expected to mute AV and stop the control
-+	 * packets transmission.
-+	 *
-+	 * Mandatory under the same conditions as @hdmi_frl_configure.
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*hdmi_frl_tx_stop)(struct drm_bridge *bridge);
-+
-+	/**
-+	 * @hdmi_frl_fallback_tmds:
-+	 *
-+	 * Fall back the link operation mode to TMDS when FRL is not supported
-+	 * by the sink, not required for the current mode, or when FRL link
-+	 * training has failed.
-+	 *
-+	 * Implementations are expected to program the PHY for the TMDS
-+	 * character rate of the current mode and leave the link ready to
-+	 * transmit video. This callback may be invoked when TMDS operation
-+	 * is already active and must be idempotent.
-+	 *
-+	 * Mandatory under the same conditions as @hdmi_frl_configure.
-+	 *
-+	 * Returns:
-+	 * 0 on success, a negative error code otherwise.
-+	 */
-+	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
-+
- 	/**
- 	 * @hdmi_clear_avi_infoframe:
- 	 *
-@@ -1139,6 +1231,22 @@ struct drm_bridge {
- 	 */
- 	unsigned long long max_tmds_char_rate;
+ /*
+  * bus-format types.
+  */
+@@ -1045,6 +1047,43 @@ static bool vop2_gamma_lut_in_use(struct vop2 *vop2, struct vop2_video_port *vp)
+ 	return gamma_en_vp_id != nr_vps && gamma_en_vp_id != vp->id;
+ }
  
-+	/**
-+	 * @max_frl_rate_per_lane: Maximum FRL rate per lane, in Gbps, the
-+	 * HDMI bridge supports. A value of 0 means the core should use the
-+	 * default limit implied by @supported_hdmi_ver. This is only relevant
-+	 * if @DRM_BRIDGE_OP_HDMI is set.
-+	 */
-+	u8 max_frl_rate_per_lane;
++/*
++ * On RK3588, the default ACLK rate cannot sustain the memory bandwidth
++ * required by the high-resolution FRL modes, hence scale it up while any
++ * video port drives an FRL output.  Must be called with vop2_lock held.
++ */
++static void vop2_frl_aclk_get(struct vop2 *vop2,
++			      const struct rockchip_crtc_state *vcstate)
++{
++	int ret;
 +
-+	/**
-+	 * @max_frl_lanes: Maximum FRL lane count the HDMI bridge supports.
-+	 * A value of 0 means the core should use the default limit implied
-+	 * by @supported_hdmi_ver. This is only relevant if @DRM_BRIDGE_OP_HDMI
-+	 * is set.
-+	 */
-+	u8 max_frl_lanes;
++	if (vop2->version != VOP_VERSION_RK3588 || !vcstate->frl_enabled)
++		return;
 +
- 	/**
- 	 * @max_bpc: Maximum bits per char the HDMI bridge supports. Allowed
- 	 * values are 8, 10 and 12. This is only relevant if
++	if (vop2->frl_vp_count++)
++		return;
++
++	ret = clk_set_rate(vop2->aclk, VOP2_ACLK_RATE_FRL);
++	if (ret)
++		drm_warn(vop2->drm, "failed to set aclk rate for FRL: %d\n", ret);
++}
++
++static void vop2_frl_aclk_put(struct vop2 *vop2,
++			      const struct rockchip_crtc_state *vcstate)
++{
++	int ret;
++
++	if (vop2->version != VOP_VERSION_RK3588 || !vcstate->frl_enabled)
++		return;
++
++	if (--vop2->frl_vp_count)
++		return;
++
++	ret = clk_set_rate(vop2->aclk, vop2->aclk_rate);
++	if (ret)
++		drm_warn(vop2->drm, "failed to restore aclk rate: %d\n", ret);
++}
++
+ static void vop2_crtc_atomic_disable(struct drm_crtc *crtc,
+ 				     struct drm_atomic_commit *state)
+ {
+@@ -1088,6 +1127,8 @@ static void vop2_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	clk_disable_unprepare(vp->dclk);
+ 
++	vop2_frl_aclk_put(vop2, to_rockchip_crtc_state(old_crtc_state));
++
+ 	vp->enabled = false;
+ 
+ 	vop2->enable_count--;
+@@ -1867,6 +1908,8 @@ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
+ 
+ 	vop2->enable_count++;
+ 
++	vop2_frl_aclk_get(vop2, vcstate);
++
+ 	vcstate->yuv_overlay = is_yuv_output(vcstate->bus_format);
+ 
+ 	vop2_crtc_enable_irq(vp, VP_INT_POST_BUF_EMPTY);
+@@ -2018,6 +2061,8 @@ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	return;
+ 
+ err_put_enable_count:
++	vop2_frl_aclk_put(vop2, vcstate);
++
+ 	if (!--vop2->enable_count)
+ 		vop2_disable(vop2);
+ 
+@@ -2965,6 +3010,8 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
+ 		return dev_err_probe(drm->dev, PTR_ERR(vop2->aclk),
+ 				     "failed to get aclk source\n");
+ 
++	vop2->aclk_rate = clk_get_rate(vop2->aclk);
++
+ 	vop2->pclk = devm_clk_get_optional(vop2->dev, "pclk_vop");
+ 	if (IS_ERR(vop2->pclk))
+ 		return dev_err_probe(drm->dev, PTR_ERR(vop2->pclk),
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+index 1c2d7d97a6c2..d10eb5104676 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+@@ -333,8 +333,11 @@ struct vop2 {
+ 	 * we need a ref counter here.
+ 	 */
+ 	unsigned int enable_count;
++	unsigned int frl_vp_count;
+ 	struct clk *hclk;
+ 	struct clk *aclk;
++	/* Default ACLK rate, restored when no video port drives FRL */
++	unsigned long aclk_rate;
+ 	struct clk *pclk;
+ 	struct clk *pll_hdmiphy0;
+ 	struct clk *pll_hdmiphy1;
 
 -- 
 2.56.0
