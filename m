@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85740606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4EE606A337
 	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yuOMPaKI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HDE3vYP4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u6RDUjhh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=nfE3vG8C;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GecHe1Dr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,44 +15,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s+fWqe3HF/fvL4Owp9WRHwdGuBNH08RpCpDluLZRCYA=; b=yuOMPaKIcXag9aV/bG4N5lF8hy
-	Pelm/EhFnXB8XZEBZDSJEpW6Si9nr0NdniYoc5WGeHybSD8rDDVgue5NjLsXSmaMvh648/uRN7rlM
-	MpEKTjBwOmy8HSDSoOk4cUoormLRhKg1pmrrFmqU9wir2U+tyBre4J87Hj4iOqSgqZZRpC2vUuF6g
-	6Zv95ZNlE1pXNdrkbAbpVBC3O/wi4wrxZombVOkVw3dsvifFSdt+saX45SlraF5I1hu8A2t5iWB3D
-	8mMpz/BMqoXRY2j3M+zuN1iBPBnDM8Oj4r9d9jEI8ipw8TzOfm8Z0hkCVkjwH7q3K9BvjWDCZk03H
-	tU0XZbyQ==;
+	bh=b+/Brj5a9HIhtyZRQx7u7aWqoyEglps0DuX2p0YElNE=; b=u6RDUjhhHMrWS9H1wj57E+M9ZT
+	ufElSUhCVTd7N+wsDfXaEyEVsfTI0PjUccGcshKXIsaLuXKxdh18wLZaXkmmmUx9L4iIr6rKF9znq
+	t5goq1E1zS3fj37ljwlqaFs3dy4VERg1hJS2LFxTR4vO7diPj9/0hFDkZvnZPSMPeO+uH+9dcx1wl
+	MWdde01Tg/IObfXmGClKVhogX8lGV1KUfTqRzT0bg+W3b/RnfChGUPZJhhs2E83Q0zwLPQBmD44+V
+	/87kZvHktSN07KVl1E5eIb2lHpz7Zs3njdZ3grAe1QZ/ZeDTAw/6fCu8k614ptjySRECjc5kXrKBJ
+	DgE01tOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLdB-0000000DJ9l-2MAz;
+	id 1xgLdB-0000000DJ97-1XsB;
 	Wed, 23 Dec 2026 12:39:45 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcM-0000000DIMW-2Avq;
+	id 1xgLcN-0000000DIOb-3lwx;
 	Wed, 23 Dec 2026 12:38:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
+	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=FJjcg46UpmGyOPq85eskkL+jFLsaMiHwc/7yeohfAhY=; b=nfE3vG8CtPGIoTQjjBeDM/ODif
+	xCsSFM5b85fZcOOXxOhl3FvqwP+MfzaNVp6HGSBrpI9SZfEuLp4ZfvnULOQ8A3MGwBUs+trmB/MGZ
+	ujzMxerkKZnfwPKKA30X6r7m38dr6mNrzjgNjflkmsS5PUV0ta6RCLRg60mhw8MCkyg5RQN9comN7
+	zTPb0YxlAtHFhY3m8dsu4pQqCzI1DQ+BiRuBXflKubAJpfbMkIx4uxxWjvx/AyrAL3sJR+0142+NN
+	YaObrsCuaHGFqDd9UdaK+QT1Gjzr8ZHq9LRfaxoMROrB38uyYo6p5CM6PuKtnCT8lDhxYN0+ZP+U2
+	HvLI0gWQ==;
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgLcI-00000008FqD-3q68;
+	Wed, 23 Dec 2026 12:38:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029531;
-	bh=ic0ZlqBFgYHVWAywpsMfxs6bN5YQaEwte8E0G6JQ4+8=;
+	s=mail; t=1798029529;
+	bh=AeCmfC7cGW4tHsL428CgiCfFXSorckwXnYLlljMgeQU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=HDE3vYP498eNGOrjj9vey56rXO5w8dP4sJ7NlS9Ndn9Cnzdj4zdDQN/tmAQBlDhmZ
-	 lkipKnGCxfwWEY9Y0LOICMEibmmaabLv7OS3zNgQHXVGszb0RIZxi0OpnYXpGqvf2N
-	 n2bbvFzC6+nhPopsvW9eH16TSQeeY3pbrN6NLJJFnHrkaEAiVXUyBBF5uBqYPg0cre
-	 Ipo66dV7XGxBMythIqqALe3gIaYWZUB7wIIWFKv2u7rKKPRVodwnfAAmH1RqocP/ob
-	 Yjx8hcAYcVTrvdGzl/g9/iLkxpZ+6bVNK6IjwE2lcuqgokTQtzbI7OMUgNHV62RcDQ
-	 MOghP64las0kA==
+	b=GecHe1Drj92W1woKlLpe6sXooTrcrnUWk6/sfXiJK2Lk8tte685p9W+7lH78+vMg4
+	 v97p4vSYsstQ3i8fNiERgspcpuI+6rGqeF1yr0g7SxNDrNfK8KprJmROxVVdTB2OTn
+	 HxD7CBB8xnaX4lDEvrwWHZjkR7aBE0VY/rvDMssKdhB4Crti5A+gnELGiQrzTRQTsH
+	 DhLANcw2MMesNHU0QOXxtc9CYAeejYlx++mn2FcrPnTWM9JqFTTW5EjoCacoYQiLHA
+	 3ul5I3o4HRvZNfQwFCRz7W6UNK04Ok9cQskLgHPQ58GdM6KQFIE/V20KMUYAudwXPa
+	 qkyb/cm+JiqjA==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 008D117E3C93;
-	Wed, 23 Dec 2026 13:38:51 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7E09F17E3C8C;
+	Wed, 23 Dec 2026 13:38:49 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:40 +0200
-Subject: [PATCH 12/27] drm/display: bridge-connector: Wire up FRL rate
- validation
+Date: Wed, 23 Dec 2026 14:38:38 +0200
+Subject: [PATCH 10/27] drm/bridge: Add bridge ops for source-side HDMI 2.1
+ FRL
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261223-hdmi21-frl-v1-12-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-10-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -70,8 +85,8 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_043854_721144_CF9DCA7D 
-X-CRM114-Status: GOOD (  14.83  )
+X-CRM114-CacheID: sfid-20261223_123850_995059_C9E5D216 
+X-CRM114-Status: GOOD (  14.04  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,96 +107,151 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Similarly to .hdmi_tmds_char_rate_valid(), add an optional
-.hdmi_frl_rate_valid() hook to struct drm_bridge_funcs, and implement
-the .frl_rate_valid() connector callback in the bridge connector by
-forwarding the call to the HDMI bridge.
+Allow HDMI bridges advertising HDMI 2.1 to support Fixed Rate Link (FRL)
+by introducing the max_frl_{rate_per_lane,lanes} capability fields and
+the following callbacks, covering the source-side programming only, as
+the sink-side SCDC handshake is handled by the HDMI connector helpers:
+
+- hdmi_frl_configure() to switch the PHY to a given FRL rate and lane
+  count, when starting the link training and on each rate fallback
+- hdmi_frl_set_ltp() to apply the per-lane Link Training Patterns
+  requested by the sink
+- hdmi_frl_tx_{start,stop}() to resume and quiesce the video
+  transmission around the link training
+- hdmi_frl_fallback_tmds() to switch the link to TMDS mode when FRL is
+  not required or the link training failed
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 23 ++++++++++++++++++++++
- include/drm/drm_bridge.h                       | 27 ++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
+ include/drm/drm_bridge.h | 108 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 1caa6d16845c..1421a254a136 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -450,6 +450,28 @@ drm_bridge_connector_tmds_char_rate_valid(const struct drm_connector *connector,
- 		return MODE_OK;
- }
- 
-+static enum drm_mode_status
-+drm_bridge_connector_frl_rate_valid(const struct drm_connector *connector,
-+				    const struct drm_display_mode *mode,
-+				    unsigned int min_frl_gbps,
-+				    unsigned int max_frl_gbps,
-+				    unsigned int *pref_frl_gbps)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return MODE_ERROR;
-+
-+	if (bridge->funcs->hdmi_frl_rate_valid)
-+		return bridge->funcs->hdmi_frl_rate_valid(bridge, mode, min_frl_gbps,
-+							  max_frl_gbps, pref_frl_gbps);
-+	else
-+		return MODE_OK;
-+}
-+
- static int drm_bridge_connector_clear_avi_infoframe(struct drm_connector *connector)
- {
- 	struct drm_bridge_connector *bridge_connector =
-@@ -696,6 +718,7 @@ static const struct drm_connector_hdmi_funcs drm_bridge_connector_hdmi_funcs = {
- 	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
- 	.max_bpc = 8,
- 	.tmds_char_rate_valid = drm_bridge_connector_tmds_char_rate_valid,
-+	.frl_rate_valid = drm_bridge_connector_frl_rate_valid,
- 	.read_edid = drm_bridge_connector_read_edid,
- 	.avi = {
- 		.clear_infoframe = drm_bridge_connector_clear_avi_infoframe,
 diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index 4cd4d61843a7..915f2cc1f566 100644
+index a22a0bdf3251..4cd4d61843a7 100644
 --- a/include/drm/drm_bridge.h
 +++ b/include/drm/drm_bridge.h
-@@ -688,6 +688,33 @@ struct drm_bridge_funcs {
+@@ -596,6 +596,98 @@ struct drm_bridge_funcs {
  	 */
- 	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
+ 	int (*hdmi_scrambler_disable)(struct drm_bridge *bridge);
  
 +	/**
-+	 * @hdmi_frl_rate_valid:
++	 * @hdmi_frl_configure:
 +	 *
-+	 * Check whether a particular mode is supported by the driver within
-+	 * the inclusive [@min_frl_gbps, @max_frl_gbps] FRL rate range.
++	 * Configure the bridge / source PHY for the given HDMI 2.1 Fixed
++	 * Rate Link (FRL) operating point, i.e. the per-lane rate in Gbps
++	 * and the number of lanes (3 or 4).
 +	 *
-+	 * The driver may optionally write a preferred rate into @pref_frl_gbps,
-+	 * see &drm_connector_hdmi_funcs.frl_rate_valid for how it gets handled
-+	 * by the core.
++	 * Called by the FRL helpers when starting the link training and on
++	 * every rate fallback requested by the sink.
 +	 *
-+	 * This callback is optional and should only be implemented by the
-+	 * bridges that take part in the HDMI connector implementation.
-+	 * Bridges that implement it shall set the DRM_BRIDGE_OP_HDMI flag in
-+	 * their &drm_bridge->ops.
++	 * Note that all the FRL callbacks are invoked from the FRL link
++	 * training work item, asynchronously to the atomic enable/disable
++	 * paths, hence implementations must serialize against those.
++	 *
++	 * Mandatory for bridges that set the DRM_BRIDGE_OP_HDMI flag in their
++	 * &drm_bridge->ops and advertise HDMI_VERSION_2_1 or later via
++	 * &drm_bridge->supported_hdmi_ver; unused otherwise.
 +	 *
 +	 * Returns:
-+	 *
-+	 * Either &drm_mode_status.MODE_OK or one of the failure reasons
-+	 * in &enum drm_mode_status.
++	 * 0 on success, a negative error code otherwise.
 +	 */
-+	enum drm_mode_status
-+	(*hdmi_frl_rate_valid)(const struct drm_bridge *bridge,
-+			       const struct drm_display_mode *mode,
-+			       unsigned int min_frl_gbps,
-+			       unsigned int max_frl_gbps,
-+			       unsigned int *pref_frl_gbps);
++	int (*hdmi_frl_configure)(struct drm_bridge *bridge,
++				  u8 rate_per_lane, u8 lanes);
++
++	/**
++	 * @hdmi_frl_set_ltp:
++	 *
++	 * Apply the per-lane Link Training Pattern (LTP) requested by the sink.
++	 *
++	 * The four arguments are the raw request values read from SCDC, with
++	 * @ln3 only being meaningful in 4-lane mode. The bridge is expected to
++	 * translate them into the IP-specific lane training register format
++	 * and write them to hardware.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_set_ltp)(struct drm_bridge *bridge,
++				u8 ln0, u8 ln1, u8 ln2, u8 ln3);
++
++	/**
++	 * @hdmi_frl_tx_start:
++	 *
++	 * Resume the video pipeline once the sink signals FRL_START, i.e.
++	 * when FRL link training completes in LTS:P.
++	 *
++	 * Implementations are expected to unmute AV and start the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_start)(struct drm_bridge *bridge);
++
++	/**
++	 * @hdmi_frl_tx_stop:
++	 *
++	 * Quiesce the bridge video pipeline during FRL link training.
++	 *
++	 * Implementations are expected to mute AV and stop the control
++	 * packets transmission.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_tx_stop)(struct drm_bridge *bridge);
++
++	/**
++	 * @hdmi_frl_fallback_tmds:
++	 *
++	 * Fall back the link operation mode to TMDS when FRL is not supported
++	 * by the sink, not required for the current mode, or when FRL link
++	 * training has failed.
++	 *
++	 * Implementations are expected to program the PHY for the TMDS
++	 * character rate of the current mode and leave the link ready to
++	 * transmit video. This callback may be invoked when TMDS operation
++	 * is already active and must be idempotent.
++	 *
++	 * Mandatory under the same conditions as @hdmi_frl_configure.
++	 *
++	 * Returns:
++	 * 0 on success, a negative error code otherwise.
++	 */
++	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
 +
  	/**
  	 * @hdmi_clear_avi_infoframe:
  	 *
+@@ -1139,6 +1231,22 @@ struct drm_bridge {
+ 	 */
+ 	unsigned long long max_tmds_char_rate;
+ 
++	/**
++	 * @max_frl_rate_per_lane: Maximum FRL rate per lane, in Gbps, the
++	 * HDMI bridge supports. A value of 0 means the core should use the
++	 * default limit implied by @supported_hdmi_ver. This is only relevant
++	 * if @DRM_BRIDGE_OP_HDMI is set.
++	 */
++	u8 max_frl_rate_per_lane;
++
++	/**
++	 * @max_frl_lanes: Maximum FRL lane count the HDMI bridge supports.
++	 * A value of 0 means the core should use the default limit implied
++	 * by @supported_hdmi_ver. This is only relevant if @DRM_BRIDGE_OP_HDMI
++	 * is set.
++	 */
++	u8 max_frl_lanes;
++
+ 	/**
+ 	 * @max_bpc: Maximum bits per char the HDMI bridge supports. Allowed
+ 	 * values are 8, 10 and 12. This is only relevant if
 
 -- 
 2.56.0
