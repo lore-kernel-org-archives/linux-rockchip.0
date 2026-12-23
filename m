@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B76606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:27:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B996060A3801
+	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 12:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cva7v4uR;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ii+9VO2L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i2mJvlD/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b2Hjup2e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=on/t6XNONSeelU2vpmYrJ4L+7qF90ECHN2jLHcLPuxc=; b=cva7v4uRqJ7539rm0dfAEbicnA
-	I5DPnj986uae085bmDhHxmXLDqG9sijGhKZWaCxOV+2cJRHvR6O6udXEQfvkJ61VFZ/ppTH/dEvC6
-	QoPt9SUhE7yTtVZHQCnhOPN0iuI6y5SnxGSkIztsjTJ28fbuuhNCK1QRHhGAvoxbbQ1b/9lf3ip+P
-	kNrpA+GKZqRkF9DQ1hwSphRkhYC+2MLbzrLrCeZhr3vCzC2i2AllKV4FXsR4eHIBPmpjXEDilmIp4
-	PUbgFvJZPgdnDgrotXIdQTaD0UyIksr6ZanIo8k8Mr9JqqvwC4tT3Xk8JiL/xPnF4OjLcPVqgaoum
-	fJjU4lQw==;
+	bh=NuQVt1vjaSdldRgSCB8klPJyjI/j6JqfI5BGXtbFOYg=; b=i2mJvlD/qV55YnfwnPTDYutLAQ
+	qvVgnrd9w2RvlI7zrG9DZ8OEE0y0t46GNe0/oNVKfwbJ3UjHPiVuHQAcuG9UH904lvRN0IqCXAGw1
+	jVftGyFz2Cu8HAKCdrLL2ZTXwgWXFxcum5mn6cCcZ22je6WIZ4lZvNR/XuxpvjoB8HBx1Q4rKIT7W
+	6EchrhsiQW8G8U7LZe+oHp84l7AflcGb+Hn2GFhVQT9mwZeItO6Fg/Y0CVpO2XC0qPybff7fZiSJz
+	ImKkp/HLPg5Oi63tmw8IsAe4JFjwzBeqGH54yCJ01lDduPJpd78Fr9OmxETV/0nBSGn6bs1alCDus
+	OPaJKsqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLRe-0000000DEe2-01pg;
-	Wed, 23 Dec 2026 12:27:50 +0000
-Received: from mail-m121162.qiye.163.com ([115.236.121.162])
+	id 1xgLcH-0000000DIJ8-49sc;
+	Wed, 23 Dec 2026 12:38:49 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLRD-0000000DDiu-0cTN;
-	Wed, 23 Dec 2026 12:27:31 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71fe5c2d7;
-	Wed, 23 Dec 2026 20:22:16 +0800 (GMT+08:00)
-Message-ID: <66dda457-7d94-4c19-993f-5f479f5065dd@rock-chips.com>
-Date: Wed, 23 Dec 2026 20:22:15 +0800
+	id 1xgLcE-0000000DIHS-4A4S;
+	Wed, 23 Dec 2026 12:38:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798029524;
+	bh=UPv9E6g1VZAcI4h+/c9N6Lh+9zbSJxyd/XsSTeRkwCg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=b2Hjup2eu9Y/8hvZRzE0bZExrOFKXReS0SJ5RJ4KH5Y/wFDmQGonFDslMRuNMWn4A
+	 En3NisTv0R2iUiihx3DeoEsCTok7ZMJvnuuVWidjDSaYirC0PpzLzvD627fanhOD2d
+	 7q6juUgaKOMyy925t24+SUj1gM0kmOu4F2SLSQI7EjQoVRSv4S6NhUaNTVimJ9+7LQ
+	 tS8XnT2ouk1iakP1vTHIgs/P3SVR5SyCDX02Sq+otxQA06aZHQ2Y22uq39wanNC2LO
+	 188qKZYWuTWgD9QkNlBMgXJ7PYLRTCyCIMvRA3MmJp4/YPGK0T0HqRCtJ8csz5lp1l
+	 mIGXICykvQJ2w==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4EA6A17E0F9F;
+	Wed, 23 Dec 2026 13:38:44 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Wed, 23 Dec 2026 14:38:31 +0200
+Subject: [PATCH 03/27] drm/display: scdc: Convert bit-field macros to use
+ BIT() and GENMASK()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] drm/bridge: analogix_dp: Propagate errors from
- runtime resume
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Alexandre Marquet <tb@a-marquet.fr>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- lvc-project@linuxtesting.org
-References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
- <20261207154227.574409-5-n.zhandarovich@fintech.ru>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261207154227.574409-5-n.zhandarovich@fintech.ru>
-X-HM-Tid: 0aa2a2da28fa03a8kunm19169f6935698a
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCShoYVk4fHR1JSklJTB5JSFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=ii+9VO2LJZmlibaCNMK157uV1SdUa+IwPGLT7c3/EBbktURFPbxqvPqj2Hru+P73mZWdUgaDBqQO8l9V50IqsANvqSWOEqbG6TbC0xGvdZmagQ8ezA4TA8z+rzI4Kb+Mqzfb0cQRMAr04wPETXH5cHYzLI5DsX6cbtf+REMpWqg=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=4t3rf+MDerOE4C6m3DBL8yutrzJQ1xoGN5Ly7HAyEq8=;
-	h=date:mime-version:subject:message-id:from;
+Message-Id: <20261223-hdmi21-frl-v1-3-ec4c74878c2e@collabora.com>
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+To: Helge Deller <deller@gmx.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_042723_734327_90E19353 
-X-CRM114-Status: GOOD (  19.35  )
+X-CRM114-CacheID: sfid-20261223_043847_234352_44368A74 
+X-CRM114-Status: UNSURE (   8.62  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,95 +83,184 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/2026 11:42 PM, Nikita Zhandarovich wrote:
-> Stop controller initialization when platform or PHY power-on fails and
-> return the original error to the resume caller. Unwind the platform
-> power callback only after it has completed successfully, then release
-> the controller clock. Do not call phy_power_off() after a failed
-> phy_power_on(), since no successful PHY power reference was acquired.
-> 
-> Also stop and unwind platform power if setting the PHY mode fails.
-> 
-> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
-> Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
-> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-> ---
-> v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
-> 
-> v2 -> v3: no code changes.
-> 
-> Depends on patches 1, 2, 3 of this series, also on Alexandre Marquet's
-> Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
-> Without [1] or [2], propagating errors from old Exynos power_on() step
-> may break AUX access. Neither [1] or [2] is a part of this series on
-> purpose - therefore, these 4 patches must only be applied after
-> improvement [1] or [2] is committed.
-> 
-> This is an updated version of the patch suggested by "Pengpeng Hou"
-> <pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
-> up by Sashiko, specifically, an issue of possible unbalanced clock
-> disables. Development used Marquet's v1 conversion; its code is
-> unchanged in v2 [1].
-> 
-> [1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
-> [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
-> [3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
-> 
->   .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
->   1 file changed, 19 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> index 9d77c1d54a6d..3326b51aaeb5 100644
-> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
->   		return ret;
->   	}
->   
-> -	if (dp->plat_data->power_on)
-> -		dp->plat_data->power_on(dp->plat_data);
-> +	if (dp->plat_data->power_on) {
-> +		ret = dp->plat_data->power_on(dp->plat_data);
-> +		if (ret)
-> +			goto err_disable_clk;
-> +	}
->   
-> -	phy_set_mode(dp->phy, PHY_MODE_DP);
-> -	phy_power_on(dp->phy);
-> +	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
-> +	if (ret)
-> +		goto err_power_off;
-> +
-> +	ret = phy_power_on(dp->phy);
-> +	if (ret)
-> +		goto err_power_off;
->   
->   	analogix_dp_init_dp(dp);
->   
->   	return 0;
-> +
-> +err_power_off:
-> +	if (dp->plat_data->power_on && dp->plat_data->power_off)
-> +		dp->plat_data->power_off(dp->plat_data);
-> +err_disable_clk:
-> +	clk_disable_unprepare(dp->clock);
-> +	return ret;
->   }
->   EXPORT_SYMBOL_GPL(analogix_dp_resume);
->   
+Replace the open-coded bit shifts and masks with the BIT() and GENMASK()
+macros, and realign the definitions so that the values line up
+consistently across the file.
 
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+While at it, drop SCDC_TMDS_BIT_CLOCK_RATIO_BY_10, which is defined as
+(0 << 1) to denote a cleared bit.  BIT() cannot meaningfully express
+this, and the symbol has no users in the tree.
+
+No functional change intended.
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+ include/drm/display/drm_scdc.h | 118 +++++++++++++++++++++--------------------
+ 1 file changed, 60 insertions(+), 58 deletions(-)
+
+diff --git a/include/drm/display/drm_scdc.h b/include/drm/display/drm_scdc.h
+index 7f0b05b2f280..3532f2ee771d 100644
+--- a/include/drm/display/drm_scdc.h
++++ b/include/drm/display/drm_scdc.h
+@@ -24,84 +24,86 @@
+ #ifndef DRM_SCDC_H
+ #define DRM_SCDC_H
+ 
+-#define SCDC_SINK_VERSION 0x01
++#include <linux/bits.h>
+ 
+-#define SCDC_SOURCE_VERSION 0x02
++#define SCDC_SINK_VERSION			0x01
+ 
+-#define SCDC_UPDATE_0 0x10
+-#define  SCDC_RSED_UPDATE (1 << 6)
+-#define  SCDC_FLT_UPDATE (1 << 5)
+-#define  SCDC_READ_REQUEST_TEST (1 << 2)
+-#define  SCDC_CED_UPDATE (1 << 1)
+-#define  SCDC_STATUS_UPDATE (1 << 0)
++#define SCDC_SOURCE_VERSION			0x02
+ 
+-#define SCDC_UPDATE_1 0x11
++#define SCDC_UPDATE_0				0x10
++#define  SCDC_RSED_UPDATE			BIT(6)
++#define  SCDC_FLT_UPDATE			BIT(5)
++#define  SCDC_READ_REQUEST_TEST			BIT(2)
++#define  SCDC_CED_UPDATE			BIT(1)
++#define  SCDC_STATUS_UPDATE			BIT(0)
+ 
+-#define SCDC_TMDS_CONFIG 0x20
+-#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40 (1 << 1)
+-#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_10 (0 << 1)
+-#define  SCDC_SCRAMBLING_ENABLE (1 << 0)
++#define SCDC_UPDATE_1				0x11
+ 
+-#define SCDC_SCRAMBLER_STATUS 0x21
+-#define  SCDC_SCRAMBLING_STATUS (1 << 0)
++#define SCDC_TMDS_CONFIG			0x20
++#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40	BIT(1)
++#define  SCDC_SCRAMBLING_ENABLE			BIT(0)
+ 
+-#define SCDC_CONFIG_0 0x30
+-#define  SCDC_READ_REQUEST_ENABLE (1 << 0)
++#define SCDC_SCRAMBLER_STATUS			0x21
++#define  SCDC_SCRAMBLING_STATUS			BIT(0)
+ 
+-#define SCDC_CONFIG_1 0x31
+-#define  SCDC_FRL_RATE   0x0f
+-#define  SCDC_FFE_LEVELS 0xf0
++#define SCDC_CONFIG_0				0x30
++#define  SCDC_READ_REQUEST_ENABLE		BIT(0)
+ 
+-#define SCDC_STATUS_FLAGS_0 0x40
+-#define  SCDC_DSC_FAIL (1 << 7)
+-#define  SCDC_FLT_READY (1 << 6)
+-#define  SCDC_LN3_LOCK (1 << 4)
+-#define  SCDC_CH2_LOCK (1 << 3)
+-#define  SCDC_CH1_LOCK (1 << 2)
+-#define  SCDC_CH0_LOCK (1 << 1)
+-#define  SCDC_CH_LOCK_MASK (SCDC_LN3_LOCK | SCDC_CH2_LOCK | SCDC_CH1_LOCK | \
+-			    SCDC_CH0_LOCK)
+-#define  SCDC_CLOCK_DETECT (1 << 0)
++#define SCDC_CONFIG_1				0x31
++#define  SCDC_FRL_RATE				GENMASK(3, 0)
++#define  SCDC_FFE_LEVELS			GENMASK(7, 4)
+ 
+-#define SCDC_STATUS_FLAGS_1 0x41
+-#define  SCDC_LN_EVEN_TRAIN_PTRN 0x0f
+-#define  SCDC_LN_ODD_TRAIN_PTRN 0xf0
+-#define SCDC_STATUS_FLAGS_2 0x42
++#define SCDC_STATUS_FLAGS_0			0x40
++#define  SCDC_DSC_FAIL				BIT(7)
++#define  SCDC_FLT_READY				BIT(6)
++#define  SCDC_LN3_LOCK				BIT(4)
++#define  SCDC_CH2_LOCK				BIT(3)
++#define  SCDC_CH1_LOCK				BIT(2)
++#define  SCDC_CH0_LOCK				BIT(1)
++#define  SCDC_CH_LOCK_MASK			(SCDC_LN3_LOCK | SCDC_CH2_LOCK | \
++						 SCDC_CH1_LOCK | SCDC_CH0_LOCK)
++#define  SCDC_CLOCK_DETECT			BIT(0)
+ 
+-#define SCDC_ERR_DET_0_L 0x50
+-#define SCDC_ERR_DET_0_H 0x51
+-#define SCDC_ERR_DET_1_L 0x52
+-#define SCDC_ERR_DET_1_H 0x53
+-#define SCDC_ERR_DET_2_L 0x54
+-#define SCDC_ERR_DET_2_H 0x55
+-#define  SCDC_CHANNEL_VALID (1 << 7)
++#define SCDC_STATUS_FLAGS_1			0x41
++#define  SCDC_LN_EVEN_TRAIN_PTRN		GENMASK(3, 0)
++#define  SCDC_LN_ODD_TRAIN_PTRN			GENMASK(7, 4)
+ 
+-#define SCDC_ERR_DET_CHECKSUM 0x56
++#define SCDC_STATUS_FLAGS_2			0x42
+ 
+-#define SCDC_ERR_DET_3_L 0x57
+-#define SCDC_ERR_DET_3_H 0x58
++#define SCDC_ERR_DET_0_L			0x50
++#define SCDC_ERR_DET_0_H			0x51
++#define SCDC_ERR_DET_1_L			0x52
++#define SCDC_ERR_DET_1_H			0x53
++#define SCDC_ERR_DET_2_L			0x54
++#define SCDC_ERR_DET_2_H			0x55
++#define  SCDC_CHANNEL_VALID			BIT(7)
+ 
+-#define SCDC_ERR_DET_RS_L 0x59
+-#define SCDC_ERR_DET_RS_H 0x5a
++#define SCDC_ERR_DET_CHECKSUM			0x56
+ 
+-#define SCDC_TEST_CONFIG_0 0xc0
+-#define  SCDC_TEST_READ_REQUEST (1 << 7)
+-#define  SCDC_TEST_READ_REQUEST_DELAY(x) ((x) & 0x7f)
++#define SCDC_ERR_DET_3_L			0x57
++#define SCDC_ERR_DET_3_H			0x58
+ 
+-#define SCDC_MANUFACTURER_IEEE_OUI 0xd0
+-#define SCDC_MANUFACTURER_IEEE_OUI_SIZE 3
++#define SCDC_ERR_DET_RS_L			0x59
++#define SCDC_ERR_DET_RS_H			0x5a
+ 
+-#define SCDC_DEVICE_ID 0xd3
+-#define SCDC_DEVICE_ID_SIZE 8
++#define SCDC_TEST_CONFIG_0			0xc0
++#define  SCDC_TEST_READ_REQUEST			BIT(7)
++#define  SCDC_TEST_READ_REQUEST_DELAY(x)	((x) & 0x7f)
+ 
+-#define SCDC_DEVICE_HARDWARE_REVISION 0xdb
++#define SCDC_MANUFACTURER_IEEE_OUI		0xd0
++#define SCDC_MANUFACTURER_IEEE_OUI_SIZE		3
++
++#define SCDC_DEVICE_ID				0xd3
++#define SCDC_DEVICE_ID_SIZE			8
++
++#define SCDC_DEVICE_HARDWARE_REVISION		0xdb
+ #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MAJOR(x) (((x) >> 4) & 0xf)
+ #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MINOR(x) (((x) >> 0) & 0xf)
+ 
+-#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION 0xdc
+-#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION 0xdd
++#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION	0xdc
++#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION	0xdd
+ 
+-#define SCDC_MANUFACTURER_SPECIFIC 0xde
+-#define SCDC_MANUFACTURER_SPECIFIC_SIZE 34
++#define SCDC_MANUFACTURER_SPECIFIC		0xde
++#define SCDC_MANUFACTURER_SPECIFIC_SIZE		34
+ 
+ #endif
+
+-- 
+2.56.0
 
 
 _______________________________________________
