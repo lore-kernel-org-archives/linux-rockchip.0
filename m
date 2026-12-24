@@ -2,104 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FBD606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 21:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A66606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 22:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xn61NqUv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OvDvpQgM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=KxHjIjXm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M5sGeqfiltqOxY7Aq/D1yj5RQt012cS3ZvHmVw26jWM=; b=Xn61NqUv6wl8YrTr7+toc4hmhj
-	ojWkHqRVp+BhnItUdfbX2YmfyCLMQObHBHj3STJQl50DlrbStw2RYuZSeF5YJ0nPh7hPWDNTPkdHb
-	cjX6iWPxpPJ6lvInv4ypfY/ZQVHGoTTTMG9w8ChIVLK+CdCcsjAUJrbuEVhCbCP0cW/jNqzE+SmxP
-	/wFb2RoxGn7R9bKOA2fVVyOei5/hqkFh/8xhnyAWnYRYnE1lDF9Lfd4dvURWqx73uAJqDgpr9aHLB
-	/nwMVhP1DUlV40Q2pbQPyIM3EUvM8ZY8v+oY490OwXX+j4zbXjHdRuOMrHw2RJxhMsSzmuYqDaIoM
-	8LH2yVAg==;
+	bh=RB1ow6J+6ksqcsVOpbiD971rzT/OfLWgT2gLhn0Qy9Y=; b=OvDvpQgMmSc3rebsAtu0Ncbe4w
+	pyG3VlcVlMZ+QUu/qO3TSu4TUUIl9c9kiAX/eNR+dgagzxQ8ocfIsqtMHnSR90BtdfGBVsgKXBKGl
+	iLrG5WDHZ9v29elXtZ7P2wJYytiycn8HYMpaWWWdQojA0344TnLzPIv+Z0xZ6btnmZ6uP89D6KWbr
+	YR7lQJuPzMr73iGZFBvsnN/sJKwYYZq+qRi3SZ22XLkowXui64O0l1+LAfu6oecbKKgZuDh9J3gvs
+	myvXpGdspncrj4V0+3DaTN/md7IsokbdY0GHUpYJG51/7d3b4TmrbpnFdzHJl8nwYJtQOIZdMR5aR
+	g7qSTIyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpxG-0000000FiCr-25wt;
-	Thu, 24 Dec 2026 21:02:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgrLT-0000000FkfE-1ieR;
+	Thu, 24 Dec 2026 22:31:35 +0000
+Received: from mx1.wiredblade.com ([162.216.242.35])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpx8-0000000FiAj-0pqi;
-	Thu, 24 Dec 2026 21:02:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5A3E543DB5;
-	Thu, 24 Dec 2026 21:02:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798146141;
-	b=SULt7XYUNK5hMiDevHzcA93nAbjyGcztF4xJuImwgcwYhV0hhi2T7DY8N8xHjr8J2cUa
-	 n8h1kiCrXV3eSsRNezxBi+lKLpxLK/3PIC5rhAUN4wWWZ+J6qvxI8WB8hcU1qyAST1Egt
-	 vR42G8cyEXp+AQ3p3+6q2GwkiBcNSwwv+O8JCvVdf1NUOublUWRSCDe2tUMLEG9Tsc6rk
-	 ggMNYSTCDcrp2D2RIkWGOT0dK932s9wmsD++Ysd/gHzDyLOzfHhsxH/S0ZOPY8jmYhgu9
-	 VZbXInCXQodZu/80OGIq160oGLrOtw8QS5EIVf+vDXNENIruV+IHbLUmB6ZdggaQo0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798146141;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	b=Mtff90If+mIYz4Edc7dtCr98Ox+9ygxMcr3QS4t8lxNV473T7O0swfW1g6fNQEXzikpc
-	 wl5POeYugZjTtOV8MPjcu2B3qEtZClJ++2c6hM18ExnqJ8n1zSGa720iuoskoEvOvMg0g
-	 546YCQ82ARnk5vxvmL8sWcKzoiJ34AQ4DPuTjSm0r/6TqIM9YIB+teJExMjYG+QGgM/k2
-	 wk262XbVtX48bowOlwQBGwac89ofJT1eyySy8W14ggENN91JKWKKuMXjmC4i6Spa9o4+g
-	 XV0DFlIdNBSjRmjRtmqTPYRduU/FmcYteRmW1JMEvp+CWWmexUxAW4S2VRfL/C7/F9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 906DB1F000DA;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146141;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Vn4sR9eu159oHHFRzckWE7cRqAvkukTEReYtp/QXq63A+RA0M9ileZrW0zFap9nxT
-	 9HGFBRgbvbWxiWE4XWMWfG1hBtHPZEI2ee/esm1CvParTb2gG8N3j6y9mQRGJecSIs
-	 /v3lu+ggc4bB9e9cJT/CV+RDc6nEfXmtdUDFlxXw6GKOyr0zy1aGbD5GxSPFBc5/Ec
-	 6GOTbGmpnrq8Q98owLmGf6hvPoPe37p2lfrMKOwAkY08XxpYDXh7ZZyZcXGiu2rr6l
-	 fhdCYY+tzSRgq91TkYfhI1swW93K9hsvA/UVVIzrNywxDA7r2lRn8Yo656LpCxoJKx
-	 QqKGaUktuczbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 208D6576A7;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 05:02:19 +0800
-Subject: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
- LDOs
+	id 1xgrLP-0000000Fked-2QUd;
+	Thu, 24 Dec 2026 22:31:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
+	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
+	bh=7qjWhmz+NoIBFtFzSbLLObUHaQmVgqZWUmem4We1Rrc=;
+	b=KxHjIjXmN4anBLciGSF2u/2AeJUO1MsuplqAroW1JndT9FOgnqYWR042i9K857/RrON0Cho5ahQ027zZUN9NhFB4A2Fq2zpecdrpUHa3RxP4XauwarX+OGjHtn38DdUVEFhg+TOds8TjBwCcJwdrYA1iSX3x6qMzHCfTpZTwpSXWlC5WNoGZIINK+OLtS2CXgoNQ5B288MJXua4MXCzPgTc0OiFU2fMEHSfAGH1mTVBNVWdhsbdF3roELc
+	W0ydeV0uHKNCwPUdw4TEowPInNob4AA3DenJlQ2bC4F194ayX38Pw2svnH1agwXzI4TisDOrxh2KnUiQXHCzMXxM9zhw==
+ARC-Seal: i=1; a=rsa-sha256; cv=none;
+	d=dynu.com; s=mail;
+	b=Idf2iAZUYatJZpCEPMO2CtS0yFo9zOWewXUzQ+Pfu5Jno+5/uG8TxrGkUlzEXWfOaPImIMrBDzue1lBBwec5vzvjCm421Sj5rKrRvX99LNZKwYehG6GTC3e1XbwdUDcPeZNvqVCacD5X2pyAgxmRsQ+wLet2ORza69DkcHXbPO8fEMz9Eq1d61D9ht2t0bhzsHd3zBcRruScB66sLYUkiY0imDqZw8W1ZZccfHhtesaA/3u0Rh/nfmwFu8
+	r4cVlTsCjt0suVMcC2PZwcbRKbpcpeoP/cNVqg8U1Je7J5sPv5xDRz2RPNORN4o8xoizaDfbhj4uBe6G+Ca70/3k9Xkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dynu.com; s=mail;
+	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
+	bh=7qjWhmz+NoIBFtFzSbLLObUHaQmVgqZWUmem4We1Rrc=;
+	b=xrPesXUZ+ykbRfAwPOyvay2GSk5SwmnO2ElFr7iBW5FAs76LRP3qEwSWnUzqkp6P8H/5fYDoi3IR7rYO506S88zFyHvX23GFLvqlPj6sXRrX8i73SyVKsSHRVX1PEkssdCd2acXPNXc43g3SOx27o1AtCX6ayt5iFdbN1GIsGB2uAg21ORI2h4tK9wGNsf12w1X3xaeA1L8GIXKmhVChCdCeeW85bCQ4N3hJkc/lpsb0tY5ibg/ZdO78k0
+	er7AKA0FT4jD2KvgUxy/plJheZ0FIZxyfSHKidnrVSY8mK+LKXdH6Xgy4MHE7eYWJFAzGr0UmD2CCW8kp1Q2evJ0sfcQ==
+ARC-Authentication-Results: i=1; mx.dynu.com;
+	dkim=none;
+	dmarc=fail
+Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
+	by mx1.wiredblade.com with ESMTPSA
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
+	; Thu, 24 Dec 2026 22:31:18 +0000
+Date: Fri, 25 Dec 2026 00:31:14 +0200
+From: Marius Dinu <marius@psihoexpert.ro>
+To: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	Coia Prant <coiaprant@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Message-ID: <ay2dMrHm04OVbaD8@GRAPHRT>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+ <5ljOGcDtQRqnzBeiimrIVQ@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QrCMAxFf2Xk2UBX1iH+iviQtpmLzk6SKcLYv
- 7vq47ncc1YwVmGDU7OC8ltM5rJDe2ggjVSujJJ3Bu9833ofMHao96PrccoziiEXihNn5C65RC6
- FkAfY7afyIJ9f+Xz5s73ijdNSc/URyRijUkljnR5kCyts2xcDLmQGlAAAAA==
-X-Change-ID: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
- Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146139; l=4037;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=k942xcHDGKzido7eW6jPyvphRNmGo0LjfWodZZjbk68=;
- b=+ooppXBkeiE+2pkyIoYvtm7fh9zI2v0F/W45K76YN4RcxMPDfhL2BjcQEpzTSWFV1MqEswKS3
- JTop9HQ6tgKBEhJs4v+Gn07ta1GOPgpAUGpDHqwTjAsQDHIBgLeaokF
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Content-Disposition: inline
+In-Reply-To: <5ljOGcDtQRqnzBeiimrIVQ@sntech.de>
+Authentication-Results: mx.dynu.com;
+	dkim=none;
+	dmarc=fail
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_143131_674718_F4D78479 
+X-CRM114-Status: GOOD (  29.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,107 +84,138 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: Pnut@vip.qq.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ruiqi Liu <Pnut@vip.qq.com>
+On Thu, 2026-12-24 15.38.19 ++0100, Heiko St=FCbner wrote:
+> Am Donnerstag, 24. Dezember 2026, 12:27:37 Mitteleurop=E4ische Normalzeit=
+ schrieb Shawn Lin:
+> > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+> > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> > PM_GENERIC_DOMAINS_OF.
+> > =
 
-All RK806 regulators (DCDC1-10, NLDO1-5, and PLDO1-6) use write-masked
-enable registers (RK806_POWER_EN0..5), where bits [7:4] are
-self-clearing write-enable mask bits that always read back as zero and
-bits [3:0] hold the enable state. Because RK806_POWER_EN0..5 are marked
-volatile in the RK806 regmap and RK806_REGULATOR() sets both
-enable_mask and enable_val to BIT(ctrl_bit) | BIT(4 + ctrl_bit),
-regulator_is_enabled_regmap() compares (val & enable_mask) against
-enable_val and unconditionally returns 0.
+> > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends=
+ on
+> > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead=
+ of
+> > PSCI. All devices with power-domains then fail to attach to a domain and
+> > fail probe when CONFIG_MODULES=3Dn:
+> > =
 
-While rk806_ops_dcdc already uses rk8xx_is_enabled_wmsk_regmap(), both
-rk806_ops_nldo and rk806_ops_pldo were wired to
-regulator_is_enabled_regmap(). As a result, all RK806 NLDO and PLDO
-regulators always report disabled, which also causes the regulator core
-to skip voltage ramp settling delays in _regulator_do_set_voltage(),
-bypass unused-regulator cleanup in regulator_late_cleanup(), and return
-0 from regulator_is_enabled().
+> >   rockchip-rga ff920000.rga: ignoring dependency for device,
+> >   assuming no driver
+> >   ...
+> >   panfrost ffa30000.gpu: ignoring dependency for device,
+> >   assuming no driver
+> > =
 
-Switch rk806_ops_nldo and rk806_ops_pldo to
-rk8xx_is_enabled_wmsk_regmap() to match rk806_ops_dcdc.
+> > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
+> > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returni=
+ng
+> > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS require=
+s.
+> > =
 
-Fixes: f991a220a447 ("regulator: rk808: add rk806 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
-Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
-patch and the orthogonal suspend_*_state sysfs fix, 2 boots:
-initial boot + warm reboot, sampled past 30s regulator_late_cleanup):
-- Static / compile:
-  * make ARCH=arm64 W=1 drivers/regulator/rk808-regulator.o: 0 warnings.
-  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
-- RED (unpatched 7.3.10-edge, stock DTB):
-  * All 10/10 RK806 DCDCs (dcdc-reg1..10) report state=enabled.
-  * All 11/11 RK806 LDOs (nldo-reg1..5, pldo-reg1..6) erroneously
-    report state=disabled despite regulator-always-on and active users.
-- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2):
-  * All 11/11 RK806 LDOs (nldo-reg1..5: vdd_0v75_s3, vdd_ddr_pll_s0,
-    avdd_0v75_s0, vdd_0v85_s0, vdd_0v75_s0; pldo-reg1..6: avcc_1v8_s0,
-    vcc_1v8_s0, avdd_1v2_s0, vcc_3v3_s0, vccio_sd_s0, pldo6_s3) flip
-    disabled -> enabled on both boots; all 10/10 DCDCs remain enabled.
-  * Zero unexpected regulator_late_cleanup() disables (all 11 RK806
-    LDOs declare regulator-always-on in rk3588-coolpi-cm5.dtsi).
-  * Full subsystem non-regression sweep across both boots (Wi-Fi,
-    Bluetooth, NVMe, eMMC, eDP/backlight PWM, Panthor GPU/panvk,
-    ES8316 audio, i2c-hid touchpad, cw2015 battery, dc-charger, lid
-    GPIO, USB hubs): 0 regressions, 0 failed units, 0 Oops/BUG/SError.
+> > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
+> > glue driver, but it no longer forces genpd on. If the XPCS device is ne=
+ver
+> > instantiated the driver simply never probes; if it is probed without ge=
+npd,
+> > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+> > =
 
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Root-cause audit, patch authoring, static/compile validation, and
-  live RK3588 hardware-in-the-loop verification: Antigravity CLI
-  (Gemini Neon).
-- Independent adversarial bit-mask, code, and raw HIL log audit:
-  Antigravity CLI (Gemini Carbon, High).
----
- drivers/regulator/rk808-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue=
+ driver")
+> > Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+> > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> > =
 
-diff --git a/drivers/regulator/rk808-regulator.c b/drivers/regulator/rk808-regulator.c
-index 3e51a758c..f4a7b0415 100644
---- a/drivers/regulator/rk808-regulator.c
-+++ b/drivers/regulator/rk808-regulator.c
-@@ -975,7 +975,7 @@ static const struct regulator_ops rk806_ops_nldo = {
- 
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
- 
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
- 
-@@ -994,7 +994,7 @@ static const struct regulator_ops rk806_ops_pldo = {
- 
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
- 
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
- 
+> > ---
+> > =
 
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+> > Changes in v2:
+> > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instea=
+d of
+> >   adding a Kconfig dependency, a conditional select and an xpcs_rk_crea=
+te()
+> >   stub.
+> > =
 
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+> >  drivers/net/pcs/Kconfig | 1 -
+> >  1 file changed, 1 deletion(-)
+> > =
 
+> > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> > index 108d47257bee..19ae5af2335a 100644
+> > --- a/drivers/net/pcs/Kconfig
+> > +++ b/drivers/net/pcs/Kconfig
+> > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+> >  	tristate "Rockchip XPCS controller support"
+> >  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+> >  	select GENERIC_PHY
+> > -	select PM_GENERIC_DOMAINS if PM
+> >  	help
+> >  	  Support for XPCS controller on Rockchip RK356x SoC.
+> =
+
+> hmm, I'd disagree with the solution I guess.
+> =
+
+> RK3288 also has power-domains, which I guess are currently broken due
+> to the HAVE_ARM_SMCCC_DISCOVERY thing there?
+> (same for rk3188, rk3066, etc)
+> =
+
+> Disabling PM_GENERIC_DOMAINS is just hacking around the actual issue
+> that the arm32 power-domains are currently broken I guess?
+> =
+
+> =
+
+> arm_smccc_1_1_get_conduit() has stubs for when =
+
+> CONFIG_HAVE_ARM_SMCCC_DISCOVERY is not enabled.
+> So I guess the nicer option would be to just set =
+
+> drivers/pmdomain/rockchip/Kconfig to
+> =
+
+>     depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64
+> =
+
+> I guess, as the ARM32 SoCs do not care about the SIP call to
+> trusted-firmware at all.
+> =
+
+> =
+
+> Heiko
+> =
+
+
+The rockchip power domains driver does support RK3288, but it's not visible
+in menuconfig because of HAVE_ARM_SMCCC_DISCOVERY dependency. I removed tha=
+t,
+built the kernel with the driver, and everything works, net and video. No
+errors at all.
+My system doesn't have SMCCC/PSCI/TEE-OS/BL31.
+
+However, "depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64" does not make it
+visible. I had to comment it out entirely to see the driver.
+
+Marius
 
 
 _______________________________________________
