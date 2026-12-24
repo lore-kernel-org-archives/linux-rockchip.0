@@ -2,61 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A84606A31A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 23 Dec 2026 19:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2D9606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 01:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2c8RTtGR;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=amlVfonk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pqqm6+MY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQmT1xvw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OhWtFJUVMYYQKGOIppfpatdd+Kndh2pEaaOpa9wX6iw=; b=2c8RTtGRGlj5D2eNMGREUrPGj1
-	tiVDWl4DPtqwHVmSUub4me4AgM2YQArGiX3/wOTGajw6H11qN8GAXqMxWZxrHWkWMf6h0X9/v635Z
-	XBxNhvi+YydKUv8CFC6WRiaD+O7aF0lc9ayI48EhA4YhqphiKpJsrbWLrdvyv17z3iD4/78d/J0IZ
-	bB5fCt1lijCY99GBY5nlC7q/hd0b9q2Byw9u2IKz+FV7hsooyeN5iteTK1Nob0NayrTFkzKZeGdyV
-	ZmOqo3Vb5qIt6rXCnp/Q3hPC+f1HSu7a0ZOXbVPU5h8BnHo+pO6WQpPF5Tah/KoeczJLqxBX0W0g0
-	GGUda4pA==;
+	bh=kAhmkn/tAvqNip80YSKDE/2j5jMlUnBKyFnPgOERG48=; b=Pqqm6+MYqHOxqCMXXI/5+flX0t
+	vhuYEV2EmHzvkfaXiMSmB4rswRKnap5sA/wnksn3nTfpedRdW166dDmkYBkAkiw8YlBZra8k0Ia87
+	a5F3OkanD2E8a6ZtC2xKV5u6m3v1YO8fnHq03MHUe+fE8KY866ZI4PKSRG4X+kxsU3/z843eGGXp6
+	KN/cUknsWCR5KXun1I6NEmyzMY5WLOZyDVi9vA5mpsAkZbtaOrh7XZ3mRMv3yPPyacJnz5NYFJLGT
+	8hGAN5pWQk9c/Ng6e8wmUR9VO8SnJcp+51mTK1QFbpi+xG6TM5lGr71qHPERHofExz05iFvW5jIIS
+	cGMjcTWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRsW-0000000E22a-2JUK;
-	Wed, 23 Dec 2026 19:20:00 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xgXfm-0000000EGvx-3xtw;
+	Thu, 24 Dec 2026 01:31:14 +0000
+Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRsT-0000000E227-0ccj;
-	Wed, 23 Dec 2026 19:19:58 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1798053563; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=c+6NZNMCxik5wuzk0mSuD+2RVKVPvHughbg4rksn97YHTnBzxIuuzi6ERhntqZDU1owe2RhW135a/DZE9//D3L9/jAha5LKeM3Yh80dH7U3aCzhCmCYnejDb97uA7a5waAQ16UOHLtorqQ8Sn3OGsCqrKuLLZBuEsA7vGW5jj88=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798053563; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=HTSERdR/Sjzq6b+8vTdHG9WGZnlHYnczE2zfpt8QLgg=; 
-	b=PCAj0sUf4q9vYts/u5ZO1zuzgCH+Zv3tyUPmBnbdSqEynnM9AYqQ0RaiNfYy3ua8e5I1xcwXgFHf8XpnMTL8BJlKN9NsVoAOE8ZZhNtir6NSK6XPtCxd8olyzYewoeKtsm5udDWah4uCQYip/EN3BocpXs7O+qJhycTblCdyAeg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=amlVfonkIRqAxnd4DHU8hZo4Z02TdOkYCSUP//3tdgJatx1krHrk1vThnQxzTtfd5lHhoVKy1v3r8LhYHyWoHiKcXOSzFXsOmXpLS0q61eQ0J+DdR3bbRXplmDBF4zRq6vvXSuCNk2rVpO/YHWH7J+iND4OD6bZ8f2wk3PvcQM8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=HTSERdR/Sjzq6b+8vTdHG9WGZnlHYnczE2zfpt8QLgg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798053562274884.146771248266;
-	Wed, 23 Dec 2026 11:19:22 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Joachim Eastwood <joachim.eastwood@gmail.com>
-Subject: Re: [PATCH v2 1/4] drm/bridge: synopsys: dw-hdmi-qp: Propagate the bus format
- to the bridge input
-Date: Wed, 23 Dec 2026 20:19:13 +0100
-Message-ID: <Qt0DAMk-TSm8Erp95XdaDA@collabora.com>
-In-Reply-To: <CAPSPb=sSLJLyg63U4X4W7Ar2HmF26-xmBeNfY9sCkj+g6DanWg@mail.gmail.com>
-References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
- <t2Q4iuKtTVe_1xb2exldCg@collabora.com>
- <CAPSPb=sSLJLyg63U4X4W7Ar2HmF26-xmBeNfY9sCkj+g6DanWg@mail.gmail.com>
+	id 1xgXfk-0000000EGv5-3Hrq
+	for linux-rockchip@lists.infradead.org;
+	Thu, 24 Dec 2026 01:31:14 +0000
+Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-86649c36fa0so2141631a34.0
+        for <linux-rockchip@lists.infradead.org>; Wed, 23 Dec 2026 17:31:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798075871; x=1798680671; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dd2GfcY7tv2wy55xMbmLfU7HC9QxPvo0aC2BazPgSf0=;
+        b=SQmT1xvwvbWZhVUyGCZW5nneLM78b52Oq132lrGjLu0LH9aX6dR5AmUDI9Nm3tuSg+
+         R3fK6Q7k1G5bisFz4m+fWb1d6D/MuCARxdSCQv8sUR+YBPJ8zL97i55itua6Mne0Ylpo
+         ThdDX47VW2rGBWyScIR6G+3ZYwG2ly+rCzCoktvewUEGegGm/We+7D4XwTRPG5pt+TrS
+         i8jGKHXYdCxhKQeoWnvXFaWQen5vdT5/TGnzU6XLEOiXFlbLF+0X23A0C1N4St5trq4C
+         bSnXxJDUN52RWdcBfNlu1Bf2u9BHwbyqPTcavPCZCbc0JhCd9QD3q6uDw2Ub2XM4Tihj
+         DhLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798075871; x=1798680671;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dd2GfcY7tv2wy55xMbmLfU7HC9QxPvo0aC2BazPgSf0=;
+        b=SD84uSrx02GPHGLx7wIV/09/YPb0eSJ9Y9w0tRMT5uPKSyoDD+LXWFuEAlEwaIL1ls
+         UM3IiEsgEnvZNQMIPWCE6/y/1rypzqUuEihRK3bu1VzAt9HtWbm3VqI9Zg0FzOTNmavR
+         CQnnnl3eVxF3Pu63Y6klga+2y9xlAH2wdCtFRQLJrZ/G6rV/zEt999Y1ttAPY9cu+o6o
+         sIp+ebfdJp0g2X5j89lB4iWN3vNA0k4AyS7BNuuJgvI2C7mrrUIV49LuaaUJomJUE/gJ
+         y3jfc5SY6X165r1x8Ak8OKaH9MD0mWkCRifJFEvSVQZnY4GOncocLMux90us19b0Z4LW
+         ph+Q==
+X-Forwarded-Encrypted: i=1; AL+hErE2+Sle4fQSVQE6VE6AKFZQzNb735kwT3dWFRPCzOoRbWf8v3cW2753E1pCHPD3soFK+qNUYbS6CJZskAidLA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEHz6dGCNu4sPQHUejUI+z8584rOjdCaBIc00TOLtpBAThgf6YQ
+	Cr4sgBwHKRpPD0AZWsScJMP9SaXA75ICbG4ETM8TKRJJOYTorSWA5NiGmYcvaw==
+X-Gm-Gg: AZFdTZf0P2GzhXvZ2BKz4eJrF9HEbS1BLdO415rznELuXemJM4wejpVd3yva+MM+vb2
+	wLVpY84JKJlNqV2Ogx8EeqRofVbL715whW/KQ+zaceA7uL6eseDQmOw6Qm8rJ7TapXodbLvzkhD
+	V+DBftnQP+LkVrLkUYfSfpxhJ+2Nh62NPm0IkR7NUpk8E/h66TK1lEl1whTbaXMreED9NNBsZZH
+	eGMmLJ3U4xklkBy0+dzn8ItDnPHfLlZk7voyzDTY9pBpfsSE6iKThYAznx/Z2IkDgJAZdSpDA8J
+	7CIJwwtqaGVGouBRoNKzzBODSP/RGCAqRSUNeU1BCeKKC8NvwyZVJw3jDrTG7p/0H93pIjpH7Vk
+	qwnCvm7vOBaEqLasBIKvuA4j27cWA3OzfPwjUgtct/MIviIGba7bSD1ZmmlKJkeUwevhrW3CH6b
+	m+Rj08IbDzm74VnXZfeLX/201NE8qqGE1Y008Vda6z76FoqOwy6aCLamD1ysn8h16hnESgZwF+Q
+	ZaM/tXJOVzMdizCE+HOjLCM8RBcVS46AJRqnX2PzAU7lECGd1bih6tqm0rkt1UCJEhKVDjLrFLn
+	/WHniYIsgQfkGsccz6+gQMfUjiHmNFF13EALW/hYmJitIh1eTafIeZFVrAn7tHdzTPYSaTRsTPR
+	6kaxRr+HaLjXBhlmxvYaIfcCoKO5MaS5OaO+0uX4gQ1f3V6rI40Ii0nCGWsHp3neslwwxapE+/o
+	iwmtf5ukM6MTgc
+X-Received: by 2002:a05:6830:4414:b0:866:1c56:2e3b with SMTP id 46e09a7af769-8667b3eff94mr6333829a34.17.1798075871514;
+        Wed, 23 Dec 2026 17:31:11 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:31:10 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Vineet Gupta <vgupta@kernel.org>,
+	linux-snps-arc@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 00/12] clocksource/drivers: Release clocks and mappings on init errors
+Date: Thu, 24 Dec 2026 01:30:16 +0000
+Message-ID: <20261224013057.3518964-14-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_111957_252928_18F749F3 
-X-CRM114-Status: GOOD (  27.72  )
+X-CRM114-CacheID: sfid-20261223_173112_861434_D3DA55C3 
+X-CRM114-Status: GOOD (  10.34  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -67,105 +117,74 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>, dri-devel@lists.freedesktop.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Alexey Charkov <alchark@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wednesday, 23 December 2026 19:53:24 Central European Standard Time Joachim Eastwood wrote:
-> Hi Nicolas,
-> 
-> On Wed, 23 Dec 2026 at 18:07, Nicolas Frattaroli
-> <nicolas.frattaroli@collabora.com> wrote:
-> >
-> > On Tuesday, 1 December 2026 17:34:41 Central European Standard Time Joachim Eastwood via B4 Relay wrote:
-> > > From: Joachim Eastwood <joachim.eastwood@gmail.com>
-> > >
-> > > Propagate the output format to the input, so the negotiated format is
-> > > available no matter what follows the bridge.
-> >
-> > Why? Wouldn't the MEDIA_BUS_FMT_FIXED case already handle this case?
-> 
-> This is error I got without drm_atomic_helper_bridge_propagate_bus_fmt:
-> 
-> [drm:drm_atomic_helper_check_modeset] [CRTC:83:video_port0] needs all
-> connectors, enable: y, active: y
-> [drm:drm_atomic_add_affected_connectors] Adding all current connectors
-> for [CRTC:83:video_port0] to 00000000bb6b4cd1
-> [drm:drm_atomic_add_affected_planes] Adding all current planes for
-> [CRTC:83:video_port0] to 00000000bb6b4cd1
-> [drm:drm_atomic_add_encoder_bridges] Adding all bridges for
-> [encoder:84:TMDS-84] to 00000000bb6b4cd1
-> [drm:drm_atomic_get_private_obj_state] Added new private object
-> 0000000065d096b1 state 00000000558f815d to 00000000bb6b4cd1
-> [drm:drm_atomic_get_private_obj_state] Added new private object
-> 00000000903ba0d9 state 00000000e0a09c87 to 00000000bb6b4cd1
-> [drm:drm_atomic_bridge_chain_check] Found bridge chain ending with bus
-> format 0x1018
-> [drm:drm_atomic_helper_check_modeset] [ENCODER:84:TMDS-84] check failed
-> [drm:drm_atomic_check_only] atomic driver check for 00000000bb6b4cd1 failed: -22
+Several timer drivers return from their init function without releasing
+a clock or a mapping that they got before.
 
-Yeah your patch seems suspicious. The bridge chain ends in RGB10, its bus
-input format will be MEDIA_BUS_FMT_FIXED, so dw_hdmi_qp_rockchip_get_vop_format
-will return output_bus_cfg.format which should be RGB10 which is then handled
-in the switch case, so it's not that -EINVAL being triggered.
+The first three patches fix leaks that happen on every boot: the tick
+clock of the Exynos MCT and the unused third timer of Integrator/CP and
+Integrator/AP. The others are about the error paths. The boards have
+other timers and go on booting there, with the clock left enabled or
+referenced.
 
-Unless someone actually finds an explanation and can justify why this would
-be broken I'd rather not have this patch.
+The patches do not depend on each other.
 
-> [drm:drm_atomic_commit_default_clear] Clearing atomic state 00000000bb6b4cd1
-> [drm:__drm_atomic_commit_free] Freeing atomic state 00000000bb6b4cd1
-> 
-> Note that the HDMI failure on the H96 has been resolved by fiddling the pinctrl
-> settings. See [1].
-> 
-> So if you think these patches for dw-hdmi-qp is useless, please don't spend any
-> time on. I know the drm maintainers are swamped with patches already.
-> 
-> [1] https://lists.infradead.org/pipermail/linux-rockchip/2026-December/082517.html
-> 
-> best regards,
-> Joachim Eastwood
-> 
-> 
-> 
-> > > There is no functional
-> > > change when dw-hdmi-qp is the last bridge, as the glue already uses the
-> > > output format in that case.
-> > >
-> > > Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> > > ---
-> > >  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
-> > >  1 file changed, 1 insertion(+)
-> > >
-> > > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> > > index 9842209288369..eed249aca1e23 100644
-> > > --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> > > +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> > > @@ -1026,6 +1026,7 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
-> > >
-> > >  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
-> > >       .atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
-> > > +     .atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
-> > >       .atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-> > >       .atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-> > >       .atomic_create_state = drm_atomic_helper_bridge_create_state,
-> > >
-> > >
-> >
-> >
-> >
-> >
-> 
+An LLM helped write this letter and the reproduction tests, and run
+the tests.
+
+All patches except the one for arc_timer were tested on next-20261221,
+on the QEMU arm "virt" machine with test-only device tree nodes whose
+registers are plain RAM, and exynos_mct on QEMU's smdkc210 board.
+Before, clk_summary in debugfs still lists the consumer handle, or
+/proc/vmallocinfo the mapping, after boot; with the patches they are
+gone. For the error paths a test-only kprobe or an incomplete node makes
+the init function fail. arc_timer is compile-tested only. Nothing was
+tested on real hardware.
+
+Yuho Choi (12):
+  clocksource/drivers/exynos_mct: Put the tick clock after reading its
+    rate
+  clocksource/drivers/timer-sp804: Release the clocks of unused timers
+  clocksource/drivers/integrator-ap: Put the clock of the unused timer
+  clocksource/drivers/imx-tpm: Release the clock when timer_of_init()
+    fails
+  clocksource/drivers/orion: Put the clock on init errors
+  clocksource/drivers/pistachio: Put the clocks on init errors
+  clocksource/drivers/qcom: Unmap the event registers on errors as well
+  clocksource/drivers/rockchip: Put the clocks on init errors
+  clocksource/drivers/timer-ti-32k: Put a clock that cannot be enabled
+  clocksource/drivers/timer-ti-dm: Release the systimer clocks on errors
+  clocksource/drivers/arc_timer: Put a clock that cannot be enabled
+  clocksource/drivers/arm_global_timer: Put the clock on init errors
+
+ drivers/clocksource/arc_timer.c            |  1 +
+ drivers/clocksource/arm_global_timer.c     |  4 +++-
+ drivers/clocksource/exynos_mct.c           |  1 +
+ drivers/clocksource/timer-imx-tpm.c        |  5 ++++-
+ drivers/clocksource/timer-integrator-ap.c  |  1 +
+ drivers/clocksource/timer-orion.c          |  4 +++-
+ drivers/clocksource/timer-pistachio.c      | 16 ++++++++++++----
+ drivers/clocksource/timer-qcom.c           | 15 +++++++++++----
+ drivers/clocksource/timer-rockchip.c       | 10 ++++++++--
+ drivers/clocksource/timer-sp804.c          | 15 +++++++++++----
+ drivers/clocksource/timer-ti-32k.c         |  1 +
+ drivers/clocksource/timer-ti-dm-systimer.c | 15 ++++++++++++---
+ 12 files changed, 68 insertions(+), 20 deletions(-)
 
 
-
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+-- 
+2.56.1
 
 
 _______________________________________________
