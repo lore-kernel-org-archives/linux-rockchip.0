@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7EE606A68E
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 01:31:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D84606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 01:31:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fun5G8xk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4KwnV0A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zVe5kcBN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uffclalc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,67 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PwSfSD8Ea4dkqgbyqdY8fR9LC4eXKaYm2TVrK8xnDOY=; b=Fun5G8xkYa6pZ9LTgaO2gl2Mme
-	8lUEXIXnZDkGcAPPkb8a1msb0m0RKwDpAyF8oeaafLj/XYQOFLnKU48WRjrPq42ayvVn0k4JImfzP
-	ixrox+k8HRPvj6Z1Sx5wwxN5klL5fb3sWkNWlLhpAsNx1WK14/6sUxwkkhCCyQuqdZdw13c5jMFD7
-	Vz3La7K34huCIelTtexpT+ba+unthyE3Bi1ollckdNgwH8iG+vlEO0GW+1jHga9FGxqH//js5yHLy
-	/xLGbDTgqQxWHgGWf4mPjATpOHassZTREdrMu9+kywkpFEH+0ZSo6pbF6jmpRZkQt0DLWOr3tuQ4G
-	XAF0cyEw==;
+	bh=l5yeKzPH63bAMY3HsSSlSI+YESkpo3e9sivhGXpTx/A=; b=zVe5kcBNQuphOmy4P+fyziDW9m
+	hmQbC3z4Oy+VzI8+CINSoK/Zh/guE1iINontEaOvIxQ9T3DDTZ3CXWkZivrl+6lkcCneUx7bHwfHK
+	K2t3GItZRic2KgnCFFSGwOR6fTDsxfEzGtCKP4exS/vULIxNb6dIshrsNepCYBtD1qUqEvY3mSfha
+	crQsROA6gP4Khgz8mYeSo5GPPwuJ8G68fLygSnt2MTyVZZO1CVaoyamNeEH2Uf7XPhOG4hbSZuIXf
+	SBEAGtC4FSEQAFJsjxvbnnrEwluSKRHtdP0aiQ6YwOx3/ZS8771NmfsjwOvH8FSpz5zygCUMwmjl9
+	nLDzdoyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXg0-0000000EH7l-0xIJ;
-	Thu, 24 Dec 2026 01:31:28 +0000
-Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b])
+	id 1xgXgC-0000000EHLc-3Eu5;
+	Thu, 24 Dec 2026 01:31:40 +0000
+Received: from mail-oo1-xc2d.google.com ([2607:f8b0:4864:20::c2d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXfs-0000000EGzM-1x40
+	id 1xgXfu-0000000EH18-0RkH
 	for linux-rockchip@lists.infradead.org;
-	Thu, 24 Dec 2026 01:31:22 +0000
-Received: by mail-ot1-x32b.google.com with SMTP id 46e09a7af769-86672d0af34so1044469a34.3
-        for <linux-rockchip@lists.infradead.org>; Wed, 23 Dec 2026 17:31:20 -0800 (PST)
+	Thu, 24 Dec 2026 01:31:23 +0000
+Received: by mail-oo1-xc2d.google.com with SMTP id 006d021491bc7-71dff013abaso854902eaf.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 23 Dec 2026 17:31:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075879; x=1798680679; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798075881; x=1798680681; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TmKsfjz409+Lw5ooI6ke/tONxbRGHoBxE59EnvZiq0A=;
-        b=B4KwnV0ABvx1TLbUC++5PTLuUIa5XutrOfkaMxdfgEE9qAKLaOkvUAhDK69amPJkc2
-         OaSvXmeqTq8AAZtVMOcVbiGZ2SL41uSR0kPc1I+qIB5mcdHl6Ydr2J2fwYbhGHJOYH6x
-         d6oQjMUPp0TE4pDSW96BxcHXBYAuo+qN79MGFGRu7ZyQikEztwfQp42UVh1G2LvhMUMv
-         Gp1N0CfFh8jG+Z+WGHu40I6pHEbtZiYi2K6176vz3jhYI8I7TJSQOUjwepSaaplx6GjT
-         CDStutBPlyz7seiSfoGV1B2bTUHecesffYhIwAvOKrsRj+PEzkcWdz0GaR6578VkDevo
-         ieAg==
+        bh=dqaSXlNVNIP0TLQ6DJBJ802lnBMut/HIA2XP1U/mGA8=;
+        b=Uffclalcae2Fk3wIbiN98L3RLgCaIySRyYOaCkwdJuR5Er0YbewsXXA3c5in+AYBxM
+         V2bZCOOH1N4jGBujbFQJIVezkUDF7MRTbYsPc7N03xogcFfoxTJP/LcKB1kZjfxoyNzT
+         exIvyTe9vAWVCXasFLjsviLzQrpP2rSsTAz03ugrO+3p9g+v/yq5WTfSoaYCCOg/o74I
+         M042GnDizZVW8tjj7QstMxJmuriEbmn13LZVYIqAbMeiH55E4q2kdkEED9evY/7hL2l/
+         WndKeATZfcwtuY0XANW8N9OSzCqEHxI1jCY+GEvoPHtWN570v/hd8efyiOPPCn5slSR8
+         CF3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075879; x=1798680679;
+        d=1e100.net; s=20260707; t=1798075881; x=1798680681;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TmKsfjz409+Lw5ooI6ke/tONxbRGHoBxE59EnvZiq0A=;
-        b=m0dGY6DtmN34RlH90rJsbXKvOH1YQvRty2OozJuMPCdoDLBy0yePhPgU8JtW4em2aG
-         SXGcKhn38BoDmHFy/YuIGaWLAbNMmzK9jz78mXmyp/7HDdYYzJ9E1mJxcyiwRKNZjlPz
-         nHP/5n6z4p0w2xwiADiQeM9zLTXRQEeK5xDysLZ+tkuSPimBU+0wWD7WczbRrteUhOel
-         62nkalJnz1NaWhGY+y0/ZbpVghgO7nNw3AQExnmqr1hFRhyG3Jv87XelqmnfgvuNsutb
-         d3Fqk5Jh4voBzcRRwY84OGXuslUdBDu2axsE23dF01CKzvveUh725MLYcbWMn35IlRQH
-         y6zA==
-X-Forwarded-Encrypted: i=1; AL+hErHvXVgGfqAXgsPyeoJncJ0rpihobwaTmUsdWnyS0qRv1WxjBvQiACLhPhcAfQ0Ai5PwQ6THtGHCpe4Giskseg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEO3tRmRr3xfAMI6NJsmxHQOn26ja8BR8Vutp9fxz9Umo0yKr0v
-	o0JN0xuOxjdWW7ZC3beINNjYq4nLLtZt+IaTo+oxPQNdrgeErODRWDMT
-X-Gm-Gg: AZFdTZd98LJK16jbK5h1M6USBoGs6eUqxANs7JVzU6slHowR81MMs9/Hxn1WmWtHMqb
-	gI/IIUqH8Xlw2+Y9zdsgFWe1lJXPPMCgQ9NMQeDfURdpAMTmjHHKuVuDesEWNyg3hRIQ5zgBORC
-	Zevv/QET9xCoBf4/y2+ioxJCQxC6u7LAaGX7xW98fMkwClr0o7/rTisx1SxpY0xanxhGYVgA8D+
-	UuCyOVP0cwAiticyNWF9s0/5L4AVOvbH+Ux1RPjSlQwmRRRqTol9y2bPfT3TCgdyAbUY+ObNLYV
-	/xqZ5pejuDo0axIlCJ26HyY7DCGAOwBrPijZvWwQ5jGD4mk2rMTg0S5BZ3H3otYA2FEScmZoEpj
-	squxnB/v5KFKUFO/+r8ndLF+r0Zh1OVOkbGoOsTr85YCmYbfAbMC626uXX6wgxGmLexB6FWyoSq
-	6OMHWPq4m7LIJcsWwy2eQA3GT0WTjs6vFIBuy9j+wzXh2CZTIIFENeHFDnFmqE5P/VEny1BTi7X
-	FbB77ai+LZJTIhNlnR1mHaHwMYphl78ikrbx7KuRwuJxzQDAtZsiovXSbNG5I/qiHTo3pUOUNXv
-	CpZKfcgdeGtir8forbxpm6LInUsHhGetqIgEF3saZV7Rq9lrKio/0GhgFdvAVUVJgcsJaaOeBXZ
-	jD9tsq3fakUTAW9xWhhfakpD/wv+QPbvZ0B6EW02IMzlHxgpQfGL36u6M5MnO8plHBvk/7VokpB
-	XVWAORwTCpdtGL
-X-Received: by 2002:a05:6830:2b29:b0:865:c53f:2d1e with SMTP id 46e09a7af769-866840bed12mr5732247a34.26.1798075879317;
-        Wed, 23 Dec 2026 17:31:19 -0800 (PST)
+        bh=dqaSXlNVNIP0TLQ6DJBJ802lnBMut/HIA2XP1U/mGA8=;
+        b=ExFxE9qVLTp9fwzAwSe7dfmpGNrSTcILnH22eKLuSoXOZJCWZ33dnOSBSR+DuBPy1O
+         U8jxIR7+0B9Diw+XYtd5zeZzTefduBnetfCdvBDWM856CjV1QXgjBynIrIetZLn8iqxG
+         vEcBFCDbeO0Aswsxtum8qx7JRr8EZrrlC/pFpTOPrx+Jpnp6+TPtMjZbHi2uZ2Ee/V+C
+         oD9UiQRYH+aBCGZZXYn/Wwll0ORknZR5HwNSQSANsLfV2tMbfcT4WAwToEAXEIuVkuBi
+         K6QqDVPgfUWKbjtrQL7QGzen/SfigwanjKS9mTxPyeApMO+69uHClJYBeU/OmV5fgpHq
+         dFIA==
+X-Forwarded-Encrypted: i=1; AL+hErF31YGD33K5Ek6UUc2E7xbTLr0C1s050yF83yORG+Vk8S8SLKvEkHQaOsE0lhgndykz1RfwFWgQtPZJ1pipMg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEvPHKgZ45fNejTfQBycHaeVZrU79d2P8ZwApxVOIOBHz5tb0K0
+	ruK2XV+cWa3PKI0CnTNSgDleHre0N5gpafI3BXCnkGLjz6NEvqDX+O0M
+X-Gm-Gg: AZFdTZdkq8nRZToLcuuzAgOVNsCldvB4Cnsz72+K+BwgcA1ILXE76ZMX0Exi1BNMBtl
+	vGCY73DdFlw1wbKwUalG1nI7RkBgr57J1xN6GVvJGWedkuB1begdGEbvinpvuGiam141iU7Yfry
+	RovIGKQpwTFrfUVfWSv26jWB1L3jHpuYRCGSzL9iHVeec37plr297qh5T/oWf+3QO4fxh1M2oUK
+	aKTnW2Y2xFBxQIJ4fbUwGkzW7YdMkDeVIYD6NTlq5o6pa6YVkLjDBNVt31AJfYqD6j74bbtt0vo
+	Yz0cv/RixT2/h8GhH+bRo6AxUJGOLnTIzsTaLoEIhWMXEAi4YpkR0VSOqxAcY/p8fS/W4+K7S51
+	B0EOhw7rK5U8cJfWyiv4hXnjuj53ib+WHNTo5fITbZtvm8R0+kbEyGycUb2zbSLFa0BYbZ3ngzG
+	/OuxKEXv1hdwzLg7YoxNdhKDt11N6y9SD7h94aCVnYl0qj7X6ErD1KBxuKRYIhq0JzL7MNf8Mdp
+	GeE2g1Jx0tIHzWDSeBXxyAP+QHqJViKD8IXwTKrAMvAHRJUJq5AEEY/CGXNUznXSBmFxCqK2gVb
+	yD2XIaoFLWtGU+plZVlMBZyllCE8nlFYBRhJ00i+GTT6cH5HgSenFtLUjzbcQOkW2oqZV1S3/V2
+	zXbXVc+D6nW8H//teLcPmTe7AZfmGJM+1UdWwdlSOk5ltQSFAj1a4gcKDL1k/siEjvAtBtw5MbK
+	h1Hiyo53gv3peFukDhB/VRVvDmnxQLkmmOCw==
+X-Received: by 2002:a05:6820:1384:b0:71b:3b7:f5c0 with SMTP id 006d021491bc7-73ac7d99553mr6117548eaf.66.1798075881039;
+        Wed, 23 Dec 2026 17:31:21 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.17
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:31:18 -0800 (PST)
+        Wed, 23 Dec 2026 17:31:20 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>
@@ -99,17 +99,17 @@ Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 02/12] clocksource/drivers/timer-sp804: Release the clocks of unused timers
-Date: Thu, 24 Dec 2026 01:30:18 +0000
-Message-ID: <20261224013057.3518964-16-oss.patchbox@gmail.com>
+Subject: [PATCH 03/12] clocksource/drivers/integrator-ap: Put the clock of the unused timer
+Date: Thu, 24 Dec 2026 01:30:19 +0000
+Message-ID: <20261224013057.3518964-17-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224013057.3518964-14-oss.patchbox@gmail.com>
 References: <20261224013057.3518964-14-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_173120_520750_2377512B 
-X-CRM114-Status: GOOD (  13.96  )
+X-CRM114-CacheID: sfid-20261223_173122_248664_F4AAB1A5 
+X-CRM114-Status: GOOD (  10.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,75 +131,30 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Integrator/CP has three timers and the driver uses two. For the third one
-integrator_cp_of_init() unmaps the registers but keeps the reference to
-the clock. The same happens when a timer has no interrupt, here and in
-sp804_of_init(). A failed clock lookup leaves the registers mapped.
+Integrator/AP has three timers and the driver uses two. For the third one
+integrator_ap_timer_init_of() disables the clock again but keeps the
+reference to it.
 
-Release both. When the clock cannot be enabled, sp804_get_clock_rate()
-has already put it, so leave these paths alone.
+Put the clock as well.
 
-Fixes: 870e2928cf33 ("ARM: integrator-cp: convert use CLKSRC_OF for timer init")
-Fixes: 7a0eca712118 ("ARM: timer-sp: convert to use CLKSRC_OF init")
+Fixes: beb5818bd012 ("ARM: integrator: move AP timer to clocksource")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/clocksource/timer-sp804.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/clocksource/timer-integrator-ap.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clocksource/timer-sp804.c b/drivers/clocksource/timer-sp804.c
-index d69858427359..b1790edef6b8 100644
---- a/drivers/clocksource/timer-sp804.c
-+++ b/drivers/clocksource/timer-sp804.c
-@@ -318,8 +318,12 @@ static int __init sp804_of_init(struct device_node *np, struct sp804_timer *time
- 		clk2 = clk1;
+diff --git a/drivers/clocksource/timer-integrator-ap.c b/drivers/clocksource/timer-integrator-ap.c
+index a4c700b11dc0..5f736b1ec9a4 100644
+--- a/drivers/clocksource/timer-integrator-ap.c
++++ b/drivers/clocksource/timer-integrator-ap.c
+@@ -217,6 +217,7 @@ static int __init integrator_ap_timer_init_of(struct device_node *node)
  
- 	irq = irq_of_parse_and_map(np, 0);
--	if (irq <= 0)
-+	if (irq <= 0) {
-+		if (clk2 != clk1)
-+			clk_put(clk2);
-+		clk_put(clk1);
- 		goto err;
-+	}
- 
- 	sp804_clkevt_init(timer, base);
- 
-@@ -383,14 +387,15 @@ static int __init integrator_cp_of_init(struct device_node *np)
- 	clk = of_clk_get(np, 0);
- 	if (IS_ERR(clk)) {
- 		pr_err("Failed to get clock\n");
--		return PTR_ERR(clk);
-+		ret = PTR_ERR(clk);
-+		goto err;
- 	}
- 
- 	/* Ensure timer is disabled */
- 	writel(0, base + arm_sp804_timer.ctrl);
- 
- 	if (init_count == 2 || !of_device_is_available(np))
--		goto err;
-+		goto err_put_clk;
- 
- 	sp804_clkevt_init(&arm_sp804_timer, base);
- 
-@@ -402,7 +407,7 @@ static int __init integrator_cp_of_init(struct device_node *np)
- 	} else {
- 		irq = irq_of_parse_and_map(np, 0);
- 		if (irq <= 0)
--			goto err;
-+			goto err_put_clk;
- 
- 		ret = sp804_clockevents_init(base, irq, clk, name);
- 		if (ret)
-@@ -411,6 +416,8 @@ static int __init integrator_cp_of_init(struct device_node *np)
- 
- 	init_count++;
- 	return 0;
-+err_put_clk:
+ 	pr_info("Timer @%p unused\n", base);
+ 	clk_disable_unprepare(clk);
 +	clk_put(clk);
- err:
- 	iounmap(base);
- 	return ret;
+ 
+ 	return 0;
+ }
 -- 
 2.56.1
 
