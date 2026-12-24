@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50461606A321
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 09:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B91A606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 11:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W82YqKib;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGEiRYAd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZPIczuHc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAr3MGMp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5IlpDRYi0snCxeq4y83o3tIXG6xzPH3zs1efhvDQNts=; b=W82YqKiblxI1bsCURt+BTAlAdk
-	3s1D89oP+W+q4zcKlOdqxJmdewTe7UL6fgwJOl4SLLUZ6tdqmn8gL7Etr47+Ulo5mjBafPL38Ijhx
-	lzZodPAzUEy5R7htrpvJ1N3/mA2oiSEMGR07+IKFWXeyAbfMso6FOKPn2fKpzL6IiJ5OPPjd/3ef9
-	WRXaINmPa+U/MLtzuooi+Yi+RGrCtraAJkZBAGpkJtV8pHgcd2Qor9hDoSrUTkEhXK7WefccXQLjX
-	R610AGnYQGCNfWZIiMPXiUeAivlGmifoZRITqNnD69uULGVK7Q5ZRoazNNrtJ4JomEIryaV8f/I0u
-	hMtLg4Bw==;
+	bh=EqjPaYVqjuqtPOqHPrrUPKy/r9h10THuZaxwzWpaH/Y=; b=ZPIczuHcVMXX4LUdu8A1dls/aP
+	j3ls8mCj9D9h9m7OR8RnJqP0Ami0Y5IrRHRQ3wTHW8tevNtn2Io3i1Dra8AIygoGdIsR4b7Qi8Q1m
+	h+xEKFJ84XsLfzhdfW9lgJOVAa79CdqgNRDJ7mKOwLvubehXHA/rGkUGANWaiIeeVNK8w0nvoFePk
+	Tzo8vOhbXvq6gJcaKJ7janvZiV1fu3jd+QXFI4NzDomkBBQYLOqrhhnUhGPtki9i0y856J3cWET99
+	7EwAC6e7mSBZzwXn6hI647HRONtJknf7LDI13Vg61QYH1SwMIcFwRllmjPiUEiGdwwXEjFHDQwMcs
+	4DE4CG/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfbf-0000000EqFy-1VB0;
-	Thu, 24 Dec 2026 09:59:31 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xggZW-0000000Ewfz-0u4t;
+	Thu, 24 Dec 2026 11:01:22 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfbe-0000000EqFQ-0kRp;
-	Thu, 24 Dec 2026 09:59:30 +0000
+	id 1xggZM-0000000Ewdy-3gX8;
+	Thu, 24 Dec 2026 11:01:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5843D612A7;
-	Thu, 24 Dec 2026 09:59:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0D61F000D9;
-	Thu, 24 Dec 2026 09:59:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 451F4410EE;
+	Thu, 24 Dec 2026 11:01:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46DD81F000DD;
+	Thu, 24 Dec 2026 11:01:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798106369;
-	bh=A8d9ro2mXRhHwOFPDxv96EI4bNCWVhEUX1q2fyU1EcE=;
+	s=k20260515; t=1798110072;
+	bh=zgGIOEfZjzXBSIIjV4fJD1b5VWTgA+Y8d7Bo21DONYE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EGEiRYAdfH5AGr3VysF984Euq8iT0kxoILnnkCZmD8X398YbGGkQ/5y6+nosrLEmP
-	 nW78BPTZeqpD6jb5qvY7PGh1bleGSWFrb9CYo18DQu1v3q2AHAeKwTF9O07Rf8yFf1
-	 zMmNkOSkRjXEJJ+kGU6Gxjkp6hGSGLiOOmP9f/LDJ17katUbrOqwnIKvVtFIQlJbhE
-	 3hkDM4ZJEkqj8XbIFfmDr/BV+oYFwFeb5PtDS6aTgP2zjf+UKcXCogqLZcTmZrgjqE
-	 ecIKUhLSxIMjjrUifJjMm6fFrylpJFqaKaNRKsC8j5oiKxaplyZ6ca9z8dB4j2MaBH
-	 17MyydbIUXgGw==
-Date: Thu, 24 Dec 2026 10:59:25 +0100
+	b=KAr3MGMpZ8iqALyptrhCnC/CVpnkoWyNpDBUuktkWQ+8j+sT83dnOYykqhGsyCwV0
+	 5O6ikjkiUyMwW8eJqsAjClGSWHQ2V05Mffvm1jq+PwWYzzON7TL8Hv5HIMupQ4vD00
+	 U+a+r4PT6sdhdBTf00r+4bsPp1Omv+6c5Ba6lNSe0HoK7pyxsGNsj0/NysPWuZGw4v
+	 Rv+VL/Dc1wywpOveEjELy8iIs/g58x9HvDjOhCA/pmdY7bREHnIpSnqfl9FwoknzEz
+	 uKZIEmHojsAF3dq6WCM/3JoAwwnH/fFE4WSexf9qCdqBAVXF/k/YRjQPUA6Gv9OWhr
+	 2K/AcxNiJbHrg==
+Date: Thu, 24 Dec 2026 12:01:08 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	conor+dt@kernel.org, andrew@lunn.ch, krzk+dt@kernel.org, shawn.lin@rock-chips.com, 
-	linux-rockchip@lists.infradead.org, robh@kernel.org, heiko@sntech.de, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261224-fancy-koala-of-business-becb1e@quoll>
-References: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
- <010001a2a64f4437-0375b3a5-9d5a-4c78-87b9-9848ca503c0e-000000@email.amazonses.com>
+To: Ruiqi Liu <Pnut@vip.qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: soc: rockchip: grf: add RK3588 PMU0 GRF
+ and UMS
+Message-ID: <20261224-spiritual-turquoise-dolphin-f8155b@quoll>
+References: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <010001a2a64f4437-0375b3a5-9d5a-4c78-87b9-9848ca503c0e-000000@email.amazonses.com>
+In-Reply-To: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,34 +66,104 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ck9uIFRodSwgMjQgRGVjIDIwMjYgMDQ6Mjk6MDIgKzAwMDAsIEFydGh1ciBTYXlsb3Igd3JvdGU6
-Cj4gUmVnaXN0ZXIgbmxuZXQgZm9yIHRoZSBjb21tdW5pdHktZGV2ZWxvcGVkIFhpR3VhUGkgYm9h
-cmRzLiBUaGUKPiBwcm9qZWN0J3Mgb3JpZ2luYWwgZmlybXdhcmUgdXNlZCBOTG5ldCBhcyB0aGUg
-dmVuZG9yIG5hbWUgaW4gaXRzCj4gYnVpbGQgc3lzdGVtIGluIEFwcmlsIDIwMjMsIGJlZm9yZSB0
-aGUgVjMgd2FzIGludHJvZHVjZWQuCj4gCj4gVGhlIGxldHRlcnMgTkwgbWF5IGJlIHRoZSBwaW55
-aW4gaW5pdGlhbHMgb2YgIuWKquWKmyIgKE51IExpKSwgcGFydAo+IG9mIHRoZSBvcmdhbml6ZXIn
-cyBvbmxpbmUgaGFuZGxlLiBUaGlzIGRlcml2YXRpb24gaXMgdW5jb25maXJtZWQuCj4gS2VlcCB0
-aGUgcHJlZml4IHVzZWQgYnkgZG93bnN0cmVhbSBmaXJtd2FyZSB0byBpZGVudGlmeSB0aGUgVjMu
-Cj4gCj4gTGluazogaHR0cHM6Ly9naXRodWIuY29tLzZhbmc5OTYvbGVkZS9jb21taXQvNTVlNWU4
-MjQ0ZjY2OGU5ODNlY2UzODkxYjJjNmQyOWFhYmQwMjkyMgo+IExpbms6IGh0dHBzOi8vd3d3LnJp
-Z2h0LmNvbS5jbi9mb3J1bS90aHJlYWQtODMwMjgxMS0xLTEuaHRtbAo+IExpbms6IGh0dHBzOi8v
-Z2l0aHViLmNvbS9pbW1vcnRhbHdydC9pbW1vcnRhbHdydC9jb21taXQvZWRmOTE1NGY2ZDI0MzZk
-YTNhZjJkNjY2MDYwNDRjM2VkODQwMTYzOQo+IFNpZ25lZC1vZmYtYnk6IEFydGh1ciBTYXlsb3Ig
-PG1lQGFzYWlsb3Iub3JnPgo+IC0tLQo+IENoYW5nZXMgaW4gdjQ6Cj4gLSBDbGFyaWZ5IHdoaWNo
-IHByb2plY3QgdXNlcyBOTG5ldCBhbmQgZG9jdW1lbnQgdGhlIG5hbWUncyBoaXN0b3J5Cj4gICBh
-cyByZXF1ZXN0ZWQgYnkgQ29ub3IgRG9vbGV5Lgo+IAoKQWNrZWQtYnk6IEtyenlzenRvZiBLb3ps
-b3dza2kgPGtyenlzenRvZi5rb3psb3dza2lAb3NzLnF1YWxjb21tLmNvbT4KCkJlc3QgcmVnYXJk
-cywKS3J6eXN6dG9mCgoKCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX18KTGludXgtcm9ja2NoaXAgbWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1yb2NrY2hpcAo=
+On Thu, Dec 24, 2026 at 01:27:58AM +0800, Ruiqi Liu wrote:
+> Add the "rockchip,rk3588-pmu0-grf" compatible for the RK3588 PMU0
+> General Register File syscon, which hosts the persistent boot-mode
+> scratch register (PMU0_GRF_OS_REG0 at offset 0x80) used across warm
+> reboots by the BootROM and U-Boot.
+> 
+> Also add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to
+> include/dt-bindings/soc/rockchip,boot-mode.h and allow "mode-ums" in
+> grf.yaml's reboot-mode patternProperties.  Upstream U-Boot already
+> defines BOOT_UMS with the same value in
+> arch/arm/include/asm/arch-rockchip/boot_mode.h and handles it in
+> arch/arm/mach-rockchip/boot_mode.c to enter USB Mass Storage recovery
+> mode on "reboot ums".
+> 
+> Testing:
+> - Verified with "make ARCH=arm64 DT_SCHEMA_FILES=soc/rockchip/grf.yaml
+>   dt_binding_check" (0 errors, 0 warnings).
+> - Verified with "make ARCH=arm64 W=1 CHECK_DTBS=y" and explicit
+>   "dt-validate -m" on rk3588-coolpi-cm5-genbook.dtb and
+>   rk3588-coolpi-cm5-evb.dtb together with patch 2/2 (0 new warnings).
+
+Please read other commits first, before inventing such stuff. This is
+never part of commit msg.
+
+> 
+> Tool-assisted development disclosure (per
+> Documentation/process/generated-content.rst):
+> - Research, binding/header drafting, and static schema validation:
+>   Antigravity CLI.
+> - Independent cross-vendor audit: completed via OpenAI Codex
+>   (gpt-6.3-astra, medium; static & privacy review PASS, 2026-12-23).
+
+Neither this.
+
+> 
+> Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+> ---
+>  Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 4 +++-
+>  include/dt-bindings/soc/rockchip,boot-mode.h            | 2 ++
+>  2 files changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> index e94c83d7c138..b781f8a7189f 100644
+> --- a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> +++ b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> @@ -99,6 +99,7 @@ properties:
+>                - rockchip,rk3576-ioc-grf
+>                - rockchip,rk3576-pmu0-grf
+>                - rockchip,rk3576-usb2phy-grf
+> +              - rockchip,rk3588-pmu0-grf
+>                - rockchip,rk3588-usb2phy-grf
+>                - rockchip,rv1103b-pmu-grf
+>                - rockchip,rv1108-grf
+> @@ -234,6 +235,7 @@ allOf:
+>                - rockchip,rk3036-grf
+>                - rockchip,rk3308-grf
+>                - rockchip,rk3368-pmugrf
+> +              - rockchip,rk3588-pmu0-grf
+>                - rockchip,rv1103b-pmu-grf
+>  
+>      then:
+> @@ -246,7 +248,7 @@ allOf:
+>            patternProperties:
+>              # Negative look-ahead to disallow unsupported modes. The '$' has to be
+>              # part of lookahead group to work, instead of trailing outside of ().
+> -            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$))": false
+> +            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$|ums$))": false
+>  
+>    - if:
+>        properties:
+> diff --git a/include/dt-bindings/soc/rockchip,boot-mode.h b/include/dt-bindings/soc/rockchip,boot-mode.h
+> index 4b0914c0989d..6d4f55613474 100644
+> --- a/include/dt-bindings/soc/rockchip,boot-mode.h
+> +++ b/include/dt-bindings/soc/rockchip,boot-mode.h
+> @@ -12,5 +12,7 @@
+>  #define BOOT_RECOVERY		(REBOOT_FLAG + 3)
+>   /* enter fastboot mode */
+>  #define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
+> +/* enter usb mass storage mode */
+> +#define BOOT_UMS		(REBOOT_FLAG + 12)
+
+REBOOT_FLAG + 10? Upstream u-boot uses upstream bindings.
+
+Best regards,
+Krzysztof
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
