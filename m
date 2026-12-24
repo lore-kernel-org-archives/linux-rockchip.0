@@ -2,73 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D9E606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 08:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA1C606A31A
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 09:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yoYZVXRT;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=Z8shjALE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vSFEreKT;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VWPAV7ct
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KKNkHahg8lfb39wI6KSI6n9L0x5xeHGGrO8lyQS4Gt0=; b=yoYZVXRTR/liQjyijSyvvMe+Py
-	ZIM78/f4VAlOAcCGH11bpxpdr9/PpDVXa/q/meDHzGNfazuMjyiV4futVCaT00ddCm5j2LsiDMxNe
-	CB4Br+dq+MCxQfjdJvSsP5KAoutlY+0IdxcJNYnffVGDGWZnMSqDFbjDc2Vei3kTMwj8xGB1SuoCW
-	XzqddVw4dEL6Ml7AhSuL6/0qs5EEu79cDgwfUBUz+PXQ8visltwViCCQJhdMpgXdXjoO8DuVmagcD
-	nalBuhPzXAU/lG7YhT791UXmnyZe1AkAarKHQ1Q5LOyfqjxVdOJgno3bNd06m0gm/YJ2LqEh8pDZi
-	C75nMSAg==;
+	bh=EQF5KVH88ed3ljD10PTu2lH+FXXfijH1UMbJlo/f9A4=; b=vSFEreKT++jk0NvCePGDKoinIC
+	7hBJF985fSCvx2oDx5eDZd1NQspeN5bZ+XDSU3YKZkQRBQtInbqTLKLBALOzZOR6D7Bc2dmRCPfTz
+	YoVTnHlf/vVvkx5KyLEnP9pfWU4Zg32n8yjk/6l+Qi/kaj4nXWhmf8aqGVj6fbz4fWYVbTN01FWEg
+	kJu/d5Xw8UohQGLqgn4HW9uBCbjKydYtRArcIskF4qVRuvTjyizVCjbTKDKvAOl02DtOUv4Vg3/ZY
+	xypRjyULWxH+l1S8kIepnbPybHLNJW7YC/0hswyQlpMOu4UHuQMktDj+7iTqK9q7DD6TTfpc50/oV
+	dYekCNyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeLa-0000000EhQZ-1xZm;
-	Thu, 24 Dec 2026 08:38:50 +0000
-Received: from mx1.wiredblade.com ([162.216.242.36])
+	id 1xgev1-0000000Ejxs-3iUL;
+	Thu, 24 Dec 2026 09:15:27 +0000
+Received: from mail-m158208.netease.com ([47.251.158.208])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeLX-0000000EhOj-45G5
-	for linux-rockchip@lists.infradead.org;
-	Thu, 24 Dec 2026 08:38:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
-	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=tPbBe4rLePVimFKEf0jNzRUF35HArM9XY0ywUdBz5+4=;
-	b=Z8shjALEmU5F1ApAJjkLaFPNM5/6PUBdb1wIN9m+OBpghbPK2YyUe9NktwagjnVLw9C0ysItPxjd+irXraA7cl1DU3jxKCc8/db+xjthrIln6pScb9FGIpbPYKqdyiKKDYC+dRUXlOrdqbEQtTy6XhJ+cPnr99e3xJU7OqI6fYa9gxxxUM6k38TOLdRXEXGOltmfJbMRfaHUg7mGCdseRE3h1wqRUMiMcdB8QHhJFO8UECIzNYg2Cl2PVE
-	mcQ/RshEKA3km15+/OFxCVEHQibNhn4CxyrNanWLri3W4csip+cjkwXBXH+/kZs8k7dqoCaJe8BqnCwvozX7NplSXkmg==
-ARC-Seal: i=1; a=rsa-sha256; cv=none;
-	d=dynu.com; s=mail;
-	b=K7qmRz5VI5jEzSLw0guoY9aSo6FHIZ5TnMGy4bEuHtO1mj69UQfFKW4R07i9F3VNiuiyS9RfRtDX51eRqP86WmmvIBheAr+kq3WngnG9VTuy3LOiP7iGQU+lQBxo9nEgssMkYYFflKdGVPrYYMVYpv6R4epolS7EKc0Xuw80KcGlWBM1s46+W4Fsx96dz8X2ElixhzL97MNXqDkueDmRFFU7ttAnx9C+Gvayt+9bUVDEk5HYlfQwALOg8R
-	HyvHHhnLDxBsWj30Wq+Brsx5p+6ttHP2418HVpzytSRKFs74cbC2jEePV8DPjF0jLlGBnNXd/sTI4z0Wnz+ica7jX7kA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=dynu.com; s=mail;
-	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=tPbBe4rLePVimFKEf0jNzRUF35HArM9XY0ywUdBz5+4=;
-	b=PMUSPr6dYoePbt30kYeMEW0PiLHTVBkpHufgGXcxYCTyk26y4ehw5EwmCoP6ByrQ8Ty9rZqnEcbmvGkawjPLF2exxRhVSg9BbWOXBxSgsFZdO2YkFc1eP7Lsj8o+Izu7MFa/Iqk5qOsfj2UA8hWzbQJXdTdLxolalfVkxwLz3UNJdhM0qMmproVBIlKIe1pQbN7oeKA0Ic/PIE1lEBYMUFBvTj3MdtKUthFk+QsV+mbsVTPomthEhGgegG
-	5vPRkIsbeGIZcV8jWnTi/R59X10q0pnijxYWyZNk+sLkilVCu+pvUckfAhz9/knIuBMtPDVEqGByOFno1Gw2XWY5s0Bg==
-ARC-Authentication-Results: i=1; mx.dynu.com;
-	dkim=none;
-	dmarc=fail
-Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
-	by mx1.wiredblade.com with ESMTPSA
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
-	; Thu, 24 Dec 2026 08:38:44 +0000
-Date: Thu, 24 Dec 2026 10:38:42 +0200
-From: Marius Dinu <marius@psihoexpert.ro>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: linux-rockchip@lists.infradead.org
-Subject: Re: rk3288: the new unremovable xpcs driver breaks video
-Message-ID: <ayzaEpU2k/e/lrBa@GRAPHRT>
-References: <ayqmOrAOREbtzgdZ@GRAPHRT>
- <2692e265-80d5-4c4a-844f-cc6405f99057@rock-chips.com>
+	id 1xgeux-0000000EjxS-2GhQ;
+	Thu, 24 Dec 2026 09:15:26 +0000
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 721d5e2ee;
+	Thu, 24 Dec 2026 17:15:11 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	Marius Dinu <marius@psihoexpert.ro>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Coia Prant <coiaprant@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH] net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
+Date: Thu, 24 Dec 2026 17:15:01 +0800
+Message-Id: <20261224091501.1182434-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <2692e265-80d5-4c4a-844f-cc6405f99057@rock-chips.com>
-Authentication-Results: mx.dynu.com;
-	dkim=none;
-	dmarc=fail
+X-HM-Tid: 0aa2a755400d03a4kunmcafc8623b5b1d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHx1LVk4YGR9JHkoaH0gfGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pOTE5VSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=VWPAV7ct0kzU1hnkBMDN7wCzTSzOJqNXzhn1M+1bSa6dYjmT54FVSKqbab8FjfBh99D/10gwTEy18O8QIVJAETi+rlwZKBLlt+J8keyQ6/nU6zvJ4aVUh4lPI8Ev9io5PyTAe9scL9VGMVVuRw+zj/qtGCcN/mnnLqCV/F4CK40=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=84KvovpmAqqndaT3O4VA/1Rz1adIbIpJApjbLjdKGBQ=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_003848_070296_8A67A7F8 
-X-CRM114-Status: GOOD (  24.05  )
+X-CRM114-CacheID: sfid-20261224_011524_478980_BACDF2C0 
+X-CRM114-Status: GOOD (  11.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,103 +71,105 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCAyMDI2LTEyLTIzIDA4LjQ0LjE5ICsrMDgwMCwgU2hhd24gTGluIHdyb3RlOgo+IAo+
-IAo+IOWcqCAyMDI2LzEyLzIzIOaYn+acn+S4iSAwOjMyLCBNYXJpdXMgRGludSDlhpnpgZM6Cj4g
-PiAgIEhpLgo+ID4gCj4gPiBDb21taXQgYjllN2NiODlhYWM4YzA3M2YyOWQ4OTdkYmY1YmRhMDc4
-MjM3Y2E1ZSBhZGRzIFJvY2tjaGlwIFhQQ1MgZHJpdmVyCj4gPiAoZHJpdmVycy9uZXQvcGNzL3Bj
-cy14cGNzLXJrLmMpLiBXaGVuIHRoYXQgZHJpdmVyIGlzIHNlbGVjdGVkIG9uIGFuIG9sZAo+ID4g
-UkszMjg4IHN5c3RlbSwgc2V2ZXJhbCBvdGhlciBkcml2ZXJzIHN0b3Agd29ya2luZzogcGFuZnJv
-c3QgZ3B1LCByZ2EsIHZvcCwKPiA+IHJrdmRlYywgaGRtaSwgaW9tbXUuCj4gPiAKPiA+IEtlcm5l
-bCBsb2c6Cj4gPiBbICAgIDIuMjkwNTM5XSBbICAgVDY5XSByb2NrY2hpcC1yZ2EgZmY5MjAwMDAu
-cmdhOiBpZ25vcmluZyBkZXBlbmRlbmN5IGZvciBkZXZpY2UsIGFzc3VtaW5nIG5vIGRyaXZlcgo+
-ID4gWyAgICAyLjI5MDY3OF0gWyAgIFQ2OV0gcmt2ZGVjIGZmOWMwMDAwLnZpZGVvLWNvZGVjOiBp
-Z25vcmluZyBkZXBlbmRlbmN5IGZvciBkZXZpY2UsIGFzc3VtaW5nIG5vIGRyaXZlcgo+ID4gWyAg
-ICAyLjI5MDc0MF0gWyAgIFQ2OV0gcmt2ZGVjIGZmOWMwMDAwLnZpZGVvLWNvZGVjOiBpZ25vcmlu
-ZyBkZXBlbmRlbmN5IGZvciBkZXZpY2UsIGFzc3VtaW5nIG5vIGRyaXZlcgo+ID4gWyAgICAyLjI5
-MDg2OF0gWyAgIFQ2OV0gaGFudHJvLXZwdSBmZjlhMDAwMC52aWRlby1jb2RlYzogaWdub3Jpbmcg
-ZGVwZW5kZW5jeSBmb3IgZGV2aWNlLCBhc3N1bWluZyBubyBkcml2ZXIKPiA+IFsgICAgMi4yOTA4
-ODZdIFsgICBUNjldIGhhbnRyby12cHUgZmY5YTAwMDAudmlkZW8tY29kZWM6IGlnbm9yaW5nIGRl
-cGVuZGVuY3kgZm9yIGRldmljZSwgYXNzdW1pbmcgbm8gZHJpdmVyCj4gPiBbICAgIDIuMjkxMTI3
-XSBbICAgVDY5XSBya19pb21tdSBmZjkzMDMwMC5pb21tdTogaWdub3JpbmcgZGVwZW5kZW5jeSBm
-b3IgZGV2aWNlLCBhc3N1bWluZyBubyBkcml2ZXIKPiA+IFsgICAgMi4yOTEyNDFdIFsgICBUNjld
-IHJrX2lvbW11IGZmOTQwMzAwLmlvbW11OiBpZ25vcmluZyBkZXBlbmRlbmN5IGZvciBkZXZpY2Us
-IGFzc3VtaW5nIG5vIGRyaXZlcgo+ID4gWyAgICAyLjI5MTM1M10gWyAgIFQ2OV0gcmtfaW9tbXUg
-ZmY5YTA4MDAuaW9tbXU6IGlnbm9yaW5nIGRlcGVuZGVuY3kgZm9yIGRldmljZSwgYXNzdW1pbmcg
-bm8gZHJpdmVyCj4gPiBbICAgIDIuMjkxNDY1XSBbICAgVDY5XSBya19pb21tdSBmZjljMDQ0MC5p
-b21tdTogaWdub3JpbmcgZGVwZW5kZW5jeSBmb3IgZGV2aWNlLCBhc3N1bWluZyBubyBkcml2ZXIK
-PiA+IFsgICAgMi4yOTE1ODJdIFsgICBUNjldIHJvY2tjaGlwLXZvcCBmZjkzMDAwMC52b3A6IGln
-bm9yaW5nIGRlcGVuZGVuY3kgZm9yIGRldmljZSwgYXNzdW1pbmcgbm8gZHJpdmVyCj4gPiBbICAg
-IDIuMjkxNjAwXSBbICAgVDY5XSByb2NrY2hpcC12b3AgZmY5MzAwMDAudm9wOiBpZ25vcmluZyBk
-ZXBlbmRlbmN5IGZvciBkZXZpY2UsIGFzc3VtaW5nIG5vIGRyaXZlcgo+ID4gWyAgICAyLjI5MTcz
-N10gWyAgIFQ2OV0gcm9ja2NoaXAtdm9wIGZmOTQwMDAwLnZvcDogaWdub3JpbmcgZGVwZW5kZW5j
-eSBmb3IgZGV2aWNlLCBhc3N1bWluZyBubyBkcml2ZXIKPiA+IFsgICAgMi4yOTE3NTRdIFsgICBU
-NjldIHJvY2tjaGlwLXZvcCBmZjk0MDAwMC52b3A6IGlnbm9yaW5nIGRlcGVuZGVuY3kgZm9yIGRl
-dmljZSwgYXNzdW1pbmcgbm8gZHJpdmVyCj4gPiBbICAgIDIuMjkxOTYzXSBbICAgVDY5XSBkd2hk
-bWktcm9ja2NoaXAgZmY5ODAwMDAuaGRtaTogaWdub3JpbmcgZGVwZW5kZW5jeSBmb3IgZGV2aWNl
-LCBhc3N1bWluZyBubyBkcml2ZXIKPiA+IFsgICAgMi4yOTIxMzhdIFsgICBUNjldIHBhbmZyb3N0
-IGZmYTMwMDAwLmdwdTogaWdub3JpbmcgZGVwZW5kZW5jeSBmb3IgZGV2aWNlLCBhc3N1bWluZyBu
-byBkcml2ZXIKPiA+IAo+ID4gSSBkb24ndCBzZWUgYW55IG90aGVyIHJlbGF0ZWQgZXJyb3JzIGlu
-IHRoZSBsb2cuCj4gPiAKPiAKPiBDb3VsZCB5b3UgdHJ5IHRoaXM/Cj4gCj4gZGlmZiAtLWdpdCBh
-L2RyaXZlcnMvbmV0L3Bjcy9LY29uZmlnIGIvZHJpdmVycy9uZXQvcGNzL0tjb25maWcKPiAtLS0g
-YS9kcml2ZXJzL25ldC9wY3MvS2NvbmZpZwo+ICsrKyBiL2RyaXZlcnMvbmV0L3Bjcy9LY29uZmln
-Cj4gQEAgLTI2LDcgKzI2LDcgQEAgY29uZmlnIFBDU19YUENTX1JPQ0tDSElQCj4gICAgICAgICB0
-cmlzdGF0ZSAiUm9ja2NoaXAgWFBDUyBjb250cm9sbGVyIHN1cHBvcnQiCj4gICAgICAgICBkZXBl
-bmRzIG9uIE9GICYmIChBUkNIX1JPQ0tDSElQIHx8IENPTVBJTEVfVEVTVCkKPiArICAgICAgIGRl
-cGVuZHMgb24gUE1fR0VORVJJQ19ET01BSU5TIHx8IENPTVBJTEVfVEVTVAo+ICAgICAgICAgc2Vs
-ZWN0IEdFTkVSSUNfUEhZCj4gLSAgICAgICBzZWxlY3QgUE1fR0VORVJJQ19ET01BSU5TIGlmIFBN
-Cj4gICAgICAgICBoZWxwCj4gICAgICAgICAgIFN1cHBvcnQgZm9yIFhQQ1MgY29udHJvbGxlciBv
-biBSb2NrY2hpcCBSSzM1NnggU29DLgo+IAo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhl
-cm5ldC9zdG1pY3JvL3N0bW1hYy9LY29uZmlnCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9zdG1p
-Y3JvL3N0bW1hYy9LY29uZmlnCj4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvc3RtaWNyby9z
-dG1tYWMvS2NvbmZpZwo+ICsrKyBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L3N0bWljcm8vc3RtbWFj
-L0tjb25maWcKPiBAQCAtMTY5LDcgKzE2OSw3IEBAIGNvbmZpZyBEV01BQ19ST0NLQ0hJUAo+ICAg
-ICAgICAgdHJpc3RhdGUgIlJvY2tjaGlwIGR3bWFjIHN1cHBvcnQiCj4gICAgICAgICBkZWZhdWx0
-IEFSQ0hfUk9DS0NISVAKPiAgICAgICAgIGRlcGVuZHMgb24gT0YgJiYgKEFSQ0hfUk9DS0NISVAg
-fHwgQ09NUElMRV9URVNUKQo+ICAgICAgICAgc2VsZWN0IE1GRF9TWVNDT04KPiAtICAgICAgIHNl
-bGVjdCBQQ1NfWFBDU19ST0NLQ0hJUAo+ICsgICAgICAgc2VsZWN0IFBDU19YUENTX1JPQ0tDSElQ
-IGlmIFBNX0dFTkVSSUNfRE9NQUlOUyB8fCBDT01QSUxFX1RFU1QKPiAgICAgICAgIGhlbHAKPiAg
-ICAgICAgICAgU3VwcG9ydCBmb3IgRXRoZXJuZXQgY29udHJvbGxlciBvbiBSb2NrY2hpcCBSSzMy
-ODggU29DLgo+IAo+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2xpbnV4L3Bjcy9wY3MteHBjcy1yay5o
-Cj4gYi9pbmNsdWRlL2xpbnV4L3Bjcy9wY3MteHBjcy1yay5oCj4gLS0tIGEvaW5jbHVkZS9saW51
-eC9wY3MvcGNzLXhwY3MtcmsuaAo+ICsrKyBiL2luY2x1ZGUvbGludXgvcGNzL3Bjcy14cGNzLXJr
-LmgKPiBAQCAtMiwxMCArMiwxOSBAQAo+ICAjaWZuZGVmIF9fTElOVVhfUENTX1hQQ1NfUk9DS0NI
-SVBfSAo+ICAjZGVmaW5lIF9fTElOVVhfUENTX1hQQ1NfUk9DS0NISVBfSAo+IAo+ICAjaW5jbHVk
-ZSA8bGludXgvZGV2aWNlLmg+Cj4gKyNpbmNsdWRlIDxsaW51eC9lcnIuaD4KPiAgI2luY2x1ZGUg
-PGxpbnV4L29mLmg+Cj4gICNpbmNsdWRlIDxsaW51eC9wY3MvcGNzLXhwY3MuaD4KPiAKPiArI2lm
-IElTX0VOQUJMRUQoQ09ORklHX1BDU19YUENTX1JPQ0tDSElQKQo+ICBzdHJ1Y3QgZHdfeHBjcyAq
-eHBjc19ya19jcmVhdGUoc3RydWN0IGRldmljZSAqZGV2LCBzdHJ1Y3QgZGV2aWNlX25vZGUgKnBj
-cywKPiBpbnQgcG9ydCk7Cj4gKyNlbHNlCj4gK3N0YXRpYyBpbmxpbmUgc3RydWN0IGR3X3hwY3Mg
-KnhwY3NfcmtfY3JlYXRlKHN0cnVjdCBkZXZpY2UgKmRldiwKPiArICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBzdHJ1Y3QgZGV2aWNlX25vZGUgKnBjcywgaW50Cj4g
-cG9ydCkKPiArewo+ICsgICAgICAgcmV0dXJuIEVSUl9QVFIoLUVOT0RFVik7Cj4gK30KPiArI2Vu
-ZGlmCj4gCj4gICNlbmRpZiAvKiBfX0xJTlVYX1BDU19YUENTX1JPQ0tDSElQX0ggKi8KCldvcmtz
-LgpUaGFuayB5b3UhCgo+ID4gVHdvIGNvbW1pdHMgbGF0ZXIsIGluIDVjZDMyMjk1NzllZjk1MmU1
-ZjczY2ZhZWZiNmYwNjdhZDM5NWYxYzcsCj4gPiBDT05GSUdfRFdNQUNfUk9DS0NISVAsIHdoaWNo
-IGlzIHRoZSBldGhlcm5ldCBkcml2ZXIgZm9yIFJLMzI4OCwgYXV0by1zZWxlY3RzCj4gPiBDT05G
-SUdfUENTX1hQQ1NfUk9DS0NISVAuIFNvIHRoaXMgWFBDUyBkcml2ZXIgY2FuJ3QgYmUgcmVtb3Zl
-ZCBhbnltb3JlLgo+ID4gVGhhdCBtZWFucyB0aGUgdXNlciBjYW4gY2hvb3NlIGhhdmluZyBubyB2
-aWRlbyBvciBoYXZpbmcgbm8gbmV0d29yayBmb3IKPiA+IGtlcm5lbCA3LjQuCj4gPiAKPiA+IFll
-cywgSSBrbm93LCBpdCdzIHdlaXJkLiBUaGVyZSdzIG5vIHJlbGF0aW9uIHRoYXQgSSBjYW4gc2Vl
-IGJldHdlZW4gdGhpcwo+ID4gbmV0d29yayBkcml2ZXIgYW5kIHZpZGVvLCBidXQgSSdtIHByZXR0
-eSBzdXJlIHRoaXMgaXMgdGhlIGN1bHByaXQuIEkgZGlkIGEKPiA+IGdpdCBiaXNlY3QgdHdpY2Uu
-IFVzaW5nIGNvbW1pdCBiOWU3Y2I4OWFhYzhjMDczZjI5ZDg5N2RiZjViZGEwNzgyMzdjYTVlCj4g
-PiB3aGVyZSBQQ1NfWFBDU19ST0NLQ0hJUCBjYW4gc3RpbGwgYmUgZGlzYWJsZWQsIHdoZW4gSSBk
-ZXNlbGVjdCB0aGUgZHJpdmVyLAo+ID4gdmlkZW8gd29ya3MsIHdoZW4gSSBzZWxlY3QgaXQsIG5v
-IHZpZGVvLgo+ID4gSSBkaWRuJ3QgdHJ5IGJ1aWxkaW5nIGFueSBvZiB0aGVtIGFzIGEgbW9kdWxl
-cy4KPiA+IAo+ID4gTWFyaXVzIERpbnUKPiA+IAo+ID4gCj4gPiBfX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+ID4gTGludXgtcm9ja2NoaXAgbWFpbGluZyBs
-aXN0Cj4gPiBMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCj4gPiBodHRwOi8vbGlz
-dHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCj4gPiAKCgpf
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2Nr
-Y2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRw
-Oi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+PM_GENERIC_DOMAINS_OF.
+
+RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
+HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
+PSCI. All devices with power-domains then fail to attach to a domain and
+fail probe when CONFIG_MODULES=n:
+
+  rockchip-rga ff920000.rga: ignoring dependency for device,
+  assuming no driver
+  ...
+  panfrost ffa30000.gpu: ignoring dependency for device,
+  assuming no driver
+
+Make PCS_XPCS_ROCKCHIP depend on PM_GENERIC_DOMAINS instead of selecting
+it. Since select ignores dependencies, only select PCS_XPCS_ROCKCHIP from
+DWMAC_ROCKCHIP when the dependency is met, and provide a stub for
+xpcs_rk_create() so DWMAC_ROCKCHIP still builds on RK3288 without the XPCS
+driver. RK356x already gets PM_GENERIC_DOMAINS from ROCKCHIP_PM_DOMAINS.
+
+Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
+Reported-by: Marius Dinu <marius@psihoexpert.ro>
+Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+Tested-by: Marius Dinu <marius@psihoexpert.ro>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
+
+ drivers/net/ethernet/stmicro/stmmac/Kconfig | 2 +-
+ drivers/net/pcs/Kconfig                     | 2 +-
+ include/linux/pcs/pcs-xpcs-rk.h             | 9 +++++++++
+ 3 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c3346b686999..b87f3516128f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -170,7 +170,7 @@ config DWMAC_ROCKCHIP
+ 	default ARCH_ROCKCHIP
+ 	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+ 	select MFD_SYSCON
+-	select PCS_XPCS_ROCKCHIP
++	select PCS_XPCS_ROCKCHIP if PM_GENERIC_DOMAINS || COMPILE_TEST
+ 	help
+ 	  Support for Ethernet controller on Rockchip RK3288 SoC.
+ 
+diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+index 108d47257bee..da06b0a11f97 100644
+--- a/drivers/net/pcs/Kconfig
++++ b/drivers/net/pcs/Kconfig
+@@ -26,8 +26,8 @@ config PCS_XPCS_PLATFORM
+ config PCS_XPCS_ROCKCHIP
+ 	tristate "Rockchip XPCS controller support"
+ 	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
++	depends on PM_GENERIC_DOMAINS || COMPILE_TEST
+ 	select GENERIC_PHY
+-	select PM_GENERIC_DOMAINS if PM
+ 	help
+ 	  Support for XPCS controller on Rockchip RK356x SoC.
+ 
+diff --git a/include/linux/pcs/pcs-xpcs-rk.h b/include/linux/pcs/pcs-xpcs-rk.h
+index e3ca3d51f7c7..34f421a76ebd 100644
+--- a/include/linux/pcs/pcs-xpcs-rk.h
++++ b/include/linux/pcs/pcs-xpcs-rk.h
+@@ -3,9 +3,18 @@
+ #define __LINUX_PCS_XPCS_ROCKCHIP_H
+ 
+ #include <linux/device.h>
++#include <linux/err.h>
+ #include <linux/of.h>
+ #include <linux/pcs/pcs-xpcs.h>
+ 
++#if IS_ENABLED(CONFIG_PCS_XPCS_ROCKCHIP)
+ struct dw_xpcs *xpcs_rk_create(struct device *dev, struct device_node *pcs, int port);
++#else
++static inline struct dw_xpcs *xpcs_rk_create(struct device *dev,
++					     struct device_node *pcs, int port)
++{
++	return ERR_PTR(-ENODEV);
++}
++#endif
+ 
+ #endif /* __LINUX_PCS_XPCS_ROCKCHIP_H */
+-- 
+2.25.1
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
