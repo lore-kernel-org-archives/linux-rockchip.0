@@ -2,69 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761D5606A31A
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 07:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0996F606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 07:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WoN3Kw7a;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKskrE3q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B2kcTBdm;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=auCS2bnO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dtXljsHLvjq9gV2vhWwfMHrlqSgdd5fuF1aXApPlbx8=; b=WoN3Kw7a+6cXaNoqUaCFJq7d+o
-	wSAb68SxiPMnsjIsC9RTRSqUXgCTzkifGf9bW0mph+dj8l0WUbVcIWU+U/IBDlTIRMpjAZkfgSNOL
-	qmrALK7CDasT3aZokmKPBQFRu01JV3J3s4WUVrwzctyfXcUKS6Ms0H2ojX/9qrIC7vP2op0uMyxwI
-	BiW3FzwWmRd9josrojQqCpP3NhVLX9Jv1tMcoYN7Hf5j+HUIZvJI7i0bziXiFOcxE8nqyuNJtqBmW
-	rYo4Wf9EgsceclvJCboQ1+Qc5wQfQDX0lGAUCZhuB32MoWW4ofDCgMQ8+YmNAr4KDk36xZrebWObR
-	6I1I70jQ==;
+	bh=e+MNn0bKtCeX49rXqhGUL5agz4FGz2CtaTGaeQaC6fs=; b=B2kcTBdmTy1/NHADWCN04LxVez
+	HSeZvAte72VapOY9nASHpOhVb8ev/3cxg4DJBLBQz2bC7UaB2HaABgbUHfHZHKLl2uznpkFQz6Dpu
+	oLyur14011l1CvNcXsugpBWx6qCxZvVn75XZ6f2+ojrTzj+JoewPmZ+zdk2M/KT2ges295s8o8uX7
+	i3N/l91k58/NifhaK6ttiej92NF7owXpjYx5EbzgggPK3tL47mX33lZyNImmgk8x/uPJCZHG1liWL
+	ygnXmx8Cw5FSvopSbyaLoWlOvjp9Plmn0LwPbqJW18CchITZTsLCgW+RBj6Xd5yHxyxVcf1TORQ7W
+	eZGmxyTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdHu-0000000EcBD-03n5;
-	Thu, 24 Dec 2026 07:30:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgdN3-0000000EdX1-3KBG;
+	Thu, 24 Dec 2026 07:36:17 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdHr-0000000EcAh-1kcH;
-	Thu, 24 Dec 2026 07:30:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C800D4097E;
-	Thu, 24 Dec 2026 07:30:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F51E1F000D9;
-	Thu, 24 Dec 2026 07:30:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798097454;
-	bh=SFc05MqFFS0hNajyU6mDDUqpKEqQSeWOFYaha29NM8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IKskrE3qMM2cY2pQjiJg7AIhK16I59ZSHR/6PaBTnx2il6er6VumqZnZhQa5O/TCT
-	 ylFiMf0mZs0D4W6xpqlOA0JIpNjK8N+T7vYGLGP+sX8btVV4asG8Zp566SzP0SXABv
-	 LSE3HJ8pMJl+QelYAxmlc70at+XyqZXkfUb67YH4s3R4UbWcHSC9A3CT5XIVSUQsds
-	 X6qEiCzfFh4oLfBcYNmgfYSlyAhKnWGQI59Ly/88fVJiYP5lNI+uV7Dau4m5gDdk5n
-	 cDCz3u1PXp1tFf+47KoCVfeic8Bv29NQ5dBwc0Iwp6WtHMDq6fXuIn99OKLcMgvykO
-	 u1s2MITbMPVfA==
-Date: Thu, 24 Dec 2026 13:00:44 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: =?utf-8?B?5qWK5pm65oiQ?= <jason98166@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Guochun Huang <hero.huang@rock-chips.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Michael Riesch <michael.riesch@collabora.com>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 08/10] phy: rockchip-samsung-dcphy: Support the new
- phy-type and direction binding
-Message-ID: <ayzJz1ROTuDeNhDG@debian>
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
- <20261204-dcphy-rx-v1-v9-8-fad1cfe7f536@gmail.com>
- <ayv7V6zJ4fMbToWq@debian>
- <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
+	id 1xgdN0-0000000EdTx-0SaF
+	for linux-rockchip@lists.infradead.org;
+	Thu, 24 Dec 2026 07:36:16 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TC
+	zp3bblOri0UdoQ4dcwOAmxhyvIkCdcVdgvlFEyN7o=; b=auCS2bnOOngj5cYAyP
+	7mXL3u/kBW8Ex1Qgf5DzAhVmfRnJ8M465R3BhcVdOYKq3Xh91SSKLaJEuzniKYIJ
+	0PoSL0fcvhz6W3xVaEdvYYDjY8QjeXm+pHXr8IwoHAV2eYJwWuH8BjmjfKgqry37
+	coGnDNP/Pt/NwJj+uqIbjHEEU=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3T_5ayyxrkwdVSA--.35280S2;
+	Thu, 24 Dec 2026 15:35:55 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH] media: verisilicon: validate AV1 input tile ranges
+Date: Thu, 24 Dec 2026 07:35:54 +0000
+Message-Id: <20261224073554.1581766-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
+X-CM-TRANSID: _____wD3T_5ayyxrkwdVSA--.35280S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3CFW3Ar17KFW3tFWxCr4fAFb_yoWktFyDpF
+	90vrW7Kr4aqrnrWF1xtr1rua9Ik397WFy5GrZrWw15Zry3tFn7WF1kXa4ayayDAr93ZFWY
+	yF15Kw47Cw47Zr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8cTQUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Rvu-Gssy1sUawAA3Q
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_233614_613342_2924C651 
+X-CRM114-Status: GOOD (  19.70  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,34 +71,332 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVGh1LCBEZWMgMjQsIDIwMjYgYXQgMTE6NDU6MjVBTSArMDgwMCwg5qWK5pm65oiQIHdyb3Rl
-Ogo+IEhpIE1hbmksCj4gCj4gT24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMTA6MTg6NTJQTSArMDUz
-MCwgTWFuaXZhbm5hbiBTYWRoYXNpdmFtIHdyb3RlOgo+ID4gPiArIGJvb2wgbGVnYWN5X21pc21h
-dGNoOwo+ID4KPiA+IEhvdyBhYm91dCAndHlwZV9taXNtYXRjaCcgb3Igc29tZXRoaW5nIG1vcmUg
-ZGVzY3JpcHRpdmU/Cj4gCj4gVGhlIGRlc2lnbiBjb21lcyBmcm9tIHRoZSB2NSBkaXNjdXNzaW9u
-IFsxXTogcGh5LXR5cGUgZGVmYXVsdHMgdG8gRC1QSFkKPiBzbyB0aGF0IHRoZSBleGlzdGluZyBE
-VFMgZG8gbm90IG5lZWQgYW55IGNoYW5nZS4KPiAKPiBUaGlzIGlzIGFsc28gd2hhdCBsZWFkcyB0
-byB0aGUgbWlzbWF0Y2ggY2FzZTogYSBuZXcgRFRTIHRoYXQgdXNlcyB0aGUKPiBQSFlfVFlQRV9D
-UEhZIGNlbGwgd2l0aG91dCBzZXR0aW5nIHBoeS10eXBlLgo+IAo+IEkgd291bGQgcHJlZmVyIHRv
-IGtlZXAgImxlZ2FjeSIgaW4gdGhlIG5hbWUsIHNvIHRoYXQgYW55b25lIHJlYWRpbmcKPiBvbmx5
-IHRoZSBkcml2ZXIgY2FuIHRlbGwgdGhlIG1pc21hdGNoIGNvbWVzIGZyb20gbWl4aW5nIHRoZSBv
-bGQgYW5kCj4gbmV3IGZvcm1zLCBhbmQgc3dpdGNoIHRvIHRoZSBuZXcgZm9ybSBieSBzZXR0aW5n
-IHBoeS10eXBlIGFuZCB0aGUKPiBkaXJlY3Rpb24uCj4gCj4gSG93IGFib3V0IGxlZ2FjeV90eXBl
-X21pc21hdGNoPyBJdCBrZWVwcyBib3RoIG1lYW5pbmdzOiB0aGUgbWlzbWF0Y2gKPiBjb21lcyBm
-cm9tIHRoZSBvbGQgY2VsbCwgYW5kIGl0IGlzIGEgdHlwZSBtaXNtYXRjaC4KPiAKCidsZWdhY3kn
-IGRvZXNuJ3QgZ2l2ZSBjb250ZXh0IGFib3V0ICdsZWdhY3kgRFQnLiBTbyB1c2UgJ2xlZ2FjeV9k
-dF9waHlfdHlwZScKbWF5YmU/CgotIE1hbmkKCi0tIArgrq7grqPgrr/grrXgrqPgr43grqPgrqng
-r40g4K6a4K6k4K6+4K6a4K6/4K614K6u4K+NCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgtcm9j
-a2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
+The VPU981 AV1 decoder advances AV1_INPUT_STREAM to the 16-byte-aligned
+first tile offset, but programs the stream and buffer lengths from the
+unadjusted source plane. The tile offsets and sizes also reach hardware
+without being checked against the payload.
+
+Validate each tile range against the payload and derive both programmed
+lengths from the adjusted input address. KUnit coverage checks a valid
+aligned window and rejects invalid offsets, sizes, payload lengths, and
+ordering.
+
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: Hantro AV1 input KUnit: 5/5 under QEMU; W=1 Verisilicon and
+full x86_64 builds; checkpatch; git apply --check. No physical VPU981
+hardware was available.
+Verification summary: https://gist.github.com/shaos26/17a6aeaa7082eb8111f61285fbc7dff7
+
+drivers/media/platform/verisilicon/Kconfig         |   11 ++
+ drivers/media/platform/verisilicon/Makefile        |    2 
+ drivers/media/platform/verisilicon/hantro_av1.c    |   31 ++++++
+ drivers/media/platform/verisilicon/hantro_av1.h    |   10 ++
+ .../media/platform/verisilicon/hantro_av1_test.c   |  104 ++++++++++++++++++++
+ .../verisilicon/rockchip_vpu981_hw_av1_dec.c       |   37 ++++---
+ 6 files changed, 178 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/Kconfig b/drivers/media/platform/verisilicon/Kconfig
+index 3272a24db71d2..99c0062447181 100644
+--- a/drivers/media/platform/verisilicon/Kconfig
++++ b/drivers/media/platform/verisilicon/Kconfig
+@@ -68,3 +68,14 @@ config VIDEO_HANTRO_STM32MP25
+ 	default y
+ 	help
+ 	  Enable support for STM32MP25 SoCs.
++
++config VIDEO_HANTRO_AV1_KUNIT_TEST
++	bool "KUnit tests for Hantro AV1 input validation" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	depends on VIDEO_HANTRO=y
++	default KUNIT_ALL_TESTS
++	help
++	  Verify validation of userspace-provided AV1 tile offsets and sizes.
++	  Reject tile ranges that extend beyond the compressed input payload.
++	  Check the input DMA window derived from a valid tile group.
++	  These tests run without a Rockchip VPU.
+diff --git a/drivers/media/platform/verisilicon/Makefile b/drivers/media/platform/verisilicon/Makefile
+index a1dd6c2d29be3..682156bb3f430 100644
+--- a/drivers/media/platform/verisilicon/Makefile
++++ b/drivers/media/platform/verisilicon/Makefile
+@@ -43,3 +43,5 @@ hantro-vpu-$(CONFIG_VIDEO_HANTRO_SUNXI) += \
+ 
+ hantro-vpu-$(CONFIG_VIDEO_HANTRO_STM32MP25) += \
+ 		stm32mp25_vpu_hw.o
++
++obj-$(CONFIG_VIDEO_HANTRO_AV1_KUNIT_TEST) += hantro_av1_test.o
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.c b/drivers/media/platform/verisilicon/hantro_av1.c
+index 2e79de145f484..523027d7e2111 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.c
++++ b/drivers/media/platform/verisilicon/hantro_av1.c
+@@ -428,6 +428,37 @@ int hantro_av1_prepare_run(struct hantro_ctx *ctx)
+ 	return hantro_av1_tiles_reallocate(ctx);
+ }
+ 
++int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
++		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
++		     struct hantro_av1_input_buffer *params)
++{
++	u32 first_offset, offset;
++	unsigned int i;
++
++	if (!entries || !num_tiles || !params || src_len > src_buf_len)
++		return -EINVAL;
++
++	first_offset = entries[0].tile_offset;
++	if (first_offset >= src_len)
++		return -EINVAL;
++
++	for (i = 0; i < num_tiles; i++) {
++		u32 tile_offset = entries[i].tile_offset;
++
++		if (tile_offset < first_offset || tile_offset > src_len ||
++		    entries[i].tile_size > src_len - tile_offset)
++			return -EINVAL;
++	}
++
++	offset = first_offset & ~0xf;
++	params->offset = offset;
++	params->start_bit = (first_offset & 0xf) * 8;
++	params->stream_len = src_len - offset;
++	params->buffer_len = src_buf_len - offset;
++
++	return 0;
++}
++
+ static int hantro_av1_get_msb(u32 n)
+ {
+ 	if (n == 0)
+diff --git a/drivers/media/platform/verisilicon/hantro_av1.h b/drivers/media/platform/verisilicon/hantro_av1.h
+index d91c814eefcb6..7cf02a9540d13 100644
+--- a/drivers/media/platform/verisilicon/hantro_av1.h
++++ b/drivers/media/platform/verisilicon/hantro_av1.h
+@@ -8,6 +8,13 @@
+ #define MAX_FRAME_DISTANCE	31
+ #define AV1DEC_MAX_PIC_BUFFERS	24
+ 
++struct hantro_av1_input_buffer {
++	u32 offset;
++	u32 start_bit;
++	u32 stream_len;
++	u32 buffer_len;
++};
++
+ #define SCALE_NUMERATOR 8
+ #define SUPERRES_SCALE_DENOMINATOR_MIN (SCALE_NUMERATOR + 1)
+ 
+@@ -47,6 +54,9 @@ size_t hantro_av1_chroma_size(struct hantro_ctx *ctx);
+ void hantro_av1_exit(struct hantro_ctx *ctx);
+ int hantro_av1_init(struct hantro_ctx *ctx);
+ int hantro_av1_prepare_run(struct hantro_ctx *ctx);
++int hantro_av1_input(const struct v4l2_ctrl_av1_tile_group_entry *entries,
++		     unsigned int num_tiles, u32 src_len, u32 src_buf_len,
++		     struct hantro_av1_input_buffer *params);
+ void hantro_av1_set_global_model(struct hantro_ctx *ctx);
+ int hantro_av1_tile_log2(int target);
+ int hantro_av1_get_dist(struct hantro_ctx *ctx, int a, int b);
+diff --git a/drivers/media/platform/verisilicon/hantro_av1_test.c b/drivers/media/platform/verisilicon/hantro_av1_test.c
+new file mode 100644
+index 0000000000000..836c5aefde7a5
+--- /dev/null
++++ b/drivers/media/platform/verisilicon/hantro_av1_test.c
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <linux/module.h>
++#include <kunit/test.h>
++
++#include "hantro.h"
++#include "hantro_av1.h"
++
++static void hantro_av1_input_buffer_params_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 19, .tile_size = 20 },
++		{ .tile_offset = 64, .tile_size = 64 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, params.offset, (u32)16);
++	KUNIT_EXPECT_EQ(test, params.start_bit, (u32)24);
++	KUNIT_EXPECT_EQ(test, params.stream_len, (u32)112);
++	KUNIT_EXPECT_EQ(test, params.buffer_len, (u32)240);
++}
++
++static void hantro_av1_input_buffer_offset_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entry = {
++		.tile_offset = 129,
++		.tile_size = 1,
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	entry.tile_offset = 128;
++	entry.tile_size = 0;
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_size_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entry = {
++		.tile_offset = 96,
++		.tile_size = 33,
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(&entry, 1, 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_group_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 16, .tile_size = 32 },
++		{ .tile_offset = 120, .tile_size = 9 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 256, 128, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static void hantro_av1_input_buffer_order_test(struct kunit *test)
++{
++	struct v4l2_ctrl_av1_tile_group_entry entries[] = {
++		{ .tile_offset = 32, .tile_size = 8 },
++		{ .tile_offset = 31, .tile_size = 1 },
++	};
++	struct hantro_av1_input_buffer params;
++	int ret;
++
++	ret = hantro_av1_input(entries, ARRAY_SIZE(entries), 128, 256, &params);
++	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
++}
++
++static struct kunit_case hantro_av1_test_cases[] = {
++	KUNIT_CASE(hantro_av1_input_buffer_params_test),
++	KUNIT_CASE(hantro_av1_input_buffer_offset_test),
++	KUNIT_CASE(hantro_av1_input_buffer_size_test),
++	KUNIT_CASE(hantro_av1_input_buffer_group_test),
++	KUNIT_CASE(hantro_av1_input_buffer_order_test),
++	{}
++};
++
++static struct kunit_suite hantro_av1_test_suite = {
++	.name = "hantro-av1-input",
++	.test_cases = hantro_av1_test_cases,
++};
++
++kunit_test_suite(hantro_av1_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for Hantro AV1 input validation");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb50..f3183e256793e 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1323,29 +1323,19 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
+ 
+ static void
+ rockchip_vpu981_av1_dec_set_input_buffer(struct hantro_ctx *ctx,
+-					 struct vb2_v4l2_buffer *vb2_src)
++						 struct vb2_v4l2_buffer *vb2_src,
++						 const struct hantro_av1_input_buffer *input)
+ {
+-	struct hantro_av1_dec_hw_ctx *av1_dec = &ctx->av1_dec;
+-	struct hantro_av1_dec_ctrls *ctrls = &av1_dec->ctrls;
+-	const struct v4l2_ctrl_av1_tile_group_entry *group_entry =
+-	    ctrls->tile_group_entry;
+ 	struct hantro_dev *vpu = ctx->dev;
+ 	dma_addr_t src_dma;
+-	u32 src_len, src_buf_len;
+-	int start_bit, offset;
+ 
+ 	src_dma = vb2_dma_contig_plane_dma_addr(&vb2_src->vb2_buf, 0);
+-	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
+-	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
+-
+-	start_bit = (group_entry[0].tile_offset & 0xf) * 8;
+-	offset = group_entry[0].tile_offset & ~0xf;
+ 
+-	hantro_reg_write(vpu, &av1_strm_buffer_len, src_buf_len);
+-	hantro_reg_write(vpu, &av1_strm_start_bit, start_bit);
+-	hantro_reg_write(vpu, &av1_stream_len, src_len);
++	hantro_reg_write(vpu, &av1_strm_buffer_len, input->buffer_len);
++	hantro_reg_write(vpu, &av1_strm_start_bit, input->start_bit);
++	hantro_reg_write(vpu, &av1_stream_len, input->stream_len);
+ 	hantro_reg_write(vpu, &av1_strm_start_offset, 0);
+-	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + offset);
++	hantro_write_addr(vpu, AV1_INPUT_STREAM, src_dma + input->offset);
+ }
+ 
+ static void
+@@ -1377,6 +1367,10 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 	struct vb2_v4l2_buffer *vb2_src;
++	struct hantro_av1_dec_ctrls *ctrls = &ctx->av1_dec.ctrls;
++	struct hantro_av1_input_buffer input;
++	size_t src_len, src_buf_len;
++	u32 num_tiles;
+ 	int ret;
+ 
+ 	hantro_start_prepare_run(ctx);
+@@ -1391,6 +1385,15 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 		goto prepare_error;
+ 	}
+ 
++	num_tiles = (u32)ctrls->frame->tile_info.tile_cols *
++		ctrls->frame->tile_info.tile_rows;
++	src_len = vb2_get_plane_payload(&vb2_src->vb2_buf, 0);
++	src_buf_len = vb2_plane_size(&vb2_src->vb2_buf, 0);
++	ret = hantro_av1_input(ctrls->tile_group_entry, num_tiles,
++			       src_len, src_buf_len, &input);
++	if (ret)
++		goto prepare_error;
++
+ 	hantro_av1_clean_refs(ctx);
+ 	hantro_av1_frame_ref(ctx, vb2_src->vb2_buf.timestamp);
+ 
+@@ -1430,7 +1433,7 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 	hantro_reg_write(vpu, &av1_timeout_override_e, 1);
+ 
+ 	rockchip_vpu981_av1_dec_set_output_buffer(ctx);
+-	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src);
++	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src, &input);
+ 
+ 	hantro_end_prepare_run(ctx);
+ 
+
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
