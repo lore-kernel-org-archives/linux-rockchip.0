@@ -2,63 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED4F606A333
-	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 04:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6600E606A33B
+	for <linux-rockchip@archiver.kernel.org>; Thu, 24 Dec 2026 04:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vvSsjh2i;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=rCtC6cPU;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=CNV5BPNd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NFGq8ryG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=flL6Gdsk;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=SvBpxP56
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-ID:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:To:From:References:In-Reply-To:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NPuCg1gCpx60kJB0cxTxz9AMV4RISUlRcXAZtOqMra8=; b=vvSsjh2ijc4mMb+/eiwRZ7WOl1
-	cV6qwoinw1FNmw2BbEo/GcHq9q5qiU/TAY9tZn4SguIo2hrF6GqQFNGl3i//Lc4TMdo3xW8518Qe8
-	U0u2NRPgQ3PovMUREFrrkqyUT+CRz4fBa4iFWvowaGnasHaAVXaipJJPlV5EIzZffEtgR663ZmsK5
-	00NE4OpvVVbaZEhe102aAWNg3be8wnMUpCaH6d95i7jjZp2b2WfpIjqg/rprqNeGp3fG4kq33Wwbu
-	G+iJy6oUC1ABU2zHrthsGonHp31jQVcSPNSqSQeXlRtWQpa9JA8RreoqXlyDG+uTH1Y+DJb0CyX9M
-	Qd/qofwA==;
+	bh=fFAONJi6UtzYu3XINUxfja4pFIEY7rGglMdsZ/zK870=; b=NFGq8ryGuq851fH7hiqTtBoqOt
+	u8bimGO+OXi57sMzdo2VS9Y13EA5OjQVxxHenNdDKlxPP8czdPlxxXJv+vjqDuj8fcye0sfhX0BsR
+	+aC/eGj3HvrRAqMPFzTPllKftaeLrX2KVdNlw1SiCfyzqtiqKNkU7Iq3LB+VQo7lt8wIDh5MrD1aU
+	HOYPZjnp1eQeF77cD5hIQjj7wFI0y0La0B2BFAUoFQMSDC4wVT6G4Vq5ud/8iEjqDuTlM7d8PEg6f
+	7iRreJqWSbGRcNV1Mhe2AAdCi7NPgr/jmM53fraR2h3VFQBMVY/4w3sx9ktsDk+qGi9xpGn/yV6ZE
+	d2HwTJEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaRE-0000000ERvL-39ua;
-	Thu, 24 Dec 2026 04:28:24 +0000
-Received: from a48-61.smtp-out.amazonses.com ([54.240.48.61])
+	id 1xgaRw-0000000ESE7-10pg;
+	Thu, 24 Dec 2026 04:29:08 +0000
+Received: from a48-60.smtp-out.amazonses.com ([54.240.48.60])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgaRA-0000000ERta-2pxc;
-	Thu, 24 Dec 2026 04:28:22 +0000
+	id 1xgaRt-0000000ESCm-0TyR;
+	Thu, 24 Dec 2026 04:29:07 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1798086497;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=C6ERAfyfJaFXskPPipQzjAZpmIy5Qs1A3iFc0jZtEVY=;
-	b=rCtC6cPUZda3atO5NVIQglRNTChjtzM6OdTyfI9Yi/Wddn8Jovs//lGrTegM8RLu
-	dV8DdQD24iHSmuTxnsBTp7hcj9cCvqtEEGm1awSu+/x8DJ/ia2RR7wF8eD44tUKUeNY
-	EcjpYXVsrqjP1iHXNP+5MbIoNYy3ICCzD/Sjp+OQ=
+	d=asailor.org; t=1798086542;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=UHvP5meqG1/OrdkVfkt6USNGWWL/zgZAWVtCGoK7u0k=;
+	b=flL6GdskfnSWhEB5xg9DyANrWQ2ph02usAOXqjkLHOTRaOefrDLn0GHIDXK8ow1e
+	xBN8IHPRGExrqGsj98J02LLikDYMma5xQh8vH3VK2dFcEPZY/jChLtmSqBh/+uZ44ok
+	XyIjsFyPJP+Fv/NKXkcJ4hzKfcsxra6n0viMkTc4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798086497;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=C6ERAfyfJaFXskPPipQzjAZpmIy5Qs1A3iFc0jZtEVY=;
-	b=CNV5BPNdhZBJGsNwzvM1bkbtTWOcXUQJSZvg4v+3rts/nddlFEyzj1NcXAiFDxDJ
-	MwNnHZbVpNNq2prwrV+s86vp05BabkvOHDk3vmROkoUk/QRA40eYiW29XPXC8EtDgFv
-	7hO/aKS5J7d76XS06QD4pmgc3vMoaB4syQctsrm4=
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798086542;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=UHvP5meqG1/OrdkVfkt6USNGWWL/zgZAWVtCGoK7u0k=;
+	b=SvBpxP564YCaCd5+Qp3QiP0FvJ1U5IAg6613frYlKKTNWQmYPZLCTMJHNX4B7TDJ
+	BzAahStdFD4w63BxA8xdGPPpiEDdHFKgIdgEKGXEfhuGozYR7DotxG5kN1S6RuiN2L4
+	WP/+2R8uRb2+tCFY9Fw2Jb5lOSLGoVtqMEUZfq1Y=
+In-Reply-To: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
+References: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
 From: Arthur Saylor <me@asailor.org>
 To: heiko@sntech.de, devicetree@vger.kernel.org
 Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
 	shawn.lin@rock-chips.com, andrew@lunn.ch, 
 	linux-arm-kernel@lists.infradead.org, 
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
-Date: Thu, 24 Dec 2026 04:28:17 +0000
+Subject: [PATCH v4 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a2a64f4437-0375b3a5-9d5a-4c78-87b9-9848ca503c0e-000000@email.amazonses.com>
+Date: Thu, 24 Dec 2026 04:29:02 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.24-54.240.48.61
+X-SES-Outgoing: 2026.12.24-54.240.48.60
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_202820_802752_C4B59027 
-X-CRM114-Status: UNSURE (   9.31  )
+X-CRM114-CacheID: sfid-20261223_202905_225093_696B03E8 
+X-CRM114-Status: UNSURE (   4.73  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -70,71 +72,41 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the NLnet XiGuaPi V3, a community-developed
-RK3568 board with eMMC, microSD, two RTL8211F Gigabit Ethernet PHYs,
-HDMI, USB, a PWM fan and PCIe expansion slots. It registers the vendor
-prefix and board compatible and adapts KCrO's board support for mainline.
-
-Thanks to Conor and Heiko for discussing the vendor name, and to Andrew
-for reviewing the Ethernet nodes.
-
-Changes in v4:
-- Keep nlnet,xiguapi-v3 and describe NLnet as the XiGuaPi hardware
-  project in the vendor registry. Patch 1 explains where the name
-  was found and why the existing prefix was retained.
-- Drop the 800 ms microSD power delay in patch 3 following Sashiko's
-  review. Keep the SDR50 limit. Andrew's review covers only the
-  unchanged GMAC and MDIO nodes.
-- Patch 2 is unchanged.
-
-Changes in v3:
-- Use my real name and preserve the original DTS author's attribution.
-- Model the shared PCIe 3.0 reference clock, let SDHCI discover HS200
-  support and use GPIO card detection with a pull-up.
-
-Changes in v2:
-- Keep the three supplies sharing GPIO0_D4 enabled, enable I2S0 for
-  HDMI audio and allow power cycling of the microSD card.
-
-The bindings and DTB passed schema validation. The only change to the
-compiled DTB since v3 is the removal of the microSD delay override.
-
-The board booted from the same microSD card on three consecutive cold
-starts. With the same kernel, Linux detected the card 1.87-1.88 s
-after kernel start, compared with 3.48 s on v3. The card was also
-detected after removal and reinsertion while running from an initramfs.
-The DTB read back from the card matched the build on all four occasions.
-The card ran in 4-bit SD High Speed mode at 50 MHz and 3.3 V. This
-test did not exercise UHS-I SDR50.
-
-The eMMC negotiated 8-bit HS200 at 200 MHz and 1.8 V on each boot.
-A 4 KiB read succeeded with the block device set read-only.
-
-I used Codex to help adapt the DTS, prepare the bindings and patch
-text, and collect and compare the test logs.
-
-  dt-bindings: vendor-prefixes: Add NLnet
-  dt-bindings: arm: rockchip: Add NLnet XiGuaPi V3
-  arm64: dts: rockchip: Add NLnet XiGuaPi V3
-
-Vendor discussion: https://lore.kernel.org/r/20261220-impose-yam-f3a8ffb9b3d7@spud
-Ethernet review: https://lore.kernel.org/r/f8cd393d-9b80-466d-a212-f0661751381f@lunn.ch
-v3: https://lore.kernel.org/r/010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com
-v2: https://lore.kernel.org/r/010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.amazonses.com
-v1: https://lore.kernel.org/r/010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+UmVnaXN0ZXIgbmxuZXQgZm9yIHRoZSBjb21tdW5pdHktZGV2ZWxvcGVkIFhpR3VhUGkgYm9hcmRz
+LiBUaGUKcHJvamVjdCdzIG9yaWdpbmFsIGZpcm13YXJlIHVzZWQgTkxuZXQgYXMgdGhlIHZlbmRv
+ciBuYW1lIGluIGl0cwpidWlsZCBzeXN0ZW0gaW4gQXByaWwgMjAyMywgYmVmb3JlIHRoZSBWMyB3
+YXMgaW50cm9kdWNlZC4KClRoZSBsZXR0ZXJzIE5MIG1heSBiZSB0aGUgcGlueWluIGluaXRpYWxz
+IG9mICLliqrlipsiIChOdSBMaSksIHBhcnQKb2YgdGhlIG9yZ2FuaXplcidzIG9ubGluZSBoYW5k
+bGUuIFRoaXMgZGVyaXZhdGlvbiBpcyB1bmNvbmZpcm1lZC4KS2VlcCB0aGUgcHJlZml4IHVzZWQg
+YnkgZG93bnN0cmVhbSBmaXJtd2FyZSB0byBpZGVudGlmeSB0aGUgVjMuCgpMaW5rOiBodHRwczov
+L2dpdGh1Yi5jb20vNmFuZzk5Ni9sZWRlL2NvbW1pdC81NWU1ZTgyNDRmNjY4ZTk4M2VjZTM4OTFi
+MmM2ZDI5YWFiZDAyOTIyCkxpbms6IGh0dHBzOi8vd3d3LnJpZ2h0LmNvbS5jbi9mb3J1bS90aHJl
+YWQtODMwMjgxMS0xLTEuaHRtbApMaW5rOiBodHRwczovL2dpdGh1Yi5jb20vaW1tb3J0YWx3cnQv
+aW1tb3J0YWx3cnQvY29tbWl0L2VkZjkxNTRmNmQyNDM2ZGEzYWYyZDY2NjA2MDQ0YzNlZDg0MDE2
+MzkKU2lnbmVkLW9mZi1ieTogQXJ0aHVyIFNheWxvciA8bWVAYXNhaWxvci5vcmc+Ci0tLQpDaGFu
+Z2VzIGluIHY0OgotIENsYXJpZnkgd2hpY2ggcHJvamVjdCB1c2VzIE5MbmV0IGFuZCBkb2N1bWVu
+dCB0aGUgbmFtZSdzIGhpc3RvcnkKICBhcyByZXF1ZXN0ZWQgYnkgQ29ub3IgRG9vbGV5LgoKZGlm
+ZiAtLWdpdCBhL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy92ZW5kb3ItcHJlZml4
+ZXMueWFtbCBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy92ZW5kb3ItcHJlZml4
+ZXMueWFtbAppbmRleCA1NDcxYTA2ZjkzZjEuLjlmNDFlMjgzZjY1MSAxMDA2NDQKLS0tIGEvRG9j
+dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCisrKyBi
+L0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy92ZW5kb3ItcHJlZml4ZXMueWFtbApA
+QCAtMTIxNCw2ICsxMjE0LDggQEAgcGF0dGVyblByb3BlcnRpZXM6CiAgICAgZGVzY3JpcHRpb246
+IE5pcHBvbiBDZXJhbWljIENvLiwgTHRkLgogICAiXm5pbnRlbmRvLC4qIjoKICAgICBkZXNjcmlw
+dGlvbjogTmludGVuZG8KKyAgIl5ubG5ldCwuKiI6CisgICAgZGVzY3JpcHRpb246IE5MbmV0IChY
+aUd1YVBpIGhhcmR3YXJlIHByb2plY3QpCiAgICJebmx0LC4qIjoKICAgICBkZXNjcmlwdGlvbjog
+TkxUIFRlY2hub2xvZ2llcywgTHRkLgogICAiXm5va2lhLC4qIjoKCl9fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlz
+dApMaW51eC1yb2NrY2hpcEBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRl
+YWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcm9ja2NoaXAK
