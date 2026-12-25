@@ -2,63 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349F2606A31A
-	for <linux-rockchip@archiver.kernel.org>; Fri, 25 Dec 2026 08:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E16C606A31A
+	for <linux-rockchip@archiver.kernel.org>; Fri, 25 Dec 2026 08:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0hv3cXxn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG2zoIti
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JTdLYftY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=kPaRN7Ap
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sLntVE3CucaroMWxkbjOxpOjv5EPrJPh+y4QNWe1YaA=; b=0hv3cXxnXXwW35T9w0ojrTQ7WI
-	YPTtk7VNOFXTVPbK8wzSvRtA9nFRY9oI5Tkt64x5LUKEDELj0epMsCxARfcsGYARgZVvPbZMP+KZ8
-	hTrI6qKqBbvlwT2ltyRRbK8Air16lUUUM701ArYd782gY8RdJtwd4W+aNwHCmkREh1dcb5btNoixW
-	w6kpugeyS5CQcy8uLMrCLCYuXR2a3Ksf1xj4Zxmoa2/U5OY2fFGaqh8+7kWB3+r0wrKwOjK7ZjN9i
-	+1MpOTw2c6KasqshLxqY/7u+UySbIYiMhvBKS/oJGjWuVJNQnGc6j4cLpClF/+TvFNfOreDQHnhlZ
-	2bHkXQCQ==;
+	bh=qJ/fh9oWsCkOE0o3JK1mDMVJxPp/9q11cmR5nHs1IQ8=; b=JTdLYftYy0cqA+CBCN2fCUwysU
+	IXcZVOm3FW2O3b1HwxTdYswzbpyDnrZ+vbbt7Kxkyu/KyjhZ7ejUZ+3ytBI80vav10GcCRsklXv7P
+	eNoaUJQA411hO4wAZwtfLLZ9Qrg4cRJKBvya9P0YQvzj67YbOEl5bt+s7Q/55HyopG0m4ZKeSjsE0
+	yCGbZe2KsGDWvTP0+YqmMT7Jmx+/8svYdpOnPVhhKwNkIRfEAYaSdCsvgoHhu6WQhE9eAbF5IRMRW
+	w3Ppp9SK8qMOxgrs+42O86KK5dXmYIhBYdeVelALOY9sU7TljzhcicHEklELwCh3mTNue88UPZxqS
+	qicugT7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0t7-0000000G97M-2Dud;
-	Fri, 25 Dec 2026 08:42:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xh18Y-0000000G9q4-3cc2;
+	Fri, 25 Dec 2026 08:58:54 +0000
+Received: from out203-205-221-233.mail.qq.com ([203.205.221.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0t5-0000000G979-40AX;
-	Fri, 25 Dec 2026 08:42:56 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 54A0960CDE;
-	Fri, 25 Dec 2026 08:42:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440741F000DA;
-	Fri, 25 Dec 2026 08:42:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188174;
-	bh=x+8aJS9YwcLVKNlvrQhZFAQRcA09SNCvdYeezgVhbFQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hG2zoItiPzvnXXhdcwhvBwCF5JSsmJM4mRx6RUUmLe5otmd1qAnl5OvjVvd/mAW8M
-	 IzyKbrZ8/Zoe7oVEucw1wrp3cr95vgn9ZGEnRhMLCRtZscBfFX4mCf+E0HEvAFXLU5
-	 itaCbfCKqP5f+BQFqQ1sTbELrTU98hn8Nn05JVM3f9ni+SezmIiX5+/e1UaJZBV6Yp
-	 w8pKepgd+iO5/DmChTjhz5R2YQU+yKrKIm0nktWNYO/PfqwPBNrhTKth07Wf+/MSkI
-	 ybCDXkZT4lJv5bAI0LqC62rZm4D43UiWMzj0lDY3npHc7lkj6fM0PzPLQiAu3IpvVP
-	 dOY7/u52p5Lxw==
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: Re: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass
- storage reboot mode
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
+	id 1xh18V-0000000G9p2-1r1S;
+	Fri, 25 Dec 2026 08:58:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798189122;
+	bh=6G7PJUdyLa3xtEHEp/xfsj9KEWLNY8sBIpJmlvFV92U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kPaRN7ApRGeQfbcFsTsx1ah3G8z36bqmNVDbARZMp07nAySuL7WGpSFmmY8q6ohZt
+	 2n5K1W2XTeEXtiExYs0mON2IZZA3nt0P6oqNZK1ePN6L+aJMyufAyAmCSgXX8UjRz4
+	 PtgdveyQG/2UTiIOKn7c0MMugU6RU/GGCYooGcH8=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id EA83EA7F; Fri, 25 Dec 2026 16:58:40 +0800
+X-QQ-mid: xmsmtpt1798189120tng362s9o
+Message-ID: <tencent_8947A8C2DDB05D9D71F3492E205903624808@qq.com>
+X-QQ-XMAILINFO: MMwjR1C73eIs7Cej2W7RhRK+EMnZjNRm/MxRboSetFN49umai7KrpLkEvRMCYb
+	 FS17v6XdmdvJN/BtbPuiYA283NWiluxafF/n7uKpqWlW7e+FfrxkpQJEC6XD/cDKElF8IT+zzc9o
+	 BQHfOCDQUVJe4xQDMpClbhELE57T/YfQ1YwQfMUlpRwWc22jvNRiYkD16+MlHtgfZ9hMleNZRMHV
+	 D1T3hSjbGXdj171sCbov2/s405nCSKxYjDbpNfek7m1dlEh3Zx9tGP8bItfQoU5hAq0vnThaaT9e
+	 /slPHbeQkqq46PPBT8Gz2l86zJHY7Hh8+F38mCOL9sjqMJI1FIu0P1/uvGMVzHNuFN431gkZ/vAe
+	 DYrlRbPRsGM/W4smlldYhQosny7mL4gmuYRLUAWHLLT+17Fe/hkcEEWiZDASHlVCwd7e7nyGqgJK
+	 FwEHm0Ee0l7IhnjjI/6n7KL5uO2oM2/UbYNv5tzp1IjPIn3zx/FSLRFpfSnCQIsauVPckeHlA6ng
+	 LVFS8YbR7dSW9NQYiaqSbZoLWwI4pXsUNXMimgVXCXAmdnWNdjpGMld8zfQFmyZbs0D5ZpHumaJR
+	 bevEQTZLEAWKijDs1BxHji4zHwCoM2vhk+Fhomj5KCcDK5rG54Cc1etxAqNeTmDsJUMQ9V3j71Kz
+	 X/fqclT6a2gPUVyoV2rix5ObTXG7ApJ5Dg8R1EETGdtu9U66iW4FhgMdJZuxs9NkFco10YOc6T0B
+	 FZrHbT/oDec43PWjcqqAs9E2NLroA5HbGE89iboYO3T+rLc4LkRfrowdZNq6j2qq9RxJHUGivBjJ
+	 OPcdVjs4stQS1FijdRPr4uO9Rj3G2UCxpFoyTk78ZhLJeY2gv+3yKp5iaEgvuRv+UKrpyYfwExrL
+	 MoKqwOQqlAd9mlydwZ2bqGNQcHELUxKeNQ25wsBD4JQBp7o6CDO/6BhzV/9SR71WL4qsF+K0IEBv
+	 XOvVEftjCi3Go4Jyq6C2eEY4DiNXsAkrfKfA4oNVIYkhWFVHhoa/KVtJWUCXkhQaU7qsc1zCGAOo
+	 GXlyomSt4FvcY/9lIunfhzX8nJrURJTqPGTNeB+u+ImxzVsetyeYXmafzTYqzFIF1I3jWZZQ==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-OQ-MSGID: <0fa2286b51c2740b57332a6ea3fa624a@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass storage reboot mode
+Date: Fri, 25 Dec 2026 16:58:39 +0800
+In-Reply-To: <179818817042.33409.33747274689612406.b4-reply@b4>
 References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
  <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
-Date: Fri, 25 Dec 2026 09:42:50 +0100
-Message-Id: <179818817042.33409.33747274689612406.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+ <179818817042.33409.33747274689612406.b4-reply@b4>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261225_005851_807187_E2154D26 
+X-CRM114-Status: GOOD (  10.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,36 +90,39 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-25 00:19 +0800, Ruiqi Liu wrote:
-> Add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to the Rockchip boot-mode
-> header and allow the "mode-ums" property in the GRF reboot-mode schema.
-> 
-> The +12 offset (leaving +10 unused and +11 for BOOT_CHARGING) matches
-> the fixed ABI already defined in upstream U-Boot
+On Fri, Dec 25, 2026 at 09:42:50AM +0100, Krzysztof Kozlowski wrote:
+> No, ABI is not fixed. Whatever bindings U-Boot contributors wanted, they
+> HAD TO consult it with Linux first if they want that to be ABI for
+> Linux.
+>
+> rock-chips adding some random ABI bypassing Linux is therefore not an
+> ABI for us. Even if it was added in 2016.
+>
+> You never responded to comments, so I need to keep repeating myself.
+>
+> I will not repeat more, just NAK.
 
-No, ABI is not fixed. Whatever bindings U-Boot contributors wanted, they
-HAD TO consult it with Linux first if they want that to be ABI for
-Linux.
+Hi Krzysztof,
 
-rock-chips adding some random ABI bypassing Linux is therefore not an
-ABI for us. Even if it was added in 2016.
+Apologies for sending v2 without first replying on the v1 thread to
+discuss your comment.
 
-You never responded to comments, so I need to keep repeating myself.
-
-I will not repeat more, just NAK.
+Understood regarding the DT bindings ABI policy; I will drop patch 2/3
+(BOOT_UMS / mode-ums) from this series. Before sending v3, do patch 1/3
+(rockchip,rk3588-pmu0-grf) and patch 3/3 (rk3588-base.dtsi pmu0_grf with
+only the existing standard reboot-mode properties) look okay to you and
+Heiko?
 
 Best regards,
-Krzysztof
+Ruiqi
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
 
 _______________________________________________
 Linux-rockchip mailing list
