@@ -2,84 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED983606A320
-	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 17:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D0C606A322
+	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 17:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WsuJStJz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrcKB1Lx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYkFdza+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btmRocjG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Gzx+HULLlRTqnefE2iICInJu39D4CL5cIsdYjy/crCw=; b=WsuJStJzrgMOUoV/5cOFvanZWk
-	sdeFVO8mvBudD0Hdm2kZEDd+EAWGNaZu+x9xPm45GwW7HLHG3xR9p6DjBeCIiDxci6Z8SAKiS/V0Q
-	XWnjhecoJoDL//cgM4TUQyRf9A6CMTAjScMpnN6qotjHXfIzIqeYeY+trRqIn+XX4hUH4nTdoVHbB
-	qfPUDMWqU9QM0lTkknF1/uA998SPXCpzsxY74R+7aeR/7uyQ0okeHiIvxrERzo2poMTkXy9KOITxz
-	AYWikFFwcposWjFq204n7PM6oSkp3y6QO0jX30C0mFYYNT2MJ3nMNx10iiN/rlj8ITDoG4ObAow1W
-	qXqBKrzw==;
+	bh=hp3zN5EgY45FmSpDkJ84Y37K/SOQY1RVKIc+AkvmPd8=; b=HYkFdza+T8ysFLicSTbyTtYF6c
+	+hDQns108r67/aT2Vqrq2N9b1rGgUsvGrBBZDc58ZijbA+Ot6MSE17jj34E67ZnU3EGH9hTTiqhgZ
+	QTntfjOVMgccqpTGUrfsLlOcS0quay0vd74vtynycrVIwFiCmpLCdhZsxRKigem2chSok1vCLgYDK
+	VZRpo4uAxB6lh4uKRn4youcBzdx9YqFqrbkLDzEXhvbJS8j/VpvTzXdDrN1E2VlhSrL2XX2+Mmo8H
+	Ob+8QD4CdqBnrBUBhvwtLFUL88AY8MVVojKjqssHV5QoPerERpNioN9xER5aCJsv5HOmcHsjGHds6
+	jVZ6icjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVdp-000000002fm-0wK2;
-	Sat, 26 Dec 2026 17:33:13 +0000
+	id 1xhVdn-000000002dn-0fqh;
+	Sat, 26 Dec 2026 17:33:11 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVdj-000000002dE-1DyL;
-	Sat, 26 Dec 2026 17:33:10 +0000
+	id 1xhVdi-000000002d3-2FBS;
+	Sat, 26 Dec 2026 17:33:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 12C0B43D4F;
-	Sat, 26 Dec 2026 17:33:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0ECB442ACE;
+	Sat, 26 Dec 2026 17:33:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798306387;
-	b=cjcQkZ5iyjfmCULmyPmJtwlBjx6s31i+Gk5yBv/yDhjhpK4oLJnG9wygNAI2lkBXFw5y
-	 BOPIPkEbdXa2dA3EVWhpxX98yYr39z337TU/fnkHGmSt2kLa4BaJLcK/R9n2H5fiT9m4k
-	 tEWBSCcCv5ioKOaia0cj9FQ9WikvK16ZQ00U4iBy3lJtx535QXS7btOs7WDKTkPk4Tw2o
-	 RM1VFGsoiHYGI+hXoa0qCvcKOAp74IrER6bZ+UbeyYr+KPq7i5KSduzHh7pGyYgbaocgZ
-	 oevoVJy15IyRkyQApkSSFfAMu2l++fpnLFmNYziqjlOaj8qcgbHbZlWjo6msQBZmr8w==
+	t=1798306385;
+	b=JijhqswCjVJHSEZXxrsYrRIu537BmunTHh6dDu48or1UpRaQgB0f+cTZaVcRPG2IeKiT
+	 gK78RH7RPXuUvDdz5FILzUrQVoowK+wIMjEZhxT40Z3xMPiIG8B676BUdLi2wNt7dAIN2
+	 NkxUECuQYZPnZVcKY1zYi7b5+/9+Cl7xcLcbS3umDVgyPba1lArxRg+QJRUDZFKNIZleW
+	 h9B4fbDEWEOlJ7IWbr1r8EpBe8o39eA//DAgPaag64tN9Ia4ptgC2v9VLCkhW/mwBK7sk
+	 C1sWUpVxkEIoRH4JHQp/JT/XjKBw/DQUO9e+v8qbXXX1K+n0ROtO2zFfwEWJiS8eGTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798306387;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ws6oAx0V/5jQU7pNKUQcYoSPtk7zMXDuFU1VqOTQ4pM=;
-	b=TTR8GiC7VcI0l7ezhoQlmNpEvWg4HRprokRp//k+osEbozBN6a0wn7cRqG8M7C7kGOZ4
-	 n10/gidujEFwG8RXJX8c9LH3rZbXjFBnMexIeQQ+xnrPjnfrhWSSUrxtoWJjL9tgVesWK
-	 LZl3WiRr8jcSHvDTVhtOVLzJTB/bzgViFTXUpQD7cfOaKts1H7NCz60c0NdZglkeXUBGG
-	 4hpv0BKIGXpbh24zh9q7KYefjyOCT9ngdYEYXnWAUHZOkH0ie2wcC+Os8zDy9MYIDtDkW
-	 bceH9rThZ/I19b29z3uw2sOH8kNDDEcpmDOo6MVnlbrAKegQj2vK8PkzTMI/Dkqppqw==
+	c=relaxed/relaxed; t=1798306385;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Hpm9hh2l81KRoCzogtQn1v5WT7qLjRQ+xjjOZNjryc=;
+	b=hMX5Jpaa8+hnYDzbZbZYJgkbDTycdweIzsMyZZclYtx8KFWgaeoAhCbUF2ziidWG8pwu
+	 V25MHZEp9l3hn9114KGhBD+hxfZXeVsyJK+oQzAUs+fvNxw9LEq1MKKJax7We2wSkMMqh
+	 oOe5ssYz0JawwfR35MRYlAxWWLpTVQtRKbR4fVUzJB0yUkg/WJ34hsipz26aTVxm/RMF6
+	 maM1nG7xNNhmBK9wc1oCeD1/VygKIbtA+8PnmN/R6s+1ZA0KrQwAJSpA1CZa3Av8Pbwxy
+	 GvUwzGs56V/8JJHrYpbx+VoLcrA2cYo03hXIvPxePS7tqe+KCm4Rs3lJ4JYui9xu2XQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 180F51F000DD;
-	Sat, 26 Dec 2026 17:33:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798306386;
-	bh=ws6oAx0V/5jQU7pNKUQcYoSPtk7zMXDuFU1VqOTQ4pM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FrcKB1LxHGXvIDs/LXZPUdCorFUcelmjo8r6U61NAaS+7cieFIZPcFonjP9F7wRWK
-	 HbbcOf+6UpQ0d5Uy0Yful793WEi9l/7IWBQBDe1Uv3wmxBmJ41SLjUYhBMeZQmGndH
-	 tcu32E2FFaIS5xATNDp3i2A7S+mGjjaHaY8w7SfjLRaIX7iu9F/CToLOBfIPB02SsZ
-	 zI5NN401hk5LU1wsZM9OUy+4buTAPTRAWM3eebok5ZBm7PI6zi9zKMFOYsHQ97FCM6
-	 1EY2bSW+4gkDaLPIHUKUTYUYY6kPCsklc6WYPCsZWCz84kGj2nnqrcaL714B/H8XWx
-	 pOjjKbU5T5R7g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9915057DA3;
+	by smtp.kernel.org (Postfix) with ESMTPS id 60D611F000D9;
 	Sat, 26 Dec 2026 17:33:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798306385;
+	bh=1Hpm9hh2l81KRoCzogtQn1v5WT7qLjRQ+xjjOZNjryc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=btmRocjGzJjHs8Zwut9VQOIGpR24q8s96y0zri5VpYjpjucqdDaDrnln9KCvDgHJl
+	 uKH03GSSGa8ESbTycomXGN43EMUDcBvE9m21gCz/QcKbM0q7+4p2BbGB+p+OkEa/kI
+	 U822ieEto3H9yjkr21koUll9HGz9CujFnau9LCj8WxreoZe8eMQVQv9F5WCYIcWAeN
+	 nCQZNP6Bf+ulkTIzLruGARYeuG8NPeIj4iDw28p5xvcXhnXv18rIjA41513Jx1SyIb
+	 I2EPAWuRW8xvBVzHD+1tn4VLy7EnnJH3vbiDQbtTg0QJN3tR98chzbabteLCHd655N
+	 kVYQhSeQytHIQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C7A4957D9B;
+	Sat, 26 Dec 2026 17:33:04 +0000 (UTC)
 From: Chris Jean via B4 Relay <devnull+gaarai.gaarai.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:33:07 -0600
-Subject: [PATCH 3/3] drm/panel: st7703: Add Aislpc R36Max panel
+Subject: [PATCH 0/3] drm/panel: st7703: Add Aislpc R36Max panel
+Date: Sat, 26 Dec 2026 11:33:04 -0600
+Message-Id: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261226-r36max-st7703-v1-3-cf923fe4b369@gaarai.com>
-References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
-In-Reply-To: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDWpIW3iKmJRNRiJn3QQibi7Y
+ vkt3rtAKDAJlMkFgQ4WXuaILE3AD27uSXEbDajRZIhGhdxM7lSyWatzVejGd8ahts5CbNZAHZ/
+ fr6p/y96M5Ld3Avf9AEd4oYZxAAAA
+X-Change-ID: 20261226-r36max-st7703-40bcf6a207a7
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
@@ -94,11 +96,11 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Chris Jean <gaarai@gaarai.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798306384; l=7596;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798306384; l=2613;
  i=gaarai@gaarai.com; s=20261226; h=from:subject:message-id;
- bh=28AYFYEsYcL0Vs+thKVF9MIwEdNEfgxVvE0r9yYqZiI=;
- b=OBbnpPCUwIoR+PtI+n+NU+S0u4vFi4J9yhjtwtYoZFaX/QRe0VgeJGur8vKifcg/TekLi1w1E
- 2R/8EKg+KfnASLD3Nbh+AUXnFyeKeCN/FQU9bO7FXeABjuL/E0LLfVR
+ bh=Uz10HFnlQhwwNXUxcTfJEuP4LNSfLr/OTjOL/LOpN7s=;
+ b=FqZ0pIBCAVHgu/yW+ywkpoybjDSl95VEH0Tu4GY0WDuD0JAKxGn8wdvDnaEYNQ29VWR+z7jEu
+ Iclt6XOmtHgAKdf4F556DFl7k1o5by8qDSsnimHQWPJ33rzsUAlfcb6
 X-Developer-Key: i=gaarai@gaarai.com; a=ed25519;
  pk=Jlsngc10KV90nc06Nn2tgbDIar86dSCWeODyZ3qZxGw=
 X-Endpoint-Received: by B4 Relay for gaarai@gaarai.com/20261226 with
@@ -124,168 +126,61 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Jean <gaarai@gaarai.com>
+The Aislpc R36Max is an RK3326 handheld game console with a 4.0" 720x720
+MIPI DSI panel driven by a Sitronix ST7703. This series adds the panel to
+the st7703 driver.
 
-Add the 4.0" 720x720 ST7703 based panel of the Aislpc R36Max handheld
-game console (Rockchip RK3326). The init sequence and the timings come
-from the vendor device tree.
+Since commit a8e72d97ce2e ("drm/panel: st7703: move init commands to
+prepare()"), the init sequence is sent before the video stream starts,
+which this panel needs. Two things still differ from the panels the
+driver already supports, and both are needed for a picture:
 
-Unlike the other ST7703 panels, this one shows no video unless:
+- sleep out and display on must also be sent from prepare, before the
+  video stream starts, as the vendor kernel does. With the current
+  driver flow (sleep out and display on from enable) the panel keeps
+  showing a stale frame. Patch 3 adds a display_on_in_prepare flag to
+  the panel description; it is only set for this panel, so the other
+  panels are unchanged.
+- the DSI clock has to be non-continuous.
 
-- sleep out and display on are also sent from prepare, right after the
-  init sequence and before the video stream starts, as the vendor
-  kernel does. Sent from enable, once video runs, the commands are
-  accepted but the panel keeps showing a stale frame. Add a
-  display_on_in_prepare flag to the panel description for this; enable
-  then has nothing left to do for this panel.
-- the DSI clock is non-continuous. With a continuous clock the panel
-  answers commands but shows no video.
+The board device tree will follow in a separate series.
 
-Tested on an R36Max: picture on a cold power-on, on a warm restart and
-after resume from suspend to RAM.
+Testing: the driver code of patch 3, unchanged, backported to 6.18 and
+run on an R36Max: picture on a cold power-on, on a warm restart and
+after resume from suspend to RAM, each checked by a camera with button
+presses moving a menu. The same panel description without the flag
+showed no live picture after a warm restart. On this mainline base: the
+driver builds for arm64 with W=1 and no warnings, and checkpatch
+--strict is clean.
 
-This patch was prepared with an AI coding assistant (Claude Code,
-Claude Opus 5.5); see the cover letter.
+AI assistance: this series was prepared with an AI coding assistant,
+Claude Code (Claude Opus 5.5), working on a port of an open-source
+handheld firmware to this device. I asked it to bring up the panel on
+mainline drivers, then to prepare the change for upstream. It found the
+required differences by experiments on the device (several kernels
+tried one after another, with the screen checked by a camera), took the
+init sequence and timings from the vendor device tree, and wrote the
+code and these messages. I reviewed the series, tested it on my device,
+and am responsible for it.
 
 Signed-off-by: Chris Jean <gaarai@gaarai.com>
 ---
- drivers/gpu/drm/panel/panel-sitronix-st7703.c | 92 +++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
+Chris Jean (3):
+      dt-bindings: vendor-prefixes: Add Aislpc
+      dt-bindings: display: panel: rocktech,jh057n00900: Add Aislpc R36Max panel
+      drm/panel: st7703: Add Aislpc R36Max panel
 
-diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7703.c b/drivers/gpu/drm/panel/panel-sitronix-st7703.c
-index 57b964e939fb..ad836cd18027 100644
---- a/drivers/gpu/drm/panel/panel-sitronix-st7703.c
-+++ b/drivers/gpu/drm/panel/panel-sitronix-st7703.c
-@@ -71,6 +71,11 @@ struct st7703_panel_desc {
- 	unsigned long mode_flags;
- 	enum mipi_dsi_pixel_format format;
- 	void (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
-+	/*
-+	 * Also send sleep out and display on from prepare, before the video
-+	 * stream starts: some panels stay dark when they come from enable.
-+	 */
-+	bool display_on_in_prepare;
- };
- 
- static inline struct st7703 *panel_to_st7703(struct drm_panel *panel)
-@@ -592,6 +597,82 @@ static const struct st7703_panel_desc rgb10max3_panel_desc = {
- 	.init_sequence = rgb10max3_panel_init_sequence,
- };
- 
-+static void r36max_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
-+{
-+	/* Init sequence from the vendor device tree (panel-init-sequence). */
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETEXTC, 0xf1, 0x12, 0x83);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETAPID, 0x00, 0x00, 0x00, 0xda, 0x80);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETDISP, 0x3c, 0x12, 0x30);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETRGBIF, 0x10, 0x10, 0x28, 0x28, 0x03,
-+				     0xff, 0x00, 0x00, 0x00, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETCYC, 0x80);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETBGP, 0x0a, 0x0a);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETVCOM, 0x97, 0x97);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETPOWER_EXT, 0x26, 0x22, 0xf0, 0x13);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETMIPI, 0x33, 0x81, 0x05, 0xf9, 0x0e,
-+				     0x0e, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44,
-+				     0x25, 0x00, 0x90, 0x0a, 0x00, 0x00, 0x01, 0x4f, 0x01, 0x00,
-+				     0x00, 0x37);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETVDC, 0x47);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_UNKNOWN_BF, 0x02, 0x11, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETSCR, 0x73, 0x73, 0x50, 0x50, 0x00,
-+				     0x00, 0x12, 0x70, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETPOWER, 0x25, 0x00, 0x32, 0x32, 0x77,
-+				     0xe4, 0xff, 0xff, 0xcc, 0xcc, 0x77, 0x77);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETECO, 0x82, 0x00, 0xbf, 0xff, 0x00,
-+				     0xff);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETIO, 0xb8, 0x00, 0x0a, 0x00, 0x00, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETCABC, 0x10, 0x40, 0x1e, 0x02);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETPANEL, 0x0b);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETGAMMA, 0x00, 0x0b, 0x10, 0x2c, 0x3d,
-+				     0x3f, 0x42, 0x3a, 0x07, 0x0d, 0x0f, 0x13, 0x15, 0x13, 0x14,
-+				     0x0f, 0x16, 0x00, 0x0b, 0x10, 0x2c, 0x3d, 0x3f, 0x42, 0x3a,
-+				     0x07, 0x0d, 0x0f, 0x13, 0x15, 0x13, 0x14, 0x0f, 0x16);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETEQ, 0x07, 0x07, 0x0b, 0x0b, 0x0b, 0x0b,
-+				     0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0xc0, 0x10);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETGIP1, 0xc8, 0x10, 0x0a, 0x00, 0x00,
-+				     0x80, 0x81, 0x12, 0x31, 0x23, 0x4f, 0x86, 0xa0, 0x00, 0x47,
-+				     0x08, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0c,
-+				     0x00, 0x00, 0x00, 0x98, 0x02, 0x8b, 0xaf, 0x46, 0x02, 0x88,
-+				     0x88, 0x88, 0x88, 0x88, 0x98, 0x13, 0x8b, 0xaf, 0x57, 0x13,
-+				     0x88, 0x88, 0x88, 0x88, 0x88, 0x00, 0x00, 0x00, 0x00, 0x00,
-+				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_SETGIP2, 0x97, 0x0c, 0x09, 0x09, 0x09,
-+				     0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9f, 0x31, 0x8b,
-+				     0xa8, 0x31, 0x75, 0x88, 0x88, 0x88, 0x88, 0x88, 0x9f, 0x20,
-+				     0x8b, 0xa8, 0x20, 0x64, 0x88, 0x88, 0x88, 0x88, 0x88, 0x23,
-+				     0x00, 0x00, 0x02, 0x71, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-+				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40,
-+				     0x80, 0x81, 0x00, 0x00, 0x00, 0x00);
-+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, ST7703_CMD_UNKNOWN_EF, 0xff, 0xff, 0x01);
-+}
-+
-+static const struct drm_display_mode r36max_mode = {
-+	.hdisplay	= 720,
-+	.hsync_start	= 720 + 140,
-+	.hsync_end	= 720 + 140 + 80,
-+	.htotal		= 720 + 140 + 80 + 140,
-+	.vdisplay	= 720,
-+	.vsync_start	= 720 + 20,
-+	.vsync_end	= 720 + 20 + 4,
-+	.vtotal		= 720 + 20 + 4 + 20,
-+	.clock		= 50000,
-+	.flags		= DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC,
-+	.width_mm	= 72,
-+	.height_mm	= 72,
-+};
-+
-+static const struct st7703_panel_desc r36max_desc = {
-+	.mode = &r36max_mode,
-+	.lanes = 4,
-+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+		      MIPI_DSI_MODE_NO_EOT_PACKET | MIPI_DSI_MODE_LPM |
-+		      MIPI_DSI_CLOCK_NON_CONTINUOUS,
-+	.format = MIPI_DSI_FMT_RGB888,
-+	.init_sequence = r36max_init_sequence,
-+	.display_on_in_prepare = true,
-+};
-+
- static void gameforcechi_init_sequence(struct mipi_dsi_multi_context *dsi_ctx)
- {
- 	/*
-@@ -870,6 +951,9 @@ static int st7703_enable(struct drm_panel *panel)
- 	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
- 	struct mipi_dsi_multi_context dsi_ctx = {.dsi = dsi};
- 
-+	if (ctx->desc->display_on_in_prepare)
-+		return 0;
-+
- 	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
- 
- 	/* It takes the controller 120 msec to wake up after sleep. */
-@@ -941,6 +1025,13 @@ static int st7703_prepare(struct drm_panel *panel)
- 
- 	ctx->desc->init_sequence(&dsi_ctx);
- 
-+	if (ctx->desc->display_on_in_prepare) {
-+		mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-+		/* It takes the controller 120 msec to wake up after sleep. */
-+		mipi_dsi_msleep(&dsi_ctx, 120);
-+		mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-+	}
-+
- 	if (dsi_ctx.accum_err) {
- 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
- 		regulator_disable(ctx->iovcc);
-@@ -1114,6 +1205,7 @@ static void st7703_remove(struct mipi_dsi_device *dsi)
- }
- 
- static const struct of_device_id st7703_of_match[] = {
-+	{ .compatible = "aislpc,r36max-panel", .data = &r36max_desc },
- 	{ .compatible = "anbernic,rg353v-panel-v2", .data = &rg353v2_desc },
- 	{ .compatible = "ayaneo,pocket-ds-lower-panel", .data = &ayaneo_pocket_ds_lower_desc },
- 	{ .compatible = "dcltek,dt300248", .data = &dcltek_dt300248_desc },
+ .../display/panel/rocktech,jh057n00900.yaml        |  2 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c      | 92 ++++++++++++++++++++++
+ 3 files changed, 96 insertions(+)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-r36max-st7703-40bcf6a207a7
 
--- 
-2.53.0
+Best regards,
+--  
+Chris Jean <gaarai@gaarai.com>
 
 
 
