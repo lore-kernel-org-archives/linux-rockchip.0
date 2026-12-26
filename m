@@ -2,103 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E36606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 04:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D12606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 05:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pbZcgasl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtfsRc61
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LVnfR0dB;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9jiLv5Ot+EbRivn26cDIDxgQYpda7Z7qOudboejGeKU=; b=pbZcgaslIkspM4zfy7sm6sNf6X
-	NhHLAHf9qnpdqZUpS5lpdL4trlFQGw109BFV66TMir8i8FdQDtD7l/mFKVH4dOHT8PNDejW24akfh
-	zjX/GkH0gVOR1xxKmyoHHIx99UfYuGOfUCXjrsdFEZzeRW1Fy4O3AgHRq2hOwGMQAmOttdpiHwbfj
-	1C+uoCJMg6QukSILfEX+Rb1zZ07bHv9Gln3vTu6PODU9zRZ9bv8Mpftz+lBXtLFZRuLuTZiaI0dBY
-	yiF800eRahAiOLhs8SnL87SnCv4LvXkfr+/GWGvZ3Awj39t0I891XYfgjx2PXMW+D7Qox5qhHdbGg
-	vxiC/K7g==;
+	bh=u6Gs/GYoKS8ERybo28LrpTgPvtbq1yoMO9cia9/nR8E=; b=LVnfR0dByqjMTGrifZ4IwHDRFU
+	O+vVRIXlnODbLfQqw2SNBAvS9T7+IlX66hq5GLPZbc5aRxFUm7fhaXEdhQzZIJB13FLlVWDa7xXAt
+	bxS2ivjJdwmgULrHrJz+gsSz+DdjCop9yQbH15cjOn/Jkzi94fmkIqdc7kD4VpPvHBcZWp4ugWm0v
+	bANld6ePM+QY+z4HLSKfw2WdIj0C+BnGQUmLsQ0D739n5l4gT67h1DZxDtTTAuAZslQ0K6CZCJVDG
+	TGfQICiiwfICXET3RyMx0kPnghrefUntEpQIPq+B+7aiZV4e6AwjUzNsUsHze6Jx2/bOYBBEOKZeQ
+	dibBaCGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJpe-0000000H0sr-2x6A;
-	Sat, 26 Dec 2026 04:56:38 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhJwK-0000000H1Re-2lj1;
+	Sat, 26 Dec 2026 05:03:32 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJpS-0000000H0g4-3unt;
-	Sat, 26 Dec 2026 04:56:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A3A4242AB2;
-	Sat, 26 Dec 2026 04:56:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798260985;
-	b=HjAmuTCZdVg5Eh1IZBPGNwnB39w03uWt/Z3uA75WfDFKZ/6LpUoHtiDLUssIAz3RRqEB
-	 Nomd7epS8i+wKzU8VIjRXDb5A/5os3XbDxCj5zW8FKdwJjcdlZeTg4qCZwiWwdzVfdAmS
-	 Ar5TKcUM7ggTkv1r5IPyJDCB5a0hQs04MVyxs2vJBZfq14BUUej7yN2mqsPyAqcC7EjGu
-	 eG/6YWop3Q1taqQcaSM1xfgVvDXkT71ncrXcPptx0H/1FZpz0JSDWVN345UQZo2LiGPtm
-	 dr3asLBNPi+DZsPvD2yw/o81y74pgydaT2CoWPBOwTEaGVf2FVRMILGFOGybQZLqCkQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798260985;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=D0amRP7hp4gTImRC9qcLytd0bfxszRpfIGvO2myykAk=;
-	b=Q7xROZJV147P/xjEaKHkJ7PgtewXmB/LhVQ9VEF/nsTkT+TLAxo7prsmt5wRTGW2tlQ/
-	 Li0P+Lhsvq/EfSMoeoLuePoxMU7bNSVtxxR0iNgh4I98OAAru7gjvzscd2VJ3gOPTVPhf
-	 ZUCTm28/wYDr+1IqiV1+wM7pdiRIgtHBuYrAHyR8k7hJ7xoWoHnAIEkKDrqBT2mis9eQG
-	 D3tAX52IMHK9YgGno43dE8JLkjDmiSyguJOUaXZYIUGT7gCOxAHCt63mH0UyXnzZTzd0i
-	 iJotNWHLXWGvwQxZ3pakr58CoiJ/wHlqMCmy8u+GbCMCoYR3yUzCiqaGjs/bgVG9EAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 090B11F000D9;
-	Sat, 26 Dec 2026 04:56:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798260985;
-	bh=D0amRP7hp4gTImRC9qcLytd0bfxszRpfIGvO2myykAk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=YtfsRc61XukeK1fHUHClHngGEVq8qs8aXTyWZ4ckVFh54rGJ2l2ghywDeR0TLe6B3
-	 Kn3uTw+Tsha+TAPO7ywrJM5ictA2phMhb2EIEU7lah9W6WdvxWINr/MrQvf/YaT643
-	 5Ksv1aXDPtPIrshoS13WB1BmfUlYx2Iy9Grc71DynGLRUnbDaE/ocyl7qdCN/5QT1H
-	 Zi6/3O+jENzu/mF6A2lfTyEYo2l7o69i+sJF5LnXwxXy2DGrRqHpXK0YZtaVzVYSHy
-	 P5AeyT4d/PmNkuQlU1I64tnzsyNY0+m0Ejh+a8cuPD62HVEXhgM76b5fPa+sMAQ9F8
-	 uAHTddjEyu6ww==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A66957B36;
-	Sat, 26 Dec 2026 04:56:24 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Subject: [PATCH v3 0/2] arm64: dts: rockchip: Add PMU0 GRF and reboot-mode
- for RK3588
-Date: Sat, 26 Dec 2026 12:56:22 +0800
-Message-Id: <20261226-b4-rk3588-reboot-mode-v3-0-30ad3125cc6f@vip.qq.com>
+	id 1xhJwI-0000000H1R6-0yQd;
+	Sat, 26 Dec 2026 05:03:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Go
+	mO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=; b=H70324Z7qtHysitvQ/
+	EA6XMkkNU/omFkSfxxdbr9itcmlD51DGdPZ4/wsPQ9bhPk/h75st6nDQyf8Mu7Sa
+	M97jROHZd9Gd73FuCjJecu7L5/DHIY24j5KutwLvhbcySXGlObOF0tfsoo0aZ+Dj
+	zjc6FOhHEd9tiuHN3yZgOENIY=
+Received: from niu-virtual-machine.. (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n+t7Si9rbMFIQw--.11765S2;
+	Sat, 26 Dec 2026 13:03:01 +0800 (CST)
+From: niu xiaolong <n482525715@163.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	linux-pci@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	niu xiaolong <n482525715@163.com>
+Subject: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times out
+Date: Sat, 26 Dec 2026 13:02:49 +0800
+Message-Id: <20261226050249.3565-1-n482525715@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOyw6CMBBFf4V0bUkd3q78D8Oij0GqgUJbGw3h3
- 23xA1yemXvPzEYcWo2OXLKNWAzaaTNHKE4ZkSOf70i1ikyAQX0GqKgoqX0WVdtSi8IYTyejkAo
- YOgRZK4Ydid3F4qDfh/fW/9i9xAOlT7KUENzFmuWzHNNo4s6jTYtRO2/s5/goQBL8Ox6AMsrOR
- SWaugFWqmvQS76uuTQT6fd9/wJz+be05gAAAA==
-X-Change-ID: 20261225-b4-rk3588-reboot-mode-b2f9e2c6d0e9
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798260983; l=3140;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=ak/wrQXWJbODvhFpy5dtSQfrqEYQznbjc72s2DMKcpg=;
- b=1nPgkC30reaiV+BxLbSbdIknSnHb6+FSk7m3jtVXMQWeSTyDCre1eBWhp6G7HWQMCkrmEyhfJ
- 8b+FgGJHsA6Dbbdu8bQ0WvXM86h4jIh0gVQy3ZpjlukxS2uVyq3GZi2
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+X-CM-TRANSID: _____wD3n+t7Si9rbMFIQw--.11765S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF15Kr47Kr4kWw1DCr1DGFg_yoW8ZF48pa
+	98ArW2yrWUKF4Svr1vka1vvFyfuF9Iv3yDAa4kG342vasIqr1rKry5tFySqr1ftr4rC34j
+	kr4qga4DAFsxAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piA9N3UUUUU=
+X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AVavGsvSoXAzQAA3F
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261225_210330_778427_0F11B4D5 
+X-CRM114-Status: GOOD (  14.66  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,86 +75,63 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: Pnut@vip.qq.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the RK3588 PMU0 GRF syscon (0xfd588000, size 0x2000) and its
-SoC-level syscon-reboot-mode child at offset 0x80 (PMU0_GRF_OS_REG0) in
-rk3588-base.dtsi.
+Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
+fails") made .pme_turn_off() return an error that aborts system suspend.
+Its commit log says that Rockchip only returns an error when PME_Turn_Off
+could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
+non-fatal.
 
-This enables warm-reboot boot-mode selection using the existing standard
-Rockchip reboot modes (bootloader, fastboot, loader, normal, recovery)
-across RK3588 boards sharing upstream U-Boot's
-CONFIG_ROCKCHIP_BOOT_MODE_REG=0xfd588080.
+The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
+ret", where ret is the result of polling for L23 ready. If an endpoint does
+not get there in time, -ETIMEDOUT is returned and the whole system suspend
+is aborted.
 
-Changes in v3:
-- Dropped v2 patch 2/3 (BOOT_UMS / mode-ums) and removed mode-ums from
-  rk3588-base.dtsi per feedback from Krzysztof Kozlowski and Heiko
-  Stuebner.
-- Link to v2: https://patch.msgid.link/20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com
+Return 0 once PME_Turn_Off has been sent, as documented. This also matches
+dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
 
-Changes in v2:
-- Split v1 patch 1/2 into separate patches for adding the
-  "rockchip,rk3588-pmu0-grf" compatible and adding BOOT_UMS / mode-ums
-  (Heiko Stuebner).
-- Removed Testing and tool-assisted development sections from
-  individual commit messages and moved them to this cover letter
-  (Krzysztof Kozlowski).
-- Added a cover letter and switched to b4 web submission to preserve
-  Message-ID series threading (Heiko Stuebner, Krzysztof Kozlowski).
-- Link to v1:
-  https://patchwork.kernel.org/project/linux-rockchip/patch/tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com/
-  https://patchwork.kernel.org/project/linux-rockchip/patch/tencent_BE3BE1E6255C34B25CC4068FEC855B60F709@qq.com/
-
-Testing:
-- Static checks: dt_binding_check on soc/rockchip/grf.yaml after
-  patch 1/2, plus W=1 CHECK_DTBS=y (dt-validate) on
-  rk3588-coolpi-cm5-genbook.dtb and rk3588-coolpi-cm5-evb.dtb after
-  patch 2/2 (0 errors, 0 new warnings), and scripts/checkpatch.pl
-  --strict (0 errors, 0 warnings).
-- Hardware verification (Cool Pi CM5 GenBook RK3588, Armbian
-  7.3.10-edge-rockchip64 + SPI NOR mainline U-Boot v2025.04):
-  syscon-reboot-mode bound cleanly on pmu0_grf (0xfd588000, offset
-  0x80) via DT overlay and rebuilt 7.3.10 DTB; warm-reboot persistence
-  and U-Boot handoff at 0xfd588080 were verified across normal warm
-  reboots (BOOT_NORMAL) and the earlier v1/v2 UMS test, while
-  bootloader, fastboot, loader, and recovery modes were not
-  individually triggered on the live laptop.
-- Scope note: Cool Pi CM5 EVB and vanilla mainline kernel/DTB boot
-  were validated statically only.
-
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Research, binding/DTS authoring, and static validation: Antigravity
-  CLI (Gemini Neon).
-- Independent blind pre-submission audits: OpenAI Codex (gpt-6.3-astra,
-  v2) and Antigravity CLI (Gemini Carbon, v3).
-
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
+Signed-off-by: niu xiaolong <n482525715@163.com>
 ---
-Ruiqi Liu (2):
-      dt-bindings: soc: rockchip: grf: Add RK3588 PMU0 GRF
-      arm64: dts: rockchip: Add PMU0 GRF and reboot-mode for RK3588
+Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
+and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
+without this patch suspend is aborted with -110, with it suspend and resume
+complete and the SSD is still readable. The timeout was injected; it was not
+seen naturally on this board.
 
- Documentation/devicetree/bindings/soc/rockchip/grf.yaml |  2 ++
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi           | 16 ++++++++++++++++
- 2 files changed, 18 insertions(+)
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-rk3588-reboot-mode-b2f9e2c6d0e9
+An AI coding assistant was used to find this bug, write the fix and commit
+message, and run the tests.
 
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index fbcd89864..246e9ae81 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+ 	if (ret)
+ 		dev_err(dev, "Failed to get ready to enter L23 message\n");
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.47.3
 
 
 _______________________________________________
