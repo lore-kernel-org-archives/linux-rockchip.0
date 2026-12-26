@@ -2,109 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028E9606A321
-	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 17:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EF3606A320
+	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 18:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLoxFg17;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbGleDuk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Um/3J4p;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=eIXR67X7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Subject:Cc:To:From:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Nzcmz7r1qC/p9FuHLIcJZmIRYJLHo0rIPLXYnnakj3c=; b=qLoxFg17QIZh9lquAww689KBdc
-	awtUWQ1oa0emIytyko+QgGqhKg4TfN8zYdL0aFW5zAomIltX765ugJ3tRmAvii3L7Cuk2RQAteMUy
-	fgS0VaV22iHbkA2GB7r7HwYNuAGG47OSd51QAEhAfmJBFHbxrfVjXht7BtPBU4qAV+UVzuB5XZjFl
-	oocLPXVxGBs3BBf8lLfycuQOzjHb2ZnomCkmX4J5glq2zZU+XwMINnrsYz+08Dcg/pPJckrKX7OO2
-	lJ6tfJy6oYM5gMemhS5YPCCuFcOiYGAC8qXzMCx1NBCN/Os4pNWL4iWJ7iJAi5XcC8yaQRVaPGq9K
-	y8BZbrog==;
+	bh=RlG4/qtz0VsiKttefkZMpGvpz73O+Jb7LF4IRpcc9Xk=; b=3Um/3J4plnB56TTI8KgZqjXhYs
+	rQ4qHqJe0ToWkm1apgkZK1Ar3p/9hDbz9zvoMZGznr4dzoTGS52orZR87XEcE7qvdw+Kmxpiz1/PI
+	dhY7G/r7Qj2TN4cKfvcdmhcwU1j3atPG9CXDG2s5IGDOV7ay9jYgZE5e/DujNxgW2kpHSIwpoTT4G
+	qH+kIjRPZ194tCXPbotx9cpH46O3G5fUJxiHFgsVqo/ZfH8GshBAbFU1M92AwyRCCq6yc7BvxmSmx
+	4QD0xf2XgJXOPxXa2jRK9K+EsvnRvEnykGOn8llbwJ+Yn59VQxLof2gp+sJfwHcFT7k1cwjPClF+9
+	0V5hAtLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVdn-000000002eC-3deT;
-	Sat, 26 Dec 2026 17:33:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhW8O-000000003uh-3NmN;
+	Sat, 26 Dec 2026 18:04:48 +0000
+Received: from out203-205-221-239.mail.qq.com ([203.205.221.239])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVdi-000000002d4-3OSv;
-	Sat, 26 Dec 2026 17:33:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9073B43BE5;
-	Sat, 26 Dec 2026 17:33:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798306386;
-	b=dOokN5enN1ohwl/V0jcdjaSCYNUWXrEben5lh/GX8ANiXEbW2GXZOkIeZBsQh0Mgllbj
-	 +osGp2783tVDOTQUwQSHldZwDpcGHb3cy0WgTMK2CY2+MG5Nc24WzJF1Tpr/VLK175tC6
-	 gR6VZCYWSuf/O/GswNg7t4ZfaBFtFgZpV0N9LtWXAncdbAEbIOCx87KhygAaTX8DQQvEF
-	 ZavdfnE6ztVpborvLiqF4OttTS6V9lOM5ea8PFcD4CR9lEIPZ12EUjqUqWs/N9NAmxjGx
-	 o1gyb+PVjK7H2FPQWhVT2cNTTJWTqOL38ujQ9kEdmpwjqA1M1qnOHVxKUQ/KpGBmV1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798306386;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0tTrbUQn6iJe+PlaaZeMm04pej0EmWDeInFwYalm11A=;
-	b=cx4VlVFNyLukCrIMyT3ABkUkGeXcRHT22JjYkxGZ+9gJzNakEUn/g+U7fDZrXAqVonkR
-	 YVXt6N4SHhb71MIiiZyd/63TeVCjrWc+1l0Pn2kq6bGtAhnwzxmlB326qBJFCR9WWP25E
-	 npp5m2qWT+bKjO4CdGPmQr0y87N12UGsKKIVUrfQAapkY8nJx18Ok+VCVTlN4L8KEvU0J
-	 H/AknbVcme9zGJwXuwHGMToedAuT1F9uQKHdJDLeXLzeLxE3EwaIg02ZWmk2wMCh7pAjM
-	 I9Sb8tCjRLzSL4tVb0vY5GkdvaZ/eLHhIm9UhReafv04XipU3GrlGPPhEpzOVj6Oiqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBFD51F000DC;
-	Sat, 26 Dec 2026 17:33:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798306386;
-	bh=0tTrbUQn6iJe+PlaaZeMm04pej0EmWDeInFwYalm11A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NbGleDukZRFEleVwdctZGV7E8TzqulVqoxnfCtbOJsIHQom4b0ZTIa+IeFxGwOAKo
-	 02zUAryqPxdlg+/kaLZTgD5YPNHTEOzyndo5EmEcXwkS49MF/kdhmuWozzT5+s9uKR
-	 DtKFor1rP6eS62dddm7gNRBnCYOzNAPmtyAm989mrV8MmUMIEFKmFssiGc5MHs3iTZ
-	 fIbU2qKyPTbHmUSCwMmw8V9fOdx/TWfWPtI8tQBjdX/7tlchRGsEBxUvIK5Jqy/el7
-	 GegZ4F+mQVAFesceV1QTbfhM/yKptjlrtM1RR6mtbzxZEdyUpupF0OXQ2yl3WK0KLD
-	 3L52nJgigWdVA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5BDC257D9F;
-	Sat, 26 Dec 2026 17:33:05 +0000 (UTC)
-From: Chris Jean via B4 Relay <devnull+gaarai.gaarai.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:33:06 -0600
-Subject: [PATCH 2/3] dt-bindings: display: panel: rocktech,jh057n00900: Add
- Aislpc R36Max panel
+	id 1xhW8L-000000003tv-2wS2;
+	Sat, 26 Dec 2026 18:04:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798308283;
+	bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eIXR67X7wbgUZLeHpuDgnIrvuOImbBtb6YoQk7eI2X5XNyIVG/p7LYQa5ZKE4Prjl
+	 b6aUNks+5MEtOfepqnmrbByq7LOKddDHcZHhNkbyLhgpfHiTyIbL0MmkIlh7truQnt
+	 dwWUg0jqA4k10zERynvZqUq2i40AzwV3oaUj/OKs=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 1290BCB0; Sun, 27 Dec 2026 02:04:41 +0800
+X-QQ-mid: xmsmtpt1798308281t6yu3dmvy
+Message-ID: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
+X-QQ-XMAILINFO: MwBdWHbzGTf0ZPIbfEs2RxyjIFTKYVk7DQBFSkQOjW60YUFM++N5ROOn+6docm
+	 H91nsLOMkvH1X1gMkvfBjBNbxxpS6kZEbH+Ct5GTFzjZbrsRM48tlIBopue0G89T4Lwxys7qPHhW
+	 CaeQjFZOPCD1T1hsLtH4DFRuGheZNY6mmX9/fMOdydOuran5pd9QesagDMVx69dG5deSctPZr3oG
+	 wqenqLIMItRJpACOJVE748oj5IgUkHB/xyS4UnmZxsinNE9Okqj/0jCku0SowrmhrAuH7A8W5Wf1
+	 Zl+bveOr4XwEQnKNf6U65m/s8766WSOM97mS2UShElAjdhAskZqsuN9t7eWXm3mstkXi8U2jNeb1
+	 TUL7OpWGGpNTEfolrudWqwkJE/76a3q3hfwXUqoPdhsu99H4Vn94fr9hKt51KZqtOPILIsum4Qr/
+	 sQjnp9SDxzo+xhaIy7KvaOdxVqJ/S+SAwjF3Wnh2qjZ5+t7nNdgzBlOBgzP42auVRbBR5Lt9OMK0
+	 3Dx070TopgWtrMvxfm/6tk5OVU1XrS9aW3c+8i38VVZl1lPfdPc57/wW+uaMCJNy5NzsjriNVhSQ
+	 s9+Xy5WzJEKfPgK37eJBRqqhs5SqE2uWkEGmob9CWFDh1cWjL8oxV1oFfSCEZ23nK4Z3UFOnZdaF
+	 AwSn1yqHAj47B7VsZc5d076dbpY8+fhxpViB/y2Km1cd6G/L1lgAcECREUFAcDeQyUyllD0X40Bb
+	 wTV+Yz8ogdUPodSYgyqZpOt+OcMAh+B42qw8MF5smP/AIxNjoKVn/AhP94W5LTIwHwNtcClTcVcH
+	 GI4ZM556FrrnqP/vpJmDbfVqenP/V82FK7PRNDiu7XiPXkQ/rhr/9JPlKUkw8pY5K0rumsxeHu/R
+	 44EdONL7uDE0txsts2vglNlzAGvhWi32I2GQ5iWpY+YFWJe+d1KiSKNC5RvWkxKtiib9zpzsUZbW
+	 3L1XhOSQ4cj1R1frn0WZsvMMdKEd86NmuUrhke/0CINaAxxA8/jFdKgy7R5fIbejEpFwBhmBv0E1
+	 JozvdGQiHFmDuIUUk72hU0HmJ3hpmHlx0CTVWew79zm8dwyXN+
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Date: Sun, 27 Dec 2026 02:04:40 +0800
+X-OQ-MSGID: <473c5989c52da1cbaf077ab1e8cb524a@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Heiko Stuebner <heiko@sntech.de>,
+ Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Yan <andyshrk@163.com>,
+ devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
+In-Reply-To: <sashiko-outbox-288658@kernel.org>
+References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
+ <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
+ <sashiko-outbox-288658@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261226-r36max-st7703-v1-2-cf923fe4b369@gaarai.com>
-References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
-In-Reply-To: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Chris Jean <gaarai@gaarai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798306384; l=1077;
- i=gaarai@gaarai.com; s=20261226; h=from:subject:message-id;
- bh=i5YjeLUU/pDtIMI1iDZ+zFFp8O4a91J+wNisxgk8g4E=;
- b=hBpMB2oIPDCm5cuvVtqjauY8JFa9ZMQqWUvrVOt9onmjUW5Q+fEgUqB8JjDprjFQgk+JqVi76
- fVVSpFImivSAA1Hp1hzMR3xbXm4eeHrFK3zEkkcq9C8ZIva09k9wGRo
-X-Developer-Key: i=gaarai@gaarai.com; a=ed25519;
- pk=Jlsngc10KV90nc06Nn2tgbDIar86dSCWeODyZ3qZxGw=
-X-Endpoint-Received: by B4 Relay for gaarai@gaarai.com/20261226 with
- auth_id=2001
-X-Original-From: Chris Jean <gaarai@gaarai.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_100446_175049_C6DD4207 
+X-CRM114-Status: UNSURE (   6.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,47 +89,41 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaarai@gaarai.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Jean <gaarai@gaarai.com>
+> Should this connector node specify pd-revision for the HUSB311?
 
-Add the compatible for the 4.0" 720x720 Sitronix ST7703 based panel of
-the Aislpc R36Max handheld game console.
+Thanks for pointing this out. In our earlier physical tests, the
+GenBook reached rev3 SNK_READY at 5 V / 1 A in both plug orientations.
+Those tests did not exercise Get_Sink_Cap_Extended.
 
-This patch was prepared with an AI coding assistant (Claude Code,
-Claude Opus 5.5); see the cover letter.
+The binding describes the HUSB311 as a rebranded RT1711H with PD 2.0
+support. The rt1711h driver leaves extended messages disabled for it,
+but TCPM can negotiate PD 3.0 and try to send an extended response.
 
-Signed-off-by: Chris Jean <gaarai@gaarai.com>
----
- .../devicetree/bindings/display/panel/rocktech,jh057n00900.yaml         | 2 ++
- 1 file changed, 2 insertions(+)
+I propose adding this line to the usbc0 connector in the GenBook DTS.
 
-diff --git a/Documentation/devicetree/bindings/display/panel/rocktech,jh057n00900.yaml b/Documentation/devicetree/bindings/display/panel/rocktech,jh057n00900.yaml
-index b05f3e8cfcd4..b6eb20487fea 100644
---- a/Documentation/devicetree/bindings/display/panel/rocktech,jh057n00900.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/rocktech,jh057n00900.yaml
-@@ -20,6 +20,8 @@ allOf:
- properties:
-   compatible:
-     enum:
-+      # Aislpc R36Max 4.0" 720x720 TFT LCD panel
-+      - aislpc,r36max-panel
-       # Anberic RG353V-V2 5.0" 640x480 TFT LCD panel
-       - anbernic,rg353v-panel-v2
-       # AYANEO Pocket DS lower 5.0" 1024x768 IPS LCD panel
+        pd-revision = /bits/ 8 <0x2 0x0 0x1 0x2>;
 
--- 
-2.53.0
+Would you prefer this connector property or a common limit in the
+rt1711h driver for RT1711H and its PD 2.0 variants? Can you confirm
+that PD 2.0 v1.2 is correct for the HUSB311, in particular the last
+two bytes (0x1 0x2)? The binding specifies PD 2.0 but gives no
+version number.
 
+I'll wait for maintainer feedback and retest both orientations and
+dock operation with the agreed change before sending v4.
+
+Thanks,
+Ruiqi
 
 
 _______________________________________________
