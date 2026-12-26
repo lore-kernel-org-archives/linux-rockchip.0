@@ -2,82 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EF3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787B0606A322
 	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 18:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Um/3J4p;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=eIXR67X7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2qGsnvYM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Subject:Cc:To:From:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Subject:To:From:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RlG4/qtz0VsiKttefkZMpGvpz73O+Jb7LF4IRpcc9Xk=; b=3Um/3J4plnB56TTI8KgZqjXhYs
-	rQ4qHqJe0ToWkm1apgkZK1Ar3p/9hDbz9zvoMZGznr4dzoTGS52orZR87XEcE7qvdw+Kmxpiz1/PI
-	dhY7G/r7Qj2TN4cKfvcdmhcwU1j3atPG9CXDG2s5IGDOV7ay9jYgZE5e/DujNxgW2kpHSIwpoTT4G
-	qH+kIjRPZ194tCXPbotx9cpH46O3G5fUJxiHFgsVqo/ZfH8GshBAbFU1M92AwyRCCq6yc7BvxmSmx
-	4QD0xf2XgJXOPxXa2jRK9K+EsvnRvEnykGOn8llbwJ+Yn59VQxLof2gp+sJfwHcFT7k1cwjPClF+9
-	0V5hAtLQ==;
+	bh=vZZE9ypC/F2A7e+TmwWajrvw0cFvbq2Bym0lMrayLzw=; b=2qGsnvYMlqrXPmaz5fgk8XI8tN
+	lcyc0x+tA5I+dfKVMby22De5XMiCsgyUlagQS4Yb9A7WUFMtIcxQCBIU/yG5GsjOxU4FkHE/RnkYE
+	j7EPRSZS41W1wrUnPe5F84zqGPUHyNwi0EdLSv0JP5QCZWckX4Hz/FYs7ynz5zGZZfAmiDLBlDH42
+	Bi2x6bUCFbnSYzEhB931/EIcVKsacJK097vX3KRxJUnvFip0plP+4ZxSYvfMAiHjnKSVfzihdINhk
+	4x3nSFPIc2xk/08O+ZOyBhbHxm9NjMedhECeeCEHqVNF0lTDDmQy1k44arDoJ5rDV62iKb2Bow2Gf
+	tJSeeNOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhW8O-000000003uh-3NmN;
+	id 1xhW8O-000000003um-3w6C;
 	Sat, 26 Dec 2026 18:04:48 +0000
-Received: from out203-205-221-239.mail.qq.com ([203.205.221.239])
+Received: from out203-205-221-240.mail.qq.com ([203.205.221.240])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhW8L-000000003tv-2wS2;
+	id 1xhW8L-000000003tw-2PUL;
 	Sat, 26 Dec 2026 18:04:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308283;
-	bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=;
+	s=s201512; t=1798308282;
+	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eIXR67X7wbgUZLeHpuDgnIrvuOImbBtb6YoQk7eI2X5XNyIVG/p7LYQa5ZKE4Prjl
-	 b6aUNks+5MEtOfepqnmrbByq7LOKddDHcZHhNkbyLhgpfHiTyIbL0MmkIlh7truQnt
-	 dwWUg0jqA4k10zERynvZqUq2i40AzwV3oaUj/OKs=
+	b=jsc72sTcocd71g7DSFo5bZAwLket6hHA8vRtll0xhiXQ8QBIo5LH0yTdH+LJAkLfn
+	 8iKxErqvbnzh8KUNndG/rLSeEbU/SeFqcVVin2QzE0P0g7lrssCcyKHMfFJtRxOIuX
+	 mRuKM6PE+BiNI0brAhDd9Ihgs7rpDEzqs/Y/IL9U=
 Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 1290BCB0; Sun, 27 Dec 2026 02:04:41 +0800
-X-QQ-mid: xmsmtpt1798308281t6yu3dmvy
-Message-ID: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
-X-QQ-XMAILINFO: MwBdWHbzGTf0ZPIbfEs2RxyjIFTKYVk7DQBFSkQOjW60YUFM++N5ROOn+6docm
-	 H91nsLOMkvH1X1gMkvfBjBNbxxpS6kZEbH+Ct5GTFzjZbrsRM48tlIBopue0G89T4Lwxys7qPHhW
-	 CaeQjFZOPCD1T1hsLtH4DFRuGheZNY6mmX9/fMOdydOuran5pd9QesagDMVx69dG5deSctPZr3oG
-	 wqenqLIMItRJpACOJVE748oj5IgUkHB/xyS4UnmZxsinNE9Okqj/0jCku0SowrmhrAuH7A8W5Wf1
-	 Zl+bveOr4XwEQnKNf6U65m/s8766WSOM97mS2UShElAjdhAskZqsuN9t7eWXm3mstkXi8U2jNeb1
-	 TUL7OpWGGpNTEfolrudWqwkJE/76a3q3hfwXUqoPdhsu99H4Vn94fr9hKt51KZqtOPILIsum4Qr/
-	 sQjnp9SDxzo+xhaIy7KvaOdxVqJ/S+SAwjF3Wnh2qjZ5+t7nNdgzBlOBgzP42auVRbBR5Lt9OMK0
-	 3Dx070TopgWtrMvxfm/6tk5OVU1XrS9aW3c+8i38VVZl1lPfdPc57/wW+uaMCJNy5NzsjriNVhSQ
-	 s9+Xy5WzJEKfPgK37eJBRqqhs5SqE2uWkEGmob9CWFDh1cWjL8oxV1oFfSCEZ23nK4Z3UFOnZdaF
-	 AwSn1yqHAj47B7VsZc5d076dbpY8+fhxpViB/y2Km1cd6G/L1lgAcECREUFAcDeQyUyllD0X40Bb
-	 wTV+Yz8ogdUPodSYgyqZpOt+OcMAh+B42qw8MF5smP/AIxNjoKVn/AhP94W5LTIwHwNtcClTcVcH
-	 GI4ZM556FrrnqP/vpJmDbfVqenP/V82FK7PRNDiu7XiPXkQ/rhr/9JPlKUkw8pY5K0rumsxeHu/R
-	 44EdONL7uDE0txsts2vglNlzAGvhWi32I2GQ5iWpY+YFWJe+d1KiSKNC5RvWkxKtiib9zpzsUZbW
-	 3L1XhOSQ4cj1R1frn0WZsvMMdKEd86NmuUrhke/0CINaAxxA8/jFdKgy7R5fIbejEpFwBhmBv0E1
-	 JozvdGQiHFmDuIUUk72hU0HmJ3hpmHlx0CTVWew79zm8dwyXN+
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-Date: Sun, 27 Dec 2026 02:04:40 +0800
-X-OQ-MSGID: <473c5989c52da1cbaf077ab1e8cb524a@vip.qq.com>
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 1270FE1B; Sun, 27 Dec 2026 02:04:39 +0800
+X-QQ-mid: xmsmtpt1798308279tgznuueg3
+Message-ID: <tencent_EAB2C2B5B07B9D4EF34D2E115911624A4708@qq.com>
+X-QQ-XMAILINFO: NGbyafB8LluuMsOUsih0ln49quFVLKsMnezssAfJTlpRi2dFaK95Rq7LB6wLo2
+	 KwuhW+sAOKa0o6zdrFuzs4jxIszmYh++zQ8Bx46NXhJ60gesbyG6O7Pzcb7lxFukGklp6VIgNziY
+	 SiFi2yfci8lwTDvzNpOdU8HG9desAQXTtP7+q/Ct4Lf3ozJMX+6VDMxlhX391dvti+k73QH81QN1
+	 F5/EehIwlQBOCqa2cJwcUxVuKcM2PAKZnTgnyfO7+9ifw3Kps31uB2VWJ8+Wk7ACLyrJSUJXhief
+	 0OYO65PWe3yBZqAoH94PbzQnJgaFzJT308wNNdA+IHNjUu33r8MqryD0Wtr5xLtSG3xsb/tAhQ3m
+	 6GoZ+I0CqsN8JXknjcGDleVa7U/ce7PaJ652uu0aKtAgcCCdOOIVgZAGfEYfXLWDQdztX/FWmHRq
+	 l1gg/6mtrKWBmfPR/uDMfdlB46t0Xz27NJo5VDv+9etbozAHNAq9IY3U+tuFzls0HcHIjhdhCI5V
+	 jxIDdECu2rjDjQ5kfqZ4IyCVXa8EIfT2aSpMXEUccjyhN48JTcvFYddDBxUA9RgwDB6OwlPUTzxo
+	 3vChgUDA07Ez7RJSwe9w8cEmUfe43M019x3zaFgRJehxUu2f+kca3vvz8KX3BRLubFutGtYgqPa0
+	 hVIaiXlEKirJoDypYPGeQR9lgLrZx71/agri/nxGZlEajV7rDmZUmhu0jJ+bIF7y3h0jIh3t9Naf
+	 3JpBQ3teiIgLBGebYSpqbnHt0Ky2wMQN5F77SSTL8mf6ep4qmgSEY+EfbiaqkXIjuG7Z/OQF6UPz
+	 ZsFQs48zgrOslcd4LSpgr0tsvVrZPUrsnNzz7qPsnJ77zlvwDBhdGFu/8IpbGxu08RbKAy6MkWVy
+	 1p5wN5qKDpgcG32rOGoJbXmCXHq/u8Syh/sspKgBNTkbXcQs5BY0NXkCerUthKnPHhKxJKcs77VO
+	 wDhwoY4hjhVDrKjl5CCsw1mnkcvEXlK8scSaWBYadAR/Gb5+nOXY8mO74Db6Jv7jzVnGvfbsnp5J
+	 1CXYs7GGNa7DHF8QqHQD5WhLaZVyxWwtKFlqnUUw==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+Date: Sun, 27 Dec 2026 02:04:39 +0800
+X-OQ-MSGID: <9d4788e1e3ff59feda5836cdc8cabc5d@vip.qq.com>
 From: Ruiqi Liu <Pnut@vip.qq.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Heiko Stuebner <heiko@sntech.de>,
- Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Andy Yan <andyshrk@163.com>,
- devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
-In-Reply-To: <sashiko-outbox-288658@kernel.org>
-References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
- <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
- <sashiko-outbox-288658@kernel.org>
+Subject: Re: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on unchanged VPs
+In-Reply-To: <sashiko-outbox-288376@kernel.org>
+References: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com> <sashiko-outbox-288376@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_100446_175049_C6DD4207 
-X-CRM114-Status: UNSURE (   6.16  )
+X-CRM114-CacheID: sfid-20261226_100446_173207_13B05813 
+X-CRM114-Status: UNSURE (   8.33  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -89,6 +79,7 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Andy Yan <andyshrk@163.com>, Maxime Ripard <mripard@kernel.org>, Sandy Huang <hjc@rock-chips.com>, linux-rockchip@lists.infradead.org, Damon Ding <damon.ding@rock-chips.com>, dri-devel@lists.freedesktop.org, Thomas Zimmermann <tzimmermann@suse.de>, stable@vger.kernel.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, David Airlie <airlied@gmail.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
@@ -99,28 +90,29 @@ X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Should this connector node specify pd-revision for the HUSB311?
+> Can widening this check to ovl_sel_changed cause a guaranteed 50 ms
+> busy-wait timeout on port_sel-only updates when three or more VPs are
+> active?
 
-Thanks for pointing this out. In our earlier physical tests, the
-GenBook reached rev3 SNK_READY at 5 V / 1 A in both plug orientations.
-Those tests did not exercise Get_Sink_Cap_Extended.
+Yes. I reproduced the extra wait in v1 with mocked register reads.
+VP0 changed only the layer mapping (0x76542130 to 0x76543120), so it
+had not set CFG_DONE yet. VP1 then changed only the Esmart1 route.
+With only BIT(2) pending, VP1 entered the layer poll. The same commit
+thread cannot reach VP0's atomic_flush() until that poll returns,
+so it can burn the full 50 ms. I haven't observed this on hardware.
 
-The binding describes the HUSB311 as a rebranded RT1711H with PD 2.0
-support. The rt1711h driver leaves extended messages disabled for it,
-but TCPM can negotiate PD 3.0 and try to send an extended response.
+For v2 I propose reading the previous LAYERSEL_REGDONE_SEL from
+ovl_ctrl before updating it. After excluding the current VP, I would
+wait only for the previous owner's CFG_DONE bit. With this change the
+replay skips the wait and a pending update on another owning VP still
+waits.
 
-I propose adding this line to the usbc0 connector in the GenBook DTS.
+On RK3566/RK3568 the two-bit selector can encode 3, but there are
+only three VPs. I'd check prev_vp < nr_vps and keep the old check of
+all other valid VPs for an out-of-range value.
 
-        pd-revision = /bits/ 8 <0x2 0x0 0x1 0x2>;
-
-Would you prefer this connector property or a common limit in the
-rt1711h driver for RT1711H and its PD 2.0 variants? Can you confirm
-that PD 2.0 v1.2 is correct for the HUSB311, in particular the last
-two bytes (0x1 0x2)? The binding specifies PD 2.0 but gives no
-version number.
-
-I'll wait for maintainer feedback and retest both orientations and
-dock operation with the agreed change before sending v4.
+Would the maintainers be comfortable with this fallback before I send
+v2?
 
 Thanks,
 Ruiqi
