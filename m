@@ -2,70 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D12606A31A
-	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 05:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1675606A32E
+	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 05:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LVnfR0dB;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yvUY7iVU;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=QiKzQd88
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Subject:Cc:To:From:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u6Gs/GYoKS8ERybo28LrpTgPvtbq1yoMO9cia9/nR8E=; b=LVnfR0dByqjMTGrifZ4IwHDRFU
-	O+vVRIXlnODbLfQqw2SNBAvS9T7+IlX66hq5GLPZbc5aRxFUm7fhaXEdhQzZIJB13FLlVWDa7xXAt
-	bxS2ivjJdwmgULrHrJz+gsSz+DdjCop9yQbH15cjOn/Jkzi94fmkIqdc7kD4VpPvHBcZWp4ugWm0v
-	bANld6ePM+QY+z4HLSKfw2WdIj0C+BnGQUmLsQ0D739n5l4gT67h1DZxDtTTAuAZslQ0K6CZCJVDG
-	TGfQICiiwfICXET3RyMx0kPnghrefUntEpQIPq+B+7aiZV4e6AwjUzNsUsHze6Jx2/bOYBBEOKZeQ
-	dibBaCGA==;
+	bh=f7cLy+dxgDxzpnCU0aVwJYeyRMr8TPaxaYf1R8T0cIU=; b=yvUY7iVUlg0amaXafEdMRxtu0R
+	wKHCux6xaPJG1NyjkAQagD6qXJMJhV2Q+9SZ6DueyvYqPnZCDWZ30EzoU16BmmJcwg84roLwWikz5
+	4f96xojbX+8vftrkQVCjy2icggtzZ0qJ/FxyfvBa4gn65RqYDKYbNbENwh8xmhEruh+l0ETHD7RcJ
+	qL1sEdRGI5BE77BkX/eV+4T2wZ7pZOqufcjVdKKxMDJQvyrHvcqelnsd7xvQ/QB7AGJA7FrZ/tt4R
+	xsa17fE40w3fM9eaTBEBVF4+7q66pQ/M+bnuByoL0OkUFwyqQeMLrodOZ8XyU/tSqxfMhkQB+nORd
+	H0R90JUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJwK-0000000H1Re-2lj1;
-	Sat, 26 Dec 2026 05:03:32 +0000
-Received: from m16.mail.163.com ([220.197.31.5])
+	id 1xhKOQ-0000000H2oC-49l8;
+	Sat, 26 Dec 2026 05:32:34 +0000
+Received: from out162-62-57-87.mail.qq.com ([162.62.57.87])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJwI-0000000H1R6-0yQd;
-	Sat, 26 Dec 2026 05:03:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Go
-	mO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=; b=H70324Z7qtHysitvQ/
-	EA6XMkkNU/omFkSfxxdbr9itcmlD51DGdPZ4/wsPQ9bhPk/h75st6nDQyf8Mu7Sa
-	M97jROHZd9Gd73FuCjJecu7L5/DHIY24j5KutwLvhbcySXGlObOF0tfsoo0aZ+Dj
-	zjc6FOhHEd9tiuHN3yZgOENIY=
-Received: from niu-virtual-machine.. (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n+t7Si9rbMFIQw--.11765S2;
-	Sat, 26 Dec 2026 13:03:01 +0800 (CST)
-From: niu xiaolong <n482525715@163.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	linux-pci@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	niu xiaolong <n482525715@163.com>
-Subject: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times out
-Date: Sat, 26 Dec 2026 13:02:49 +0800
-Message-Id: <20261226050249.3565-1-n482525715@163.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xhKOO-0000000H2nL-04T1;
+	Sat, 26 Dec 2026 05:32:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798263146;
+	bh=OxWiaLJxgPGkjIy8dRzrCHyCX/gYvqMPzuT/Ixxu2/0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QiKzQd88a35lbjpTOTJ5eYmVd03AKGF4CTOjGmaUJkAatc146SEnHX6kdH5SQ0Tjh
+	 4CepKLA3abA4DfdQLHYlnJi1eDSEnyTgNv+EM1xfIzW6H2Rwcj850dmjs8Fms3BDdf
+	 qY+AmEXKoci4a2mSU4KnCB+An+yXA4JRuXGpB9BA=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 818A582B; Sat, 26 Dec 2026 13:32:24 +0800
+X-QQ-mid: xmsmtpt1798263144tlhnf5rxw
+Message-ID: <tencent_C5B28AC4048E1A843560193A07E6CB5C0009@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+SCXf9ZDjb50/20KtKoQPLhOUW7GYVrOp1Y7G38ab6jjyH8sIvE
+	 F7psbu46rg3LNLWDZy70ZXH0cBLb89nMMnoyJRZS2JadXjW5/ER3WDQ6i4m5DiiyWU9zgUwtKe61
+	 7FLEQk9ae5ccIrKiVsJLeOVSV9ydkzn9HWUl/biL/s7CjczFuevCpvaF8oOcg9ChZbRCPxENuFUR
+	 xGHzG1s3gWA06J7CLFSVn7aV41bo3+7ZoTZjcgo/KePzSU/VJqprf7q/enZX8xQTOyGYRE++u8Gb
+	 q5+GL5BVCKnXnLl+zJ4J6Pt83REu1rVSOVIYUQFCdlIX7lAgGrKOua9fjYVuFpdFGlOKP9JwF+Xv
+	 Crhp0TbqCIvyt4x+VXzWqqUGCqa5nTe/qP2DH1exlsRORr/iErZ/qSiMwMM48IC6grklJAGjLX8P
+	 r6E4LkQahz9NC/z2wZwKpjQqMBJa8tb6QH809v0ReC3HwGXuHzVH1MX2SF9zF/vgeUDXNY71lBru
+	 WqjiuaGRputhmVuTeUZ6gXfy8CWlcRGChthHKBrevelOLtSGfFpI77SnO8PxHB0VWGQluKPtnl4c
+	 8zbirwjidLFxuHA7RD84wV5fsuSuI0Gab96UG8b1CxZUseHGJo6+PChdhTgvlNSANGJOWyYjR98/
+	 fX77UyayrvqPMknHjvcS+Rc82VnMIUjqSdkAncWB6UCANn+Rzv9e7tw2D+VwIQFOmH5rzasbJ5Rs
+	 t3TC3UipNMepXcDt9V6S6xjnclHmoO+C0Tnc9BalO276tQCSdgQgaWoAvEhN5KtQ/eENcY6VmTj+
+	 WMnDp0Uw6uGL5gIrDiR0VqDAbd3EnLLKHKJanz7hPUSQl7EIGFFLvCjNw9ygio7e4DT+cSx9SUU8
+	 E5Pmmm+ZSRQa5XD1Z6NpHhjxUQSgWotjDZD02ITyCRBKUI4lT6qz7FkUI72YDNB/Y0k3KgF6m8lj
+	 tHEmaQmxCi+/w5aC+l1tZiriMx2RIwsw9FS8eSsxaAAe0GPWSueSdDbrYALEWh01dT1/Vj5pDRTT
+	 0nEtqpNw+EpzJYP7pvwaP0MBbrPv+2EXoS4tEZg3P9Pin0MVe6zdYiaX//5RZoOx70wnT9mg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+Date: Sat, 26 Dec 2026 13:32:24 +0800
+X-OQ-MSGID: <40e203681ac719632a4606a422daa6f4@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806 LDOs
+In-Reply-To: <CAKTNdwFirR5pg5RkJaEw48GWRxaSBZ6HaknD2jBW2UkpMTdtmw@mail.gmail.com>
+References: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com> <ay8B7eWYmNs_wHuF@saturn> <CAKTNdwFirR5pg5RkJaEw48GWRxaSBZ6HaknD2jBW2UkpMTdtmw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3n+t7Si9rbMFIQw--.11765S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF15Kr47Kr4kWw1DCr1DGFg_yoW8ZF48pa
-	98ArW2yrWUKF4Svr1vka1vvFyfuF9Iv3yDAa4kG342vasIqr1rKry5tFySqr1ftr4rC34j
-	kr4qga4DAFsxAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piA9N3UUUUU=
-X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AVavGsvSoXAzQAA3F
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_210330_778427_0F11B4D5 
-X-CRM114-Status: GOOD (  14.66  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261225_213232_612914_88786B1C 
+X-CRM114-Status: GOOD (  11.49  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,60 +82,64 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
-fails") made .pme_turn_off() return an error that aborts system suspend.
-Its commit log says that Rockchip only returns an error when PME_Turn_Off
-could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
-non-fatal.
+On Sat, Dec 26, 2026 at 08:39:31AM +0400, Alexey Charkov wrote:
+> Agreed: before the affected boards get fixed, applying this change
+> would make them unusable, so my series (or some variant of it) must
+> land first, and backporting should probably be skipped (the
+> alternative is trying to make sure that DT and three different
+> subsystem changes land as one block, which is fragile)
 
-The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
-ret", where ret is the result of polling for L23 ready. If an endpoint does
-not get there in time, -ETIMEDOUT is returned and the whole system suspend
-is aborted.
+Hi Alexey,
 
-Return 0 once PME_Turn_Off has been sent, as documented. This also matches
-dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
+Agreed completely -- let's hold the RK806 fix until your RK3576 HDMI
+supplies series lands, and drop Cc: stable@vger.kernel.org.
 
-Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
-Signed-off-by: niu xiaolong <n482525715@163.com>
----
-Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
-and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
-without this patch suspend is aborted with -110, with it suspend and resume
-complete and the SSD is still readable. The timeout was injected; it was not
-seen naturally on this board.
+> FWIW, this PMIC fix is exactly what I did locally, but note that more
+> rk8xx variants are affected the same way, not only rk806.
 
-An AI coding assistant was used to find this bug, write the fix and commit
-message, and run the tests.
+Thanks for the pointer. I audited all 8 variants in
+drivers/regulator/rk808-regulator.c and found two more affected:
 
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- RK816 (4/10 rails, Fixes: 5eb068da74a0): all 4 DCDCs
+  (rk816_buck1_2_ops_ranges, rk816_buck4_ops_ranges, and dcdc3) use
+  regulator_is_enabled_regmap() on volatile write-masked
+  RK816_DCDC_EN_REG1. Note that dcdc3 currently shares rk808_switch_ops
+  with non-write-masked RK808/RK818 switches, so it needs a dedicated
+  rk816_switch_ops (which can also wire rk816_set_suspend_{enable,
+  disable} using the already-defined rk816_suspend_bits[RK816_ID_DCDC3]
+  instead of rk808_set_suspend_*).
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index fbcd89864..246e9ae81 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
- 	if (ret)
- 		dev_err(dev, "Failed to get ready to enter L23 message\n");
- 
--	return ret;
-+	return 0;
- }
- 
- static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
+- RK801 (7/7 rails, Fixes: 3e10bbd9c8a6): rk801_buck_ops,
+  rk801_reg_ops, and rk801_switch_ops all use
+  regulator_is_enabled_regmap() with ENABLE_MASK() on
+  RK801_POWER_EN0_REG / RK801_POWER_EN1_REG.
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.47.3
+(RK809/RK817 already use rk8xx_is_enabled_wmsk_regmap() everywhere;
+RK808/RK818 are non-write-masked and RK805 uses single-bit enable_mask
+with enable_val = 0, so they are unaffected for is_enabled. Separately,
+drivers/mfd/rk8xx-i2c.c also omits RK801_POWER_EN0/1 and
+RK816_LDO_EN_REG1/2 from volatile_reg.)
+
+I only have RK806 hardware for testing (no RK801/RK816 boards), though
+neither RK801 nor RK816 currently has any in-tree DT users. Mark and
+Alexey, how would you prefer to proceed:
+
+1. Send RK801 and RK816 as separate compile-tested-only patches now
+   (or let Alexey send them if already queued), and resend RK806 v2
+   (without Cc: stable, with Sebastian's Reviewed-by) once the RK3576
+   HDMI supplies series is merged; or
+2. Hold everything and send a 3-patch series once the RK3576 series
+   lands?
+
+Best regards,
+Ruiqi
 
 
 _______________________________________________
