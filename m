@@ -2,88 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970EE606A320
-	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 04:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230C8606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat, 26 Dec 2026 04:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yD2grCSq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+yaGL4/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oAcK/rOi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xsm188Eq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fm26nMGjdNagSFFcfutaOB1Y936hm26r9rhJfPK2Vuk=; b=yD2grCSq9D8ifb/NZhcuQBHrAt
-	3HUcLmYy9IubtgJWi7w2RMjypYIEF1BQNKsD2oAZ+9GIhDOdquDFiMyeIRcHh/sJrj/ySkL9C9CLt
-	pcvLlhv/VXWVgOlWFrp2GDIeHwHVtgMNGEWxquAxScp7OTD/2ObKzoJrvzBeH0PlWfHwIxXlEhy+K
-	6Rz6YEuS/D6Bnx7VHzD/mvtBrNW2/CcteoU/kcER6NoP6y/C5e59CLw2OsYaFdzWrfJBzRRwOp0nY
-	RiJOXT0b+9JENxR7gsZbRK8YT8bDXHVZUO45bO7joYrSAAi+QojO98iT24wK7MLSU/Co6+1WublNP
-	xp9Q05HQ==;
+	bh=43su7DK2VX7vh96hoiNTciCiMh/QWGuXQgFDDA3y9cI=; b=oAcK/rOi0Yt19h7l8N91DYZx1v
+	iAx0WotBAAprtqJMA84I24TFQ0oq20Q128n46nTqRroNMAC9rj/sza7AM8HWHL1DqphKl2qRJA14k
+	EbBs1TP4xjd71C4czoOLA5rrsZijWMDOweaGR01mSq+t8CXDkMvNL1mep36H0WceqJNTkrCMvghzw
+	CumYYg8A3S7SvhkTAKx5tXq86lNJX4ZvtQiOO92p0qYNw3Oxy0xNaeBGxSz0XoEihu1mlR2zC//fh
+	hunZEPh9WzwQ2+1TmFhfs6X+N4g0EMJCfrIpF9uHC/it5d/zzIUKQWM8xTUUP30Ahga/l8+9n3NCg
+	7mm4DX2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJoe-0000000H00s-0Oj5;
+	id 1xhJoe-0000000H01k-2jP1;
 	Sat, 26 Dec 2026 04:55:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhJob-0000000Gzzq-42Rn;
+	id 1xhJoc-0000000Gzzs-27er;
 	Sat, 26 Dec 2026 04:55:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C95306053D;
-	Sat, 26 Dec 2026 04:55:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E2092443D9;
+	Sat, 26 Dec 2026 04:55:33 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798260932;
-	b=Gk8irV/nXEbEHQsP61+FlAlhhbZgfSCv4bFc9N1tPyLDyXccnSp7rUUjvNJzC+5/aiZ8
-	 EHmVriA141BZqLotj6g5maM8hCIlbNXaGMPxYoueYfxL3zeQQ9iwlWWc/967KKHmZ8gUa
-	 xb/6+al4RN6DpXJ69UUwmr5faGkQLW+3sV89pP/pdBFrznkGggs/fqVNycRMPyH3As5ne
-	 VFncWzvzk4pbIoAEbGksjddnETv7tLUdYBvTy/cE4rUeVgr2BgMuefvAQv8Breo86NQZj
-	 jnkOrFxJy8BnWBucM2ZdsuO+Wiv5lVJ08FLO4qU2TFgT3rF4f9KXie3FllNb6SbfpDQ==
+	t=1798260933;
+	b=vUx0lx+Fcec5g6opzVVovaKoDlmCx8WKll3XZ7Sqb4XLJyMARLTnHCzWP9i3c38wIpbk
+	 Q6erzn6z1RcK5ClSdP5vZnCoDQYPYMQfIR14yzU6Ven+BMXHojPeNLHv5UqKO+sv4awha
+	 AR1UJ6I4/Cf3Hxohj7GzjWd9HS9qzCecNlfYz2NqGrsPvs8sC0YFdAGfczbkbHd9s/EkC
+	 P3Ov3NFHqKch3WGC5nxK2kUm5Vg4rzYC7ErarOzGK4t8LOKw7/JARgkzyy/KjtHKED3Qq
+	 CFnNYTJLpb9zuGFxUtCgPHEGqosNpJRRYdj0kEp6rAUYm5V0//L/3m/JmL4+X9IcuQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798260932;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2jh9RyQrU/OvlLLvgigT1jviuHm/5k8BOwlw+atL9tI=;
-	b=KQ+AM9odvTSHvGo5jkpoEd6EnkyGEH84lAsOOn0F2W9HATxuBPqoOJo7A31pqhG1wypu
-	 x8XOc23q/MrCQNoNLyO6gVX3rONRgeBjfKgU2k+TtaLTMEbaCvxkfuiDDJ4075QajqDrg
-	 aeyBuBs+QgUb2Z1M5PoXBtZVIaOSK3UeRn8sXG0Bd8frCDpzoYxVAqyV0LH57B+L+4mTY
-	 TIOO0ENotOOoneALUPUZjYjIBW/+3bS60xXJk7a/YYLVFox1h3NCZjKlnxPOjyfPn4pEg
-	 o2sOY6EHWzILWBTmq5nMh0pQ2q2/FLIgwRN5txvVZwo//3TIBzGuDKjEsDdbguPqmsA==
+	c=relaxed/relaxed; t=1798260933;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
+	b=T6mfJBXlGZj+DGl6zsjAaq1Gg+ti/ix5CTrXDeQzMrCydmKkMdY4QNKUBvp5eQDDvYr1
+	 qyXJVbs89+kqxKijkebhOGhtjEa5Cr4WbGiKfazMg/S7Edg77U9v8RwmfnMZyWjn2iz2P
+	 eID6b4bFmNBDtPoqw8k0Kl/0IX7bQ/FHekCycJ3CBQ1K+PvYIh8M8XniE3AiTd2rFwh5Z
+	 ydBQ5M1599v2hHYHj4p4r4KauwUrD4K1abVoVwxw4MY7CzyZiUbEfrFUU3t5smQDMa9sZ
+	 AUKiCwR3Xk4egRwiGyBOFqSLgGTMbzMNKbBT5a/Y2PftqY/AhWu2C7zzUBCuJstsV9Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA0F61F000D9;
-	Sat, 26 Dec 2026 04:55:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 194061F000DA;
+	Sat, 26 Dec 2026 04:55:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798260932;
-	bh=2jh9RyQrU/OvlLLvgigT1jviuHm/5k8BOwlw+atL9tI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Y+yaGL4/icKiTPsW7n56/S/nCmXQ9naBRyltiSJE/IG4fFik/jQwkQ+ekMS3ogBP8
-	 o2Kokt2jCmR553XhJCSsCyQBug6oZW/9CHxWgZvTKA3ojbGv0h6KwQrJS1rZs1tqY0
-	 reJOs6sOgmRFiZgQHZdNMWjeI0abnF18trBM242MBq4WzAl3o0f2CRybwOsvx/ahuL
-	 qtNfvqmZtj8AaoIQ99XoN/Vy5M0rNp+YgHVBCGJNWESQMCfGDd/x8IAmte1Ro7LN9b
-	 y/otdTP8nSnFeED7eVhQ1130xgzNRc4ncDDjDvDHfULoSUU734zEyFntfQxUI531IB
-	 V6t1cCOJwzYQQ==
+	s=k20260515; t=1798260933;
+	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Xsm188EqgbjKBaOkyPTaORnR5IFqIa4IpZwlM+8sXGA72mM7LAfbHWC53H1dgnX2T
+	 JoEuMTLmqG+PdyTzPDaeEYupx6A3Oy49Fmy9QVknO8rkHj252N2TEU7Vrp4UdwrRLM
+	 P8cWJJ+tvJDaVEGEmn0ljXp3NQs/dtNG1Nr/KI7sPz9JMzvUmlyzumh+ht+FecCvEh
+	 9I4+WPlr7yUgHAQri5Yrz/K515OEsUSFjLqq7YZO0BN5ZAtdKth250GBvkFjJadef4
+	 QMs1LeA8DlOFUw/5lIU1GOLkuQuOayspFCA8oLg7gx7yYJUFypR999rk+po9kwQ0Hm
+	 gzP47z8bz+vEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3419057AE4;
-	Sat, 26 Dec 2026 04:55:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 96B2D57B3B;
+	Sat, 26 Dec 2026 04:55:32 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Subject: [PATCH v3 0/5] arm64: dts: rockchip: Hardware enablement for Cool
- Pi CM5 GenBook
-Date: Sat, 26 Dec 2026 12:55:27 +0800
-Message-Id: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
+Date: Sat, 26 Dec 2026 12:55:29 +0800
+Subject: [PATCH v3 2/5] arm64: dts: rockchip: Add lid switch to Cool Pi CM5
+ GenBook
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOQRKCMAxFr8J0bRgooOLKezgsmpJCVSi0taPDc
- HcpHsDl+0nez8IcWU2OXZKFWQraaTNuUBwSJnsxdgS63ZjxjB9zzivAEqQxz0lDRyMa84DWO8g
- VVqoozvWJ12y7nSwp/d69t+bH7oV3kj7K4gYKR4BWjLKP0SCcJxsHvXbe2M/+UeBR8K88cMiAJ
- OZKyBIrIa5BT+k8p9IMrFnX9Qv49iMj5gAAAA==
-X-Change-ID: 20261225-b4-coolpi-genbook-dts-1fb5f3389729
+Message-Id: <20261226-b4-coolpi-genbook-dts-v3-2-b3988bb49215@vip.qq.com>
+References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
+In-Reply-To: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
@@ -91,11 +88,11 @@ Cc: Andy Yan <andyshrk@163.com>, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798260929; l=6142;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798260929; l=1908;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=XDIU/BXaxcR8D6ctn8k+VycbkaBphHtVn38O3/DPGnI=;
- b=CFdvuhQZB43+kzyw6O0NQCTBkj+AfBmBuL5c8MI7dmF5eDWSyWCHpiUa0hd72sFYgIG6BXQXY
- 1kUBKcQpywqCPf2T3bFohY1sigCl2jLNuSX86EV0pgTnKGtHF1C9uAf
+ bh=EOYyTt3RyqPns7gt3bQT5rGRJ83BxI0uweP+IMt9TVE=;
+ b=/gjvTlmJc305aq8G9mgYQAlrgS4Tvqo2Y7jsri559ALGZJITfCkXat04OJdfjCWAc2XvL3A9q
+ yL3OMS7zX8nCslBaQ6jdyqfdncOD1QiBKMBfTFg1iX0lCn97YQwSIg0
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
@@ -121,118 +118,72 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable five missing hardware features on the Cool Pi CM5 SoM and
-Cool Pi CM5 GenBook laptop carrier board:
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-1. Mark RK806 PMIC as system-power-controller on Cool Pi CM5 so
-   software poweroff shuts down cleanly instead of rebooting via PSCI.
-2. Add the Hall-effect lid switch (GPIO0_PB0, SW_LID,
-   EV_ACT_DEASSERTED wake).
-3. Add the GPIO-controlled stereo speaker amplifier (GPIO1_PA6) and
-   3.5 mm headphone jack detection (GPIO1_PB5) via a dedicated
-   simple-audio-card ("coolpi-genbook").
-4. Enable the HUSB311 (RT1711H-compatible) USB Type-C controller on
-   i2c4@4e in a safe sink-only 5 V / 1 A power role with dual-role
-   USB data (device and host via DR_Swap), actively hogging GPIO0_PA0
-   output-low to keep VBUS sourcing disabled.
-5. Enable the three RK3588 RKNN NPU cores and IOMMUs on Cool Pi CM5 and
-   drop regulator-always-on from vdd_npu_s0 to allow pd_npu power gating.
-
-Changes in v3:
-- Patch 1/5: Added Fixes: 791c154c3982 ("arm64: dts: rockchip: Add
-  support for rk3588 based board Cool Pi CM5 EVB") (sashiko-bot).
-- Patch 3/5: Renamed the new audio node from es8316-sound to generic
-  "sound" (placed alphabetically before speaker-amplifier) while
-  retaining /delete-node/ analog-sound; (sashiko-bot).
-- Patch 4/5: Replaced the unreferenced usb_otg_pwren pinctrl pull-down
-  with an active &gpio0 usb-otg-pwren-hog driving GPIO0_PA0 output-low,
-  and dropped the unused usb_otg_pwren pinctrl node (sashiko-bot).
-- Patch 5/5: Dropped regulator-always-on from vdd_npu_s0 on Cool Pi CM5
-  after full rebuilt-DTB silicon verification across reboots, all 9
-  Rocket OPP points, and concurrent VPU workloads (sashiko-bot).
-- Link to v2: https://patch.msgid.link/20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com
-
-Changes in v2:
-- Added a cover letter and switched to b4 web submission because QQ
-  Mail SMTP rewrote Message-ID headers on v1 and broke series
-  threading (Heiko Stuebner, Krzysztof Kozlowski).
-- Moved Testing and tool-assisted development sections from individual
-  commit messages into the cover letter (Krzysztof Kozlowski).
-- Updated USB-C reverse-orientation SuperSpeed caveat.
-- Link to v1 (split across separate Message-IDs due to QQ Mail):
-  https://patchwork.kernel.org/project/linux-rockchip/patch/tencent_FCD6A53367FED165354B496CE9885D380D05@qq.com/
-
-Testing:
-- Static checks: make ARCH=arm64 W=1 CHECK_DTBS=y (dt-validate) passes
-  with 0 new warnings on rk3588-coolpi-cm5-genbook.dtb and
-  rk3588-coolpi-cm5-evb.dtb; scripts/checkpatch.pl --strict passes with
-  0 errors and 0 style warnings.
-- Physical hardware (Cool Pi CM5 GenBook RK3588, Armbian
-  7.3.10-edge-rockchip64):
-  * Patch 1 (PMIC): RED -> GREEN verified; poweroff cleanly shuts down
-    and stays off (even with 5 V USB-C attached) instead of rebooting.
-  * Patch 2 (Lid): 4 consecutive physical close -> open cycles
-    verified (evtest 0->1->0 x4, gpio-8 ACTIVE LOW, IRQ 94 +8 with
-    zero bounce, logind/UPower tracking, eDP wake from blank).
-  * Patch 3 (Audio): tested with companion ALSA UCM2 PR (alsa-ucm-conf
-    #971) and PipeWire 1.6.2; in-phase pop-free stereo speakers, amp
-    gpio-6 DAPM 5 s powerdown, 3.5 mm jack GPIO_ACTIVE_HIGH plug/unplug
-    auto-switching with 100% silent speakers on headphones, and clear
-    internal mic (MIC1 / lin1-rin1) capture.
-  * Patch 4 (USB-C): 65 W PD 3.0+PPS charger strictly capped at
-    5000 mV / 1000 mA on both orientations; host/device DR_Swap works on
-    both orientations; direct USB 3.1 hub enumerates full 5000M
-    SuperSpeed on normal orientation; warm reboot U-Boot UMS works on
-    both orientations.
-  * Patch 5 (NPU): full rebuilt DTB dropping regulator-always-on from
-    vdd_npu_s0 verified across 2 clean boots, all 3 Rocket cores
-    (1179210309), /dev/accel/accel0, all 9 OPP points (200-1000 MHz,
-    700-850 mV), DRM BO + Mesa Teflon tests, 700 mV idle floor under
-    Armbian rocket_devfreq and full state=disabled rail shutoff when
-    rocket is unloaded, and 6-codec 1080p VPU decode (H.264/H.265/VP9/
-    AV1/VP8/MPEG2,
-    62-243 FPS) with zero hangs or regressions.
-- Known scope boundaries and caveats:
-  * Cool Pi CM5 EVB hardware was verified statically only.
-  * The v3 follow-up DT refinements in patch 3/5 (node rename
-    es8316-sound -> sound) and patch 4/5 (&gpio0 usb-otg-pwren-hog
-    output-low) were verified statically via W=1 CHECK_DTBS=y on top of
-    the v2 hardware-tested DT configuration and have not been separately
-    live-booted on hardware.
-  * S3 suspend/resume (lid EV_ACT_DEASSERTED wake in S3) and 4-pole
-    TRRS headset mic (MIC2) remain separate from this series.
-  * Hot-flipping a USB 3.1 hub to reverse orientation drops to 480M on
-    7.3.10 until dwc3-rockchip PHYSOFTRST coordination lands; a host
-    cable already attached at boot requires one replug after tcpm
-    PORT_RESET.
-
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Hardware investigation (with human physical testing), DTS/DTBO
-  authoring, and static validation: Antigravity CLI (Gemini Neon),
-  with earlier interim boot logs from Claude Code on patches 2 and 5.
-- Independent blind pre-submission audits: OpenAI Codex (GPT-6 and
-  gpt-6.3-astra, v1/v2) and Antigravity CLI (Gemini Carbon, v3).
+Describe the Hall-effect lid switch on the Cool Pi CM5 GenBook carrier
+board using gpio-keys.  The sensor is wired to GPIO0_PB0 (active-low)
+with internal pull-up, 20 ms debounce, EV_SW / SW_LID reporting, and
+wakeup-source with wakeup-event-action = <EV_ACT_DEASSERTED> (matching
+rk3399-pinebook-pro.dts and rk3566-pinenote.dtsi so opening the lid
+wakes the laptop while closing it does not).
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
-Ruiqi Liu (5):
-      arm64: dts: rockchip: Mark RK806 as system-power-controller on Cool Pi CM5
-      arm64: dts: rockchip: Add lid switch to Cool Pi CM5 GenBook
-      arm64: dts: rockchip: Add speaker amp and HP detect on Cool Pi CM5 GenBook
-      arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
-      arm64: dts: rockchip: Enable the NPU on Cool Pi CM5
+ .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
- .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 183 ++++++++++++++++++++-
- .../arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi |  36 +++-
- 2 files changed, 212 insertions(+), 7 deletions(-)
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-coolpi-genbook-dts-1fb5f3389729
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
+index 37d7b82ad..66e641d99 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
+@@ -6,6 +6,8 @@
+ 
+ /dts-v1/;
+ 
++#include <dt-bindings/input/gpio-keys.h>
++#include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/soc/rockchip,vop2.h>
+ #include "rk3588-coolpi-cm5.dtsi"
+@@ -36,6 +38,22 @@ charger: dc-charger {
+ 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
+ 	};
+ 
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&lid_pin>;
++
++		switch-lid {
++			debounce-interval = <20>;
++			gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
++			label = "Lid";
++			linux,code = <SW_LID>;
++			linux,input-type = <EV_SW>;
++			wakeup-event-action = <EV_ACT_DEASSERTED>;
++			wakeup-source;
++		};
++	};
++
+ 	hdmi-con {
+ 		compatible = "hdmi-connector";
+ 		type = "a";
+@@ -296,6 +314,12 @@ bl_en: bl-en {
+ 		};
+ 	};
+ 
++	lid {
++		lid_pin: lid-pin {
++			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
+ 	usb {
+ 		usb_pwren: usb-pwren {
+ 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
 
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+-- 
+Git-157)
 
 
 
