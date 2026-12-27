@@ -2,75 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8740606A32A
-	for <linux-rockchip@archiver.kernel.org>; Sun, 27 Dec 2026 00:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1053C606A31A
+	for <linux-rockchip@archiver.kernel.org>; Sun, 27 Dec 2026 04:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VBSFiGtp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSe8AeI5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x/L36hq5;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=qDI1nwHC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Subject:Cc:To:From:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=97ncod+Y+9s2GGVdx2ENBoCtRdDSdpYBoR3nawZcSZg=; b=VBSFiGtp+MlAkXCHRpCbh3ACsh
-	bG8r+nFkDvIOVQ+Ghj1vxBgbMWC45q7II5IWqBb0bFLOqS1kJ0cg2o9IfJRkxpW3hC3RNK5rHU4zS
-	wojI3KM1FkztgQHOW91c8KCPpQIyTUP+3qZ+O2ammOiruCGZr7dcBJScswjafvX9GZLS0CPJ1851G
-	5yb96EiKzFN3V16PzmEsZmjg6K93F+quiaSaITOnLjRTYtHg0l/+/7FeAzUwThwTEqvJ+dv5MLzE9
-	gHlvzxv9FuthIMDGchptlHhqXQEovtlSnABE+QwwFn2U882ftBDJLK7dAxjPVtkybqCqvLfa1IvGU
-	qmSCqjFA==;
+	bh=zc+7phqpIONNsCYyPBIYuZeQoo1VgYKwpf+UmsUOelo=; b=x/L36hq5jVSrN1/wAtBSAgKiJU
+	9mtjof8zTveoIOaFZnV14fipHKLmHq0CqdLV8z1eESBvsclMQ2Wc/0/RGhZ/eRIvgwDpCumfvbHaP
+	WucOGQJa6F//Du9veadePwuDpNmH7GzyN1kLmQ4Us03DoSkmaxSaPhagSmhOm5p9DVVExF/nwG3qS
+	5+8HAlRLs4PNPzORh17o6W41kPiZWnX6yjRBsqop/hffc/tPl6+Pxd/zYjbSS/VtMYkdqFaXqnf+C
+	A8QfNdNkRkaVF7br05DJasq4CgcrOYNExEU0YIPac/uWdbUno1PakoMKEY1iE8K+yzg3SMoLY5kOP
+	mRgTkl6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhcCr-00000000NNp-31tz;
-	Sun, 27 Dec 2026 00:33:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhfyt-00000000SGp-2706;
+	Sun, 27 Dec 2026 04:35:39 +0000
+Received: from out203-205-221-205.mail.qq.com ([203.205.221.205])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhcCq-00000000NNS-2nxn;
-	Sun, 27 Dec 2026 00:33:48 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3356642F0E;
-	Sun, 27 Dec 2026 00:33:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC74B1F000D9;
-	Sun, 27 Dec 2026 00:33:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798331628;
-	bh=AP2D2OXd+1EOa3X5mhpxrgiLmY7LPwBnPlHeeyH9QLk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=RSe8AeI5cPK4n2fTujrmzTqTACvw9y5F1zS+HZUm5GCovSoY9bMjlPCWVKwtYl6Io
-	 OOu+h3oXZqvh+vmS57gMZ6ewPH5QxzJduqv0VZhGqaqkVHRT9loknEhOe9nH6sHlOB
-	 LXs+VNG5If0myjgwH4Q6qjE6NU6DpUdiucYyQYwrirOixk0IVn7SCbO2A2SnsSqSo5
-	 sFO5uLdA1jWnJmrD3mBL7lWzj+JI2uIasEib/8pSSZpPAQTvogPuCDxBQmq0IC5XIF
-	 6gV8nFndrm5k6S3AibhD0is2YbDe7PjdBsAfuS0tAOKYWYu6cEQG21D6xEXVPcHBdy
-	 524SfJh1gabPg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id EF0C83F6C61A;
-	Sun, 27 Dec 2026 00:33:45 +0000 (GMT)
+	id 1xhfyp-00000000SFe-2nAi;
+	Sun, 27 Dec 2026 04:35:37 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798346131;
+	bh=Bnk9Z3sck5eUElAFqRAAIVgebP6WRgeHm+Jn2nqvKK4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=qDI1nwHCQzTqVLvFqWHWgxLF83ebhRZwXDSl2Hj885geETgLyj/DH/FYFQK5DJMHQ
+	 mz1EhEH94BjZRPdK3jfGeoWO5cD2ps5y/INvKNP7yWPRoBKqdugahfKBH2zc/dGiUB
+	 VuWYeIEiwNnz+iXcXQau3sZ+aNX4nxW30336/sSs=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 8DD1E493; Sun, 27 Dec 2026 12:35:29 +0800
+X-QQ-mid: xmsmtpt1798346129tnnnjf745
+Message-ID: <tencent_3D3B3A49E6B75C36B286C5F68F5C85056009@qq.com>
+X-QQ-XMAILINFO: OcN56dxiYj5TQ/GtjssZ30xRIGl4iipVymCkyx+V2N7kMgIXDpdjKMBGQeEIGA
+	 8LJZmO6ktYa5ozkEAP7tmaVydZv/EhB6+O4rSm1e6BdQWa8PRqiD3bCylTXGnIN73Tm1Qv7vhP+j
+	 WeJZSoT0GtRZd1XVd/y/xigd7o4fMo8fJWFrtTQu1nAM38GHUUtdFYwnc+WEKfXBNIsTAOFsn3jA
+	 4B447fAMJH4ysXZRAPX+/aJCbd5toqeTd7T0I+0Gnr2emqPoHbrH7Kdy+Ya+Dmdw0hKof4fIo4Wl
+	 ncvQdrxRJS66DttVMbL8c0hu6iwfGTEPFmb82hX4ObVewlfuY4CBcdUXkv6Mt1rbl6KIafjP8uEU
+	 y/0Eb5PqZXL8G7TeNZCQePC86BMtfDocIFl0UYhjPY7AYMImv23GwB7H0lhYondUyAsda8Qasktx
+	 myQAIrqwxTOvpEe1rnAEVSxY7EP595t3AWLhKRVbvwP0JxlZn08Tn4NIcTFfLOsk4FmByCjvTQST
+	 kHdvf01N7oLg/lROqhhjJcF6FbhaR/BU433s0Li/gc/pRjG+SxFCXdTYUwWYrhbBSQ1u+bKVGP8T
+	 wPXm7ih/ClopF8Sb4Ls5vVfZ/iHBCCaRXN3sSOene1cew1m2AMkGHzJIwBOZ7N2dMxJCn69hQCm3
+	 3OpRBQ5al3yurXH5uYwTY/BcfxFAUhd0gGQcpokcWVOW4ux4tXCeHAppSCdwgV3AvuGSTmygzPQc
+	 6vobULSHynMKjw7D2GBP2nJ1GArfkGvY68JuJS5f0I41XduYciUwsyqgw9rZtkRbR4Zpr0xRLaTB
+	 CuDCU68jM8nd9OB9tP8IpaV1pMEt6sS2nP0YBFFvD2NTn/FzG+PYol/97SIl5yHzeUf6xNJ0SHEv
+	 rYoo/UXaNK/LvNycKD8GQwWVUYBwK0xq/zXVcRVJKkBBFsYdknzh6ybWU1FY+HbGRwvZl+Fq+8gf
+	 wmgvG0AYULOagAAOVq9TUk2FSh5RPN7OYuPRnUxeazU6t+milyEA3DUJnXh7QZm4TyVYh9W3wss+
+	 ymrOHAloRQQU2eVonJQ6KFtHyjMeAXx4WuyGq7lVX/CrmT5Q/8jAwCFgLAE9WBO6v8y8biHBO4Rf
+	 HNalYYvmO7P+ZUkHoQxwiKiCCdS3jtD8aGd/le
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+Date: Sun, 27 Dec 2026 12:35:28 +0800
+X-OQ-MSGID: <c749a9689fa171fe5c0dbdf937e345ce@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Mark Brown <broonie@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ Alexey Charkov <alchark@flipper.net>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Liam Girdwood <lgirdwood@gmail.com>,
+ Shengfei Xu <xsf@rock-chips.com>,
+ linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
+ LDOs
+In-Reply-To: <cc3c128c-8e16-4eda-ad4c-2c45f2c70bce@sirena.org.uk>
+References: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
+ <ay8B7eWYmNs_wHuF@saturn>
+ <tencent_660D88991E79098FC13A759ACFFFBBDC640A@qq.com>
+ <cc3c128c-8e16-4eda-ad4c-2c45f2c70bce@sirena.org.uk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH] regulator: of: Use node parameter in
- of_get_regulator() fallback
-From: Mark Brown <broonie@kernel.org>
-To: Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Chen-Yu Tsai <wenst@chromium.org>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
-References: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
-Date: Sun, 27 Dec 2026 00:33:44 +0000
-Message-Id: <179833162495.962067.7538941819890139930.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1016; i=broonie@kernel.org;
- h=from:subject:message-id; bh=sEt8SalsGvZFVjrg5bSKbJxv6FczG5pYQPdF+U6XTZE=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGswXOmh+ewjImdg47pI1hWTnuanw4KJ/kebEJliy8I6Ar6BQ
- Yh1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmswXOkACgkQL+9zsLPQOIkRGgD/YTII
- hEjWXf/inTAVze1izzkjcx9jz9jGimcvT2cFvTIBAMwLWuvQ3nWhP66A+h8nUVf8Azg2gfJONSe
- b/PoEwGID
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_203536_041627_2DA1DFE9 
+X-CRM114-Status: GOOD (  11.72  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,39 +94,73 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Commit 5441b6975adc ("regulator: Add of_regulator_get_optional() for
-> pure DT regulator lookup") added a separate device_node parameter to
-> of_get_regulator() and updated the initial dev_dbg() and
-> of_parse_phandle() calls to use @node instead of dev->of_node, but
-> missed the fallback of_get_child_regulator() call and the failure
-> dev_dbg() message.
+On Sun, Dec 27, 2026 at 12:30:47AM +0000, Mark Brown wrote:
+> Please send v2.
 
-...
+Thanks, Mark. Please leave v1 unapplied. As agreed with Alexey, I'll
+hold the combined v2 until the RK3576 HDMI supplies are covered in a
+common tree and we know that older DTBs will still keep the PHY powered.
+That includes PHY supply management, keeping power on during DRM bind,
+and the bindings and three board DT updates, or an equivalent fix.
 
-> Use @node in both of_get_child_regulator() and the failure dev_dbg()
-> message.
+Would an early [PATCH RFC v2] be useful for review? If so, I'd mark it
+DO NOT APPLY and spell out the dependencies and old-DTB risk both up
+front and below the separator. If a regression turns up after merging,
+I'd ask to revert the regulator change and keep the independent supply
+fixes.
 
-> @@ -625,11 +625,11 @@ static struct device_node *of_get_regulator(struct device *dev, struct device_no
->  	if (regnode)
->  		return regnode;
->  
-> -	regnode = of_get_child_regulator(dev->of_node, prop_name);
-> +	regnode = of_get_child_regulator(node, prop_name);
+I agree with Heiko's suggestion to "put all 3 into one patch".
+https://lore.kernel.org/r/qCppsU-BS-m11u2Jwd8xcA@sntech.de
 
-Sashiko reports I think accurately that there are some MediaTek boards
-relying on this bug so we need some fixes there to go along with this:
+I'll use rk8xx_is_enabled_wmsk_regmap() for 22 outputs, covering all
+seven RK801 rails, the 11 RK806 LDOs out of 21 rails, and the four RK816
+bucks out of ten rails. The RK816 LDOs already use it. The affected ops
+are
 
-   https://sashiko.dev/#/message/20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com
+  RK801  rk801_buck_ops, rk801_reg_ops, rk801_switch_ops
+  RK806  rk806_ops_nldo, rk806_ops_pldo
+  RK816  rk816_buck1_2_ops_ranges, rk816_buck4_ops_ranges
+         and a new rk816_switch_ops for DCDC3
 
--- 
-Mark Brown <broonie@kernel.org>
+For DCDC3 I'll copy rk808_switch_ops and change only is_enabled. This
+leaves the shared RK808/RK818 ops and suspend handling of bits 2 and 6
+in register 0x25 alone.
+
+Only the v1 RK806 path was tested on a Cool Pi CM5 GenBook, with a
+separate sysfs fix in that kernel. That did not cover off states or
+RK3576 HDMI. For RK801 and RK816 I checked the manuals and driver. I
+built the combined change for arm64 and checked it offline with
+simulated reads.
+
+I'll keep the three Fixes tags (f991a220a447, 5eb068da74a0 and
+3e10bbd9c8a6), drop the stable request and use
+stable+noautosel@kernel.org because late cleanup can cut HDMI power
+without the matching PHY, DRM and DT changes. Sebastian, given the wider
+scope and new ops, I'll leave off your v1 review tag and ask for a fresh
+review.
+
+In 66 in-tree DTBs at f0457033b I found 70 enabled RK806 PMICs. Of 760
+explicit LDO nodes, 753 are always-on. The other seven have no in-tree
+*-supply references. Three are the boot-on NLDO3 rails in Alexey's
+series (rk3576-evb1-v10, rk3576-evb2-v10 and rk3576-khadas-edge-2l).
+
+Could the board maintainers check what both NLDO3 outputs feed on
+rk3588s-evb1-v10? Neither PMIC marks NLDO3 boot-on or always-on. The
+board enables eDP and HDPTX, but I can't infer a connection from the DT.
+The last two are NLDO5 on rk3588s-indiedroid-nova and rk3588s-odroid-m2.
+Both DTS comments say unused per schematic. I haven't verified those
+loads.
+
+Thanks,
+Ruiqi
+
 
 _______________________________________________
 Linux-rockchip mailing list
