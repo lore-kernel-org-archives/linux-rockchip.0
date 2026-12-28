@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED86606A31F
-	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 11:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E852606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 11:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOrYqrUn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzlNmmVr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oZi7kJPT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IprolfgB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IGAwBrH9xKm/S3GL7nMZB/BVHyTJeI/e4ygDsQHHmqU=; b=aOrYqrUns2W7RJWxHLTzJ90/Ph
-	wx8PHqICzRxYkcbvE2YVOcM2C8eGdwdt8tXMndwG7QREqM+/4TfLH9FGK7eI6sYuJA+nu//2v1lTo
-	hSZ9GU5sn+Jz2pVyRPzqBKm4gh8t9FtnrCe803SjgBIDS+1Z5HrTseAPiG/rYp1zdGMRH23SrNHaE
-	N4L1tI27etAF95gYhDPloAUyTHoO7RfuDmYjA6FtSs5rXHukSyd/j07RD944LsymSAvkyVsNyJMNq
-	ydBaSdeAyuAyQqdEIjthpljAfZd2UmRqupAMnegah80am1OGXADTID7axxjSBm7UDGPMp1RGFnRgs
-	tmzRBRxw==;
+	bh=CBdtK1GcgdlradN82TjPV+Y2x5t2CYArVCFJmP8wt8o=; b=oZi7kJPT/xJ8CJjj+ylblLIXkW
+	AeJoxdC3cwWnupQi195U0GcNiT/FMEnHEFo2NTeE06GjfQ8hJdPRbsRgs7kfw6d3HAe2bFMwr+w20
+	JkJ2ST+BjvKMuwG9r9KXnbIIlcf2uFijJQmCWrYtVb+OMoI00vgkU5zCE93vlUvPX4/bq00dOSqKr
+	tTQru0jE5567pqMH6v77zq3RzKGqtxTVId+GyfXwaUW/cGHRqod66CEKtetOUjCQ8EjtGENDZtsoo
+	lhu71OjP2gkpaMb4HexudGrPcrMBgSi6hNP03+9fm89yjXsl8DbKMtlOCjiRwMsgEMYXVS129jUS1
+	tkN9HGIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8gj-000000025PM-2gXO;
-	Mon, 28 Dec 2026 11:14:49 +0000
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+	id 1xi8gv-000000025WW-1uDH;
+	Mon, 28 Dec 2026 11:15:01 +0000
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8gg-000000025Nu-0lyV
+	id 1xi8go-000000025SA-3gw4
 	for linux-rockchip@lists.infradead.org;
-	Mon, 28 Dec 2026 11:14:49 +0000
-Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3bc45398fbdso1311779a91.3
-        for <linux-rockchip@lists.infradead.org>; Mon, 28 Dec 2026 03:14:45 -0800 (PST)
+	Mon, 28 Dec 2026 11:14:56 +0000
+Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so2520620a91.1
+        for <linux-rockchip@lists.infradead.org>; Mon, 28 Dec 2026 03:14:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798456485; x=1799061285; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p1ci/0lIgmBmsiCJCwyz6PnmgkyYtlUQkwE5aJ4McDE=;
-        b=JzlNmmVrT6Qx9d9+KmCfvgjOEbYqk1fErtWicZRS2ZfXe7x3tQr4hSWn4b2c0MuPUt
-         FJAaouhJeQMbTTpLIZbqUPrLBCjadQuZfs4aaWoh0kwTspty8hLQNYzq1XM9lY7XloDP
-         LaeeG2CaduCZW6nyppUcyjN3iPplOj1MjKvrgAveKv8pkcQWFb+QVp1XOR+42qBCqWvq
-         1lZ4I0CKbqjb3EI14qMij+tX2v2qvLJVZ2XgeeCL7Kyzwj404l/ilnRw7APTrcK2j2fs
-         NkBbeoHyIH5hGNlJrLHyRAWern2xS/69UqZcRkPqgNkbnzB7hEUFkFW3qjmcoi56UoK3
-         BNhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798456485; x=1799061285;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798456494; x=1799061294; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p1ci/0lIgmBmsiCJCwyz6PnmgkyYtlUQkwE5aJ4McDE=;
-        b=gb97EeXn7lumvlp+GnOaMs7WVxPO6gdMe0YXN9a1vat7J9SFUG1dGck1QBBprPJ2Pw
-         eWWA7JS/5W5cNEA9FznPz0u1kA3THOhT48w2cS7QgyeVKzVpWTrMVhW7rZ1DGHwbDEN5
-         xfEkObPqQGnWf38HdX3uhzohl6oU0E2hLoaDP00lx7bhfqzxrG/xB96kovPDe6sF01am
-         Z6DSLWElA9ZsdxTFn8xRHzuz9jkb6d3/6Eb54GGEuTApwqyOmzdbJ75FJ3UENt+Cilkh
-         l0H6FU7QWwr8lo+00MLayi+KMftDLqA0b/tMbQsH553X4syekSakP8cUdHzdzWWvRtFh
-         mIzg==
-X-Forwarded-Encrypted: i=1; AL+hErGmBXpNQiM7L7A9rIU2nBLvVcJ0djz+/OB4ihJ3nf4WhMDuysCCy4KPRXULsHS7RBfledLxtE6puyjHCtk+1Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHeUx1ulcJXExW3wouuedwrcXCOH7fK2SggJICc90BC+V6fW3gv
-	6UYARElT+CQh/Px6qIGWvgDwiDTDDpeKcZxW74t1CDniJqBDSsdvzl38
-X-Gm-Gg: AZFdTZcdhHB9Z9tnKoTIG6QaGUu2vvu/Rsie3rRBBgJ91AEv+qVjAC52SFpzFliIQYd
-	V86/ojth3I1KG/E7qIGUrq67U/Rp8JTGYj04zEPweK9uFRcoeeyc7GUMwB9DrsE6GaywNgjLfxU
-	TZaP6oKh6jcfJvOmRrI3W8S5sIsREmTmCaQuuqFhHdO4g4zUvOwo9WEoREx/cBKmaQ7KWUsmKVB
-	Uij45qxJTPdGNiJY6RtGZ8m6iLclPoa80d5KLA2L1rO/6YRzYSlInzSzwuOhkWrIUEKTZBHAE+s
-	n0BEzCwT+0/UKPOHdMnGTla0lxipYi+Qhu2s+tc2MQt6pw1MkCnoShaedXEYSvh2DIsvs48PMTJ
-	kq+unlyN+P3v6YJJw8ttQk9CsySTNIwOXrpqjqAUp7wGagGnuipq9WS1g2BemUdtjXnQCEsyem4
-	tcLetjQDbP7J6w6Rn3kE7oSkdZeVKbPfHpaH7/po4xw51PuTftSf79gCnAUQmbhlNW+Bip3Gxy1
-	qfj+M8BdUZrmWPHditHtGbgTVYSNRJPwp7ncezwRMQxSxJKtBveWWkMBniniAlwk4TUdXr5Q7Iu
-	5IIxrkDhaoLMorJLg3IKfP/RbY1BYX3jEKXmYqlyz0wObke6W2nHLv1qJqAH2ocsa9wEKBCJ8iq
-	2o5xucyyQH6jmmXanT64jYHLl2uz+yayd8N4D8/WnQ/9QakLXU2OuREIzqW481NnARw==
-X-Received: by 2002:a17:90b:4a47:b0:3bb:fd09:9f0b with SMTP id 98e67ed59e1d1-3bbfd09a268mr10750178a91.57.1798456484857;
-        Mon, 28 Dec 2026 03:14:44 -0800 (PST)
+        bh=5z4TmQJjDCe5sVDMR1Hnk8YdnRQlJ9CWshvbYdGI1Ec=;
+        b=IprolfgBDtVgZ9UWs7pjYdjtyoE3F/FuiY4L/XYqPd4YXHVYvrlWnZJ64Q4WkohpEP
+         q02EAAa5n5KBEO2YCayLOfE6sb//zy8oAk4B1ia22OKtLWd3Rw3Fn0MGuRE8+sCz3GVD
+         CZILxNy9QtMDys6a7fvltggc3tneVQrdW+Y7WGyYKE15Rjt6YxjSQvUdrM9WFpejKtsG
+         B0mLBLk7N6PMxDUtNRNPvINr6sdZJwbhIc2CWUc8sntPxHKjj2hr22slGYoUuw2CKL4m
+         FsO8p/10/UFQLKbp1dbQQgNGdW6yvXz04hzgIvgxZbqBgYywwEr4Qxc9w+oPypcVWNRz
+         N34A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798456494; x=1799061294;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5z4TmQJjDCe5sVDMR1Hnk8YdnRQlJ9CWshvbYdGI1Ec=;
+        b=Oa/05KW6XLd+AXBImmILJ8SGzQEVcn8A6d5QyVyeTbF+9b9WXMX8D5bvaf7cF8OxiR
+         hHsq1dgl+PeIZXH6qCqRQslhaWjxPbMr5vU8Y0E1P5I3vcLbcfrRBqcqrT4TPPjNxURJ
+         PAyGvOW/DXqciyhk+8e6B8KgE2i1eCmiuAFWm1jwRcGzhkA3WKOTFve4bFuql/HR+Bt8
+         jXJV4xOH+MK7Dgj4+xF0D0+t2MgiJnF0g0fbku3lBJy0+qv92o+5JuLOpT88EBjJbgpE
+         fj9orfx571jEYWUg/4TCaQx23qFT5iLZI9Kmgc7Fe295lU9UecmYu5xn8zXlLwYw3fTT
+         TvSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFt/bJVLvo8FWBjcxXqjS7j+dsDdWRgTaIeTIsrz9NM0UQuXISOIR0IOA3JTIliRJ75mwpd6rwk111arLaixA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGl53wLhU9szhjqRW5zE1248iwC1y6Qg0UNSKvaxzecO0UAu5em
+	4+QFaA0VfKQ0ao3/GiubI6uLlxcwdFWrWDNLFsw5Umj6HXvPGx6vhIz3
+X-Gm-Gg: AZFdTZdV01Er1IaaXpqM81ZmvjD9nqmKH3keTomgn+OU4T+1hSQgHZvxmBp7u5B7Rnz
+	GmVPhKYslgFV4HC6LjlMFP3de7Pli1VDQXICx53wAIwEA6oh6gdsI4YcBnTf1nvE/4DNJXuJj7I
+	j1byLsccrz66RNdcApDGJaRohmelgkjSYkhfpghoA21hK05r6AuXiytElBWvb5XlpkUvmk5Cx+S
+	Ea9Ubl/A+vTItI1tvL9UdtISNXF9uIco1Sv1SviMHY6ywvWzMpVMp9FemPn2A1nbufn0/YLc9zu
+	u6vEBmfvvR78MwBGHqoSljlRaKHx2obcIJjoWvLSKM+jffw61K9osam7khnMdBk7f2y2tnn4dQK
+	NzhrkUzWB7ww+brcDttuJwE1zp6jaLnsyJQUgkEdwWpdw/YZUPFqINhD1UiQzDks6fWuN7enK+O
+	8cW+q46v57lHKkQ4z27JyGLZkAIVllQ/DHIEia5vqmyBPwltciI2g6k3oHj8vUv/a1mqYrQI1bV
+	DcHsrOpPMnankdNNQlWUu/WUQINOv9nHjTEKjEJ0wr/rZikIxJKoxcA6YfYe1v0/USryh41OYWr
+	u28uHI4PuzMCUiLNjLEZVPnrGS+eZPGpnEHxMlEh3strSIkePYziCd/KnDbyu487GWmM44WP5Mm
+	AHUgj0/lu30CV3EwPAr7Gzi3fM/MHmiPjvJfflgvSY2setU3SUZOQUa5Su3FKFiUaCQ==
+X-Received: by 2002:a17:90b:390d:b0:3b8:4c98:a1be with SMTP id 98e67ed59e1d1-3bbada25d09mr12558948a91.13.1798456493808;
+        Mon, 28 Dec 2026 03:14:53 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm4472905a12.13.2026.12.28.03.14.41
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm4472905a12.13.2026.12.28.03.14.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:14:44 -0800 (PST)
+        Mon, 28 Dec 2026 03:14:53 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
@@ -86,16 +87,17 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v3 0/3] ASoC: rockchip: rockchip_i2s: Improve runtime PM clock management
-Date: Mon, 28 Dec 2026 18:14:23 +0700
-Message-ID: <20261228111426.153806-1-phucduc.bui@gmail.com>
+Subject: [PATCH v3 2/3] ASoC: rockchip: rockchip_i2s: Fix unbalanced clk disable on probe failure
+Date: Mon, 28 Dec 2026 18:14:25 +0700
+Message-ID: <20261228111426.153806-3-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261228111426.153806-1-phucduc.bui@gmail.com>
+References: <20261228111426.153806-1-phucduc.bui@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_031446_225817_A58CDD44 
-X-CRM114-Status: UNSURE (   7.24  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261228_031454_942675_3A185B18 
+X-CRM114-Status: GOOD (  10.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,48 +111,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Hi all,
+With CONFIG_PM=n, probe() call i2s_runtime_resume() by hand. If that fails,
+mclk is left disabled, but the devm action registered earlier still runs.
+So the action calls i2s_runtime_suspend() and disables mclk although it is
+not enabled.
 
-This series moves hclk management to runtime PM so it can be disabled
-while the device is suspended, reducing power consumption. It also
-fixes a few issues in the error paths.
+Remove the action before returning the error.
 
-Compile-tested only.
+Fixes: 2d90ecdfa326 ("ASoC: rockchip: i2s: Use managed hclk and runtime PM cleanup")
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
+ sound/soc/rockchip/rockchip_i2s.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Link v1: 
-https://lore.kernel.org/all/20261223053905.184995-1-phucduc.bui@gmail.com/
-Changes since v1: 
- - Set the regmap to cache-only mode in probe()
-
-Link v2: 
-https://lore.kernel.org/all/20261223125105.4862-1-phucduc.bui@gmail.com/
-Changes since v2: 
- - Add Heiko Stuebner's Reviewed-by tag.
- - Add a blank line between the two clk_prepare_enable() calls.
-
-Best regards,
-Phuc
-
-bui duc phuc (3):
-  ASoC: rockchip: rockchip_i2s: Restore regcache cache-only mode on sync
-    failure
-  ASoC: rockchip: rockchip_i2s: Fix unbalanced clk disable on probe
-    failure
-  ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
-
- sound/soc/rockchip/rockchip_i2s.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
-
+diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
+index d518362905ef..0791045bb790 100644
+--- a/sound/soc/rockchip/rockchip_i2s.c
++++ b/sound/soc/rockchip/rockchip_i2s.c
+@@ -836,8 +836,12 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
+ 
+ 	if (!pm_runtime_enabled(&pdev->dev)) {
+ 		ret = i2s_runtime_resume(&pdev->dev);
+-		if (ret)
++		if (ret) {
++			devm_remove_action(&pdev->dev,
++					   rockchip_i2s_suspend,
++					   &pdev->dev);
+ 			return ret;
++		}
+ 	}
+ 
+ 	ret = rockchip_i2s_init_dai(i2s, res, &dai);
 -- 
 2.43.0
 
