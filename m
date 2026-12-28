@@ -2,62 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7DA606A31F
-	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 11:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7349606A682
+	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 12:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=48jxGRry;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uY1GA90Y;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UkfXi6d2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VHCfubdEDnIYu5QzKVT/PZdPQg6iaMMwc0zwHAa8GFY=; b=48jxGRryF6gTgq06X3cm+vedgL
-	YIqALPG05pqlBMBYGFwy3BdSiAbmV7mHA5LuUp61vfATAVB42srXRMimMSvC56XB2S8M3ppodwlNT
-	0pv3mYSVRA5tK13JxNajmqcAoxUXoZV6VGJl2oq6g9BbzjtUJVDCZxEaHN5VcfqHSaBHVveWfzGfN
-	svpvAF8vWjhi2PoDGyPeYjVT9ZBXLVTZN9Pw2/VUlTPJn5Oi/0cwL60jwCCSKrTbQd5opIdDFXcYs
-	u5csVbEaCXUKvjXZnSr/rvu+nM5Q7CNSDqzgV5M/XvFaiiXijv+rf6kLqKV5lceOtNfnUG2KJ7Vi8
-	vqICUp1g==;
+	bh=ejM00RfpPcSXHcQb4VDxrwRhBzUV9RY9pYuw5fvDfck=; b=uY1GA90YeJkQDX3q2M/7YPfHhR
+	dA3vzvgSd9+3z9YzpddIm2aDeZxb/BVY67YDPriy4JgNV77+0RMyl5cLS2GngqNJxWEpVNEfXvDsz
+	ufR+M5erXLExvC4peQpX6gWOCSrJYbSyXsoVGGBgbDl+hWwJ0G9S78ZzGgWBWYvse1sb6V/Jke5lX
+	GUryE9zLaYTHBHqbHIK1X3BmWX0TWE5NmAi6RM8Mv0ZJbZWI+QbkarZUITIy1Gwyk9p0SRIErCxPc
+	eWGJ56p+W68UaDsp51gXynYRVxQPb3xuWGgdAesbptHXt4nI7/lmdX0a0ny9aMYPaEcxvfyqica/j
+	UoJCQ3pQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi92p-000000028Fk-24tf;
-	Mon, 28 Dec 2026 11:37:39 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xi9R3-00000002AJ2-4A7v;
+	Mon, 28 Dec 2026 12:02:42 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi92o-000000028FQ-2iz0;
-	Mon, 28 Dec 2026 11:37:38 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C26C36120D;
-	Mon, 28 Dec 2026 11:37:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F000DA;
-	Mon, 28 Dec 2026 11:37:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457857;
-	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TINjReWW3jBLbLsXeOOi31+H6a5IyQP1CoE1vhVjEgb5hulIb3lx0JhMxCUEhhliU
-	 Cs6es6/uGIK81dlWzT85mVsFoxqoDWtq7ATFMM3EDoEq6t+b9HHGXPMq/REEkpNgVd
-	 POsLWZcCoS+XFRUigVJuT+1s/aJE4uT2JsRL9VlF3nCb7DrSYe5vVleAUkXKMeCACQ
-	 WaTCs0NYxPP/V6KjodkR4MJzf9FV5qF7SyhjOm/Jdr4jy5VWYO3KniV3LLnZ8dTc4+
-	 IKaBMSS1OYuC/vsX3wJQUgBP539vGEVQEtsYL4ugp1LKwYeKK4WqkGm561EuWd8798
-	 AWrG+BgYzoxxw==
-Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
- PM_GENERIC_DOMAINS
-From: netdev-bot+sashiko@kernel.org
-To: shawn.lin@rock-chips.com
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, marius@psihoexpert.ro, heiko@sntech.de,
- coiaprant@gmail.com, edumazet@kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Mon, 28 Dec 2026 11:37:36 +0000
-Message-ID: <179845785655.179043.7516493717642353617@kernel.org>
-In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
-References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
-X-sashiko-severity: High
+	id 1xi9Qx-00000002AGC-41e0
+	for linux-rockchip@lists.infradead.org;
+	Mon, 28 Dec 2026 12:02:39 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228120230euoutp0257ac8db7443d996e87f3d9d573af9816~1aUAwHoBN2003020030euoutp02H
+	for <linux-rockchip@lists.infradead.org>; Mon, 28 Dec 2026 12:02:30 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228120230euoutp0257ac8db7443d996e87f3d9d573af9816~1aUAwHoBN2003020030euoutp02H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798459350;
+	bh=e5fMfIo0p+Grorr9jAhyn1yUdZKJlCl2+L5eeECw980=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=UkfXi6d2mbpDFuGzFI2i68yC5dcLMN4d2n3Wwx5iJ4Jlua9SF1U/wi2RjldEWdvok
+	 LyPi4nHCmRL82osfkWh8jp9wb0536L5fXLEan+paz8If4OMF21m68EbCWvmAyPSHra
+	 u+ORdmoCvGhB8iTqtdKGJZfwHOBEpQLqYlvnDfP0=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228120230eucas1p20f5f135bcf76dd909dcae51e57e98ca0~1aUAaekgZ2738827388eucas1p2M;
+	Mon, 28 Dec 2026 12:02:30 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228120229eusmtip1d3832ffeb6c6d6e5af25ab918455c506~1aT-bf0rM0306203062eusmtip1K;
+	Mon, 28 Dec 2026 12:02:29 +0000 (GMT)
+Message-ID: <8c18b015-75e5-4cc1-855b-65c5d65519e7@samsung.com>
+Date: Mon, 28 Dec 2026 13:02:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/5] phy: starfive: Add jh7110-inno-hdmi-phy driver
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, Krzysztof
+	Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Heiko
+	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
+	<hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, Andy Yan
+	<andyshrk@163.com>, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+	linux-riscv@lists.infradead.org, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, Chaoyi
+	Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>,
+	Byron Stanoszek <gandalf@winds.org>, OOHehir <oo.hehir@gmail.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <ayukJZks8nbSOcoB@debian>
+X-CMS-MailID: 20261228120230eucas1p20f5f135bcf76dd909dcae51e57e98ca0
+X-Msg-Generator: CA
+X-RootMTR: 20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70
+X-EPHeader: CA
+X-CMS-RootMailID: 20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+	<CGME20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70@eucas1p1.samsung.com>
+	<20261124-jh7110-inno-hdmi-phy-v8-4-5e3008122cba@samsung.com>
+	<ayukJZks8nbSOcoB@debian>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_040236_608574_353A2427 
+X-CRM114-Status: GOOD (  32.59  )
+X-Spam-Score: -4.1 (----)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,117 +92,210 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWUocykgdG8gY29uc2lkZXIuCgpDcml0aWNhbDogMCDCtyBIaWdoOiAx
-IMK3IE1lZGl1bTogMCDCtyBMb3c6IDIKCklmIHlvdSBiZWxpZXZlIG5vbmUgb2YgdGhlIGlzc3Vl
-cyBhcmUgbGVnaXRpbWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gKaXNzdWUgb2YgTWVkaXVtIHNl
-dmVyaXR5IG9yIGhpZ2hlciBhbmQgZXhwbGFpbiB3aHkgdGhlIEFJIGlzIHdyb25nLgpJZiBhbnkg
-b2YgdGhlbSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4gdG8gcmVzcGluLCBwbGVhc2UgbGV0
-IHBhdGNod29yawprbm93IGJ5IGluY2x1ZGluZyAicHctYm90OiBjciIgYXMgYSBzZXBhcmF0ZSBs
-aW5lIGF0IHRoZSBlbmQgb2YgeW91ciByZXBseQoob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBp
-cyBlbm91Z2gpLgoKLSBbSGlnaF0gVGhlIHBhdGNoIHJlbW92ZXMgb25lIHRyaWdnZXIgb2YgdGhl
-IFJLMzI4OCBicmVha2FnZSBhbmQgbGVhdmVzCiAgdGhlIGNhdXNlIGluIHBsYWNlLgotIFtMb3dd
-IFRoZSBjb21taXQgbWVzc2FnZSBzYXlzIHRoZSBhZmZlY3RlZCBkZXZpY2VzICdmYWlsIHByb2Jl
-IHdoZW4KICBDT05GSUdfTU9EVUxFUz1uJywgd2hpY2ggc3VnZ2VzdHMgdGhhdCBtb2R1bGFyIGtl
-cm5lbHMgYXJlIHVuYWZmZWN0ZWQuCi0gW0xvd10gQWZ0ZXIgdGhpcyBwYXRjaCwgbm90aGluZyBp
-biB0aGUgUENTX1hQQ1NfUk9DS0NISVAgS2NvbmZpZyBlbnRyeQogIHNheXMgdGhhdCB0aGUgWFBD
-UyBuZWVkcyBhIHBvd2VyLWRvbWFpbiBwcm92aWRlci4KCi0tCgpuZXQ6IHBjczogeHBjczogcm9j
-a2NoaXA6IGZpeCBSSzMyODggcmVncmVzc2lvbiBmcm9tIFBNX0dFTkVSSUNfRE9NQUlOUwoKVGhp
-cyBjb21taXQgZHJvcHMgdGhlIFBNX0dFTkVSSUNfRE9NQUlOUyBzZWxlY3QgZnJvbSBQQ1NfWFBD
-U19ST0NLQ0hJUCwgc28KdGhhdCBlbmFibGluZyBEV01BQ19ST0NLQ0hJUCBvbiAzMi1iaXQgUksz
-Mjg4IG5vIGxvbmdlciB0dXJucyBvbiBnZW5wZCB3aGVuCm5vIHBvd2VyLWRvbWFpbiBwcm92aWRl
-ciBpcyBidWlsdC4gUkszNTZ4IGNvbnRpbnVlcyB0byBnZXQgUE1fR0VORVJJQ19ET01BSU5TCnRo
-cm91Z2ggUk9DS0NISVBfUE1fRE9NQUlOUy4KCkNsb3NlczogaHR0cHM6Ly9sb3JlLmtlcm5lbC5v
-cmcvbGludXgtcm9ja2NoaXAvYXlxbU9yQU9SRWJ0emdkWkBHUkFQSFJULwoKPiBQU0NJLiBBbGwg
-ZGV2aWNlcyB3aXRoIHBvd2VyLWRvbWFpbnMgdGhlbiBmYWlsIHRvIGF0dGFjaCB0byBhIGRvbWFp
-biBhbmQKPiBmYWlsIHByb2JlIHdoZW4gQ09ORklHX01PRFVMRVM9bjoKCltTZXZlcml0eTogTG93
-XQpUaGlzIGlzbid0IGEgcHJvYmxlbSB3aXRoIHRoZSBjb2RlIGNoYW5nZSwgYnV0IGlzIHRoZSBm
-YWlsdXJlIHJlYWxseSBsaW1pdGVkCnRvIENPTkZJR19NT0RVTEVTPW4/CgpXaXRoIFBNX0dFTkVS
-SUNfRE9NQUlOUz15IGFuZCBubyBwcm92aWRlciwgX19nZW5wZF9kZXZfcG1fYXR0YWNoKCkgcmV0
-dXJucwpkcml2ZXJfZGVmZXJyZWRfcHJvYmVfY2hlY2tfc3RhdGUoKSwgd2hpY2ggbmV2ZXIgcmV0
-dXJucyAwOgoKZHJpdmVycy9iYXNlL2RkLmM6ZHJpdmVyX2RlZmVycmVkX3Byb2JlX2NoZWNrX3N0
-YXRlKCkgewoJLi4uCglpZiAoIWRyaXZlcl9kZWZlcnJlZF9wcm9iZV90aW1lb3V0ICYmIGluaXRj
-YWxsc19kb25lKSB7CgkJZGV2X3dhcm4oZGV2LCAiZGVmZXJyZWQgcHJvYmUgdGltZW91dCwgaWdu
-b3JpbmcgZGVwZW5kZW5jeVxuIik7CgkJcmV0dXJuIC1FVElNRURPVVQ7Cgl9CgoJcmV0dXJuIC1F
-UFJPQkVfREVGRVI7Cn0KCldpdGggQ09ORklHX01PRFVMRVM9eSB0aGUgZGV2aWNlcyBmaXJzdCBn
-ZXQgLUVQUk9CRV9ERUZFUiwgdGhlbiAtRVRJTUVET1VUCm9uY2UgdGhlIGRlZmVycmVkIHByb2Jl
-IHRpbWVvdXQgKDEwIHNlY29uZHMgYnkgZGVmYXVsdCkgZXhwaXJlcy4gSW4gYm90aApjYXNlcyBw
-bGF0Zm9ybV9wcm9iZSgpIHJldHVybnMgYmVmb3JlIGNhbGxpbmcgdGhlIGRyaXZlcidzIG93biBw
-cm9iZS4KCkNvdWxkIHRoZSBjaGFuZ2Vsb2cgZGVzY3JpYmUgQ09ORklHX01PRFVMRVM9biBhcyB0
-aGUgcmVwb3J0ZWQgY29uZmlndXJhdGlvbgpyYXRoZXIgdGhhbiBhcyBhIGNvbmRpdGlvbiBmb3Ig
-dGhlIGZhaWx1cmU/Cgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9wY3MvS2NvbmZpZyBiL2Ry
-aXZlcnMvbmV0L3Bjcy9LY29uZmlnCj4gaW5kZXggMTA4ZDQ3MjU3YmVlMi4uMTlhZTVhZjIzMzVh
-OSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL25ldC9wY3MvS2NvbmZpZwo+ICsrKyBiL2RyaXZlcnMv
-bmV0L3Bjcy9LY29uZmlnCj4gQEAgLTI3LDcgKzI3LDYgQEAgY29uZmlnIFBDU19YUENTX1JPQ0tD
-SElQCj4gIAl0cmlzdGF0ZSAiUm9ja2NoaXAgWFBDUyBjb250cm9sbGVyIHN1cHBvcnQiCj4gIAlk
-ZXBlbmRzIG9uIE9GICYmIChBUkNIX1JPQ0tDSElQIHx8IENPTVBJTEVfVEVTVCkKPiAgCXNlbGVj
-dCBHRU5FUklDX1BIWQo+IC0Jc2VsZWN0IFBNX0dFTkVSSUNfRE9NQUlOUyBpZiBQTQoKW1NldmVy
-aXR5OiBIaWdoXQpEb2VzIHJlbW92aW5nIHRoaXMgc2VsZWN0IGZpeCB0aGUgY2F1c2Ugb2YgdGhl
-IFJLMzI4OCBwcm9iZSBmYWlsdXJlcywgb3Igb25seQpvbmUgd2F5IG9mIHJlYWNoaW5nIHRoZW0/
-CgpUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyAiUkszMjg4IGhhcyBubyB1c2FibGUgZ2VucGQgcHJv
-dmlkZXIgYmVjYXVzZQpST0NLQ0hJUF9QTV9ET01BSU5TIGRlcGVuZHMgb24gSEFWRV9BUk1fU01D
-Q0NfRElTQ09WRVJZLCB3aGlsZSBSSzMyODggdXNlcwpyb2NrY2hpcCxyazMwNjYtc21wIGluc3Rl
-YWQgb2YgUFNDSS4iCgpUaGUgdHJlZSBkb2VzIGhhdmUgYW4gUkszMjg4IHByb3ZpZGVyLiByb2Nr
-Y2hpcF9wbV9kb21haW5fZHRfbWF0Y2hbXSBpbgpkcml2ZXJzL3BtZG9tYWluL3JvY2tjaGlwL3Bt
-LWRvbWFpbnMuYyBjb250YWlucwoicm9ja2NoaXAscmszMjg4LXBvd2VyLWNvbnRyb2xsZXIiLCBh
-bmQgcmszMjg4LmR0c2kgaW5zdGFudGlhdGVzIHRoYXQgbm9kZS4KClRoZSBkcml2ZXIgZG9lc24n
-dCBhcHBlYXIgdG8gbmVlZCBQU0NJIGZpcm13YXJlIGVpdGhlciwgc2luY2UKcm9ja2NoaXBfZG9f
-cG11X3NldF9wb3dlcl9kb21haW4oKSBza2lwcyB0aGUgU01DIGNhbGwgd2l0aG91dCBhIGNvbmR1
-aXQ6CgoJLyogSW5mb3JtIGZpcm13YXJlIHRvIGtlZXAgdGhpcyBwZCBvbiBvciBvZmYgKi8KCWlm
-IChhcm1fc21jY2NfMV8xX2dldF9jb25kdWl0KCkgIT0gU01DQ0NfQ09ORFVJVF9OT05FKQoJCWFy
-bV9zbWNjY19zbWMoUk9DS0NISVBfU0lQX1NVU1BFTkRfTU9ERSwgUk9DS0NISVBfU0xFRVBfUERf
-Q09ORklHLAoKU28gdGhlIHByb3ZpZGVyIHNlZW1zIHRvIGJlIG1pc3Npbmcgb25seSBiZWNhdXNl
-IG9mIHRoZSBLY29uZmlnIGRlcGVuZGVuY3ksCndoaWNoIGNhbid0IGJlIG1ldCBvbiAzMi1iaXQg
-YXJtIHdoZW4gQ09ORklHX0FSTV9QU0NJPW4uCgpJcyB0aGF0IGRlcGVuZGVuY3kgc3RpbGwgbmVl
-ZGVkPyBDb21taXQgYmM0YmMyYTE2MDk3ICgicG1kb21haW46IHJvY2tjaGlwOiBGaXgKYnVpbGQg
-ZXJyb3IiKSBhZGRlZCBpdCB0byBhdm9pZCBhbiB1bmRlZmluZWQgcmVmZXJlbmNlIHRvCmFybV9z
-bWNjY18xXzFfZ2V0X2NvbmR1aXQoKS4KCkNvbW1pdCA2Y2MwMzgxODgxNGEgKCJmaXJtd2FyZTog
-c21jY2M6IFByb3ZpZGUgc3R1YnMgZm9yCkhBVkVfQVJNX1NNQ0NDX0RJU0NPVkVSWT1uIiksIGFs
-cmVhZHkgaW4gdGhpcyB0cmVlLCBub3cgY292ZXJzIHRoYXQgY2FzZToKCgkjZGVmaW5lIGFybV9z
-bWNjY18xXzFfZ2V0X2NvbmR1aXQoKQlTTUNDQ19DT05EVUlUX05PTkUKCldpdGggdGhpcyBwYXRj
-aCwgYW4gUkszMjg4IGtlcm5lbCB3aXRoIEFSTV9QU0NJPW4gc3RpbGwgaGFzIG5vIHBvd2VyLWRv
-bWFpbgpkcml2ZXIuIFdvbid0IHRoZSBzYW1lIHByb2JlIGZhaWx1cmVzIHJldHVybiBhcyBzb29u
-IGFzIHNvbWV0aGluZyBlbHNlIGVuYWJsZXMKUE1fR0VORVJJQ19ET01BSU5TPwoKSW4gYSBtdWx0
-aS1wbGF0Zm9ybSBBUk12NyBrZXJuZWwsIEFSQ0hfRVhZTk9TIGFuZCBBUkNIX09NQVAyUExVUyBi
-b3RoIHNlbGVjdAppdCwgYW5kIHRoZSBwYXRoIGlzIHRoZW46CgpwbGF0Zm9ybV9wcm9iZSgpCiAg
-ZGV2X3BtX2RvbWFpbl9hdHRhY2goKQogICAgZ2VucGRfZGV2X3BtX2F0dGFjaCgpCiAgICAgIF9f
-Z2VucGRfZGV2X3BtX2F0dGFjaCgpCiAgICAgICAgZHJpdmVyX2RlZmVycmVkX3Byb2JlX2NoZWNr
-X3N0YXRlKCkKCldvdWxkIGl0IGJlIGJldHRlciB0byBkcm9wIHRoZSBIQVZFX0FSTV9TTUNDQ19E
-SVNDT1ZFUlkgZGVwZW5kZW5jeSBmcm9tClJPQ0tDSElQX1BNX0RPTUFJTlMsIG9yIHJlbGF4IGl0
-IHRvIEhBVkVfQVJNX1NNQ0NDPyBUaGUgUkszMjg4IGRldmljZXMgd291bGQKdGhlbiBmaW5kIHRo
-ZWlyIHByb3ZpZGVyLCBhbmQgdGhlIHNlbGVjdCByZW1vdmVkIGhlcmUgd291bGQgYmUgaGFybWxl
-c3MuCgpUaGlzIGFsdGVybmF0aXZlIGNvbWVzIGZyb20gcmVhZGluZyB0aGUgc291cmNlIGFuZCBo
-YXMgbm90IGJlZW4gYnVpbHQgb3IKYm9vdGVkLiBDT01QSUxFX1RFU1Qgb24gb3RoZXIgYXJjaGl0
-ZWN0dXJlcyB3b3VsZCBuZWVkIGNoZWNraW5nIGlmIHRoZQpkZXBlbmRlbmN5IGlzIGRyb3BwZWQg
-Y29tcGxldGVseS4KCj4gIAloZWxwCj4gIAkgIFN1cHBvcnQgZm9yIFhQQ1MgY29udHJvbGxlciBv
-biBSb2NrY2hpcCBSSzM1NnggU29DLgoKW1NldmVyaXR5OiBMb3ddClRoaXMgaXNuJ3QgYSByZWdy
-ZXNzaW9uLCBidXQgY291bGQgdGhlIGhlbHAgdGV4dCBtZW50aW9uIHRoYXQgdGhlIFhQQ1MgbmVl
-ZHMKUk9DS0NISVBfUE1fRE9NQUlOUz8KClRoZSBiaW5kaW5nIGxpc3RzIHBvd2VyLWRvbWFpbnMg
-YXMgcmVxdWlyZWQsIGFuZCB4cGNzX3JrX3NlcmRlc19waHlfcG93ZXJvbigpCmZhaWxzIHRoZSBw
-cm9iZSB3aXRob3V0IGdlbnBkOgoKCXJldCA9IGRldl9wbV9nZW5wZF9ycG1fYWx3YXlzX29uKGRl
-diwgdHJ1ZSk7CglpZiAocmV0KSB7CgkJZGV2X2VycihkZXYsICJGYWlsZWQgdG8gcG93ZXIgb24g
-cG93ZXItZG9tYWluc1xuIik7CgkJcmV0dXJuIHJldDsKCX0KCk9uIGFybTY0IHdpdGggUk9DS0NI
-SVBfUE1fRE9NQUlOUz1uIChvciBSRUdVTEFUT1I9bikgYW5kIG5vdGhpbmcgZWxzZSBlbmFibGlu
-ZwpQTV9HRU5FUklDX0RPTUFJTlMsIHRoZSBkcml2ZXIgc3RpbGwgYnVpbGRzIGJ1dCBpdHMgcHJv
-YmUgYWx3YXlzIGZhaWxzIHdpdGgKLUVPUE5PVFNVUFAuIHhwY3NfcmtfY3JlYXRlKCkgdGhlbiBy
-ZXR1cm5zIC1FUFJPQkVfREVGRVIgdG8gZHdtYWMtcmssIHdoaWNoCmhpZGVzIHRoZSByZWFsIHJl
-YXNvbi4KClRoZSByZW1vdmVkIHNlbGVjdCBlbmFibGVkIG9ubHkgdGhlIGdlbnBkIGZyYW1ld29y
-ayBhbmQgbm90IHRoZSBwcm92aWRlciwgc28KdGhlIFhQQ1Mgd2FzIGFscmVhZHkgdW51c2FibGUg
-aW4gdGhhdCBjb25maWd1cmF0aW9uIGJlZm9yZSB0aGlzIHBhdGNoLgpSZXN0b3JpbmcgdGhlIHNl
-bGVjdCB3b3VsZCBicmluZyBiYWNrIHRoZSBSSzMyODggcHJvYmxlbSwgc28gYSBzZW50ZW5jZSBp
-biB0aGUKaGVscCB0ZXh0IHNob3VsZCBiZSBlbm91Z2guCgotLSAKU2FzaGlrbyBBSSByZXZpZXcg
-wrcgaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIw
-MjYxMjI0MTEyNzM3LjEzODExNTQtMS1zaGF3bi5saW4lNDByb2NrLWNoaXBzLmNvbQoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KTGludXgtcm9ja2NoaXAg
-bWFpbGluZyBsaXN0CkxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1yb2NrY2hpcAo=
+
+Hi Mani,
+On 12/23/26 11:49, Manivannan Sadhasivam wrote:
+> On Tue, Nov 24, 2026 at 10:54:01AM +0100, Michal Wilczynski wrote:
+>> Add the HDMI PHY driver for the StarFive JH7110.
+>>
+> These details are not relevant in the Kconfig helper text. Please drop them.
+> 
+>> +	  It is responsible for two main functions:
+>> +	  1. PHY Provider: It provides standard PHY operations (.power_on,
+>> +	     .power_off) for the HDMI controller (bridge) driver. This
+>> +	     involves configuring the Post-PLL and analog TMDS blocks.
+>> +	  2. Clock Provider: It registers as a clock provider to supply the
+>> +	     variable pixel clock (hdmi_pclk) to the HDMI controller and
+>> +	     the VOUT subsystem, which it generates using the Pre-PLL.
+>> +
+> 
+> Same here, but just shorten the text instead of dropping.
+
+Will do
+
+> 
+>>  config PHY_STARFIVE_JH7110_PCIE
+>>  	tristate "Starfive JH7110 PCIE 2.0/USB 3.0 PHY support"
+>>  	depends on HAS_IOMEM
+>> diff --git a/drivers/phy/starfive/Makefile b/drivers/phy/starfive/Makefile
+>> index eedc4a6fec156320c99ac0a0da609083b6a6a695..e7b13f00880b500f933f21b6037384d5c6884e3e 100644
+>> --- a/drivers/phy/starfive/Makefile
+>> +++ b/drivers/phy/starfive/Makefile
+>> @@ -1,5 +1,6 @@
+>>  # SPDX-License-Identifier: GPL-2.0
+>>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_RX)	+= phy-jh7110-dphy-rx.o
+>>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_TX)	+= phy-jh7110-dphy-tx.o
+>> +obj-$(CONFIG_PHY_STARFIVE_JH7110_INNO_HDMI)	+= phy-jh7110-inno-hdmi.o
+>>  obj-$(CONFIG_PHY_STARFIVE_JH7110_PCIE)		+= phy-jh7110-pcie.o
+>>  obj-$(CONFIG_PHY_STARFIVE_JH7110_USB)		+= phy-jh7110-usb.o
+>> diff --git a/drivers/phy/starfive/phy-jh7110-inno-hdmi.c b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
+>> new file mode 100644
+>> index 0000000000000000000000000000000000000000..dced35c5c884b5348c575799f64ec349901ef371
+>> --- /dev/null
+>> +++ b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
+>> @@ -0,0 +1,561 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Copyright (c) 2017 Rockchip Electronics Co. Ltd.
+>> + * Copyright (c) 2025 Samsung Electronics Co., Ltd.
+> 
+> Don't you need to update the year to 2026? I think by the time this series gets
+> merged it will be 2027.
+
+I think so, this series has been worked on for some time.
+
+> 
+>> + *
+>> + * Author: Zheng Yang <zhengyang@rock-chips.com>
+>> + * Author: Michal Wilczynski <m.wilczynski@samsung.com>
+>> + *
+>> + * The register layout and programming sequence derive from
+>> + * drivers/phy/rockchip/phy-rockchip-inno-hdmi.c; the JH7110 places the
+>> + * same Innosilicon PHY block at a 0x100 register offset.
+>> + *
+>> + * This driver handles the PHY portion of the StarFive Innosilicon HDMI IP,
+>> + * which is part of a monolithic HDMI block. It provides the variable pixel
+>> + * clock (from the Pre-PLL) and the PHY operations (for the Post-PLL/analog).
+>> + */
+>> +
+>> +#include <linux/array_size.h>
+>> +#include <linux/bitfield.h>
+>> +#include <linux/bits.h>
+>> +#include <linux/clk.h>
+>> +#include <linux/clk-provider.h>
+>> +#include <linux/delay.h>
+>> +#include <linux/io.h>
+>> +#include <linux/iopoll.h>
+>> +#include <linux/math64.h>
+>> +#include <linux/module.h>
+>> +#include <linux/of.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/regmap.h>
+>> +#include <linux/phy/inno-hdmi-phy.h>
+>> +#include <linux/phy/phy.h>
+>> +#include <linux/slab.h>
+>> +
+>> +/*
+>> + * StarFive (JH7110) Innosilicon HDMI PHY Register Definitions
+>> + */
+>> +
+>> +/* REG: 0x1aa */
+> 
+> If you do not have definite register names, then there is no need to duplicate
+> the register address in comment.
+
+ok
+
+> 
+>> +
+>> +struct starfive_hdmi_phy {
+>> +	struct device *dev;
+>> +	struct regmap *regmap;
+>> +	struct phy *phy;
+>> +	struct clk *refoclk;
+> 
+> refclk?
+
+sure
+
+> 
+>> +
+>> +	struct inno_hdmi_phy_pre_pll pre_pll;
+>> +
+>> +	struct clk_hw hw;
+>> +	/* Last rate programmed into the pre-PLL, protected by the clk core. */
+>> +	unsigned long pixclock;
+>> +};
+>> +
+>> +static inline void inno_write(struct starfive_hdmi_phy *inno, u32 reg, u8 val)
+>> +{
+> 
+> No inline keyword in .c file please. Compiler will inline the function on its
+> own.
+
+ok
+
+> 
+>> +	regmap_write(inno->regmap, reg * 4, val);
+> 
+> Is this 4 byte a register stride? Wondering why it is not computed directly in
+> the offset.
+
+Yes. The PHY registers are 8 bits wide, but each one occupies its own
+32-bit word, so register N is at byte offset N * 4 in the parent's
+regmap (e.g. 0x1a2 is at 0x688).
+
+I kept the defines as register indices to match the Rockchip Innosilicon
+PHY driver and the common helper which both take indices and do the
+same conversion. Using byte offsets here would mix two numbering schemes
+in one PHY.
+
+> 
+>> +}
+>> +
+>> +static inline void inno_update_bits(struct starfive_hdmi_phy *inno, u16 reg,
+>> +				    u8 mask, u8 val)
+>> +{
+>> +	regmap_update_bits(inno->regmap, reg * 4, mask, val);
+>> +}
+>> +
+>> +#define inno_poll(inno, reg, val, cond, sleep_us, timeout_us) \
+>> +	regmap_read_poll_timeout((inno)->regmap, (reg) * 4, val, cond, \
+>> +				 sleep_us, timeout_us)
+> 
+> Drop the macro please. It adds no value.
+
+ok
+
+> 
+
+>> +		dev_err(inno->dev, "Failed to find Post-PLL config\n");
+>> +		ret = -EINVAL;
+>> +		goto err_power_down;
+>> +	}
+>> +	dev_dbg(inno->dev, "Inno HDMI PHY Power On: tmdsclk %lu\n", tmdsclock);
+> 
+> Driver name should get printed with 'dev' name.
+
+yeah
+
+> 
+>> +
+>> +	/* The post divider value is written to the register as-is. */
+>> +	reg_1ad_value = cfg->post_div_en ? cfg->postdiv : 0x00;
+
+>> +
+>> +	inno->dev = dev;
+>> +
+>> +	/* Get the regmap from the parent device */
+>> +	regmap = dev_get_regmap(parent, NULL);
+>> +	if (!regmap) {
+>> +		dev_err(dev, "Failed to get parent regmap\n");
+> 
+> Use dev_err_probe() throughout probe.
+> 
+> - Mani
+> 
+
+Thank you very much for your review. The changes will be applied, and I
+think I will send the v9 in early January after the holiday season and
+merge window closes.
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
+
+_______________________________________________
+Linux-rockchip mailing list
+Linux-rockchip@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-rockchip
