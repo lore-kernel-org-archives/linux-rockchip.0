@@ -2,130 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82F9606A683
-	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 09:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C93606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 09:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KCXvz8Kp;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=POc3TNOr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4L8muDqo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFU3q1Yn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dEVWx4JJC0AK/22mXHXEyC+myrgEuu3oFfIxAYEsGws=; b=KCXvz8KpjiAzNNvh9mGWeKGC2h
-	Akd5SUShTwgxvrAOvlZkpcAV6CvBg+VqdNBwJu6EFRh7nnlg19XXQUxAe1L9+r5draaGca3u3UIsb
-	8oq1S96Xf0dIiqhnsYdVMAdCDWDK5gzqkpzM7usaRW32H+JAjK0UqwcKZ3JGN2jTABtekrQr4YK86
-	xdlEqJfw0mJFebITxUvWbmxdU2Kjy+j/2GuD5yB42QyOZmWUlvgQ61TuPhWmdpduhSFx2lf2uxxnZ
-	L2Z/os8eqfmmKinyJALnFTt8orP6GjmCQjQVkqruMvo+xAmpHpciQB8W0yrodE6n0L8E0EksveGy/
-	7Fj53zOQ==;
+	bh=wDINxrHmTl6Z/ZRZkR6ILhrjgiPgdEtfbZPsHEciQrQ=; b=4L8muDqoqeyh5bMJ7Ag21I2KPY
+	jxpS/030iumrrttPUEubOp6SjpryLDq/+iEGlxo4F0kh8uWimPlaPnQdwRmBj2/uO+FdcwcYLaJQw
+	mszoh2uKN/SOBW8ZBAVjrQxaMs58Fxx36as4FLEs8t+pYdnAfBEF3aD9X/yHgSOcnloIgIM4r7+dt
+	cnRUgRDb97RBq/RW/xaHyKP5VBLY8IBQ0qcZEWf36gnyY/NBjNQQTKptsHNqfGMv6Pnf5yhjzHt7I
+	FCHKKNgLnzZpZSgfEv1yZfK8vNoetzhFcROAjBEJie+apWtUEbum8AGvmLv76CxAP86OmkoR9QIuT
+	qNMBLA2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6zv-00000001rEo-1X0L;
-	Mon, 28 Dec 2026 09:26:31 +0000
-Received: from mail-australiaeastazlp170120004.outbound.protection.outlook.com ([2a01:111:f403:c40d::4] helo=SY5PR01CU010.outbound.protection.outlook.com)
+	id 1xi74G-00000001rbe-09J0;
+	Mon, 28 Dec 2026 09:31:00 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6zp-00000001rDT-3Ta1;
-	Mon, 28 Dec 2026 09:26:27 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RgfrGS9T3T+f0gYBK49x331sl2kuyhq9MD+MMa9SmUCep0rezke9350W4wVMmqYT/E6LjDe3zPdw86mR5oECFQQY66H0+iIXvZhCg+Pbtsjg1TtrBPnPAf6jfu/PCBf/5K2PEJXQFHYp5Lp1NHguXLFmZ3wbNuUfubg44J1sltZoGcixAEMG4B/RjuuL2ebjqVl1Pc36w2rEjcI3UF7IdBoE2JKRHN5HcEUS0wGJuRp1Kz8oZNepCrXBaviYD6tHsS3l6wLqY0ei7S6GLOh9J+lszuE4/PjwULRbuOCxLNhRYA88bj48MnVqoJJ5OOPpfcm8/bYnwfrf+6ajQ3i6hA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
- b=P8ktiQNJVazJF6A5Bo7B9JzdQiQVzs57dfJTWtH9RLHo4YGJ5tgM5aajpXCDpDbMNQt51uFWoPv2nYycZUtrwoKaqmfzDwaFceKyK2p3RJvLHzZe6CqLFxzfmCxslj/hDBKE7c/tDdk1mn6iq5bY6yN84S6U3bKTpeOnLKqNDIrO09hHWrnfRW1KxVeOAaHPPBwfAgvsfRZ6VfIVuZsfA7HxjvOfa3lK6soGXEKqNG+6im/kkxMDXCsprrdyjrejydkN/iAZQ3ia76RgYBBE/tuPU9cOHYUHIltQnuTOLUKVM+yf5aVvA5NDOaJGX7IaKPloekY0TkAnYg9ITB7HhQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=heitbaum.com; dmarc=pass action=none header.from=heitbaum.com;
- dkim=pass header.d=heitbaum.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heitbaum.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
- b=POc3TNOrj7ZH29eLEmbgspXol4aVhdMuRTMUkvI965auYiPimz26nmQL7yuXfjqYS7nHd0bSDUkYc3zkMKV+ypCJPXt8qqlULPT64sdak2kKzpyOHuOWNZijY6whTRUlVEFoRS4XJbHeaAeHTIX2w+W13RT9ODLDdhSdb0opNfrVH3/VaUx2oqSI8mzqJF/JJNDjlDcvXiAn1pIXYTNn3zMEYGNgPSYiHCwCmr6lfi1eVPibxR86jGjwqtibNP6yi8isRZJy3J3JHqBGK/OyF+MTi5/jR1o4tUY3yNZ5iMDpWhx+0ZdCzFVkqgO+FQ/J/uDpmq+XGbZtaAGWS9euvQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=heitbaum.com;
-Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:369::12)
- by ME5P282MB440030.AUSP282.PROD.OUTLOOK.COM (2603:10c6:220:29d::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 09:26:11 +0000
-Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
- ([fe80::5187:184f:1cc4:9777]) by SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
- ([fe80::5187:184f:1cc4:9777%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 09:26:10 +0000
-From: Rudi Heitbaum <rudi@heitbaum.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Rudi Heitbaum <rudi@heitbaum.com>
-Subject: [PATCH] arm64: dts: rockchip: add an overlay for the ROCK Pi N10 bluetooth
-Date: Mon, 28 Dec 2026 20:25:51 +1100
-Message-ID: <20261228092551.8527-1-rudi@heitbaum.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-X-ClientProxiedBy: MEWP282CA0206.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:1da::6) To SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:369::12)
+	id 1xi74E-00000001rbR-11vY;
+	Mon, 28 Dec 2026 09:30:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6390D60CE4;
+	Mon, 28 Dec 2026 09:30:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B55C1F000D9;
+	Mon, 28 Dec 2026 09:30:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798450257;
+	bh=E+yIEBfpg8obvKAEyk5x1HyG8DNRZ7s1cnXVt4qH1ao=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VFU3q1YnzRPgRgTehPPCB2Soo8oWC47EO1ctdvHd3GsS8gF998JxHFG9pE1ZO7bd+
+	 jTST1euT6ViLVNtejHi4/Saj+b+6wjsfzlKAcORg5zheRZ4Ew2vRotM5dj/JoE18pP
+	 kD/m3i6logf15iqirf1hZzh+8yUnAW2RNk5qqPrvtEMR7caZdS3+ccvO0OQWpptCgl
+	 defdD6FjMsUVhVcHXHWbJavpFQZ7ZcHnlnLrs17ArllWxO6AIcNcHr8C54GnP+19Hk
+	 7u6nowdRunb4f1dNB7oVZi77YvObPP2CMTTKiP2tGxTF0sn9CmtNwxSS4FEgMrD0OD
+	 CT5LoFUYprUiA==
+Subject: Re: [PATCH] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+From: netdev-bot+sashiko@kernel.org
+To: shawn.lin@rock-chips.com
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, marius@psihoexpert.ro, heiko@sntech.de,
+ coiaprant@gmail.com, edumazet@kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Mon, 28 Dec 2026 09:30:56 +0000
+Message-ID: <179845025607.179043.915202691989182764@kernel.org>
+In-Reply-To: <20261224091501.1182434-1-shawn.lin@rock-chips.com>
+References: <20261224091501.1182434-1-shawn.lin@rock-chips.com>
+X-sashiko-severity: Medium
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SY1P282MB6587:EE_|ME5P282MB440030:EE_
-X-MS-Office365-Filtering-Correlation-Id: c198eb30-997f-4304-9101-08df64c49c3d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|261223233116899003|376014|366016|1800799024|56012099006|3023799007|18002099003|261102123227099003|261026121527099003|261021121427099003|261022113327099003|261022075727099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: N8niw0JPm/3Y64bQygTGwNfGkvWVqkX3bUI6jygBJyifn+tNyUXI8p6N0praOs4Vi+GLkft8Q2r6gVK47AODtBHKf52J+MJxCULA+LZbV9l3ra/JVgZe5x08U/P+Q1423v4aGxI51MAGMJMIhYSznNvvEZ8rbPIqEf0V8cijhz0N/efMdl/lqcR1un5e8wUOmz3PifGX9NS15dOcUaugw3HlvjdyuegRj/FDiVEjGkctSSqhv9PImXFTUG0IV2Srg6AFiGVeVx5RhBkb0XLXOpEqqqxAl/JQhwMkgrCHGDq/MwTxIxflvXpxOgr0tzRmyLJYQ/gZ54bwCMRByMcLC4wQkvz8rk11P8Y5BR90CYlShgmowkX/FHVLLbZGVyIBoOk3hUj1z3awpm/BRm+A0m41+QlxUH2gyyE/K0tvUGChFzfOKIpC1dnjNa5rp6//ESL7hVp5ZO4CIDA7VMsWNnEZVCwQ9uvNqmZLIxGGXm437duDI+zPrrHAWPBlP0qNtTX8XXeVPgIlzIthWH/GhrW02Zi1Y1VMAyeKo5AFF2afwjA74mX0OMXesDgM+37IUSSoIw2CWGV5kD/bHtXxUbOeuvw+sao5TShLMntlIn0HFFV1KP0WOZQQMA71uoFKnUNAe6iuF3hiMAp+nZE9AQasgNIzOBIawwcUMFfju9Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(366016)(1800799024)(56012099006)(3023799007)(18002099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022113327099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tQZdE6RH6JbGZteX/5uynmLtNdWxkFPufCIu961NJ4O+t6xMw9EWBQaT8vq2?=
- =?us-ascii?Q?k3T+6JCL4JbNHG83YpFGL9WPIDI8EzV1DhJ8TgEpcjx8UmlrDsn25MluN6ci?=
- =?us-ascii?Q?gPBpkkDvRZ31s0Ky7aQfxOtlzBv6jPDfCPQyftZwBeIpt4onZtnJKE7Wx1T0?=
- =?us-ascii?Q?6KXv72WRIpmG2ElPeFJ7gf1vW2wqkmvMEoCTZmkcLUh9y9eGA2YUYyLx2Bnr?=
- =?us-ascii?Q?GbNqfJJo/EXI3OqccYocVy9ofhvRyEuKdU8ChBmMUpfweSzQxWRLz+mxpGQt?=
- =?us-ascii?Q?8cnJEqpd/UWqc61v5zZjI4g1xStCx7pz40tv2ENYNVJQjBuHiItO+QJ05VqC?=
- =?us-ascii?Q?NBcJ63RUExW1hf/Vk9xB91Oircoz6Tr1l4cXNEpfYBM+Enb4OsQ0riFFrNTz?=
- =?us-ascii?Q?HLRjAbVmPnWDAkY2hj+IC6+pPZcLCb1FLhWo963Gnf87eGmL1rz6UVbVKIPn?=
- =?us-ascii?Q?3cVGcHub/pGP7wAioYiXHO+IN4yz/spwJ9SS6kYi8NXNSum2JfcftuJpQlgM?=
- =?us-ascii?Q?thPH7UB93fzuKERvWIKRkAJ09hF6ojNQcmVizjkese5BcY1b/yDCkfPd2it/?=
- =?us-ascii?Q?FDZ9M8Rpi9BOHQnCPtGA8BtgUH2fVeYBcQRNvF/7MKoav48EN+oOZlwrga4F?=
- =?us-ascii?Q?hqi3/koT/oqySoC9fbq7ckO+YtlTSlyRgvDVTnAKTxAysUgI3yr6sBJPodWd?=
- =?us-ascii?Q?IhzrrifsbvgFmb/nrRmYilJjV5cbg95aghS93vH8EV6ipZFx9noczj28BClG?=
- =?us-ascii?Q?zlXVLrRnFIOWfIu6rF+WNM7FHekActyMOukqvjcS/aLrnUyfmCbv/JJN26Va?=
- =?us-ascii?Q?X4dtsocXXtu84KQ8vAU4U2DDK7bfRym53yK94TjybABBdLCqMcvlCL2LyG3E?=
- =?us-ascii?Q?24ZZfDaN2I5f6RIvb1ftWUmTRzDXzhlPXGIsSzss+t8otUMo3ts46ERZxKgT?=
- =?us-ascii?Q?zK1wh6N+txOI1+sypG8ubpoqNvgD2mR6cDUf3XcQHz3nWaoxgSAKcS0imuLr?=
- =?us-ascii?Q?6MFutvabBChDJ3uVjgk13lv8WIu/2KF+u1l4V0w0XaNoSRPy+BklgM5uC2jg?=
- =?us-ascii?Q?DuTU9HvXiuHOH6kVGk7Dxznn918upvtKmraU0tiGjOib9oO7hHbbo5uCW1+Q?=
- =?us-ascii?Q?pdF7K+VmM6CcHOHbVpXcg60m79qPjg/7ivAv0oxXL81aIdfrkVCEacmOFYNg?=
- =?us-ascii?Q?etePVEeDIDI/zZLXylJxXsZOr/kyDpOZcXZBsIQaxA+y2luAOfaHwXZW1/5i?=
- =?us-ascii?Q?MkBNuJ/5J6EVUpSQoEHM8a0s++P3QXY3Puo/JtH8yUaIQVpvRs+mwglMlGpW?=
- =?us-ascii?Q?qIZUiuvLj7vYwa5vhSNSoiC6YcqHpCzGP8eJ2wT4eY9zx0X9DzuEZx18SRPx?=
- =?us-ascii?Q?yj8WnWOB5aMg0ew2ZVZrfURP8co0NDYEDUYteOW4qjKae3UCnZk2wT3l1LUB?=
- =?us-ascii?Q?ne81iQlNKFYWNFTjY4SHj8ckV8yJEaSYKZEJ1p3vcfJzR8mkjkElD5lCnUO4?=
- =?us-ascii?Q?lyB8y7lAheNZjn1iwCM23zDY96Sp+tzEuTxBZCp/t9xXO6WfwyiKFD0w4a6A?=
- =?us-ascii?Q?B1kkRC/bjB200z6D6EtS3SytyWlTGd4niVn8MnlLuK5tyMHhGvbNkVN1lynh?=
- =?us-ascii?Q?rInqaHjH2MDjFFEY1ytWdIclbsi7pURDkdPUhRHenGPk4KW6WbFwxVIfbOMs?=
- =?us-ascii?Q?aHvO6Haw/getQDq1GuroA302qIFeWG8tPGbu6Nu17hpbqP+A?=
-X-OriginatorOrg: heitbaum.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c198eb30-997f-4304-9101-08df64c49c3d
-X-MS-Exchange-CrossTenant-AuthSource: SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:26:10.8564
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 35ffebb5-7282-4da6-8519-efab29b0108e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nTUTTd9ucNoBeOoJ3VStf7jkE0N4Z97Rb1gD9cmxq1OAmT7Tn66xBI++tMYmBXSo/OPdzvy5Xa90RB40ZTX33Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ME5P282MB440030
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_012625_883332_47A3F26C 
-X-CRM114-Status: GOOD (  14.75  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,122 +67,95 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The M.2 E-key socket on the Dalang carrier takes an optional wireless
-module. With the Radxa A3 (AMPAK AP6398S, BCM4359C0) fitted, the wifi side
-on sdio0 enumerates by itself, but the bluetooth side on uart0 is a serdev
-device and has to be described.
-
-The module is an option, so describe it in an overlay: the uart0 RTS pin
-the socket routes to E-key pin 38, the RTC clkout that feeds the module's
-32.768 kHz LPO on pin 52, and the control lines, which reach the socket
-through the som:
-
-  BT_REG_ON  gpio2 RK_PD4  shutdown-gpios
-  BT_WAKE    gpio2 RK_PD2  device-wakeup-gpios
-  BT_HOST    gpio0 RK_PA5  host-wakeup interrupt
-
-Values read from the vendor device tree's bluetooth-platdata node.
-hci_bcm has no bcm4359 compatible, so use the generic brcm,bcm4329-bt.
-
-Signed-off-by: Rudi Heitbaum <rudi@heitbaum.com>
----
- arch/arm64/boot/dts/rockchip/Makefile         |  5 ++
- .../rk3399pro-rock-pi-n10-ap6398s.dtso        | 46 +++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
-
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 175c788e698a..40f8a75f5f41 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -92,6 +92,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-screen.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire-excavator.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-vicharak-vaaman.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtbo
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-armsom-sige1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-hinlink-h28k.dtb
-@@ -309,6 +310,10 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-v2-screen.dtb
- rk3399-rockpro64-v2-screen-dtbs := rk3399-rockpro64-v2.dtb \
- 	rk3399-rockpro64-screen.dtbo
- 
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtb
-+rk3399pro-rock-pi-n10-ap6398s-dtbs := rk3399pro-rock-pi-n10.dtb \
-+	rk3399pro-rock-pi-n10-ap6398s.dtbo
-+
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-qnap-ts133-pcb-13.dtb
- rk3566-qnap-ts133-pcb-13-dtbs := rk3566-qnap-ts133.dtb \
- 	rk3566-qnap-ts133-pcb-13.dtbo
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
-new file mode 100644
-index 000000000000..8da2fe1af3ed
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * DT-overlay for the AMPAK AP6398S wifi/bluetooth module in the M.2 E-key
-+ * socket of the Radxa ROCK Pi N10. The wifi side on sdio0 enumerates by
-+ * itself; this describes the bluetooth side on uart0.
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
-+
-+&pinctrl {
-+	bluetooth {
-+		bt_enable_h: bt-enable-h {
-+			rockchip,pins = <2 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		bt_host_wake_l: bt-host-wake-l {
-+			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		bt_wake_l: bt-wake-l {
-+			rockchip,pins = <2 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_xfer &uart0_cts &uart0_rts>;
-+
-+	bluetooth {
-+		compatible = "brcm,bcm4329-bt";
-+		clocks = <&hym8563>;
-+		clock-names = "lpo";
-+		device-wakeup-gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
-+		interrupt-names = "host-wakeup";
-+		interrupt-parent = <&gpio0>;
-+		interrupts = <RK_PA5 IRQ_TYPE_LEVEL_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&bt_enable_h &bt_host_wake_l &bt_wake_l>;
-+		shutdown-gpios = <&gpio2 RK_PD4 GPIO_ACTIVE_HIGH>;
-+	};
-+};
-
-base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
--- 
-2.53.0
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWUocykgdG8gY29uc2lkZXIuCgpDcml0aWNhbDogMCDCtyBIaWdoOiAw
+IMK3IE1lZGl1bTogMSDCtyBMb3c6IDEKCklmIHlvdSBiZWxpZXZlIG5vbmUgb2YgdGhlIGlzc3Vl
+cyBhcmUgbGVnaXRpbWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gKaXNzdWUgb2YgTWVkaXVtIHNl
+dmVyaXR5IG9yIGhpZ2hlciBhbmQgZXhwbGFpbiB3aHkgdGhlIEFJIGlzIHdyb25nLgpJZiBhbnkg
+b2YgdGhlbSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4gdG8gcmVzcGluLCBwbGVhc2UgbGV0
+IHBhdGNod29yawprbm93IGJ5IGluY2x1ZGluZyAicHctYm90OiBjciIgYXMgYSBzZXBhcmF0ZSBs
+aW5lIGF0IHRoZSBlbmQgb2YgeW91ciByZXBseQoob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBp
+cyBlbm91Z2gpLgoKLSBbTWVkaXVtXSBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyAnUkszMjg4IGhh
+cyBubyB1c2FibGUgZ2VucGQgcHJvdmlkZXIKICBiZWNhdXNlIFJPQ0tDSElQX1BNX0RPTUFJTlMg
+ZGVwZW5kcyBvbiBIQVZFX0FSTV9TTUNDQ19ESVNDT1ZFUlksIHdoaWxl4oCmCi0gW0xvd10gVGhl
+IGNvbW1pdCBtZXNzYWdlIHNheXMgdGhlIGFmZmVjdGVkIFJLMzI4OCBkZXZpY2VzICdmYWlsIHRv
+CiAgYXR0YWNoIHRvIGEgZG9tYWluIGFuZCBmYWlsIHByb2JlIHdoZW4gQ09ORklHX01PRFVMRVM9
+bicsIHdoaWNo4oCmCgotLQoKbmV0OiBwY3M6IHhwY3M6IHJvY2tjaGlwOiBmaXggUkszMjg4IHJl
+Z3Jlc3Npb24gZnJvbSBQTV9HRU5FUklDX0RPTUFJTlMKClRoaXMgY29tbWl0IG1ha2VzIFBDU19Y
+UENTX1JPQ0tDSElQIGRlcGVuZCBvbiBQTV9HRU5FUklDX0RPTUFJTlMgaW5zdGVhZCBvZgpzZWxl
+Y3RpbmcgaXQsIHNvIGVuYWJsaW5nIERXTUFDX1JPQ0tDSElQIG9uIFJLMzI4OCBubyBsb25nZXIg
+dHVybnMgb24gZ2VucGQKc3VwcG9ydC4gRFdNQUNfUk9DS0NISVAgbm93IHNlbGVjdHMgdGhlIFhQ
+Q1MgZHJpdmVyIG9ubHkgd2hlbiB0aGF0IGRlcGVuZGVuY3kKaXMgbWV0LCBhbmQgYSBzdHViIGZv
+ciB4cGNzX3JrX2NyZWF0ZSgpIGtlZXBzIGl0IGJ1aWxkaW5nIG90aGVyd2lzZS4KCkNsb3Nlczog
+aHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGludXgtcm9ja2NoaXAvYXlxbU9yQU9SRWJ0emdkWkBH
+UkFQSFJULwoKQm90aCBjb21tZW50cyBiZWxvdyBhcmUgYWJvdXQgdGhlIGNvbW1pdCBtZXNzYWdl
+LgoKPiBSSzMyODggaGFzIG5vIHVzYWJsZSBnZW5wZCBwcm92aWRlciBiZWNhdXNlIFJPQ0tDSElQ
+X1BNX0RPTUFJTlMgZGVwZW5kcyBvbgo+IEhBVkVfQVJNX1NNQ0NDX0RJU0NPVkVSWSwgd2hpbGUg
+UkszMjg4IHVzZXMgcm9ja2NoaXAscmszMDY2LXNtcCBpbnN0ZWFkIG9mCj4gUFNDSS4KCltTZXZl
+cml0eTogTWVkaXVtXQpJcyB0aGlzIGRlc2NyaXB0aW9uIG9mIHRoZSByb290IGNhdXNlIGFjY3Vy
+YXRlPyBUaGUgZW5hYmxlLW1ldGhvZCBpbiB0aGUKZGV2aWNlIHRyZWUgZG9lc24ndCBhcHBlYXIg
+dG8gaW5mbHVlbmNlIHdoZXRoZXIgdGhlIHByb3ZpZGVyIGlzIGJ1aWx0LgoKSEFWRV9BUk1fU01D
+Q0NfRElTQ09WRVJZIG9ubHkgZGVwZW5kcyBvbiBhIGJ1aWxkLXRpbWUgc3ltYm9sOgoKZHJpdmVy
+cy9maXJtd2FyZS9hcm0vc21jY2MvS2NvbmZpZzoKICAgIGNvbmZpZyBIQVZFX0FSTV9TTUNDQ19E
+SVNDT1ZFUlkKICAgIAlib29sCiAgICAJZGVwZW5kcyBvbiBBUk1fUFNDSV9GVwogICAgCWRlZmF1
+bHQgeQoKQW4gQVJNdjcga2VybmVsIGNhbiBlbmFibGUgQVJNX1BTQ0lfRlcgYW5kIHN0aWxsIGJv
+b3QgYW4gUkszMjg4IGJvYXJkIHRoYXQKdXNlcyByb2NrY2hpcCxyazMwNjYtc21wLgoKbXVsdGlf
+djdfZGVmY29uZmlnIGxvb2tzIGxpa2UgYW4gaW4tdHJlZSBleGFtcGxlIG9mIHRoaXMuIEl0IHNl
+dHMKQ09ORklHX1JPQ0tDSElQX1BNX0RPTUFJTlM9eSBhbmQgQ09ORklHX0FSQ0hfVklSVD15LCBh
+bmQgdGhlIGxhdHRlciBwcm92aWRlcwp0aGUgUFNDSSBkZXBlbmRlbmN5OgoKICAgIEFSQ0hfVklS
+VCAtPiBzZWxlY3RzIEFSTV9QU0NJIC0+IHNlbGVjdHMgQVJNX1BTQ0lfRlcKClRoZSBwcm92aWRl
+ciBpbiBkcml2ZXJzL3BtZG9tYWluL3JvY2tjaGlwL3BtLWRvbWFpbnMuYyBhbHNvIG1hdGNoZXMK
+cm9ja2NoaXAscmszMjg4LXBvd2VyLWNvbnRyb2xsZXIsIGFuZCByb2NrY2hpcF9kb19wbXVfc2V0
+X3Bvd2VyX2RvbWFpbigpCnNraXBzIHRoZSBmaXJtd2FyZSBub3RpZmljYXRpb24gd2hlbiB0aGVy
+ZSBpcyBubyBjb25kdWl0OgoKICAgIC8qIEluZm9ybSBmaXJtd2FyZSB0byBrZWVwIHRoaXMgcGQg
+b24gb3Igb2ZmICovCiAgICBpZiAoYXJtX3NtY2NjXzFfMV9nZXRfY29uZHVpdCgpICE9IFNNQ0ND
+X0NPTkRVSVRfTk9ORSkKICAgIAlhcm1fc21jY2Nfc21jKFJPQ0tDSElQX1NJUF9TVVNQRU5EX01P
+REUsIFJPQ0tDSElQX1NMRUVQX1BEX0NPTkZJRywKClNvIGlzbid0IHRoZSByZWdyZXNzaW9uIGxp
+bWl0ZWQgdG8gY29uZmlndXJhdGlvbnMgd2hlcmUgdGhlIHByb3ZpZGVyIGlzIG5vdApidWlsdCwg
+dHlwaWNhbGx5IEFSTV9QU0NJX0ZXPW4sIGFuZCB3aGVyZSB0aGUgWFBDUyBkcml2ZXIgbmV3bHkg
+dHVybmVkIG9uClBNX0dFTkVSSUNfRE9NQUlOUz8KCkNvdWxkIHRoZSBjb21taXQgbWVzc2FnZSBz
+YXkgdGhhdCwgcmF0aGVyIHRoYW4gc3RhdGluZyB0aGF0IFJLMzI4OCBoYXMgbm8KdXNhYmxlIHBy
+b3ZpZGVyPyBBcyB3cml0dGVuLCBpdCByZWFkcyBhcyBhIGxpbWl0YXRpb24gb2YgdGhlIFNvQyBh
+bmQgbm90IGFzIGEKS2NvbmZpZyBkZXBlbmRlbmN5IGdhcCB0aGF0IGNvdWxkIGJlIGZpeGVkLgoK
+PiAgICAgIEFsbCBkZXZpY2VzIHdpdGggcG93ZXItZG9tYWlucyB0aGVuIGZhaWwgdG8gYXR0YWNo
+IHRvIGEgZG9tYWluIGFuZAo+IGZhaWwgcHJvYmUgd2hlbiBDT05GSUdfTU9EVUxFUz1uOgoKW1Nl
+dmVyaXR5OiBMb3ddCklzIENPTkZJR19NT0RVTEVTPW4gcmVhbGx5IGEgY29uZGl0aW9uIGZvciB0
+aGUgcHJvYmUgZmFpbHVyZT8gVGhlIHNhbWUKZGV2aWNlcyBhcHBlYXIgdG8gZmFpbCB0byBwcm9i
+ZSB3aXRoIENPTkZJR19NT0RVTEVTPXkgYXMgd2VsbC4KCldoZW4gbm8gZ2VucGQgcHJvdmlkZXIg
+aXMgcmVnaXN0ZXJlZCwgX19nZW5wZF9kZXZfcG1fYXR0YWNoKCkgaW4KZHJpdmVycy9wbWRvbWFp
+bi9jb3JlLmMgZG9lczoKCiAgICByZXR1cm4gZHJpdmVyX2RlZmVycmVkX3Byb2JlX2NoZWNrX3N0
+YXRlKGJhc2VfZGV2KTsKCmFuZCB0aGF0IGZ1bmN0aW9uIGluIGRyaXZlcnMvYmFzZS9kZC5jIGhh
+cyBubyBzdWNjZXNzIHJldHVybjoKCiAgICBpZiAoIUlTX0VOQUJMRUQoQ09ORklHX01PRFVMRVMp
+ICYmIGluaXRjYWxsc19kb25lKSB7CiAgICAJZGV2X3dhcm4oZGV2LCAiaWdub3JpbmcgZGVwZW5k
+ZW5jeSBmb3IgZGV2aWNlLCBhc3N1bWluZyBubyBkcml2ZXJcbiIpOwogICAgCXJldHVybiAtRU5P
+REVWOwogICAgfQoKICAgIGlmICghZHJpdmVyX2RlZmVycmVkX3Byb2JlX3RpbWVvdXQgJiYgaW5p
+dGNhbGxzX2RvbmUpIHsKICAgIAlkZXZfd2FybihkZXYsICJkZWZlcnJlZCBwcm9iZSB0aW1lb3V0
+LCBpZ25vcmluZyBkZXBlbmRlbmN5XG4iKTsKICAgIAlyZXR1cm4gLUVUSU1FRE9VVDsKICAgIH0K
+CiAgICByZXR1cm4gLUVQUk9CRV9ERUZFUjsKCldpdGggbW9kdWxlcyBlbmFibGVkLCB0aGUgcmVz
+dWx0IGlzIC1FUFJPQkVfREVGRVIgdW50aWwgdGhlIGRlZmVycmVkIHByb2JlCnRpbWVvdXQgZXhw
+aXJlcyAoMTAgc2Vjb25kcyBieSBkZWZhdWx0KSwgYW5kIC1FVElNRURPVVQgYWZ0ZXIgdGhhdC4K
+CnBsYXRmb3JtX3Byb2JlKCkgaW4gZHJpdmVycy9iYXNlL3BsYXRmb3JtLmMgdGhlbiBza2lwcyB0
+aGUgZHJpdmVyJ3MgcHJvYmUKY2FsbGJhY2sgZm9yIGFueSBvZiB0aGVzZSBlcnJvcnM6CgogICAg
+cmV0ID0gZGV2X3BtX2RvbWFpbl9hdHRhY2goX2RldiwgUERfRkxBR19BVFRBQ0hfUE9XRVJfT04g
+fAogICAgCQkJCSBQRF9GTEFHX0RFVEFDSF9QT1dFUl9PRkYpOwogICAgaWYgKHJldCkKICAgIAln
+b3RvIG91dDsKCk9ubHkgdGhlIGVycm9yIGNvZGUsIHRpbWluZyBhbmQgbG9nIHRleHQgc2VlbSB0
+byBkaWZmZXIgYmV0d2VlbiB0aGUgdHdvCmNhc2VzLgoKV291bGQgaXQgYmUgYmV0dGVyIHRvIGRl
+c2NyaWJlIENPTkZJR19NT0RVTEVTPW4gYXMgdGhlIHJlcG9ydGVkIGNvbmZpZ3VyYXRpb24KcmF0
+aGVyIHRoYW4gYXMgYSByZXF1aXJlbWVudD8gT3RoZXJ3aXNlIGRpc3RybyBhbmQgc3RhYmxlIG1h
+aW50YWluZXJzIHdpdGgKbW9kdWxhciBrZXJuZWxzIG1heSBjb25jbHVkZSB0aGF0IHRoZXkgYXJl
+IG5vdCBhZmZlY3RlZC4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL25ldGRldi1h
+aS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjEyMjQwOTE1MDEuMTE4MjQz
+NC0xLXNoYXduLmxpbiU0MHJvY2stY2hpcHMuY29tCgpfX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fXwpMaW51eC1yb2NrY2hpcCBtYWlsaW5nIGxpc3QKTGludXgt
+cm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2xpbnV4LXJvY2tjaGlwCg==
