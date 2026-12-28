@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3E0606A335
-	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 19:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1345B606A686
+	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 19:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AscDT0N5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XmNxEgjN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HEiJ0d4a;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IXTr3v+W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,91 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U5/LETdreYqZbiGaDi7g5Zr36ksALozgVheSvX+4NiQ=; b=AscDT0N51TwRB/6bBiielHlJ9F
-	A4t8BqyePbHWWls3shYztpXqC5xjl6d4QEOEety0rw9iOQPdYfR0J7SkiiQTgP6YedWyQNIdGieAi
-	uQVTMJnxr+meLZRPIV+Hq8ZS8NgmRX2rx+wo6t2pQbSkJ23cuGLsHj3V61CKXYpAzhfaLyVYZWPSh
-	NfxCeHAdQNQeo7f5DGD7ov9yyYkJ9B9urLubBWnGBf4UiKWnWquH/514NwBZqSNeefGyB2DOGotz9
-	DadPgQXsOrNrruWLYXPIt8BJ1lsD+U65621GlNSSiHOZ2dQD8xW30Ac5D59DrbNSehOcfvC+qziBH
-	E6GDv1oQ==;
+	bh=x4Grwwso7rAfEa4nv8c4UeKDY58VO+i+HnY3Gg+m5F0=; b=HEiJ0d4ahG3AKl7FdXSSf0/8nc
+	J/Bpt0BUMVINXrhaomFa5rQtTdaVGa5Lx47xR4ezm6PCsPLqifFN2UOmUNsmGFLuLJ+zPaSs6vunz
+	90yd+BDmG1jK0ZBRNRxpzyf5BLH0ZSwcZXqr94vQjT9ROVallbOGSVjIFDPMmj8WkBwUpdRD8rGsW
+	o14ZBRSZ38zUyrS15aQtXlZtlv8YQXd0zKPaBt4Kpuma+wghlHGotLDcsGn7WuJJWW2f2KjBbmrW8
+	tT2swc6wzwO4yiCf4fJ0jf2zfQlxaT/CqsFuFewwGaSTIlQQmp2IiFrdQpMPuPDMwvPXA0kE2/wsp
+	g3ytYkIg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGRJ-00000002mBo-3nBg;
-	Mon, 28 Dec 2026 19:31:25 +0000
-Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+	id 1xiGSp-00000002mgy-1ivu;
+	Mon, 28 Dec 2026 19:32:59 +0000
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGRG-00000002m9j-2yMX
+	id 1xiGSn-00000002mgL-0I84
 	for linux-rockchip@lists.infradead.org;
-	Mon, 28 Dec 2026 19:31:25 +0000
-Received: by mail-yw1-x112f.google.com with SMTP id 00721157ae682-8b92a98d179so29431047b3.2
-        for <linux-rockchip@lists.infradead.org>; Mon, 28 Dec 2026 11:31:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798486281; cv=none;
+	Mon, 28 Dec 2026 19:32:58 +0000
+Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b8fc7740fcso49822227b3.2
+        for <linux-rockchip@lists.infradead.org>; Mon, 28 Dec 2026 11:32:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798486376; cv=none;
         d=google.com; s=arc-20260327;
-        b=Hyev+E5G8N/8G8of+YDIBAw5yAwRm74mnTTbiQiTwxcawhYXxfOtSO3a+0fteQiSsg
-         X9YHydx7xTzTU/RSock5C+UsHQEX+/97N2QhY0I1CZrT+B7tooB0tD+YctytTWwy1GxX
-         HcFYMp+jC1zZUUPZdVhhIf3X4NQoVcwQVF9VayOb9w+cIUqjX9FDYE6ZJWuxPZcTyOIP
-         UNpuDSdO3zne8OQbXwBKy0J55H87lQ0hsQ8NeOhb63BJYdiMSc0f8gSD0WoEolw9gGXC
-         5XOqk7spQDaDeoGds8l2KQ6i2bjK750TdL0itcvhsf9oI6HgQWz/p9dhswEvqB30SNWq
-         fZlg==
+        b=ZjvoimH7w1HUUIcZ3H0htItSXNsIs7PdIVuKA+dFR60iZh1XYRKLau0eF1i7F5c/K3
+         4owH9HKsIFc1i3m4sqi/0wTWs1gU+CkOfQ0GSN/LISlyN3HDDWU7S6LUVB83DlkEN2tm
+         3hKLyGTYfrRb3CRGGYbvBCkCYaLkzBTOmFn2cXbpZKSgqA/bixdeuL9VYuWxCMAj9N+1
+         mEdfn/M69fuP//r2K5MPVT53yZESXsEbrSfRDacubBXOEGdUrqW+tIbQhq3QHvRKzjmk
+         bNXZXg8kHevSIBfd7IZPB+994BOx481izwcgY/UNvdE8b5H1sNDjHI0964c0VwOZKnNs
+         Abaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=aRHTln0ZY+9EBG9u7BC49brFu8+ihb8z11aDU/ntdaY=;
-        fh=vTZWMXFhuTeCPXH1mZbUPdqrWNtS47qyFbo7p2U029c=;
-        b=WBLPjAzocsVPu76nvyB5XzveOO6KV9ic8bSEwVpJ+0jNHCWJ+hUJ9DlUqC271JKYQV
-         dfkQkKMdzG7AVZUeyYswWH9Gbv1Oguvb37Z24JB7fQugBfuOWcrJDxITbGxK9uPk5PHH
-         JoPw4P/T7KhwrN6SrdcVKVmpaPeMXdZPlQlsKyZVXsahHHZTxBURhyGh6ujGOILiAmDY
-         7ZlcspK17WeCq8DhAu2iBi4Bb8OsDkEjW+ZiWCQ8/nCGyxVPmVW7IyWxI7w/KrvkqzsP
-         CTJ+TOIm+IlYGcYS6mvxL4jtd58uVYYj1BFKYsW93DCc5qfuPqnFNyexXvkeVAdt3nwR
-         ZbaA==;
+        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
+        fh=U9SlawKnznbclH3jIoX9NpjAdZJqOVmXJ51LnW74tnw=;
+        b=OJogpF/F/lwlAt6dosub78WgsZCJO5qjspAWy8I91PCCjL9MdTTyzLiP1EzXKKGUNt
+         86FB/Zy8teWoO3q0pKhWXmlSsIwXU8oLJrrFt6CGVWoOseREtLigUHZufyV0Q9E1u+TG
+         LER5Ya9SNdxIurtv6PIcgKOj2RBvj4tG7dSR+CreNjv1H3PAXq0WeSgaQ90zk70OJEwp
+         IFWOUt5K+Bh2plj7MLifCKJi5VcJKYtm5KooexD6cT88k1lOuHmZifmqzo7kX7DY7gfe
+         bJ5t/jgacegOLhVsjKsNaD1wtC76jMuAKaTLIRejCVLYmdEFDB47IDZ1Y2BMhfjYHUIW
+         Il5Q==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798486281; x=1799091081; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1798486376; x=1799091176; darn=lists.infradead.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aRHTln0ZY+9EBG9u7BC49brFu8+ihb8z11aDU/ntdaY=;
-        b=XmNxEgjNRpoBX0ckeWS6FmI0g9uAOousP2zA8ot4EycEnAQkDwcNOOaV6st2e59hFH
-         s+LV/KO0seIQ5OFmk/1kPgjgo6ecNmWX6SlGTqi83J5TZkNCLfjM4V2h4w/LhM3qD0vz
-         C3vHoFnmySahEX7XgVkQQHVERIl3CxvNnE61Op0h8iFtSoGAvymBFL4cYewzjTeUBshc
-         L5bxAFv+uptJNU59hOrCjkOG5sAX2qrGtTPH+1wwpYuGaXE92syGMDBknCIfcvusfPcM
-         /H+cQaHwlfJN12YcfTSBdnzmyYFLbswTdF2vHvIjptaPKwtgcWp3G74bmyGZIKLlWRiC
-         TA1A==
+        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
+        b=IXTr3v+WquGQuh5qfOj0Ea73rwgwn0W4ST9tuCq0LJFWNF6vY4Th/dsZw5OPIp7ET3
+         q1stF7XIWEDrZmMnSkd3ML2zUmghoMFj0Mp+stL/MQfzctx6hG/rSZ/46ki56dHiuAQN
+         QZzwVmycTGqh1iBtWq4PQDEKFJLXu4eTAGHIfSkcrcugSi743MZzNc63S5byb1efWhwa
+         PcqrOGg4r8i3vMd4KYwuVxi620oJxEovnbCde4KE9L2IZnBkdw5vg1seK2fBXyJ+CcVm
+         eGHBHEVA7oZPEifxhraIZeuU95Hmgp0kF8xyD+8FFCRQG3i2cuK3hWU1CSQeMc5y/SUV
+         jSDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798486281; x=1799091081;
+        d=1e100.net; s=20260707; t=1798486376; x=1799091176;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=aRHTln0ZY+9EBG9u7BC49brFu8+ihb8z11aDU/ntdaY=;
-        b=DK+gpc3Rpl0kX+pCnlRZnPwmoJdhKVDwQ8XLq0RH2O4C+4oshH7vC0GsClceUL+OQr
-         IRbU1hDvAuXOCmY3+1qVorj/sZjoycq+iBWF4QcRiQJu5WZGviK25Q2PtiAXiSG9Fllv
-         c2IXn6k/JH7Wirva4VLKpLmhOt13/J70wDjVXi/Y+eKD08vtyfEpmEWURAbF709lIpkK
-         1Vtx2zxVOzOLTsMrjDAwdx2iMB7QN8JQPZNbWSwVn7U32YNaZcrjEkKuVCdZfamuelKs
-         bYQXf/z6il26F6wzS7hTVc37gLB+RNcUQy0x6UK/I9hyuKkX0ysDJQXJ8tA+ljl/kEeB
-         WoUw==
-X-Forwarded-Encrypted: i=1; AL+hErHxIhNhh6FYYFxdv5MeNnd9WObTmAsMFDWVIqCHpw9URJ+t9PbiqEi5kLHGHusf6LA07o/YKigDSmA2PkZ5vw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEzCp6x5K9rDxhfrhRsomg0jyEJ+Ep0nz4Kz1MScnKGckBfR/gg
-	/QJvIN64zDWBI39Qk+0eYI2MUgs0upKV3HMRjZKZiyWBJdZoKkJ+BTrDWCgzovT9Ha8xMITgVeE
-	nhnElztFYSZsj1HSUiHM6HdbH9vypvJ2/hldBueEbzg==
-X-Gm-Gg: AZFdTZdKX9wmZJpGEQHx08QarvrT4lJBecLridI4de6G8yKcrLpWtHXwHmGItdhi19C
-	Av/eufo6MATRI2CHhJTsjY+POj9Qnm9A7J8yTfQrzmQ2QAAVksbiMCMMixx5x/lnwrfTduoVlRl
-	QvB3adWmsd1U43tZzDgKbGvzJX8sxqef91WllBK5kTiyswAFAtfapAk+JA3vp2YaoN04qbbrySM
-	3eLaG9t7Bte9bji7v2H7i3HsBqu5YVlllH53JCVu3wMLmP308GGBmqvwuZ9crBhMPJEJ15mhBcb
-	68hGeEmWmwdgGwzZpIZvXKYJG6CThTZvB6FLXye/5Axkl+LrOMMy2BwLmsSPPdf23v7tnbvoT+x
-	G0wyHiO6CS3GpQ4ObeYQkrCfRvxG4WwNJIS8f5XWiHTkG7QBi1TGPmZPykjItE6zI0d77q5anVR
-	29kUMxtYWJFdfH+do=
-X-Received: by 2002:a05:690c:7108:b0:8b9:4c25:4ebd with SMTP id
- 00721157ae682-8b94c255108mr22776627b3.20.1798486281266; Mon, 28 Dec 2026
- 11:31:21 -0800 (PST)
+        bh=xOzSLNii++cs4lVrT++nw8RfYR2VxC4nKZ02yJB1VJg=;
+        b=e6NJPsZtYpjnq5isnxcEQuwnWeQS3zfQZa53+AOQ6OC6pz2KiQ5PID5vQtdFezh3T/
+         UgHg1p+tzrXLixZdywUoJa+WxbLSxX88KGHVKQ02HthYbcQ9pNnU56LjoySWZE2gbE26
+         2A3wn+xki1MhgjdWKqt+fAKerRvAvh2eEWIgIE7mrXeC0YiB6y8Jy9wZ+d6Gp1zKCcGJ
+         SQj1XMYcOh670XvkfqEWlXsQYtZ77rftx8w2ginOLsqffa9XcLXMc2EvhxlBhBHQ5dTT
+         qmNs7B+HkFdH+/f8BGj+eIqkz7O+fEFHQr3fTZjBrEaxU12eUEGOY6iBsi67Hez2gvci
+         4/sQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3sZOguw/ZDB7xyHg5/1in8Gv8lMhp88mWQX/aFN/xHtzfqfJwTej9XhSU4T3lsBS3RRgGMBDQO0vIKZXabA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uG7G/+bA7suNH26nlQS9/ZSEDWTlhomxLL8Y7/gRxNEn82Y84cS
+	ukMXMfIBA+TfdYQKINS/LZmEnxzCIW9OvABzwYtcnKVIxu/JS11K7/T95wUYwpJ1n0tMeo51GX6
+	CUXFOq6nnYb5wn9hi74vkJtdzOM12eDRh6+dL/cSNBg==
+X-Gm-Gg: AZFdTZeXRT7dKNhiNl+02Z1gcV3Enc/QfDA8+pd0bnN2yMNzh9dnt9MtleLRLHbJwj5
+	uUFt0YKiULe/tcQn3m+sLuTKw4ZpYNASuspwTf4k8zT+xNuETO9dmbFnOxFuK9iqP19n6LckuNs
+	CNZi376WHq1xGPnjoVWukQDL0Ak9no31sEufZbZzkGVXkZ55jNMWZw0uH//SDpQyhTvJvIDLtjh
+	ZYCugNprbhbsBZLu9gVH3flkMNNYZ4TrwGwgsA3z5YPK5gCGAOPxq9vjls74ZABV14Uq/tCsZOs
+	AL0/Qt1MadDjr7d6UPbWzbOMC7TJ/0BnbxiVLZiKqTaGDySHFhlejUtGP+ur0systXm3jNUwn2w
+	aKz91BkqHiJRbMgZ+nqWiLHcydCw0WI+KDbpPsKivHHzXqZrJ9Z4aBcicwGBcsavpn+D8KFr2/9
+	UPZUCbmZNwfguxMk0=
+X-Received: by 2002:a05:690c:e147:10b0:8b9:2e8a:dca with SMTP id
+ 00721157ae682-8b92e8a12a6mr34154877b3.32.1798486376119; Mon, 28 Dec 2026
+ 11:32:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1797916149.git.gahing@gahingwoo.com> <8e9eb05a52abc8a64ed5becdcb634273ef7d3e40.1797916149.git.gahing@gahingwoo.com>
-In-Reply-To: <8e9eb05a52abc8a64ed5becdcb634273ef7d3e40.1797916149.git.gahing@gahingwoo.com>
+References: <cover.1797916149.git.gahing@gahingwoo.com>
+In-Reply-To: <cover.1797916149.git.gahing@gahingwoo.com>
 From: Daniel Drake <ddrake@baylibre.com>
-Date: Mon, 28 Dec 2026 15:30:44 -0400
-X-Gm-Features: Aa3M54oNv7HKafsVPKXrIbUIzG5mN3-xk4-Ny4D6d5E8O8yXUOxtsf8pVD3pjfU
-Message-ID: <CAPGwodp8xgVNJ4CpCMYE2eVLLXzshSpb1Sww_3-qs3r77wEvXw@mail.gmail.com>
-Subject: Re: [PATCH v19 7/7] arm64: dts: rockchip: enable the NPU on rk3576-rock-4d
+Date: Mon, 28 Dec 2026 15:32:20 -0400
+X-Gm-Features: Aa3M54oCvsp565dsw2Z4UqhMOSzKiN83hyKZH5YOy5c_69Vb7HO_oKLR2nPHa_4
+Message-ID: <CAPGwodo1_VH4ttKz01kQwXF1sA_NeTJu6tp2ybsd+DiJzA0mnQ@mail.gmail.com>
+Subject: Re: [PATCH v19 0/7] accel/rocket: RK3576 NPU (RKNN) enablement
 To: Jiaxing Hu <gahing@gahingwoo.com>
 Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, robh@kernel.org, 
 	krzk+dt@kernel.org, conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, 
@@ -113,8 +113,8 @@ Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, robh@kernel.org,
 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-kernel@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_113122_772110_D8DF0284 
-X-CRM114-Status: UNSURE (   8.36  )
+X-CRM114-CacheID: sfid-20261228_113257_119456_8358CC2B 
+X-CRM114-Status: UNSURE (   6.52  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
@@ -129,29 +129,21 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 at 01:31, Jiaxing Hu <gahing@gahingwoo.com> wrote:
+On Tue, 22 Dec 2026 at 01:30, Jiaxing Hu <gahing@gahingwoo.com> wrote:
 >
-> Enable both NPU cores and their IOMMUs, and make vdd_npu_s0 the supply
-> of the NPU power domain.
->
-> npu-supply is set because the binding requires it; no driver uses it
-> yet.
+> This series adds RK3576 NPU (RKNN) support to the mainline rocket
+> driver.
 
-If you submit a v20 for other reasons: This would be clearer if you
-were to state that its use is for future voltage scaling
-functionality. Otherwise it raises the question of "is the binding
-wrong then?".
+Tomeu, pending any final comments from your side, I think this series is ready.
 
-In any case:
-
-Reviewed-by: Daniel Drake <ddrake@baylibre.com>
+Thanks Jiaxing!
 
 _______________________________________________
 Linux-rockchip mailing list
