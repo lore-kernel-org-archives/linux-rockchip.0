@@ -2,71 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF54F606A32A
-	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 01:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5618606A31F
+	for <linux-rockchip@archiver.kernel.org>; Mon, 28 Dec 2026 01:22:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mtX+icmq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NEhkik8u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mej6r5Wn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K44Lq2sX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9BHNB0w+FBdcx99h50Gf+3m1l6K1mUlChs2g/7zdshI=; b=mtX+icmqec61sUfSd0m1A0Xe0P
-	Wz3my2qlbfzP0tI9b5rSXUvDyfsKMwfWgli+76QBEgyQIuiOEctCkwG/x986xab+fyf1mF43xQ3zc
-	w43A9Ls/bDnLYDu4Oxwcw4dFK6EJ584wzueeI4t+bIHL08JoRhwg+GNAi8O9ZJ8QWChXA25FdDWQ2
-	9j5e8/VxLjfjLbqdX6yUupWHpz6Vb+jx2hrep/9WWAyZkVn9aE2KWlnI53GVC2bIzVEbETrCj5CYP
-	rxJ7r0g8YdpQ6TPUANMHVkQ8sgKFiVynI3ZuADb8JJJdr6gPUDphDN3PiHQinp/ns90NL6BFVlEJq
-	TsDabXcQ==;
+	bh=05cxct/hbKnI0StDzAb1IdTu/4ge8ghMxhzOmNq0BxM=; b=Mej6r5WncKUAILrAmlx8EoSgDi
+	kmN1Oa06D+2JGkIs2kUPBjI1r+S05mckVXsQZX6v4qYWux4F/sWzDbC1bQRYVQknnerRftcDRXw+r
+	HXRgUQv+h77a63guxW1ywjj3Y6byswSS/yZPHOZzL+5gkD2LJ+wP1rOqkoQ4f4V+raDhn0N1Br+1A
+	OwwxRkxH1m34BlKP87dJAO9MV4tJyuJFyA5pPt+uM4H3Nmpv5tAJhnmxAwKwf7RZjvKpuwvy0ID9O
+	WNr9rYRaQB6DZXm+YMJGhFb9THRH9bLviuiGyWi4cPmwzo+n/iADlj9s3kEQLOYa9sn+wxUmWRl3Z
+	kOrpxhQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhzOs-00000001P6P-1GWN;
-	Mon, 28 Dec 2026 01:19:46 +0000
-Received: from mail-m16023653152.xmail.ntesmail.com ([160.236.53.152])
+	id 1xhzRL-00000001POQ-2qc6;
+	Mon, 28 Dec 2026 01:22:19 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhzOn-00000001P4S-2A0X;
-	Mon, 28 Dec 2026 01:19:44 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7263de813;
-	Mon, 28 Dec 2026 09:19:29 +0800 (GMT+08:00)
-Message-ID: <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-Date: Mon, 28 Dec 2026 09:19:28 +0800
+	id 1xhzRJ-00000001PNJ-1NYk;
+	Mon, 28 Dec 2026 01:22:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=H5bq8PQZNKtllSuvKWIdZIKOG66bA1xlqz8n32ywccU=; b=K44Lq2sXUjYXZTCAMs0X+PHMDR
+	PjbcW5GRKP4Xm2NX6Lu1N0PzvfHRDK+wrB6l8lwVHMlqt+FpPsLXsOHPuqw/Tb4CE6fFYlcQGG3KD
+	JNOjgRLGWP7NSl+MLX1TYFPT8oBsC7IeKEQl2ruZBIP7DYm9dMINJ3fFOblwKpQ9alPDIb136s3D9
+	GxGzdUJMioZKTrRQjAZbZbSiXKJVj3jk0+CU9n7tm8wtnwvn58aISIUpghKVwAR/NvHYnodmONZpK
+	EkNTgZam6O8Z4ifwAcTcvxCyDtUhbdhd7Ddt7wHblOBvL3qaUlO3Yg9S8RocSH4llOBkBxEifywGR
+	axd5JOmA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Marius Dinu <marius@psihoexpert.ro>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, Coia Prant <coiaprant@gmail.com>,
+ Eric Dumazet <edumazet@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Date: Mon, 28 Dec 2026 02:21:55 +0100
+Message-ID: <y3fgWTV_RhCr4k6GlFqEVQ@sntech.de>
+In-Reply-To: <ay2dMrHm04OVbaD8@GRAPHRT>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+ <5ljOGcDtQRqnzBeiimrIVQ@sntech.de> <ay2dMrHm04OVbaD8@GRAPHRT>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: brad@danga.com
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Shawn Lin <shawn.lin@rock-chips.com>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com>
-X-HM-Tid: 0aa2ba3b2a9903a7kunm3f46647fbeebdf
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTx5DVkNDQxkYHh1JS00fQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=NEhkik8uvBC5vWVJrfjyiMiBg/GdyLYeX0aHWu7+2GDamT+aRAwRcDf49rRrfAxcpqX3LR5iDiE1GWrg0sGuIxi+GpfgSp33a+jeeYVj+FJnuDW74K0MDtzgyiOP9tOwI19tTgyz5H95t3T9olujbMHFdwX4j+5xsC77AIsp46M=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=wXw1+Job1lU7cm/ksNIPlK1tVsHoQkpNaRU8wmbziEc=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_171942_212649_6F728683 
-X-CRM114-Status: GOOD (  19.49  )
+X-CRM114-CacheID: sfid-20261227_172217_423487_64C4F443 
+X-CRM114-Status: GOOD (  36.46  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,86 +65,94 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Brad,
-
-On 12/28/2026 12:14 AM, Brad Fitzpatrick via B4 Relay wrote:
-> From: Brad Fitzpatrick <brad@danga.com>
-> 
-> The reg of an endpoint under a VOP2 video port is the output interface
-> id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> parses it to decide which interface mux to program, and id 0 is not a
-> valid interface.
-> 
-> The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> reg = <0> instead of the interface id. It passes dtbs_check, but at
-> runtime the interface mux is never programmed and the real cause hides
-> behind "Invalid interface id 0 on vp0" followed by port mux done
-> timeouts and flip_done warnings that look like a VOP2 timing bug.
-> 
-> I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> a vop2.
-> 
-> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> ---
->  .../bindings/display/rockchip/rockchip-vop2.yaml       | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> index 93da1fb9adc47..4805b4a49e7f7 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> @@ -112,6 +112,24 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
->  
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              Connection to one of the VOP2 output interfaces. The reg
-> +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
-
-> +              endpoint index: the rockchip DRM code parses it to decide
-> +              which interface mux to program. Interface id 0 is not
-> +              valid, and a missing reg parses as 0, so both leave the
-> +              interface never enabled behind a misleading port mux
-> +              timeout.
-
-Please drop these comment.
-
-You don't need to explain what happens if an incorrect value is entered.
-
-> +            properties:
-> +              reg:
-> +                minimum: 1
-> +            required:
-> +              - reg
-> +
->      required:
->        - port@0
->  
-> 
-
--- 
-Best, 
-Chaoyi
-
-
-_______________________________________________
-Linux-rockchip mailing list
-Linux-rockchip@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-rockchip
+QW0gRG9ubmVyc3RhZywgMjQuIERlemVtYmVyIDIwMjYsIDIzOjMxOjE0IE1pdHRlbGV1cm9ww6Rp
+c2NoZSBOb3JtYWx6ZWl0IHNjaHJpZWIgTWFyaXVzIERpbnU6Cj4gT24gVGh1LCAyMDI2LTEyLTI0
+IDE1LjM4LjE5ICsrMDEwMCwgSGVpa28gU3TDvGJuZXIgd3JvdGU6Cj4gPiBBbSBEb25uZXJzdGFn
+LCAyNC4gRGV6ZW1iZXIgMjAyNiwgMTI6Mjc6MzcgTWl0dGVsZXVyb3DDpGlzY2hlIE5vcm1hbHpl
+aXQgc2NocmllYiBTaGF3biBMaW46Cj4gPiA+IFBDU19YUENTX1JPQ0tDSElQIHNlbGVjdHMgUE1f
+R0VORVJJQ19ET01BSU5TIGlmIFBNLiBTaW5jZQo+ID4gPiBEV01BQ19ST0NLQ0hJUCBub3cgc2Vs
+ZWN0cyBQQ1NfWFBDU19ST0NLQ0hJUCBvbiBhbGwgUm9ja2NoaXAgcGxhdGZvcm1zLAo+ID4gPiBl
+bmFibGluZyBEV01BQyBvbiAzMi1iaXQgUkszMjg4IHR1cm5zIG9uIFBNX0dFTkVSSUNfRE9NQUlO
+UyBhbmQKPiA+ID4gUE1fR0VORVJJQ19ET01BSU5TX09GLgo+ID4gPiAKPiA+ID4gUkszMjg4IGhh
+cyBubyB1c2FibGUgZ2VucGQgcHJvdmlkZXIgYmVjYXVzZSBST0NLQ0hJUF9QTV9ET01BSU5TIGRl
+cGVuZHMgb24KPiA+ID4gSEFWRV9BUk1fU01DQ0NfRElTQ09WRVJZLCB3aGlsZSBSSzMyODggdXNl
+cyByb2NrY2hpcCxyazMwNjYtc21wIGluc3RlYWQgb2YKPiA+ID4gUFNDSS4gQWxsIGRldmljZXMg
+d2l0aCBwb3dlci1kb21haW5zIHRoZW4gZmFpbCB0byBhdHRhY2ggdG8gYSBkb21haW4gYW5kCj4g
+PiA+IGZhaWwgcHJvYmUgd2hlbiBDT05GSUdfTU9EVUxFUz1uOgo+ID4gPiAKPiA+ID4gICByb2Nr
+Y2hpcC1yZ2EgZmY5MjAwMDAucmdhOiBpZ25vcmluZyBkZXBlbmRlbmN5IGZvciBkZXZpY2UsCj4g
+PiA+ICAgYXNzdW1pbmcgbm8gZHJpdmVyCj4gPiA+ICAgLi4uCj4gPiA+ICAgcGFuZnJvc3QgZmZh
+MzAwMDAuZ3B1OiBpZ25vcmluZyBkZXBlbmRlbmN5IGZvciBkZXZpY2UsCj4gPiA+ICAgYXNzdW1p
+bmcgbm8gZHJpdmVyCj4gPiA+IAo+ID4gPiBEcm9wIHRoZSBzZWxlY3QgZnJvbSBQQ1NfWFBDU19S
+T0NLQ0hJUCBpbnN0ZWFkIG9mIHB1bGxpbmcgZ2VucGQgaW4uIFRoZQo+ID4gPiBkcml2ZXIgb25s
+eSB1c2VzIGRldl9wbV9nZW5wZF9ycG1fYWx3YXlzX29uKCksIHdoaWNoIGhhcyBhIHN0dWIgcmV0
+dXJuaW5nCj4gPiA+IC1FT1BOT1RTVVBQIHdoZW4gQ09ORklHX1BNX0dFTkVSSUNfRE9NQUlOUyBp
+cyBkaXNhYmxlZCwgc28gbm8gS2NvbmZpZwo+ID4gPiBkZXBlbmRlbmN5IGlzIG5lZWRlZC4gUksz
+NTZ4IHN0aWxsIGdldHMgUE1fR0VORVJJQ19ET01BSU5TIGZyb20KPiA+ID4gUk9DS0NISVBfUE1f
+RE9NQUlOUywgd2hpY2ggcHJvdmlkZXMgdGhlIFBEX1BJUEUgZG9tYWluIHRoZSBYUENTIHJlcXVp
+cmVzLgo+ID4gPiAKPiA+ID4gT24gUkszMjg4LCBEV01BQ19ST0NLQ0hJUCBzdGlsbCBzZWxlY3Rz
+IFBDU19YUENTX1JPQ0tDSElQIGFuZCBidWlsZHMgdGhlCj4gPiA+IGdsdWUgZHJpdmVyLCBidXQg
+aXQgbm8gbG9uZ2VyIGZvcmNlcyBnZW5wZCBvbi4gSWYgdGhlIFhQQ1MgZGV2aWNlIGlzIG5ldmVy
+Cj4gPiA+IGluc3RhbnRpYXRlZCB0aGUgZHJpdmVyIHNpbXBseSBuZXZlciBwcm9iZXM7IGlmIGl0
+IGlzIHByb2JlZCB3aXRob3V0IGdlbnBkLAo+ID4gPiBkZXZfcG1fZ2VucGRfcnBtX2Fsd2F5c19v
+bigpIGZhaWxzIGFuZCBwcm9iZSBleGl0cyBjbGVhbmx5Lgo+ID4gPiAKPiA+ID4gRml4ZXM6IGI5
+ZTdjYjg5YWFjOCAoIm5ldDogcGNzOiB4cGNzOiBhZGQgUm9ja2NoaXAgUkszNTY4IHBsYXRmb3Jt
+IGdsdWUgZHJpdmVyIikKPiA+ID4gUmVwb3J0ZWQtYnk6IE1hcml1cyBEaW51IDxtYXJpdXNAcHNp
+aG9leHBlcnQucm8+Cj4gPiA+IENsb3NlczogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGludXgt
+cm9ja2NoaXAvYXlxbU9yQU9SRWJ0emdkWkBHUkFQSFJULwo+ID4gPiBTaWduZWQtb2ZmLWJ5OiBT
+aGF3biBMaW4gPHNoYXduLmxpbkByb2NrLWNoaXBzLmNvbT4KPiA+ID4gCj4gPiA+IC0tLQo+ID4g
+PiAKPiA+ID4gQ2hhbmdlcyBpbiB2MjoKPiA+ID4gLSBPbmx5IGRyb3AgdGhlIFBNX0dFTkVSSUNf
+RE9NQUlOUyBzZWxlY3QgZnJvbSBQQ1NfWFBDU19ST0NLQ0hJUCBpbnN0ZWFkIG9mCj4gPiA+ICAg
+YWRkaW5nIGEgS2NvbmZpZyBkZXBlbmRlbmN5LCBhIGNvbmRpdGlvbmFsIHNlbGVjdCBhbmQgYW4g
+eHBjc19ya19jcmVhdGUoKQo+ID4gPiAgIHN0dWIuCj4gPiA+IAo+ID4gPiAgZHJpdmVycy9uZXQv
+cGNzL0tjb25maWcgfCAxIC0KPiA+ID4gIDEgZmlsZSBjaGFuZ2VkLCAxIGRlbGV0aW9uKC0pCj4g
+PiA+IAo+ID4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvcGNzL0tjb25maWcgYi9kcml2ZXJz
+L25ldC9wY3MvS2NvbmZpZwo+ID4gPiBpbmRleCAxMDhkNDcyNTdiZWUuLjE5YWU1YWYyMzM1YSAx
+MDA2NDQKPiA+ID4gLS0tIGEvZHJpdmVycy9uZXQvcGNzL0tjb25maWcKPiA+ID4gKysrIGIvZHJp
+dmVycy9uZXQvcGNzL0tjb25maWcKPiA+ID4gQEAgLTI3LDcgKzI3LDYgQEAgY29uZmlnIFBDU19Y
+UENTX1JPQ0tDSElQCj4gPiA+ICAJdHJpc3RhdGUgIlJvY2tjaGlwIFhQQ1MgY29udHJvbGxlciBz
+dXBwb3J0Igo+ID4gPiAgCWRlcGVuZHMgb24gT0YgJiYgKEFSQ0hfUk9DS0NISVAgfHwgQ09NUElM
+RV9URVNUKQo+ID4gPiAgCXNlbGVjdCBHRU5FUklDX1BIWQo+ID4gPiAtCXNlbGVjdCBQTV9HRU5F
+UklDX0RPTUFJTlMgaWYgUE0KPiA+ID4gIAloZWxwCj4gPiA+ICAJICBTdXBwb3J0IGZvciBYUENT
+IGNvbnRyb2xsZXIgb24gUm9ja2NoaXAgUkszNTZ4IFNvQy4KPiA+IAo+ID4gaG1tLCBJJ2QgZGlz
+YWdyZWUgd2l0aCB0aGUgc29sdXRpb24gSSBndWVzcy4KPiA+IAo+ID4gUkszMjg4IGFsc28gaGFz
+IHBvd2VyLWRvbWFpbnMsIHdoaWNoIEkgZ3Vlc3MgYXJlIGN1cnJlbnRseSBicm9rZW4gZHVlCj4g
+PiB0byB0aGUgSEFWRV9BUk1fU01DQ0NfRElTQ09WRVJZIHRoaW5nIHRoZXJlPwo+ID4gKHNhbWUg
+Zm9yIHJrMzE4OCwgcmszMDY2LCBldGMpCj4gPiAKPiA+IERpc2FibGluZyBQTV9HRU5FUklDX0RP
+TUFJTlMgaXMganVzdCBoYWNraW5nIGFyb3VuZCB0aGUgYWN0dWFsIGlzc3VlCj4gPiB0aGF0IHRo
+ZSBhcm0zMiBwb3dlci1kb21haW5zIGFyZSBjdXJyZW50bHkgYnJva2VuIEkgZ3Vlc3M/Cj4gPiAK
+PiA+IAo+ID4gYXJtX3NtY2NjXzFfMV9nZXRfY29uZHVpdCgpIGhhcyBzdHVicyBmb3Igd2hlbiAK
+PiA+IENPTkZJR19IQVZFX0FSTV9TTUNDQ19ESVNDT1ZFUlkgaXMgbm90IGVuYWJsZWQuCj4gPiBT
+byBJIGd1ZXNzIHRoZSBuaWNlciBvcHRpb24gd291bGQgYmUgdG8ganVzdCBzZXQgCj4gPiBkcml2
+ZXJzL3BtZG9tYWluL3JvY2tjaGlwL0tjb25maWcgdG8KPiA+IAo+ID4gICAgIGRlcGVuZHMgb24g
+SEFWRV9BUk1fU01DQ0NfRElTQ09WRVJZIGlmIEFSTTY0Cj4gPiAKPiA+IEkgZ3Vlc3MsIGFzIHRo
+ZSBBUk0zMiBTb0NzIGRvIG5vdCBjYXJlIGFib3V0IHRoZSBTSVAgY2FsbCB0bwo+ID4gdHJ1c3Rl
+ZC1maXJtd2FyZSBhdCBhbGwuCj4gPiAKPiA+IAo+ID4gSGVpa28KPiA+IAo+IAo+IFRoZSByb2Nr
+Y2hpcCBwb3dlciBkb21haW5zIGRyaXZlciBkb2VzIHN1cHBvcnQgUkszMjg4LCBidXQgaXQncyBu
+b3QgdmlzaWJsZQo+IGluIG1lbnVjb25maWcgYmVjYXVzZSBvZiBIQVZFX0FSTV9TTUNDQ19ESVND
+T1ZFUlkgZGVwZW5kZW5jeS4gSSByZW1vdmVkIHRoYXQsCj4gYnVpbHQgdGhlIGtlcm5lbCB3aXRo
+IHRoZSBkcml2ZXIsIGFuZCBldmVyeXRoaW5nIHdvcmtzLCBuZXQgYW5kIHZpZGVvLiBObwo+IGVy
+cm9ycyBhdCBhbGwuCj4gTXkgc3lzdGVtIGRvZXNuJ3QgaGF2ZSBTTUNDQy9QU0NJL1RFRS1PUy9C
+TDMxLgo+IAo+IEhvd2V2ZXIsICJkZXBlbmRzIG9uIEhBVkVfQVJNX1NNQ0NDX0RJU0NPVkVSWSBp
+ZiBBUk02NCIgZG9lcyBub3QgbWFrZSBpdAo+IHZpc2libGUuIEkgaGFkIHRvIGNvbW1lbnQgaXQg
+b3V0IGVudGlyZWx5IHRvIHNlZSB0aGUgZHJpdmVyLgoKU28gbWFuYWdlZCB0byBmaW5kIHRpbWUg
+dG8gbG9vayBhIGJpdCBkZWVwZXI6CgpJIHRoaW5rIHdlIGNhbiBhY3R1YWxseSBnZXQgcmlkIG9m
+IHRoZSB3aG9sZSBidWlsZC1kZXBlbmRlbmN5IG5vdy4KU29tZXdoZXJlIGR1cmluZyB0aGUgbGFz
+dCA3LjQgY3ljbGUgdGhlIC0gdmVyeSB2ZXJ5IGZyZXNoIC0KY29tbWl0IDZjYzAzODE4ODE0YSAo
+ImZpcm13YXJlOiBzbWNjYzogUHJvdmlkZSBzdHVicyBmb3IgSEFWRV9BUk1fU01DQ0NfRElTQ09W
+RVJZPW4iKQp3YXMgYWRkZWQgdGhhdCBwcm92aWRlcyB0aGUgc3R1YnMgSSBtZW50aW9uZWQsIHNv
+IG5vdyBpdCBkb2VzIG5vdCBtYXR0ZXIKaWYgSEFWRV9BUk1fU01DQ0NfRElTQ09WRVJZIGlzIGVu
+YWJsZWQgb3Igbm90LCBoZW5jZSB0aGUgd2hvbGUgZGVwZW5kcwpjYW4ganVzdCBnbyBhd2F5IEkg
+dGhpbmsuCgoKSGVpa28KCgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fCkxpbnV4LXJvY2tjaGlwIG1haWxpbmcgbGlzdApMaW51eC1yb2NrY2hpcEBsaXN0
+cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
+Zm8vbGludXgtcm9ja2NoaXAK
