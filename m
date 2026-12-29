@@ -2,107 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1696606A31F
-	for <linux-rockchip@archiver.kernel.org>; Tue, 29 Dec 2026 17:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74FD606A69D
+	for <linux-rockchip@archiver.kernel.org>; Tue, 29 Dec 2026 20:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YQQlDGkD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGnFuOU+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e1Zn/9ed;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4alKhc+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5RJUL+WqmFdLz1BWt3Sx+7PaBALl10866j2mjKlFIAU=; b=YQQlDGkDa0tw1qO1IlerxNeeRL
-	DQuwukShmRgEhHeuhX3gtL4kl2AK3W6Few8XF0qnka4ixm8P/uSO2/tuPLVmaw8wphRb1s6YV1YHU
-	VVD2W3K/meo72jLLzsWCJL4q/nWTNFUt4iHh4xYEAbzdb/bLZihqZlYHQsk15trxCVsONuwW6hoNO
-	LlJl2a1i6kkhjuPUgIt8E82Ecp7m0mg3azsyVKlLWHoEt1TDdPfwWlgUykq0Q8LovK5xVmehZ9kCE
-	D0zcPV54TcUkBJcz12i3xw8LdTwWTQ0ZRPqaLngr1z7A2oQTOcntOvo1UPnzaHup2wfCW6oCrXmQa
-	2tAaUmlA==;
+	bh=rKeDB4jSj8c1AFooGHDiJgRQOIWae1nmKVpLOVbB4KM=; b=e1Zn/9edqbo5bnAG+jEY/prFn5
+	GC1MS/WVFA3J39FlQuSayvg0k+j346m4UXRQskW/jwTEctMKKUJDL/+xTDcsSTqgIDqQ25ZZ58GMi
+	upOsU/bgiJr1JqJCjW+Ua4PwSU8HLrg/rfyA7zlIUVsq2EpwiPlce9/WrmYmpgUKHlE21AGHurQh8
+	uqE2Yhho4hFB8HqaIL6D2oQ9nGz80ZbZIANCLLtpTLKWOqfz/gU4r1zduIjOKhJjHMXF2L/YTCw/8
+	mcr/bWd1JlsL+cOb3uq1yWJZB6iUE/O9iVLgWr2yT2/8hriFlge1KhJf0yQjCNUltfi/7/dktt81t
+	+D4OS00A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xibHm-00000004Nb2-3jIh;
-	Tue, 29 Dec 2026 17:46:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xida4-00000004WKN-1gyX;
+	Tue, 29 Dec 2026 20:14:00 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xibHd-00000004NSl-0LRe;
-	Tue, 29 Dec 2026 17:46:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CE260440FC;
-	Tue, 29 Dec 2026 17:46:48 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798566408;
-	b=IrTGaDd0vms1LeYzo00QE/7Lg3pA5BRold770LRhEglfeVvaxw7LzNcDHxYzrAU9772b
-	 Xcr52ODNme8TW1iDeb7hsP1YE4XcOpkPIh0M8LUyeIwhhmlSMBHMqY4LU98JNj1rEzMxK
-	 LoxO0kM6dU5R8mUeQpz1n3Z9rqzyPIwxACmHJwpTtjq5sh7nYbpRCGUDf8L/WPweIF333
-	 wwHMOFe0GbBWCMRh4xn6du7DosqZKbGA4DH4iLnK9tKcKmY7VlKvD2DPSPLwlk2cpcNhG
-	 eC+2Nc1fkiZiUZ/hMJy2h5qPc+d+1O018GDx0TzTIgNz+EG0z46lPYe0vgVG4TXOdkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798566408;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TglMg4Dwp24JwHTX7eiNZAxp3WaqUmKIQkCyg6F2Ds4=;
-	b=mkRkB66tCqIcQeNPWGO6MVtf3gghJUVc104aQjGNNhFCIhYb+TUbK81K4U7ktDrazm41
-	 29opPvSNGumBzE4Gy0kO4Q2g5ZI0MwkdER8q3o2Rp1sdb95ahzHFkIdJjOJ3BZgSddzU+
-	 VFThoFxmnq+/71TlATJU43d3zksABuuyqRcUY9HdCVFsRnUaM/HDonx7qjAAZ18bksMOL
-	 zRESAqYA3blCKpoqTFq+0MBiiU4hNdQzjWIetxtD8nNqSPd7MT9D5k3EucGsdUeWMnwNK
-	 ke2+v3cRD0TlTNosCDVbPv4znuesKluKh7ai8pOQQOC1SEZfH4e42KiefQfJfbnEu5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 22E491F000E7;
-	Tue, 29 Dec 2026 17:46:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566408;
-	bh=TglMg4Dwp24JwHTX7eiNZAxp3WaqUmKIQkCyg6F2Ds4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZGnFuOU+4vMm6yh8VwChAbko9479f63H/zrQ7RrPpBshxT0Ytf+cTSI6gNti8Je/R
-	 SfSmE2062OA1fSTN7QVZnELiakQsOq1qoj+uKQ5tOxxoej8lHnM5X0JiXArHIEA/qu
-	 OurBCu77pmUojgawypDK/LhQCPKb3pccsq0sZqTX05K4tIw8N1zAz4hFgBepZHx9Ot
-	 yvPGk+7PVixLWOpS2xwLGLv23X4y8/S2O08o8Hi298UBnLvZ2cBWUyobn9n00ERpLH
-	 TION+NbuYYDK6cj/8/yLKHetsD63so8bVoAKwfshLI+2nE9NyUrEbawpPMnnaG3Cj8
-	 ytSkWBQj2ppxg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A598A58835;
-	Tue, 29 Dec 2026 17:46:47 +0000 (UTC)
-From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
-Date: Tue, 29 Dec 2026 17:46:49 +0000
-Subject: [PATCH v4 3/3] arm64: dts: rockchip: add NanoPi R3S-LTS board
+	id 1xida1-00000004WJX-48aX
+	for linux-rockchip@lists.infradead.org;
+	Tue, 29 Dec 2026 20:13:59 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3bc1dff4e12so917672a91.0
+        for <linux-rockchip@lists.infradead.org>; Tue, 29 Dec 2026 12:13:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798575237; x=1799180037; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5IrKc3eZZvVk+K+AhBpF4B8cGhfzYs4gil8xTBow4SU=;
+        b=V4alKhc+79JoBHwmq7Ris9qE7oCGZH8HvWYOay6D0P6v7C4OpTg872kIAXGyvzKn61
+         9y+ScW4Sdxe8MjgYcbadkuHmRLxEuvyg3dAE1fyhrCWsMx7L4Hbxc2skQPFtV4l08zil
+         Rra3r2foF3XwPtwkEWSpmz6qhG2f91c5ULHnE4ZEqQzGEbihzu/TM0zDAYXsJXIZDri/
+         HjDthph1r4QOf8T7u1n/t6a5pXbpS3GQbwuRjK8BQzJ7+3apjgUvwa+RJ9TYsehZromE
+         Q7+EPZS3mmZz9uBz+6WhvuhshczeZ7n/hAceZwvG4pN5c6eplH9B2mHQdUV3M0LCbHe4
+         0i2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798575237; x=1799180037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5IrKc3eZZvVk+K+AhBpF4B8cGhfzYs4gil8xTBow4SU=;
+        b=jQf72BTzP2fygG68fGVQtCirsHloSW80NPnMnvECHy3MQN4cjdvPzQdm5S+5kn0o8p
+         XO4+lp19niBVz0pDEMWLkh8EzveycGKD4vfURHk7OALqClwyyxNX21QPRSvmPMQKl8GO
+         gtSxQPToso19YI+1qiELXElRzz5uT6xjE0nn7v0AGJTfw0LOQsQTCNyHFqd8APUXQsdw
+         1hv/rAn+KniTJVjxHqL/+cHI/ugKk6BYrK2ff24t10akSrqJgauYTBgqqDxKJhYj3QVz
+         sNR/9wsVQUUp1ydlpW8e53QZN+yvmFOfFElhZLvS/mK/bxDgGl1TuA6sH9+LSzkBIOHg
+         OaLA==
+X-Forwarded-Encrypted: i=1; AL+hErEPhfn8+LD26dq7As80IJE98UkicbQyilsrTuxrKf1uKJ7/n23MidgeiXQbRc7s38P4tUE/x8d3+M21flkjoQ==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGGIDTI315avphCFlTO1h98kzJxQBmmbVTDksBcUf+UTFq8cGEz
+	N9Di3p6RmKHTUq3B0iMfL1ctotlF/nvfQZ1H7Ut+3+ulOt+zO0eJjRQ9
+X-Gm-Gg: AZFdTZdtDcHi5vWUQxx1II0ZTrsbSRbDceGljtp8jYZ6ymMpbclUwXGyrhWctlYpK/T
+	KGmfJbtateseCt45chegcv9X8ph5nfOYcViGEgWg160ygWiTxKDSHYXMPLr7Sc9RJf3CPq3VV2o
+	C0+9aiq9FjC5j4z+WqmM4w746uqnrP+GiPsSuZDy3ztfNOMg8ud4LOYoFMLp92wJxfdzJhbwJYz
+	Bu89AP4TxYbAUHzHl4eBEVl+8VPR9g8paE+71QPCRcN+cTf9O9C+x5tn6Q0jUt96fw4I2FCKU0t
+	zlXWlo5niSqDOo7RwwaxDQE4FUsw18BqTfk8PZQD8UVH2ZgnwiMMHOJp+/QILuyrG2NB59oC6FM
+	5iMBCHxSKvbRKaG2l3Kb5HSiWX74A/oI/UiPJl8FD/jUd5MWLoKz1adMAk/fij0tlLmAJKLE24p
+	aEMVVc74gZJ3kcO3xcryCv++YhwaZiTpYAmAWQjpiPl1WHnSEGxIdnLvy5Tjz5NKL4Xsn4zvuzH
+	FCQ1cTHaWabJqNTNHf8D8tc6CK3AU6ZljWrm+dpTVSADPRKAObSRROBRqtZZgxJ6Z1jeGIrHSja
+	oV43bqbyOZQov9uUCM4bBrd5L5kIANfAvj3ZPn87szqNZb/I/kx+IisgT/rVDdsolO3e32fJB6f
+	oZmkcqWc=
+X-Received: by 2002:a17:90b:1c86:b0:3bb:98ef:916c with SMTP id 98e67ed59e1d1-3bbbae4f6a8mr31821211a91.0.1798575236607;
+        Tue, 29 Dec 2026 12:13:56 -0800 (PST)
+Received: from FAIZEL-KB.. ([2001:569:52f5:4b00:be8f:1611:d40d:b485])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm48067088a91.5.2026.12.29.12.13.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:13:56 -0800 (PST)
+From: Faizel K B <faizel.kb@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	=?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>,
+	Jacob Chen <jacob-chen@iotwrt.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Robert Mader <robert.mader@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	libcamera-devel@lists.libcamera.org,
+	linux-kernel@vger.kernel.org,
+	Faizel K B <faizel.kb@gmail.com>
+Subject: [PATCH v3 0/2] media: rockchip: rkcif: Honour the requested bytesperline
+Date: Tue, 29 Dec 2026 13:13:33 -0700
+Message-ID: <20261229201335.583822-1-faizel.kb@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261229-bradfitz-vop2-endpoint-interface-id-v4-3-6810e8ddb453@danga.com>
-References: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
-In-Reply-To: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
-To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Brad Fitzpatrick <brad@danga.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798566406; l=2941;
- i=brad@danga.com; s=20261011; h=from:subject:message-id;
- bh=O34nBoiM8vRsVRP8UJEHDNEnX8L2hQumdSXV+Dtf4Ag=;
- b=LdA/rUTwXHhSjDIu1qKTHytJ2sSeiQKNTkuQk4Sk4S8kKwRS5YJpOKyCWsjHcrUppe1f6uisX
- ZkQKGDeksvRBWfRUUXo+/a9uQwmmmDbw7/G9E4F+v/BB+/FWu+e3QVP
-X-Developer-Key: i=brad@danga.com; a=ed25519;
- pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
-X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
- auth_id=2018
-X-Original-From: Brad Fitzpatrick <brad@danga.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_121358_018361_1A28BCDE 
+X-CRM114-Status: GOOD (  13.98  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,121 +110,67 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Reply-To: brad@danga.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Brad Fitzpatrick <brad@danga.com>
+Hi all,
 
-The original NanoPi R3S has no HDMI port; FriendlyELEC added one on the
-LTS revision, which shares this SoC and most other hardware. Add a
-board dts for the LTS carrying the HDMI output, its connector node, and
-the i2s0_8ch DAI that the SoC dtsi wires to hdmi-sound. The shared
-rk3566-nanopi-r3s dts stays untouched, safe for the original board.
+The rkcif driver replaces any bytesperline requested by userspace with
+the minimum, and doesn't align it to the 8 bytes required by the DMA.
+DMA-BUF importers that need a larger stride alignment, such as the
+Panfrost GPU used by the libcamera GPU ISP, then can't import the
+buffers directly.
 
-Verified on hardware: 4K video and HDMI audio from this wiring.
+- Patch 1 adds a 'max_bytesperline' argument to the v4l2 helper
+  v4l2_fill_pixfmt_mp_aligned(). If it is not 0, a larger requested
+  bytesperline is aligned and kept, up to that limit. Existing callers
+  are updated to pass 0 and are unchanged.
 
-Signed-off-by: Brad Fitzpatrick <brad@danga.com>
----
- arch/arm64/boot/dts/rockchip/Makefile              |  1 +
- .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
- 2 files changed, 67 insertions(+)
+- Patch 2 uses it in rkcif, with the limit of the line width register.
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 442d322a20cf7..716a95592ed32 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -137,6 +137,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-soquartz-model-a.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-box-demo.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-lckfb-tspi.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-lubancat-1.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-nanopi-r3s-lts.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-nanopi-r3s.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-bigtreetech-cb2-manta.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-bigtreetech-pi2.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts
-new file mode 100644
-index 0000000000000..0942c2ef82604
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-+/*
-+ * FriendlyELEC NanoPi R3S-LTS
-+ *
-+ * The LTS revision carries an HDMI output that the original
-+ * NanoPi R3S lacks, plus a speaker interface and a third
-+ * button; only the HDMI is wired here, the rest waits on
-+ * vendor confirmation of the exact pins.
-+ *
-+ * Copyright (c) 2026 Brad Fitzpatrick <brad@danga.com>
-+ */
-+
-+/dts-v1/;
-+#include "rk3566-nanopi-r3s.dts"
-+
-+/ {
-+	model = "FriendlyELEC NanoPi R3S-LTS";
-+	compatible = "friendlyarm,nanopi-r3s-lts", "rockchip,rk3566";
-+
-+	hdmi-con {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+};
-+
-+&hdmi {
-+	avdd-0v9-supply = <&vdda0v9_image>;
-+	avdd-1v8-supply = <&vcca1v8_image>;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+
-+&i2s0_8ch {
-+	status = "okay";
-+};
-+
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi_in_vp0>;
-+	};
-+};
+Tested on a Radxa ROCK 5B+ (RK3588) with an IMX415 sensor. With
+SGBRG10 at 3864x2192, a requested bytesperline of 7936 is kept
+instead of the minimum 7728. With libcamera, the GPU then imports
+the buffers directly. That test also needed local changes that are
+not part of this series.
 
+Changes in v3:
+- Patch 1/2 of v2 was merged as commit aeb54d6577bd
+  ("media: rockchip: rkcif: Filter enumerated formats by media bus code")
+  and is dropped.
+- New patch 1/2: Extended the v4l2 helper to add new max_bytesperline
+  parameter to v4l2_fill_pixfmt_mp_aligned(), as suggested by Michael.
+- Patch 2/2: Use the modified helper and drop the logic from the driver.
+  Only the plane 0 request is used now, the strides of the other planes
+  are derived from it.
+- Link to v2: https://lore.kernel.org/r/20261118203134.315591-1-faizel.kb@gmail.com
+
+Faizel K B (2):
+  media: v4l2-common: Add max_bytesperline to
+    v4l2_fill_pixfmt_mp_aligned()
+  media: rockchip: rkcif: Honour the requested bytesperline
+
+ drivers/media/platform/rockchip/rga/rga.c     |   6 +-
+ .../rockchip/rkcif/rkcif-capture-dvp.c        |   4 +
+ .../rockchip/rkcif/rkcif-capture-mipi.c       |   3 +
+ .../platform/rockchip/rkcif/rkcif-common.h    |   1 +
+ .../platform/rockchip/rkcif/rkcif-stream.c    |   5 +-
+ drivers/media/v4l2-core/v4l2-common.c         | 113 ++++++++++++++----
+ include/media/v4l2-common.h                   |  14 ++-
+ 7 files changed, 120 insertions(+), 26 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.43.0
-
 
 
 _______________________________________________
