@@ -2,68 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61061606A68A
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 08:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199B1606A695
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 09:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c6QwU5NX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnQxd7PG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UmcG6SBs;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZyiFzwK3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2stKEJ3gqpYsrmxCyCS9z4KXcDPCz7b5F+5dOE0cV0M=; b=c6QwU5NX4aMKQVWbQiI83X/zDG
-	7UDNjNK21EftX9GNiRp/oJ1kdGNHojndSEjLZ0JRvOV3sS238DLSZEV0lLmnSsjMwpbJnH0zRtaSa
-	WvdrX97V66d/IHl9FyAj3xCQ5ODI4RPCjpk9BRix+NCrYibizEDC9JaFRNa+gpO1pyxwNDEDwlgp+
-	kuH8PytZZi0MT/oOlwAmQkSA7KZNddQO58PYqfNIJcT0Q7RiFiyrjJ/Q44jzZKePxiO9L7D39b2HZ
-	SdOxMdRKl6wjKT4u2IhrIGCas1z2esEoGVPRbrOnoiSr0La3LE9WBkyxvLMk20N3AReq0/ZjMODO2
-	mmxFiW9g==;
+	bh=9DiK/sflPcz+ZrtwpQ9AU4PXYxDMwPKIIwG0dlaeyHg=; b=UmcG6SBs1f5hT/5ZL/BiAAYks1
+	Xi4Sl9cY0OCe+wWW9iX2NLc9OsAgQPzyylZeyVqhTLzSb/YAHCGwZMTwwdZMWlrWKdnXoxtoC+HMS
+	VO8PL8Z+oM/moR9oWyXR7R4NCTGDn9ts2/4RIzd+KGguCHUMnq8GFLt0fwTACudoMp07SYFW4MzC4
+	h8PIYBUuyzSHSA5NmFqIScWbUvYQg2hBrhvYL+cVQjLME7OWO1xH8PE359esvDHolT1CHbCR5SBcC
+	XEaNsGXzL/pZK59UAuX9HpEbCNHEhv2f6RN/C2kam7Z4oLdLJuDYNIZ8pm4tayYVEZuLjfAZlUwFU
+	qL8M6bkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xip84-00000005DjK-2SiB;
-	Wed, 30 Dec 2026 08:33:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xipYM-00000005I4L-2Zm8;
+	Wed, 30 Dec 2026 09:01:02 +0000
+Received: from mail-m128187.netease.com ([103.209.128.187])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xip83-00000005Dj3-0omY;
-	Wed, 30 Dec 2026 08:33:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4AE8C618BC;
-	Wed, 30 Dec 2026 08:33:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E7F1F000D9;
-	Wed, 30 Dec 2026 08:33:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619630;
-	bh=kJw3u1wXu+Akiee4AhvdcJkvyVeymG2HiS+wgrOXc5k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MnQxd7PGXqdHr9decYAaG+ybAJbAKfHax6VogU1X/+lL7lsBINDfcWszC6xY9Cr1m
-	 rA08DMRi2sbSNBpkq0dKwEPoJNGu2UQ6apUtt1Z8Zqp71R4rhSSaYxjW1CpuDRMMgO
-	 5TmnFqirdWQL/30MGe6O9UEo7PGY7b9xSBMBZarYgTiC1DbIgKZ/4s8l5xnG43+Bxy
-	 gF+MoEe04lwpoZ2PdilkmYV6KamOnk/1GbTm5aUFNO3blRsjm6hkdHFOTRfQc/7nhs
-	 /wAktzq7hp/swX6xr7JYI5nms4ESX2wCAuhBcmX3h57D8e+wiUeShxubyofCXUCast
-	 ErMf/TRWRnNew==
-Date: Wed, 30 Dec 2026 09:33:46 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Brad Fitzpatrick <brad@danga.com>
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-Message-ID: <20261230-new-sympathetic-frog-b5ddc3@quoll>
-References: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
- <20261229-bradfitz-vop2-endpoint-interface-id-v4-1-6810e8ddb453@danga.com>
+	id 1xipYI-00000005I2L-3MK2;
+	Wed, 30 Dec 2026 09:01:00 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72b9ff516;
+	Wed, 30 Dec 2026 17:00:54 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Zhang Yubing <yubing.zhang@rock-chips.com>,
+	Frank Wang <frank.wang@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v1 1/2] dt-bindings: phy: rockchip: usbdp: Add rockchip,dp-lane-polarity-inverse
+Date: Wed, 30 Dec 2026 17:00:11 +0800
+Message-Id: <20261230090012.347079-2-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230090012.347079-1-damon.ding@rock-chips.com>
+References: <20261230090012.347079-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261229-bradfitz-vop2-endpoint-interface-id-v4-1-6810e8ddb453@danga.com>
+X-HM-Tid: 0aa2c62e525403a8kunmc015dac67e778
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkpDSFYaGElCGktLTx
+	lDT0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=ZyiFzwK3iPgGjcELXjMaC96GwBvS+i8WihS84O6wx7Z2jOC1/PtGiZKeh6G6JJ1pNlOGxvuV4uBRk2IIta906cspgfG7NVFZajYJNXBndxC2AOiANv+DQv3X6wMljkURTZVIe0mejvNGcWAEx9Oj8VyQiBBc579fuSHaJAgvDzw=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=/Sts4bBh0XRQC7BNUT96Wuv3Cgwhlwv9jAaDU3qL2/0=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_010059_450153_04955AF5 
+X-CRM114-Status: UNSURE (   6.69  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,60 +85,40 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 05:46:47PM +0000, Brad Fitzpatrick wrote:
-> The reg of an endpoint under a VOP2 video port is the output interface
-> id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> parses it to decide which interface mux to program, and id 0 is not a
-> valid interface.
-> 
-> The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> reg = <0> instead of the interface id. It had passed dtbs_check, but at
-> runtime the interface mux was never programmed and instead I was left
-> debugging a mysterious port mux done timeouts and flip_done warnings
-> that look like a VOP2 timing bug.
-> 
-> I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> a vop2.
+Document the rockchip,dp-lane-polarity-inverse property, which tells the
+USBDP PHY to invert the polarity of the DisplayPort TX lanes on boards
+with inverted DP lane routing.
 
-This does not belong to commit msg. It's obvious that you need to test
-the binding, no need to write it.
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+---
+ .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml          | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> 
-> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> ---
->  .../devicetree/bindings/display/rockchip/rockchip-vop2.yaml | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> index 93da1fb9adc47..21a2b1248232a 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> @@ -112,6 +112,19 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
->  
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              Connection to one of the VOP2 output interfaces. The reg
-> +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> +              defines from dt-bindings/soc/rockchip,vop2.h.
-
-Unfortunately this feels wrong. The endpoing address rather defines
-hardware port on this device side, not the remote.
-
-Best regards,
-Krzysztof
+diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+index 89efaf005a7b..25123b9ecb16 100644
+--- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+@@ -67,6 +67,11 @@ properties:
+       phy lane1, DP lane2 on Type-C phy lane2, DP lane3 on Type-C phy lane3. If
+       DP lanes are mapped by DisplayPort Alt mode, this property is not needed.
+ 
++  rockchip,dp-lane-polarity-inverse:
++    type: boolean
++    description:
++      Invert the polarity of the DisplayPort TX lanes.
++
+   rockchip,u2phy-grf:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description:
+-- 
+2.34.1
 
 
 _______________________________________________
