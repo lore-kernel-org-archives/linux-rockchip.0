@@ -2,78 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC418606A335
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 11:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED464606A31F
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 11:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MODuTfCi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4HM/SMg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Npn7TqsW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBZlGPg1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3NH+RNRNHXkzGxs/DCs5FTA2jrw0AJTkQjmyOdb+SBU=; b=MODuTfCi0gLc/HRzZdx49jNiMD
-	JzbuGFVFMBu9b0UGRRfYwtEycKYS3fu2rpdO6aXxa9atDqln/OF4BUBlY6BuFu7iQkFI2rBh7Flsf
-	KaqpGqP5r0D9rl5wA+STNmWZes4W6jxYu9Eoei8ghWjg75Btw8mM3BJ781rz+NEQRvNOP44ysZgoF
-	FxRbLCDEUPMvjgyXc10TOCpwg+hhqjEJSsNbJXTNZG/6TD4c8sJ2blr0WCKFI6pDN42+f8UKdjEoa
-	0NfCmPZ71VBDaO6SZXXwnjWSTIehwon8Vsb5SAsXIj4cMD/D1Mew3EJviNA+0rjNqNsDgC1znuI4B
-	zXs+Wmcg==;
+	bh=Ui5oiP+RW5ZMpk+85Opg/7dljiqun8Mn2gCZE3jwvDg=; b=Npn7TqsWAb0Z6/U5HTivDqV/lH
+	A6sNrmLKNA4z12rQ2q19e75TlbbR+mzvXLFh8+Iv5aFshwaXFdT1Kuu1iVNzOWEIwvnvNRLuvAV/L
+	FFVGYSVGAJ0p0rVFT9er5SNQE9+3TWn6/ixY0c+cCDEXJWqqsblGwrd7jBE4khyVr46MEFVEBrKdJ
+	v8Fx/T7UPEGS9L9+pqtbpqJjTMNSASGupcUHwnwE5GDqdNqxDUswFuB91TT+o1Pm/g27PkE6uyrSn
+	su3Afw0PYqGKrPpdNxpOI1F689QEXNyn9AfMzwdN++JSnbgj2iND7viGzghSGaB+Hnd3fnuoVE1uY
+	e9G2+Z8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xis01-00000005WQr-3jD9;
-	Wed, 30 Dec 2026 11:37:45 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xis0D-00000005Wa6-2ASZ;
+	Wed, 30 Dec 2026 11:37:57 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirzV-00000005W0U-3Cb3
+	id 1xirzZ-00000005W7p-1JA8
 	for linux-rockchip@lists.infradead.org;
-	Wed, 30 Dec 2026 11:37:15 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso21074105e9.3
-        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 03:37:13 -0800 (PST)
+	Wed, 30 Dec 2026 11:37:20 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso46921235e9.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 03:37:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630632; x=1799235432; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PZKQVCV7yjhEwE3l+F+hGjVlGFiaJbUNkJxvVyqsLvY=;
-        b=j4HM/SMgq1q9BSzu1WZ5+T6KcFB0OS0yKn3D8EXiZrQoYK6u40viB6LMVYJWE8tPKE
-         fMc0zzQnJYsd0vynPiTuxDUaIoagBWtCvbI7VukRt9lzBV8orp7xmg3uUTl0Kpj0h6s5
-         zDn3RPLUBD2a2VLHqMsJRAf8kNRJj39F6JQU9OhbgOXr9z1Eiqyg8QdQw5p/G2NkQx8/
-         cgFdoGXu6jOgY0WJey48hE6aK2j4bjUv0rZCw1nUHHz/4ZrW3xLnXxB0w74i22mIdd3j
-         mLxbXKE+BwIrWJb2wv5CqbqWAM+RYrP1JFiiOOvoZ7P0DdSrFil7lRgpnVjbqmXMSZPt
-         mJpg==
+        d=gmail.com; s=20260707; t=1798630636; x=1799235436; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eXnwQvUt6gFBkPaMLIZTcmWg9Xfazv6hcXoZ8x9xtCw=;
+        b=gBZlGPg1KOrFi+ZfSd4WSMCOGWt06oFUP73Lq59WBqj8jGza4k3cFB1HdyooHFqeMK
+         nZ+2E1ch9u7eQfkvZB/4zndc8ZpYEbTp5tJNo66HmMTW2D+H4xeWnIDuCtIerNNY1quB
+         yWG8M+tQBZawqe661OdCnYPR+Tu5TaHoXT5sH/quln2QJo93vjwE2m6KbeaTQGSZIf5v
+         nQsNm5sP5LsYn3nKOjezNLUBxqK2d9IR69mvrfSv8Y3f16KOhaPfDcpMPdDdX4ZRfqtk
+         3a9TjlutyA3xyeSXtu6dVpcPY6+li5XsDFE84aj8/p6CAcVx/wEM7UMPK4qynoe5zQab
+         57+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630632; x=1799235432;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PZKQVCV7yjhEwE3l+F+hGjVlGFiaJbUNkJxvVyqsLvY=;
-        b=1Hv0ICPzTXN6FSme/uOrc3fV9N0EKwVW753uteaeJ328BRMr+/AcUW+09uBaJ/OUlL
-         gdIqHPchBUj0ISFafflZuZlSlNUH1fzHUtJgPqwbK29pmzQqW5KP5n1ZZ3nyI9lNK9Cn
-         XVQX8RNVtIuRPZtXqFIqAUaGw1a+iCLDedZZK+mWxlnkJGlnr51XICh64cwGkQqmwpIk
-         nPKD7HiRHgaTYzpOfl88nHPi66P2277KpEQG1nMW4FcrsEQHOi+11OQgWntMhkzZTakC
-         laIJv1c6WOLUOec6yQQySjTqjEX3Dg6n3Bzax1+AHqTTvJhILSKr3xIfqluAGxS5+zXv
-         1FgQ==
-X-Forwarded-Encrypted: i=1; AL+hErEn9SWtaMHKOc6tlUNbVQaAlJkDKWTYI+3usmnQP+wL0hnXHJVfZFsaTeYkGqrvacg9dEzahb1nUPf61WUXOw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhvTtrvKW4sJ8uFMEJ9DczIuA8ivdHvm5Mzg9YG/TsVlhOJTID
-	XeoGkYJlYWt4h5AhF6Rxn81O49TYsJpgX6Kembr5Ct6JQw1HmW3FVFAP
-X-Gm-Gg: AZFdTZcVRkGTTOZlgnZMxQuErTozuBA+kHY/ca+jAT/PswgcgbRi8cRSKI0FT+ma4Mu
-	MY3cRGHIGzmo0gDO+kT87xeuVpXttQC0VjqKAKRQHxHKYTmlT/H+Boy5202o0+nsXgHYbvov6cq
-	8TrBscnkKJFdgYxDKEIFjrxxCd8zqqcIZVHUgz9vcIg+MRjUcqtRZfP1nzzKHjzwZ1t91KIwvIj
-	HQDMevnUbUzjJHyM8P8LZaS3kIw49ciHXE0WCgJjY57n5AJgKIvwnGfGVyvw8U7SYCMHKEp2xEO
-	/GgFfyu2L+wayxz8gCA+wN+xNmBeEzWrVtXLzu6JqV7H6S+y0WyRCJcPimuas9MP3C5MMJitKbY
-	kFez0hxZcRJAcHwjTu5fYW2dwLklf7zzp6d1DnWdGmXtwsHrRzJdS1c/zisyfI3B+uN9r8fCY3K
-	OUmy4vkc/VfNKEdFRczKLJFJbakRb870x/zNliTew/9blEj0B/5NEr97nFbhV+SwfyXrru3kY7P
-	/iJggaJgj5V6wcncwHZmuzDvsMt4chyp/Yr5W3AHWWsgVAmgtzsRdmXUQlBYg2xejfTgcHwordK
-	Gtn2b5ZjLNvkB97wPjJMRvbe5QY8S5qrCB/3csmcl7u7KwbX6q3nmSay9ToPNXVcwTGJ+m053q9
-	M/KSp62Dag0GML8ZLRQ9rBgBqqSqaHxNqSQ6tHoIWYFnQDpBPEfk=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:b730:83ab with SMTP id 5b1f17b1804b1-4bdcf8916bfmr408590795e9.5.1798630631950;
-        Wed, 30 Dec 2026 03:37:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798630636; x=1799235436;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eXnwQvUt6gFBkPaMLIZTcmWg9Xfazv6hcXoZ8x9xtCw=;
+        b=NwrWsLksb5WCPWh9bzM9Sk5Dlc3bCLfgzv9H1SzrLeA6tR3V9QtihbLbDdgw0Pvn6h
+         MV9ZOCZyv3MbVL2KnL178vecJvsLnsoD179SzNlza9FXtTWkO3wtKiI9QjX53sE0VbaM
+         YJ2qve0vEvvMDikXN6b/cqHyeCdm6P1Ta7k5V7ISnEWMsVYTxdSe87K8U9GBnEIPjROH
+         8RRNw7DsdOc0pucnx3aE0TCqZNowJBlywjZP//2mojVwMKCioK4qK8DxNKEg6kRk9CGH
+         wVHmUFN/xjoyI+69jgPrqPcfTMJBKNpbQrShE/0EqNZXpRDoU7EhBHCc8zKMF75xp6fV
+         2Dpg==
+X-Forwarded-Encrypted: i=1; AL+hErFnlCxLFRCYrCFTOxXAXrhGMZOdVURohDHvLpduBbqFP0CPAhhWcuBpqbk2UQ4sKEQbjpgBBTtHLfl+m4OFlA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGufwB8X8uZ7w8XrQp5+eLeOiezAMKQ15pQNvf0MJCBUnd5WzGw
+	+YV8wKnGF+JOlLYPp0KClWOoXl8t74Q7iEzMjLKpLva7zdJ7IUK/xYGz
+X-Gm-Gg: AZFdTZdDZbJ3dPwogkdFN+T5d9cEFIbDh6bBWN3yRNtnkL77/YOw/LxuLbueqnGm1oy
+	LlI1cv9rhRTv76aFBVzj5QSLI3UhbrHVv/sQDwPoTKpkcMiVh1vU4ggpikWWvEIaW2kAdUek5t7
+	6S3oAU+0m8iR0PWyDCgcgoQ7T5T+tbb91F3Ubq9N1gTUFjqJ4+yU/vS1Iao9owYiUVlFoQwtWlr
+	q6BMYOXPLLIMtNDv79+bZ9tkPsBnh0iZuHwB6p8fLkWMxYb1EvWdMsa0oZAhR+XbHMVG73BGqPz
+	0fJldm+lfymeY4ptSHNTBjduxIl1r2brFS3YSlkbAsfUgR9nwAwI8rdbbBsROYRnnpP+vGYGBiR
+	SUnJOPIzaW41BzhQ7Fq6ttM8b7VKHLpectdKjg2Wt149Cbs2Ppl2/ll5k6QUowcfrjcJJq+vvhx
+	7wcJ9kwyuPS7aHdTn4vFeXHOTq1UL5Bpr6++QNw5GHGfmlE2YVFarpqSkwpH2ahLMdtOVZfxZNi
+	SfsbdeJicJ1Wgd7TdoHejLtfRa+5ks21YxFM1Qp22/UJCRDIMoHlL7bJK/dUkumGKqjDjkc+oEp
+	VQ2WTA5HHTiMx2RjTuA20lZNnGKRyokamBZC788x8lMkWYGvoZz6aYxi0Pfsrl+sAZzCpVuVMDP
+	vA05h2A3yJ9CdJvn32WdKxgfNrS2MWYiCyhTUiBomh/YXm/vbws+oBw8nypfMXTK2hCtpEDXq
+X-Received: by 2002:a05:600c:a47:b0:4bd:c30a:8d4b with SMTP id 5b1f17b1804b1-4bdcf8e4c44mr424302575e9.33.1798630635485;
+        Wed, 30 Dec 2026 03:37:15 -0800 (PST)
 Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm863584605e9.5.2026.12.30.03.37.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm36901675e9.13.2026.12.30.03.37.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:11 -0800 (PST)
+        Wed, 30 Dec 2026 03:37:15 -0800 (PST)
 From: Benoit DE RANCOURT <b2rancourt@gmail.com>
 To: Michael Riesch <michael.riesch@collabora.com>,
 	Mehdi Djait <mehdi.djait@linux.intel.com>,
@@ -83,17 +82,15 @@ Cc: linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] media: rockchip: rkcif: Fix RGB888 capture width and crop on RK3568
-Date: Wed, 30 Dec 2026 12:37:08 +0100
-Message-ID: <20261230113709.1817123-2-b2rancourt@gmail.com>
+Subject: [PATCH] media: rockchip: rkcif: Guard the shared IRQ handler with runtime PM
+Date: Wed, 30 Dec 2026 12:37:14 +0100
+Message-ID: <20261230113714.1817191-1-b2rancourt@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230113709.1817123-1-b2rancourt@gmail.com>
-References: <20261230113709.1817123-1-b2rancourt@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_033713_867683_C9457496 
-X-CRM114-Status: GOOD (  19.71  )
+X-CRM114-CacheID: sfid-20261230_033717_507145_83925D19 
+X-CRM114-Status: GOOD (  14.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,131 +112,68 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3568 VICAP expects the RGB888 capture width and horizontal
-crop origin in bytes. At 1280x720, programming the width in pixels
-leaves the right part of each line unwritten. Programming the
-horizontal origin in pixels can start the output inside a pixel.
+On RK3566 the CIF shares its interrupt line with the VICAP IOMMU.
+The handler can race with runtime suspend and access the CIF registers
+without holding a runtime PM reference. Accessing an unclocked CIF
+can hang the bus.
 
-Convert both horizontal values to bytes and check that they fit the
-14-bit fields. At stream start, validate the RGB888 geometry and
-program the crop origin under the same state lock. Packed YUV422
-uses a different path: it is written in RAW8 mode, with two bytes
-per pixel. RGB888 keeps its native write mode and needs separate
-checks for the crop origin and the line width.
+Take a runtime PM reference only if the device is already active.
+This keeps the clocks on across both the DVP and MIPI handlers without
+waking the CIF for another device's interrupt. Return IRQ_NONE if the
+reference cannot be acquired.
 
-On an RK3566 with a TC358743 bridge at 1280x720p60, this restores the
-full width and positions a 640x720 crop at (160,0).
-
-With the software alignment checks temporarily disabled, a 640x720
-crop at x=164 started at the requested pixel. x=165 gave the same
-crop as x=164, and x=166 and x=167 started inside a pixel. This is
-consistent with the hardware discarding the low two bits of the
-byte offset. Require a four-pixel crop origin so that it is both
-word-aligned and on a pixel boundary.
-
-At x=160, widths 640 and 648 gave correctly aligned rows. Each
-width from 641 through 647 corrupted the line layout with the
-packed three-byte stride. Require an eight-pixel width, giving a
-stride in multiples of 24 bytes.
-
-Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
 Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
 ---
- .../rockchip/rkcif/rkcif-capture-mipi.c       | 43 ++++++++++++++++++-
- 1 file changed, 41 insertions(+), 2 deletions(-)
+Tested on a BigTreeTech CB2 (RK3566) with a TC358743 bridge at
+1280x720p60 using the media-next rkcif driver built against Linux 7.4
+with local HDMI receiver and RGB888 capture changes.
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 4e17236..d3e396a 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -29,6 +29,9 @@
- #define RK3568_MIPI_CTRL0_COMPACT_EN  BIT(6)
- #define RK3568_MIPI_CTRL0_CROP_EN     BIT(5)
- #define RK3568_MIPI_CTRL0_WRDDR(type) ((type) << 1)
-+/* RGB888 uses 14-bit byte coordinates and 24-byte line alignment. */
-+#define RK3568_MIPI_COORD_MAX          GENMASK(13, 0)
-+#define RK3568_MIPI_RGB888_WIDTH_ALIGN     8
+With temporary counters at IRQ entry, one of 3343 calls observed
+RPM_SUSPENDING and failed to acquire a reference. The other 3342
+acquired a reference. The run included 30 start/stop cycles of eight
+frames each. No call was observed in RPM_SUSPENDED.
+
+I also repeated the test with the shared reset removed from runtime
+suspend as proposed in [1]. All 3341 calls acquired a reference in
+that run. Both runs completed. The counters establish an overlap with
+suspend, but do not identify the cause of the earlier system hang.
+
+[1] https://lore.kernel.org/linux-media/20261112183208.2688580-1-mehdi.djait@linux.intel.com/
+
+This work was done with AI coding assistants: Claude Opus 5.6 and
+GPT-6.3-Astra.
+
+ drivers/media/platform/rockchip/rkcif/rkcif-dev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
+index 2a57587..f98260c 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
+@@ -171,14 +171,21 @@ static const struct v4l2_async_notifier_operations rkcif_notifier_ops = {
  
- #define RK3576_MIPI_CTRL0_HIGH_ALIGN  BIT(11)
- #define RK3576_MIPI_CTRL0_WRDDR(type) ((type) << 8)
-@@ -897,6 +900,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	const struct rkcif_mipi_match_data *match_data;
- 	struct v4l2_subdev_state *state;
- 	u32 ctrl0 = 0, ctrl1 = 0, int_temp = 0, int_mask = 0, vlw = 0;
-+	u32 crop_start = 0;
- 	u16 height, width;
- 	int ret = -EINVAL;
+ static irqreturn_t rkcif_isr(int irq, void *ctx)
+ {
++	struct device *dev = ctx;
+ 	irqreturn_t ret = IRQ_NONE;
  
-@@ -912,6 +916,24 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	vlw = stream->pix.plane_fmt[0].bytesperline;
- 
- 	match_data = stream->rkcif->match_data->mipi;
-+	if (match_data == &rkcif_rk3568_vicap_mipi_match_data &&
-+	    active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RGB888) {
-+		const struct v4l2_rect *crop;
++	/* The VICAP IOMMU can raise the shared IRQ while CIF is off. */
++	if (pm_runtime_get_if_active(dev) <= 0)
++		return IRQ_NONE;
 +
-+		crop = v4l2_subdev_state_get_crop(state, RKCIF_IF_PAD_SRC,
-+						  stream->id);
-+		if (!crop || crop->left < 0 || crop->top < 0 ||
-+		    crop->left > RK3568_MIPI_COORD_MAX / 3 ||
-+		    crop->top > RK3568_MIPI_COORD_MAX ||
-+		    width > RK3568_MIPI_COORD_MAX / 3 ||
-+		    !IS_ALIGNED(crop->left, 4) ||
-+		    !IS_ALIGNED(width, RK3568_MIPI_RGB888_WIDTH_ALIGN))
-+			goto out;
-+
-+		width *= 3;
-+		crop_start = RKCIF_XY_COORD(crop->left * 3, crop->top);
-+	}
-+
- 	if (match_data->mipi_ctrl0)
- 		ctrl0 = match_data->mipi_ctrl0(stream, active_out_fmt);
+ 	if (rkcif_dvp_isr(irq, ctx) == IRQ_HANDLED)
+ 		ret = IRQ_HANDLED;
  
-@@ -935,7 +957,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME1_VLW_Y, vlw);
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME0_VLW_UV, vlw);
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_FRAME1_VLW_UV, vlw);
--	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, 0x0);
-+	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, crop_start);
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_SET_SIZE,
- 				RKCIF_XY_COORD(width, height));
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CTRL1, ctrl1);
-@@ -989,6 +1011,20 @@ static void rkcif_mipi_set_crop(struct rkcif_stream *stream, u16 left, u16 top)
- 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, val);
+ 	if (rkcif_mipi_isr(irq, ctx) == IRQ_HANDLED)
+ 		ret = IRQ_HANDLED;
+ 
++	pm_runtime_put(dev);
++
+ 	return ret;
  }
  
-+static void rkcif_rk3568_mipi_set_crop(struct rkcif_stream *stream,
-+				       u16 left, u16 top)
-+{
-+	const struct rkcif_output_fmt *active_out_fmt;
-+
-+	active_out_fmt = rkcif_stream_find_output_fmt(stream, false,
-+						      stream->pix.pixelformat);
-+	/* RGB888 crop coordinates are set when this stream starts. */
-+	if (active_out_fmt && active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RGB888)
-+		return;
-+
-+	rkcif_mipi_set_crop(stream, left, top);
-+}
-+
- irqreturn_t rkcif_mipi_isr(int irq, void *ctx)
- {
- 	struct device *dev = ctx;
-@@ -1039,7 +1075,10 @@ int rkcif_mipi_register(struct rkcif_device *rkcif)
- 		interface->type = RKCIF_IF_MIPI;
- 		interface->in_fmts = mipi_in_fmts;
- 		interface->in_fmts_num = ARRAY_SIZE(mipi_in_fmts);
--		interface->set_crop = rkcif_mipi_set_crop;
-+		if (rkcif->match_data->mipi == &rkcif_rk3568_vicap_mipi_match_data)
-+			interface->set_crop = rkcif_rk3568_mipi_set_crop;
-+		else
-+			interface->set_crop = rkcif_mipi_set_crop;
- 		interface->streams_num = 0;
- 		ret = rkcif_interface_register(rkcif, interface);
- 		if (ret)
--- 
-2.56.1
 
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 
 _______________________________________________
 Linux-rockchip mailing list
