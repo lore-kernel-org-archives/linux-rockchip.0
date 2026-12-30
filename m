@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3983606A69B
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 23:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190F9606A69E
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 23:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VzFO7+dn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=SNqJhdDT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BKswXp5S;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=DsEPnAkq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Cd1WRBoxwBXuHJwTn+qWmXJWDIgEtE6HIJyGvmHqX+I=; b=VzFO7+dn3tf2Nw/pOiBC1OH78A
-	/2uloyzsJUv8QUYtvFdNeJF5V2k5VqU0Qjqu6YdRns9AJE3vjXShwK1Wat8lL01/yiYLpfctst7mN
-	tyA7zggaGtRFCbRug/oZCkeWRCpK7QYNF9VyhBewWWn/AlUdysWDtdOT7CATAC5dQ2OFUvnezkvzH
-	icCHrs3GkY2UW9UGFMd2A3cgBPIq/jg4usouMaPEzgeXO00ZULk1bmcDXhUGZyUJt42Ykxyj2MQ7a
-	CgFvGX3TDshaqfScu8NfdSygJNz9EOjiH3AoPxTKztr9Gkughxb0ra7dLtkfDY9uirifra9rsYxf0
-	5fPHjawQ==;
+	bh=IoJv1hHet/ZCNJOgDLOM0ymLCDt7NYxOrChOC9JrAb4=; b=BKswXp5S64+7CsV7EPMdJwqbDA
+	V8J88OVuYiBS2yFbFoI7C4atz3x0TKj9BoMZ+8MLOEo472+yRn+aOYBlbo9X2ki6hgzUQzgxqlZRg
+	ScPr7rJ94FfRymu9EqwJEZy8Vu74phBwDqTAemJzHejq60YX/IpIVP8RBajv45JR0IzmSAlnwj/si
+	vRatBZ7VLgaXnklVmOnZxBBthH/bYyPywpRMbGumG5XzjaR8XBPZQ1/dKzMHOXvoLTI4+/E4z2IxD
+	38X+qP8cvXv0jeCSu1W3RVEx9rqM1AQjObrY5i0pZvmKOlk0gj2HK/llPELrh/KZm4yzZSVDeStm0
+	bWRJrtKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj38I-00000006dXb-39RI;
+	id 1xj38I-00000006dXR-2ppx;
 	Wed, 30 Dec 2026 23:31:02 +0000
 Received: from smtpcmd01-g.aruba.it ([62.149.158.217])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj38D-00000006dUd-1Sbz
+	id 1xj38D-00000006dUg-1SnR
 	for linux-rockchip@lists.infradead.org;
 	Wed, 30 Dec 2026 23:31:01 +0000
 Received: from localhost.localdomain ([87.2.175.133])
 	by Aruba SMTP with ESMTPSA
-	id j389xsGhfLOpzj38AxLoTi; Thu, 31 Dec 2026 00:30:54 +0100
+	id j389xsGhfLOpzj38AxLoU1; Thu, 31 Dec 2026 00:30:54 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798673454; bh=YtGBRzYvu9eScBn2+m08mtoMOBHmPu69nd8AWx6Na1M=;
+	t=1798673454; bh=ctFKOzGvsf/xGV0x+y/uS4RkksYSlH02wKLkwFHwKgQ=;
 	h=From:To:Subject:Date:MIME-Version;
-	b=SNqJhdDTO7FqjtyLLXt0eaFJD2q29Od+t0bYNJ3H/ROVZZuvaASN5QNQIIJL+cj8S
-	 k92ylGj4ODbSIOgDNX32tFXyWtY+jaM0aq80LfE4WD9/yMWx6iry+nKp1tDGNlgpxb
-	 iyp1MCgoKx1TrPTN+pt3a/EjEGTL/YOasbo1CdeYmi2TSXui7DuRMb92KUqp6X/XZF
-	 7RiBPuSuWVq99MbRy/+khOYjYPuEcsgC2fqMcSCWIP/YqLa4Rf4co7qZYchrBdUZTW
-	 fbYBjYizROpLIabP0ITn+Ce2V65Yc/+CYIghCgeo575PMth522zdeZPvxlnymNRifI
-	 HSks/Bi1aSx1w==
+	b=DsEPnAkqKBTlz4LhHqTM+yBuxlWzkBbwc0z5E2O7kaMB8aUGYtUvPlQC68OdOrcFW
+	 ZMmybU9TBn+EprZecKdmaRdIjCUuWHST1F8M7KTSOObQ5UcTt62tscNetEZgxkGl6Z
+	 j/7RjWBoCkWK2j41CSfutmOhMTHy7F1eA2/jrl5aziAVH6O/LH5pnnVyCpNuVV+AaA
+	 HLcmQZS/VUmXuzS4evw14b7xFJA4AJFUag379ZFrNrmw6puS7TiV9TBAK2KQ8kIt9s
+	 y+u8+fCld7YBo0XId1gfuU/sZFWvuUXaIaOclPagIJ1CXS9LjREQi+Iq36EMQ9p3DF
+	 UCNZ04QiwrF6w==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: Heiko Stuebner <heiko@sntech.de>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -54,9 +54,9 @@ Cc: Elaine Zhang <zhangqing@rock-chips.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH 1/2] clk: rockchip: allow to limit the input rate of fractional dividers
-Date: Thu, 31 Dec 2026 00:30:51 +0100
-Message-ID: <20261230233053.3819208-2-giulio.benetti@benettiengineering.com>
+Subject: [PATCH 2/2] clk: rockchip: px30: limit the input rate of the fractional dividers
+Date: Thu, 31 Dec 2026 00:30:52 +0100
+Message-ID: <20261230233053.3819208-3-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
 References: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
@@ -69,8 +69,9 @@ X-CMAE-Envelope: MS4xfJgDBb0lD+xnBXnGoLmUNMTBxcQ6b6OpsH+kElnbHdSL+wJHMpFSOElwRaz
  7PsFQHSGhT5t4cqKT4DBtcBG9jQ2AZXy4MCev1/ois+ABE4EniwFyma8NP+InZDI59Bv/LzKLY+xJAMRXVzFUHmTrspkvouMX5+mN+oLsD7gDY6icteqb/AG
  DcDrYvVm5iipvIWvvq6pFL646mmQtzyxechQ01iepBwkp99tcZBpPMImaYmy05UsLJLlXu1PRMEuWfcc6F86lDrn
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_153057_895838_6278B476 
-X-CRM114-Status: GOOD (  15.35  )
+X-CRM114-CacheID: sfid-20261230_153057_908848_A37290EF 
+X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,150 +92,179 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Finley Xiao <finley.xiao@rock-chips.com>
+On a PX30 Mini EVB the Bluetooth controller on uart1 does not answer at
+1.5 Mbaud. The 24 MHz uart clock is made by the fractional divider as
+1200 MHz / 50. The same 24 MHz made as 48 MHz / 2 works, so the divider
+does not work with 1200 MHz at its input.
 
-The fractional dividers of some Rockchip SoCs only work up to a maximum
-input rate, lower than the rate of the PLLs that feed them. The driver does
-not know about it and always asks for the full PLL rate when it needs more
-precision.
+Limit the input of the PDM, I2S and UART fractional dividers to 600 MHz,
+the value Rockchip used for this SoC. Leave out the display ones, as
+Rockchip did, and the RTC one, which is fed by the 24 MHz crystal.
 
-Add COMPOSITE_FRACMUX_LIMIT(), which takes that maximum rate. When the PLL
-is faster, let the integer divider in front of the fractional one bring the
-rate below the limit. Nothing changes for the clocks without a limit.
+With this, Bluetooth works at all the tested speeds from 115200 to 3000000
+baud, and I2S1 playback runs at 44.1 and 48 kHz.
 
 Link: https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
-Link: https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
-Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
-Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
-Signed-off-by: Jagan Teki <jagan@amarulasolutions.com>
-[Giulio: rebase, keep the limit inside the Rockchip driver, don't refuse
- rates above 1/20 of the input rate, reword the commit log]
+Fixes: 243229b11121 ("clk: rockchip: add clock controller for px30")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- drivers/clk/rockchip/clk.c | 25 +++++++++++++++++++++----
- drivers/clk/rockchip/clk.h | 21 +++++++++++++++++++++
- 2 files changed, 42 insertions(+), 4 deletions(-)
+ drivers/clk/rockchip/clk-px30.c | 45 +++++++++++++++++----------------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/clk/rockchip/clk.c b/drivers/clk/rockchip/clk.c
-index 8160e07ed102..c51c9f62c9e2 100644
---- a/drivers/clk/rockchip/clk.c
-+++ b/drivers/clk/rockchip/clk.c
-@@ -134,11 +134,16 @@ struct rockchip_clk_frac {
+diff --git a/drivers/clk/rockchip/clk-px30.c b/drivers/clk/rockchip/clk-px30.c
+index 1ce76bc149f8..fedfd2c16344 100644
+--- a/drivers/clk/rockchip/clk-px30.c
++++ b/drivers/clk/rockchip/clk-px30.c
+@@ -13,6 +13,7 @@
+ #include "clk.h"
  
- 	bool					rate_change_remuxed;
- 	int					rate_change_idx;
-+
-+	unsigned long				max_prate;
- };
+ #define PX30_GRF_SOC_STATUS0		0x480
++#define PX30_FRAC_MAX_PRATE		600000000
  
- #define to_rockchip_clk_frac_nb(nb) \
- 			container_of(nb, struct rockchip_clk_frac, clk_nb)
+ enum px30_plls {
+ 	apll, dpll, cpll, npll, apll_b_h, apll_b_l,
+@@ -589,20 +590,20 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE(0, "clk_pdm_src", mux_gpll_xin24m_npll_p, 0,
+ 			PX30_CLKSEL_CON(26), 8, 2, MFLAGS, 0, 7, DFLAGS,
+ 			PX30_CLKGATE_CON(9), 9, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_pdm_frac", "clk_pdm_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_pdm_frac", "clk_pdm_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(27), 0,
+ 			PX30_CLKGATE_CON(9), 10, GFLAGS,
+-			&px30_pdm_fracmux),
++			&px30_pdm_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_PDM, "clk_pdm", "clk_pdm_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(9), 11, GFLAGS),
  
-+#define to_rockchip_clk_frac_div(_div) \
-+			container_of(_div, struct rockchip_clk_frac, div)
-+
- static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
- 					 unsigned long event, void *data)
- {
-@@ -177,20 +182,31 @@ static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
- /*
-  * fractional divider must set that denominator is 20 times larger than
-  * numerator to generate precise clock frequency.
-+ *
-+ * Some fractional dividers do not work above a maximum input rate. In that
-+ * case let the integer divider in front of them bring the rate below it.
-  */
- static void rockchip_fractional_approximation(struct clk_hw *hw,
- 		unsigned long rate, unsigned long *parent_rate,
- 		unsigned long *m, unsigned long *n)
- {
- 	struct clk_fractional_divider *fd = to_clk_fd(hw);
--	unsigned long p_rate, p_parent_rate;
-+	struct rockchip_clk_frac *frac = to_rockchip_clk_frac_div(fd);
-+	unsigned long max_prate = frac->max_prate;
-+	unsigned long p_rate, p_parent_rate, div;
- 	struct clk_hw *p_parent;
+ 	COMPOSITE(0, "clk_i2s0_tx_src", mux_gpll_npll_p, 0,
+ 			PX30_CLKSEL_CON(28), 8, 1, MFLAGS, 0, 7, DFLAGS,
+ 			PX30_CLKGATE_CON(9), 12, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_i2s0_tx_frac", "clk_i2s0_tx_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s0_tx_frac", "clk_i2s0_tx_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(29), 0,
+ 			PX30_CLKGATE_CON(9), 13, GFLAGS,
+-			&px30_i2s0_tx_fracmux),
++			&px30_i2s0_tx_fracmux, PX30_FRAC_MAX_PRATE),
+ 	COMPOSITE_NODIV(SCLK_I2S0_TX, "clk_i2s0_tx", mux_i2s0_tx_rx_p, CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(28), 12, 1, MFLAGS,
+ 			PX30_CLKGATE_CON(9), 14, GFLAGS),
+@@ -615,10 +616,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE(0, "clk_i2s0_rx_src", mux_gpll_npll_p, 0,
+ 			PX30_CLKSEL_CON(58), 8, 1, MFLAGS, 0, 7, DFLAGS,
+ 			PX30_CLKGATE_CON(17), 0, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_i2s0_rx_frac", "clk_i2s0_rx_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s0_rx_frac", "clk_i2s0_rx_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(59), 0,
+ 			PX30_CLKGATE_CON(17), 1, GFLAGS,
+-			&px30_i2s0_rx_fracmux),
++			&px30_i2s0_rx_fracmux, PX30_FRAC_MAX_PRATE),
+ 	COMPOSITE_NODIV(SCLK_I2S0_RX, "clk_i2s0_rx", mux_i2s0_rx_tx_p, CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(58), 12, 1, MFLAGS,
+ 			PX30_CLKGATE_CON(17), 2, GFLAGS),
+@@ -631,10 +632,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE(0, "clk_i2s1_src", mux_gpll_npll_p, 0,
+ 			PX30_CLKSEL_CON(30), 8, 1, MFLAGS, 0, 7, DFLAGS,
+ 			PX30_CLKGATE_CON(10), 0, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_i2s1_frac", "clk_i2s1_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s1_frac", "clk_i2s1_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(31), 0,
+ 			PX30_CLKGATE_CON(10), 1, GFLAGS,
+-			&px30_i2s1_fracmux),
++			&px30_i2s1_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_I2S1, "clk_i2s1", "clk_i2s1_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(10), 2, GFLAGS),
+ 	COMPOSITE_NODIV(0, "clk_i2s1_out_pre", mux_i2s1_out_p, 0,
+@@ -646,10 +647,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE(0, "clk_i2s2_src", mux_gpll_npll_p, 0,
+ 			PX30_CLKSEL_CON(32), 8, 1, MFLAGS, 0, 7, DFLAGS,
+ 			PX30_CLKGATE_CON(10), 4, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_i2s2_frac", "clk_i2s2_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_i2s2_frac", "clk_i2s2_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(33), 0,
+ 			PX30_CLKGATE_CON(10), 5, GFLAGS,
+-			&px30_i2s2_fracmux),
++			&px30_i2s2_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_I2S2, "clk_i2s2", "clk_i2s2_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(10), 6, GFLAGS),
+ 	COMPOSITE_NODIV(0, "clk_i2s2_out_pre", mux_i2s2_out_p, 0,
+@@ -664,10 +665,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart1_np5", "clk_uart1_src", 0,
+ 			PX30_CLKSEL_CON(35), 0, 5, DFLAGS,
+ 			PX30_CLKGATE_CON(10), 13, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart1_frac", "clk_uart1_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart1_frac", "clk_uart1_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(36), 0,
+ 			PX30_CLKGATE_CON(10), 14, GFLAGS,
+-			&px30_uart1_fracmux),
++			&px30_uart1_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART1, "clk_uart1", "clk_uart1_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(10), 15, GFLAGS),
  
- 	p_rate = clk_hw_get_rate(clk_hw_get_parent(hw));
--	if ((rate * 20 > p_rate) && (p_rate % rate != 0)) {
-+	if (((rate * 20 > p_rate) && (p_rate % rate != 0)) ||
-+	    (max_prate && p_rate > max_prate)) {
- 		p_parent = clk_hw_get_parent(clk_hw_get_parent(hw));
- 		p_parent_rate = clk_hw_get_rate(p_parent);
- 		*parent_rate = p_parent_rate;
-+
-+		if (max_prate && p_parent_rate > max_prate) {
-+			div = DIV_ROUND_UP(p_parent_rate, max_prate);
-+			*parent_rate = DIV_ROUND_UP(p_parent_rate, div);
-+		}
- 	}
+@@ -677,10 +678,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart2_np5", "clk_uart2_src", 0,
+ 			PX30_CLKSEL_CON(38), 0, 5, DFLAGS,
+ 			PX30_CLKGATE_CON(11), 1, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart2_frac", "clk_uart2_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart2_frac", "clk_uart2_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(39), 0,
+ 			PX30_CLKGATE_CON(11), 2, GFLAGS,
+-			&px30_uart2_fracmux),
++			&px30_uart2_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART2, "clk_uart2", "clk_uart2_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(11), 3, GFLAGS),
  
- 	fd->flags |= CLK_FRAC_DIVIDER_POWER_OF_TWO_PS;
-@@ -204,7 +220,7 @@ static struct clk *rockchip_clk_register_frac_branch(
- 		void __iomem *base, int muxdiv_offset, u8 div_flags,
- 		int gate_offset, u8 gate_shift, u8 gate_flags,
- 		unsigned long flags, struct rockchip_clk_branch *child,
--		spinlock_t *lock)
-+		unsigned long max_prate, spinlock_t *lock)
- {
- 	struct clk_hw *hw;
- 	struct rockchip_clk_frac *frac;
-@@ -243,6 +259,7 @@ static struct clk *rockchip_clk_register_frac_branch(
- 	div->nwidth = 16;
- 	div->lock = lock;
- 	div->approximation = rockchip_fractional_approximation;
-+	frac->max_prate = max_prate;
- 	div_ops = &clk_fractional_divider_ops;
+@@ -690,10 +691,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart3_np5", "clk_uart3_src", 0,
+ 			PX30_CLKSEL_CON(41), 0, 5, DFLAGS,
+ 			PX30_CLKGATE_CON(11), 5, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart3_frac", "clk_uart3_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart3_frac", "clk_uart3_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(42), 0,
+ 			PX30_CLKGATE_CON(11), 6, GFLAGS,
+-			&px30_uart3_fracmux),
++			&px30_uart3_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART3, "clk_uart3", "clk_uart3_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(11), 7, GFLAGS),
  
- 	hw = clk_hw_register_composite(NULL, name, parent_names, num_parents,
-@@ -587,7 +604,7 @@ void rockchip_clk_register_branches(struct rockchip_clk_provider *ctx,
- 				list->div_flags,
- 				list->gate_offset, list->gate_shift,
- 				list->gate_flags, flags, list->child,
--				&ctx->lock);
-+				list->max_prate, &ctx->lock);
- 			break;
- 		case branch_fraction_divider_v2:
- 			clk = rockchip_clk_register_frac_v2(NULL, list->name,
-diff --git a/drivers/clk/rockchip/clk.h b/drivers/clk/rockchip/clk.h
-index f086065f3fea..5d3e89b2282e 100644
---- a/drivers/clk/rockchip/clk.h
-+++ b/drivers/clk/rockchip/clk.h
-@@ -883,6 +883,7 @@ struct rockchip_clk_branch {
- 	unsigned int			linked_clk_id;
- 	enum rockchip_grf_type		grf_type;
- 	struct rockchip_clk_branch	*child;
-+	unsigned long			max_prate;
- };
+@@ -703,10 +704,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart4_np5", "clk_uart4_src", 0,
+ 			PX30_CLKSEL_CON(44), 0, 5, DFLAGS,
+ 			PX30_CLKGATE_CON(11), 9, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart4_frac", "clk_uart4_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart4_frac", "clk_uart4_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(45), 0,
+ 			PX30_CLKGATE_CON(11), 10, GFLAGS,
+-			&px30_uart4_fracmux),
++			&px30_uart4_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART4, "clk_uart4", "clk_uart4_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(11), 11, GFLAGS),
  
- #define COMPOSITE(_id, cname, pnames, f, mo, ms, mw, mf, ds, dw,\
-@@ -1079,6 +1080,26 @@ struct rockchip_clk_branch {
- 		.child		= ch,				\
- 	}
+@@ -716,10 +717,10 @@ static struct rockchip_clk_branch px30_clk_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart5_np5", "clk_uart5_src", 0,
+ 			PX30_CLKSEL_CON(47), 0, 5, DFLAGS,
+ 			PX30_CLKGATE_CON(11), 13, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart5_frac", "clk_uart5_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart5_frac", "clk_uart5_src", CLK_SET_RATE_PARENT,
+ 			PX30_CLKSEL_CON(48), 0,
+ 			PX30_CLKGATE_CON(11), 14, GFLAGS,
+-			&px30_uart5_fracmux),
++			&px30_uart5_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART5, "clk_uart5", "clk_uart5_mux", CLK_SET_RATE_PARENT,
+ 			PX30_CLKGATE_CON(11), 15, GFLAGS),
  
-+#define COMPOSITE_FRACMUX_LIMIT(_id, cname, pname, f, mo, df, go, gs,	\
-+				gf, ch, prate)			\
-+	{							\
-+		.id		= _id,				\
-+		.branch_type	= branch_fraction_divider,	\
-+		.name		= cname,			\
-+		.parent_names	= (const char *[]){ pname },	\
-+		.num_parents	= 1,				\
-+		.flags		= f,				\
-+		.muxdiv_offset	= mo,				\
-+		.div_shift	= 16,				\
-+		.div_width	= 16,				\
-+		.div_flags	= df,				\
-+		.gate_offset	= go,				\
-+		.gate_shift	= gs,				\
-+		.gate_flags	= gf,				\
-+		.child		= ch,				\
-+		.max_prate	= prate,			\
-+	}
-+
- #define COMPOSITE_FRAC_V2(_id, cname, pname, f, mo, ms, mw, do, ds, dw, df) \
- 	{							\
- 		.id		= _id,				\
+@@ -938,10 +939,10 @@ static struct rockchip_clk_branch px30_clk_pmu_branches[] __initdata = {
+ 	COMPOSITE_NOMUX_HALFDIV(0, "clk_uart0_np5", "clk_uart0_pmu_src", 0,
+ 			PX30_PMU_CLKSEL_CON(4), 0, 5, DFLAGS,
+ 			PX30_PMU_CLKGATE_CON(1), 1, GFLAGS),
+-	COMPOSITE_FRACMUX(0, "clk_uart0_frac", "clk_uart0_pmu_src", CLK_SET_RATE_PARENT,
++	COMPOSITE_FRACMUX_LIMIT(0, "clk_uart0_frac", "clk_uart0_pmu_src", CLK_SET_RATE_PARENT,
+ 			PX30_PMU_CLKSEL_CON(5), 0,
+ 			PX30_PMU_CLKGATE_CON(1), 2, GFLAGS,
+-			&px30_uart0_pmu_fracmux),
++			&px30_uart0_pmu_fracmux, PX30_FRAC_MAX_PRATE),
+ 	GATE(SCLK_UART0_PMU, "clk_uart0_pmu", "clk_uart0_pmu_mux", CLK_SET_RATE_PARENT,
+ 			PX30_PMU_CLKGATE_CON(1), 3, GFLAGS),
+ 
 -- 
 2.47.3
 
