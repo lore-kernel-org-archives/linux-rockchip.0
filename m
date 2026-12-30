@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A94606A683
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 22:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DD7606A683
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 22:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1eDPUbyD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Uveztzxb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W8xeDl5G;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nhYpiCNk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,74 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5GQ9PUShtr3kIgVukF+LW8RTDHUM9pk04p2MLW9Updo=; b=1eDPUbyDKlUb0QmL17s2Xs3UF8
-	TuvJTV+crH5LbleKXXHgQEAte8MR2SiCohUyJxL9/FqKu8AvbMB5iV+VKQcTaoM+u2lV26BATrnQZ
-	W4WtrDKHFIzPrQKdBR5FpyvmH2Q3aFPV6XiSO9vQMU4YHmOxpxZ10ooN2PNwXMsdNDt/TN50+Pbzf
-	EVsAlildQ6VAb6s50cSqIyBVPze5GNlCcDlTq1WrQcE5xX+TT3B1pErbJ9cUd5teolhVtBAvop5FU
-	gR87MaFkF/7l2PpkVlJx44MzmusSCUarJ+vA1qs2r7GRF5z9vcROWtYS0XJ42Eb3qxihREw7UlQQM
-	JHSo5pbg==;
+	bh=XLsmh3sDndChgfw2zwn1Nsa1Aor8Pjl2uDkPyOs9KEg=; b=W8xeDl5GyHJSyf5WpjmkrXcMTk
+	yUE2BFVgDnO1qamc/2s5AsqQXOnl5nnX3gzkQI7L5djd7fwib5YLbNPrz6VtmqU+f0XGXU2x3hFka
+	jsSKIi/QjMP4NncyAmdUf3RoBHt9O851KaIWXXzkZG0YoDf1CpLykOlTsc5XIYeqjKribYsbUBFN1
+	bY8NuGBn4wrIBHdNgxDr9iWHtWEnMDIlzMTuyM/1/MGR4bbOv2wOeiOOlKB56Mu/DGp+MCDBHbZ67
+	ygOilRCr0voYcoYturuWdji5otDGNDkV/155sLckNk3Cpvj1GMkK2kDh9U00EeL+fy31xUk4zz51q
+	Ngvk7R3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2DD-00000006W3p-46w3;
-	Wed, 30 Dec 2026 22:32:03 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xj2DR-00000006WPH-2LUJ;
+	Wed, 30 Dec 2026 22:32:17 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2CI-00000006Uyj-48vN
+	id 1xj2CK-00000006V03-3XmC
 	for linux-rockchip@lists.infradead.org;
-	Wed, 30 Dec 2026 22:31:08 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2477937f8f.0
-        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 14:31:06 -0800 (PST)
+	Wed, 30 Dec 2026 22:31:11 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso583865e9.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 14:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669865; x=1799274665; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1798669867; x=1799274667; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=l7dmZHBskGynfz8QYmzspfzM1gTq6iU8JXhML5WLb24=;
-        b=UveztzxbYPg7VLLg0AFdyUdP7z/HWIWJeACrGIvVkv68cIch6xfbkCgnb7mR7ouB38
-         G3V/uUDKvPfhtko6L9kEKrZknuicuJhH1a/tptI/tbemCh9gElkrfchwbFskwW3MB6Xp
-         DaL/RuWncDTl/qmC31pVHSp1CL8u9r6wdbDl1Anedi4N6+lp71JgMu3jYd0KQg/QfaWi
-         fg/LQNGWIjSdOJz9DY6+528Id9Ct3FGFudsrmt80rk3kXGttU6I33h5lvF/CIGWbhyoH
-         YtjpEpg5ZYRaCzziLolCWAXBddhX5+ijylV8vkNHzWSjVGUjP6x0ihnvCIVSxA9XoQaZ
-         slqA==
+        bh=Ib6/dh/iPq52dFV4QxqlEY+6Yc08eQQ8eU6kq4P9FPA=;
+        b=nhYpiCNkQMrAnLHd5Fj2i4l+bUJhMjxhCni2yVdGAersW+iLM98W5263yIlrCZubYj
+         IKlTBQs11oZTmgo+lC4xmxhhAr1wXCOuFezx2YNGZK9oT0Nzoipfe2pTACRBVnZ/bYHy
+         zISACBnSaGbctY7Om//orTnYP00iJfcKuEomZEuhi6V2E6HCp4UklCSBYzHdYAEE+aEs
+         UQz30RrGUeCU5O7EAH0M0z2kXbSOZv9tLx858pbDw+90+fTnP6wvJuVRp2HrDstni/YS
+         /D3MbpDrBf73bno8FNpJTTBqe6OJYxQvlkCpOXShJgL8+lmz/HJAZisr3AtBwabZSyMX
+         eArA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669865; x=1799274665;
+        d=1e100.net; s=20260707; t=1798669867; x=1799274667;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=l7dmZHBskGynfz8QYmzspfzM1gTq6iU8JXhML5WLb24=;
-        b=Nqycb8HOER0j6kXY20Pl4rQm8XwHhKr32zl7voyAWjcvZzfqABQh9dieSI49sqbFTr
-         UA+ETxFnNmBxc0Ii64uOc/GWho3aNXD60dbrgf6qreucNIFSqK6AoFS0O2JPkYW8T0xA
-         VfrHaUv9CqLVH1NEFAsfJfmR4FJ+PTyD2J5DGtYT3fDyAjbXjghzU5ehyfAIG+Cb7jOA
-         KmguAZBmNjY/UAMSitO6PSOryvLzTlkhNwkXVeVrEnivkEhs78RBnHHqragbylT7rYQf
-         nctGXj2YY3vBTz4rcSomIL0dcWpVAhIOMixT2lWXRZeMy6hJpdkw8XulTyv7GNXahH6t
-         nXtw==
-X-Forwarded-Encrypted: i=1; AL+hErEOl0s2wGduAPROPuK30K+Di/VhBoGmDogKzJCgWB+zXUgi0669GXokEIkc43vqUYF7L+nPlwW9d6SWXc9XQA==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFTT3Oc1CZkS2CPT7rj1HWeGzpZaujJhNyg4Nbs+rrKDAZ9rDJK
-	NB+6RwdqE3Zj1Br74lhPopAthtLITz1zdWsli5W4zpfOqxTSQ5fBijzqk2ZiS6O5AUU=
-X-Gm-Gg: AZFdTZfXRoLekn/GHJtavtXdV4Jyf02jnkglgzKEhmEb7iRFarXAK7dZGAuCoDZOyqd
-	nAsU7iZQnnhSbqCNW3Ea7PNgsfr5fnkI2Sa//L0vPO2BgV2ASguMsWU1MUV821sWWixENj19Hwq
-	g551zDLVp54k9je5nQZ/aI+51RBamO7NHyzyOfQpX4jeIRsjFAdlf60iLtl0FYwlvd7pTO2JAA2
-	9ZKOgRNb3EzaoNDXUCxRpJqlYwfg+MKSx4TutT/VT8lfuI4wvkPvOvYe747mZB5MBPCsVGoKSzS
-	tn5ac+pARgYYm+OEdH+UMEqZ+gNcRgFTAgPmCsvbV6ksTArS2JJNzbxHnXwWTdDYUoThhoS7PJ9
-	U71PfwZUzg/elSQZk/cz8zk6w97UM4b437oy9SnLBODFianAX9//eZVyjIYx5Kc12OR+humVs4U
-	iu5ojemv1qQjm3ZGFNfAKbhZzORCtN+n31ZqlJpUcKWzV5J1t6foJP4xli/riKaQcS/SgHbq2ru
-	vYMlQOYxmju12Z/x5fvFklQ7WE9oIzxpSz1pkOB8BQT5mb/JYZxKRvleQOM6kDeU+OWO4e2sgWR
-	u8Wy++AdizX3e+4/BAL3jwkqyvUt9ySh4Eulv7n7o9kNk1/KuF90bF3nCTt0b30BL7I41RMKaBX
-	Up4w41hKnlibQNCe3
-X-Received: by 2002:a05:6000:2301:b0:4f1:502c:cf73 with SMTP id ffacd0b85a97d-4f1502cd1a1mr29658584f8f.0.1798669865143;
-        Wed, 30 Dec 2026 14:31:05 -0800 (PST)
+        bh=Ib6/dh/iPq52dFV4QxqlEY+6Yc08eQQ8eU6kq4P9FPA=;
+        b=XcD+35NcrX1wLdjm8syhwD2MvG3t9psZ5sJurhyRnkCubATQjRW8yUZ0WVGIz0XL6q
+         uPXfcddfVZ0UPFCRb/r1geBi4BWk1ofErZpSrHsKBQ50PbLUKm0OvHCaffG4JuWU5S4i
+         uFKxyxgrKiG1R/KFItAHWtHXoo9qDLVTmyNMjc56aVwZ9qztgZwC3+IaXpIe8IL78xlU
+         1u68vEEYs62dvsrMto4pylbS84oI0zajMQvkIvOWLaLA2v3SurAy+kpMTWA22kcgDpe+
+         moi9U1iAPv80XvwCp4hKaaEu+BGDWQhJU1Y/JCzLTsFq/VOicgs1MVBu9J9Dif4BDS9n
+         26bw==
+X-Forwarded-Encrypted: i=1; AL+hErFO8oCOPsqJSSw+9mxmPHjFaKNf5JMXsSXBlTQ0XsbdAYapYhmrY73Qdlx1GyVXDGmAxt5bXmj6Kq+im5x0gA==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEuGgvKKwxAqfJX+PNlE2EsezFaZuk666e+ihA2PmdKGF3CvXa/
+	HRyA15al9kgk/RfJV3yoNGIuLdw6QaihQyEhzCktU5FePlEcPH380QT3hJxuVO/yBlk=
+X-Gm-Gg: AZFdTZcVPZqwt1fpob0yRc2pZk+SEMIr+v4LpumAhTF01nbIn7F3QdUc6mkrHiIXTVt
+	ejbG82hlusC5tH9jjf5BMFnRfSWdf09GT0curk1NkQKTSEg+v3O0CDOUKVYzw76Zc2Pnlk27dXc
+	+glwXC3EacCG6X7LXWRot/RfxWW04l2U0Bs6gl2f/v68t+7YXqEOLfWFzNosD2yQcHPOaVqIsk+
+	BUXRLAlCWyLXpv08Ltu0yvvuE+ULEwvlyTWgBXze6zqp17env+Opte5zfDX9M/DzsQtqt7Tq/Wq
+	Bolb2SKJC4xPXPGcDo9MpS8HH6CQBQgjrUdd22bjYVNbjeHEp6C+MqxwOlo/K7RWZFutVvtRB7S
+	hX30oTY397aoBOgAEmhQGO1Ltcb208ed7MSr/GIc+Z7Z5kICb6k4jOxOj9wydVg4FJqmooopiOd
+	RYwbiT022cIWk43YCrn3s6ihK/yFODfxWjddTf9pskE6kCqpuOGYi4xVIdrd0+lZtGMm/sXSAyP
+	HPQPEyZNeXYNcZbzOfccbmfutsE70Z2kfdhHInajQMp/cVH30hH7mN4foL0vfoPImSg3dTI+aV0
+	//w4fNldnseL9YkH2RtnzSG1d5b4+CCL1auQQSzgGgtkbE8vc9NCEX/zj8qKmmFJQcVqZw==
+X-Received: by 2002:a05:6000:4283:b0:4ef:dfb5:d641 with SMTP id ffacd0b85a97d-4effb79715emr41995439f8f.4.1798669867143;
+        Wed, 30 Dec 2026 14:31:07 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm7711293f8f.57.2026.12.30.14.31.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm20249956f8f.22.2026.12.30.14.31.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:31:04 -0800 (PST)
+        Wed, 30 Dec 2026 14:31:06 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:42 +0100
-Subject: [PATCH v2 07/15] clk: do not follow a reparented clock in
+Date: Wed, 30 Dec 2026 23:30:43 +0100
+Subject: [PATCH v2 08/15] clk: use __clk_set_parent() to switch parents in
  clk_change_rate()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261230-clk-ccf-range-fixups-v2-7-bfa55375deb0@baylibre.com>
+Message-Id: <20261230-clk-ccf-range-fixups-v2-8-bfa55375deb0@baylibre.com>
 References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -106,19 +105,19 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable+noautosel@kernel.org
+ stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2235; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=JgZG3MPIzyje/8O7AN3Nl6OAwIv8FibaowT2WTLG9F8=;
- b=kA0DAAoWrRk/eyua5RcByyZiAGs1hhmiSPBeNvTPry/qzXOnl+fIEBCHpCCOw2TqDYGXaJKnp
- oh1BAAWCgAdFiEEfAt7F+4ZKvSalyzbrRk/eyua5RcFAms1hhkACgkQrRk/eyua5RcyEAD/UB7U
- DbsAMvad8s8eLeauSd7z/vQxcRnRf7GId8OP3aEA/1HCx+/aLNDlBytwc40pF2GxLXvK/Ev21sh
- 3D9n4juoO
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3650; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=V9IUkH7bJBReHThLFG8aWrzrzlh4mQ32kpY4ZzDErBE=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZIxh++ETjy568gMG8lT716kecjkbdpYpSNp/lcre
+ 2WxfXZIRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACayeAXD/7BLh3/f4Zddd4BJ
+ eP733DpBBn05bYMk7xd9N6YFvijYkszI8NC/YF7QwlBz0ZRpE+pi3y7W7ngUnLOtUesbvxBDp2I
+ DMwA=
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_143107_183201_97825925 
-X-CRM114-Status: GOOD (  17.63  )
+X-CRM114-CacheID: sfid-20261230_143109_941935_8E274899 
+X-CRM114-Status: GOOD (  17.35  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,58 +138,102 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some providers change the topology or use the consumer API in .set_rate().
-This is wrong, because the framework is walking the tree at that time.
-clk_change_rate() uses a safe list walk to cope with them, as the clock it
-handles may move.
+clk_change_rate() has its own copy of the parent switch sequence of
+__clk_set_parent(). This copy has no error handling. If the hardware
+refuses the switch, the framework continues as if the clock has the new
+parent.
 
-The safe walk picks the next child before it handles the current one. This
-breaks valid rate changes: if the next child is a mux that moves to its new
-parent in the meantime, the walk follows it there and skips the remaining
-children, which keep a stale rate. Pick the next child again after the
-current one is handled.
+Use __clk_set_parent() in clk_change_rate(). When the clock has
+set_rate_and_parent(), __clk_set_parent() can now program the rate
+together with the parent.
 
-This still fails if a provider makes both the current and the next child
-move. The offending drivers need to be fixed. A plain list walk is enough
-after that.
+If the hardware refuses the switch, the clock tree now keeps the old
+parent, as the hardware does. clk_change_rate() still does not report
+the error.
 
-Fixes: 067bb1741c27 ("clk: prevent erronous parsing of children during rate change")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-278502@kernel.org
-Cc: <stable+noautosel@kernel.org> # not seen in real life
+Fixes: 3fa2252b7a78 ("clk: Add set_rate_and_parent() op")
+Cc: <stable+noautosel@kernel.org> # incomplete without the error report that follows
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
- drivers/clk/clk.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/clk/clk.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index dd86e078c12e..5f1c2a8ca3dd 100644
+index 5f1c2a8ca3dd..4a854d00e8c4 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -2549,14 +2549,21 @@ static void clk_change_rate(struct clk_core *core)
- 		(void)clk_calc_new_rates(core, core->new_rate);
+@@ -2235,8 +2235,16 @@ static void __clk_set_parent_after(struct clk_core *core,
+ 	}
+ }
  
- 	/*
--	 * Use safe iteration, as change_rate can actually swap parents
--	 * for certain clock types.
-+	 * Use safe iteration, as some providers change the topology or use the
-+	 * consumer API in .set_rate(), and may move the current child. This is
-+	 * wrong: the framework is walking the tree. Without them, a plain walk is
-+	 * enough.
- 	 */
- 	hlist_for_each_entry_safe(child, tmp, &core->children, child_node) {
- 		/* Skip children who will be reparented to another clock */
- 		if (child->new_parent && child->new_parent != core)
- 			continue;
-+
- 		clk_change_rate(child);
-+
-+		/* The change may have moved the next child: pick it again */
-+		if (child->parent == core)
-+			tmp = child->child_node.next;
++/*
++ * Switch a clock to a new parent. If the hardware refuses, put the tree
++ * back on the old parent.
++ *
++ * If rate_change is true, the switch is part of a rate change and
++ * core->new_rate is valid. The clock then gets its new rate together with
++ * its new parent if it has set_rate_and_parent().
++ */
+ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+-			    u8 p_index)
++			    u8 p_index, bool rate_change)
+ {
+ 	unsigned long flags;
+ 	int ret = 0;
+@@ -2247,7 +2255,10 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
+ 	trace_clk_set_parent(core, parent);
+ 
+ 	/* change clock input source */
+-	if (parent && core->ops->set_parent)
++	if (parent && rate_change && core->ops->set_rate_and_parent)
++		ret = core->ops->set_rate_and_parent(core->hw, core->new_rate,
++						     parent->rate, p_index);
++	else if (parent && core->ops->set_parent)
+ 		ret = core->ops->set_parent(core->hw, p_index);
+ 
+ 	trace_clk_set_parent_complete(core, parent);
+@@ -2484,7 +2495,6 @@ static void clk_change_rate(struct clk_core *core)
+ 	unsigned long old_rate;
+ 	unsigned long best_parent_rate = 0;
+ 	bool skip_set_rate = false;
+-	struct clk_core *old_parent;
+ 	struct clk_core *parent = NULL;
+ 
+ 	old_rate = core->rate;
+@@ -2506,20 +2516,10 @@ static void clk_change_rate(struct clk_core *core)
  	}
  
- 	/* handle the new child who might not be in core->children yet */
+ 	if (core->new_parent && core->new_parent != core->parent) {
+-		old_parent = __clk_set_parent_before(core, core->new_parent);
+-		trace_clk_set_parent(core, core->new_parent);
+-
+-		if (core->ops->set_rate_and_parent) {
++		__clk_set_parent(core, core->new_parent, core->new_parent_index,
++				 true);
++		if (core->ops->set_rate_and_parent)
+ 			skip_set_rate = true;
+-			core->ops->set_rate_and_parent(core->hw, core->new_rate,
+-					best_parent_rate,
+-					core->new_parent_index);
+-		} else if (core->ops->set_parent) {
+-			core->ops->set_parent(core->hw, core->new_parent_index);
+-		}
+-
+-		trace_clk_set_parent_complete(core, core->new_parent);
+-		__clk_set_parent_after(core, core->new_parent, old_parent);
+ 	}
+ 
+ 	if (core->flags & CLK_OPS_PARENT_ENABLE)
+@@ -3053,7 +3053,7 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
+ 		goto runtime_put;
+ 
+ 	/* do the re-parent */
+-	ret = __clk_set_parent(core, parent, p_index);
++	ret = __clk_set_parent(core, parent, p_index, false);
+ 
+ 	/* propagate rate an accuracy recalculation accordingly */
+ 	if (ret) {
 
 -- 
 2.53.0
