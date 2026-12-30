@@ -2,88 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBCD60A3823
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 22:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D7A60A5BCC
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 22:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SBA/52ml;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EWZ4LrTv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f6nmoXyV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mJxtp1rg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4lgIRUeSsw3w/8jjP+3H6rXKrk5uYFFdiMnDn8rz16s=; b=SBA/52mlNrj5qZtejMWAVa/Zpa
-	s4YCWg1F3g6KrxO2Yn4M6djKm8i7kDoTHPL6CKzm7BzZYe7gEP77YBtuYrLDTLkmfCDlkobHQg7SJ
-	f1G81dl1B4TX3fLOXXygtWy/mTZvbbD6APbn9X1klwoeJFC6OlLjK1ZpjJrpMpwYep64y/nuM0N2f
-	cckxGt11gUc/o0wj8Bp72tJJC3Iu1vOAH5CUHcGOrEAI1CGsog9QkCs5WJQMfEf9d4+iLemuD/mz5
-	uKBll8cirsIGRf864Ot/7VrsQec0FjjOhradNoLOdbAoFaQ1TC8BwkReWUXyHhU6EJFhrmsUcRmtR
-	TpJwRVDw==;
+	bh=uPnM9t4IX/UT94IZPu8XJLqceJMJ3l/KG6AEnK4Ieos=; b=f6nmoXyVT33GFmGWJtQ/V0m5Qq
+	2di620uLuSYVgJFXZb3krxPxA1Id7qQdOeV/6fPOL5qXpJroNoNiDRxD2peVFTGcCDAAQ7C9wXecW
+	frmvngeg7JYJDoxEx8Ri3876ZipJ4+IhNS+1P7k6+vPclD4LoqyKb3E3Hr4ibsHBEw+ps5HFmiomu
+	fsrDDlQjWGyWKSmyt2Oy8MGBJM32NDulmWg0LIoB7gT2lR3P/WN75VKKzCwJC1mF0MLh91HXS4Y0j
+	FU4RMR5CugXRcpWvxL1btwppPxCnueSBU+lauDnm0XcOgFjiBj+hF4x0UJVMMqt5ZD50nn51fIh+a
+	4MusBWAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2CK-00000006V0Q-298z;
-	Wed, 30 Dec 2026 22:31:08 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xj2CV-00000006VBv-2yJT;
+	Wed, 30 Dec 2026 22:31:19 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj2C7-00000006Uoz-0gnT
+	id 1xj2C8-00000006Upu-33t2
 	for linux-rockchip@lists.infradead.org;
-	Wed, 30 Dec 2026 22:30:57 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4507766f8f.3
-        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 14:30:54 -0800 (PST)
+	Wed, 30 Dec 2026 22:30:58 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so51189745e9.3
+        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 14:30:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669853; x=1799274653; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bfl+Zpd8V1SBv+cAdRG+TLeKXA9t+0Z6xWeVztsDTvE=;
-        b=EWZ4LrTvDb+39H2XpV+FyuIyACUII8XKACF9VIb1sBNcpKM8wnr7PAx5KXqsOfzkHP
-         TobQyxbGR4tdmpPSD5r7lGZQpd6KsTSVMqSTw4OsqEagqlIyY0bpuYW54eQZJ8Vy38KY
-         KfyMni6shCWT+u2n8dULnpu9z2x1Cx/KKiGuxOI02cx/IBAHQYB97fTN9aRF+ZGZmyLT
-         Wh4kSDPnVFlFTXB5ZwtX+zziPo+LH65EmzPz7ve8e4U8qqvYcv/JOC+vuCjP6QQ513EO
-         5qo24nlFQnPtGH70uMFHbhrphJ7ttNnWNI1iXk0ZmDsPPxmYH7rRrBsEbK6O/8BS5rhU
-         m4CA==
+        d=baylibre.com; s=google; t=1798669855; x=1799274655; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mjip53Sxr9fWI16pXcW6d3SKB0+urHW+H36ywd2xx3Q=;
+        b=mJxtp1rgG/K8yiioBwcuAkx+vNh9iR67pwTWQqKh4Cl5Wt9StuDvtGQ17QJ6p70G1U
+         aPWIJptxA8NQUL5o5J9wojhrBhKajv7QkoBW3a1ly8W1nF8YRNfE3+NhGOw2ymVePUcn
+         QECQ6deUPLjQN1t5oGbwaoqaKeZsL5pd5DMZEOTt8Ge2yhvuJ3ZVf+VjCQkl2sdyvum7
+         QsaEwfpH0/vUjOHwW3AENnyTDVlffrQc4Vnba/yy1iTQlaiMUVbpeJaj5u983WkMe2Dt
+         DP9zkEqwoMBsTb1bDGMoOX4PlHM80Az1ERLYQG8ZxSB3cvpB60WAlL+LpRJWc5Jq9nN9
+         OXHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669853; x=1799274653;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bfl+Zpd8V1SBv+cAdRG+TLeKXA9t+0Z6xWeVztsDTvE=;
-        b=VoYShj0oi8OY3D2Pk3snykYkHcgkA4h95sQ9p6QzdL1G+SYCPEkQmLNfqMJAeSL3qb
-         qWHB6f/Tr0+x6Lm5v4CuvlJcwMpKPo6s8KTntLWVsuGBJICaq0U2iK+2OAyzxEiTyrpv
-         +IFnr3lYWUI9Wcz5H293nOj9cnPRd9YGRtL4mArJ4FOBBeov1t14APrmJaTK3KMn2CAX
-         ZvvU8hh+H+la24otU0jyDcH2oeMrg9/IHY3LxZHhMOjCORso9BcYTrTIKSXw/vD1VFYh
-         k2z6sheRC7EXfEYqKWxw3hOXegnlWMLM8JMiGDpkCo12zoBAwDoJYwN3uAvfzeE4gvpR
-         fhmg==
-X-Forwarded-Encrypted: i=1; AL+hErF4L7n8Y6VD8XsMBSjpKHCteoIG1A7e0QWC0HH4XoCKJGi/6SM0mOSvPrmc9XyOkqjZyRYZ+lUHpU9U7RrNCw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uHPD9XMxeLZSCjWmSCoAKRfX/WdMKRxQQ0qzZ534WovRdRQ30Ga
-	fFldybK43sWONXGmuxXLGFqVTxqB5cQSW5gRex71NmexkCpTqV7viS6dvoPbZqL9qXE=
-X-Gm-Gg: AZFdTZd9dTU0eOEzHeYwyuMsupglZfpxC+LoEvwXgGvyXbKDJZm72BZi3PRoaZr4HnH
-	bs8wW5i7jqpwPKpDOaEy6s8XI1jit/M30aw3rIxzAyUt8IXNHd9zciEGDys7B/nqH+FTi1Sf9jg
-	SBCgKIsqQI4dJXdU6ryCq7KcxSa5s3kWAPUAZEc01dOWVmQMC1bmihI9+qzMQTRdeg4pI6BbovB
-	oC2R8sd7Z8dpB3Nt8dR0J7TAPTKVBAULrVt8IC1dri6utz7YxAlmJfnvwYAoiIQey2ARQh8O3tI
-	VEy6j3xxhMV8SbM+LiXTsfvuCisyTMHImYjVVcCRsp3KO3g3iilfz6bxX7G8uuIDeG0v0RinbO9
-	Sk/XJKx+bJFgvBt3IBzt64XrMXCafsxL8Z4oU9GAtiSr3W65yhNN15wrEo9xzxSXE3muOcC8DO8
-	rqizKgPXsDQ8u2oi9uf25B465Acy/kSyFkJGNNvBIfiFlWWh/Yg+TvgKe5H7IzuzwwNoBUxCjQz
-	Bu9k/SagZfLpxDLMbtx020dYWp5eC4TyQjwpjzeQ8oTuNr4o0EgrCik6zHdp+fOMX/y2si1t5hv
-	/rJShYp5W22Fx3NgavujivGOXd99xo4OlQVT6WodkSjlB3rb2cJTiRY/71g4I7hPUIqpqw==
-X-Received: by 2002:adf:e189:0:b0:4ed:86d:59e3 with SMTP id ffacd0b85a97d-4f00e1d50eamr43582226f8f.46.1798669853103;
-        Wed, 30 Dec 2026 14:30:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798669855; x=1799274655;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mjip53Sxr9fWI16pXcW6d3SKB0+urHW+H36ywd2xx3Q=;
+        b=qyg4g5dGjKU5BPfoHHuurZ7Sgves50Fo/udTDTg/K7efi9MwXX6KdWRlJsc1I1Wzsw
+         +OyIL8Kzzq31r/pyeuES+NddFgX6b0PyORLwRWuYO2MWOM1yWkk8CWE37XzSu+YYf82J
+         AIuLF1+U2+bJLhu5NBkUhYifMi6IAogo/3e6SScJStLfuOeLx3oKQWExJvGl5Lo+bN4k
+         eiMHBqGVnBTnM9XkaUcN/eJ32Dh6wFAcaKNOfO751f6Yk8IzCEggn2dQMqnyq+0QbZ8z
+         9TvRmuGFhG8Pn5xzFUBhCSpocjbrNkDlGxail81crQ7pvlu8nsDIf9SNBhf56/vOSmM6
+         MmTw==
+X-Forwarded-Encrypted: i=1; AL+hErEdMugQpKmpr63wcQXVndeLjbWNhDnelHcqFlHCNz6gQNwYDTLtjtH3Io4pwRSxKX+/Tm5G4/MIVc03/ffv4w==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEWWobCfkHgwyv+nz4pzfFn66u2EtG6suuD63KHr5cNbMqsgwSk
+	/0YFFl0TZ5ebd4JWYaBVTx8Qxgw54v5HH5UUIc3zAnoUGK1xMRBTpVmPhP9HGIpK3zY=
+X-Gm-Gg: AZFdTZfiaLwG3/xO/TnSUZAbFMuj7G9GpQX84ifGt1J5NajwDmJs+6sVh4Rr344wE39
+	HOb5RyqdFJuSidI2eQx8fKR0wl60FRsoA5hR9dhZJSqtwV8feM45Wqcj6/Ziz9+AfTU/ySY8Vyg
+	SLDh1pv1XVtyS5zh+xbNjacXWBAWbj2HJzBRcHkO4aiVsvsX7vualJWuid46UwaTd9tTSC7n6u0
+	JnXRavA3+5bqaD5TCJgRhJmm7sifx76UXWDsVUTifegohsZwsTFj2buzyJ8gwv1v7tJNihaigjt
+	D7x/+hxmhUpwggynYS7SfTpljsqYjgJYUS8XjOcuNkyfIUxi3g8CwlG4nbjQU3pLRxkgU6Fg5dO
+	n8WL8WOmoHg4niPukMDsgmxqazRRH0j5IdJR9IafclzJ5xZrXFYFYnT+dsFKMCPufUaOu0w/18h
+	lHhq/ug8Vt7qYhSzZhqBCux6jB2c9EUnBFxpUr/ptNQBbtk8/nh86F8d1Fyr2tqYeonqd+0eQBH
+	T9HZ4lCEvI0vhOC+pLGrWZgcgPZMAnV03r45gMM9MgaMZvv0CWobgM9evhDPH7L9j7T7Rpy0G9J
+	IK6YkMpDyQPMCIwzNJMlIumpzBw4aG29QE4zv7MjYsm2tXtOxJGBctcYOBW8FZCDqNsN2NhXHnj
+	Afs/4way05mUbwMU=
+X-Received: by 2002:a05:600d:8492:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bdcf8b7aa5mr305706925e9.26.1798669854949;
+        Wed, 30 Dec 2026 14:30:54 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm53498252f8f.10.2026.12.30.14.30.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm735553525e9.7.2026.12.30.14.30.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:30:51 -0800 (PST)
+        Wed, 30 Dec 2026 14:30:53 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Subject: [PATCH v2 00/15] clk: core rate propagation fixes
-Date: Wed, 30 Dec 2026 23:30:35 +0100
-Message-Id: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
+Date: Wed, 30 Dec 2026 23:30:36 +0100
+Subject: [PATCH v2 01/15] clk: unlink the registered clk from the consumers
+ in clk_unregister()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0K6toYOoODKexgW7TiVUaSkBSIh3
- N2CB3D58r6fRQTyTEFckkV4mjiw6yLAIRHY6O5Bku+RBaRwUqBKie1LIlrpd2n5M/ZBVgSlrTI
- wCChitfcUzT57q38cRvMkHLatLdFwGJyf999Jbbk/F5OSqcywUIVOc322+dXouWXj6YjuLep1X
- b/8wu7szQAAAA==
-X-Change-ID: 20261218-clk-ccf-range-fixups-9e28f932bc2c
+Message-Id: <20261230-clk-ccf-range-fixups-v2-1-bfa55375deb0@baylibre.com>
+References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
+In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  James Hogan <jhogan@kernel.org>, 
  Michael Turquette <mturquette@baylibre.com>, 
@@ -106,20 +106,19 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- stable+noautosel@kernel.org
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4343; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=XOAAbL3mjCQwoXDBiVOLlHnbfCTvwTW5hUp0WN1ALFE=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZLtUvpeWtER88U/Tn1YeevBYYMpXwSn/2pfeGrNg
- fZlpkFGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZiIXDXDX/HZpx4uLPvS+87m
- sKP0mXKp+8Jb3CQ6vvHoyb5SzLYxkmdkOHZjNdeX6rms8dKHahznvMt11vheLcl3OPzj2eAw1W0
- 72QE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1293; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=fK0N6Ds4EqHERrrW/D883ORZ/CcQKKYJ38OZw4RSvqY=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZJ1SZv3KnZ0i1UmVfROOH6mgUv3km9r9r0+tXc34
+ 9K86991lLIwiHExyIopstRwV4u/k9T6Mmu6zm2YOaxMIEMYuDgFYCLPzBn+ad3K/N2w9KDf2bei
+ bAweb6wXnz++9C6T2x+BnDfnw1z0ihgZGk7IvOlpWdn03u4bj5Dk7VS3fZI59Z9zLmxcoBw7I/M
+ KBwA=
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_143055_281527_29624D37 
-X-CRM114-Status: GOOD (  21.80  )
+X-CRM114-CacheID: sfid-20261230_143056_811706_66B777D1 
+X-CRM114-Status: GOOD (  12.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,100 +132,49 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes problems in the clk core that I found while working on
-the rate propagation topic discussed in [1], [2] and [3], or that the
-review of v1 brought up. It does not change how rates propagate. The goal
-is to have a core that behaves correctly before more is built on it.
+The core keeps a list of the consumers of each clock, to combine their rate
+ranges. The clk created by clk_register() is also in this list.
 
-The core assumes that a clock with CLK_SET_RATE_PARENT and no
-determine_rate() runs at the rate of its parent. This series relies on it
-more than before, but a few drivers did not respect it. They are fixed
-here, and the core now gives a warning for such clocks. I only searched
-the sources for them, so other platforms may still show the warning.
+clk_unregister() frees this clk without removing it from the list. This is
+harmless if the clock has no other consumer, since the list goes away too.
+Otherwise, the list remains until the last clk_put(), and the next access
+to it is a use-after-free. KASAN reports it in __clk_put() and
+clk_set_rate_range().
 
-Things to be aware of:
-- clk_set_rate() and clk_set_rate_range() can now return errors that were
-  silent: a range that cannot be respected, a rate that cannot be rounded,
-  or a parent switch that the hardware refuses. In the last case, the rest
-  of the rate change is still applied.
-- clk_get_rate() can now return 0, for unknown, when a clock cannot be
-  resumed to read its rate. Before, it was a guess based on the parent.
-- A clock can still keep a parent that is unregistered, for example if the
-  clock is protected. This only gets a warning for now. How to handle it
-  properly is a separate topic.
+Remove the clk from the list before it is freed.
 
-Tests:
-- KUnits.
-- Runs on Libre Computer AML-S905X-CC V2 and Khadas VIM3.
-- The mtmips and Rockchip changes are compile tested only. Tests on
-  these platforms are welcome.
-
-[1]: https://lore.kernel.org/r/20260327-clk-scaling-v8-0-86cd0aba3c5f@redhat.com
-[2]: https://lore.kernel.org/r/20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com
-[3]: https://lore.kernel.org/r/1jtsmch5id.fsf@starbuckisacylon.baylibre.com
-
+Fixes: 8247470772be ("clk: Fix memory leak in clk_unregister()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-278501@kernel.org
+Cc: stable@vger.kernel.org
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
-Changes in v2:
-- New patches 1, 2, 3, 7 and 15 reviewing sashiko feedback.
-- Patch 4: add Fixes tag. Check the clk pointers in the tests.
-- Patches 5 and 6: split from a single patch.
-- Patch 5: clarify the req_rate description (Miquel).
-- Patch 6: do not record a request on a clock that another consumer
-  protects. Fix a use-after-free in a test.
-- Patch 9: correct a Fixes tag, document a limit of ABORT_RATE_CHANGE.
-- Patch 12: report the real rate when the PLL does not change.
-- Patch 13: add Fixes tags.
-- Patch 14: correct the recalc_rate() description (Miquel).
-- Add stable or noautosel tags to the fixes (Miquel).
-- Collect Reviewed-by tags.
-- Link to v1: https://patch.msgid.link/20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com
+ drivers/clk/clk.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-Jerome Brunet (15):
-      clk: unlink the registered clk from the consumers in clk_unregister()
-      clk: report a rate of 0 when a clock cannot be resumed
-      clk: return the rounding error from clk_set_rate()
-      clk: apply the range of pass-through clocks in clk_set_rate()
-      clk: do not take the current rate as a request
-      clk: only record the rate requests of the consumers
-      clk: do not follow a reparented clock in clk_change_rate()
-      clk: use __clk_set_parent() to switch parents in clk_change_rate()
-      clk: report a refused parent switch from clk_set_rate()
-      clk: move the protection a clock carries when it is reparented
-      clk: ralink: mtmips: drop the recalc_rate() of peripheral clocks
-      clk: rockchip: cpu: add determine_rate() to the cpu clock
-      clk: meson: drop CLK_SET_RATE_PARENT from the read-only vid_pll_div
-      clk: warn about pass-through clocks with recalc_rate()
-      clk: warn when a child keeps its unregistered parent
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 4f6396725057..9ed58c088d02 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -4698,6 +4698,8 @@ void clk_unregister(struct clk *clk)
+ 	if (clk->core->protect_count)
+ 		pr_warn("%s: unregistering protected clock: %s\n",
+ 					__func__, clk->core->name);
++
++	clk_core_unlink_consumer(clk);
+ 	clk_prepare_unlock();
+ 
+ 	kref_put(&clk->core->ref, __clk_release);
 
- Documentation/driver-api/clk.rst   |   7 +
- drivers/clk/clk.c                  | 313 ++++++++++++++++++++++------------
- drivers/clk/clk_test.c             | 340 +++++++++++++++++++++++++++++++++++++
- drivers/clk/meson/g12a.c           |   2 +-
- drivers/clk/meson/gxbb.c           |   2 +-
- drivers/clk/meson/s4-peripherals.c |   1 -
- drivers/clk/ralink/clk-mtmips.c    |  10 +-
- drivers/clk/rockchip/clk-cpu.c     |  21 +++
- include/linux/clk-provider.h       |   5 +-
- include/linux/clk.h                |   4 +-
- 10 files changed, 584 insertions(+), 121 deletions(-)
----
-base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
-change-id: 20261218-clk-ccf-range-fixups-9e28f932bc2c
-
-Best regards,
---  
-Jerome
+-- 
+2.53.0
 
 
 _______________________________________________
