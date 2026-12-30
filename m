@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5F360A262D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A0460A5BC7
 	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 11:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eoQ0d7Nd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lvXzQIaa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QFCBneAr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sl1q1hKY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,86 +14,89 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hRjvo7/Ksdt9u3msAB93azJcmyBaNej2kz8Ia1XqTRU=; b=eoQ0d7Ndr3ZZu6UwrPcIUUj2Vu
-	UW6/8l+/tfPOVPD3GhMubjcNFrwwOp/gI/td4429PCxNiQ34/sixVvQuTCUhQyPNJyWUcMjTeN9xY
-	tWUib2OnrKS45wLSej4OP5cCuJkc3ya1VVyS5BkJCRfhrgws3tNXkjmM7s0liAl7YrJaXnk7H3YsJ
-	x8ZrDfn5fdQ/hTeO4jHI4j0Kcr0Tb6WPtjgGwRJ64DKIsXU31O1cgRujrJjSHH0BF/dw2+hfy+bTT
-	g/26JGAO0hjpGO5BOQb2URQZoKGATuzr0mE3IeIh3w6p7uBdP6E9j5ua3sO+xaVJAUMguVRlQFK5B
-	eUk+Cdeg==;
+	bh=Ga8BxtcLl4LRMNqgoCiSXJDs1WmVW3pgRqnNF/tTj4E=; b=QFCBneAr9qNqIdGQG5rrf50/Jm
+	1JPLEnIqt5SFXZoyt0nO/ruY4PQsWjiKdzZQ+rXpSJQtW7idjhmPTB+xUpp8gIFivFl+rAYc0zbRH
+	jI/Dopk2Un0Ea5L2mZcWWuMMQOajxX/zQNRg9D0+cRJ4RNGv/ZlBo4y4h0uZPrFC5JSkIMTKz8CDE
+	PJPRFDE89xWVKmkJjknmb5XKS7cBbMN8Mtop/DvchXRJprMxwIq/7T3u+CiqaDHFld3PrzzVpHnkA
+	Ea2eHilF4+X6rhZy1aL1iWgln3wQAoyhAHGKrPxNZLM0/SOVnDYrfZo025lwue/KZ8qCrynQa0TQB
+	kpHVfozQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirzQ-00000005VvP-3qAp;
+	id 1xirzQ-00000005Vuw-2A7E;
 	Wed, 30 Dec 2026 11:37:08 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xirzN-00000005Vt6-3Lrp
+	id 1xirzM-00000005Vt3-2hCV
 	for linux-rockchip@lists.infradead.org;
-	Wed, 30 Dec 2026 11:37:07 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-49d05d51553so50448005e9.2
-        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 03:37:05 -0800 (PST)
+	Wed, 30 Dec 2026 11:37:06 +0000
+Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so64501535e9.2
+        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 03:37:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630624; x=1799235424; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798630622; x=1799235422; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DdW51VoEcJJXSB6/doYJUcMxwd50gx01/TTLx5dDGwU=;
-        b=lvXzQIaaxRmfrbfsOcFUKEtKqUu8ppRHppFDGrW+bInTbZauFs6ZiV/q8m+gI0QuGW
-         n/2nH6WEV4+GG+JSbs7QUAvAmx4wEUBgV+p/qkrlvd+w8s/CjTidVIhkfc6Ppb9clWuT
-         siB/E505JODUy+LnDKbJjJn0lcySiL2sdVgy99tIvyXvkijKSKmCN8MvRtcxzezGBO3r
-         Nvc425iGbq30mQMr9tzezrEjaiijkBN8IJmAY6NpJDPJ47C1G3OEszIyqrGM2AgQWa6h
-         B023M/ShLzGAH15II/Hcc0UPrNgMIcM1ISP4A8+96qrfIJKo0E1VpuGVx8B0f1zUXn8m
-         1c2w==
+        bh=nTVvFbxtM/73d6YET8mR1Vu9ugeEMshNkOKrnrRXQTo=;
+        b=sl1q1hKYCEAPUPdLiJHvDRMG0kOLoHUHOoZ0RMdK4xR1dk2SRTeoqYTkBmW1iObd3U
+         tApvmdGhd0uP3WoeGSG6eT/xD0mXmniPOTNMO8yu2sN5px1elc5fscOzbkZ1CpE+P3f0
+         NhHhTY/ZWt5N5q9W0Ua9jZ+mwhFlL0kmSTlIz8x9nDpcdz5W8M+INVTd1bWaxcBYwGaa
+         +Be5YTa1AtedSTSStE2RaOeOau9LoRg2+Kg39vKzWiMwcRXgYIoUn+fjAnWWnhZvp76n
+         octfzwJsF+kXxUtSVa1mozaI70XR1av7ASy8OChnveIMLxGzUlVScJCyZ1TitVc5edul
+         Nlgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630624; x=1799235424;
+        d=1e100.net; s=20260707; t=1798630622; x=1799235422;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DdW51VoEcJJXSB6/doYJUcMxwd50gx01/TTLx5dDGwU=;
-        b=ZRYkaYMXeTfyyIgTDyc617A67UzkFJTPd6JyMW8Sa8tDIvRW/IvitMvPpmwEluPRQ7
-         MP9I8Q8B9V1MwkHpJtoTBdoW8zcSXOFLtIDtY4g3stIMdqXwFXH0DRL8Y5wWxiEWZpZX
-         kHF6af1MnTD4X2g0qcXP1FaQxVOwYTVdqO+FYvEGaHXAwSYNMMw/3+DoNStXaota6ffp
-         33Ruk1o6DerJbHcCCk5Vu1LUH610Rmc5SRsvA0e00H6G+GYRncz1vXshuCHexvqyVjZ4
-         qi1sozH33hCP44kgc+29sQFhFe4prn4/L6ePKd5KIog00Mn7mscGXQq/jBRjb3k8YP7R
-         dyeg==
-X-Forwarded-Encrypted: i=1; AL+hErF7FVhnLqBOKmOdjnSV6B2+Rhwi7sFhxaqm6QnrdyDWuzicw4JGVFgKef1RMZjBVYqdAzTeM8ESXFiaK5uI2Q==@lists.infradead.org
-X-Gm-Message-State: AB4q+uFy/Z/43y9lh/jF04LsaFxbqCtUbhSPsxxedqy6igXAKLiyGSXz
-	AOTCVJxm16q4GhqP0Q9/9C4/ZSqbuFwckLYfm/geArugO28E/Kje/QY3
-X-Gm-Gg: AZFdTZfpnjnJwe0fo6l4AZ0pPgFk5fPauAuKT6YUxD7EpFCy4Yvfy0KPAOtN9cQXzzV
-	6G8K4D4RaaF1LYFsiY8Vc9M5byleaOBvaOI8vjM9xfK7wVcWmONYpc/1MuAf2uaeFvOE4KUz4E6
-	YykjxBA+9J+NhgykLjswRj0JhdI+CLAk9BIJ/M0a3PslZiLFAKkOoNm8dN6mhcyXgosPUPR5kKe
-	FWnm2pw9pTY47xuP1+FICh0MRZkj2uvUR41Bazng/XjZzaHFRSiVAt/rhoozjl4r1qBYsjtMx9A
-	REKUdMal1QdmzbR2W6cE4uzOZS7B/wFL3Dsoh+hs31qXDp88z4RPpLuRnA9mOag7U+ZcNoK6CFj
-	DDUL/VarUQOrOXScG7lKEzPeQZyrRqFI1N+qT7TB22MUhg0kL8GvkfMzYF1UITe5lHewoNx9FiK
-	fmwFxki0XWpkMUqH64e+UPaoJyqG14eAbQtDP58R3shTzfHO3uBga/IJYZJkWfzPfbfvQgz/C3I
-	7COImYOJZ5hYcGmgwCBkA940U2hyHRG5IR8A4uW0eVdM9kUnEQvC9cySIZGiQbrgchslh0n0pKs
-	xKePF3BBJ8tbKvIHtJrKTY3wf1EUjYo6PHUepaBPr6R/oZaLG2I8yf0/PJZrcQd17ed9z6gYsRT
-	3h0dxMgXu/DoufYeSrqTJxkPguGowPpuPu6XueLvVdESjh5PVsxPMS1JuhHSQ7cUEgqOW+fFv
-X-Received: by 2002:a05:600c:638f:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bdcf8e76fbmr408454905e9.32.1798630623921;
-        Wed, 30 Dec 2026 03:37:03 -0800 (PST)
+        bh=nTVvFbxtM/73d6YET8mR1Vu9ugeEMshNkOKrnrRXQTo=;
+        b=G6ME/vvIOmmh5fHEsV96xLNk7hSYvnrzzLVY5N37D/JqX85oXL2o+aVYETz35VqgVN
+         Cci40+aSg+y5ywaC5zSRWMpLEiK//5mOUm1wxV+0ZbwCkjMRDxzEefVB7UcpxX9fEmDA
+         q4MEOwH0f3oNMNep2Wlc/BxRAxr0fA3cxKWgp2RwQL/tLj1i/CyHwDr4hO83ht1NhM1g
+         VynBgl5hibSVddHF31+CW5XwANVz2tpel/wpeQtU7WFlxn8fIUb7b4zQT+89il2X73a1
+         au9xQpEJaO3uUtA1Ai0zqZxIWDwL4iiFwuP5OgkIdmPIRUrt+GqGKdOmQlvBYxmG5iA1
+         ypNA==
+X-Forwarded-Encrypted: i=1; AL+hErE1V7dficKuKiyXHp3xAdf4WBCVnN4geP2kpET9WbEa+4egb5y432g0r3tqSAVBHeJ6SX9tqLfLmVm0ztrRPw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHre2/xkeM00ubKjZe0VPOz0zv2EQYBCQpokFbKSppVGaM6AqxE
+	JyNhghKvs2/i4YeMXLnf3OOqXGK5BpPlgvfD92CG0mjG3p1/xltIK3gN
+X-Gm-Gg: AZFdTZeuoov4V69CpP8x+6/vO+EsRFzX309r9ykXWi6OHVSnllnBZJpqFolnqKXbnFP
+	xGEBmGNJ2DuoPZk8p1CbyK5JjA6FMH0oT2Zy0UP3AQhUFYHjVG0Ai//gWSUdfX6CrU8gR3gMVtQ
+	yDDHKWI40Gioci5EjCP3ESB/K3zQP9hwWRB6RnHZiuDKS7obK3t+YPJUL24DOMinzj6s5P36k97
+	e5UGj/dkeVDsspW4G9Qwg+TOBbSJ5j0BymIRNO9nSUPEUD//osAtKLQIEwW2WsD1tsiireOkPyb
+	Jdx5R8SEiV3qEmDLLs1L+IgVxVT/ScszQes2v42cddiXmW12EwPPxPGWuAVNGtAC0Y+7nhEHoX5
+	s9eCUlCPON9BQfEpjvdz5v8maWAXhICEwSh1vT4OUlM/ZGPhGb4nuDshSjGRZMQj7Nx2wzYS5wX
+	wLLMA1TSCOAMzscQWG7biI2vk0M0g/b8hwc/0HOHHkGn/GsWgeO2wHcdpjrCtkJlNsIcwLT1u0x
+	liqtHSlIsnFrw+H97wf8d/pegd00d4Xu7RvJIl5XkkiUpO3291/Sz9CWe5pOJTN7YkJypFMpKLj
+	J8hRxkwQt529T5q/wSe3MrV4f8QktWSXM5KHl5gvzFUR0uM7zU5OLMxXDLFDZXYNBnUvEAvEUQ8
+	npiWeytHBElsw3J6BZFclKxV//3SX1aFgyQPsuau6AN7qLB1q9Ds=
+X-Received: by 2002:a05:600c:e547:10b0:4bd:d033:5ba5 with SMTP id 5b1f17b1804b1-4bdd0335e38mr258187585e9.29.1798630622349;
+        Wed, 30 Dec 2026 03:37:02 -0800 (PST)
 Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm811057225e9.15.2026.12.30.03.37.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm998510905e9.3.2026.12.30.03.37.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:03 -0800 (PST)
+        Wed, 30 Dec 2026 03:37:01 -0800 (PST)
 From: Benoit DE RANCOURT <b2rancourt@gmail.com>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Dustin Lundquist <dustin@null-ptr.net>,
-	Heiko Stuebner <heiko@sntech.de>,
+To: Michael Riesch <michael.riesch@collabora.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Gerald Loacker <gerald.loacker@wolfvision.net>,
+	"Alex A . Mihaylov" <minimumlaw@rambler.ru>,
+	Daniel Golle <daniel@makrotopia.org>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/5] media: rockchip: rkvenc: Fix and extend encoding on the RK3566
-Date: Wed, 30 Dec 2026 12:36:57 +0100
-Message-ID: <20261230113702.1817047-1-b2rancourt@gmail.com>
+Subject: [PATCH] media: rockchip: rkcif: Fix packed YUV422 capture on RK3568
+Date: Wed, 30 Dec 2026 12:37:00 +0100
+Message-ID: <20261230113700.1816990-1-b2rancourt@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
-References: <cover.1794666330.git.daniel@makrotopia.org>
+In-Reply-To: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
+References: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_033705_880325_8F7224AE 
-X-CRM114-Status: GOOD (  18.54  )
+X-CRM114-CacheID: sfid-20261230_033704_718371_35CF130B 
+X-CRM114-Status: GOOD (  26.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,80 +110,152 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+The VICAP of the RK3568 has no mode to write packed YUV422. The data goes
+through the RAW8 mode, where the hardware counts horizontal positions in
+bytes, but the driver programs them in pixels: only the left half of the
+picture is written, and a crop window starts at half the requested offset.
 
-You wrote that you would test the vepu540 variant on an RK3568 board before
-the next version. I use your driver on an RK3566, to stream an HDMI capture
-in H.264, and these are the changes it needed:
+Rockchip's own driver doubles the width of these formats on the SoCs that
+come before the RK3588, for the same reason.
 
-- H.264 pictures are corrupted without the "cross lines" bit (patch 1);
-- the motion search uses the RAM layout of the RV1126 (patch 2);
-- packed YUV 4:2:2 and RGB input (patch 3);
-- controls that applications written for other encoders expect (patch 4);
-- the requested size of the coded buffers is ignored, so frames can still be
-  lost when the application limits the QP (patch 5).
+Double the width and the left side of the crop window for these formats on
+the RK3568. The RK3588 has a dedicated mode and is not affected.
 
-Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets the
-bit on both variants. On the RK3566, streams up to 1920 pixels wide decode
-without any error although they are corrupted, so the problem only shows when
-the pictures are compared with the source. I do not have an RV1126: could you
-check it there? Patches 3 to 5 apply to it too, and are not tested on it
-either.
+Tested on an RK3566 with a TC358743 HDMI to CSI-2 bridge, in UYVY at
+640x480, 1280x720 and 1920x1080, and at 1280x720 with a crop window at
+(160,40) and at (100,20). Without this change, the right half of the
+buffer is left empty, and the first window starts at column 80.
 
-If the driver moves to the DRM side, I expect patches 1 and 2 to remain
-relevant, as they are about the register values.
+Fixes: 1f2353f5a1af ("media: rockchip: rkcif: add support for rk3568 vicap mipi capture")
+Cc: stable@vger.kernel.org
+Reported-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
+Closes: https://lore.kernel.org/linux-media/26f99fad-d71c-4389-bb1d-a46a860d8072@rambler.ru/
+Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
+---
 
-The base is RFC v2 as found in OpenWrt (commit 5dfb7451eb7f, patches 183-03
-and 183-06 for Linux 6.18), ported to Linux 7.4. I did not find that version
-on the list. Feel free to fold these changes into your next version, or tell
-me which tree to rebase them on.
+Notes:
+    Hi Michael, Alex,
+    
+    I see the same half-empty frames as Alex on an RK3566, with another source.
+    This patch goes on top of the RK3588 one, and handles
+    RKCIF_MIPI_TYPE_YUV422_PACKET for the RK3568 as Alex asked. It also fixes the
+    position of the crop window, which has the same problem.
+    
+    Michael, feel free to fold it into your v2. Alex, could you test it with your
+    ADV7280-M?
+    
+    - Of the packed YUV422 formats, only UYVY was tested. The driver does
+      not reorder the components on the RK3568.
+    - RGB888 at 1280x720p60 was tested separately on the same board. The
+      last nonzero column was 426 (zero-based), both with unmodified Linux
+      7.4 rkcif and with the locally patched driver. The RGB888 truncation
+      is a separate issue.
+    - The RK3576 programs these formats as RAW8 as well. I left it as is, as I do
+      not have the hardware.
+    - The TC358743 also needs fixes in its driver and in dw-mipi-csi2rx, which I
+      am sending separately. In rkcif, only the RK3588 patch and this one were
+      applied.
+    - With this bridge, the pictures are also rotated vertically, as the capture
+      starts in the middle of a frame. This is a separate problem.
+    
+    This work was done with AI coding assistants: Claude Opus 5.6 and
+    GPT-6.3-Astra.
 
-Tested on a BigTreeTech CB2 (RK3566) with Linux 7.4, by comparing the decoded
-streams with the source, at 640x480, 1280x720, 1920x1080 and 2560x1440 in
-H.264 and in HEVC, and with live 1920x1080p50 captures.
+ .../rockchip/rkcif/rkcif-capture-mipi.c       | 24 ++++++++++++++++++-
+ .../platform/rockchip/rkcif/rkcif-common.h    |  2 ++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-Two problems remain on the RK3566, with or without these patches:
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+index e7ca56bc9..7d9e87559 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
+@@ -431,6 +431,7 @@ rkcif_rk3568_mipi_ctrl0(struct rkcif_stream *stream,
+ 
+ 	switch (active_out_fmt->mipi.type) {
+ 	case RKCIF_MIPI_TYPE_RAW8:
++	case RKCIF_MIPI_TYPE_YUV422_PACKET:
+ 		break;
+ 	case RKCIF_MIPI_TYPE_RAW10:
+ 		ctrl0 |= RK3568_MIPI_CTRL0_WRDDR(0x1);
+@@ -459,6 +460,7 @@ rkcif_rk3568_mipi_ctrl0(struct rkcif_stream *stream,
+ 
+ const struct rkcif_mipi_match_data rkcif_rk3568_vicap_mipi_match_data = {
+ 	.mipi_num = 1,
++	.yuv422_packet_as_raw8 = true,
+ 	.mipi_ctrl0 = rkcif_rk3568_mipi_ctrl0,
+ 	.regs = {
+ 		[RKCIF_MIPI_CTRL] = 0x20,
+@@ -902,6 +904,20 @@ static void rkcif_mipi_queue_buffer(struct rkcif_stream *stream,
+ 				buffer->buff_addr[RKCIF_PLANE_UV]);
+ }
+ 
++/* Convert a horizontal position or size from pixels to hardware units */
++static u16 rkcif_mipi_hw_x(struct rkcif_stream *stream,
++			   const struct rkcif_output_fmt *active_out_fmt, u16 x)
++{
++	const struct rkcif_mipi_match_data *match_data =
++		stream->rkcif->match_data->mipi;
++
++	if (match_data->yuv422_packet_as_raw8 &&
++	    active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_YUV422_PACKET)
++		return x * 2;
++
++	return x;
++}
++
+ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ {
+ 	struct rkcif_interface *interface = stream->interface;
+@@ -920,7 +936,7 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
+ 		goto out;
+ 
+ 	height = stream->pix.height;
+-	width = stream->pix.width;
++	width = rkcif_mipi_hw_x(stream, active_out_fmt, stream->pix.width);
+ 	vlw = stream->pix.plane_fmt[0].bytesperline;
+ 
+ 	match_data = stream->rkcif->match_data->mipi;
+@@ -995,8 +1011,14 @@ static void rkcif_mipi_stop_streaming(struct rkcif_stream *stream)
+ 
+ static void rkcif_mipi_set_crop(struct rkcif_stream *stream, u16 left, u16 top)
+ {
++	const struct rkcif_output_fmt *active_out_fmt;
+ 	u32 val;
+ 
++	active_out_fmt = rkcif_stream_find_output_fmt(stream, false,
++						      stream->pix.pixelformat);
++	if (active_out_fmt)
++		left = rkcif_mipi_hw_x(stream, active_out_fmt, left);
++
+ 	val = RKCIF_XY_COORD(left, top);
+ 	rkcif_mipi_stream_write(stream, RKCIF_MIPI_CROP_START, val);
+ }
+diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-common.h b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+index a5156f77f..45d71bf85 100644
+--- a/drivers/media/platform/rockchip/rkcif/rkcif-common.h
++++ b/drivers/media/platform/rockchip/rkcif/rkcif-common.h
+@@ -212,6 +212,8 @@ struct rkcif_interface {
+ 
+ struct rkcif_mipi_match_data {
+ 	unsigned int mipi_num;
++	/* Packed YUV422 is written in RAW8 mode, with positions in bytes */
++	bool yuv422_packet_as_raw8;
+ 	unsigned int regs[RKCIF_MIPI_REGISTER_MAX];
+ 	unsigned int regs_id[RKCIF_ID_MAX][RKCIF_MIPI_ID_REGISTER_MAX];
+ 	u32 (*mipi_ctrl0)(struct rkcif_stream *stream,
 
-- HEVC pictures wider than 2048 pixels are wrong, from the first frame:
-  2048x1152 is fine, 2304x1296 and 2560x1440 are not;
-- for pictures wider than 1920 pixels, two runs on the same pictures give
-  different streams. In H.264, and in HEVC up to 2048 pixels, they still
-  decode correctly.
-
-This work was done with AI coding assistants: Claude Opus 5.6 and
-GPT-6.3-Astra.
-
-Benoit
-
-Benoit DE RANCOURT (5):
-  media: rockchip: rkvenc: Encode H.264 slices of several rows correctly
-  media: rockchip: rkvenc: Size the motion search RAM of the vepu540
-  media: rockchip: rkvenc: Accept packed YUV 4:2:2 and RGB pictures
-  media: rockchip: rkvenc: Add the repeated header control and
-    constrained baseline
-  media: rockchip: rkvenc: Honour the requested size of the coded
-    buffers
-
- .../media/platform/rockchip/rkvenc/Kconfig    |   5 +-
- .../platform/rockchip/rkvenc/rkvenc-v4l2.c    | 120 ++++++++++++++----
- .../rockchip/rkvenc/rkvenc-vepu541-h264.c     |  48 ++++++-
- .../rockchip/rkvenc/rkvenc-vepu541-hevc.c     |   9 +-
- .../rockchip/rkvenc/rkvenc-vepu541-regs.h     |  26 ++++
- .../platform/rockchip/rkvenc/rkvenc-vepu541.c |  25 +++-
- .../platform/rockchip/rkvenc/rkvenc-vepu541.h |  21 +++
- .../media/platform/rockchip/rkvenc/rkvenc.h   |   5 +-
- 8 files changed, 222 insertions(+), 37 deletions(-)
-
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+prerequisite-patch-id: 581c7998698d82d1767b1c8b13e3c9c1b8dd9180
 -- 
-2.56.1
+2.98.0
 
 
 _______________________________________________
