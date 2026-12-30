@@ -2,132 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BA7606A335
-	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 04:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE83606A31F
+	for <linux-rockchip@archiver.kernel.org>; Wed, 30 Dec 2026 07:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nK7xHFc+;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=abYpzP71;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Px527S6J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WZP2WOI7;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiKtvZlz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rkDm/ttQ3Uhohup8KporrrsHH04JKVJakDn+NP4Xslk=; b=nK7xHFc+vTd5YiyGsAXr0khcne
-	OmkFHJ5gWjisD57/KeYLAWlFRjrWIZLdPTLIUBzKnbhfiocr/uezg8AUhVJjvIDqvd2PZ4CIdTJuj
-	cGu1smqMwxQau1gSZpWtS8fuctkvp4Hvagx7bBNyJxcEraMpK4JCEBsv2DAjORQvkxWYbHX3x/2XB
-	0RBSi+W3PtaRQXxa9YSodylSFWyGCSRintdWVNKfoINtccG44GvdGTgQhrAv/4vb8OscWUi/sbJC2
-	Hfq9m6G0A98/YhrYjIx9JJAQ3bl4xIgPH1ohVLHMsY4cgrvIS0nuU0I5Bzb8ZjhiQx457jI9RvU1q
-	qrV76Jcw==;
+	bh=6DC6oY2b9Ux7ot2PLW4nHsybCojmy35RaJMw94aMYcs=; b=WZP2WOI7NFnfAXJWj67rT3wFCW
+	u+QP4YXepsLX7y10Xy2/AF3c5ViIur4qDKgbdlrHlYKwJqkgJwxbMIS6hk3phB2NyGijKG5NILhDe
+	eDoLpzYab7G9188XVOaz3cB09QfN7o+WNO3Ftj5dhwXeC+HqXA7zFC+W9zz/yTss35OU+2zrq4axW
+	YLfJaTuwsU4i/WJhvQEp4bMGC3tikhORpGfVxIQm7xw2THnm6cGvnBzVBFDWvnJWGGwTYkeM98vLi
+	Yt0KwwyCzAcu1SsF76vvhUVNdJyYXzrW8U2R8DGd/cZV3IV/fQn3Ffkonus/FK8vm+lHJ7qev2yg4
+	Yw7dThNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xilLG-000000052h9-3Mpm;
-	Wed, 30 Dec 2026 04:31:14 +0000
-Received: from fout-b2-smtp.messagingengine.com ([202.12.124.145])
+	id 1xioXv-00000005Ahv-2wnx;
+	Wed, 30 Dec 2026 07:56:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xilLD-000000052fU-0Iu1
-	for linux-rockchip@lists.infradead.org;
-	Wed, 30 Dec 2026 04:31:13 +0000
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id 1C0E01D00120
-	for <linux-rockchip@lists.infradead.org>; Tue, 29 Dec 2026 23:31:10 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-11.internal (MEProxy); Tue, 29 Dec 2026 23:31:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1798605067; x=
-	1798691467; bh=psUEezRQ1/f18hyleUsYShxW4EWgeoBbFhLjOCQDabg=; b=a
-	bYpzP717hAvzHz7/lqa2dp5CIGRRieMLVU43LqVf7eGS5pVKmaOCVC/lffp6bES/
-	Q6wQExL9MRZarPWhRrSZfdxYoR9ievBJXV1tiOAqGa7yi7wJzPYQJGjduwv5AZdP
-	CfWfCle7kJkACjhvuwBOnF40aAykS6oANA9hzc20lvXqKrrd6M7kWlvtv9lzHbD9
-	R8YiXGijopQTCCEECvzJtlAphERhDwm5VIbvSuoSEWzLrBmoOmhH29SNZkWz9A9W
-	k29kN6VMnkq8w0A/56d54CEt/DDyCQlmBZnlAP0YLLF8wXb/RUMEHyzp059r+uKG
-	9WJL6Csh4U60axVrD8QEw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798605067; x=1798691467; bh=p
-	sUEezRQ1/f18hyleUsYShxW4EWgeoBbFhLjOCQDabg=; b=Px527S6JVujuzrlOn
-	u3fOwKaJCl8ii7YjkHlcuoEtrNPon8DVbVENgzycXF2DKMkJSnEGSObP+gQ81y1i
-	D+iWd3XJeS2cNE5lhlo1flhC+cv7VJG6Cmr09uNK+wfRoc90qTik2mNMsP/rTdqE
-	8OVu5Cr5jpBxknalEVDnKzT1huj08H0DmOtFdH5FKYlfTzzO6BsBSYey7n9ynQI/
-	noWTbTpqvalBg3Oh4iiR2e7IBVx+EUaB3jbtKBD4Meh0i0Wet7RjJlj9Sz2IemVS
-	DyzA/SvQlih1hThtevzfOk7kXcQMi4wsFra3zw1VlYSd65EGTHVcH/mRtZbIPGjf
-	8qhQQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798605067; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm3:rsa-sha256:ixxaMGlrkXDIC0wk8TSA3GLGnzqs/SFEA27EUaGEY80jeuM
-	zS8asBsj1qdR8RMZjOmxS2y2EJY02VZJNTsD0PwFXxcC1I7SmPWuwfKdg3q4GdaG
-	1M9yXYP9AWaCuiYPzr27JNpMFxol65yxeDRCsislTX/Zoe0vuHKiEVk9VYWto/zA
-	7uG1FFAccD4l5nJzozD7BiDYEnNdHE695Mc2jR4lBd7Xf+KzgIYqevnyXsM69RcT
-	Hw0/BRN+UIu8VhUSk3JBI3GIPIfAZDHBeVDDzUd+LxZ8HEICVV5g2XbLAxwXHGbC
-	EsABAWtFSTjOl42frSEauqgvuMe7WcNRR4bpm0g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CSunkEwEIe17sbgKmLBpif6IUH+0+F2T8/tp3RyavGI=:pboVbRT8zoqTTERdY74ZizN7iu1M1DXpNuN3Os6H2EE=;
-X-ME-Sender: <xms:C4k0az-dnGpywArWO309wD3Zt180ww1xrIaNJPwBG6oaw5I6vc_R1A>
-    <xme:C4k0a6Zmr9RqLZa3SQspdfdkm-1paZLbRF9mfPTRazspnrQdGB-miy0i3GV20wiBb
-    7dKZf4WftfXvG7ZFJTdqsvTSHhvXted4MyCOyLoizj-YYfPBf1g0Gkr>
-X-ME-Received: <xmr:C4k0a3qLr8bg0R288FBDs_wIAhkhuKZdhI92am-h30JI5etqZUCI7AGCZ5Mjplal-h6NuPLl9wSSmmKvJR_L84x8Pfs3oE6Id8eG8_ltSQ>
-X-ME-Proxy-Cause: dmFkZTFfzxTLvyWk8itE7j6MFmtjysQAltcBCbS4C8O0I/oCnrqgZw0krlXTMvC2JT1xRX
-    gkaFpk4HwvP4enGm03uJQ/h9cTHdBFaEl36/az1rItzzkZ6SQv+ijF4nNxgk//5mn7M4YH
-    w50Hwb2UjEDTKP808gWuRLxp4v+ns32hS/vjjg9l9BhRbiQWbnMiGezDV+AuWXQi73H1bv
-    GpO5jtYmFB2TjKbF6rx247mmCgSIZK8BDfXzI+5xHJIvHqVkC3OWY9BYU6ul3N6q1/YaFS
-    ZdQp4jGCUEOU5rabFGKy7JfAxeebHM3Vsbw7t7Wgey/nCg5pLIvOWV7g6cf5c5zUqG2GOK
-    zegR0jCPA9csiscrLllZHL0Dj2Vd16zSYBPL+s1Sw9ornLcVGtkpEF1dS+1JutjC3P+o9Y
-    mtgJL2+En8vYWiJLD9xxXB/9w3ztZeoE80BbTvqBxrTbxRxFw9wV21FAb7Z26etoN2v8cc
-    587f/jdpkmOVEeD+xZKvnKcV9pdCbjvhbNMwYdG6dW3rt/bktbALmIuyCpQTfwKT2Cishp
-    P69Y0kh9fxY2UE3i5ddKCi0T98KJNI7xrQ5K5OT+dAnGNFj0lf7AIsu/x9Ufsp/acC2kcz
-    uF70oMqF1WrNw2zMqKt61YbXEfZXkoftd+bSF9e9UDylhMhC07jhna/A46ww
-X-ME-Proxy: <xmx:C4k0a6aark3ZhgO6M_-Umh6seOAFXD00ruggVQ2UZrGWtmoK7dviXA>
-    <xmx:C4k0ay4c8MG-FC9vCtRM8MyPEvPixQdCBlk1uwffmfq3X2scaQ_bGg>
-    <xmx:C4k0a9TqD40WbM2Yeo3NLGd_Q8rCOfUM3Ozih1WWGbrY3bis2p9Dig>
-    <xmx:C4k0a6sz6EtOLjrIidgoIokqNpUov9cu8M6Q8ldjYQRj8k7DYRs6gQ>
-    <xmx:C4k0a9clPPMa6OMY9fPRY3nFRChAICtV1R7-FVjpzkU5QAy6vud5DgC8>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 29 Dec 2026 23:31:03 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Igor Velkov <iav@iav.lv>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: rockchip: add the missing clock of the RK3576 vdec IOMMU
-Date: Wed, 30 Dec 2026 17:30:30 +1300
-Message-ID: <20261230043030.3150867-2-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
-References: <20261230043030.3150867-1-gahing@gahingwoo.com>
+	id 1xioXu-00000005Ahg-0tQl;
+	Wed, 30 Dec 2026 07:56:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 936904041A;
+	Wed, 30 Dec 2026 07:56:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158471F000DA;
+	Wed, 30 Dec 2026 07:56:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617389;
+	bh=v52+60jnPOAf2rKm5As6+MvEs93+lm6LBh71xTf3QDQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eiKtvZlzP9ZnK6c2wJEOVFkYhpwRyvFX9OI4XYCvJquFSCwEVKo/iziMTmypPYb4n
+	 iG8pU5hQJbfe/L8djBB8tY92YuRkWvAOWJQhp1qBrrJCCPvCMIJh1EF/E94F+89MVH
+	 dS5i2vRJ3DJHQQUS7i8SmKGgfpQWwNbB4hCEFCrAHQHpsmHIwtGwjh0zhT7UG8qtk3
+	 y1SC9UacF+774kne7+EhTC8cIv+Q0+vH4NJzL9x0ieZaFyXQoMDJQ6rnv9LCtHi76W
+	 9d+2Kp9DeGSxF0fjNJycqGpnGsvB0f7lOGM83NmJrAE5pJyDxPDLQzQ1Qmigx6En4z
+	 AzJ9p016U4sHw==
+Date: Wed, 30 Dec 2026 08:56:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yaozhong Li <yaozhonguwl@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, 
+	Chris Zhong <zyw@rock-chips.com>, Zhang Qing <zhangqing@rock-chips.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/3] dt-bindings: mfd: rk8xx: add board level power
+ hold GPIOs
+Message-ID: <20261230-reliable-pistachio-cricket-4bc59d@quoll>
+References: <20261229070025.647-1-yaozhonguwl@gmail.com>
+ <20261229070025.647-2-yaozhonguwl@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_203111_297181_AF87CFD2 
-X-CRM114-Status: GOOD (  10.63  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261229070025.647-2-yaozhonguwl@gmail.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,54 +73,48 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The IOMMU of the video decoder also needs ACLK_RKVDEC_ROOT_BAK. This went
-unnoticed because the rkvdec driver keeps all of its clocks enabled from
-probe. When it leaves them to runtime PM, the board hangs as soon as the
-decoder is suspended after the first decode.
+On Tue, Dec 29, 2026 at 03:00:23PM +0800, Yaozhong Li wrote:
+> Some boards route "power hold" lines from the SoC into the board's power
+> circuitry. Those lines have to be held asserted while the system is
+> running and released before the PMIC shutdown request is written,
+> otherwise the rails can drop and come back up instead of staying off.
+> 
+> Add power-hold-gpios to describe those lines and power-hold-delay-ms for
+> the settle time. The driver reads them for every RK8xx variant that is
+> the system power controller, so define them once, in a schema shared by
+> the seven RK8xx bindings, and reference it from each. The bindings
+> switch to unevaluatedProperties: false so that the shared properties are
+> allowed, except rk817, which keeps additionalProperties: false and lists
+> the two properties: it also references dai-common, of which it only
+> allows a subset.
+> 
+> The GPIO array is bounded at two entries. Firefly's vendor kernel
+> handles exactly two such lines, pmic,hold-gpio and pmic,stby-gpio, and
+> its board files use one or both of them with an RK808 or an RK818.
+> The delay applies once after the last GPIO is released, so limit it to
+> a single value even on boards with two GPIOs.
+> 
+> The lines are released from the PMIC's power-off path, so they are only
+> meaningful when the PMIC is the system power controller. Require that.
+> A board adding these lines is expected to switch to the generic
+> system-power-controller property at the same time, so the deprecated
+> rockchip,system-power-controller spelling is not accepted here.
+> 
+> Claude Code and OpenAI Codex assisted with this patch.
 
-Fixes: da0de806d8b4 ("arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
----
-Reported and discussed here:
-https://lore.kernel.org/all/179606297701.348956.13811482124364500509.b4-ty@collabora.com/
+This belongs to the changelog, not commit msg.
 
-"media: rkvdec: Do not keep the clocks enabled from probe" should not reach
-a release or stable before this patch.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Tested on a TaishanPi 3M with 7.3.11 and that rkvdec patch, only the DTB
-changed:
-- without this patch: hang after the first decode, 2 of 2 boots
-- with it: 60 of 60 decode and idle rounds passed
-
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index f8bc79ac47ac..9d762b299698 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1396,8 +1396,9 @@ vdec_mmu: iommu@27b00800 {
- 			compatible = "rockchip,rk3576-iommu", "rockchip,rk3568-iommu";
- 			reg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;
- 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;
--			clock-names = "aclk", "iface";
-+			clocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>,
-+				 <&cru ACLK_RKVDEC_ROOT_BAK>;
-+			clock-names = "aclk", "iface", "aclk_bak";
- 			power-domains = <&power RK3576_PD_VDEC>;
- 			rockchip,disable-mmu-reset;
- 			#iommu-cells = <0>;
--- 
-2.43.0
+Best regards,
+Krzysztof
 
 
 _______________________________________________
