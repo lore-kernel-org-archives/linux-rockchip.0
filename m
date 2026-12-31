@@ -2,88 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B540606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 11:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F874606A688
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 14:03:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FWyUw66x;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=L/xW92do;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=1nfr4.red header.i=@1nfr4.red header.a=rsa-sha256 header.s=MBO0001 header.b=sfUHYdX/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DuMlWh3e;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=pqoQmAuv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7mpm+bsUh2X2No2PUvzQUb078EbxUJ2Wy6WCp6CHHSM=; b=FWyUw66x+nGkxn2vYsp+Fcfms3
-	xAjan7MiA688iXGChPer/tjfVFXjO3gawMkn1atCxQTRczZB/t+XK5DRDDWt0VBBFv+LoMcWNma/a
-	1KGGwQkr8CAqumLmEQda3Pl6VG6LEMHsSqr2T4pYQ5DXd8g2zi6hCx3lyoqngPjfBplkTe1pxzm5P
-	eqw0mGjvv/rFcUYK6P2/TaxRLRyd7snpwLZKJkANl82p6rhbHaQ5/tFyu/5rw3Ijj+uwyklHh0/yn
-	DL9hIFx4s+sMYhPb3NG7HYiDMUWke3Z+zHVeLTV6T+Yu4EHZQ+u3qkit+6943gyb9CqPPg/cK27Fn
-	5iv6lbhQ==;
+	bh=iyIH5TNe7Db2OM+wb2m+jSBevkRgqmcSodCJggI25Xc=; b=DuMlWh3epXzft+qQve/+fra11n
+	x5+Bz7sST9vZkwZZwfULkPzTb3YJXZUEuDlx8hYnpnXwX/qNBLS9Zf0bN6n9ByFiO2ZB2BiW11Acq
+	IKHItwEEkXeJQuG/dd6U9Lye5KGFihyzDKo9+3sbZK34jRUSOPz6GXihTxDUl5Win+qca7M247L8K
+	dQlhIZjUieR0b0/Dnwbv/t7fQOy/g0zzprR4aKA7cC2tsHV2HUWhHSKUObRSNaosJxfV22/MluBXv
+	XjSuxAujBtXXJS38q+rHMjs4VxaNzqmoXgqDSCUKm3sHWxtLMfBi9WkpbbSg03IfaodzHtMzY2oWZ
+	3wjph7NQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDz0-000000001yx-2Jrh;
-	Thu, 31 Dec 2026 11:06:10 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xjGkg-000000009pz-1gSq;
+	Thu, 31 Dec 2026 14:03:34 +0000
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDyz-000000001yS-1cZG
-	for linux-rockchip@bombadil.infradead.org;
-	Thu, 31 Dec 2026 11:06:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=nSESqdMIu4sSO5GrUg4df8qT54e+VJj+tGjVIzk2WwE=; b=L/xW92dosv3x0eZ3jFbQR4759f
-	u5O/cKhCRM1ZfN1HgVgREbxthF1FBes+68Pj6TYImwkXAQJoRDrh+Qx3Jd3l7aXm6R83r/IQMEZ26
-	H5rZAs/GzTdn2CziZYVGJCYWc1pbLr4K1pSiWsLVsVBs6Mxc36CZo3VXpzJpMo81UmxpSMI/kAHZc
-	Hb777RFygnVKOoHPX6Y3cRK9D/IF+qILeL7eWjwkYG3FuyFLoLcF0Tzyi4PGhU1s7K9oYdb8n8gQR
-	s2z0OMw9dB64rwA0HXCmztCL+iUt9wsy8UcBTp2VQN/SOrGRUVNpmQrVc/XBz9uM01L+8uvq46icR
-	Wn16kHNA==;
-Received: from mout-p-202.mailbox.org ([80.241.56.172])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjDif-0000000GrMs-0jfM
+	id 1xjGkc-000000009pB-2w3P
 	for linux-rockchip@lists.infradead.org;
-	Thu, 31 Dec 2026 10:49:19 +0000
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4k0Nwj3FyTzMljs;
-	Thu, 31 Dec 2026 11:49:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1nfr4.red; s=MBO0001;
-	t=1798714149;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=nSESqdMIu4sSO5GrUg4df8qT54e+VJj+tGjVIzk2WwE=;
-	b=sfUHYdX/htMb2qKpe5cO1y1CIBoQntTYPx1KouYbDut55BRgD8YQsWtJJd0eu/0UPK1+ht
-	qCNhpSCz7/CWloOi6h82rKVk3tIgyJOnTeGDVhOIcdpkwtuIfK53y5n6ryexQ0Vn1mBX/Y
-	/k0snoynjz8ce9dgBVZV2o01hCiplWK6YhfA7P1LM39WMQSKK03yKyMf10cMRnkSciXcBB
-	X0/YSPj2d2CTXBtH8aSD+W4wUUKg6o6qieV/HjvfVOH05TSQ7wcruqACCf//QKB0WZ591j
-	kxh4SkpO73T/OuoC0MTFs2Jc7WMH07kq1DCg0tTYNB4gdF4AX/cc73cmUAzLwg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of git@1nfr4.red designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=git@1nfr4.red
-From: Kanishka Purohit <git@1nfr4.red>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	Thu, 31 Dec 2026 14:03:32 +0000
+Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38a2a394335so10782315eec.1
+        for <linux-rockchip@lists.infradead.org>; Thu, 31 Dec 2026 06:03:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1798725809; x=1799330609; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
+        b=pqoQmAuvbo8Ls7ch0dxdmVDgZ93rGH1RvEqcRhWWsXt4/L0aTKZ340dxdQT0Vo59Hi
+         TYn43bJPE37c9JxlMNYUdH1Vcq4Iozxz81+p5ddb7J8r/xmWvUTdL2P+qTott7gTFSgS
+         UTIyOJlhudSwPwcnjR/E1x3w3pxU4XkfFaQjY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798725809; x=1799330609;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
+        b=fmZskAqDbYvaFjM61fSzH74nhn28V2U/HlRwgwPwzXDZwRqpeo8/pvu7tvJoBGlYjA
+         dUV+6P8qz+aTl9jrMbJ31iU6CMuWByIWq+XzzxwUvsx2GWI3X/durErrrQW7y/yCENT3
+         /82Ex2qTQQyD+9hyHEI1x0PDDewqwUo7whFYGeZ5Gm0kqxj5Fw2HukPprPdpZ2dI1Mb/
+         2NOhiWyO0Zg7AJbxNNPPO+U/q/kiOf9YEY+wocoY1JfSqZw7mQ0R5jr2d95rzjj/MBL9
+         1ngvVwNoQ2/XCQbTVy8PdApi05XRKMgEndoRiAGQR+iNlaFOMb+SekfWAbQv9oKcucvR
+         V79Q==
+X-Forwarded-Encrypted: i=1; AL+hErEUlRHlA/xMbwADplpfaTq1bpEoxTiU+TwScUrWCiVJwK/95vpP/AEzm2Eq66aiLj7Z36RUNfgHtcmX276bQg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEwjgZpcLjjsQGoYlDcFEHSw897wUge28ca85q33ci1HN9MER+W
+	8N45kFd6PS0EeZyZUWuJ0c9Me9FMyKKFwKxDtlVqDa3rgM4XhzbCGb48UIMfJ9GhaPw=
+X-Gm-Gg: AZFdTZdgh7KXkbWQof/aIQqLmuIgMl3/LeEoONO1cXPvzjOge46b9kD5xEwocyWeQVf
+	uim87poo36/Eg0AAmYQ7XC0EbBe/1QiEBt/BdbahOfLb3OvglZGD6ywTzPPrteuUKxYN29eEA8R
+	XrOece598suneEO/6kshs+8kTXVx3ycKgDRaIgACxZwMMlho9zrJyR2izY7dIpXcwjD8AShMjxW
+	TquTPee05YADXpKqOVxj76BCqcs+9ajHtlTU6dEv74m0sKGzxms4hBb9PCBdMH2EOrt1ihRGJ7n
+	0F8V65tpbQIgRAexhV8qKFFylfbX5Ok6Oq2qUvQZODBrZBhTj5CBw/yKEo5kllkdZaj2rhZ87K6
+	y2KI/Ytp58gyM5294aMakvmbZnKC25kA+p2Hopprc8fE0CtTCZGQ4WRA3ayWYTW7FBxCNmP3Vkn
+	uz+9FW+NP9OXxD7SVb2+T790fbMemUBKz5oXp4b5l+LohQnLIaSmIuqNXIGUoqAzDWwTsjTX2U3
+	9TcIw165WeVnI2SnD9OsPjC9yPQ0f3hgGyfv5wA9RttUO+nEg+YeCR49bnLZvLiVfWIxDHlG1QA
+	M+jR2spxVy7My97CkZioVHScL6Ec2Bhq09a+lMBO4U3ylqQjFFkG/e5oWAssrdI7ctMFKiKpd3y
+	/y/1nVd3rLhD7tN5l2FqkOaMzojmheQiCZg==
+X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr40544971eec.22.1798725809257;
+        Thu, 31 Dec 2026 06:03:29 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm71835047eec.22.2026.12.31.06.03.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:03:28 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Utsav Balar <utsavbalar1231@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>,
-	Kanishka Purohit <git@1nfr4.red>
-Subject: [PATCH] rtc: rk808: Only correct for Nov 31 bug on affected variants
-Date: Thu, 31 Dec 2026 16:18:56 +0530
-Message-ID: <20261231104856.2345078-1-git@1nfr4.red>
-X-Mailer: git-send-email 2.98.0
+	Igor Paunovic <royalnet026@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	Gyeyoung Baek <gye976@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/rocket: Tear the device down after the devres of the last core
+Date: Thu, 31 Dec 2026 23:03:09 +0900
+Message-ID: <20261231140309.521956-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
+References: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4k0Nwj3FyTzMljs
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_104917_416038_25E3CB52 
-X-CRM114-Status: GOOD (  14.73  )
-X-Spam-Score: -0.9 (/)
+X-CRM114-CacheID: sfid-20261231_060330_758626_A3F1F4DF 
+X-CRM114-Status: GOOD (  11.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,127 +107,41 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Elaine Zhang <zhangqing@rock-chips.com>
+On Wed, Dec 30, 2026 at 04:17:17PM +0530, Utsav Balar wrote:
+> +static void rocket_release_device(void *data)
+> +{
+> +	if (rdev->num_cores > 0)
+> +		return;
 
-The Rockchip RTCs in the RK808 and RK818 have a hardware bug where November
-has 31 days. This driver previously erronously applied the fix for those
-to all Rockchip RTCs. Per a commit in the vendor tree, this bug has been
-fixed in other variants.
+The ordering looks right to me. This overlaps with two pending patches:
 
-Gate the compensation of the bug behind a per-device `nov31_bug` flag,
-enabled only for the RK808 and RK818 variants. Also explicitly handle
-all variants during probe, returning -ENODEV for unrecognised variants.
+Arun's "Serialise core probe and removal" [1] changes the same code but
+does not fix this bug. On top of it, this function has to take
+rocket_cores_lock as well. rocket_probe() already holds that lock, so
+devm_add_action_or_reset() would then deadlock if it fails and calls the
+action directly.
 
-Fixes: dc79054a64b3 ("rtc: rk808: Add RK809 and RK817 support.")
-Link: https://github.com/rockchip-linux/kernel/commit/c44e5e04a470d8aae3d24cf29e83afd02cd42aba
-Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
-[Kanishka: use bool instead of flag, handle variants explicitly]
-Signed-off-by: Kanishka Purohit <git@1nfr4.red>
----
- drivers/rtc/rtc-rk808.c | 36 +++++++++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 7 deletions(-)
+>  	ret = rocket_core_init(&rdev->cores[core]);
+> -	if (ret) {
+> +	if (ret)
+>  		rdev->num_cores--;
 
-diff --git a/drivers/rtc/rtc-rk808.c b/drivers/rtc/rtc-rk808.c
-index 718f19b59..37cc3133d 100644
---- a/drivers/rtc/rtc-rk808.c
-+++ b/drivers/rtc/rtc-rk808.c
-@@ -54,10 +54,11 @@ struct rk808_rtc {
- 	struct rtc_device *rtc;
- 	struct rk_rtc_compat_reg *creg;
- 	int irq;
-+	bool nov31_bug;
- };
- 
- /*
-- * The Rockchip calendar used by the RK808 counts November with 31 days. We use
-+ * The calendar used by the RK808/RK818 counts November with 31 days. We use
-  * these translation functions to convert its dates to/from the Gregorian
-  * calendar used by the rest of the world. We arbitrarily define Jan 1st, 2016
-  * as the day when both calendars were in sync, and treat all other dates
-@@ -136,7 +137,10 @@ static int rk808_rtc_readtime(struct device *dev, struct rtc_time *tm)
- 	tm->tm_mon = (bcd2bin(rtc_data[4] & MONTHS_REG_MSK)) - 1;
- 	tm->tm_year = (bcd2bin(rtc_data[5] & YEARS_REG_MSK)) + 100;
- 	tm->tm_wday = bcd2bin(rtc_data[6] & WEEKS_REG_MSK);
--	rockchip_to_gregorian(tm);
-+
-+	if (rk808_rtc->nov31_bug)
-+		rockchip_to_gregorian(tm);
-+
- 	dev_dbg(dev, "RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
- 
- 	return ret;
-@@ -150,7 +154,10 @@ static int rk808_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	int ret;
- 
- 	dev_dbg(dev, "set RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
--	gregorian_to_rockchip(tm);
-+
-+	if (rk808_rtc->nov31_bug)
-+		gregorian_to_rockchip(tm);
-+
- 	rtc_data[0] = bin2bcd(tm->tm_sec);
- 	rtc_data[1] = bin2bcd(tm->tm_min);
- 	rtc_data[2] = bin2bcd(tm->tm_hour);
-@@ -206,7 +213,9 @@ static int rk808_rtc_readalarm(struct device *dev, struct rtc_wkalrm *alrm)
- 	alrm->time.tm_mday = bcd2bin(alrm_data[3] & DAYS_REG_MSK);
- 	alrm->time.tm_mon = (bcd2bin(alrm_data[4] & MONTHS_REG_MSK)) - 1;
- 	alrm->time.tm_year = (bcd2bin(alrm_data[5] & YEARS_REG_MSK)) + 100;
--	rockchip_to_gregorian(&alrm->time);
-+
-+	if (rk808_rtc->nov31_bug)
-+		rockchip_to_gregorian(&alrm->time);
- 
- 	ret = regmap_read(rk808_rtc->regmap, rk808_rtc->creg->int_reg, &int_reg);
- 	if (ret) {
-@@ -257,7 +266,9 @@ static int rk808_rtc_setalarm(struct device *dev, struct rtc_wkalrm *alrm)
- 	dev_dbg(dev, "alrm set RTC date/time %ptRd(%d) %ptRt\n",
- 		&alrm->time, alrm->time.tm_wday, &alrm->time);
- 
--	gregorian_to_rockchip(&alrm->time);
-+	if (rk808_rtc->nov31_bug)
-+		gregorian_to_rockchip(&alrm->time);
-+
- 	alrm_data[0] = bin2bcd(alrm->time.tm_sec);
- 	alrm_data[1] = bin2bcd(alrm->time.tm_min);
- 	alrm_data[2] = bin2bcd(alrm->time.tm_hour);
-@@ -386,13 +397,24 @@ static int rk808_rtc_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	switch (rk808->variant) {
-+	case RK805_ID:
-+	case RK816_ID:
-+		rk808_rtc->creg = &rk808_creg;
-+		rk808_rtc->nov31_bug = false;
-+		break;
-+	case RK808_ID:
-+	case RK818_ID:
-+		rk808_rtc->creg = &rk808_creg;
-+		rk808_rtc->nov31_bug = true;
-+		break;
- 	case RK809_ID:
- 	case RK817_ID:
- 		rk808_rtc->creg = &rk817_creg;
-+		rk808_rtc->nov31_bug = false;
- 		break;
- 	default:
--		rk808_rtc->creg = &rk808_creg;
--		break;
-+		dev_err(&pdev->dev, "Unsupported RK8xx ID %lx\n", rk808->variant);
-+		return -ENODEV;
- 	}
- 	platform_set_drvdata(pdev, rk808_rtc);
- 	rk808_rtc->regmap = dev_get_regmap(pdev->dev.parent, NULL);
--- 
-2.98.0
+My "Count a core only after it is initialized" [2] conflicts here too. It
+increments num_cores only after rocket_core_init() succeeds, so with your
+patch the error path can simply return ret.
 
+[1] https://lore.kernel.org/all/20261206-rocket-fixes-v4-4-75a6279bce98@gmail.com/
+[2] https://lore.kernel.org/all/20261206025407.560876-1-sidong.yang@furiosa.ai/
+
+Thanks,
+Sidong
 
 _______________________________________________
 Linux-rockchip mailing list
