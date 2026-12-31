@@ -2,65 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EABC606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 10:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B540606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 11:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ciF6BGEI;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DIeP7/3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FWyUw66x;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=L/xW92do;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=1nfr4.red header.i=@1nfr4.red header.a=rsa-sha256 header.s=MBO0001 header.b=sfUHYdX/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JazGt8c7TLI54GlWQetu4e6Q8diJnQvwVv2EZ0R7xnE=; b=ciF6BGEI+32TZPZpVrisHqdF5q
-	W3uvAkqv0g+gWcRgBaDWBnR2CnANMZFwRLM4xeer6nu7Rloa6A5cK/4Ej+H9zkLcsYzPGlkmPYdKP
-	Xw90DYGyb10FDHujLDKM4mtIV7QHLPWCvsDvrp7RqFaLdVQezRdTxSrViYdMjpSeUuW1E4OClfXK3
-	juFZL04I/jSbLdikrAsxzEavZiLgij+zaSKoymIh+RKscDU35UeqIo4RzzPF5XyurY0Zp3UNIHrhn
-	fnGS0G+nXaxSIU7vHALD7+DustsWj/RqXP8FSFEYZYjCGvp2pbdcKXn1n3HBTSWLokRj4nztLU5FI
-	HRhhe76g==;
+	bh=7mpm+bsUh2X2No2PUvzQUb078EbxUJ2Wy6WCp6CHHSM=; b=FWyUw66x+nGkxn2vYsp+Fcfms3
+	xAjan7MiA688iXGChPer/tjfVFXjO3gawMkn1atCxQTRczZB/t+XK5DRDDWt0VBBFv+LoMcWNma/a
+	1KGGwQkr8CAqumLmEQda3Pl6VG6LEMHsSqr2T4pYQ5DXd8g2zi6hCx3lyoqngPjfBplkTe1pxzm5P
+	eqw0mGjvv/rFcUYK6P2/TaxRLRyd7snpwLZKJkANl82p6rhbHaQ5/tFyu/5rw3Ijj+uwyklHh0/yn
+	DL9hIFx4s+sMYhPb3NG7HYiDMUWke3Z+zHVeLTV6T+Yu4EHZQ+u3qkit+6943gyb9CqPPg/cK27Fn
+	5iv6lbhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDbS-00000007H5B-32Fr;
-	Thu, 31 Dec 2026 10:41:50 +0000
-Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
+	id 1xjDz0-000000001yx-2Jrh;
+	Thu, 31 Dec 2026 11:06:10 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjDbP-00000007H46-3Gk3;
-	Thu, 31 Dec 2026 10:41:48 +0000
-Received: from ideasonboard.com (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 678008FD;
-	Thu, 31 Dec 2026 11:38:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798713515;
-	bh=8j4bvGUIhVxu4yDvboxh0NRfh49iPTED43f/5k3iies=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DIeP7/3Mrd6YDkbEV0j4i7W6Yceao+zekBfrr5D/gQSvceJ+kQPpUOiCNknehWNU4
-	 2Uvg9Ycyx3vzOhiOeV02ltDD4A/N33VV96x8mvvZUJrSsiNMOEmgm3G+YFCBXPEDOr
-	 REnoMqgONeAY7Nc11x0IVeunseSRmvsqf0jmoYaM=
-Date: Thu, 31 Dec 2026 11:41:32 +0100
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>
-Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
-	Dafna Hirschfeld <dafna@fastmail.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
-	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 6/7] media: v4l2-isp: Introduce "reset buffer" concept
-Message-ID: <azYtX022joiy5cNF@zed>
-References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
- <20261218-v4l2-isp-resume-v2-6-f0b5fb6c22ca@ideasonboard.com>
+	id 1xjDyz-000000001yS-1cZG
+	for linux-rockchip@bombadil.infradead.org;
+	Thu, 31 Dec 2026 11:06:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=nSESqdMIu4sSO5GrUg4df8qT54e+VJj+tGjVIzk2WwE=; b=L/xW92dosv3x0eZ3jFbQR4759f
+	u5O/cKhCRM1ZfN1HgVgREbxthF1FBes+68Pj6TYImwkXAQJoRDrh+Qx3Jd3l7aXm6R83r/IQMEZ26
+	H5rZAs/GzTdn2CziZYVGJCYWc1pbLr4K1pSiWsLVsVBs6Mxc36CZo3VXpzJpMo81UmxpSMI/kAHZc
+	Hb777RFygnVKOoHPX6Y3cRK9D/IF+qILeL7eWjwkYG3FuyFLoLcF0Tzyi4PGhU1s7K9oYdb8n8gQR
+	s2z0OMw9dB64rwA0HXCmztCL+iUt9wsy8UcBTp2VQN/SOrGRUVNpmQrVc/XBz9uM01L+8uvq46icR
+	Wn16kHNA==;
+Received: from mout-p-202.mailbox.org ([80.241.56.172])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xjDif-0000000GrMs-0jfM
+	for linux-rockchip@lists.infradead.org;
+	Thu, 31 Dec 2026 10:49:19 +0000
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4k0Nwj3FyTzMljs;
+	Thu, 31 Dec 2026 11:49:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1nfr4.red; s=MBO0001;
+	t=1798714149;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=nSESqdMIu4sSO5GrUg4df8qT54e+VJj+tGjVIzk2WwE=;
+	b=sfUHYdX/htMb2qKpe5cO1y1CIBoQntTYPx1KouYbDut55BRgD8YQsWtJJd0eu/0UPK1+ht
+	qCNhpSCz7/CWloOi6h82rKVk3tIgyJOnTeGDVhOIcdpkwtuIfK53y5n6ryexQ0Vn1mBX/Y
+	/k0snoynjz8ce9dgBVZV2o01hCiplWK6YhfA7P1LM39WMQSKK03yKyMf10cMRnkSciXcBB
+	X0/YSPj2d2CTXBtH8aSD+W4wUUKg6o6qieV/HjvfVOH05TSQ7wcruqACCf//QKB0WZ591j
+	kxh4SkpO73T/OuoC0MTFs2Jc7WMH07kq1DCg0tTYNB4gdF4AX/cc73cmUAzLwg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of git@1nfr4.red designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=git@1nfr4.red
+From: Kanishka Purohit <git@1nfr4.red>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>,
+	Kanishka Purohit <git@1nfr4.red>
+Subject: [PATCH] rtc: rk808: Only correct for Nov 31 bug on affected variants
+Date: Thu, 31 Dec 2026 16:18:56 +0530
+Message-ID: <20261231104856.2345078-1-git@1nfr4.red>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261218-v4l2-isp-resume-v2-6-f0b5fb6c22ca@ideasonboard.com>
+X-Rspamd-Queue-Id: 4k0Nwj3FyTzMljs
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_024147_983609_D98FFA92 
-X-CRM114-Status: GOOD (  53.05  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20261231_104917_416038_25E3CB52 
+X-CRM114-Status: GOOD (  14.73  )
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,243 +96,127 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dan
+From: Elaine Zhang <zhangqing@rock-chips.com>
 
-On Fri, Dec 18, 2026 at 09:26:23AM +0000, Daniel Scally wrote:
-> The extensible parameters format defined in the v4l2-isp framework
-> is designed to allow userspace to pass a truncated buffer of params
-> for an ISP, which need not include all of its available configuration
-> settings. This allows heavy configuration like lens shading tables to
-> be passed by userspace to the driver a single time, and subsequent
-> per-frame buffers to be much lighter. This is problematic in the case
-> of suspend or hibernate and resume, in which scenario the hardware
-> will lose all settings, but userspace has no way of knowing that they
-> need to be re-applied.
->
-> Introduce the concept of a "reset buffer" to v4l2-isp. When a driver
-> initialises the reset buffer through the v4l2-isp framework, each
-> block will be copied to a VB2Q-independent instance of a
-> v4l2_isp_params_buffer. An existing copy of the same block that was
-> already written to the reset buffer will be overwritten. This leaves
-> us with a copy of the last-seen version of each parameters block.
->
-> The intention with using the existing v4l2_isp_params_buffer is to
-> facilitate a driver easily using the normal function to apply a
-> params buffer to also apply the reset buffer on device reset.
->
-> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
-> ---
-> Changes in v2:
->
->         - Dropped the flag to signify that a block should be stored
-> 	  and re-applied. Now all blocks are stored unconditionally
-> 	  provided the reset buffer was initialised. The effect is
-> 	  that the "last seen" version of each block is recorded.
-> ---
->  Documentation/userspace-api/media/v4l/v4l2-isp.rst | 19 +++++++
->  drivers/media/v4l2-core/v4l2-isp.c                 | 65 ++++++++++++++++++++++
->  include/media/v4l2-isp.h                           | 15 +++++
->  3 files changed, 99 insertions(+)
->
-> diff --git a/Documentation/userspace-api/media/v4l/v4l2-isp.rst b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> index 8a3f05b5e85fd335e68e349234e2cfe5e7e83099..6bd72c7741816676d22a3197ae72ae6796973a5f 100644
-> --- a/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> +++ b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-> @@ -56,6 +56,25 @@ returns an error.
->  Extension to the parameters format can be implemented by adding new blocks
->  definition without invalidating the existing ones.
->
-> +ISP Reset buffers
-> +-----------------
-> +The parameters buffer format described by :c:type:`v4l2_isp_params_buffer`
-> +allows intentionally for userspace to pass a truncated buffer of parameters for
-> +an ISP which does not need to include all of its available configuration
-> +settings. This allows heavy configuration like lens shading tables to be passed
-> +by userspace a single time, and subsequent per-frame buffers to be much lighter.
-> +
-> +In the case of a suspend or hibernate action followed by a system resume this
-> +presents a problem. The hardware will have lost all settings, but userspace has
-> +no way of knowing that they were lost and need to be re-applied.
-> +
-> +The V4L2 ISP framework includes the concept of a "reset buffer". As part of the
-> +validation process, the framework will store the "last-seen" instance of each
-> +configuration block type in an instance of v4l2_isp_params_buffer. Drivers can
-> +then simply re-apply that "reset buffer" using their normal configuration
-> +function when resuming from hibernation with an active stream
-> +
-> +
->  ISP statistics
->  ==============
->
-> diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
-> index 925632e1037db18f0948ceb0ce7c652e167516c9..303af7e6be90718212a0534a6a39ef865658d3dc 100644
-> --- a/drivers/media/v4l2-core/v4l2-isp.c
-> +++ b/drivers/media/v4l2-core/v4l2-isp.c
-> @@ -54,6 +54,69 @@ int v4l2_isp_validate(struct v4l2_isp *isp)
->  }
->  EXPORT_SYMBOL_GPL(v4l2_isp_validate);
->
-> +int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp)
+The Rockchip RTCs in the RK808 and RK818 have a hardware bug where November
+has 31 days. This driver previously erronously applied the fix for those
+to all Rockchip RTCs. Per a commit in the vendor tree, this bug has been
+fixed in other variants.
 
-I suggested to do this at init time, but I understand it's an optional
-feature for which users should opt-in, as we would otherwise allocate
-memory for no reason.
+Gate the compensation of the bug behind a per-device `nov31_bug` flag,
+enabled only for the RK808 and RK818 variants. Also explicitly handle
+all variants during probe, returning -ENODEV for unrecognised variants.
 
-I would still strive to do this at init() time instead of asking users
-to call a function for that.
+Fixes: dc79054a64b3 ("rtc: rk808: Add RK809 and RK817 support.")
+Link: https://github.com/rockchip-linux/kernel/commit/c44e5e04a470d8aae3d24cf29e83afd02cd42aba
+Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
+[Kanishka: use bool instead of flag, handle variants explicitly]
+Signed-off-by: Kanishka Purohit <git@1nfr4.red>
+---
+ drivers/rtc/rtc-rk808.c | 36 +++++++++++++++++++++++++++++-------
+ 1 file changed, 29 insertions(+), 7 deletions(-)
 
-> +{
-> +	isp->params.reset_buf = devm_kzalloc(isp->dev, isp->params.max_size,
-> +					     GFP_KERNEL);
-> +	if (!isp->params.reset_buf)
-> +		return -ENOMEM;
-> +
-> +	isp->params.reset_buf->version = V4L2_ISP_PARAMS_VERSION_V0;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(v4l2_isp_params_init_reset_buf);
-> +
-> +static void v4l2_isp_params_update_reset_buf(struct v4l2_isp *isp,
+diff --git a/drivers/rtc/rtc-rk808.c b/drivers/rtc/rtc-rk808.c
+index 718f19b59..37cc3133d 100644
+--- a/drivers/rtc/rtc-rk808.c
++++ b/drivers/rtc/rtc-rk808.c
+@@ -54,10 +54,11 @@ struct rk808_rtc {
+ 	struct rtc_device *rtc;
+ 	struct rk_rtc_compat_reg *creg;
+ 	int irq;
++	bool nov31_bug;
+ };
+ 
+ /*
+- * The Rockchip calendar used by the RK808 counts November with 31 days. We use
++ * The calendar used by the RK808/RK818 counts November with 31 days. We use
+  * these translation functions to convert its dates to/from the Gregorian
+  * calendar used by the rest of the world. We arbitrarily define Jan 1st, 2016
+  * as the day when both calendars were in sync, and treat all other dates
+@@ -136,7 +137,10 @@ static int rk808_rtc_readtime(struct device *dev, struct rtc_time *tm)
+ 	tm->tm_mon = (bcd2bin(rtc_data[4] & MONTHS_REG_MSK)) - 1;
+ 	tm->tm_year = (bcd2bin(rtc_data[5] & YEARS_REG_MSK)) + 100;
+ 	tm->tm_wday = bcd2bin(rtc_data[6] & WEEKS_REG_MSK);
+-	rockchip_to_gregorian(tm);
++
++	if (rk808_rtc->nov31_bug)
++		rockchip_to_gregorian(tm);
++
+ 	dev_dbg(dev, "RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
+ 
+ 	return ret;
+@@ -150,7 +154,10 @@ static int rk808_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	int ret;
+ 
+ 	dev_dbg(dev, "set RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
+-	gregorian_to_rockchip(tm);
++
++	if (rk808_rtc->nov31_bug)
++		gregorian_to_rockchip(tm);
++
+ 	rtc_data[0] = bin2bcd(tm->tm_sec);
+ 	rtc_data[1] = bin2bcd(tm->tm_min);
+ 	rtc_data[2] = bin2bcd(tm->tm_hour);
+@@ -206,7 +213,9 @@ static int rk808_rtc_readalarm(struct device *dev, struct rtc_wkalrm *alrm)
+ 	alrm->time.tm_mday = bcd2bin(alrm_data[3] & DAYS_REG_MSK);
+ 	alrm->time.tm_mon = (bcd2bin(alrm_data[4] & MONTHS_REG_MSK)) - 1;
+ 	alrm->time.tm_year = (bcd2bin(alrm_data[5] & YEARS_REG_MSK)) + 100;
+-	rockchip_to_gregorian(&alrm->time);
++
++	if (rk808_rtc->nov31_bug)
++		rockchip_to_gregorian(&alrm->time);
+ 
+ 	ret = regmap_read(rk808_rtc->regmap, rk808_rtc->creg->int_reg, &int_reg);
+ 	if (ret) {
+@@ -257,7 +266,9 @@ static int rk808_rtc_setalarm(struct device *dev, struct rtc_wkalrm *alrm)
+ 	dev_dbg(dev, "alrm set RTC date/time %ptRd(%d) %ptRt\n",
+ 		&alrm->time, alrm->time.tm_wday, &alrm->time);
+ 
+-	gregorian_to_rockchip(&alrm->time);
++	if (rk808_rtc->nov31_bug)
++		gregorian_to_rockchip(&alrm->time);
++
+ 	alrm_data[0] = bin2bcd(alrm->time.tm_sec);
+ 	alrm_data[1] = bin2bcd(alrm->time.tm_min);
+ 	alrm_data[2] = bin2bcd(alrm->time.tm_hour);
+@@ -386,13 +397,24 @@ static int rk808_rtc_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	switch (rk808->variant) {
++	case RK805_ID:
++	case RK816_ID:
++		rk808_rtc->creg = &rk808_creg;
++		rk808_rtc->nov31_bug = false;
++		break;
++	case RK808_ID:
++	case RK818_ID:
++		rk808_rtc->creg = &rk808_creg;
++		rk808_rtc->nov31_bug = true;
++		break;
+ 	case RK809_ID:
+ 	case RK817_ID:
+ 		rk808_rtc->creg = &rk817_creg;
++		rk808_rtc->nov31_bug = false;
+ 		break;
+ 	default:
+-		rk808_rtc->creg = &rk808_creg;
+-		break;
++		dev_err(&pdev->dev, "Unsupported RK8xx ID %lx\n", rk808->variant);
++		return -ENODEV;
+ 	}
+ 	platform_set_drvdata(pdev, rk808_rtc);
+ 	rk808_rtc->regmap = dev_get_regmap(pdev->dev.parent, NULL);
+-- 
+2.98.0
 
-'_params_' here it's fine maybe as this only applies to paramters
-
-nit: I would use the term 'snapshot' for whatever refers to this
-'most recent version of the isp parameters' buffer. The fact you use
-it for reset handling is a bit orthogonal imho.
-
-> +					     const struct v4l2_isp_params_block_header *block,
-> +					     const struct v4l2_isp_params_block_type_info *info)
-> +{
-> +	struct v4l2_isp_params_buffer *buffer = isp->params.reset_buf;
-> +	struct v4l2_isp_params_block_header *new_block;
-> +	struct v4l2_isp_params_block_header *old_block;
-> +
-> +	/*
-> +	 * If the reset buffer was never initialised then the driver didn't ask
-> +	 * us to handle this and we can just do nothing.
-> +	 */
-> +	if (!buffer) {
-> +		dev_dbg(isp->dev, "Reset buffer is not initialised\n");
-
-If this is an expected condition, there is no reason to debug it
-
-> +		return;
-> +	}
-> +
-> +	v4l2_isp_params_for_each_block(buffer, old_block) {
-> +		if (old_block->type != block->type)
-> +			continue;
-> +
-> +		memcpy(old_block, block, block->size);
-> +		return;
-> +	}
-> +
-> +	/*
-> +	 * If we didn't find an existing stored copy for the given block type
-> +	 * then we simply add it to the end of the array.
-> +	 */
-> +	new_block = (struct v4l2_isp_params_block_header *)
-> +		&buffer->data[buffer->data_size];
-> +
-> +	/*
-> +	 * This looks awkward! We're memcpy()ing with block->size but setting
-> +	 * new_block->size with info->size. The reason is that the source buffer
-> +	 * might have only contained the block header rather than a full block.
-
-Empty line
-
-> +	 * In that case, we need to only memcpy() the amount of space that it
-> +	 * actually used in the source buffer.
-
-	 * In that case, we need to only memcpy() the amount of space that it
-	 * actually used in the source buffer but advance the header
-         * pointer of the full block size.
-
-> +	 *
-> +	 * In future though userspace might queue a buffer with a full block for
-> +	 * the same block type. If we only reserved here enough space for the
-> +	 * header then things would need to be rearranged in the reset buffer.
-> +	 * Much easier to just reserve enough space for the full block right
-> +	 * away.
-
-And maybe you can drop this additional paragraph with the above
-suggestions.
-
-
-> +	 */
-> +	memcpy(new_block, block, block->size);
-> +	new_block->size = info->size;
-> +	buffer->data_size += new_block->size;
-> +}
-> +
->  int v4l2_isp_params_validate_buffer_size(struct v4l2_isp *isp,
->  					 struct vb2_buffer *vb)
->  {
-> @@ -170,6 +233,8 @@ int v4l2_isp_params_validate_buffer(struct v4l2_isp *isp, struct vb2_buffer *vb,
->  		if (info->block_validate && info->block_validate(dev, block))
->  			return -EINVAL;
->
-> +		v4l2_isp_params_update_reset_buf(isp, block, info);
-> +
->  		block_offset += block->size;
->  		buffer_size -= block->size;
->  	}
-> diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
-> index 5f13651b53d3c06fc676b32826daa68ad77b5cf6..4cd1f088f030e524553f4962c44a398ee27eb4eb 100644
-> --- a/include/media/v4l2-isp.h
-> +++ b/include/media/v4l2-isp.h
-> @@ -72,6 +72,8 @@ struct v4l2_isp_params_block_type_info {
->   * @dev: pointer to the &struct device associated with the ISP
->   * @params: sub-struct holding data related to the V4L2 ISP parameters
->   * @params.types_info: pointer to array of params block information structs
-> + * @params.reset_buf: pointer to a buffer containing a copy of any block
-> + *		      flagged as needing re-application on device reset
-
-The flag is gone as far as I can tell
-
->   * @params.num_block_types: number of possible params block types
->   * @params.max_size: maximum size in bytes of the data member of
->   *		     &struct v4l2_isp_params_buffer
-> @@ -88,6 +90,7 @@ struct v4l2_isp {
->
->  	struct {
->  		const struct v4l2_isp_params_block_type_info *types_info;
-> +		struct v4l2_isp_params_buffer *reset_buf;
->  		size_t num_block_types;
->  		size_t max_size;
->  	} params;
-> @@ -104,6 +107,18 @@ struct v4l2_isp {
->   */
->  int v4l2_isp_validate(struct v4l2_isp *isp);
->
-> +/**
-> + * v4l2_isp_params_init_reset_buf - Init a buffer to store device reset data
-> + * @isp: pointer to the &struct v4l2_isp to allocate the buffer for
-> + *
-> + * This function allocates memory for &struct v4l2_isp.params.reset_buf, which
-> + * is intended to be populated with the "last seen" copy of each parameter block
-> + * queued by userspace.
-> + *
-> + * @return 0 on success, -ENOMEM on failure
-> + */
-> +int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp);
-> +
->  /**
->   * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
->   * @isp: the driver's &struct v4l2_isp pointer
->
-> --
-> 2.43.0
->
->
 
 _______________________________________________
 Linux-rockchip mailing list
