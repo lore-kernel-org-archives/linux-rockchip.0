@@ -2,110 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D25606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 17:01:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DBE606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 17:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o1/orW5S;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvJF4d3Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y5aF5v+5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJvEp1Wo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:Cc:Date:
-	In-Reply-To:From:Subject:Mime-Version:Reply-To:Content-ID:Content-Description
-	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v8FxvPUEoirztUy1DeYnm2uBl4A6PQC8UTSz5FuAsGs=; b=o1/orW5SXQ81jez0EIEMD/1E7O
-	NAgdo3T8mdcTHNwjMAM96m8ZGcqlvJyd3SRppELziM75TLjTPdt4oMhBVgeCxxrz/MN/mmEa7CbJY
-	TyHJ2fihc7Su/btRU8lKHWQLBQhgt2FZUvzejANU/hAq6Th3XZM+dZZc2w/5q5Rs5obxFgHWT6mdk
-	kyvWLuZWoPfByEyKGHtOcIKKcQETJAbY4XYzPDDKhhFEAnoK1hueGl57qZHS1r1aamQHRPO5G3ogu
-	ri40qdsmhoJHvou73kEaaj+LJowXvsisICbOcAwpWYpxWcbukoWsqqyN4KAR18tLS3HFKZ8XshoDC
-	abMZjTGQ==;
+	bh=GMx4Fm+5GWV2dE/NJTmfnmRuOVEoGgoS1AyqKSDEFkE=; b=Y5aF5v+5WxnLWXVd8VU+hdAWx9
+	oitBS1SHREqh04G3qWBO+7sMETzyrlQYAbUVA+uYw5PC1v81VfxqoCOi1HIZD7X90i+DCuLqa+0Nd
+	oAAEh4CdnlIuxo8+csJd4cUmh3tONrOqvpjZKXEARM+Ut5yKQN1JvFH0M8B09AexjIZqEKSYYmzxA
+	uOX5i6fKW8Ad8nDS7IQfcSJ1hhKzyJ6cWl4TYX3gGUdWxW7kghRE6mGqgkpJ4AYZDotUgL5X32ilX
+	NCe+mLO3UFWECJw+Urrpr6XT0qrmMiK/1vwIq/fQGt2igG7Pe2QQiP0hK6VNnodj2s77AdPz8TZuc
+	y3+t5zLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjJWL-00000000KVb-1Uuh;
-	Thu, 31 Dec 2026 17:00:57 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xjJvf-00000000LfP-1IWv;
+	Thu, 31 Dec 2026 17:27:07 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjJWJ-00000000KUb-0SU2
+	id 1xjJvb-00000000Lf2-1GOu
 	for linux-rockchip@lists.infradead.org;
-	Thu, 31 Dec 2026 17:00:57 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso5057515f8f.2
-        for <linux-rockchip@lists.infradead.org>; Thu, 31 Dec 2026 09:00:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798736453; x=1799341253; darn=lists.infradead.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BV2Z7LtYPs/3NVpVV74k5mguGOE2H40OVwit8vElBHY=;
-        b=bvJF4d3YVVeGnaygq4dDl/cHPsfx8l6F/nxNQQFiFep1qhsj1Y+QPndatQ8DjAvCv8
-         j8dsHp18ISHYMbtjK8rYD8YptEFUAGlhMiDa+/mEPCVCJ7uLSDHbWyHpr2WTs+9i+acg
-         LzPMI6SjjSecBNFmBz3vU63vJ6U3YjoHrfdbFLLfG7P5C91XYqxcCGtnfH2q/Kph8myG
-         xVJCRmB9Ai5NbKNnd5nwmWONAZyeeveQWtmh5XEpy/SERGstx1W6ElkbWY9/D8YMU2pO
-         Tz4vGcCGDY98sjNTt7tUAfHUK5KqQpfH2nWpba2oZt94Jb+FBKSmOx30SfYajmKGocTP
-         EIuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798736453; x=1799341253;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BV2Z7LtYPs/3NVpVV74k5mguGOE2H40OVwit8vElBHY=;
-        b=K3Lb18DLi7rC7JWyf98JIkMwFxEOU6hFWf9Bg6bBIo0MBdYGGupxs6qwpD3EWcQyjE
-         UNzCt+kiygoX0ii1iWLCf9y47YsQxFbbRu3TOCj2TmhmoxbnGOaXedwUHjIDyWsr9WvU
-         kxt1FxwZvS9zw2uYXZx87XQ6AmmLYvIfDJZ6nYOvwzEzxVSRhMOPxu0gsr6ndZrT6m9I
-         595MUHlv9BIr8jR9jRAGf2bgLg6beZspf3x9NaVSaEBlzOqEICCdZMn1CpFsb0NgeQjN
-         crUGbQ4EyFrNAYSjpLaXkIlcDKJYzcCalxyiSGlb4c/qJcJwsqDbTA8U4nZaG40fdR/k
-         W0Fg==
-X-Forwarded-Encrypted: i=1; AL+hErGdXgVTxUbZssiTyNf2zZ34fXXJWwTe39iH5zFGpvkSTGGRXt8bh9IZxXHevJVH2QVUvc4B5GfjwubwCRnjUw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGwRydzZwOcvH0goIkSft+Uhl2yXMNmFGx+Ykl6apKK7DhVPRrQ
-	nwe0TlKhg0jsTYsvFVLBzuMY4hNpllSFWjRdjlS4ogsflR8Umc8XjGg=
-X-Gm-Gg: AZFdTZdMvueTVPYn40wbzDwCKO77oHUftdaSlu+hNW6EyXXvp1/GvcY/I8uE1Mas/I6
-	Z6ca0UD/zd222kGKKdV5Gat2FIOkplR2iyquJdHBRJlZWCUD0kKcFAgX1g+d8EI8ZjWVprKFVrD
-	NPpr/dYO8kbpIqHI1YnEuhvbKE4KxBI502mtaF0cjEfQd74JiER9X98Y0pTsqGCQfkb4nINreEv
-	ScFYbftYD5hRBDuMzleNW17I5I+GKPbjGWnlTm9GO+jj3x1xt4P9XLpY+HEwm3VcjhHuJjJPOiU
-	BFFI2YrlS6HPz9zCtvxkcsTXNxbH5QWZpDYQqY8Ths9e86ete6Nr4REcjoLiyxA5K7Jm5bkLiub
-	IUrLdJSRwblli0xm2qeD6+9TbGduiVnJ7Lj0aiu5/dgSeBEa67Sc8eaoGPJN2w1nYy0NCYr+ZUF
-	gf13WXxTqf01geL01pUzS9zeTqQCH3q9vd+oaWZLyBsBq0F7wrIZj1fbSQTvMz7U06TFgSPZGaT
-	+fNdBS3bYMgzuqAJEf5ySkW+rTc44cWBU9yc+YZ09kvqIj3GRIn9EqBaSwWLzsGALlUDejX9jmo
-	oL/4vUa5vsIdb9oSWbD3OR7mjbc2TPPrEFNm4O2PtcBOQwGTMSGbfh1izwTDgrkUAr21cWIWr1f
-	gc1KmMS05i1fpDa3NOxIyLwvbLFFiLfs=
-X-Received: by 2002:a05:600c:4e89:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdcf8cc990mr496935795e9.20.1798736452759;
-        Thu, 31 Dec 2026 09:00:52 -0800 (PST)
-Received: from smtpclient.apple ([151.57.14.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm57236723f8f.51.2026.12.31.09.00.50
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 31 Dec 2026 09:00:52 -0800 (PST)
+	Thu, 31 Dec 2026 17:27:05 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E6A8C4E403A0;
+	Thu, 31 Dec 2026 17:26:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A5CD4608A6;
+	Thu, 31 Dec 2026 17:26:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C6B211550051;
+	Thu, 31 Dec 2026 18:26:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798738013; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=tllluvijBF8G/Wu1Eow2EijovA2R6tf4hlW9xGnFKTU=;
+	b=JJvEp1WoNL7Glb4YOiz+yuzKwfQwbrILWugAHeu2tJwxuDbnBuU8DiwPhtfryDqXxLM8uk
+	Z60g+osTOVnD3gfiMVdmBX2BAA76gXT7CkZZLX6XffJxFVjFpSegeRy3vKGTGBKy7nbKeW
+	fDG6YmGntGTV3kueIw28WcVC3QXIGx5G6BQoCs/iipJ7OsUt3uMiUThAnW9+vF597/2Ups
+	LqeTh9RwykaWtrwXJJTRS7707Brr5BilD5HugzRjPHJrmEpnLZWHIGWcpM5svrordZDtkt
+	pHm9c4sDKZJ0ll5h2yOzLsp5kQe+Oy5agxteRrqM3TPl+5MSbQHA347r48d9NQ==
+Date: Thu, 31 Dec 2026 18:26:47 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Kanishka Purohit <git@1nfr4.red>
+Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>
+Subject: Re: [PATCH] rtc: rk808: Only correct for Nov 31 bug on affected
+ variants
+Message-ID: <202612311726473eb9e4c3@mail.local>
+References: <20261231104856.2345078-1-git@1nfr4.red>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from
- probe
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <20261230-062009-re-ef6aebf6@iav.lv>
-Date: Thu, 31 Dec 2026 18:00:39 +0100
-Cc: Jiaxing Hu <gahing@gahingwoo.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- Diederik de Haas <diederik@cknow-tech.com>,
- Jonas Karlman <jonas@kwiboo.se>,
- linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
- <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
- <20261230041724.3140293-1-gahing@gahingwoo.com>
- <20261230-062009-re-ef6aebf6@iav.lv>
-To: Igor Velkov <iav@iav.lv>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261231104856.2345078-1-git@1nfr4.red>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_090055_161334_0EEA019B 
-X-CRM114-Status: GOOD (  16.41  )
+X-CRM114-CacheID: sfid-20261231_092703_622312_7AC39257 
+X-CRM114-Status: GOOD (  22.87  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,39 +77,129 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-You're right, I missed that path. If the committed state has scrambling or FRL, the reconnect already does the modeset, so my hunk isn't needed for the case I described.
-The only gap I still see is a mode that runs on TMDS at 340 MHz or less, without scrambling. drm_connector_hdmi_sync_scdc() returns early there. If the new sink supports FRL and its max TMDS clock is below that rate, the next commit with the same mode switches the config to FRL without a modeset. This is again from reading the code, and I don't know of a display like that, so it probably belongs with your theoretical cases.
-I can test the next version on my ROCK 5B+ with an LG C1.
+On 31/12/2026 16:18:56+0530, Kanishka Purohit wrote:
+> From: Elaine Zhang <zhangqing@rock-chips.com>
+> 
+> The Rockchip RTCs in the RK808 and RK818 have a hardware bug where November
+> has 31 days. This driver previously erronously applied the fix for those
+> to all Rockchip RTCs. Per a commit in the vendor tree, this bug has been
+> fixed in other variants.
+> 
+> Gate the compensation of the bug behind a per-device `nov31_bug` flag,
+> enabled only for the RK808 and RK818 variants. Also explicitly handle
+> all variants during probe, returning -ENODEV for unrecognised variants.
+> 
+> Fixes: dc79054a64b3 ("rtc: rk808: Add RK809 and RK817 support.")
+> Link: https://github.com/rockchip-linux/kernel/commit/c44e5e04a470d8aae3d24cf29e83afd02cd42aba
+> Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
+> [Kanishka: use bool instead of flag, handle variants explicitly]
+> Signed-off-by: Kanishka Purohit <git@1nfr4.red>
+> ---
+>  drivers/rtc/rtc-rk808.c | 36 +++++++++++++++++++++++++++++-------
+>  1 file changed, 29 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-rk808.c b/drivers/rtc/rtc-rk808.c
+> index 718f19b59..37cc3133d 100644
+> --- a/drivers/rtc/rtc-rk808.c
+> +++ b/drivers/rtc/rtc-rk808.c
+> @@ -54,10 +54,11 @@ struct rk808_rtc {
+>  	struct rtc_device *rtc;
+>  	struct rk_rtc_compat_reg *creg;
+>  	int irq;
+> +	bool nov31_bug;
+>  };
+>  
+>  /*
+> - * The Rockchip calendar used by the RK808 counts November with 31 days. We use
+> + * The calendar used by the RK808/RK818 counts November with 31 days. We use
+>   * these translation functions to convert its dates to/from the Gregorian
+>   * calendar used by the rest of the world. We arbitrarily define Jan 1st, 2016
+>   * as the day when both calendars were in sync, and treat all other dates
+> @@ -136,7 +137,10 @@ static int rk808_rtc_readtime(struct device *dev, struct rtc_time *tm)
+>  	tm->tm_mon = (bcd2bin(rtc_data[4] & MONTHS_REG_MSK)) - 1;
+>  	tm->tm_year = (bcd2bin(rtc_data[5] & YEARS_REG_MSK)) + 100;
+>  	tm->tm_wday = bcd2bin(rtc_data[6] & WEEKS_REG_MSK);
+> -	rockchip_to_gregorian(tm);
+> +
+> +	if (rk808_rtc->nov31_bug)
+> +		rockchip_to_gregorian(tm);
+> +
+>  	dev_dbg(dev, "RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
+>  
+>  	return ret;
+> @@ -150,7 +154,10 @@ static int rk808_rtc_set_time(struct device *dev, struct rtc_time *tm)
+>  	int ret;
+>  
+>  	dev_dbg(dev, "set RTC date/time %ptRd(%d) %ptRt\n", tm, tm->tm_wday, tm);
+> -	gregorian_to_rockchip(tm);
+> +
+> +	if (rk808_rtc->nov31_bug)
+> +		gregorian_to_rockchip(tm);
+> +
+>  	rtc_data[0] = bin2bcd(tm->tm_sec);
+>  	rtc_data[1] = bin2bcd(tm->tm_min);
+>  	rtc_data[2] = bin2bcd(tm->tm_hour);
+> @@ -206,7 +213,9 @@ static int rk808_rtc_readalarm(struct device *dev, struct rtc_wkalrm *alrm)
+>  	alrm->time.tm_mday = bcd2bin(alrm_data[3] & DAYS_REG_MSK);
+>  	alrm->time.tm_mon = (bcd2bin(alrm_data[4] & MONTHS_REG_MSK)) - 1;
+>  	alrm->time.tm_year = (bcd2bin(alrm_data[5] & YEARS_REG_MSK)) + 100;
+> -	rockchip_to_gregorian(&alrm->time);
+> +
+> +	if (rk808_rtc->nov31_bug)
+> +		rockchip_to_gregorian(&alrm->time);
+>  
+>  	ret = regmap_read(rk808_rtc->regmap, rk808_rtc->creg->int_reg, &int_reg);
+>  	if (ret) {
+> @@ -257,7 +266,9 @@ static int rk808_rtc_setalarm(struct device *dev, struct rtc_wkalrm *alrm)
+>  	dev_dbg(dev, "alrm set RTC date/time %ptRd(%d) %ptRt\n",
+>  		&alrm->time, alrm->time.tm_wday, &alrm->time);
+>  
+> -	gregorian_to_rockchip(&alrm->time);
+> +	if (rk808_rtc->nov31_bug)
+> +		gregorian_to_rockchip(&alrm->time);
+> +
+>  	alrm_data[0] = bin2bcd(alrm->time.tm_sec);
+>  	alrm_data[1] = bin2bcd(alrm->time.tm_min);
+>  	alrm_data[2] = bin2bcd(alrm->time.tm_hour);
+> @@ -386,13 +397,24 @@ static int rk808_rtc_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>  
+>  	switch (rk808->variant) {
+> +	case RK805_ID:
+> +	case RK816_ID:
+> +		rk808_rtc->creg = &rk808_creg;
+> +		rk808_rtc->nov31_bug = false;
+> +		break;
+> +	case RK808_ID:
+> +	case RK818_ID:
+> +		rk808_rtc->creg = &rk808_creg;
+> +		rk808_rtc->nov31_bug = true;
+> +		break;
+>  	case RK809_ID:
+>  	case RK817_ID:
+>  		rk808_rtc->creg = &rk817_creg;
+> +		rk808_rtc->nov31_bug = false;
+>  		break;
+>  	default:
+> -		rk808_rtc->creg = &rk808_creg;
+> -		break;
+> +		dev_err(&pdev->dev, "Unsupported RK8xx ID %lx\n", rk808->variant);
 
-Happy new year!
+This message should be dropped, the code will never be reached.
 
-Sav
 
-> Il giorno 30 dic 2026, alle ore 05:26, Igor Velkov <iav@iav.lv> ha scritto:
-> 
-> On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
->> The patch itself is fine, but it uncovers a missing clock: vdec_mmu in
->> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
-> 
-> Thanks for tracking this down. Please send the DTS and binding change, and
-> mark the DTS part for stable too.
-> 
->> Since this is marked for stable,
->> could you hold it until that is in, or keep the clocks on from probe for
->> the RK3576?
-> 
-> Holding it is fine with me: it should not reach a release or stable before
-> the DTS change.
-> 
-> Igor
-
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
 _______________________________________________
 Linux-rockchip mailing list
