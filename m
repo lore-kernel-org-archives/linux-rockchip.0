@@ -2,76 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0694606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 09:48:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D2606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 10:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=feJX5vwO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=MbLJU4Gd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZkYCFDMa;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Up8ra8O9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IfUf6SFIfbilQrbLIw+LRAkL0EsC8C6RUu56KK7c+Ms=; b=feJX5vwOnq+ZtE2nr1Z+2qdw4N
-	XqBNcoPtcamgcu/4nwfTLDrwdsvbNzB+emkQYm+F0OpRkqj0O8a9yzOh2wn2YqW5WHjca0QUtC7b+
-	LxPRMk7gbnLVlKniCOy79JY/lsOUgRoXF+UCSAh0MYXuFHOLZ0t496aUix9tt0dD9d+MqSEOP3Y7q
-	SdrmNjEDpS0ve9gEuhxmUM0jnHdWQUFtPlngo1vSsS2xu50oAxHWC1DqTTD/HhVJMein6qE8HlYss
-	VfHpQFkc/sic/dPWBJF/nNwYaTdKXB+MKL1t0GyTeVy9hZNlzVYW/YWWtF6Fz4f0OcYtkO5KaZn90
-	Gdojh6yQ==;
+	bh=GFMeIKjreq3iIKOiuGp3u0zhg0PTJJezRB3ywP2QpNA=; b=ZkYCFDMa0v6X1+Mv387sz0NuDk
+	65OqqdGnyzreFlV4nO/E+eNUhE6tinZVHgmBrQ/teFd08tCRrnxczPNKgo7sZ2/cL7QKZsCOrmIH3
+	0xKUq214+PVXUW1Br2HF08IC48gEOO67OdVN7YZlhmEuAAcYoIW6gZHmq47nwumPtHLF85HwMIAQS
+	v36KZM2qvoFBJ6iDlFDkCubL6nEsMRgJ3jZ9+7A0CdH9sFcd4Vi30xWxvp60HG4T18m1e1CiZxVqd
+	f31kP2PzWfoeUJoB/YNE0yjSbTnUj9Fk2d2ut8Mtqp0kwT5OLfKEHqu03FWZ/FR+n7dtvjrUOPgwh
+	5uIqPjJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjClT-000000079Yo-3Hmw;
-	Thu, 31 Dec 2026 09:48:07 +0000
-Received: from smtpcmd13147.aruba.it ([62.149.156.147])
+	id 1xjD0V-00000007Ajt-3ljp;
+	Thu, 31 Dec 2026 10:03:39 +0000
+Received: from [213.167.242.64] (helo=perceval.ideasonboard.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCl4-000000079IA-2Sro
-	for linux-rockchip@lists.infradead.org;
-	Thu, 31 Dec 2026 09:47:48 +0000
-Received: from localhost.localdomain ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id jCl0xwck0ct6mjCl1xe4rg; Thu, 31 Dec 2026 10:47:39 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798710459; bh=8v2lebMQlsyy0oXYQfgkKdduPntTNny0DeN9ZUcnGlo=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=MbLJU4GdxuyBZceYUbCq9URHECIluGNF5BQEMuCWtuGNef3+W3Dn8okdTaszkv2Tw
-	 ndoeNJQUbOpLk53ZceXnlfXXAP8HNCC9yVloCD8skTGQo9pN6sSuR+HOtjAXet4DED
-	 lSYgDPSWv71EgbWfiF3z/6cSuNogtgSPtmLhYJbR7q3BnuYfdGi3eEFD/9wFMT8SMw
-	 6ZnVZJurBllhkO1wlKI8Ar8V4fOtrlLM/I5VLaapMRFa5U8IE7L7CVFfchVgHW1lZA
-	 Q3w8Zz29UoaM5xPm91SpTnge9Fz7nEZ8VM0nFQXe/1ZXq+P/Tun8mlazCX5dRo1VnD
-	 VIKS36wCR+KJA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Elaine Zhang <zhangqing@rock-chips.com>,
-	Finley Xiao <finley.xiao@rock-chips.com>,
-	Jagan Teki <jagan@amarulasolutions.com>,
-	linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH v2 2/3] clk: rockchip: allow to limit the input rate of fractional dividers
-Date: Thu, 31 Dec 2026 10:47:36 +0100
-Message-ID: <20261231094737.1916649-3-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261231094737.1916649-1-giulio.benetti@benettiengineering.com>
-References: <20261231094737.1916649-1-giulio.benetti@benettiengineering.com>
+	id 1xjD0O-00000007Ah9-1wvL;
+	Thu, 31 Dec 2026 10:03:33 +0000
+Received: from ideasonboard.com (unknown [93.65.100.155])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E32ED593;
+	Thu, 31 Dec 2026 11:00:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798711220;
+	bh=i/eluf/659WboDZKtu+7oSwZ1jkaXnq+HPT1O1OW2Dw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Up8ra8O9Hxc5vG887jOaixZeq/NRxvNWm6giOzt4fmq/VwEHBPLZQqlS26ncg2Jxh
+	 2Fjx0//Z6fWo4ii2sGD2p3bzsaJcPB0W3aeBlUbQYWCiTHqIK5qvfm1BJ9k2U5SAib
+	 I3ctALxf8M9exnN+R4G58zT801Ec4fZ5QCvevURQ=
+Date: Thu, 31 Dec 2026 11:03:17 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Daniel Scally <dan.scally@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
+	Dafna Hirschfeld <dafna@fastmail.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/7] media: v4l2-isp: Hold v4l2-isp data in central
+ struct
+Message-ID: <azYnVy4h32Qd6l6q@zed>
+References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+ <20261218-v4l2-isp-resume-v2-2-f0b5fb6c22ca@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfNK0+0r5KSKxARbeNDhlSw2EKir5QOo8rFFRw6P+wCV2QmvOgrLuNgaTdv0nhb/R7cYxS5pO5IiMwfqcyb+770Ar67wvFLc+8q3LSIfhkR4M1etp/Nu+
- ccsAN5WBzsukCxTsIuHOu8r90gIFcuA9m3Io/9xPwS4nFfOQ1j6vFK4F6mj9AHBguuOtz0r9Z1p4jHIVIMQ2C4Uy8RyTKURTGZqNE9enWbjOlMJ4adXn1Neo
- pFVG8tasw4ZwJPrKXjgJncyrq3/OXSqhhh92HDuyoIEqwKH8A2XDfSpI2HPFX6/9FDE3S7qcfK9liy+GA8Yl/D1Kzpj6KmjvZuWnBA7Pt5xtGCAgAuGnR9Tt
- h++V7BsOwlg3vPs9JpZOZfBs1Q8lH6cvJXea3pmOeVpmUHFyTd9wDujUjsjMGNJarUC9HIjsGFwa9HPVViD4VSUJI8a+qlqssHseOCoi101um5lf8CVdi1p9
- jNPYDtbxObmTaH4Kf7c6/+x+0n1hinpGXGX3PlemaAbUOaRkVsS8iuC0bs92pauv6H6tfYxqyjIdEfqRxYihXGgZavG+PC8XI1xbQ29UyBduW2aImJqPe8S1
- FzjBGd7hKjTx0NyLWlBCsV2h6RK49EAfSjRylpmElhXYyOckxfCbIlfQKr3g4O91HEXi6WUwsEqdNRFpWTOLAnYe
+Content-Disposition: inline
+In-Reply-To: <20261218-v4l2-isp-resume-v2-2-f0b5fb6c22ca@ideasonboard.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_014743_363845_B0B21C26 
-X-CRM114-Status: GOOD (  15.70  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261231_020332_658626_47F623CC 
+X-CRM114-Status: GOOD (  39.91  )
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,160 +74,205 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Finley Xiao <finley.xiao@rock-chips.com>
+Hi Dan
 
-The fractional dividers of some Rockchip SoCs only work up to a maximum
-input rate, lower than the rate of the PLLs that feed them. The driver does
-not know about it and always asks for the full PLL rate when it needs more
-precision.
+On Fri, Dec 18, 2026 at 09:26:19AM +0000, Daniel Scally wrote:
+> Hold v4l2-isp related data in a new struct v4l2_isp to facilitate the
+> easier use of driver-defined data in v4l2-isp itself. Provide a
+> function to validate the driver's definition of data to make sure that
+> we have everything that we need.
+>
+> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+> ---
+> Changes in v2:
+>
+>         - None
+> ---
+>  drivers/media/v4l2-core/v4l2-isp.c | 41 ++++++++++++++++++++
+>  include/media/v4l2-isp.h           | 79 ++++++++++++++++++++++++++++----------
+>  2 files changed, 99 insertions(+), 21 deletions(-)
+>
+> diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
+> index 8e6c2ef326aaa63e00332bcdac8ebdf6da059f44..a979c0690d19d9956a45657561b510546b3aa8c2 100644
+> --- a/drivers/media/v4l2-core/v4l2-isp.c
+> +++ b/drivers/media/v4l2-core/v4l2-isp.c
+> @@ -13,6 +13,47 @@
+>
+>  #include <media/videobuf2-core.h>
+>
+> +int v4l2_isp_validate(struct v4l2_isp *isp)
 
-Add COMPOSITE_FRACMUX_LIMIT(), which takes that maximum rate. When the PLL
-is faster, let the integer divider in front of the fractional one bring the
-rate below the limit. Nothing changes for the clocks without a limit.
+This might seem like name nitpicking, but I would call this
+v4l2_isp_init() and, looking at the rest of the patches, also
+allocate the "reset" buffer at init time, which also gives a good
+use of "dev" and max_size
 
-Link: https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
-Link: https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
-Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
-Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
-Signed-off-by: Jagan Teki <jagan@amarulasolutions.com>
-[Giulio: rebase, keep the limit inside the Rockchip driver, don't refuse
- rates above 1/20 of the input rate, reword the commit log]
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- drivers/clk/rockchip/clk.c | 25 +++++++++++++++++++++----
- drivers/clk/rockchip/clk.h | 21 +++++++++++++++++++++
- 2 files changed, 42 insertions(+), 4 deletions(-)
+> +{
+> +	/* We require a device pointer for debugging purposes */
+> +	if (!isp->dev)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * We need to know how big the data member of the params buffer can get
+> +	 */
 
-diff --git a/drivers/clk/rockchip/clk.c b/drivers/clk/rockchip/clk.c
-index bb148737b5ae..9783d780d8e2 100644
---- a/drivers/clk/rockchip/clk.c
-+++ b/drivers/clk/rockchip/clk.c
-@@ -134,11 +134,16 @@ struct rockchip_clk_frac {
- 
- 	bool					rate_change_remuxed;
- 	int					rate_change_idx;
-+
-+	unsigned long				max_prate;
- };
- 
- #define to_rockchip_clk_frac_nb(nb) \
- 			container_of(nb, struct rockchip_clk_frac, clk_nb)
- 
-+#define to_rockchip_clk_frac_div(_div) \
-+			container_of(_div, struct rockchip_clk_frac, div)
-+
- static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
- 					 unsigned long event, void *data)
- {
-@@ -177,20 +182,31 @@ static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
- /*
-  * fractional divider must set that denominator is 20 times larger than
-  * numerator to generate precise clock frequency.
-+ *
-+ * Some fractional dividers do not work above a maximum input rate. In that
-+ * case let the integer divider in front of them bring the rate below it.
-  */
- static void rockchip_fractional_approximation(struct clk_hw *hw,
- 		unsigned long rate, unsigned long *parent_rate,
- 		unsigned long *m, unsigned long *n)
- {
- 	struct clk_fractional_divider *fd = to_clk_fd(hw);
--	unsigned long p_rate, p_parent_rate;
-+	struct rockchip_clk_frac *frac = to_rockchip_clk_frac_div(fd);
-+	unsigned long max_prate = frac->max_prate;
-+	unsigned long p_rate, p_parent_rate, div;
- 	struct clk_hw *p_parent;
- 
- 	p_rate = clk_hw_get_rate(clk_hw_get_parent(hw));
--	if ((rate * 20 > p_rate) && (p_rate % rate != 0)) {
-+	if (((rate * 20 > p_rate) && (p_rate % rate != 0)) ||
-+	    (max_prate && p_rate > max_prate)) {
- 		p_parent = clk_hw_get_parent(clk_hw_get_parent(hw));
- 		p_parent_rate = clk_hw_get_rate(p_parent);
- 		*parent_rate = p_parent_rate;
-+
-+		if (max_prate && p_parent_rate > max_prate) {
-+			div = DIV_ROUND_UP(p_parent_rate, max_prate);
-+			*parent_rate = DIV_ROUND_UP(p_parent_rate, div);
-+		}
- 	}
- 
- 	fd->flags |= CLK_FRAC_DIVIDER_POWER_OF_TWO_PS;
-@@ -208,7 +224,7 @@ static struct clk *rockchip_clk_register_frac_branch(
- 		void __iomem *base, int muxdiv_offset, u8 div_flags,
- 		int gate_offset, u8 gate_shift, u8 gate_flags,
- 		unsigned long flags, struct rockchip_clk_branch *child,
--		spinlock_t *lock)
-+		unsigned long max_prate, spinlock_t *lock)
- {
- 	struct clk_hw *hw;
- 	struct rockchip_clk_frac *frac;
-@@ -247,6 +263,7 @@ static struct clk *rockchip_clk_register_frac_branch(
- 	div->nwidth = 16;
- 	div->lock = lock;
- 	div->approximation = rockchip_fractional_approximation;
-+	frac->max_prate = max_prate;
- 	div_ops = &clk_fractional_divider_ops;
- 
- 	hw = clk_hw_register_composite(NULL, name, parent_names, num_parents,
-@@ -591,7 +608,7 @@ void rockchip_clk_register_branches(struct rockchip_clk_provider *ctx,
- 				list->div_flags,
- 				list->gate_offset, list->gate_shift,
- 				list->gate_flags, flags, list->child,
--				&ctx->lock);
-+				list->max_prate, &ctx->lock);
- 			break;
- 		case branch_fraction_divider_v2:
- 			clk = rockchip_clk_register_frac_v2(NULL, list->name,
-diff --git a/drivers/clk/rockchip/clk.h b/drivers/clk/rockchip/clk.h
-index f086065f3fea..5d3e89b2282e 100644
---- a/drivers/clk/rockchip/clk.h
-+++ b/drivers/clk/rockchip/clk.h
-@@ -883,6 +883,7 @@ struct rockchip_clk_branch {
- 	unsigned int			linked_clk_id;
- 	enum rockchip_grf_type		grf_type;
- 	struct rockchip_clk_branch	*child;
-+	unsigned long			max_prate;
- };
- 
- #define COMPOSITE(_id, cname, pnames, f, mo, ms, mw, mf, ds, dw,\
-@@ -1079,6 +1080,26 @@ struct rockchip_clk_branch {
- 		.child		= ch,				\
- 	}
- 
-+#define COMPOSITE_FRACMUX_LIMIT(_id, cname, pname, f, mo, df, go, gs,	\
-+				gf, ch, prate)			\
-+	{							\
-+		.id		= _id,				\
-+		.branch_type	= branch_fraction_divider,	\
-+		.name		= cname,			\
-+		.parent_names	= (const char *[]){ pname },	\
-+		.num_parents	= 1,				\
-+		.flags		= f,				\
-+		.muxdiv_offset	= mo,				\
-+		.div_shift	= 16,				\
-+		.div_width	= 16,				\
-+		.div_flags	= df,				\
-+		.gate_offset	= go,				\
-+		.gate_shift	= gs,				\
-+		.gate_flags	= gf,				\
-+		.child		= ch,				\
-+		.max_prate	= prate,			\
-+	}
-+
- #define COMPOSITE_FRAC_V2(_id, cname, pname, f, mo, ms, mw, do, ds, dw, df) \
- 	{							\
- 		.id		= _id,				\
--- 
-2.47.3
+All these comments seems a bit redundant
 
+> +	if (!isp->params.max_size) {
+> +		dev_err(isp->dev, "Missing parameters buffer size data\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* We need to know how many block types there are */
+> +	if (!isp->params.num_block_types) {
+> +		dev_err(isp->dev, "Missing number of block types\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* We need a pointer to some &struct v4l2_isp_params_block_type_info */
+> +	if (!isp->params.types_info) {
+> +		dev_err(isp->dev, "Missing block types info pointer\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * A block type with a size of zero is inherently invalid, so let's
+> +	 * catch that early.
+> +	 */
+> +	for (unsigned int i = 0; i < isp->params.num_block_types; i++) {
+> +		if (!isp->params.types_info[i].size) {
+> +			dev_err(isp->dev, "Found block type info with 0 size\n");
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(v4l2_isp_validate);
+> +
+>  int v4l2_isp_params_validate_buffer_size(struct device *dev,
+>  					 struct vb2_buffer *vb,
+>  					 size_t max_size)
+> diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
+> index 7a54cf98c79af7a621fdc1f7098690ec7ccaa267..dc3e612ef79ea510ec1535f483fc16c6ec3d4569 100644
+> --- a/include/media/v4l2-isp.h
+> +++ b/include/media/v4l2-isp.h
+> @@ -31,27 +31,6 @@ struct vb2_buffer;
+>  #define v4l2_isp_buffer_size(max_size)			\
+>  	(offsetof(struct v4l2_isp_buffer, data) + (max_size))
+>
+> -/**
+> - * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
+> - * @dev: the driver's device pointer
+> - * @vb: the videobuf2 buffer
+> - * @max_size: the maximum allowed buffer size
+> - *
+> - * This function performs validation of the size of a V4L2 ISP parameters buffer
+> - * before the driver can access the actual data buffer content.
+> - *
+> - * After the sizes validation, drivers should copy the buffer content to a
+> - * kernel-only memory area to prevent userspace from modifying it,
+> - * before completing validation using v4l2_isp_params_validate_buffer().
+> - *
+> - * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
+> - * against @max_size and it's validated to be large enough to accommodate at
+> - * least one ISP configuration block.
+> - */
+> -int v4l2_isp_params_validate_buffer_size(struct device *dev,
+> -					 struct vb2_buffer *vb,
+> -					 size_t max_size);
+> -
+>  /**
+>   * struct v4l2_isp_params_block_type_info - V4L2 ISP params per-block-type info
+>   * @size: the block type expected size
+> @@ -73,6 +52,64 @@ struct v4l2_isp_params_block_type_info {
+>  			      const struct v4l2_isp_block_header *block);
+>  };
+>
+> +/**
+> + * struct v4l2_isp - V4L2 ISP processing structure
+> + * @dev: pointer to the &struct device associated with the ISP
+> + * @params: sub-struct holding data related to the V4L2 ISP parameters
+> + * @params.types_info: pointer to array of params block information structs
+> + * @params.num_block_types: number of possible params block types
+> + * @params.max_size: maximum size in bytes of the data member of
+> + *		     &struct v4l2_isp_params_buffer
+> + *
+> + * The V4L2 ISP framework is designed to ease validation of parameter and
+> + * statistic buffers queued to ISP device drivers. This struct holds references
+> + * to driver-defined information designed to facilitate easy validation in a
+> + * central source file. The intention is for an instance of the struct to be
+> + * embedded within a driver specific struct and populated before validation and
+> + * use through the v4l2-isp framework.o
+
+If you like the init proposal, I would make the framework initialize
+the fields with the passed in parameters
+
+> + */
+> +struct v4l2_isp {
+> +	struct device *dev;
+> +
+> +	struct {
+> +		const struct v4l2_isp_params_block_type_info *types_info;
+> +		size_t num_block_types;
+> +		size_t max_size;
+> +	} params;
+> +};
+> +
+> +/**
+> + * v4l2_isp_validate - Set up a &struct v4l2_isp properly
+> + * @isp: pointer to the &struct v4l2_isp to initialise
+> + *
+> + * This function validates that the members of @isp have been populated with
+> + * information sufficient to allow it to be used with the v4l2-isp framework.
+
+I think in kAPI documentation the most relevant part is describing
+when a function is meant to be called.
+
+> + *
+> + * @return int
+
+What int ? :)
+
+> + */
+> +int v4l2_isp_validate(struct v4l2_isp *isp);
+> +
+> +/**
+> + * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
+> + * @dev: the driver's device pointer
+> + * @vb: the videobuf2 buffer
+> + * @max_size: the maximum allowed buffer size
+> + *
+> + * This function performs validation of the size of a V4L2 ISP parameters buffer
+> + * before the driver can access the actual data buffer content.
+> + *
+> + * After the sizes validation, drivers should copy the buffer content to a
+> + * kernel-only memory area to prevent userspace from modifying it,
+> + * before completing validation using v4l2_isp_params_validate_buffer().
+> + *
+> + * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
+> + * against @max_size and it's validated to be large enough to accommodate at
+> + * least one ISP configuration block.
+> + */
+> +int v4l2_isp_params_validate_buffer_size(struct device *dev,
+> +					 struct vb2_buffer *vb,
+> +					 size_t max_size);
+> +
+>  /**
+>   * v4l2_isp_params_validate_buffer - Validate a V4L2 ISP parameters buffer
+>   * @dev: the driver's device pointer
+>
+> --
+> 2.43.0
+>
+>
 
 _______________________________________________
 Linux-rockchip mailing list
