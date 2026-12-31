@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001CD606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 17:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4995606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 18:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=loHCosdd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VKYp1wKC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RO2YjV6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pj++yds6jKvlQZ++tEmKrC2UIF1tB5YzA3bxPaKl/I0=; b=loHCosddOlbsnS/JLUlmjZJpal
-	AQf9D7vgpCAoI0ZhopC+uMUMW39wELx1lfFcgihYLS0UE6vkSAv44QM+KZyDdpi4VqnBn8ycq/tRi
-	FaBknSYiPLjYO8zcdcSsKBVmVDsOBTd0kOlYuswjQRLd1T2/cRQuI5OhsNvbSE4rsVvpY3sZXIUsi
-	OMnK9zObDwvjdsQEiaUDJseDcd4qq/YKUfGkz9qslZi0zU2On6pOgqgR8Ok+ao2I4HapSG9e//L0o
-	J0tNguz0MSswdJcRGRJuFDBmI0eeHadGb+gt2sjshK4UZ9mR3tLwXgYvadDKXlYbkUKBZH9K1vJHA
-	u5ZLl57Q==;
+	bh=CqDcqg3pFla+Jiq24PHGPJ7CkaVNYuvW1O3pcPtNIaE=; b=0RO2YjV6HhE7gR5K5P1jyK+n/O
+	etBV0Bf6sXzSH8eWjifu23WauLkkLM4p7hTeTUOQJuJjF4cbgBy1rypWIRL6zbgYuiiRVAyl5dVMU
+	l468zzioHyDrtBCj9dPb0pPS1zd108SzvlDLZScDH5I5KVLJIb2DkbcF1FHyhCaOIy6JYz1rJbu7q
+	biPlkkuPMyTSq/+PPYgH7PnN9sC7zhT8c8lzZTNmPXI/e1xrkw4q35zWVtpHBuE/wDk//aF2KKx72
+	DEJ6WSPnTYSVKBrvsGdiC3cH67Fd1fPMo0PK9eJbRZP1n1TGSOMvSCbFXYflpd2kY2L9hD2o050GE
+	b46B+2cA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKOW-00000000NqB-31Tu;
-	Thu, 31 Dec 2026 17:56:56 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xjKeQ-00000000Ov1-1cpz;
+	Thu, 31 Dec 2026 18:13:22 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjKOT-00000000Nol-1MxS;
-	Thu, 31 Dec 2026 17:56:54 +0000
+	id 1xjKeN-00000000OuS-2pf1;
+	Thu, 31 Dec 2026 18:13:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798739810;
-	bh=b42GmCH/1UuUEbxb7OEojYkCrXPKwihPNjO0pSwFpWQ=;
+	s=mail; t=1798740796;
+	bh=0Z2PZbO5Hi136g8Z5yjGssFqRRXL5eIuR1AyMVR0+uo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VKYp1wKCdbXZjb7+AInO6I3UOu4XcEKuHOnGxUCDNbONRIIyO/6JrFHvEYGErQgnW
-	 2I54bxNsB6UWNsKY+UBt83G8Ldiixm0EisJdbPrLBW6VaBcUVH82tQ8qrtvqBboYYj
-	 B5SIK+cwiwlGnSJVjfF9/Nm95+lFsYPb0x6AI05lhQZfc/8Zu1yRxa6VW/GBn9XKv+
-	 nr1RamTU5JaGBN2jTxAySGhp7z9vWUDUlnj9JxlZ1FGSjGA5iQ5Go55fxU19szrY8Y
-	 +07aI7cOOq7N/4x9x7gjDAY6jy6OlzUG7FTEHFGNlgADqAeIxMve1tifGMNK+gThvw
-	 Aqc0hqrtl1+SA==
+	b=Qehythg9vsYcJJoFIRDLikk4Xbz1Vng3Z6qxo2wDEIYGRb87s4VcHt4MJtpgYQ+nz
+	 hy4Z0ee7hRJBI1+EX9506heNyTWxxS5zViU1ayPV+IX4MsrOWxlAEhaTxVkcunBRrq
+	 Bpd32AxszmLYNIqOho4fohQMdsznu4kfBfA2WFsOhwtNHkBQs00hUDL7/ZJiLqHaH6
+	 dMokVGi2Jx9Owvp9Yaf4hW3IvVab8HDdDu8x5LKELr51uoWB+zaaEMFOjYtrfeFO/i
+	 rwRLTH5HqWwWtc5/1guVE3hYXvyEqB0nl+YVfL4y/nL4+2dOu5tSvILpNpAIfDEcjK
+	 rYl5WwKleklUA==
 Received: from [100.64.0.241] (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A485C17E085C;
-	Thu, 31 Dec 2026 18:56:49 +0100 (CET)
-Message-ID: <8140d5e8-28d6-406e-809e-160be1a53875@collabora.com>
-Date: Thu, 31 Dec 2026 19:56:49 +0200
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7A47A17E082A;
+	Thu, 31 Dec 2026 19:13:15 +0100 (CET)
+Message-ID: <2463a2ef-f736-4614-a3cb-ae7a898a5a2a@collabora.com>
+Date: Thu, 31 Dec 2026 20:13:15 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
- FRL mode validation
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating
+ mode
 To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 Cc: Helge Deller <deller@gmx.de>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -67,16 +67,14 @@ Cc: Helge Deller <deller@gmx.de>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
- <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
- <20261226080445.59967-1-pavone.lawyer@gmail.com>
- <c8fa0d43-fdb1-4745-bf2f-952105a427ae@collabora.com>
- <286C38F7-281F-4A74-99E5-ADC93542B73C@gmail.com>
+ <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+ <20261226080411.59917-1-pavone.lawyer@gmail.com>
 Content-Language: en-US
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <286C38F7-281F-4A74-99E5-ADC93542B73C@gmail.com>
+In-Reply-To: <20261226080411.59917-1-pavone.lawyer@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_095653_524220_E992AC24 
-X-CRM114-Status: GOOD (  13.04  )
+X-CRM114-CacheID: sfid-20261231_101319_895244_91BC5088 
+X-CRM114-Status: GOOD (  19.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,33 +88,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/31/26 7:29 PM, Francesco Saverio Pavone wrote:
-> You're right, I missed that path. If the committed state has scrambling or
-> FRL, the reconnect already does the modeset, so my hunk isn't needed for the
-> case I described. The only gap I still see is a mode that runs on TMDS at 340
-> MHz or less, without scrambling. drm_connector_hdmi_sync_scdc() returns early
-> there. > If the new sink supports FRL and its max TMDS clock is below that
-> rate, the next commit with the same mode switches the config to FRL without a
-> modeset. This is again from reading the code, and I don't know of a display
-> like that, so it probably belongs with your theoretical cases.
+On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
+> 
+> On 2026-12-23, Cristian Ciocaltea wrote:
+>> +	if (conn_state->hdmi.frl_rate_per_lane) {
+>> +		s->frl_enabled = true;
+>> +		mode = PHY_HDMI_MODE_FRL;
+> 
+> On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
+> 3840x2160@120 (FRL) failed every time I tried:
+> 
+>   FRL LTS:3 timed out
+>   POST_BUF_EMPTY irq err at vp0
+> 
+> I tested your branch of 12 December, not v1, but this function is the
+> same in both.
+> 
+> wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
+> it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
+> but frl_enabled is set in a state that is thrown away. The real commit
+> then finds the same rate, takes the early return above this hunk, and
+> keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
+> ACLK_VOP stayed at 500 MHz.
+> 
+> What works for me is to fill in the CRTC state on every check, only call
+> phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
+> atomic_mode_set(). 
 
-Yeah, that sink would essentially advertise support for HDMI 2.1, but not for
-HDMI 2.0.
+This was actually one of the items on my TODO list, so I guess it's time to
+raise its priority :)
 
-> I can test the next version on my ROCK 5B+ with an LG C1.
+In TMDS-only mode, this doesn't seem to cause visible issues in practice - the
+PHY keeps the config cached by the test commit, so the real commit still ends up
+with the right rate.  Hence, I'd rather handle this as part of the series to
+avoid adding new dependencies.
 
-Thanks!
- 
-> Happy new year!
+> With that, the same switch trains at 10 Gbps on 4
+> lanes and runs at 120 Hz:
+> 
+> https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
+> 
+> It needs a small fix in the PHY driver, where validate() ignores
+> submode. I'll send that one separately.
 
-Happy new year!
+I've seen the patch, LGTM.  I'll provide a formal review/test as soon as I
+integrate all the required changes.
 
 Cristian
 
