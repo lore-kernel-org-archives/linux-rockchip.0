@@ -2,98 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F874606A688
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 14:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DF7606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 16:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DuMlWh3e;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=pqoQmAuv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KCs/YdNm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DFWrbWdM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iyIH5TNe7Db2OM+wb2m+jSBevkRgqmcSodCJggI25Xc=; b=DuMlWh3epXzft+qQve/+fra11n
-	x5+Bz7sST9vZkwZZwfULkPzTb3YJXZUEuDlx8hYnpnXwX/qNBLS9Zf0bN6n9ByFiO2ZB2BiW11Acq
-	IKHItwEEkXeJQuG/dd6U9Lye5KGFihyzDKo9+3sbZK34jRUSOPz6GXihTxDUl5Win+qca7M247L8K
-	dQlhIZjUieR0b0/Dnwbv/t7fQOy/g0zzprR4aKA7cC2tsHV2HUWhHSKUObRSNaosJxfV22/MluBXv
-	XjSuxAujBtXXJS38q+rHMjs4VxaNzqmoXgqDSCUKm3sHWxtLMfBi9WkpbbSg03IfaodzHtMzY2oWZ
-	3wjph7NQ==;
+	bh=xueDjo45wBlcza+CmQQgT07MGAzevmh+h5I6AanTWuU=; b=KCs/YdNmbdQtc2WkPLs2R+BjFc
+	Pxf2e3ogRodL5WKaWhc13VpaNiYyyD7triJD4rOLI+e9R0LRN0+HcGKz5qlPQne/S4/oiCx9aWkd+
+	LG3RArC481oO8BrqOA8+igwmWW1MoG4fwdRhkHlGZSwCgNxyOd4m4Gf8J8yTLB2hvc8MJzC50Ap83
+	x9GXl8sR/wwWJiiJiS/Kmo/dSOTRyj0Qrk9BPYGx95lfJnWQYLqPYo4VN+k4EU0eJSWB/VVf0bZ1z
+	0E32lzZ6vqvAWnCOOHEBl0aJA58JHA3NeGgxkXyonYoVFZ9w9mY3bxXX7FEHeubRZr7AwXk6Cs1kH
+	FoqrUL3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGkg-000000009pz-1gSq;
-	Thu, 31 Dec 2026 14:03:34 +0000
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+	id 1xjJMd-00000000JiM-0cuR;
+	Thu, 31 Dec 2026 16:50:55 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjGkc-000000009pB-2w3P
-	for linux-rockchip@lists.infradead.org;
-	Thu, 31 Dec 2026 14:03:32 +0000
-Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38a2a394335so10782315eec.1
-        for <linux-rockchip@lists.infradead.org>; Thu, 31 Dec 2026 06:03:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1798725809; x=1799330609; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
-        b=pqoQmAuvbo8Ls7ch0dxdmVDgZ93rGH1RvEqcRhWWsXt4/L0aTKZ340dxdQT0Vo59Hi
-         TYn43bJPE37c9JxlMNYUdH1Vcq4Iozxz81+p5ddb7J8r/xmWvUTdL2P+qTott7gTFSgS
-         UTIyOJlhudSwPwcnjR/E1x3w3pxU4XkfFaQjY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798725809; x=1799330609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
-        b=fmZskAqDbYvaFjM61fSzH74nhn28V2U/HlRwgwPwzXDZwRqpeo8/pvu7tvJoBGlYjA
-         dUV+6P8qz+aTl9jrMbJ31iU6CMuWByIWq+XzzxwUvsx2GWI3X/durErrrQW7y/yCENT3
-         /82Ex2qTQQyD+9hyHEI1x0PDDewqwUo7whFYGeZ5Gm0kqxj5Fw2HukPprPdpZ2dI1Mb/
-         2NOhiWyO0Zg7AJbxNNPPO+U/q/kiOf9YEY+wocoY1JfSqZw7mQ0R5jr2d95rzjj/MBL9
-         1ngvVwNoQ2/XCQbTVy8PdApi05XRKMgEndoRiAGQR+iNlaFOMb+SekfWAbQv9oKcucvR
-         V79Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUlRHlA/xMbwADplpfaTq1bpEoxTiU+TwScUrWCiVJwK/95vpP/AEzm2Eq66aiLj7Z36RUNfgHtcmX276bQg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEwjgZpcLjjsQGoYlDcFEHSw897wUge28ca85q33ci1HN9MER+W
-	8N45kFd6PS0EeZyZUWuJ0c9Me9FMyKKFwKxDtlVqDa3rgM4XhzbCGb48UIMfJ9GhaPw=
-X-Gm-Gg: AZFdTZdgh7KXkbWQof/aIQqLmuIgMl3/LeEoONO1cXPvzjOge46b9kD5xEwocyWeQVf
-	uim87poo36/Eg0AAmYQ7XC0EbBe/1QiEBt/BdbahOfLb3OvglZGD6ywTzPPrteuUKxYN29eEA8R
-	XrOece598suneEO/6kshs+8kTXVx3ycKgDRaIgACxZwMMlho9zrJyR2izY7dIpXcwjD8AShMjxW
-	TquTPee05YADXpKqOVxj76BCqcs+9ajHtlTU6dEv74m0sKGzxms4hBb9PCBdMH2EOrt1ihRGJ7n
-	0F8V65tpbQIgRAexhV8qKFFylfbX5Ok6Oq2qUvQZODBrZBhTj5CBw/yKEo5kllkdZaj2rhZ87K6
-	y2KI/Ytp58gyM5294aMakvmbZnKC25kA+p2Hopprc8fE0CtTCZGQ4WRA3ayWYTW7FBxCNmP3Vkn
-	uz+9FW+NP9OXxD7SVb2+T790fbMemUBKz5oXp4b5l+LohQnLIaSmIuqNXIGUoqAzDWwTsjTX2U3
-	9TcIw165WeVnI2SnD9OsPjC9yPQ0f3hgGyfv5wA9RttUO+nEg+YeCR49bnLZvLiVfWIxDHlG1QA
-	M+jR2spxVy7My97CkZioVHScL6Ec2Bhq09a+lMBO4U3ylqQjFFkG/e5oWAssrdI7ctMFKiKpd3y
-	/y/1nVd3rLhD7tN5l2FqkOaMzojmheQiCZg==
-X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr40544971eec.22.1798725809257;
-        Thu, 31 Dec 2026 06:03:29 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm71835047eec.22.2026.12.31.06.03.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:03:28 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Utsav Balar <utsavbalar1231@gmail.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Gyeyoung Baek <gye976@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/rocket: Tear the device down after the devres of the last core
-Date: Thu, 31 Dec 2026 23:03:09 +0900
-Message-ID: <20261231140309.521956-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
-References: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
+	id 1xjJMa-00000000Jhl-1t07;
+	Thu, 31 Dec 2026 16:50:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798735849;
+	bh=N4yOLsdj7TDup9X+QHM/8HshfC5Q/oTAMVasJoyqkvE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DFWrbWdMYRJ/h+bMHoP24hee3AZ12paROTVpiYSY+lFU5ZZIM914PW0LC4JFeuELV
+	 ZLqzYYb6HEUy0Yr3/Jo4kkj78MU6lEKceRNq/qBi1OvEyZe3fUZXeHmr7lWDivfLsw
+	 6WHrpDxzd2IM8edKumV10tr+yfbYXv3RddjIKo8FYYKbiZFyNMinvxNw8DqoE83VU2
+	 zozANFpyWAYfxogmHJgY0QtwvxSSN01B5z8ICYL4ZB9LrK4Hw0zfzAvyJnvunQz7up
+	 nmakh50LJrO/FMXQCnRdAt7PLxDNe2QqxFCiADLFgt+OKlorL7OEBs8sS4OBIMVkiM
+	 bi6ws5e2ty6WQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1051917E0479;
+	Thu, 31 Dec 2026 17:50:49 +0100 (CET)
+Message-ID: <c8fa0d43-fdb1-4745-bf2f-952105a427ae@collabora.com>
+Date: Thu, 31 Dec 2026 18:50:48 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
+ FRL mode validation
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+ <20261226080445.59967-1-pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261226080445.59967-1-pavone.lawyer@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261231_060330_758626_A3F1F4DF 
-X-CRM114-Status: GOOD (  11.97  )
+X-CRM114-CacheID: sfid-20261231_085052_660888_B7A1BF21 
+X-CRM114-Status: GOOD (  15.15  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,41 +88,54 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 30, 2026 at 04:17:17PM +0530, Utsav Balar wrote:
-> +static void rocket_release_device(void *data)
-> +{
-> +	if (rdev->num_cores > 0)
-> +		return;
+Hi Francesco,
 
-The ordering looks right to me. This overlaps with two pending patches:
+On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
+> 
+> On 2026-12-23, Cristian Ciocaltea wrote:
+>> +	return hdmi_frl_config_from_bandwidth(frl_gbps,
+>> +					      &conn_state->hdmi.frl_rate_per_lane,
+>> +					      &conn_state->hdmi.frl_lanes);
+> 
+> These two can change while the mode, the bpc and the format stay the
+> same, for example when a new EDID moves a mode from TMDS to FRL.
+> drm_atomic_helper_connector_hdmi_check() doesn't compare them, so there
+> is no modeset and the link keeps its old setup. sashiko reported this as
+> well [1][2].
+> 
+> I carry this on top of your branch. Feel free to fold it in:
+> 
+> @@ int drm_atomic_helper_connector_hdmi_check(struct drm_connector *connector,
+>  	if (old_conn_state->hdmi.broadcast_rgb != new_conn_state->hdmi.broadcast_rgb ||
+>  	    old_conn_state->hdmi.output_bpc != new_conn_state->hdmi.output_bpc ||
+> -	    old_conn_state->hdmi.output_format != new_conn_state->hdmi.output_format) {
+> +	    old_conn_state->hdmi.output_format != new_conn_state->hdmi.output_format ||
+> +	    old_conn_state->hdmi.frl_rate_per_lane != new_conn_state->hdmi.frl_rate_per_lane ||
+> +	    old_conn_state->hdmi.frl_lanes != new_conn_state->hdmi.frl_lanes) {
+> 
+> This comes from reading the code. I run with the change, but I haven't
+> tested that EDID switch by itself.
 
-Arun's "Serialise core probe and removal" [1] changes the same code but
-does not fix this bug. On top of it, this function has to take
-rocket_cores_lock as well. rocket_probe() already holds that lock, so
-devm_add_action_or_reset() would then deadlock if it fails and calls the
-action directly.
+The FRL config in the connector state is only the initial target for link
+training, while the trained rate is tracked separately.  A sink swap resets its
+SCDC FRL_Rate/Scrambling_Enable, which drm_connector_hdmi_sync_scdc() detects on
+reconnect and forces a full modeset via drm_atomic_helper_reset_crtc(),
+recomputing the FRL config from the new EDID.  
 
->  	ret = rocket_core_init(&rdev->cores[core]);
-> -	if (ret) {
-> +	if (ret)
->  		rdev->num_cores--;
+Hence, the scenario above should already be covered for any mode that requires
+scrambling or FRL.  However, there are additional (mostly theoretical) use cases
+which are not properly handled.  I've yet to dig into all the Sashiko findings,
+so we might eventually need to extend the atomic check, among other things.
 
-My "Count a core only after it is initialized" [2] conflicts here too. It
-increments num_cores only after rocket_core_init() succeeds, so with your
-patch the error path can simply return ret.
-
-[1] https://lore.kernel.org/all/20261206-rocket-fixes-v4-4-75a6279bce98@gmail.com/
-[2] https://lore.kernel.org/all/20261206025407.560876-1-sidong.yang@furiosa.ai/
-
-Thanks,
-Sidong
+Cristian
 
 _______________________________________________
 Linux-rockchip mailing list
