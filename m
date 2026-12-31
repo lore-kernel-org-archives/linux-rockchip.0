@@ -2,63 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755E9606A31F
-	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 02:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66140606A31F
+	for <linux-rockchip@archiver.kernel.org>; Thu, 31 Dec 2026 03:18:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aXD5CAOt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YKS4Bo6R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s7HHOjSo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bgm1QVss
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:To
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9AqdUDfkX4BKmdeEPv376CKxDTNptO+ApLgqapwdXtI=; b=aXD5CAOtPysfY//Qgwsfzr1jzG
-	t1PUWz5vkuvg7WUOaOzbB7RVLJrSt6LqdofSZSMz+e9QxpILS0T2DqKw7ibA2+BPhy6gOee6lHT2O
-	/ONd70zuSHyWcQPOKAQqIM4IZlK2jhScEDOn0fmiWDXhM/G5o312bnfhbESB1jxAjKj5Kv1XHqn46
-	x/QrMHN6gQqAstCR2IhAVmqlKDNC0wf3KN8ha4sJcdgtYw+xRYTKkai3YmKbP4AR/SK1EDOUOtuO/
-	w64MM08yra4TqV6hPCOK7OYzwvFOXZqMDp0DQ4vRQQ9ImoCUNw3tFpkFSXdoAc9i6BIY/si4+g6nn
-	oczPj+mA==;
+	bh=IvEmALYSckkam+C6GsW9NTOs8iydkCasoTDnQo6uBRY=; b=s7HHOjSoxHdyC/HCTWLPgO2FpW
+	hRGAdPX0KYI76ARhfgWP4XjMvRpaVlgC1aWHvfgVbR5WYqK5LggNeN9tRa/gy2TMfBl/oXCFcN1HA
+	9pXi2JefyQtAhEXdTPjIbTJ3k+H3OVTCAJuw9rsZ+MHBmC0MDP1rkdinEqnI4F11197e3VHK6/MEA
+	DjwCCZ8J0dKmJ7VhC8Z1nYPRh6HSSbsS/7CLjKmw0STSAQXznqXw38I+1cSYdzpVzVHgRyo+5RpLQ
+	6yJIIIm/7uTL+b8XSnXmwrsiyaKTjIwbrNqgBmFZe0ieZ1sOvoVM7LqOX6kq86+gx9Min/CESokEw
+	rdAw1+pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj5uL-00000006mzc-3tNK;
-	Thu, 31 Dec 2026 02:28:49 +0000
-Received: from mail-m10216.netease.com ([154.81.10.216])
+	id 1xj6gG-00000006oYZ-26NS;
+	Thu, 31 Dec 2026 03:18:20 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xj5uI-00000006myk-175m
+	id 1xj6gD-00000006oXi-0ohi
 	for linux-rockchip@lists.infradead.org;
-	Thu, 31 Dec 2026 02:28:48 +0000
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72cdd881e;
-	Thu, 31 Dec 2026 10:28:34 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Ja Mozart <zhangtao.ma@rock-chips.com>,
-	linux-pci@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [RFC PATCH] PCI: dwc: Support relocating Port Logic registers
-Date: Thu, 31 Dec 2026 10:28:25 +0800
-Message-Id: <20261231022825.3167024-1-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
+	Thu, 31 Dec 2026 03:18:19 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso1992956b3a.1
+        for <linux-rockchip@lists.infradead.org>; Wed, 30 Dec 2026 19:18:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798687096; x=1799291896; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WHtWifr8ihEcmhLmf1wbHmYhv5s46OFhwLu7Sl34vq4=;
+        b=Bgm1QVssGt/QlPBXPU4X4THVQV+er7LptIemMI/AKotgeeHcZalQ7rdnreos9rKuwC
+         LRRQ4xpINfyOvv8aAGpBw/kB8d6XLkX5GbSRdWvVUnEa8oGxf4lJ41L1EYSBms4Tl76W
+         BQrV4ZF2yVgcNae2UhTj7wEV9ibrpxlIfmLCAUGw7jiC1+PGUpnQ4pM9vQMCUAwu1vit
+         BTro8Cco696uT0XlqHnE23Dod3RT20NytbkiOOhWqkMxZkTl0Jpn0XpsGZxaEMVt2Jyd
+         VHxBvhgNB/2n7f5k5wePfqoJnNcEfZN1AX+Nzq6NB6HAq5LXAFf78koJP2lI89PbERS9
+         dH3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798687096; x=1799291896;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WHtWifr8ihEcmhLmf1wbHmYhv5s46OFhwLu7Sl34vq4=;
+        b=AM4OHjP0A61HKidfCda6O7QbOe8JL0Rt3/5GUKL1d8+Ej6Ra/H7GjZJYpC6rgrphme
+         u7peqANWSN6Ikyspv/nR2PIFjMwuxKIvgT0bp9/P9edOgb6CSEeiUOtOtb7cEQ63CHX0
+         eKzBl4eNO7o5R3vATSiH36O2M5QdN6EGHQbcWRT5uSwalpF9JvTdCv99BZ+HqxPnxDFe
+         ASvN/09dDWYMmdfSiDFTKainKhX9W4Tbe27IFa9kfrN5PlSokP4MXQQruMnv+Ku9R6/S
+         Tox4oaJ5Av1AyOlvA3xqfn7FegnqRN42HXn7lR94Urxicu72wIxQL7hOpxZLOe6QhXle
+         D7XQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/Cb5RjWPCDghv/8SqIVhNxstxquS7VLO8yWL1ndgIvrWYVIf+WgCEwyT9nJm59HNxjS0AukY5UX7WglLD6g==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEnT0wwScszdLRpFRnfcyRXqal4jJM1ERYZN01pW2aRkt39d5W+
+	FDvJSN5rnKSroKOq25c7Hb1KBC8w34XNg2h2IIDEYYIePZKt6zh+dTHT
+X-Gm-Gg: AZFdTZfgRHVcorKHliLWye0dhANIBmtFFib6fm0Woy/imWl4RZ2wplDazw2edBRbz+p
+	yMhI1Tm0sCdNdOUqIVtf66Bt/MfDdiIZGg1hNljuDCZV5QyvC/x0ayz7XEAx0jo5cyngrNqb2tt
+	S3EOiEfR1Hyz6NSmsWFtT/VLrDPlobLZh55E8RRPRlPpKsu6fcnuhvgN55BjNslMODpKfOXy2w4
+	iTO9bG+F35W56xHxwn8mMUNq1n71w3RUqYL5uL63rYHKR5vN9lP+0NPWTujXA81NZH64wJAbXib
+	TYuvBIPatG68O4Yup18zEjfoJk+d1dt0h/jISibUN+67vfO/VRnrQoAHANm/0XrvHL9UR1I09fM
+	aX8TyM2XzR5C+3az4IXnJFBwKiPK6ivoZ9EPZmuZ+B0OJoxg7fbmeJ9rJFR6KTtfNK88uWEzxwr
+	1FCxfbja3v1CJ4VvJK9o3pV5r3BdB1vXT5O/Kd/9giSCJxc7vdYtNHLl4ayh9NKE3JfM9m6GzkN
+	WzpMbeBLgU76SzjMR+dbQ7u29sEnXm96LBhQX+AEry8NNu+kG7eNB/WRwl/HKc23PQPaHEaFs2Z
+	Twx2PfiWVxrsNbsJJo7P0MXfr9MDZhxvlea0n9BvsuOJUdFCeP58Qro8PvFNTD9P9r97t6VuDsX
+	nRLmyqgubSdgHuOjc4y7LMrxVu1b3lwO2vld2GW54vc6mfOKhTLk22+U5cpHTRaXg+g==
+X-Received: by 2002:a17:90b:4ad2:b0:3bd:c18:3c57 with SMTP id 98e67ed59e1d1-3bd0c183da1mr1116803a91.10.1798687096183;
+        Wed, 30 Dec 2026 19:18:16 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcf781cd61sm5108586a91.16.2026.12.30.19.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:18:15 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>
+Subject: [PATCH v2 0/2] ASoC: rockchip: Fix audio sample rate support  
+Date: Thu, 31 Dec 2026 10:17:03 +0700
+Message-ID: <20261231031705.261930-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2c9ed7cc903a4kunmbba076921286fc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTk1CVhkYH0pNQ0pCGU5JQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YKS4Bo6R6kC6XNEO5yh426PluhrV4CtckZPAVUj7ZHi5kAnCtVExgfit8JzlwtpB9WhFiQ4Z6Pe3tfjRTBly1dnPxkVezpdU3cq0hrITXKw24J6Iyf9ahQKk2bgnSlzeERo1NWKcRZIRYPujrWq+VijEVxDPF5FR95YYWFt3E2k=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=wp5lKpDYGE0LU4qO+b7zrBNDO++vV5iZjQ1nWcjR/ks=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_182846_900985_C69B94A8 
-X-CRM114-Status: GOOD (  12.77  )
+X-CRM114-CacheID: sfid-20261230_191817_263961_DAD4AA3E 
+X-CRM114-Status: GOOD (  12.70  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -69,115 +94,70 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: Heiko Stuebner <heiko@sntech.de>, Shawn Lin <shawn.lin@rock-chips.com>, Liam Girdwood <lgirdwood@gmail.com>, Romain Perier <romain.perier@collabora.com>, Rob Herring <robh@kernel.org>, Binbin Zhou <zhoubinbin@loongson.cn>, John Keeping <john@keeping.me.uk>, Bob Hui <bg9oxa@163.com>, bui duc phuc <phucduc.bui@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, linux-rockchip@lists.infradead.org, Hsieh Hung-En <hungen3108@gmail.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org, Kees Cook <kees+treewide@kernel.org>, Jaroslav Kysela <perex@perex.cz>, linux-arm-kernel@lists.infradead.org, Takashi Iwai <tiwai@suse.com>, Chancel Liu <chancel.liu@nxp.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DWC core maps its Synopsys-specific Port Logic registers inside the
-first 4KB of the DBI register window at offsets 0x700-0xD00.  For the
-Root Port's own configuration space, the DWC core maps the 4KB
-configuration offsets directly onto the same first 4KB of the DBI
-register window: dw_pcie_own_conf_map_bus() and the root-bus path in
-dw_pcie_ecam_conf_map_bus() return dbi_base + where.  Consequently, Root
-Port configuration accesses at offsets 0x700-0xD00 alias the Port Logic
-registers, exposing Synopsys-specific registers as configuration space
-instead of standard PCIe capabilities.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-This violates the Arm Base System Architecture (BSA) specification
-DEN0094E_BSA_1.2, Section E.1 "Configuration space", rule RPCI_IN_20:
-offsets 0x000-0xFFF are the PCIe configuration space and any
-vendor-specific data there must be exposed through a Vendor Specific
-Capability, Vendor Specific Extended Capability (VSEC), or Designated
-Vendor Specific Extended Capability (DVSEC).  The Synopsys DWC PCIe DM
-Controller Databook, Version 6.50a, Section 3.6.1 "Register
-Configuration Space Overview" (pages 180-181) therefore recommends
-setting DISABLE_CFG_MAP_PL_REG=1 for SBSA compliance, which moves the
-Port Logic registers outside the configuration space to a different DBI
-address range and makes them inaccessible through CFG requests.
+Hi all,
 
-Controllers configured this way (for example RK3668) place the Port
-Logic block at a new DBI offset such as 0x400000 while keeping the
-internal PL register layout.  The generic DWC core still addresses PL
-registers using the legacy offsets (0x710, 0x80C, 0x890, 0x8A8, 0x8BC,
-etc.), so those accesses would miss the relocated block.
+The ES8388 audio codec on the ArmSoM Sige5 board currently supports
+only 48 kHz for direct playback and capture through the ALSA hardware
+PCM device.
 
-Add an optional pl_offset to struct dw_pcie.  When it is zero, keep the
-existing DBI address translation untouched.  When a glue driver sets it
-to the new Port Logic base offset, dw_pcie_read_dbi()/write_dbi()
-translate only the legacy PL range [0x700, 0x1000) to
-pl_offset + (reg - 0x700).
+This happens because the device tree specifies a fixed MCLK frequency,
+which, combined with mclk-fs, adds a PCM constraint limiting the sample
+rate to 48 kHz. In addition, the ES8328 codec driver rejects SYSCLK
+frequencies outside its predefined MCLK ratio tables even in consumer
+mode.
 
-This centralizes the PL redirection in the DWC core instead of requiring
-glue drivers to provide custom read_dbi/write_dbi callbacks, and all
-existing platforms continue to use the legacy layout because pl_offset
-defaults to zero.
+This series fixes both issues by removing the fixed MCLK frequency from
+the Sige5 device tree and allowing arbitrary SYSCLK frequencies in
+ES8328 consumer mode.
 
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
----
-This is likely RFC material, as the new SoC that uses it is still pre-silicon.
-That said, I'd like to post this patch publicly to get broader review and confirm
-whether this is the right way to handle it.
+There are currently 19 Rockchip DTS/DTSI files referencing the ES8328/
+ES8388 codec compatibles. The same issue may also affect other boards,
+such as rk3588s-roc-pc and rk3588s-orangepi-5-pro.
 
- drivers/pci/controller/dwc/pcie-designware.c | 8 ++++++++
- drivers/pci/controller/dwc/pcie-designware.h | 4 ++++
- 2 files changed, 12 insertions(+)
+However, I do not have access to the hardware for these boards, so I
+cannot confirm which ones are actually affected. The issue has been
+verified on the ArmSoM Sige5 board.
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-index 406ee339ad28..ff59a281af72 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -392,6 +392,10 @@ u32 dw_pcie_read_dbi(struct dw_pcie *pci, u32 reg, size_t size)
- 	int ret;
- 	u32 val;
- 
-+	if (pci->pl_offset &&
-+	    reg >= DW_PCIE_PL_LEGACY_BASE && reg < DW_PCIE_PL_LEGACY_END)
-+		reg = pci->pl_offset + reg - DW_PCIE_PL_LEGACY_BASE;
-+
- 	if (pci->ops && pci->ops->read_dbi)
- 		return pci->ops->read_dbi(pci, pci->dbi_base, reg, size);
- 
-@@ -407,6 +411,10 @@ void dw_pcie_write_dbi(struct dw_pcie *pci, u32 reg, size_t size, u32 val)
- {
- 	int ret;
- 
-+	if (pci->pl_offset &&
-+	    reg >= DW_PCIE_PL_LEGACY_BASE && reg < DW_PCIE_PL_LEGACY_END)
-+		reg = pci->pl_offset + reg - DW_PCIE_PL_LEGACY_BASE;
-+
- 	if (pci->ops && pci->ops->write_dbi) {
- 		pci->ops->write_dbi(pci, pci->dbi_base, reg, size, val);
- 		return;
-diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index f5ed1c16256e..0bc819cd85ec 100644
---- a/drivers/pci/controller/dwc/pcie-designware.h
-+++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -40,6 +40,9 @@
- #define DW_PCIE_VER_540A		0x3534302a
- #define DW_PCIE_VER_562A		0x3536322a
- 
-+#define DW_PCIE_PL_LEGACY_BASE		0x700
-+#define DW_PCIE_PL_LEGACY_END		0x1000
-+
- #define __dw_pcie_ver_cmp(_pci, _ver, _op) \
- 	((_pci)->version _op DW_PCIE_VER_ ## _ver)
- 
-@@ -552,6 +555,7 @@ struct dw_pcie {
- 	void __iomem		*dbi_base;
- 	resource_size_t		dbi_phys_addr;
- 	void __iomem		*dbi_base2;
-+	u32			pl_offset;
- 	void __iomem		*atu_base;
- 	void __iomem		*elbi_base;
- 	resource_size_t		atu_phys_addr;
+Tested on the ArmSoM Sige5 board with aplay and arecord using the ALSA
+hardware PCM device (S16_LE, S24_LE, and S32_LE, 8 kHz - 192 kHz). Most
+rates matched the requested values. As expected, 24 kHz, 64 kHz, and
+176.4 kHz were negotiated to 22.05 kHz, 48 kHz, and 192 kHz,
+respectively, due to the intersection of the SAI and codec
+SNDRV_PCM_RATE_* masks.
+
+Link v1 : 
+https://lore.kernel.org/all/20261230095312.164558-1-phucduc.bui@gmail.com/
+Changes since v1:
+ - Reordered the patches based on Sashiko's review.
+ - Updated the Fixes tag in the ES8328 codec patch.
+
+Best regards, 
+Phuc
+
+bui duc phuc (2):
+  ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
+  arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
+
+ arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
+ sound/soc/codecs/es8328.c                            | 6 +++++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
 -- 
-2.25.1
+2.43.0
 
 
 _______________________________________________
