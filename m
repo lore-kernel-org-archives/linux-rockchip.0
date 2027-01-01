@@ -2,116 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653FC606A31F
-	for <linux-rockchip@archiver.kernel.org>; Fri,  1 Jan 2027 17:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A4E606A31F
+	for <linux-rockchip@archiver.kernel.org>; Fri,  1 Jan 2027 23:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hxo8OZ/M;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=onr+6cJJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4QUyoagL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCxCRnyF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EsCVosYRj88U6nEnGQ18UDga4wa74vYNC/sG8Mp+Lzs=; b=Hxo8OZ/MDaiLMW1Ji8V27Wf+Zk
-	WQq1Y3EAiAyMxdsDZWx4HBNN6r6r5slSABcpwFauzIgrqgXLWJgGe04JNzCzZanYUB1rb/kMCBflq
-	H2m4BiJGrd/MElySxhOIlUX6/7aABp4RwuckGzZq15D9X8cZXpJa+VCzoQzMtxdwwcRgOK+VM+hNc
-	HjDe9j9X/0+iAZuSMdvcfV6VFova7g8hebwZkeYHZeEdq9NrUHZ9Bnh7h/DFjmWhFMYo395F2/BIl
-	i+oovBpXsNa7GDKlD801IVDvYyiVZ3Nn5qV44ka3tkVO1jBiI1nLBazii+queD9ek5bjqS4zUDrY8
-	muZ4wrvA==;
+	bh=IXYyw8L38WYqn7GZYiDg++Zuhz2X6ESoWZAwxIKUkK0=; b=4QUyoagL/ImgczX6TrW8lVWOiI
+	136vxg4rmPWpSX/WfXk5u9FtThoSf7aBf86bf8WrLhik0P1rZm0f11aOcjRFhR4CWpkHKlW0CVCcV
+	Db8rw/s6ldKZzN03jw3nX3PlD2VL/x+fQDtwPLqwzTkdQ5md9VLaiyKQ9oz2AcSp9tas1GV/Mc3SW
+	0w5DRmt7/z4l3hCq3jyLasP8KIuL9jAEYfeXo9pK/GaXzj+LBOYVpP0PG6tneMMXtaL5abBn9v9Ec
+	fBqB0kRZz7R7XZTf4d1d0HeAX6izQhz0PxguMK/KmZmv0RF/erCGHEWXpiyY7hkSux/C4n082mggi
+	dX1r+tVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgXn-00000001ixk-00Hl;
-	Fri, 01 Jan 2027 17:35:59 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xjm1h-00000001zKU-1TS5;
+	Fri, 01 Jan 2027 23:27:13 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjgXk-00000001iww-0u8e
-	for linux-rockchip@lists.infradead.org;
-	Fri, 01 Jan 2027 17:35:57 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4f157907a7dso3573792f8f.2
-        for <linux-rockchip@lists.infradead.org>; Fri, 01 Jan 2027 09:35:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798824954; x=1799429754; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D8lWwdgtVrWr4YAN23be5n4czkKMk3AruZ20pnX1SMo=;
-        b=onr+6cJJIouFGwXb/rtkiwHytN/Ae23OttdEqr4MuXQqWuYu0p38Iv9ETb+ioYD3sa
-         gLAuEBaqRwN7SfORJAr6lFd9XvqGcukrkvi9C3p0uayY59tG+yJHdibRELOMyGV2/H0k
-         Bx2HX1wcS04QAjdxwh55rIW9RI7G+jYN5jawZsW6JphePhczUkX4efDjsTiV/t8/JCeC
-         S0RANiYtmtre1XZkS2gf0vsb0BWTckAxDjP7qx/qcpwXUU7p6kcfkNTZx3akUt8VqQlM
-         /WC25emCpH8u8mUv9Q7Z7dM9Z8Mc11Vp6DkvGrAZ7QFPxC9mc7kReI96xKx9DGWk3pzG
-         B3DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798824954; x=1799429754;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D8lWwdgtVrWr4YAN23be5n4czkKMk3AruZ20pnX1SMo=;
-        b=1IYJRqIBnu3vYuvpgoQgBUG+SbOMQl4Gbc5A2s0/ZQVSjYBjBc+BzhyZVDIKB958tR
-         YTb6yscG6V6vhGsE04iUq1YI+7utSyvjj261bGsxnjtOTK+sZG/mODibrzepsTZHs9G4
-         akZi6I9JIss8ftoB1UQdziIjTExPB3deuYZVHTK684uhLGIT9V+IOOkeJqBDxq9Sej7v
-         gWJjA4RKnDyWCEM2dLv6+qfXvz6SdDuTgvyJLFJePjWmk/mivzvCkq5DLpo8Dtd1DyoQ
-         uaIWRrdLE5ytXhcgv8dibO9bMTg3g/zGzf10HECDpcbd56jjfe827wAyyKaBAougTbiL
-         kQgA==
-X-Forwarded-Encrypted: i=1; AL+hErHfRuUrP096YJkY6lVAezJm+nXq31PQrWln8LBfrFQihX840/awuhCakH7XVPxHKrgBYxZvq7Y+2JXAPiFppg==@lists.infradead.org
-X-Gm-Message-State: AB4q+uGSH8xOS1ptAYyxvWYsRFu9IBZtG4C+amIvmXJEOEODL43QD/T0
-	kxUhTYCXWWy7MAxgbXxB9ZZ0Pfjh6EBUPvknMcPNdgPNFSkH2V6idGM=
-X-Gm-Gg: AZFdTZf9GX6wkS2OjkKVkqln0l/537cWA5ytu+iyj50NNX3b/lHZwUtTs/Kz4amIcF1
-	mAVfu19j4BpExJQXr+jd1tyjfewdHRJmA3sNqRHM8cyrgSf+GC8SNUFafOgtWoszZuBgoZNE6z8
-	xrCKfWRYpWBK8RltZ7qDNrTSP2buc0B3I8ZDBwiz/bQaO3Ve70UOox401zKzad6i6jLsHrZDwMd
-	ls7yiHFLbRe50dzFqIFOin90cYK4ns/Mu0kO5VAMOBYu+qNm9vUZytxk8G8BZrj8+eW8pGT449T
-	14QCo9t6o6z86WmDOT7Iz7+eiYy7R2YuaE/MtD0+/PF16ZtKBJFBHTZJFoqa+2m3is4wxwtZS3D
-	LkEOosg2IQDGJ7bCzMXIxUYaBcr04sxdQGJk5nWqMUOjqNCgLE7kKGqPGGc/Ix6eKkiw+u+2RhQ
-	F1cWGInEzT/z0JaJqbdEo57JNKTu8L+N9K6BAWIrx4OyulExMx/pIfoHGgjfOSxppRQ7kn5WnJP
-	eGKD2XGqjDk9rkGC9F13xHUZGaD3xeNBc8u76vz1xwMNUGfZm6/9TAXnwdKBvd5Ny9J0Qj4jiMw
-	QKlQXB8P01sVk6WdfoKvW1xX3VmrjVwcA3uu7EErjaxk+ds9H1uC6aIkUWYc5j/SmFxdZmJTvM1
-	etg9DxI8U2iUGxEOagr4bZk0ns3NRFgWFS5DbmQ==
-X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr491772335e9.30.1798824953858;
-        Fri, 01 Jan 2027 09:35:53 -0800 (PST)
-Received: from localhost.localdomain ([151.57.72.156])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf43731596sm137783105e9.3.2027.01.01.09.35.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 09:35:53 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Helge Deller <deller@gmx.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	kernel@collabora.com,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 14/27] drm/rockchip: vop2: Scale ACLK rate up for RK3588 FRL display modes
-Date: Fri,  1 Jan 2027 18:35:38 +0100
-Message-ID: <20270101173542.32845-1-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261223-hdmi21-frl-v1-14-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com> <20261223-hdmi21-frl-v1-14-ec4c74878c2e@collabora.com>
+	id 1xjm1g-00000001zKB-1wUO;
+	Fri, 01 Jan 2027 23:27:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 414E660A78;
+	Fri,  1 Jan 2027 23:27:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8591F000C4;
+	Fri,  1 Jan 2027 23:27:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798846031;
+	bh=tDMooBX7CGkS5ME+cVEbJ5cY3PDCxrnSltwz2zKCK3I=;
+	h=From:Date:Subject:To:Cc;
+	b=eCxCRnyFeNJn6gLkPzYDP4Cp8n3NKyRZ/yUr8hp3azdXxkmrVLNWfZFpyw870U0Qe
+	 27m7W/YVS0jz1AILy4oggZipvx4O6xVW68iSMUX6CMf92/9y58UL3WMWEES3fu7kNT
+	 hlMDmt1IKVs4nmc9HeGhbyjXZmhuUKHSmDLI8uJHAn3w+36ko662kNcV+l31A1TqNL
+	 T5sn3SsL6lFCUFCSvML47qKDo4BE0iUqtJ1K/KtKJ56TjcdhmsTjxdePJM5XiyGGLi
+	 YFoJM8zIwVz3BU7y8akq50CkAx42o7E4gzh5wgWDIeRnXkyofzFdnYgrvH6ceXU6Cq
+	 ltgGg2O5kJaNw==
+From: Mark Brown <broonie@kernel.org>
+Date: Fri, 01 Jan 2027 23:11:30 +0000
+Subject: [PATCH] arm64: dts: rockchip: Describe the USB-C power input on
+ rk3399-roc-pc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_093556_280870_A91DB9F5 
-X-CRM114-Status: GOOD (  18.28  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20270101-renegade-elite-usb-c-v1-1-686b5b408bfd@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAKQyOGsC/yXMQQqDMBBG4avIrDuQqGD1KtKFib86RVLJaCmId
+ zfV5bd4bydFFCg12U4RX1H5hAT7yMhPXRjB0idTbvLKWGM5ImDsejBmWcGbOvbsalcNgHkWdUk
+ pXSIG+V3b9nVbN/eGX/8vOo4TKXacf3gAAAA=
+X-Change-ID: 20270101-renegade-elite-usb-c-b9b7fee08394
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Da Xue <da@libre.computer>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2760; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Sx521wXMVwXmN0ur3pxS6veBq2wSBVPk0JplqspUkq8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLItzDwZN+z96bUkzbB4xiyPewem7A6yF/qUwX70T2qNx
+ cr52Us3dZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiJbMZGW5fuKO3r69o+/xS
+ k9KMkmVKyf9sPMx+SD7r+DxzVznLkcUMfyVv5zdd3ft/2uYbwX8E+14eYNztffflmvUvnryakT5
+ x8k8+AA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,81 +80,96 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cristian,
+The board is powered through the USB-C port that fusb0 looks after, but
+the connector node required by the binding is missing so the OS does not
+know this.  The driver falls back to a dual role port that sinks no more
+than 400mA at 5V.
 
-On 2026-12-23, Cristian Ciocaltea wrote:
-> At the default 500 MHz ACLK_VOP rate, the VOP2 AXI bus on RK3588 cannot
-> sustain the memory bandwidth required by high-resolution FRL modes (e.g.
-> 4K@120Hz), leading to rendering artifacts and POST_BUF_EMPTY interrupt
-> errors.
+Describe the connector as a sink that wants 15W. Revision V1.2A has
+capacitors rated for 10V on VBUS, so don't ask for more than 9V. The
+values are those in the vendor's device tree, where firmware rather than
+the kernel manages the port:
 
-On my ROCK 5B+ the boost is enough for linear framebuffers. With an AFBC
-one I still get POST_BUF_EMPTY when something else uses the memory, with
-ACLK_VOP at 750 MHz. So this is not the problem from my mail on patch 16,
-and I'm not asking for a change to this patch. sway gets AFBC from Mesa
-by default, so it happens on a normal desktop.
+ https://github.com/libre-computer-project/libretech-linux
 
-To narrow it down I show a still picture of random noise on Cluster0 (the
-only plane, full screen, XRGB8888, no page flips) while CPU threads run
-memcpy(). The TV is an LG C1. POST_BUF_EMPTY interrupts per frame, counted
-from /proc/interrupts because the kernel message is rate limited:
+rk3399-roc-pc-plus has its power from elsewhere, so leave it as it was.
 
-  mode           ACLK_VOP  buffer  threads  per frame
-  3840x2160@120  750 MHz   AFBC    1                0
-  3840x2160@120  750 MHz   AFBC    2        180 - 420
-  3840x2160@120  750 MHz   AFBC    4        911 - 930
-  3840x2160@120  750 MHz   linear  4                0
-  3840x2160@100  750 MHz   AFBC    4                0
-  3840x2160@60   500 MHz   AFBC    4                0
-  2560x1440@120  500 MHz   AFBC    4                0
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+There is also a driver change needed to avoid a reset of the controller,
+I'll send that separately.
+---
+ arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts |  3 +++
+ arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi     | 17 +++++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-AFBC here is 16x16 | YTR | SPARSE. Without memcpy() there are no errors
-in any of these modes.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
+index 960faef1bb29..667441325f41 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
+@@ -95,6 +95,9 @@ leds {
+ 
+ &fusb0 {
+ 	vbus-supply = <&vcc_vbus_typec1>;
++
++	/* This board isn't powered through the port */
++	/delete-node/ connector;
+ };
+ 
+ &i2c0 {
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
+index ac62e8f5d9f5..ff4d39380d04 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
+@@ -6,6 +6,7 @@
+ /dts-v1/;
+ #include <dt-bindings/input/linux-event-codes.h>
+ #include <dt-bindings/pwm/pwm.h>
++#include <dt-bindings/usb/pd.h>
+ #include "rk3399.dtsi"
+ 
+ / {
+@@ -553,6 +554,22 @@ fusb0: usb-typec@22 {
+ 		pinctrl-0 = <&fusb0_int>;
+ 		vbus-supply = <&vcc_vbus_typec0>;
+ 		status = "okay";
++
++		/*
++		 * This port is the board's power input and can't supply power.
++		 * Don't ask for more than 9V, as some revisions of the board
++		 * have capacitors rated for 10V on VBUS.
++		 */
++		connector {
++			compatible = "usb-c-connector";
++			label = "USB-C0";
++			data-role = "dual";
++			power-role = "sink";
++			op-sink-microwatt = <15000000>;
++			sink-pdos =
++				<PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>,
++				<PDO_FIXED(9000, 3000, 0)>;
++		};
+ 	};
+ 
+ 	mp8859: regulator@66 {
 
-All runs copy about 10 GB/s in total, so the number of threads copying at
-once seems to matter more than the bandwidth. My guess is that the AFBC
-path of the Cluster window tolerates less memory latency, but I can't
-confirm that from the driver side.
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20270101-renegade-elite-usb-c-b9b7fee08394
 
-Andy, Chaoyi, Damon: is there a known limit for this case, or a VOP2
-setting that would help? I tried these while the test was running:
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
 
-- the cluster frame reset bit, which the 6.1 vendor driver sets on RK3588
-  and mainline doesn't
-- the "dma stride 4k disable" bit, which the vendor driver has only for
-  RK3576
-- fixed NoC priority 2, 3 and 6 for both VOP ports (I found them in
-  regulator mode at 2)
-
-None of them gets rid of the errors. With 4 threads I get 870 to 923 per
-frame with these settings and 911 to 930 without.
-
-Starting sway with WLR_DRM_NO_MODIFIERS=1 gives it a linear buffer and
-avoids the errors.
-
-The board has LPDDR5 at 2400 MHz with Rockchip's DDR init v1.18. The
-v1.21 notes mention POST_BUF_EMPTY on 4K portrait panels. I haven't tried
-that version. The kernel is Beryllium's 7.4, which has Collabora's
-rockchip-v7.4 and not this v1, plus some patches of mine. Mesa is 26.3.3.
-The test program is here:
-
-https://github.com/dongioia/rock5bplus-rkvdec2/blob/a489d9a2fa6e/scripts/vop2-afbc-underrun.c
-
-I can test patches on this board.
-
-I worked on this with the help of an LLM (Claude), which also wrote the
-test program and ran the tests on my board.
-
-Regards,
-Sav
 
 _______________________________________________
 Linux-rockchip mailing list
