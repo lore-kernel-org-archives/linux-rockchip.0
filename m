@@ -2,118 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86856606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 08:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B0B606A683
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 09:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=134SIcTg;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=MSIztdfK;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nWl5Xmng
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zBCc/Xkl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Dnrvr4fezQyKAazrkt/c85XZJSkSoYb66EEFrSteaHs=; b=134SIcTgvnFudSnyF9Jadl+KLH
-	DqhKG4a/zJ0D/4wSX3orGinzf9ejLAJM/qOBGi8Quxx5C1FrIDV9jnMKimjY5nXV28CuYZUrp23ew
-	k3QlGkygLd1GRdccgA7HEcViFHygPtHDWpgGeFd2T5vBYm4C3sabvDpcpJrtajW95KPYPAPs4xRPb
-	pQn3vF+j0WugZt3sYlsBAG83bJGWFYMixKOR/eSj/7YMSeZCDaP+fT21pf3Ree9QoqXFgclqXmfQt
-	4aUruov1LADLdjDgLsW+5wSpyHPaO4Awk1mfrIgezZbSK4VpF18KtH47Ke5tkRXUNNcO2zGHwlW9x
-	+yoVwoJg==;
+	bh=4LLuy8lKTAfRT6R9bpzil2nKa0PzIOnurTDLJPcldHg=; b=zBCc/XkljhALXBgTRYFc5bsB86
+	zBqfkM4BmqKp3m0rFnISllrhpOUYnIfYUw1o5ZwORTesINA1Llx+GaBDCEJqWN1OZUGeM9Qw/URRQ
+	AujiqnL/NN5V2n/V1YmxDo+AkeB2iGaP/vrtsYX1/Gi+/TgE+J7mfuRGcpVCdaeLKLHSPfsY02LxH
+	kaImomE79b9pYmaIdM4gMGtLdxwnDLItV7Z4r3sadhVjBwhmX4bCRN+39y/+kzyvVvhkZBYexNDSK
+	iEw+fRFHyPn8ET948fhWgyA7zMKRUZANk7RbVAqrwPK0GT+bmuiqbGJ2l4S5+ysObOEReOExr3cY9
+	MVz0eMCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuHJ-00000002F7j-0T7E;
-	Sat, 02 Jan 2027 08:15:53 +0000
-Received: from flow-a2-smtp.messagingengine.com ([103.168.172.137])
+	id 1xjvqV-00000002JKg-445y;
+	Sat, 02 Jan 2027 09:56:19 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjuHF-00000002F6y-2DyC
-	for linux-rockchip@lists.infradead.org;
-	Sat, 02 Jan 2027 08:15:51 +0000
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 474991380945
-	for <linux-rockchip@lists.infradead.org>; Sat,  2 Jan 2027 03:15:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Sat, 02 Jan 2027 03:15:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1798877744; x=1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5
-	TJqjVAv8MSo=; b=MSIztdfKm8I3OIzMnC8DgdoUNVzL+evj6KX4T8i03zUXB1pD
-	N2NSt2s7umaZgSJZcD/yK7iz9AyW986IEyOgHzFCox6yiHI9WQGmjNRX8wg/pW7y
-	bIRauYxWZlCeFhAsh/FvvCHUp+QJoOqelgLu2h+/Mt9UlzZ+lZmdwgNYgXSd6BTe
-	1HfUW6GxupxXoJVkvWmKyQ4vSloEV795J+GMAQV3jsWyL4ecb035fm5W/zSZMXpX
-	bz+3z0xYPabWpYn43JR8zx8/qi5uY2yGx4/Lw7j7YwtsyNiACxrsE2Ifrun18Zp+
-	enBne03J8h2dMYjteXzgIrJ50H62OPsiTa7vRw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798877744; x=
-	1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=; b=n
-	Wl5XmngtqWDBe7TP1f22f8nu+aqesdt63qDIUosy+yfBs2hfL/+CT3XTg/Wx67ft
-	Lw042pRoBy/7EUGfaemUvYaINGOxQoDzNazdQ0Tt3NXowFb5SY1uA531LratlBko
-	f87AtATMsuQM9zbNlISX6BKe0CM6nZDt0kMKOTVB+13CraHaVZ/NvmhSRHIwUHcm
-	XF4WujvZIRKrDsGdRyPWkDPQVjZU7Vt9+UDVLDj/O6FK/cuMDZm00bGfEf0Cng44
-	w/k+Jo+qz/DwUotk6quORNPIXIfS5U4FMS1I+3tRLxDRpUEHrqQO6kh0yOO/7+ua
-	M596HjugyCJis3zR0zYMQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=eastwillow.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798877744; d=eastwillow.dev;
-	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
-	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
-	s=fm2:rsa-sha256:PmcTM7YZ+Qor20AXtiWChNhI1/OiMF9YPrgvFj3ar7DGHtZ
-	dg2w0+UCTSp/gtEjSTN1zsRfaTjuAbMl6rbxUQy1bO9VNVQF7SJwdt8x7gRLI8Q0
-	rFykMx1ezmhiW2WLoHd0JDHQrqHhiDIT3pxg93li58s6m14mxfumom7F57f0Qy/S
-	s21wJYvhNhZXlud7sulVOed4g+AD1l+UyA16v2xv2zLWLFNrIydyByz3dIr1bd1+
-	RNGb0Zl9oQ7jjFYpm4i+jFjNRXvrZMzNBGiZjRgb+r3im/MEuLIBBPnaySmERR7l
-	PwT9c24hvYJBZrs+hgBEDqDe2GcC6aKSfHOkoFQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+UKliWWW5y8S/voC3q3EwnNQcB3NXURYtsvhkbi4QQE=:FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=;
-X-ME-Sender: <xms:LbI4a2Y1fSy2FWVru7QPNex5CnPs-hYZcw8cGjJqhjyGga-FxaMPJw>
-    <xme:LbI4a-RToh85RQtvFNbrYP-rnul_O7FQQDIDD2Z-hz3QXeK71UwnVxFWOiO68jTjb
-    nWuucuBYFEcSCf5vzT2iGggu9y-jBz3dGTlt3NCj2z55MZwXris9zw>
-X-ME-Received: <xmr:LbI4a-ig2LXEcbcBb60uGNeAOfISXL6wspMRJvdhe9br6DBJ4la0RmJNfmDXY1bjifwQpZVCncfw3ZwoGnadUaynZATdchlPC08k2JE>
-X-ME-Proxy-Cause: dmFkZTGeGA6LtAseNRowAzeHO0ul6hXzjKA/BdJMYqNkmwnX+3DnOlmXwIrjwH9MeJuxQV
-    aUztf2iaPCSsNEgGCImpkHx2Wf90vpClLnIoMBhWfwi+/byScX2pTvE3mXgB3wtDgsR1Qr
-    TkoyDRK+b0fBDXLdRwL1zbJ3jhi9UERpTOXQNpFbYq9I6P7NHLssOZM3rsYRqgRAW+7wRJ
-    yvqhya81S8V8cdWU7fQ422034vIWsVHY6rJYHx41kV3dQ0dOfxZu9st+CGLlMAC7RvlTd0
-    pV6kWRWiY5ChXlBOlK3vV7ngUKba9EsszuoEUvmsQ9mdZ5ztFG+9pR09Eetx1qUv8xOrEG
-    nM4w57CInziKxwhXqi24oMdoAkIH62zwrw8L/qdo8iCQwkVbcFUItLvvx+H6Di5jUaC01u
-    YXXl1vh1wfch7uwMj/kg45/87CTxBVzR0IQiFdmGseqNKNkre7zlQL2qp17J9tAnTRQLuh
-    nlIAlYBH3g5ZklXXuUoFEaA/5cd5Y5qbc4DTwbjobKeGEGF31SXGo8PG3RanzmIQmlzmuB
-    X0cpNMOR+2HLimXT9gt9f6GkXDGCIBayE397brIpgXLFPg+y57aSeYpVA4ssp/G3VN6rQT
-    avK2Fn27Mtw0vmbmPWeAiutBtZWewss57uxs89l0mD1Ze07pW4EwCdaWGP4Q
-X-ME-Proxy: <xmx:LbI4a6vCT6AbsvxAbw-5rDKdo9KFTZEbRqOi0lijMl7ZNeD5OfS2NA>
-    <xmx:LbI4awzex0ZK8yCFCqAcJA3ACcCXjGfaPEmlaKdO09qBju2C6dqAGg>
-    <xmx:LbI4a4Oa0p0qTuK1TM5kXSUsHPvyf5StbJsQsX7CvMq3lurVA8tW7w>
-    <xmx:LbI4a627_rxMwWYpc8B_UgHEgVfujGr4PGSpERnQVwJG43CZK4ZkAA>
-    <xmx:MLI4a2-Ss-rnU-rGs1h3B7aQ3PLiEBKWjS62QNL8X5hRbHqhoWpWLPIq>
-Feedback-ID: i2ab64a9a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 2 Jan 2027 03:15:35 -0500 (EST)
-From: Yu-Ti Kuo <yuti@eastwillow.dev>
-To: Alexey Charkov <alchark@flipper.net>
-Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Restrict register reads to readable registers
-Date: Sat,  2 Jan 2027 16:14:47 +0800
-Message-ID: <20270102081447.1085469-1-yuti@eastwillow.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
-References: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
+	id 1xjvqT-00000002JKD-3ETy;
+	Sat, 02 Jan 2027 09:56:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E720860E1B;
+	Sat,  2 Jan 2027 09:56:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9591F000C4;
+	Sat,  2 Jan 2027 09:56:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798883776;
+	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XkGfIPp8yqZRTv801UugEBU75UgTvR3ez9oGMzkVez8VhKsUMro2vckbZySt4SwIA
+	 jhAcm2s1p32f4WnXC/TPKMu0fVKpnGsdLv/xQZeEYQ0QXg2WzSZfUjqObJ4PDmzdYx
+	 jCkBFwqXjtUHAjdIVzIRJYBbf61qt0xfnbxyyoqnPs1Hle0t2Wy9oLATsVo5OCK9ZN
+	 W2G4JRDDjsXRYzqE1WCXX5flaO018GQrCj63LOhCpX1wyRSzm+1sCPWDQEvEfUY5W6
+	 Eq9TPggcZX33s00oDeJ5acqC2foxPL9t8GycMr/+nFsjtzq+tAUNho3V9Mh+ocUwk0
+	 YqEKIfXtxcHaQ==
+Date: Sat, 2 Jan 2027 10:56:12 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Sandy Huang <hjc@rock-chips.com>, Zhang Yubing <yubing.zhang@rock-chips.com>, 
+	Frank Wang <frank.wang@rock-chips.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
+ common PHY polarity properties
+Message-ID: <20270102-rare-agile-mosquito-e3fe3d@quoll>
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+ <20270102022628.832120-2-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_001550_021639_35EAFED8 
-X-CRM114-Status: UNSURE (   5.75  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20270102022628.832120-2-damon.ding@rock-chips.com>
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,33 +72,91 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Cc: Algea Cao <algea.cao@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I tested this patch in isolation on an Orange Pi 5 Plus (RK3588) on
-next-20261127 with fde80000.hdmi (HDMI-A-1) looped directly to the
-onboard snps_hdmirx (/dev/video0).
+On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
+> Reference phy-common-props.yaml so boards can describe DisplayPort TX
+> lane polarity using the generic tx-polarity and tx-polarity-names
+> properties.
 
-Without the patch, reading fde80000.hdmi/registers triggered a
-synchronous external abort at offset 0x10 in regmap_mmio_read32le()
-with irqs and preemption disabled.
+But why? What exactly in the hardware are you describing? Does your
+hardware simply change the lanes instead?
 
-With the patch applied, reading fde80000.hdmi/registers returned all
-504 registers (skipping 0x0010) cleanly without external aborts or
-dmesg warnings.
+> 
+> Use unevaluatedProperties: false so properties from the referenced
+> schema are accepted while unknown properties remain rejected, and
+> update the example accordingly.
 
-Note: on this RK3588 board, CONFIG_REG (0x000c) read back as 0x11e0d501
-and TMDS_FIFO_CONFIG0 (0x0970) read back as 0x00000001.
+Don't paste LLM reasoning here.
 
-Tested-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+> 
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> 
+> ---
+> 
+> Changes in v2:
+> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+>   property with the generic tx-polarity/tx-polarity-names properties
+>   by referencing phy-common-props.yaml. (Sashiko)
+> - Switch additionalProperties to unevaluatedProperties so properties
+>   provided by the referenced schema are allowed while unknown
+>   properties are still rejected.
+> - Update the example to include phy.h and use
+>   tx-polarity/tx-polarity-names.
+> ---
+>  .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> index 89efaf005a7b..5595582b43b6 100644
+> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+> @@ -10,6 +10,9 @@ maintainers:
+>    - Frank Wang <frank.wang@rock-chips.com>
+>    - Zhang Yubing <yubing.zhang@rock-chips.com>
+>  
+> +allOf:
+> +  - $ref: /schemas/phy/phy-common-props.yaml#
+> +
+>  properties:
+>    compatible:
+>      enum:
+> @@ -147,11 +150,12 @@ required:
+>    - reset-names
+>    - "#phy-cells"
+>  
+> -additionalProperties: false
+> +unevaluatedProperties: false
+
+Your device does not allow rx polarity, so this should stay as was and
+list only applicable properties with :true.
+
+>  
+>  examples:
+>    - |
+>      #include <dt-bindings/clock/rockchip,rk3588-cru.h>
+> +    #include <dt-bindings/phy/phy.h>
+>      #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+>  
+>      usbdp_phy0: phy@fed80000 {
+> @@ -173,4 +177,6 @@ examples:
+>        rockchip,usb-grf = <&usb_grf>;
+>        rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+>        rockchip,vo-grf = <&vo0_grf>;
+> +      tx-polarity = <PHY_POL_INVERT>;
+> +      tx-polarity-names = "dp";
+>      };
+> -- 
+> 2.34.1
+> 
 
 _______________________________________________
 Linux-rockchip mailing list
