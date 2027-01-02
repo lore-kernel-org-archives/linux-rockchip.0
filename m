@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F6B606A695
-	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 12:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B66CB606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 14:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P3X9jb8G;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECSYFd1o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X91d/tMu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRkHrAfb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,86 +14,85 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NSXivKx+Pjnd9VYtTXMunV/lQNNh4r8QsOBB3PxRcvc=; b=P3X9jb8GUDcAxBp5rPOFvD0lf5
-	WTMt9DIU2M7oQncn+D0NJXlcxMG09tvpFo7acSeQ0uonmLyhfreUqmrqX+sF3i86/D9TJYBKSBO8Z
-	Fjt6MQNKqfYjsalJiHHXg2TYAFD9t5eNaAbQHap/NlALh/pFrDodYnvOSYHQyUpCBeM6rWv4KJTE1
-	zE8K+5/eOvyESc9ZxmbqLXez9ObBrSHt3oFrSg60QBwrpHPXCtwR9iqvyIAEbqyYAq5malu3wWNP4
-	z7P2yO369ekjMu426qqOJ8ghqyOMcqmp+mSvPxMpc3XWKSfeC1sPczSShQGb/ePzpKzk1OnhPeT4k
-	8aubNviQ==;
+	bh=UZTKmFBONyJe97xYPOg/Y0mBgQxMjgvvsMULtk/qx1E=; b=X91d/tMuNB2V57z10urCtomBzN
+	WUVKok6jmsROlhd+1vt3ql9I6yXM/lt3gB5C5B5tP3sJGbm9hpwQCnnQ8L83GsAM0bD+ZzNKFVzmg
+	vxU6pNn8vkYHvrb24rATUlvbS+QdK5zlifCMDJfYiCinzjK+h0O4GsER9bFV+C1Z/da5imPumBvV7
+	IdDFtyfNN5b/He4J89VA4qK8Eq2na5H7PK1BnfSygUkZ/ZEd/sbdchrsbHcJC1Bt8wDnoEx2lN3PX
+	7IIhJLLrRafU6Mcm1Hf6pdsePP1dfLZvq7awetuoQ46XvVX1c9qRAQ7riZwJAN40r5jOeXHadUd22
+	BOGYjWdw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjygX-00000002XmA-2EQF;
-	Sat, 02 Jan 2027 12:58:13 +0000
-Received: from mail-dy1-x132f.google.com ([2607:f8b0:4864:20::132f])
+	id 1xk04P-00000002dDj-41ov;
+	Sat, 02 Jan 2027 14:26:57 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjygU-00000002Xlm-0Jsk
+	id 1xk04N-00000002dCQ-2Kur
 	for linux-rockchip@lists.infradead.org;
-	Sat, 02 Jan 2027 12:58:11 +0000
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-38acbc73b74so8975447eec.0
-        for <linux-rockchip@lists.infradead.org>; Sat, 02 Jan 2027 04:58:09 -0800 (PST)
+	Sat, 02 Jan 2027 14:26:56 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso8249878f8f.1
+        for <linux-rockchip@lists.infradead.org>; Sat, 02 Jan 2027 06:26:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798894689; x=1799499489; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798900013; x=1799504813; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
-        b=ECSYFd1oNZqIujEiYGdVRR7Ka43soJxmmIlsLIJ/P2ZTHGo0mIfkMruFsmNPnASmOL
-         GtQ3Ua3uFegSAxb/2uQXCyAc51P7DHe1qv8uvHi8YxPewsIkJ4k2IxHq+tMmWNGi94/h
-         FNZrLDVU5wxN1D2rsnr0DmcTZEkxZB3wI2jAnTlI2QNXj2Tvb17BBjcQL7c9zKH77A0F
-         CNjbBEHxx4DnzD8BaBO0yi3EqT6t2fDz7OE1rUUC5hD5vwjWo83ncc37TyWI/h4wQLOg
-         Srwmkc6K92xRAkT4Ofq1VOvCCPdubnGHIalCmYITxES97i/OsmL436ZacSxl8jeOYBXK
-         Q2+A==
+        bh=UND7f5PsDQqs8IR7YEnISa0dqcU2MrxUU6slNTjdSOE=;
+        b=xRkHrAfb40KVaRn1AkhLA2IDgEw87Bop+YIKHPRW0DiaZJ8KEa3glsjdZVJF8/LZvM
+         cUWZUtQkS5UNxQoIiRVxfoFwSlnO1VVT+JG+XSj5H10MN0slVTioTySWsrUHZJWdc2O3
+         YPL3Nx5YaLNBlT/w3KuHvrZBzRIaC88DBjKxfKcyK/vY464tBBIQ3ioPTkBRcMPukH8X
+         4vuU3HqlkafJogwOhCVojHdRCMTYmbKjvYd7Ty0DGJBvUhQYzoHAERkz8VZE+RqupD0U
+         bFZs7pT9xRSB6n1RMvhm9eT+g/lc1mRHPwlLU878wBqEs+LimQKRfLXHhp1osKJ5aMJ9
+         yegw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798894689; x=1799499489;
+        d=1e100.net; s=20260707; t=1798900013; x=1799504813;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JLnwSpb59+66tWylQcCQCwD4Vaq7G+O6p3khJPqZoF4=;
-        b=iOuKG1NBDBTul9M33DnVHqMmm/I1hFgwta49FcdcqNVpbCGPyiKf84XyAex1a5GTY6
-         yxT8H2G8cX6g8/8uKBut6kn+8rfalR/HnernEsPDmbNV98Iy0GA/1H5ln1j17gh0IrC8
-         1nuXfzbkb3lZelZNGvIoA6hj4ufHZ4+soym9M8R3TErBSkb9wfhPZsH5BhADhob4Tkza
-         xlkcqyMEYfFfT1dv9vVXcUPCdBe32VajWOg8TKHD+qm+HE5t3gCeNfVEDb2JBnsD4fIR
-         1DsL4SpQFjsOlWeMoYzyuvf1Ho4JC+gwYV6ky3BzweCl7j4OqmgcC/HkcETUumbhHm+F
-         VhtQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrTcPFsZ9hw3yEmTuJUe3gulFc0MFNw43nQaSMF9imqN3/GK2yDRwi8LhHGWDFX1aPi+9njiZvT49kUiEXZw==@lists.infradead.org
-X-Gm-Message-State: AB4q+uEU4seJiCBiNB+gfMBiTgjNCz9ZajFzk/zduPzpiekm32/uxSjm
-	MPRiFWRy0p3sThYdypsmh1Fj+J2V+f3TodFVf4rRx821vWSKuUdYRHeR
-X-Gm-Gg: AZFdTZdINu0RcWQbCBxIeJzXaUGV5aApY6qrDAtN33r08DOgqpiOP7MsIZucxWzFwxo
-	p2itq+9o/osLvtLbPiwN94dM2RF7GftUNXqCLyWlFxQsx4lRarxODLIydEHd+lvjl14268pgbhe
-	GQKCLjacPUT70uvhuMwmqpBx/tDKc6Ayv/axv/weW3WRVlJYZq6Qef2185MYVHJ+9EdjPyosnR8
-	yC7JPF/+fTQ7CrHbvYqqrqRHVEt4U3VWnEQXNT82/CPCqceI9S6X54HiGj0Qhw7eQSgCJg5gkMM
-	c6/tFhOdy09EEPk+tVQ6FCZfgz6OcEsYLUGWsA5hrXKybYMc6OB5bafYUlqWsG/6HRSurllhVUa
-	P7aBYmfPxifiIsYH+xt/vWwWzJQrL3ky37j4weum+x1HBS6xQkFCEjoZeEWLk0nTVcvEm2NfD9F
-	IqR74cJo1ga2+MBUf27cVIKFuM5sU5TC0qapssuTu0q93rHrnKQ0200Pwv/IVxWGl9RZBHR4WAO
-	944g8/IBdxUJoTlbohaXtZ5u7AF4xTjySp2vDGja/1Kle1+Qbi8xMMHdBRoZ+2/zYhDBQbJnx8x
-	/OzpPI0BnCt1b6gCRodHwW9cPwY0idgkXdtg7nzmlmq0CAhUtlInP/QrlTJUz/E4+4Ud7sQ/XR1
-	JeI2u8ZI5cKLaZ62qJ+IYBWZtnUavhCx2qIp0wQ==
-X-Received: by 2002:a05:7301:d185:b0:38d:e85:e413 with SMTP id 5a478bee46e88-38d0e85e6bamr36704175eec.3.1798894689110;
-        Sat, 02 Jan 2027 04:58:09 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm84210694eec.7.2027.01.02.04.58.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:58:08 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>,
-	Quentin Schulz <quentin.schulz@cherry.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Doug Anderson <dianders@chromium.org>,
-	linux-i2c@vger.kernel.org,
+        bh=UND7f5PsDQqs8IR7YEnISa0dqcU2MrxUU6slNTjdSOE=;
+        b=OYCY0IVAxtjkpS6K31fUQKQsgKX3W6EY+PDUeikHvRdA0Wb8Anh69d8Sc15dv1DHtZ
+         pbp1NrIEwIwyYjRmMw6IVFxZuhCQcZp2kD+HLfk2WMkNvzJVP6W+0bRBHNaUdPfbwoDz
+         GPhogE4Un9FOzVpsrH49GYavuWK75iK801ymwubA07bx2qlA7tcQATk8Qt4zhJc4gBev
+         taHrVzWC/hgFCaslDrQq5bowPe6bNSIemg3VOtn0MIsy7kjegHEGqbzvQBOdzDUPplVO
+         0xhFo9xbmYibdUj1/5MASKheoI1QC5HX00l1KiG2SgpmMd4LS2x0hyXLZHMLL6On2Stk
+         EcDw==
+X-Forwarded-Encrypted: i=1; AL+hErEY77qLUs777c+hnOIGfC/cmrppQtLEA12g+L7JpZ/qmfNB0yu5vNbcFkdzogcVITAISjYU6AREu+OeyGrwrg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uGqXBRsj/dB50TuwQurEcgWK8PeN8tAb+67eHj6OGwIzkFyDqyO
+	f1xk1HHM+koHwHo89YtasFUfsjQ9GAQ3qynO7aghdABI0hiurBxl3B7E
+X-Gm-Gg: AZFdTZe592lGWykQxy/+yJ82Z6LaK3hzKrO7cXN+jRJMAur9+aX2Rh8yG32ud8cPd7O
+	oxCEMd3RHy0sVxjN789dGMbwvg1ngh4l1a0ZhD+jKUPHcrXshIjOVTtWKN+zH+O1Ght0rYNLOgi
+	/HDV7T47W+rEimgF1kkIBcDQpjq3eJhvHeycYLqSqbTZUWLIfvZLc+odHu0C9xmqAX6eZtkPbln
+	JFrfZSa/jolsvAt1Nl/ZGuEWUhoQ73tZyrRUUd9MFYcIYzE04iPLtSKWNwmRpEo9lFstZW5J4by
+	CHdegf0HNzgWY5nqy7qZPT2u+Vrx8HBs4LzoYmyJesVcyWxhrpBwew3HbqH9Bi+6XxVulVa8QQ8
+	KwzD2qEtbPeivijrt58liq9tLNifO7UlU8ohvGw6Sr5CKLchJrGSmj3pWCDcQ7JdGYn6mMv1Z9/
+	sW9YciJX36T95c9avK+HJ8ewj0OrCrdKF3JjgA5akc1jYtj8K/DrU6HruUSFDRD6rFT2Qha4hg0
+	n2BotkFSJiB92x2c96UOWpqIB5WQJADVv9Wy3iVrcjFhJn2FbvZjElljEMMBvBrdkTbQrpbhouQ
+	UjFyioo7cf3CNaIxE165ryRfSsQ8tVx8Zh8ngMzXakk1Y+4MRf/6XLlCSPnMaUMM2lAmZN2J+w=
+	=
+X-Received: by 2002:a05:6000:2081:b0:4f1:6f40:9603 with SMTP id ffacd0b85a97d-4f16f409714mr27501634f8f.6.1798900013400;
+        Sat, 02 Jan 2027 06:26:53 -0800 (PST)
+Received: from localhost.localdomain ([89.16.219.173])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm35523323f8f.22.2027.01.02.06.26.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 02 Jan 2027 06:26:53 -0800 (PST)
+From: Stefan Dej <meteyou@gmail.com>
+To: heiko@sntech.de
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-rockchip@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] i2c: rk3x: Keep the interrupt enabled during system sleep
-Date: Sat,  2 Jan 2027 18:28:01 +0530
-Message-ID: <20270102125753.d41d7510c9c494d1@lapis-mainline>
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stefan Dej <meteyou@gmail.com>
+Subject: [PATCH] arm64: dts: rockchip: Drop unused pwm-fan from BTT CB2 and Pi2
+Date: Sat,  2 Jan 2027 15:26:47 +0100
+Message-ID: <20270102142647.4250-1-meteyou@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_045810_143838_E1CD1C7B 
-X-CRM114-Status: GOOD (  19.79  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270102_062655_639386_556122EA 
+X-CRM114-Status: GOOD (  10.82  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,108 +105,59 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On resume, genpd powers domains on in the noirq phase, when the interrupt
-of this controller is still masked. If the supply of a domain is a
-regulator on I2C, the transfer that reads its state times out after one
-second, and the domain stays off. 16 RK3588 and RK3582 boards in the tree,
-the ROCK 5B for example, have the supply of the NPU domain on I2C and do
-not keep it always on.
+The pwm-fan node uses PWM7, but PWM7 is disabled, so the driver never
+probes and the kernel prints this at every boot:
 
-On a PamirAI Lapis One (RK3576) with the NPU idle, the log shows:
+  platform pwm-fan: deferred probe pending: pwm-fan: Could not get PWM
 
-  vdd_npu_s0: is_enabled() failed: -ETIMEDOUT
-  rockchip-pm-domain [...]: error -ETIMEDOUT: Failed to enable supply
-  rockchip-pm-domain [...]: failed to get chain status 'nputop', target_on=1, val=0
+Enabling PWM7 would be wrong. Its only pin is GPIO0_C6, which the
+vendor device tree uses for headphone detection. The vendor device tree
+has no fan.
 
-The power domain driver then waits about 40 seconds for each of the three
-NPU domains. With next-20261229, 6 seconds of sleep and the resume took 130
-to 137 seconds in three cycles of s2idle and three of deep sleep. With this
-change each cycle took 10 seconds or less, without an error.
+Drop the node. Nothing refers to it.
 
-Request the interrupt with IRQF_NO_SUSPEND, as i2c-imx, i2c-omap,
-i2c-tegra and others do. Also restore the clock dividers in the noirq
-phase, since deep sleep can lose them.
+Tested on a BIGTREETECH Pi 2 with Armbian kernels 7.3.11 and 7.4.0: the
+message is gone. Not tested on a CB2.
 
-The same flag was turned down in 2016, because a client should not start
-transfers that late [1]. Here the caller is genpd, which works in this
-phase by design. Jakob Unterwurzacher reported the problem for the RK3588
-Tiger in October [2].
+The problem was found with the help of an AI coding assistant (Claude).
+It also wrote the change and a draft of this changelog.
 
-Link: https://lore.kernel.org/all/1737869.ycGphUXI8X@phil/ [1]
-Link: https://lore.kernel.org/all/20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de/ [2]
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Fixes: bfbc663d2733 ("arm64: dts: rockchip: Add BigTreeTech CB2 and Pi2")
+Signed-off-by: Stefan Dej <meteyou@gmail.com>
 ---
-The test kernel had a few more patches, for the NPU and the USB PHY of the
-board. They were the same in both runs.
+ arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Jakob, in your RK3588 Tiger series you kept the GPU and NPU supplies always
-on, because their regulators cannot be reached in the noirq phase. This is
-the I2C half of that. Regulators on SPI need the same in spi-rockchip,
-which I cannot test. Could you try this patch on the Tiger without
-regulator-always-on for the NPU supply?
+diff --git a/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi b/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
+index 04cf285e6..d094be4c9 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2.dtsi
+@@ -66,13 +66,6 @@ led-1 {
+ 		};
+ 	};
+ 
+-	fan: pwm-fan {
+-		compatible = "pwm-fan";
+-		#cooling-cells = <2>;
+-		cooling-levels = <0 50 100 150 200 255>;
+-		pwms = <&pwm7 0 50000 0>;
+-	};
+-
+ 	rk809-sound {
+ 		compatible = "simple-audio-card";
+ 		simple-audio-card,format = "i2s";
 
-The 40 seconds per domain are a bug of their own in the power domain
-driver. I sent a fix for that today:
-https://lore.kernel.org/all/20270102121714.3e60f76134b803b2@lapis-mainline/
-
- drivers/i2c/busses/i2c-rk3x.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
-index 6eeab2aa2fb8..d0b9faa70b8d 100644
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -1144,7 +1144,7 @@ static int rk3x_i2c_xfer_polling(struct i2c_adapter *adap,
- 	return rk3x_i2c_xfer_common(adap, msgs, num, true);
- }
- 
--static __maybe_unused int rk3x_i2c_resume(struct device *dev)
-+static int rk3x_i2c_resume(struct device *dev)
- {
- 	struct rk3x_i2c *i2c = dev_get_drvdata(dev);
- 
-@@ -1311,8 +1311,9 @@ static int rk3x_i2c_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	/* See rk3x_i2c_pm_ops */
- 	ret = devm_request_irq(&pdev->dev, irq, rk3x_i2c_irq,
--			       0, dev_name(&pdev->dev), i2c);
-+			       IRQF_NO_SUSPEND, dev_name(&pdev->dev), i2c);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "cannot request IRQ\n");
- 		return ret;
-@@ -1393,7 +1394,10 @@ static void rk3x_i2c_remove(struct platform_device *pdev)
- 	clk_unprepare(i2c->clk);
- }
- 
--static SIMPLE_DEV_PM_OPS(rk3x_i2c_pm_ops, NULL, rk3x_i2c_resume);
-+/* The noirq phase can need regulators on this bus, so restore the timing first. */
-+static const struct dev_pm_ops rk3x_i2c_pm_ops = {
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, rk3x_i2c_resume)
-+};
- 
- static struct platform_driver rk3x_i2c_driver = {
- 	.probe   = rk3x_i2c_probe,
-@@ -1401,7 +1405,7 @@ static struct platform_driver rk3x_i2c_driver = {
- 	.driver  = {
- 		.name  = "rk3x-i2c",
- 		.of_match_table = rk3x_i2c_match,
--		.pm = &rk3x_i2c_pm_ops,
-+		.pm = pm_sleep_ptr(&rk3x_i2c_pm_ops),
- 	},
- };
- 
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
 -- 
-2.98.0
+2.43.0
 
 
 _______________________________________________
