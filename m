@@ -2,71 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831E8606A687
-	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 00:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFD1606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 01:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0PueKSVm;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=os2OKckQ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=UcwgyPDI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mpREI/OkApJft7EsIKih279xjUUabUKUxH6q57eR770=; b=0PueKSVmRWBtHbgXnCKj+bQbHN
-	zE8G1249ArlAYW0fRlgx6ZackdDkIKSSO0A4KcOq/cBO2Z+c3Hg6HomOIPpy2ZSdmE7NsMhrEpvbD
-	c6q9yjjqL+EaKNlBeyGUoVQCqAKPGPAL3Q5NJi8rceK8Kb2cFZu2h1W3Ll942uSijw9HfouF2eWW9
-	XZJm3xZWkg7p08Z+QZByC76JbRugG14wOpKOasR1xZwp/yD1spTjf11yFMESUmQ3V/NtVpmeeSe0n
-	IIrFU1T3b/BHsNgIBUQIEJRSH+3Z2BOWLzEMd5YhBIPOa4TtGtHlT5GVeLz5aeX+RoCVtMo4jfCei
-	NtiNEdjQ==;
+	bh=Rj8Dx6V54FK1grfMz5LIMtocibV94aK8Mr2mN0oy3EQ=; b=os2OKckQdc/R9gnk6qZXurBBvm
+	bEetEAyQ5VEmQ0sIJPgcTKsYMJdoIYATPTGBdZsI3bPOxOg6lL4X8mTaP5blaBDGQniWNdxs8U+2E
+	trPTAICa1qS6xmfYtiFyaN2Aw7Rzbepl27VQKMkEaEWNAlxWYPBa2vZhXTy/OPkcESjGhiNLeZ55B
+	ypwwcQeYoBwqmZOR6TQxdoaJS4KlJTXxCz/Oa+Q6gTrqa6lFJcN/XjaOId+Dpm+yoc0HL5V3tMXJg
+	Q1Fwb64T2VUrRcMDH+Su+vb/y5cYXsc41+2mkAZf8CoDHMBe/nElDPSOApoDgGAmHrX7eS9IMxy0A
+	tCuHMBVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnCM-000000021at-1TWO;
-	Sat, 02 Jan 2027 00:42:18 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xjndz-000000022Of-30dG;
+	Sat, 02 Jan 2027 01:10:51 +0000
+Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjnCJ-000000021aH-0jam;
-	Sat, 02 Jan 2027 00:42:16 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1798850504; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GIfyiYnMJF3DAaNvX3dMH626bA1mUPdJMD8aqN/Mbo7JAMTi6nAbRPe3AgX7nIagzMPcH2FUDRMYP3XV4Y3wxlSbrycX/8aySOhMuhNJ6ASQ0Z+sWI/RGsQxJvM//lhxOWDs80gVXaAZShdSfJRRBU1INut2Lc/NJb1l06hv30Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798850504; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; 
-	b=gYI1+WyfcsVDQVQkaILUeS0m7QPBK/AAlkEdU19gCtGqYRCaSoqIqEJxSU6djkpCf/CCmvERUX3Ow3JHooFySlBzG03JFLuGVnBDlA9szweHCB0qKLcQq3yVdHcmISIA44/JUVwHn7fS2xK7dUIGtYzrKJEqhKQTKzdhecMJ920=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Yqazd31XCeIyQfX23mQq1kSH0tZoPF8hjZlr7KLYfAm+yGsgsO1Ydto+PLm5jHxCGQquplxoC2YuvsZmOw2P2lSP057oWMO1567uChGaEHYtVf0D29agkbYo4KMlCYJKiusmaRwV3MIAv0zFKUanaqtPC4IMBnVq094Nbn4a35U=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798850502175639.5082549913736;
-	Fri, 1 Jan 2027 16:41:42 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 602ABDBA35A; Sat, 02 Jan 2027 01:41:37 +0100 (CET)
-Date: Sat, 2 Jan 2027 01:41:37 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Cole Munz <Munzzyy1@proton.me>
-Cc: Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-Message-ID: <azhFPU90RrXSZd-G@saturn>
-References: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+	id 1xjndw-000000022Ny-3yI8
+	for linux-rockchip@lists.infradead.org;
+	Sat, 02 Jan 2027 01:10:50 +0000
+Received: by mail-pf1-x435.google.com with SMTP id d2e1a72fcca58-8dfd7870927so5532452b3a.1
+        for <linux-rockchip@lists.infradead.org>; Fri, 01 Jan 2027 17:10:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1798852247; x=1799457047; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FC2JtehnwD7AHs8RA+KFA4b30R6l25Hk7AtJSgqs38o=;
+        b=UcwgyPDI1U3pk4h6SkX9caB2Y8HzkUEe2mBjTSrsZZPzjG3NyIW6S8f2T0dIK+fhWo
+         oQ694TUMdumnYRKEm0lDoCU8lwTSJVNQMmKFkP5OPCkrGG6eaMBbF1y45ymdTcgO2IXT
+         h4n98vA/vO6eRSPZyT0aE7GVid1wUDmYOFy9k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798852247; x=1799457047;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FC2JtehnwD7AHs8RA+KFA4b30R6l25Hk7AtJSgqs38o=;
+        b=RXZE4vZHhrTVP4sOmRwvDY52Zgdv1uJFN2bqJNnJkF19H0tgLiBxxYRcLmOIWdcK1e
+         pceGR/taiNjPV0s0/10O/Vg8KRY9DJEvBaOKTtK+PMMqrcDjzVmet65VhsscWB7yBQs2
+         O5XnNsAZN6NWvs0VRoII0vfUYBpO4CUr76+/E9ebUXGXEEGpdfBOfcA3IJVdXK3Fg+WR
+         aFHzvC6HZA7eHotLuXDqcfHKgVQURfQzr+4caiMR9pbZtp0j7ZZZ0/ORfH/AzZpCYQgH
+         pmQS+uleySo8ZM2RMQfph62QpEOhi8gFgnCywpG2483zW1/Y9dWHyySs1o3jGsMlKtdh
+         vfIA==
+X-Forwarded-Encrypted: i=1; AL+hErEw9VshckPiWlo68MccCpad9mkfekT6DXxgP9MFDkKeQrwv/Ef7TQgo2jlzPVb3Cmcc7g4icHmLpXMlUmLqpw==@lists.infradead.org
+X-Gm-Message-State: AB4q+uEANjh6skKDO4HjzGi6iaZJRYF/T/7wmR/ICA0JjGlPhBQk5SS5
+	xKbd9POi6WJGh0J/GQpUXFVCRlclecSOjDhdjLcnB1QbHJmeQHQqMi/i5SmxgdyeyeM=
+X-Gm-Gg: AZFdTZdXGdZtXiSs32y9RSBkTkoXuYMeCBAFIDoPUCKm/0sXqXuIxtLsGoYGsS42toY
+	+4Tzg3MtjCJmxJNAWppg1ncOK3YCZ6wA75ErFD5FdySTQD7Bg2jOUjGWCmL7MboGW2k0EJkrXOs
+	uL8nFKijXDngLpp0w9GyV6xKwAXjqB2YsIRX1iPBP4ALnHFpdpvRMB2QpCYUjaen+TzDKX9ZeBY
+	TwcnklAAcdpYDvbyRRqNQzhQOizCr/nXCPxudp7gESHt3r/aykqK8xjY3tSf4VT3a89ZFnSdpXl
+	fgSn9k9KIGOl6348hfbGcgtXLfyfCXRWUCZOseWqPntJffRYBxHs7O5RAoVKc+El00RK6PRVtkx
+	8g/5uwyiPRPBbVX5HfrswSigY9UXzHzP24mgCdS2qFY8tzNTmudiSvgu0BQeSyaX4YZNd45kBl8
+	aZjNuTgpLh22XhvOkzMN+YrpaZmAa2Mt7Vxta84PNci+FWd4h0R2988f7sYz0jzE2KXkIeGctoO
+	O+zuXARsvxGDtZrO088K8409NVjAMspF7M+gzJPXcyD9tT29QOigZ0Qt+/pmLTdJ4CWshRbFdPH
+	ZB4YIs610guYPBeKM7LihPW1jEWrJ/R5afXp3x5YOZyF/qDAu2uOfHWw8eSFp4fIT2XAIEQoZJP
+	oqQQUe2JLq/W6sTWLJF8l+I6z/g2YRZMD/A==
+X-Received: by 2002:a17:90b:380c:b0:3bb:c759:200b with SMTP id 98e67ed59e1d1-3bbc7592293mr30114293a91.13.1798852247314;
+        Fri, 01 Jan 2027 17:10:47 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm29220274a91.2.2027.01.01.17.10.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 17:10:46 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Utsav Balar <utsavbalar1231@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	Gyeyoung Baek <gye976@gmail.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] accel/rocket: Fix the removal of the NPU cores
+Date: Sat,  2 Jan 2027 10:10:31 +0900
+Message-ID: <20270102011031.594107-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101152618.1e69f08d28578c16@lapis-mainline>
+References: <20270101152618.1e69f08d28578c16@lapis-mainline>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.844.21
-X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_164215_251869_4BDF42D3 
-X-CRM114-Status: GOOD (  27.40  )
+X-CRM114-CacheID: sfid-20270101_171049_000533_213C74ED 
+X-CRM114-Status: UNSURE (   8.12  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,136 +108,34 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============0205837910732937726=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Jan 01, 2027 at 08:56:24PM +0530, Utsav Balar wrote:
+> I have no RK3588.
 
---===============0205837910732937726==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5un4tvx5maxzpltx"
-Content-Disposition: inline
+Tested on a ROCK 5B+ (RK3588, three cores), backported to 7.2, without
+KASAN or lockdep: module reload, unbind and bind of all cores one by one
+and all at once, unbind against rmmod, and failed and deferred probes.
+No warning, and inference is correct afterwards. With a test-only print,
+the devres of every core were released before the array each time.
 
+For the series:
 
---5un4tvx5maxzpltx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
-MIME-Version: 1.0
+Reviewed-by: Sidong Yang <sidong.yang@furiosa.ai>
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 
-Hi,
-
-On Tue, Dec 29, 2026 at 02:56:31AM +0000, Cole Munz wrote:
-> rk3576_set_intf_mux() reads the interface control register back, clears
-> the fields it is about to program and ORs in the new values. It never
-> clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
-> not cleared again. After a mode with positive sync has run, a later mode
-> with negative hsync or vsync keeps the old positive polarity.
->=20
-> This matches a report on an RK3576 board where every switch from a +h+v
-> mode to one with a negative sync sends the monitor to standby, while
-> booting straight into the same mode works.
->=20
-> Clear the field first, as rk3568_set_intf_mux() already does.
->=20
-> I don't have RK3576 hardware, so this is not tested on a board. It is
-> build tested for arm64. I also ran the function in a userspace harness
-> over six boot and mode switch sequences: two ended with the wrong
-> polarity bits before the change, none after it.
->=20
-> An LLM coding assistant found the bug from the report and wrote the fix,
-> the harness and this changelog.
->=20
-> Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/is=
-sues/198
-> Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Cole Munz <Munzzyy1@proton.me>
-> ---
-
-I can confirm this on RK3576 based Sige5 with USB-C DP AltMode
-(patches for that are pending on the mailing list). When switching
-the mode to a lower resolution offered by the display, the display
-failed to detect a signal in some cases. After this patch the
-problem is gone:
-
-Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # Sige5
-
-Unfortunately the patch context is slightly too small and one has to
-look at the file, but the code change itself is quite obvious when
-looking at the whole block updating the control register:
-
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-Greetings,
-
--- Sebastian
-
->  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
-rm/rockchip/rockchip_vop2_reg.c
-> index c44648e1bc0d..ecf1b36e9d13 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> @@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop=
-2_video_port *vp, int id, u32
->  	ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
->  	ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
->  	ctrl &=3D ~RK3576_DSP_IF_MUX;
-> +	ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
->  	ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
->  	ctrl |=3D if_dclk_sel | if_pixclk_div;
->  	ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
->=20
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> --=20
-> 2.56.1
->=20
->=20
->=20
-
---5un4tvx5maxzpltx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAms4R70ACgkQ2O7X88g7
-+ppB4Q//cgDPM8v9cArMyTU7L1Xh4go9oErbxYOdvrtHkmQAF+qCyTfs1kxajvts
-y+A082wJ6b9mDfym4HS75d7+5CZpX9Ntp+YRwfVphHROTycl5y2PtLDIu6hLnjc6
-96LbbDf0fqWeqvHHmfPusdvsPijTKJphTRkErSzemM1DAooCQ6PZe6cObsUkmg7j
-r/5scyKg99kAQfWbXYAscCo+1wYNMo7eA9mXG2x5efR7iLiXZdy7vnkoYyIZFgdS
-ezExzNNkUPZG1eC6FcubljCrg4g/sP+2ItIed2XsxbBcHCLwnUhjNDV/EjRe5pEF
-33Y5eR+E6is50X0/L/v05hw3juNOgrRrENEl+QolP3bhfiSLi+ihKSk2GCqX//Ae
-agekDPHbs+d0PWZntLfIFaKcGWBp09fkVnhTrpHHoOCCPcIqf5+tsK86CCU6VofE
-Cc3aUZvxZKQdx9Cu1zr2w098uBknIgttbHWT5vua1YWZzNUb3qToCw7VOEYaiSG8
-9zfW8/EKjyREZG1Nc64N0q2ME4wHy+5iUg/hdaNgxvIBsOuGpOp8eJBtQx5u3fYp
-oB0RLw2hxfcbQrJtQBe0pPf2mTf3YmRY0V/NFrq9YEGLbk+2r7BRKWXA5ca6RdNr
-IB+EVxyIO8WWSnpsAbeQACeuIeVOvqhYQIa3f2CE5iQPCBc9BJQ=
-=biLx
------END PGP SIGNATURE-----
-
---5un4tvx5maxzpltx--
-
-
---===============0205837910732937726==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Thanks,
+Sidong
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
---===============0205837910732937726==--
-
