@@ -2,83 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7DA606A68F
-	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 04:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86856606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 08:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wu795bZt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RDskAa+o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=134SIcTg;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm2 header.b=MSIztdfK;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nWl5Xmng
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
+	Message-ID:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KDOKN7fsWXcgsFWL4VI8Lyhq03JJdbx2hvdYkUiI1xg=; b=wu795bZtoBEtarUBEWIL2IQ7+E
-	g6m3jENb7WBRYPyqEG5UR2+kdav78CLbqooy9jAN0CQD1F+k62lHnksZchPSxWLQiKJS89T7k92fc
-	ym2zjDbXiTQdoYVzfLeSEasQ19RBfIwmJuKhJsJGNjVuJ634lyFj+9vxL7s36HYtMEzifOdzAcMc+
-	HLQhwWMEBEMwdnphdLDZyJFKOZ2K7MfkrvyYHOWyezrgZwQ55KicQ+JinAY2+fTJDjUrLBvm1gm3A
-	J8SjuhG22aD/hvVup9aWPbcrxpU2ynx0qsIw40wkpeyTaem+5yny88B07EEgSae5/NdfBkoQ/c4Og
-	hE3Y6YLA==;
+	bh=Dnrvr4fezQyKAazrkt/c85XZJSkSoYb66EEFrSteaHs=; b=134SIcTgvnFudSnyF9Jadl+KLH
+	DqhKG4a/zJ0D/4wSX3orGinzf9ejLAJM/qOBGi8Quxx5C1FrIDV9jnMKimjY5nXV28CuYZUrp23ew
+	k3QlGkygLd1GRdccgA7HEcViFHygPtHDWpgGeFd2T5vBYm4C3sabvDpcpJrtajW95KPYPAPs4xRPb
+	pQn3vF+j0WugZt3sYlsBAG83bJGWFYMixKOR/eSj/7YMSeZCDaP+fT21pf3Ree9QoqXFgclqXmfQt
+	4aUruov1LADLdjDgLsW+5wSpyHPaO4Awk1mfrIgezZbSK4VpF18KtH47Ke5tkRXUNNcO2zGHwlW9x
+	+yoVwoJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjqjD-000000027oN-3Nld;
-	Sat, 02 Jan 2027 04:28:27 +0000
-Received: from out203-205-221-250.mail.qq.com ([203.205.221.250])
+	id 1xjuHJ-00000002F7j-0T7E;
+	Sat, 02 Jan 2027 08:15:53 +0000
+Received: from flow-a2-smtp.messagingengine.com ([103.168.172.137])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjqj8-000000027kh-3Qdv;
-	Sat, 02 Jan 2027 04:28:27 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798864099; bh=Hh+KTCqvOEg+Z3HGQmDgHoKunts7mSlWF2j9JNV/1CY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RDskAa+oD60HOzhelYa6DhG5t3aZgd6CFNgkfJ8MEQm4NEHLMrsUfkQi3opQ9Ihyr
-	 TJ0CDHOgrmcdstesVRYPPbU0LPu3mGmebux90Ig5/C2HNzyXyTs0Uvd72gWmDDF73d
-	 HEFIfM0FjKF7Dodn0ZexmKgSB1a2Jcw03W3vQTno=
-Received: from feng-VMware-Virtual-Platform.localdomain ([171.88.96.234])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 702A2CA2; Sat, 02 Jan 2027 12:28:02 +0800
-X-QQ-mid: xmsmtpt1798864097tqyzcce8h
-Message-ID: <tencent_8BC5DF082AA729787B337CB6E0014304FF05@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+ALrUDh95qogUNNo01fHy1VEL8vu5q8fZr8Kp21smUS2Ll/dG00
-	 XvttbD3jtp0AQ1blgm2eqmfxWUKwus9Gc7riC4nceFSSDlA8WjdaZGVWDoeAxO93ZUfsDgiU37v0
-	 Z5CuveL9GJittAAS6j9NyyYWx7bb95EQoa1t7jj3nfQCzV85bBdB1+42AAmzri6dqHn5I0A5insf
-	 HwgakaMcj7AEweSikSN1wiYT9hamw64XcnvEwBA00FhSeyf+5ABDpSWM99tuegD0j0m68Mg1lwb/
-	 u2E66zhvIPk0mBq3SaQepATUMoVQJzuHetbgyLDi0k0H1OQ2f0b2JL6RQ+Q5xKc1fjRNdvLRf5gX
-	 vkn1EVuZ8KrpmgNXGT8c1Cjsc96Q2Da2M/C08ThjLj0WCmpL8OIVzirqhJkioQfEmw5x9JnwKRYM
-	 awWQSjz2vLCUPbN9xZfT3yWNHcasehqZSa3QrsVk2khW+EdK9EXPnzDfXOzM7Tfv+JaWuE5jQNZo
-	 42Wm5JaPwPNQbFu+ZnYvR2vAmVEdc87cp+t+NrIZiPx8O4J0GHEPkjzpFN7uh76rok5w+ITyIn/W
-	 lYmOO5XwX5bOhRe4NsZhws2PgH7vaNR0CkWJCXjLhwoCvwtBxaBvDrceARXfL492NSbBU7NNwKd5
-	 55TaITuRudGa0FoANtdC13lxxPeIRKZWYvuD7UcgbZa/znRaMPLJC/gOmShqNJ2XJPZ8eM+RYorq
-	 68r7Giql9MwgARDVMtwDtPB+skowfw8p3e6o03AUFrkGRdmu3gxSvONck9W9Qp6I/6pFJfQJ7fgP
-	 JAOw9I9HOEdIWtYt1fCtCqCm6j2oP+/IU8cJkM2ekuGH5wDAmPhOJ4rPy6n/xYMQhY1CBoVyWHCJ
-	 ClNEqT2kE2+D8m7g+UXRuQDT1p6lmWOMHti7TivepvFBzWSWZeAC4kvMMYd+7M2QwQj+ZZUGhb1/
-	 cx6oe2gW1TL2FfcRmI/00RR1T/z/Ri11kYFtpK3NG/eep1js27PcAzm2NWaH6KVA9jI1tlvBhnaN
-	 uqGUBUUaqA65eg8xrKAaRr2+XAEBWGywgSvZHfQa3YgHnwlakSjdM9qsPwC/Osww4RF4AOdSoZuA
-	 rD+Netzh5hETwutjzMdhAArfWgaA==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-USESPAMBG: true
-From: HaiFeng Zhang <3168522529@qq.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	HaiFeng Zhang <3168522529@qq.com>
-Subject: [PATCH 3/3] arm64: dts: rockchip: add support for the Firefly AIO-3399C
-Date: Sat,  2 Jan 2027 12:27:55 +0800
-X-OQ-MSGID: <20270102042755.113414-3-3168522529@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102042755.113414-1-3168522529@qq.com>
-References: <20270102042755.113414-1-3168522529@qq.com>
+	id 1xjuHF-00000002F6y-2DyC
+	for linux-rockchip@lists.infradead.org;
+	Sat, 02 Jan 2027 08:15:51 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 474991380945
+	for <linux-rockchip@lists.infradead.org>; Sat,  2 Jan 2027 03:15:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Sat, 02 Jan 2027 03:15:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1798877744; x=1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5
+	TJqjVAv8MSo=; b=MSIztdfKm8I3OIzMnC8DgdoUNVzL+evj6KX4T8i03zUXB1pD
+	N2NSt2s7umaZgSJZcD/yK7iz9AyW986IEyOgHzFCox6yiHI9WQGmjNRX8wg/pW7y
+	bIRauYxWZlCeFhAsh/FvvCHUp+QJoOqelgLu2h+/Mt9UlzZ+lZmdwgNYgXSd6BTe
+	1HfUW6GxupxXoJVkvWmKyQ4vSloEV795J+GMAQV3jsWyL4ecb035fm5W/zSZMXpX
+	bz+3z0xYPabWpYn43JR8zx8/qi5uY2yGx4/Lw7j7YwtsyNiACxrsE2Ifrun18Zp+
+	enBne03J8h2dMYjteXzgIrJ50H62OPsiTa7vRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798877744; x=
+	1798881344; bh=FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=; b=n
+	Wl5XmngtqWDBe7TP1f22f8nu+aqesdt63qDIUosy+yfBs2hfL/+CT3XTg/Wx67ft
+	Lw042pRoBy/7EUGfaemUvYaINGOxQoDzNazdQ0Tt3NXowFb5SY1uA531LratlBko
+	f87AtATMsuQM9zbNlISX6BKe0CM6nZDt0kMKOTVB+13CraHaVZ/NvmhSRHIwUHcm
+	XF4WujvZIRKrDsGdRyPWkDPQVjZU7Vt9+UDVLDj/O6FK/cuMDZm00bGfEf0Cng44
+	w/k+Jo+qz/DwUotk6quORNPIXIfS5U4FMS1I+3tRLxDRpUEHrqQO6kh0yOO/7+ua
+	M596HjugyCJis3zR0zYMQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798877744; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LXJvY2tjaGlwQGxpc3RzLmluZnJhZGVhZC5vcmc+;
+	s=fm2:rsa-sha256:PmcTM7YZ+Qor20AXtiWChNhI1/OiMF9YPrgvFj3ar7DGHtZ
+	dg2w0+UCTSp/gtEjSTN1zsRfaTjuAbMl6rbxUQy1bO9VNVQF7SJwdt8x7gRLI8Q0
+	rFykMx1ezmhiW2WLoHd0JDHQrqHhiDIT3pxg93li58s6m14mxfumom7F57f0Qy/S
+	s21wJYvhNhZXlud7sulVOed4g+AD1l+UyA16v2xv2zLWLFNrIydyByz3dIr1bd1+
+	RNGb0Zl9oQ7jjFYpm4i+jFjNRXvrZMzNBGiZjRgb+r3im/MEuLIBBPnaySmERR7l
+	PwT9c24hvYJBZrs+hgBEDqDe2GcC6aKSfHOkoFQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:+UKliWWW5y8S/voC3q3EwnNQcB3NXURYtsvhkbi4QQE=:FakBrtLuyP9AqTrc038x17t2jcqBLhA5TJqjVAv8MSo=;
+X-ME-Sender: <xms:LbI4a2Y1fSy2FWVru7QPNex5CnPs-hYZcw8cGjJqhjyGga-FxaMPJw>
+    <xme:LbI4a-RToh85RQtvFNbrYP-rnul_O7FQQDIDD2Z-hz3QXeK71UwnVxFWOiO68jTjb
+    nWuucuBYFEcSCf5vzT2iGggu9y-jBz3dGTlt3NCj2z55MZwXris9zw>
+X-ME-Received: <xmr:LbI4a-ig2LXEcbcBb60uGNeAOfISXL6wspMRJvdhe9br6DBJ4la0RmJNfmDXY1bjifwQpZVCncfw3ZwoGnadUaynZATdchlPC08k2JE>
+X-ME-Proxy-Cause: dmFkZTGeGA6LtAseNRowAzeHO0ul6hXzjKA/BdJMYqNkmwnX+3DnOlmXwIrjwH9MeJuxQV
+    aUztf2iaPCSsNEgGCImpkHx2Wf90vpClLnIoMBhWfwi+/byScX2pTvE3mXgB3wtDgsR1Qr
+    TkoyDRK+b0fBDXLdRwL1zbJ3jhi9UERpTOXQNpFbYq9I6P7NHLssOZM3rsYRqgRAW+7wRJ
+    yvqhya81S8V8cdWU7fQ422034vIWsVHY6rJYHx41kV3dQ0dOfxZu9st+CGLlMAC7RvlTd0
+    pV6kWRWiY5ChXlBOlK3vV7ngUKba9EsszuoEUvmsQ9mdZ5ztFG+9pR09Eetx1qUv8xOrEG
+    nM4w57CInziKxwhXqi24oMdoAkIH62zwrw8L/qdo8iCQwkVbcFUItLvvx+H6Di5jUaC01u
+    YXXl1vh1wfch7uwMj/kg45/87CTxBVzR0IQiFdmGseqNKNkre7zlQL2qp17J9tAnTRQLuh
+    nlIAlYBH3g5ZklXXuUoFEaA/5cd5Y5qbc4DTwbjobKeGEGF31SXGo8PG3RanzmIQmlzmuB
+    X0cpNMOR+2HLimXT9gt9f6GkXDGCIBayE397brIpgXLFPg+y57aSeYpVA4ssp/G3VN6rQT
+    avK2Fn27Mtw0vmbmPWeAiutBtZWewss57uxs89l0mD1Ze07pW4EwCdaWGP4Q
+X-ME-Proxy: <xmx:LbI4a6vCT6AbsvxAbw-5rDKdo9KFTZEbRqOi0lijMl7ZNeD5OfS2NA>
+    <xmx:LbI4awzex0ZK8yCFCqAcJA3ACcCXjGfaPEmlaKdO09qBju2C6dqAGg>
+    <xmx:LbI4a4Oa0p0qTuK1TM5kXSUsHPvyf5StbJsQsX7CvMq3lurVA8tW7w>
+    <xmx:LbI4a627_rxMwWYpc8B_UgHEgVfujGr4PGSpERnQVwJG43CZK4ZkAA>
+    <xmx:MLI4a2-Ss-rnU-rGs1h3B7aQ3PLiEBKWjS62QNL8X5hRbHqhoWpWLPIq>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 2 Jan 2027 03:15:35 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Alexey Charkov <alchark@flipper.net>
+Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Restrict register reads to readable registers
+Date: Sat,  2 Jan 2027 16:14:47 +0800
+Message-ID: <20270102081447.1085469-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
+References: <20261222-dw-hdmi-qp-readable-v1-1-4dd8e015201d@flipper.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_202823_510018_DC0B86CB 
-X-CRM114-Status: GOOD (  16.78  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20270102_001550_021639_35EAFED8 
+X-CRM114-Status: UNSURE (   5.75  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,133 +123,33 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
+Cc: Algea Cao <algea.cao@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Robert Foss <rfoss@kernel.org>, Andy Yan <andyshrk@163.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-rockchip@lists.infradead.org, Luca Ceresoli <luca.ceresoli@bootlin.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Damon Ding <damon.ding@rock-chips.com>, linux-arm-kernel@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a device tree for the Firefly AIO-3399C board, an RK3399 based
-board from Firefly.
+I tested this patch in isolation on an Orange Pi 5 Plus (RK3588) on
+next-20261127 with fde80000.hdmi (HDMI-A-1) looped directly to the
+onboard snps_hdmirx (/dev/video0).
 
-The board is largely compatible with the Firefly-RK3399 and reuses
-rk3399-firefly.dtsi. Compared to that, the AIO-3399C needs:
+Without the patch, reading fde80000.hdmi/registers triggered a
+synchronous external abort at offset 0x10 in regmap_mmio_read32le()
+with irqs and preemption disabled.
 
-  - a fixed regulator for the USB hub enable (GPIO1_A0) and the USB
-    host supply on GPIO4_D5, with the hub power pins driven high;
-  - the suspend voltage selector of vdd_cpu_b set;
-  - i2c7 enabled at 400 kHz for the external connector;
-  - GPIO1_C6 (hp-con) hogged high, which is required for the analog
-    audio path on this board.
+With the patch applied, reading fde80000.hdmi/registers returned all
+504 registers (skipping 0x0010) cleanly without external aborts or
+dmesg warnings.
 
-Tested: UART, eMMC (HS400), USB host, GMAC, audio (RT5640).
-Signed-off-by: HaiFeng Zhang <3168522529@qq.com>
----
- arch/arm64/boot/dts/rockchip/Makefile         |  1 +
- .../boot/dts/rockchip/rk3399-firefly-aioc.dts | 77 +++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
+Note: on this RK3588 board, CONFIG_REG (0x000c) read back as 0x11e0d501
+and TMDS_FIFO_CONFIG0 (0x0970) read back as 0x00000001.
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 0942307..6e041fc 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -154,3 +154,4 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-nanopi-r6c.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-rock-5a.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-odroid-m2.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-orangepi-5.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-firefly-aioc.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
-new file mode 100644
-index 0000000..d65bc3f
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
-@@ -0,0 +1,77 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Device Tree for the Firefly AIO-3399C board.
-+ */
-+
-+// rk3399-firefly-aioc.dts
-+
-+/dts-v1/;
-+#include "rk3399-firefly.dtsi"
-+
-+/ {
-+	model = "Firefly AIO-3399C";
-+	compatible = "firefly,aio-3399c", "rockchip,rk3399";
-+
-+	vcc5v0-hub-en {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio1 RK_PA0 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usb30_hub_en>;
-+		regulator-always-on;
-+		regulator-name = "vcc5v0_HUB_EN";
-+	};
-+
-+};
-+
-+&io_domains {
-+	bt656-supply = <&vcc_3v0>;
-+};
-+
-+&vdd_cpu_b {
-+	fcs,suspend-voltage-selector = <1>;
-+};
-+
-+&usbdrd_dwc3_0 {
-+	dr_mode = "host";
-+};
-+
-+&vcc5v0_host {
-+	gpio = <&gpio4 RK_PD5 GPIO_ACTIVE_HIGH>;
-+};
-+
-+&vcc5v0_host_en {
-+	rockchip,pins = <4 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
-+};
-+
-+&i2c7 {
-+	status = "okay";
-+	clock-frequency = <400000>;
-+};
-+
-+&pinctrl {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&host_hub_vcc>;
-+
-+	host-hub-vcc {
-+		host_hub_vcc: host-hub-vcc {
-+			rockchip,pins = <1 RK_PC7 RK_FUNC_GPIO &pcfg_output_high>,
-+					<2 RK_PA4 RK_FUNC_GPIO &pcfg_output_high>;
-+		};
-+	};
-+
-+	usb3 {
-+		usb30_hub_en: usb30-hub-en {
-+			rockchip,pins = <1 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+};
-+
-+&gpio1 {
-+	hp-con-hog {
-+		gpio-hog;
-+		gpios = <RK_PC6 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "hp-con";
-+	};
-+};
--- 
-2.43.0
-
+Tested-by: Yu-Ti Kuo <yuti@eastwillow.dev>
 
 _______________________________________________
 Linux-rockchip mailing list
