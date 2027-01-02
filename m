@@ -2,99 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E007D606A31F
-	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 11:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F061606A31F
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 12:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RMf0tgFF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=QdG3GPuu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WvPvXpo0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DnQi/yYi;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=am7fg5A7Lvhm9LfHXdbvPecwAYxkyzhEhzDM7kYhhVQ=; b=RMf0tgFFTlVoOaqkjLO1Uc4806
-	tyOAIJSkeVbUBdW80P2h9bvu1QFoxx/+zO4di/ObyL1/YcI7pKAi7lBC9vSLdkwJTzZKMlSHq4kqu
-	qhN4Ya4zWpryLNvOIaSqzBe9TAIl8soOmVVJUEWdn4XbGiBc04niOA1b7t/NEeHBNrfUUu7adU7yX
-	FU991qWE02s24E5xtJ7GLIdIy50bU97iZ20+DB8XhGnv00TlvoBgbnRInG1y7UL7Jc1CXFk1ktRI0
-	zP4mWeWic05MaIIdCnofLx/epAAMxLaA2whSmPi/wKZVgRfdEfEENvLWMAVPoDtkunBy365fwiWAr
-	sIHOD4aQ==;
+	bh=Anrsmpv2l1ZTh7hOuY+t7maAB32lD6iZZ1I1qAUtjmk=; b=DnQi/yYiwIqCul2M5GfyO1kPQ4
+	L/5BEXu2rSoGFW+xIDOONO8/m5oxWXbaJeS3gzfFABNBhOiiodtWhocCbvD/VsDwZXojm4DSjMTO+
+	jMEh0Y5rNpBnJpkdiYBpSQfTTyhOnSsEZNCnIpvFntTQ9qaZkHIevfmGI5n2KPz6tV9vuwC4llcvC
+	0gIPcCTGjoDZVbqZqfPs0+AwP/MqQJRaUuHU+Uw9rTT17DopKJRDxIYhRaSzTKkE6UcchCtxOmR7V
+	h0w+v/3SVmEAidDts01urHYKarEVHr2jQY8gURhgogPnx5fQc/yEzdQXhVqoZidRf4wNgvDhuIxlN
+	hWk0XD6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxMi-00000002SoV-2ccV;
-	Sat, 02 Jan 2027 11:33:40 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xjxoG-00000002US6-2C9J;
+	Sat, 02 Jan 2027 12:02:08 +0000
+Received: from mail-m60107.netease.com ([210.79.60.107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxMg-00000002Snq-2dbk;
-	Sat, 02 Jan 2027 11:33:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=pCSLQqRGo5CUMruN3j3Vmn9ajVxHTw//T7GBMBTcFMs=; b=QdG3GPuubendXCGw3ihW2328u1
-	FBrhWuiWf3w0wfBIBfSouR8F0wekrPVIwDrLUA7rxuRgJnPFC1tE5M+u4IbWV1DjxAcMzOH0K6Sw9
-	DHAJqQxz46+j3i61Z2KCWzDJV/gr1y2SrB3lt30UknZaBcaLoO0KLLXESVpnS6jUYwlV7B2BQl6oB
-	dEYUGsy0Pi7Mm4mwUuEBp9pjjm/5RsYqRMi7D0FcOt9dbFqUqDJbiMlxn32Rk8L270P6n5I2CZI4G
-	gYkJfF5sSRNtGqkHtWlv+VSmcv7bhL8AfkurcnrDb95L1VoIoL7FvgSXD9HMtZkGlf7f7LKpRcZ0W
-	n4Ip2+PA==;
-Received: from out203-205-221-247.mail.qq.com ([203.205.221.247])
-	by desiato.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjxMc-00000000Dho-1smc;
-	Sat, 02 Jan 2027 11:33:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798889605; bh=pCSLQqRGo5CUMruN3j3Vmn9ajVxHTw//T7GBMBTcFMs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WvPvXpo015P+F2/EbopQYVi+GQ2Wi8nsOFaNq0y9381whj8xnCKVeKjMuX3g/lL1+
-	 0tR+Ysjd3DuRuhbJ4MH6afX49viKVWIFsfhSmkRiaFa6dWxteEZSBGo1X5koOmzFmF
-	 1EAnHhP9Z2sFls1t/7NAK0iXlMGhcfS2TC4NUiUs=
-Received: from feng-VMware-Virtual-Platform.localdomain ([171.88.96.234])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 80523A75; Sat, 02 Jan 2027 19:32:05 +0800
-X-QQ-mid: xmsmtpt1798889535t9s0kxnc4
-Message-ID: <tencent_80C1B09BEAB3C90F6422782FAF4693394E08@qq.com>
-X-QQ-XMAILINFO: NmJmobg+FomVMkTsZGk/NJx3AzAbJHAXcdyGSeaJ4LljTFzi2TvBbVNSo+eykZ
-	 pxTwjFwtkd04KS7MUp3kd6zXyRDxyr9/bsoYdhYWMQRHjd4vxoMpS4rSvxaiXQdaGJk2z0HEuT16
-	 EBoOLxzfDAvpS92Uhik4VfmMJJZPxW5Fly9Yyt5v0li8nqrJA0lEm4SEORKYZItxwxj1vOJJchc7
-	 ysOopH41q4VSf0RkFQNdKvNeBeg7zx/wb4xjfqUccMh7vbUW24ZHTNHv+zRkJPnWj4635nmoL8t5
-	 +SQhNmrXxzldmH67Zc6J83epm6De6xWufRjR7DIJBCmk5p4WDP/kYlxZXxbf61hgu0sir8mj0914
-	 eVVFjzgiGOOesOv2TOEug6CwaEBfYfRqjZq+4ranLvfm770wXee37/yQH6eEZnZWyb4qoMsLfsG5
-	 aXKPr4VGOSmlJMR750KE/efxqrimHhoGT7Sk4Qu2oBgBHIAL1XhZjrXGWGabqdZwEJSU6nuoR2G7
-	 F8dFvPz4u+KWMXTCs74JqP379bk4VglptQERij2hwd/WfNsX9w9fEWUiLW2lrGY05BkqcyQafIoJ
-	 QkIDUr+CwTAtU0V3O/u+Ay+3XGWcf0JKMbl7D9bfLyamHv6eEibAdZyghms2w1aoyeGvNTar+5Bp
-	 /M/jwLQOFZyFmPsn2rRrqXWWiJrtsz1UwVeulGT45SwUQCn9P6ce6A1yRrbs7yATGBeKMSkrW3W2
-	 rLLF6D74HuEAiwKxShaWJMo1Uh12KvbeyHXO3bCI1Zn1j6yQSITigp9NuMVIrtubY0z5IofAJJcS
-	 7LwJZ/1Z5BwlYb91fAiGGmq8dqGSOJPrm6wnF4/acouarwao7EfmMqXz0UZ99hshcyo8p/KHSkr6
-	 GBAeCSYm4JoMGqo663YJoogUYWWXlToKnZbhQFtvJniM+pRx8jrm8eiF/0LqZgtemJTByKlnP0Mq
-	 8zTVZnxMTljfZXfG5LTNIfKsGTxpBZsaSXK6d1hBOjlp110r+aZOOaYC2sRlv2k8o5pQVe3WHJh3
-	 htHTGSYwlFtoA5FQZzqh5wQ/GXf5ilIBJivs4AyivGGriKfrvQMZG7ehH+4hV1MG4zY6rbWFxDen
-	 /DjuVUFquX/5MwSed4KVanZzczldtqqHw1FHKX/VcTSPd2AsM2VLP9eJcTaRXV1Q4utN7wn8P332
-	 gz1yvXRsMJ00e3cU59c+x7GXBI
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-USESPAMBG: true
-From: HaiFeng Zhang <3168522529@qq.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	HaiFeng Zhang <3168522529@qq.com>
-Subject: [PATCH v2 3/3] arm64: dts: rockchip: add support for the Firefly AIO-3399C
-Date: Sat,  2 Jan 2027 19:31:24 +0800
-X-OQ-MSGID: <20270102113124.114108-3-3168522529@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102113124.114108-1-3168522529@qq.com>
-References: <20270102113124.114108-1-3168522529@qq.com>
+	id 1xjxoC-00000002URK-3ge9;
+	Sat, 02 Jan 2027 12:02:07 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7300d1743;
+	Sat, 2 Jan 2027 20:01:59 +0800 (GMT+08:00)
+Message-ID: <0a2e78c1-f6ae-4c15-8890-f217461f09f2@rock-chips.com>
+Date: Sat, 2 Jan 2027 20:01:59 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
+ common PHY polarity properties
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang <hjc@rock-chips.com>,
+ Zhang Yubing <yubing.zhang@rock-chips.com>,
+ Frank Wang <frank.wang@rock-chips.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+ <20270102022628.832120-2-damon.ding@rock-chips.com>
+ <20270102-rare-agile-mosquito-e3fe3d@quoll>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20270102-rare-agile-mosquito-e3fe3d@quoll>
+X-HM-Tid: 0aa2d64730ba03a8kunmd7a0aefd2049c9
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSB5IVh4YGR8dGhpKHxlOGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MnaVyFtCXoN9GlhSudCenVTKN7rmbalibDjnQ1T0mh9iYRKznRhcu21keVelXqJEvYNBHBr/Mpf3CGnSvTZm21f6Ft/RFAjwAwAJJOmYo3o2EQFWHnnKG6weL4uhBYumUDJAczCzcNUilG1dWbIkxzyTQvdul4FjbLl48biQCJY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270102_113335_078921_B631C612 
-X-CRM114-Status: GOOD (  17.34  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20270102_040205_575245_C7DA7945 
+X-CRM114-Status: GOOD (  17.19  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,131 +80,119 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a device tree for the Firefly AIO-3399C board, an RK3399 based
-board from Firefly.
+Hi Krzysztof,
 
-The board is largely compatible with the Firefly-RK3399 and reuses
-rk3399-firefly.dtsi. Compared to that, the AIO-3399C needs:
+On 1/2/2027 5:56 PM, Krzysztof Kozlowski wrote:
+> On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
+>> Reference phy-common-props.yaml so boards can describe DisplayPort TX
+>> lane polarity using the generic tx-polarity and tx-polarity-names
+>> properties.
+> 
+> But why? What exactly in the hardware are you describing? Does your
+> hardware simply change the lanes instead?
+> 
 
-  - a fixed regulator for the USB hub enable (GPIO1_A0) and the USB
-    host supply on GPIO4_D5, with the hub power pins driven high;
-  - the suspend voltage selector of vdd_cpu_b set;
-  - i2c7 enabled at 400 kHz for the external connector;
-  - GPIO1_C6 (hp-con) hogged high, which is required for the analog
-    audio path on this board.
+On this custom board, the routing from SoC TX to full-size DP connector
+is:
 
-The UART, eMMC (HS400), USB host, GMAC and audio (RT5640) were tested.
-Signed-off-by: HaiFeng Zhang <3168522529@qq.com>
----
- arch/arm64/boot/dts/rockchip/Makefile         |  1 +
- .../boot/dts/rockchip/rk3399-firefly-aioc.dts | 76 +++++++++++++++++++
- 2 files changed, 77 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
+SoC PHY TX       Full-size DP Connector
+Lane0 TX+   ->   Lane1 RX-
+Lane0 TX-   ->   Lane1 RX+
+Lane1 TX+   ->   Lane0 RX-
+Lane1 TX-   ->   Lane0 RX+
 
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 0942307..6e041fc 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -154,3 +154,4 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-nanopi-r6c.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-rock-5a.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-odroid-m2.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-orangepi-5.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-firefly-aioc.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
-new file mode 100644
-index 0000000..f6d4e21
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly-aioc.dts
-@@ -0,0 +1,76 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Device Tree for the Firefly AIO-3399C board.
-+ */
-+
-+
-+/dts-v1/;
-+#include "rk3399-firefly.dtsi"
-+
-+/ {
-+	model = "Firefly AIO-3399C";
-+	compatible = "firefly,aio-3399c", "rockchip,rk3399";
-+
-+	vcc5v0-hub-en {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio1 RK_PA0 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usb30_hub_en>;
-+		regulator-always-on;
-+		regulator-name = "vcc5v0_HUB_EN";
-+	};
-+
-+};
-+
-+&io_domains {
-+	bt656-supply = <&vcc_3v0>;
-+};
-+
-+&vdd_cpu_b {
-+	fcs,suspend-voltage-selector = <1>;
-+};
-+
-+&usbdrd_dwc3_0 {
-+	dr_mode = "host";
-+};
-+
-+&vcc5v0_host {
-+	gpio = <&gpio4 RK_PD5 GPIO_ACTIVE_HIGH>;
-+};
-+
-+&vcc5v0_host_en {
-+	rockchip,pins = <4 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
-+};
-+
-+&i2c7 {
-+	status = "okay";
-+	clock-frequency = <400000>;
-+};
-+
-+&pinctrl {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&host_hub_vcc>;
-+
-+	host-hub-vcc {
-+		host_hub_vcc: host-hub-vcc {
-+			rockchip,pins = <1 RK_PC7 RK_FUNC_GPIO &pcfg_output_high>,
-+					<2 RK_PA4 RK_FUNC_GPIO &pcfg_output_high>;
-+		};
-+	};
-+
-+	usb3 {
-+		usb30_hub_en: usb30-hub-en {
-+			rockchip,pins = <1 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+};
-+
-+&gpio1 {
-+	hp-con-hog {
-+		gpio-hog;
-+		gpios = <RK_PC6 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "hp-con";
-+	};
-+};
--- 
-2.43.0
+This design intentionally combines lane swap and P/N inversion to
+validate both features at the same time.
+
+>>
+>> Use unevaluatedProperties: false so properties from the referenced
+>> schema are accepted while unknown properties remain rejected, and
+>> update the example accordingly.
+> 
+> Don't paste LLM reasoning here.
+> 
+
+Will drop in v3.
+
+>>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v2:
+>> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+>>    property with the generic tx-polarity/tx-polarity-names properties
+>>    by referencing phy-common-props.yaml. (Sashiko)
+>> - Switch additionalProperties to unevaluatedProperties so properties
+>>    provided by the referenced schema are allowed while unknown
+>>    properties are still rejected.
+>> - Update the example to include phy.h and use
+>>    tx-polarity/tx-polarity-names.
+>> ---
+>>   .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+>>   1 file changed, 7 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> index 89efaf005a7b..5595582b43b6 100644
+>> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> @@ -10,6 +10,9 @@ maintainers:
+>>     - Frank Wang <frank.wang@rock-chips.com>
+>>     - Zhang Yubing <yubing.zhang@rock-chips.com>
+>>   
+>> +allOf:
+>> +  - $ref: /schemas/phy/phy-common-props.yaml#
+>> +
+>>   properties:
+>>     compatible:
+>>       enum:
+>> @@ -147,11 +150,12 @@ required:
+>>     - reset-names
+>>     - "#phy-cells"
+>>   
+>> -additionalProperties: false
+>> +unevaluatedProperties: false
+> 
+> Your device does not allow rx polarity, so this should stay as was and
+> list only applicable properties with :true.
+> 
+
+Yes, will fix in the next version.
+
+>>   
+>>   examples:
+>>     - |
+>>       #include <dt-bindings/clock/rockchip,rk3588-cru.h>
+>> +    #include <dt-bindings/phy/phy.h>
+>>       #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+>>   
+>>       usbdp_phy0: phy@fed80000 {
+>> @@ -173,4 +177,6 @@ examples:
+>>         rockchip,usb-grf = <&usb_grf>;
+>>         rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+>>         rockchip,vo-grf = <&vo0_grf>;
+>> +      tx-polarity = <PHY_POL_INVERT>;
+>> +      tx-polarity-names = "dp";
+>>       };
+>> -- 
+>> 2.34.1
+>>
+> 
+> 
+
+Best regards,
+Damon
 
 
 _______________________________________________
