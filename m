@@ -2,72 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A4E606A31F
-	for <linux-rockchip@archiver.kernel.org>; Fri,  1 Jan 2027 23:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831E8606A687
+	for <linux-rockchip@archiver.kernel.org>; Sat,  2 Jan 2027 00:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4QUyoagL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCxCRnyF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0PueKSVm;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Yqazd31X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IXYyw8L38WYqn7GZYiDg++Zuhz2X6ESoWZAwxIKUkK0=; b=4QUyoagL/ImgczX6TrW8lVWOiI
-	136vxg4rmPWpSX/WfXk5u9FtThoSf7aBf86bf8WrLhik0P1rZm0f11aOcjRFhR4CWpkHKlW0CVCcV
-	Db8rw/s6ldKZzN03jw3nX3PlD2VL/x+fQDtwPLqwzTkdQ5md9VLaiyKQ9oz2AcSp9tas1GV/Mc3SW
-	0w5DRmt7/z4l3hCq3jyLasP8KIuL9jAEYfeXo9pK/GaXzj+LBOYVpP0PG6tneMMXtaL5abBn9v9Ec
-	fBqB0kRZz7R7XZTf4d1d0HeAX6izQhz0PxguMK/KmZmv0RF/erCGHEWXpiyY7hkSux/C4n082mggi
-	dX1r+tVQ==;
+	bh=mpREI/OkApJft7EsIKih279xjUUabUKUxH6q57eR770=; b=0PueKSVmRWBtHbgXnCKj+bQbHN
+	zE8G1249ArlAYW0fRlgx6ZackdDkIKSSO0A4KcOq/cBO2Z+c3Hg6HomOIPpy2ZSdmE7NsMhrEpvbD
+	c6q9yjjqL+EaKNlBeyGUoVQCqAKPGPAL3Q5NJi8rceK8Kb2cFZu2h1W3Ll942uSijw9HfouF2eWW9
+	XZJm3xZWkg7p08Z+QZByC76JbRugG14wOpKOasR1xZwp/yD1spTjf11yFMESUmQ3V/NtVpmeeSe0n
+	IIrFU1T3b/BHsNgIBUQIEJRSH+3Z2BOWLzEMd5YhBIPOa4TtGtHlT5GVeLz5aeX+RoCVtMo4jfCei
+	NtiNEdjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjm1h-00000001zKU-1TS5;
-	Fri, 01 Jan 2027 23:27:13 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjnCM-000000021at-1TWO;
+	Sat, 02 Jan 2027 00:42:18 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjm1g-00000001zKB-1wUO;
-	Fri, 01 Jan 2027 23:27:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 414E660A78;
-	Fri,  1 Jan 2027 23:27:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8591F000C4;
-	Fri,  1 Jan 2027 23:27:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798846031;
-	bh=tDMooBX7CGkS5ME+cVEbJ5cY3PDCxrnSltwz2zKCK3I=;
-	h=From:Date:Subject:To:Cc;
-	b=eCxCRnyFeNJn6gLkPzYDP4Cp8n3NKyRZ/yUr8hp3azdXxkmrVLNWfZFpyw870U0Qe
-	 27m7W/YVS0jz1AILy4oggZipvx4O6xVW68iSMUX6CMf92/9y58UL3WMWEES3fu7kNT
-	 hlMDmt1IKVs4nmc9HeGhbyjXZmhuUKHSmDLI8uJHAn3w+36ko662kNcV+l31A1TqNL
-	 T5sn3SsL6lFCUFCSvML47qKDo4BE0iUqtJ1K/KtKJ56TjcdhmsTjxdePJM5XiyGGLi
-	 YFoJM8zIwVz3BU7y8akq50CkAx42o7E4gzh5wgWDIeRnXkyofzFdnYgrvH6ceXU6Cq
-	 ltgGg2O5kJaNw==
-From: Mark Brown <broonie@kernel.org>
-Date: Fri, 01 Jan 2027 23:11:30 +0000
-Subject: [PATCH] arm64: dts: rockchip: Describe the USB-C power input on
- rk3399-roc-pc
+	id 1xjnCJ-000000021aH-0jam;
+	Sat, 02 Jan 2027 00:42:16 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1798850504; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=GIfyiYnMJF3DAaNvX3dMH626bA1mUPdJMD8aqN/Mbo7JAMTi6nAbRPe3AgX7nIagzMPcH2FUDRMYP3XV4Y3wxlSbrycX/8aySOhMuhNJ6ASQ0Z+sWI/RGsQxJvM//lhxOWDs80gVXaAZShdSfJRRBU1INut2Lc/NJb1l06hv30Y=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798850504; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; 
+	b=gYI1+WyfcsVDQVQkaILUeS0m7QPBK/AAlkEdU19gCtGqYRCaSoqIqEJxSU6djkpCf/CCmvERUX3Ow3JHooFySlBzG03JFLuGVnBDlA9szweHCB0qKLcQq3yVdHcmISIA44/JUVwHn7fS2xK7dUIGtYzrKJEqhKQTKzdhecMJ920=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Yqazd31XCeIyQfX23mQq1kSH0tZoPF8hjZlr7KLYfAm+yGsgsO1Ydto+PLm5jHxCGQquplxoC2YuvsZmOw2P2lSP057oWMO1567uChGaEHYtVf0D29agkbYo4KMlCYJKiusmaRwV3MIAv0zFKUanaqtPC4IMBnVq094Nbn4a35U=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/BpLV0FTkf6IixG+xkX7cgZYrZq8vFTywhQrL7tl/ns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798850502175639.5082549913736;
+	Fri, 1 Jan 2027 16:41:42 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 602ABDBA35A; Sat, 02 Jan 2027 01:41:37 +0100 (CET)
+Date: Sat, 2 Jan 2027 01:41:37 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Cole Munz <Munzzyy1@proton.me>
+Cc: Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
+Message-ID: <azhFPU90RrXSZd-G@saturn>
+References: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20270101-renegade-elite-usb-c-v1-1-686b5b408bfd@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAKQyOGsC/yXMQQqDMBBG4avIrDuQqGD1KtKFib86RVLJaCmId
- zfV5bd4bydFFCg12U4RX1H5hAT7yMhPXRjB0idTbvLKWGM5ImDsejBmWcGbOvbsalcNgHkWdUk
- pXSIG+V3b9nVbN/eGX/8vOo4TKXacf3gAAAA=
-X-Change-ID: 20270101-renegade-elite-usb-c-b9b7fee08394
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: Da Xue <da@libre.computer>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Mark Brown <broonie@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2760; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Sx521wXMVwXmN0ur3pxS6veBq2wSBVPk0JplqspUkq8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLItzDwZN+z96bUkzbB4xiyPewem7A6yF/qUwX70T2qNx
- cr52Us3dZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiJbMZGW5fuKO3r69o+/xS
- k9KMkmVKyf9sPMx+SD7r+DxzVznLkcUMfyVv5zdd3ft/2uYbwX8E+14eYNztffflmvUvnryakT5
- x8k8+AA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+In-Reply-To: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.844.21
+X-ZohoMailClient: External
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_164215_251869_4BDF42D3 
+X-CRM114-Status: GOOD (  27.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-rockchip@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,101 +77,136 @@ List-Post: <mailto:linux-rockchip@lists.infradead.org>
 List-Help: <mailto:linux-rockchip-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-rockchip>,
  <mailto:linux-rockchip-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============0205837910732937726=="
 Sender: "Linux-rockchip" <linux-rockchip-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The board is powered through the USB-C port that fusb0 looks after, but
-the connector node required by the binding is missing so the OS does not
-know this.  The driver falls back to a dual role port that sinks no more
-than 400mA at 5V.
 
-Describe the connector as a sink that wants 15W. Revision V1.2A has
-capacitors rated for 10V on VBUS, so don't ask for more than 9V. The
-values are those in the vendor's device tree, where firmware rather than
-the kernel manages the port:
+--===============0205837910732937726==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5un4tvx5maxzpltx"
+Content-Disposition: inline
 
- https://github.com/libre-computer-project/libretech-linux
 
-rk3399-roc-pc-plus has its power from elsewhere, so leave it as it was.
+--5un4tvx5maxzpltx
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
+MIME-Version: 1.0
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
-There is also a driver change needed to avoid a reset of the controller,
-I'll send that separately.
----
- arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts |  3 +++
- arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi     | 17 +++++++++++++++++
- 2 files changed, 20 insertions(+)
+Hi,
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
-index 960faef1bb29..667441325f41 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts
-@@ -95,6 +95,9 @@ leds {
- 
- &fusb0 {
- 	vbus-supply = <&vcc_vbus_typec1>;
-+
-+	/* This board isn't powered through the port */
-+	/delete-node/ connector;
- };
- 
- &i2c0 {
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
-index ac62e8f5d9f5..ff4d39380d04 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dtsi
-@@ -6,6 +6,7 @@
- /dts-v1/;
- #include <dt-bindings/input/linux-event-codes.h>
- #include <dt-bindings/pwm/pwm.h>
-+#include <dt-bindings/usb/pd.h>
- #include "rk3399.dtsi"
- 
- / {
-@@ -553,6 +554,22 @@ fusb0: usb-typec@22 {
- 		pinctrl-0 = <&fusb0_int>;
- 		vbus-supply = <&vcc_vbus_typec0>;
- 		status = "okay";
-+
-+		/*
-+		 * This port is the board's power input and can't supply power.
-+		 * Don't ask for more than 9V, as some revisions of the board
-+		 * have capacitors rated for 10V on VBUS.
-+		 */
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C0";
-+			data-role = "dual";
-+			power-role = "sink";
-+			op-sink-microwatt = <15000000>;
-+			sink-pdos =
-+				<PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>,
-+				<PDO_FIXED(9000, 3000, 0)>;
-+		};
- 	};
- 
- 	mp8859: regulator@66 {
+On Tue, Dec 29, 2026 at 02:56:31AM +0000, Cole Munz wrote:
+> rk3576_set_intf_mux() reads the interface control register back, clears
+> the fields it is about to program and ORs in the new values. It never
+> clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
+> not cleared again. After a mode with positive sync has run, a later mode
+> with negative hsync or vsync keeps the old positive polarity.
+>=20
+> This matches a report on an RK3576 board where every switch from a +h+v
+> mode to one with a negative sync sends the monitor to standby, while
+> booting straight into the same mode works.
+>=20
+> Clear the field first, as rk3568_set_intf_mux() already does.
+>=20
+> I don't have RK3576 hardware, so this is not tested on a board. It is
+> build tested for arm64. I also ran the function in a userspace harness
+> over six boot and mode switch sequences: two ended with the wrong
+> polarity bits before the change, none after it.
+>=20
+> An LLM coding assistant found the bug from the report and wrote the fix,
+> the harness and this changelog.
+>=20
+> Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/is=
+sues/198
+> Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Cole Munz <Munzzyy1@proton.me>
+> ---
 
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-change-id: 20270101-renegade-elite-usb-c-b9b7fee08394
+I can confirm this on RK3576 based Sige5 with USB-C DP AltMode
+(patches for that are pending on the mailing list). When switching
+the mode to a lower resolution offered by the display, the display
+failed to detect a signal in some cases. After this patch the
+problem is gone:
 
-Best regards,
---  
-Mark Brown <broonie@kernel.org>
+Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # Sige5
 
+Unfortunately the patch context is slightly too small and one has to
+look at the file, but the code change itself is quite obvious when
+looking at the whole block updating the control register:
+
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+Greetings,
+
+-- Sebastian
+
+>  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
+rm/rockchip/rockchip_vop2_reg.c
+> index c44648e1bc0d..ecf1b36e9d13 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+> @@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop=
+2_video_port *vp, int id, u32
+>  	ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
+>  	ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
+>  	ctrl &=3D ~RK3576_DSP_IF_MUX;
+> +	ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
+>  	ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
+>  	ctrl |=3D if_dclk_sel | if_pixclk_div;
+>  	ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
+>=20
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> --=20
+> 2.56.1
+>=20
+>=20
+>=20
+
+--5un4tvx5maxzpltx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAms4R70ACgkQ2O7X88g7
++ppB4Q//cgDPM8v9cArMyTU7L1Xh4go9oErbxYOdvrtHkmQAF+qCyTfs1kxajvts
+y+A082wJ6b9mDfym4HS75d7+5CZpX9Ntp+YRwfVphHROTycl5y2PtLDIu6hLnjc6
+96LbbDf0fqWeqvHHmfPusdvsPijTKJphTRkErSzemM1DAooCQ6PZe6cObsUkmg7j
+r/5scyKg99kAQfWbXYAscCo+1wYNMo7eA9mXG2x5efR7iLiXZdy7vnkoYyIZFgdS
+ezExzNNkUPZG1eC6FcubljCrg4g/sP+2ItIed2XsxbBcHCLwnUhjNDV/EjRe5pEF
+33Y5eR+E6is50X0/L/v05hw3juNOgrRrENEl+QolP3bhfiSLi+ihKSk2GCqX//Ae
+agekDPHbs+d0PWZntLfIFaKcGWBp09fkVnhTrpHHoOCCPcIqf5+tsK86CCU6VofE
+Cc3aUZvxZKQdx9Cu1zr2w098uBknIgttbHWT5vua1YWZzNUb3qToCw7VOEYaiSG8
+9zfW8/EKjyREZG1Nc64N0q2ME4wHy+5iUg/hdaNgxvIBsOuGpOp8eJBtQx5u3fYp
+oB0RLw2hxfcbQrJtQBe0pPf2mTf3YmRY0V/NFrq9YEGLbk+2r7BRKWXA5ca6RdNr
+IB+EVxyIO8WWSnpsAbeQACeuIeVOvqhYQIa3f2CE5iQPCBc9BJQ=
+=biLx
+-----END PGP SIGNATURE-----
+
+--5un4tvx5maxzpltx--
+
+
+--===============0205837910732937726==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 Linux-rockchip mailing list
 Linux-rockchip@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--===============0205837910732937726==--
+
